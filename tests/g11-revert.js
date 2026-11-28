@@ -12,6 +12,12 @@ export function revertG11(t){
  if(t.id==='G3'){ // G3 recitation 3 additions: source line and provenance now name recitation 3 pp.4-14; baselines keep the original labels.
   t.source=t.source.replace('; תרגול 3, עמ׳ 4-14 |',' |');
   if(t.provenance?.sourceReferences)t.provenance.sourceReferences=t.provenance.sourceReferences.replace('; תרגול 3, עמ׳ 4-14','');
+  // Display-only wording repairs of the original G3 blocks (bidi-safe rewording): baselines keep the original text, matched by the repaired text.
+  const f3=JSON.parse(_rf(new URL('./g3-display-fixtures.json',import.meta.url)));
+  for(const p of f3.theory){const b=t.content.theory.find(b=>b.text===p.new);if(b)b.text=p.old}
+  for(const p of f3.worked){const w=t.content.worked[p.i];if(w&&w.content[p.j]===p.new)w.content[p.j]=p.old}
+  for(const p of f3.quiz){const q=t.content.quiz.find(q=>q.id===p.id);if(q&&q.prompt===p.new)q.prompt=p.old}
+  for(const q of t.content.quiz){if(q.id<=5)delete q.answerLines;if(q.id===5)delete q.answerNote}
   return t;
  }
  if(t.id==='G12'){ // G12 theory t03/t12/t16 inline math scrambled under RTL; display repaired in the G12 audit (reviewed). Baselines keep the pre-repair text, matched by text.

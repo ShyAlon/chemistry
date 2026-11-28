@@ -72,9 +72,32 @@
     "worked:16",
     "quiz:19",
     "quiz:20",
-    "quiz:21"
+    "quiz:21",
+    "worked:17",
+    "quiz:22"
    ],
    "rationale": "נוסחה אמפירית של תחמוצת מתכת, ניתוח שריפה ודרגות חמצון כולל חריג הפרוקסיד. מבוסס על תרגול 3 (e7042d64) עמודים 4-14; אין שקף מקור ב-GC2."
+  },
+  {
+   "id": "a5",
+   "targets": [
+    "theory:G3-t36",
+    "theory:G3-t37",
+    "theory:G3-t38",
+    "theory:G3-t39",
+    "theory:G3-t40",
+    "theory:G3-t41",
+    "theory:G3-t42",
+    "theory:G3-t43",
+    "theory:G3-t44",
+    "theory:G3-t45",
+    "theory:G3-t46",
+    "theory:G3-t47",
+    "theory:G3-t48",
+    "theory:G3-t49",
+    "theory:G3-t50"
+   ],
+   "rationale": "שורות נוסחה שהופרדו מבלוקי תיאוריה קיימים, כדי שהנוסחה תוצג משמאל לימין בנפרד מהטקסט העברי. התוכן המספרי זהה לבלוק שאחריו הן מופיעות."
   }
  ],
  "supportingSources": [
@@ -289,16 +312,31 @@
    "sha256": "e7042d64efed3689137dd59df52dd108c5f08599366fa779e496cd8d59261cd4",
    "items": [
     {
-     "ref": "p1-3",
+     "ref": "p1-2",
      "use": "not-covered",
-     "reason": "הגדרות נוסחה אמפירית, מולקולרית ומבנה: מכוסות בבלוקי התיאוריה של הנושא ולא נוספה להן תוספת."
+     "reason": "הגדרות נוסחה אמפירית ומולקולרית ומבנה כללי: מכוסות בבלוקי התיאוריה של הנושא (t04, t20) ולא נוספה להן תוספת."
     },
     {
-     "ref": "p4-7",
+     "ref": "p3",
+     "use": "data-and-method",
+     "targets": [
+      "theory:G3-t07"
+     ]
+    },
+    {
+     "ref": "p4-6",
      "use": "data-and-method",
      "targets": [
       "worked:14",
       "quiz:19"
+     ]
+    },
+    {
+     "ref": "p7",
+     "use": "data-and-method",
+     "targets": [
+      "worked:17",
+      "quiz:22"
      ]
     },
     {

@@ -438,7 +438,9 @@
      "disposition": "covered",
      "label": "חוזק של מחמצנים ומחזרים",
      "targets": [
-      "theory:G8-t59"
+      "theory:G8-t59",
+      "theory:G8-t60",
+      "theory:G8-t61"
      ]
     }
    ]
@@ -453,7 +455,7 @@
      "disposition": "covered",
      "label": "מי חמצן יכול להיות מחמצן או מחזר",
      "targets": [
-      "theory:G8-t60"
+      "theory:G8-t62"
      ]
     }
    ]
@@ -468,10 +470,10 @@
      "disposition": "covered",
      "label": "מי חמצן עם ברזל ועם פרמנגנט",
      "targets": [
-      "theory:G8-t61",
-      "theory:G8-t62",
       "theory:G8-t63",
       "theory:G8-t64",
+      "theory:G8-t65",
+      "theory:G8-t66",
       "worked:11",
       "quiz:10"
      ]
@@ -488,7 +490,7 @@
      "disposition": "covered",
      "label": "טיטרציה, נקודת שקילות ואינדיקטורים",
      "targets": [
-      "theory:G8-t65",
+      "theory:G8-t67",
       "theory:G8-t12",
       "theory:G8-t13"
      ]
@@ -505,7 +507,7 @@
      "disposition": "adapted",
      "label": "תמונת אינדיקטורים",
      "targets": [
-      "theory:G8-t65"
+      "theory:G8-t67"
      ],
      "rationale": "השקופית היא תמונה בלבד, והתוכן שלה תואר במילים ליד הגדרת האינדיקטור."
     }
@@ -521,8 +523,8 @@
      "disposition": "covered",
      "label": "סטנדרטיזציה של פרמנגנט: ברזל, הופעת ורוד ראשונה",
      "targets": [
-      "theory:G8-t66",
-      "theory:G8-t67",
+      "theory:G8-t68",
+      "theory:G8-t69",
       "theory:G8-t06",
       "theory:G8-t07",
       "theory:G8-t08",
@@ -541,7 +543,7 @@
      "disposition": "covered",
      "label": "דוגמה: חוט ברזל 0.1568 g ו-26.42 mL של פרמנגנט",
      "targets": [
-      "theory:G8-t68",
+      "theory:G8-t70",
       "worked:12",
       "quiz:15"
      ]
@@ -558,7 +560,7 @@
      "disposition": "covered",
      "label": "חישוב ריכוז הפרמנגנט, כולל גורם ההמרה",
      "targets": [
-      "theory:G8-t69",
+      "theory:G8-t71",
       "worked:12",
       "quiz:15"
      ]
@@ -569,7 +571,7 @@
      "disposition": "corrected",
      "label": "הריכוז המודפס 0.02140 M מבוסס על נפח 0.02624 L במקום 0.02642 L",
      "targets": [
-      "theory:G8-t70",
+      "theory:G8-t72",
       "worked:12",
       "quiz:15"
      ],

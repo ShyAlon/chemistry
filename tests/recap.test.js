@@ -10,13 +10,13 @@ import {undoNotation} from './notation-baseline.js';
 import {numericCorrect,parseRoute} from '../src/logic.js';
 import {courses as formulas} from '../src/reference-formulas.js';
 const data=structuredClone(catalogueSource);
-const course=data.courses[0],added=course.topics.slice(10),find=id=>course.topics.find(t=>t.id===id);
+const course=data.courses[0],added=course.topics.slice(10,12),find=id=>course.topics.find(t=>t.id===id);
 const digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const q=(t,n)=>find(t).content.quiz.find(q=>q.id===n);
 
 test('recap edition integrates all ten topics plus affinity and mixed review, with full answers',()=>{
  assert.deepEqual(added.map(t=>t.id),['P11','P12']);
- assert.equal(course.topics.length,12);assert.equal(course.topics.flatMap(t=>t.content.quiz).length,83);
+ assert.equal(course.topics.length,13);assert.equal(course.topics.flatMap(t=>t.content.quiz).length,94);
  assert.equal(course.topics.flatMap(t=>t.content.worked.filter(w=>w.recap)).length,23);
  for(const t of course.topics.slice(0,10)){
   assert.ok(t.source.includes('Recap lesson 1'));assert.ok(t.source.includes('שיעור הכנה לבוחן'));

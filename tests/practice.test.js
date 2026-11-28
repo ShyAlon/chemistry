@@ -19,10 +19,13 @@ test('practice enriches four existing topics without duplicate topics; 15 exampl
  for(const t of general.topics){assert.equal(new Set(t.content.quiz.map(q=>q.id)).size,t.content.quiz.length);for(const q of t.content.quiz){assert.ok(q.answer);if(q.type==='numeric')assert.ok(numericCorrect([String(q.fields[0].value)],[q.fields[0].unit],q.fields));if(q.type==='mcq'){assert.equal(q.options.length,4);assert.ok(q.options[q.correct])}}}
 });
 // G3 quiz 4 gained the additive answerLines display field; the baseline keeps the pre-field digest.
+// Topics authored after the fixed baseline was recorded. They have no baseline digest by design; the list is explicit so a missing baseline entry elsewhere still fails.
+// 84102/P13 was added after the practice-session baseline that the frozen question-pool fixtures were written for. It is excluded from those baseline comparisons only; its own quiz is covered by the catalogue and quiz tests.
+const AFTER_BASELINE=new Set(['84102/P13']);
 const withoutG3AnswerLines=(courseId,topic)=>{if(courseId!=='84101'||(topic.id!=='G3'&&topic.id!=='G2'&&topic.id!=='G4'))return topic;const copy=structuredClone(topic);if(topic.id==='G3')delete copy.content.quiz.find(q=>q.id===4).answerLines;else for(const q of copy.content.quiz){delete q.answerLines;delete q.answerNote}return copy};
 test('every prior topic, question id and answer matches fixed reviewed baseline after explicit exemptions',()=>{
  const baseline=JSON.parse(readFileSync(new URL('./fixtures/practice-baseline.json',import.meta.url)));
- for(const c of data.courses.filter(c=>c.id!=='general-chemistry-2'))for(const topic of c.topics.filter(t=>!t.provenance?.edition?.startsWith('inorganic-recap-'))){const key=c.id+'/'+topic.id;assert.equal(createHash('sha256').update(JSON.stringify(beforeVanadium(beforePractice(withoutG3AnswerLines(c.id,topic))))).digest('hex'),baseline[key],key)}
+ for(const c of data.courses.filter(c=>c.id!=='general-chemistry-2'))for(const topic of c.topics.filter(t=>!t.provenance?.edition?.startsWith('inorganic-recap-')&&!AFTER_BASELINE.has(c.id+'/'+t.id))){const key=c.id+'/'+topic.id;assert.equal(createHash('sha256').update(JSON.stringify(beforeVanadium(beforePractice(withoutG3AnswerLines(c.id,topic))))).digest('hex'),baseline[key],key)}
  assert.equal(corrections.length,28);assert.deepEqual(corrections.map(c=>c.topic),['G10','G10','G10','G11','G11','G1','G1','G1','G1','G1','G1','G1','G1','G2','G2','G2','G2','G2','G2','G2','G4','G4','G4','G4','G4','G4','G4','G4']);
 });
 test('all eleven new numeric question answers independently recompute',()=>{

@@ -22,10 +22,37 @@
       ]
     }
   },
-  "topicFigureNote": "Per-topic figure binding for GC1 topics whose figures render through figures-gc1.jsx (a wrapper over figures.jsx plus figures-gc1-extra.jsx). Closure rules as figureBinding. Other 84101 topics keep the legacy two-file hash.",
+  "topicFigureNote": "Per-topic figure binding for GC1 topics whose figures render through figures-gc1.jsx (a wrapper over figures.jsx plus figures-gc1-extra.jsx). Closure rules as figureBinding. Other 84101 topics keep the legacy two-file hash. 84102/P13 renders its figure through figures-radii.jsx (wired in main.jsx), outside figures.jsx.",
   "topicFigureBinding": {
-    "84101/G3": {"roots": ["figures-gc1.jsx", "style.css"], "extraFiles": ["package.json", "package-lock.json"]},
-    "84101/G9": {"roots": ["figures-gc1.jsx", "style.css"], "extraFiles": ["package.json", "package-lock.json"]}
+    "84101/G3": {
+      "roots": [
+        "figures-gc1.jsx",
+        "style.css"
+      ],
+      "extraFiles": [
+        "package.json",
+        "package-lock.json"
+      ]
+    },
+    "84101/G9": {
+      "roots": [
+        "figures-gc1.jsx",
+        "style.css"
+      ],
+      "extraFiles": [
+        "package.json",
+        "package-lock.json"
+      ]
+    },
+    "84102/P13": {
+      "roots": [
+        "figures-radii.jsx"
+      ],
+      "extraFiles": [
+        "package.json",
+        "package-lock.json"
+      ]
+    }
   },
   "legacyUnaudited": [
     "84102/P7",

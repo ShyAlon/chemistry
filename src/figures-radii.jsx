@@ -1,3 +1,4 @@
+import {bidiElement} from './bidi-react.js';
 import React from 'react';
 import {C,T} from './figures-core.jsx';
 // Inorganic radii figure kept outside figures.jsx so reviewed coverage maps bound to figures.jsx are unaffected.

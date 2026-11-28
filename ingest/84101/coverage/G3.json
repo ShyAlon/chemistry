@@ -7,13 +7,7 @@
   "agent-01M89RY0MXDEQWC4Q42F62CKET"
  ],
  "semanticReview": {
-  "status": "done",
-  "reviewer": "chat-01M8DZ3FFYTYYQATFMVNY389KH",
-  "sourceSha256": "7f050fe663a80d48955188ae7d8755dea944c31dd2b20cdf27b3011f8f88acd6",
-  "contentSha256": "ca7244b545c0e73b925e1d9cf01a00468f3742f776a6d5ae4d36a3513e2e9eef",
-  "unitMapSha256": "27fe3e7408f2c4d98c922687905624605cc7041613ad9411a5b75ba01bfa7904",
-  "figuresSha256": "780710155c0456704f8cb7f19c358d900b054129b9949fdca8373536a1f5c205",
-  "adminPagesAttested": []
+  "status": "pending"
  },
  "source": {
   "sha256": "7f050fe663a80d48955188ae7d8755dea944c31dd2b20cdf27b3011f8f88acd6",
@@ -68,6 +62,19 @@
     "quiz:18"
    ],
    "rationale": "שלושה איזוטופים, הפרש מסות, השוואת כלים, תערובת ותרכובת עם סוגריים. מבוסס על תרגיל 2 (04d64393) שאלות 3, 4, 7, 14, 15; אין שקף מקור."
+  },
+  {
+   "id": "a4",
+   "targets": [
+    "theory:G3-t35",
+    "worked:14",
+    "worked:15",
+    "worked:16",
+    "quiz:19",
+    "quiz:20",
+    "quiz:21"
+   ],
+   "rationale": "נוסחה אמפירית של תחמוצת מתכת, ניתוח שריפה ודרגות חמצון כולל חריג הפרוקסיד. מבוסס על תרגול 3 (e7042d64) עמודים 4-14; אין שקף מקור ב-GC2."
   }
  ],
  "supportingSources": [
@@ -273,6 +280,43 @@
      "use": "data-and-method",
      "targets": [
       "quiz:5"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "תרגול 3 - אטומים,מולקולות וסטויכומטריה בת-אל-b.pdf",
+   "sha256": "e7042d64efed3689137dd59df52dd108c5f08599366fa779e496cd8d59261cd4",
+   "items": [
+    {
+     "ref": "p1-3",
+     "use": "not-covered",
+     "reason": "הגדרות נוסחה אמפירית, מולקולרית ומבנה: מכוסות בבלוקי התיאוריה של הנושא ולא נוספה להן תוספת."
+    },
+    {
+     "ref": "p4-7",
+     "use": "data-and-method",
+     "targets": [
+      "worked:14",
+      "quiz:19"
+     ]
+    },
+    {
+     "ref": "p8-11",
+     "use": "data-and-method",
+     "targets": [
+      "worked:15",
+      "quiz:20"
+     ]
+    },
+    {
+     "ref": "p12-14",
+     "use": "data-and-method",
+     "targets": [
+      "theory:G3-t27",
+      "theory:G3-t35",
+      "worked:16",
+      "quiz:21"
      ]
     }
    ]

@@ -205,7 +205,10 @@
           "label": "חיצי מגמה לאורך שורה ברדיוסים יוניים",
           "targets": [
             "theory:P13-t53",
-            "theory:P13-t54"
+            "theory:P13-t54",
+            "theory:P13-t55",
+            "theory:P13-t56",
+            "theory:P13-t57"
           ],
           "rationale": "המגמה נוסחה לפי ערכי הטבלה בלבד, בנפרד לקטיונים ולאניונים."
         }
@@ -329,7 +332,10 @@
           "disposition": "adapted",
           "label": "חיצי מגמה לאורך שורה ברדיוסים יוניים",
           "targets": [
-            "theory:P13-t54"
+            "theory:P13-t54",
+            "theory:P13-t55",
+            "theory:P13-t56",
+            "theory:P13-t57"
           ],
           "rationale": "המגמה נוסחה לפי ערכי הטבלה בלבד."
         }

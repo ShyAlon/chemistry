@@ -2,7 +2,7 @@
  "course": "84102",
  "kind": "baseline",
  "ledgerVersion": 2,
- "recordedAt": "2026-11-28T14:56:34.419Z",
+ "recordedAt": "2026-11-28T15:03:50.814Z",
  "note": "Post-reconciliation state of record.",
  "blocks": {
   "P7": {
@@ -2172,8 +2172,20 @@
      "final": "6b028b3030ec17f0760efc70c9cea0dea78eb999282547d19b4c09382975e9a2"
     },
     {
-     "base": "b3e64f9599f0b6d8f82bf93536180e37f1930c02e92c6116d83966acaf6ffa13",
-     "final": "b3e64f9599f0b6d8f82bf93536180e37f1930c02e92c6116d83966acaf6ffa13"
+     "base": "b53bf372ae292f69279239a6d2f7582cb7911f3541b48c2c9822aeed87e2d300",
+     "final": "b53bf372ae292f69279239a6d2f7582cb7911f3541b48c2c9822aeed87e2d300"
+    },
+    {
+     "base": "6bbd5815482df5607525378dd59cad98cbcffb304f1d438c7bb749cfc1a1af7b",
+     "final": "6bbd5815482df5607525378dd59cad98cbcffb304f1d438c7bb749cfc1a1af7b"
+    },
+    {
+     "base": "b44a182934297b95381e4045d2c77d42635c61642e945a7b0ee23ea9aeb171e0",
+     "final": "b44a182934297b95381e4045d2c77d42635c61642e945a7b0ee23ea9aeb171e0"
+    },
+    {
+     "base": "a5cbdd640fac6361ab97e16bf231adc8a9bc130f23afd290d6848c78e684a228",
+     "final": "a5cbdd640fac6361ab97e16bf231adc8a9bc130f23afd290d6848c78e684a228"
     }
    ],
    "worked": [
@@ -2196,8 +2208,8 @@
    ],
    "quiz": [
     {
-     "base": "a2017dace3bfd975f7759a781ce2fe023daa97da4f9c044d5aaab9266bb8a1d7",
-     "final": "a2017dace3bfd975f7759a781ce2fe023daa97da4f9c044d5aaab9266bb8a1d7"
+     "base": "fdb90bb6ce764c56ab74000562c77010f95cf8a020a59d458098eb498244c067",
+     "final": "fdb90bb6ce764c56ab74000562c77010f95cf8a020a59d458098eb498244c067"
     },
     {
      "base": "ba6b0619a5a08b1fdef35b0b901bf5b01027e2c12e654091c37217cf0929b008",
@@ -2212,8 +2224,8 @@
      "final": "af580b8af9a61c89be0448fd332a9570c058c43abbb1d2b382de9c8f4dbce396"
     },
     {
-     "base": "0bc74c246519776aa9a6c4119e7b646b17334d811610aadc7577c287db8316d5",
-     "final": "0bc74c246519776aa9a6c4119e7b646b17334d811610aadc7577c287db8316d5"
+     "base": "8a6b37a50446a0da3632a2fcb31a4a2932a9cffb2adb98e7346b532d5ec4db62",
+     "final": "8a6b37a50446a0da3632a2fcb31a4a2932a9cffb2adb98e7346b532d5ec4db62"
     },
     {
      "base": "daa9230a764cc40ac581d72bdba6d2e7ede40727ffe0142c72f1e6639ba13932",

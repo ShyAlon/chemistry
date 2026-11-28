@@ -187,9 +187,10 @@
     },
     {
      "ref": "Q1ג",
-     "use": "method-only",
+     "use": "data-and-method",
      "targets": [
-      "worked:11"
+      "worked:11",
+      "G10/theory:G10-t07"
      ]
     }
    ]

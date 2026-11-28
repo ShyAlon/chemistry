@@ -9,9 +9,16 @@ export function revertG11(t){
   if(t.provenance?.sourceReferences?.includes('תרגול 3, עמ׳ 15-21'))t.provenance.sourceReferences='General Chemistry 2.pdf, עמ׳ 37-52; בוחן אמצע שאלה 2';
   return t;
  }
- if(t.id==='G5'){ // G5 completeness: source line and provenance now name the recitation, exercises and midterm used; baselines keep the original labels.
-  if(t.source.includes('תרגול 4'))t.source='מקורות: General Chemistry 2.pdf, עמ׳ 53-60; שאלות לדוגמא 6 ו-9 | סיכום ושאלות לימוד נגזרו מהחומר; הפתרונות חושבו מחדש, לא מפתח רשמי.';
-  if(t.provenance?.sourceReferences?.includes('תרגול 4'))t.provenance.sourceReferences='General Chemistry 2.pdf, עמ׳ 53-60; שאלות לדוגמא 6 ו-9';
+ if(t.id==='G5'){ // G5 completeness: restore every explicitly listed rewrite to the exact pinned main (5f394f0) value; see tests/g5-narrowness.test.js.
+  const m=JSON.parse(_rf(new URL('./g5-rewrites.json',import.meta.url)));
+  const _si=o=>typeof o==='string'?o.replace(/[\u2066\u2069]/g,''):Array.isArray(o)?o.map(_si):(o&&typeof o==='object')?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,_si(v)])):o;
+  t.content=_si(t.content);
+  const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  for(const e of m.meta)if(eq(t[e.path],e.new))t[e.path]=structuredClone(e.old);
+  const noId=o=>{const {id,...r}=o;return r};
+  for(const e of m.theory){const k=t.content.theory.findIndex(b=>eq(noId(b),noId(e.new)));if(k>=0){const hadId='id' in t.content.theory[k];t.content.theory[k]=hadId?structuredClone(e.old):noId(structuredClone(e.old))}}
+  for(const e of m.worked)if(eq(t.content.worked[e.index],e.new))t.content.worked[e.index]=structuredClone(e.old);
+  for(const e of m.quiz){const q=t.content.quiz.find(q=>q.id===e.id);if(!q)continue;for(const [f,v] of Object.entries(e.fields)){if(!eq(q[f],v.new)||(f in q)!==v.newPresent)continue;if(v.oldPresent)q[f]=structuredClone(v.old);else delete q[f]}}
   return t;
  }
  if(t.id==='G3'){ // G3: restore every explicitly listed rewrite to the exact pinned main (491a2fa) value. Nothing is deleted or restored unless it equals the listed new value; see tests/g3-narrowness.test.js.

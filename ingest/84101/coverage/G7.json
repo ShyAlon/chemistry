@@ -1,0 +1,473 @@
+{
+ "schema": 2,
+ "course": "84101",
+ "topic": "G7",
+ "authoredBy": [
+  "chat-01M8GZZB2M8XNNHRHCWAGZB0AC"
+ ],
+ "source": {
+  "sha256": "95488fe07037bff2c143078a774772df7ce84c02ce83e566ea4a57e47ebf8703",
+  "kind": "multi-file-deck",
+  "pageCount": 18,
+  "locatorScheme": "deck-page: global page k is General Chemistry 2.pdf page k+79 (pp80-97 are this topic). Per-page imageSha256 = sha256 of the 100-dpi PNG render (pdftoppm -r 100 -png) of the file's local page. source.sha256 = sha256(JSON.stringify(source.files)).",
+  "files": [
+   {
+    "file": "General Chemistry 2.pdf",
+    "sha256": "5f9d11108c34824df77c657469b833e3f1f2c155343cee811a376f6b47af7f39",
+    "pages": "80-97",
+    "firstPage": 1
+   }
+  ]
+ },
+ "semanticReview": {
+  "status": "pending"
+ },
+ "lessonAdditions": [
+  {
+   "id": "a1",
+   "targets": [
+    "theory:G7-t03",
+    "theory:G7-t04",
+    "theory:G7-t05",
+    "theory:G7-t06",
+    "theory:G7-t07",
+    "theory:G7-t09",
+    "theory:G7-t10",
+    "theory:G7-t13",
+    "worked:10",
+    "quiz:15"
+   ],
+   "rationale": "טיטרציה, יחס שקילות, חיזוי משקע, נטרול עם שני כוחות מניעים, וסטויכיומטריה של גז הם העמקה ושאלות תרגול מעבר לשקופיות."
+  }
+ ],
+ "supportingSources": [
+  {
+   "file": "תרגיל בית 3.pdf",
+   "sha256": "8fce5513fb0607b3fcd4d06b2ec55e465a9a4265dfcb1f5ae41000bce7df35c0",
+   "items": [
+    {
+     "ref": "Q6",
+     "use": "data-and-method",
+     "targets": [
+      "worked:12",
+      "quiz:13"
+     ]
+    },
+    {
+     "ref": "Q8",
+     "use": "data-and-method",
+     "targets": [
+      "worked:2",
+      "quiz:2"
+     ]
+    },
+    {
+     "ref": "Q9",
+     "use": "data-and-method",
+     "targets": [
+      "worked:13",
+      "quiz:3",
+      "quiz:14"
+     ]
+    }
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "fbf70bdaf6c976be9fd049e6f2a40da6c354ee11cb26d3ef53d4f74e59915c3f",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "שיקוע: יונים מסיסים יוצרים תרכובת בלתי מסיסה, חשיבות בניתוח ובתעשייה",
+     "targets": [
+      "theory:G7-t14",
+      "theory:G7-t15",
+      "theory:G7-t02"
+     ]
+    },
+    {
+     "id": "p01.u2",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "תמונת כוס עם משקע",
+     "targets": [
+      "theory:G7-t14"
+     ],
+     "rationale": "התמונה תוארה במילים."
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "a2bff0decfe8637f2bb667cd7007f1d1291b19f3fcd67ccba1f222991c07e68b",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "משוואה בצורת נוסחאות, צורה יונית ומשוואה יונית נטו עם יונים צופים",
+     "targets": [
+      "theory:G7-t16",
+      "theory:G7-t17",
+      "theory:G7-t18",
+      "theory:G7-t19",
+      "theory:G7-t21",
+      "theory:G7-t01",
+      "worked:1",
+      "worked:3",
+      "quiz:1"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "3c9600fc48dcceed93df999b99377ce12b8d40144ac4f1344f219742aa6935ce",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "חיזוי תגובות שיקוע לפי כללי המסיסות",
+     "targets": [
+      "theory:G7-t37",
+      "worked:7",
+      "quiz:8"
+     ]
+    },
+    {
+     "id": "p03.u2",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "שלוש מבחנות: כסף חנקתי, נתרן יודיד ותערובת עם משקע",
+     "targets": [
+      "theory:G7-t20"
+     ],
+     "rationale": "התמונה תוארה במילים."
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "imageSha256": "2d5d2d1d313ff5fb694307cb04fc83f4c78a7a6c857c60e39a2fb9a29c3215bc",
+   "units": [
+    {
+     "id": "p04.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "כללי מסיסות: מלחים מסיסים ומסיסים בדרך כלל",
+     "targets": [
+      "theory:G7-t27",
+      "theory:G7-t28",
+      "theory:G7-t29",
+      "theory:G7-t30",
+      "theory:G7-t31",
+      "theory:G7-t32",
+      "theory:G7-t11",
+      "quiz:4",
+      "quiz:8"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "imageSha256": "04161125452c001f72e23408cc86ba293be42e4488934c462718a9a9b5810787",
+   "units": [
+    {
+     "id": "p05.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "כללי מסיסות: הידרוקסידים, סולפידים, קרבונטים ופוספטים",
+     "targets": [
+      "theory:G7-t33",
+      "theory:G7-t34",
+      "theory:G7-t35",
+      "theory:G7-t36",
+      "quiz:8"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "imageSha256": "098e19ac4baba11e0b65e93f3ed7b0959b37d24c30df26f5ccba80ae134742f5",
+   "units": [
+    {
+     "id": "p06.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "טבלה 4.1: כללי מסיסות וחריגים",
+     "targets": [
+      "theory:G7-t31",
+      "theory:G7-t33",
+      "theory:G7-t35",
+      "theory:G7-t11"
+     ],
+     "rationale": "הטבלה נוסחה במילים וברשימות יונים."
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "imageSha256": "9813112d9021c0f43609b748ecc5817ad943d9e6004e6805e67ce4d8d060fb11",
+   "units": [
+    {
+     "id": "p07.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "דוגמאות: CuSO₄ עם BaCl₂ ו-Na₃PO₄ עם CaCl₂",
+     "targets": [
+      "theory:G7-t22",
+      "theory:G7-t23",
+      "theory:G7-t24",
+      "theory:G7-t25",
+      "theory:G7-t26",
+      "worked:5",
+      "worked:6",
+      "quiz:1",
+      "quiz:6",
+      "quiz:7"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "imageSha256": "08c78acf31935fdec1262338b4d94ccdbd97c7a86b50a4b98da99c7f7cf9cd51",
+   "units": [
+    {
+     "id": "p08.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מקור המילים חומצה וקלי, ארניוס 1884",
+     "targets": [
+      "theory:G7-t38"
+     ]
+    },
+    {
+     "id": "p08.u2",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "תצלום של סוואנטה ארניוס",
+     "targets": [
+      "theory:G7-t38"
+     ],
+     "rationale": "התצלום אינו נושא תוכן מדעי, ושמו מוזכר בטקסט."
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "imageSha256": "77f371c82e5b1c0973e9fe72b4b993b5e86c0d2f75c1668991e85d49ded3df64",
+   "units": [
+    {
+     "id": "p09.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "טבלת חומצות ובסיסים חזקים עם הערת H₂SO₄",
+     "targets": [
+      "theory:G7-t47",
+      "theory:G7-t48",
+      "theory:G7-t49",
+      "theory:G7-t50",
+      "theory:G7-t51",
+      "theory:G7-t12",
+      "quiz:12"
+     ]
+    },
+    {
+     "id": "p09.u2",
+     "kind": "concept",
+     "disposition": "adapted",
+     "label": "Mg(OH)₂ ברשימת הבסיסים החזקים אך בלתי מסיס",
+     "targets": [
+      "theory:G7-t52",
+      "worked:8",
+      "quiz:9"
+     ],
+     "rationale": "ההבחנה בין בסיס חזק לבסיס מסיס היא הבחנה שלנו, ולא נאמרה במצגת."
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "imageSha256": "04567b00326461f582d922af2437dac1197cc3c49a441f0f26ae3dca5f7fb4c5",
+   "units": [
+    {
+     "id": "p10.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "חומצה חזקה וחלשה: HCl וחומצה אצטית",
+     "targets": [
+      "theory:G7-t39",
+      "theory:G7-t40",
+      "theory:G7-t41",
+      "worked:1"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 11,
+   "imageSha256": "4544269c30f4a5a4acb4a961b7b1b95dc049dbe9e182efecfb583420dcf3a5cb",
+   "units": [
+    {
+     "id": "p11.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "בסיס חזק וחלש: NaOH ואמוניה, ברנסטד ולורי",
+     "targets": [
+      "theory:G7-t42",
+      "theory:G7-t43",
+      "theory:G7-t44"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 12,
+   "imageSha256": "6a70bf87e752a4e679516d187a56a6943a64722de656a269ecb904c93a98f339",
+   "units": [
+    {
+     "id": "p12.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "טבלת חומצות ובסיסים חזקים ונייר לקמוס",
+     "targets": [
+      "theory:G7-t51",
+      "theory:G7-t56"
+     ],
+     "rationale": "הטבלה תוארה כרשימות, והנייר כאינדיקטור."
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "imageSha256": "440eb9cf8632fb57e13f094759de3fd1db59ec627cace01edc4a1fb1dfbb929f",
+   "units": [
+    {
+     "id": "p13.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "זיהוי חומצה ובסיס, Na₂CO₃ כבסיס",
+     "targets": [
+      "theory:G7-t45",
+      "theory:G7-t46"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 14,
+   "imageSha256": "97c6b385def42f7007b5d6dc872ba8b53d6abf834bcd08831f02cb7ddea58730",
+   "units": [
+    {
+     "id": "p14.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מים טהורים וריכוזי H⁺ ו-OH⁻, תמיסה חומצית ובסיסית",
+     "targets": [
+      "theory:G7-t53",
+      "theory:G7-t54",
+      "theory:G7-t55",
+      "theory:G7-t56",
+      "quiz:11"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 15,
+   "imageSha256": "f750550d9e8480b002621e2710493864c8ac76a022d982c692a7cfdc7d5437dc",
+   "units": [
+    {
+     "id": "p15.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "נטרול: חומצה ובסיס יוצרים מלח ומים",
+     "targets": [
+      "theory:G7-t57",
+      "theory:G7-t58",
+      "theory:G7-t59",
+      "theory:G7-t60",
+      "worked:4",
+      "quiz:5"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 16,
+   "imageSha256": "37346e121138221bdf8de2966f7237c97f6ed52bc7023862349df49256ec2f36",
+   "units": [
+    {
+     "id": "p16.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "חלב מגנזיה עם חומצה חזקה וחלשה, והשאלה על המוצק",
+     "targets": [
+      "theory:G7-t61",
+      "theory:G7-t62",
+      "theory:G7-t63",
+      "theory:G7-t64",
+      "theory:G7-t65",
+      "worked:8",
+      "quiz:9"
+     ],
+     "rationale": "התשובה לשאלה במצגת היא שלנו."
+    }
+   ]
+  },
+  {
+   "page": 17,
+   "imageSha256": "4150964b0d43447d3b5b37d1353b474f2305e723580aa83b663c8101286de1a9",
+   "units": [
+    {
+     "id": "p17.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "אבן גיר ושיש: CaCO₃ עם חומצה, H₂CO₃ ו-CO₂",
+     "targets": [
+      "theory:G7-t66",
+      "theory:G7-t67",
+      "theory:G7-t68",
+      "theory:G7-t69",
+      "theory:G7-t70",
+      "theory:G7-t71",
+      "theory:G7-t08",
+      "worked:9",
+      "worked:11",
+      "quiz:10"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 18,
+   "imageSha256": "47386aea4d7ca3dae6a8528dd7350fbf5c32213fa2baf67a9eb6df0de2b4c340",
+   "units": [
+    {
+     "id": "p18.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "טבלת יונים שיוצרים גז: סולפיט, קרבונט, סולפיד ואמוניום",
+     "targets": [
+      "theory:G7-t72",
+      "theory:G7-t73",
+      "theory:G7-t74",
+      "theory:G7-t75",
+      "theory:G7-t76",
+      "theory:G7-t77",
+      "theory:G7-t78",
+      "quiz:10"
+     ]
+    }
+   ]
+  }
+ ]
+}

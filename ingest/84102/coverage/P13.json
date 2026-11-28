@@ -3,10 +3,10 @@
   "course": "84102",
   "topic": "P13",
   "source": {
-    "sha256": "cc0c3aaae1306e978818d77170f9304e2dc8184ff3336b53a153fdfee9f41481",
+    "sha256": "14141de40b8791f55111e5feab1b25feeb161dddadb4d640650850d5a5692479",
     "kind": "multi-file-deck",
-    "pageCount": 12,
-    "locatorScheme": "deck-page: global pages 1-9 are lesson 9 slides 30-38 and 10-12 are lesson 10 slides 5-7. Lesson 10 slide 4 (electronegativity table) belongs to P11 and slides 8-78 are bonding, outside this topic. Per-page imageSha256 = sha256 of the 100-dpi PNG render (pdftoppm -r 100 -png) of the file's local page. source.sha256 = sha256(JSON.stringify(source.files)).",
+    "pageCount": 13,
+    "locatorScheme": "deck-page: global pages 1-9 are lesson 9 slides 30-38 and 10-13 are lesson 10 slides 4-7. Lesson 10 slides 8-78 are bonding, outside this topic. Per-page imageSha256 = sha256 of the 100-dpi PNG render (pdftoppm -r 100 -png) of the file's local page. source.sha256 = sha256(JSON.stringify(source.files)).",
     "files": [
       {
         "file": "Inorganic Chemistry lesson 9.pdf",
@@ -17,7 +17,7 @@
       {
         "file": "Inorganic Chemistry lesson 10.pdf",
         "sha256": "2f907c67d6ddf3e00927bb3797b46bf83c7a9c64f24a579c12c81bf16b950ff3",
-        "pages": "5-7",
+        "pages": "4-7",
         "firstPage": 10
       }
     ]
@@ -35,10 +35,15 @@
       "units": [
         {
           "id": "p01.u1",
-          "kind": "title",
-          "disposition": "admin",
-          "label": "שער הנושא: גודל אטומים ויונים",
-          "rationale": "שקופית כותרת בלבד."
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "שאלת הפתיחה: האם יש רדיוס לאטום",
+          "targets": [
+            "theory:P13-t01",
+            "theory:P13-t02",
+            "theory:P13-t03"
+          ],
+          "rationale": "השקופית שואלת את השאלה; התשובה נבנתה מההסבר הקוונטי ומהגדרות הרדיוס."
         }
       ]
     },
@@ -192,6 +197,17 @@
           "targets": [
             "theory:P13-t25"
           ]
+        },
+        {
+          "id": "p07.u3",
+          "kind": "claim",
+          "disposition": "adapted",
+          "label": "חיצי מגמה לאורך שורה ברדיוסים יוניים",
+          "targets": [
+            "theory:P13-t53",
+            "theory:P13-t54"
+          ],
+          "rationale": "המגמה נוסחה לפי ערכי הטבלה בלבד, בנפרד לקטיונים ולאניונים."
         }
       ]
     },
@@ -237,10 +253,41 @@
     },
     {
       "page": 10,
-      "imageSha256": "c05426272a654896fb0aaf0121025fd3af45e1fd4130bb3e222a1f81eefd8335",
+      "imageSha256": "6afed8fd0e04f26fe5f1cde67a6b48b64d58f6f60cd71cadedcd746255672853",
       "units": [
         {
           "id": "p10.u1",
+          "kind": "table",
+          "disposition": "covered",
+          "label": "טבלת אלקטרושליליות",
+          "targets": [
+            "theory:P13-t45",
+            "theory:P13-t46",
+            "theory:P13-t47",
+            "theory:P13-t48",
+            "theory:P13-t49",
+            "theory:P13-t50",
+            "theory:P13-t51",
+            "theory:P13-t52"
+          ]
+        },
+        {
+          "id": "p10.u2",
+          "kind": "equation",
+          "disposition": "covered",
+          "label": "הקשר בין אלקטרושליליות ל־IE ול־EA",
+          "targets": [
+            "theory:P13-t46"
+          ]
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "imageSha256": "c05426272a654896fb0aaf0121025fd3af45e1fd4130bb3e222a1f81eefd8335",
+      "units": [
+        {
+          "id": "p11.u1",
           "kind": "table",
           "disposition": "covered",
           "label": "חזרה: רדיוס אטומי ומגמות",
@@ -258,11 +305,11 @@
       ]
     },
     {
-      "page": 11,
+      "page": 12,
       "imageSha256": "093d9b7b754387550292972d49fb19b054fc7ee95967f4367b60e907b03c83d8",
       "units": [
         {
-          "id": "p11.u1",
+          "id": "p12.u1",
           "kind": "table",
           "disposition": "covered",
           "label": "חזרה: רדיוסים יוניים",
@@ -275,15 +322,25 @@
             "theory:P13-t31",
             "theory:P13-t32"
           ]
+        },
+        {
+          "id": "p12.u2",
+          "kind": "claim",
+          "disposition": "adapted",
+          "label": "חיצי מגמה לאורך שורה ברדיוסים יוניים",
+          "targets": [
+            "theory:P13-t54"
+          ],
+          "rationale": "המגמה נוסחה לפי ערכי הטבלה בלבד."
         }
       ]
     },
     {
-      "page": 12,
+      "page": 13,
       "imageSha256": "484848264a9395a35d960b9901ddd64abefb6878eb07ef30c86f8c63876c3f59",
       "units": [
         {
-          "id": "p12.u1",
+          "id": "p13.u1",
           "kind": "table",
           "disposition": "covered",
           "label": "חזרה: סיכום תכונות היסודות",
@@ -307,14 +364,13 @@
     {
       "id": "a2",
       "targets": [
-        "theory:P13-t02",
         "theory:P13-t20",
         "theory:P13-t24",
         "theory:P13-t33",
         "theory:P13-t43",
         "theory:P13-t44"
       ],
-      "rationale": "הסבר קוונטי, מלכודת, מטען קטיון, איור מקורי וקישור ל־P9 וזיקה; נוסף להוראה."
+      "rationale": "מלכודת, מטען קטיון, איור מקורי וקישור ל־P9 וזיקה; נוסף להוראה."
     }
   ]
 }

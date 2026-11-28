@@ -5262,7 +5262,7 @@
     }
    ],
    "allowedSymbols": [],
-   "note": "Verbal rule in words; no algebraic quantity. Added with P13 (radii); not yet independently reviewed."
+   "note": "Verbal rule in words; no algebraic quantity. Added with P13 (radii)."
   },
   "84102/P13/סדרה איזואלקטרונית": {
    "expression": "באותו מספר אלקטרונים: Z גדל ⇒ הרדיוס קטן",
@@ -5275,7 +5275,7 @@
     }
    ],
    "allowedSymbols": [],
-   "note": "Verbal rule in words; no algebraic quantity. Added with P13 (radii); not yet independently reviewed."
+   "note": "Verbal rule in words; no algebraic quantity. Added with P13 (radii)."
   }
  },
  "legacyUnreviewed": {

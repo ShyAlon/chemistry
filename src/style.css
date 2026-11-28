@@ -33,7 +33,7 @@
 .scientific-definition{margin:1.2em 0}.scientific-definition p{margin-bottom:.7em}
 .math-definitions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 1.2em}.math-definitions>div{display:flex;align-items:center;justify-content:center;gap:18px;background:#152131;border:1px solid #243044;border-radius:6px;padding:10px 12px}.math-definitions dt,.math-definitions dd{margin:0;font-size:18px}.math-definitions dd{color:#9ce5ee}.math-definitions dt::after{content:':';margin-inline-start:5px}
 .display-math{direction:ltr;unicode-bidi:isolate;width:fit-content;max-width:100%;overflow-x:auto;overflow-wrap:normal;white-space:nowrap;background:#152131;border-inline-start:2px solid var(--accent);border-radius:12px;padding:16px 20px;margin-block:1.2em;margin-inline:auto;font-size:20px;line-height:1.9;text-align:left}.display-math>div{min-width:max-content}
-@media(max-width:600px){.math-definitions{grid-template-columns:repeat(2,minmax(0,1fr))}.display-math{font-size:18px;padding:12px 14px}}
+@media(max-width:600px){.math-definitions{grid-template-columns:repeat(2,minmax(0,1fr))}.math-definitions{gap:8px}.math-definitions>div{gap:8px;padding:10px 6px}.math-definitions dt,.math-definitions dd{white-space:nowrap;font-size:17px}.display-math{font-size:18px;padding:12px 14px}}
 
 /* References */
 .ref-page{--c-alkali:#8a3d4f;--c-alkaline:#8a5a2f;--c-transition:#2f5f8a;--c-post:#3d6f6a;--c-metalloid:#5f6f35;--c-nonmetal:#2f7a55;--c-halogen:#6a4a8a;--c-noble:#7a3f7a;--c-lanthanide:#355f9a;--c-actinide:#4a4f9a;--b-s:#e0707f;--b-p:#4fc9a0;--b-d:#5aa0e6;--b-f:#b48be0}

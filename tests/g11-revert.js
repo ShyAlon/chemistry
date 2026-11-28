@@ -9,18 +9,16 @@ export function revertG11(t){
   if(t.provenance?.sourceReferences?.includes('תרגול 3, עמ׳ 15-21'))t.provenance.sourceReferences='General Chemistry 2.pdf, עמ׳ 37-52; בוחן אמצע שאלה 2';
   return t;
  }
- if(t.id==='G3'){ // G3 recitation 3 additions: source line and provenance now name recitation 3 pp.4-14; baselines keep the original labels.
-  t.source=t.source.replace('; תרגול 3, עמ׳ 4-14 |',' |');
-  if(t.provenance?.sourceReferences)t.provenance.sourceReferences=t.provenance.sourceReferences.replace('; תרגול 3, עמ׳ 4-14','');
-  // Display-only wording repairs of the original G3 blocks (bidi-safe rewording): baselines keep the original text, matched by the repaired text.
-  const f3=JSON.parse(_rf(new URL('./g3-display-fixtures.json',import.meta.url)));
-  for(const p of f3.theory){const b=t.content.theory.find(b=>b.text===p.new);if(b)b.text=p.old}
-  for(const p of f3.worked){const w=t.content.worked[p.i];if(w&&w.content[p.j]===p.new)w.content[p.j]=p.old}
-  for(const p of f3.quiz){const q=t.content.quiz.find(q=>q.id===p.id);if(q&&q.prompt===p.new)q.prompt=p.old}
-  for(const q of t.content.quiz){if(q.id<=5)delete q.answerLines;if(q.id===5)delete q.answerNote}
-  // Display-only bidi isolates (U+2066/U+2069) around number+unit runs are not part of the baseline text.
+ if(t.id==='G3'){ // G3: restore every explicitly listed rewrite to the exact pinned main (491a2fa) value. Nothing is deleted or restored unless it equals the listed new value; see tests/g3-narrowness.test.js.
+  const m=JSON.parse(_rf(new URL('./g3-rewrites.json',import.meta.url)));
   const _si=o=>typeof o==='string'?o.replace(/[\u2066\u2069]/g,''):Array.isArray(o)?o.map(_si):(o&&typeof o==='object')?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,_si(v)])):o;
   t.content=_si(t.content);
+  const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  for(const e of m.meta)if(eq(t[e.path],e.new))t[e.path]=structuredClone(e.old);
+  const noId=o=>{const {id,...r}=o;return r};
+  for(const e of m.theory){const k=t.content.theory.findIndex(b=>eq(noId(b),noId(e.new)));if(k>=0){const hadId='id' in t.content.theory[k];t.content.theory[k]=hadId?structuredClone(e.old):noId(structuredClone(e.old))}}
+  for(const e of m.worked)if(eq(t.content.worked[e.index],e.new))t.content.worked[e.index]=structuredClone(e.old);
+  for(const e of m.quiz){const q=t.content.quiz.find(q=>q.id===e.id);if(!q)continue;for(const [f,v] of Object.entries(e.fields)){if(!eq(q[f],v.new)||(f in q)!==v.newPresent)continue;if(v.oldPresent)q[f]=structuredClone(v.old);else delete q[f]}}
   return t;
  }
  if(t.id==='G12'){ // G12 theory t03/t12/t16 inline math scrambled under RTL; display repaired in the G12 audit (reviewed). Baselines keep the pre-repair text, matched by text.

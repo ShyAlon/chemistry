@@ -190,7 +190,7 @@
    },
    {
     "style": "Normal",
-    "text": "המסה המולרית תלויה בישות שסופרים. מול אטומי גופרית (S) שוקל ⁦32.066 g⁩. מול מולקולות S₈ שוקל פי שמונה, כי בכל מולקולה שמונה אטומים, כמו בשורה הראשונה. כך גם P₄, פוספור לבן, כמו בשורה השנייה. תמיד כתבו את הנוסחה המולקולרית לפני שמחשבים את המסה המולרית.",
+    "text": "המסה המולרית תלויה בישות שסופרים. מול אטומי גופרית (S) שוקל ⁦32.066 g⁩. מול מולקולות S₈ שוקל פי שמונה, כי בכל מולקולה שמונה אטומים, כמו בשורה הראשונה. כך גם P₄, פוספור לבן, כמו בשורה האחרונה. תמיד כתבו את הנוסחה המולקולרית לפני שמחשבים את המסה המולרית.",
     "batch5": true,
     "id": "G3-t17"
    },
@@ -269,33 +269,387 @@
    },
    {
     "style": "Normal",
-    "text": "שמות תרכובות יוניות בינאריות: שם הקטיון, שהוא שם המתכת ללא שינוי, ואחריו שם האניון עם הסיומת ide. למשל NaCl נקרא sodium chloride, MgI₂ נקרא magnesium iodide, Al₂O₃ נקרא aluminum oxide ו-Na₂S נקרא sodium sulfide. אניונים פשוטים נגזרים משם היסוד: F⁻ הוא fluoride, Cl⁻ הוא chloride, Br⁻ הוא bromide, I⁻ הוא iodide, O²⁻ הוא oxide, S²⁻ הוא sulfide, N³⁻ הוא nitride ו-H⁻ הוא hydride. מטען היון נקבע לפי הקבוצה: קבוצה 1 נותנת פלוס אחד, קבוצה 2 פלוס שניים, קבוצה 17 מינוס אחד, קבוצה 16 מינוס שניים וקבוצה 15 מינוס שלושה.",
+    "text": "שמות תרכובות יוניות בינאריות: שם הקטיון, שהוא שם המתכת ללא שינוי, ואחריו שם האניון עם הסיומת ide. דוגמאות לשמות של תרכובות ושמות האניונים הפשוטים מופיעות בשורות שאחרי הפסקה. אניונים פשוטים נגזרים משם היסוד. מטען היון נקבע לפי הקבוצה: קבוצה 1 נותנת פלוס אחד, קבוצה 2 פלוס שניים, קבוצה 17 מינוס אחד, קבוצה 16 מינוס שניים וקבוצה 15 מינוס שלושה.",
     "batch5": true,
     "id": "G3-t22"
    },
    {
     "style": "Normal",
-    "text": "מתכות מעבר ועוד מתכות עם כמה מטענים מציינות את המטען בספרה רומית. Fe²⁺ הוא iron(II), Fe³⁺ הוא iron(III), Cu⁺ הוא copper(I), Cu²⁺ הוא copper(II), Sn²⁺ הוא tin(II), Pb²⁺ הוא lead(II), Cr³⁺ הוא chromium(III), Co²⁺ הוא cobalt(II) ו-Hg₂²⁺ הוא mercury(I). FeCl₃ נקרא iron(III) chloride, כי שלושה יוני Cl⁻ מאזנים מטען של פלוס שלוש.",
+    "text": "NaCl = sodium chloride",
+    "batch5": true,
+    "id": "G3-t47"
+   },
+   {
+    "style": "Normal",
+    "text": "MgI₂ = magnesium iodide",
+    "batch5": true,
+    "id": "G3-t48"
+   },
+   {
+    "style": "Normal",
+    "text": "Al₂O₃ = aluminum oxide",
+    "batch5": true,
+    "id": "G3-t49"
+   },
+   {
+    "style": "Normal",
+    "text": "Na₂S = sodium sulfide",
+    "batch5": true,
+    "id": "G3-t50"
+   },
+   {
+    "style": "Normal",
+    "text": "F⁻ = fluoride",
+    "batch5": true,
+    "id": "G3-t51"
+   },
+   {
+    "style": "Normal",
+    "text": "Cl⁻ = chloride",
+    "batch5": true,
+    "id": "G3-t52"
+   },
+   {
+    "style": "Normal",
+    "text": "Br⁻ = bromide",
+    "batch5": true,
+    "id": "G3-t53"
+   },
+   {
+    "style": "Normal",
+    "text": "I⁻ = iodide",
+    "batch5": true,
+    "id": "G3-t54"
+   },
+   {
+    "style": "Normal",
+    "text": "O²⁻ = oxide",
+    "batch5": true,
+    "id": "G3-t55"
+   },
+   {
+    "style": "Normal",
+    "text": "S²⁻ = sulfide",
+    "batch5": true,
+    "id": "G3-t56"
+   },
+   {
+    "style": "Normal",
+    "text": "N³⁻ = nitride",
+    "batch5": true,
+    "id": "G3-t57"
+   },
+   {
+    "style": "Normal",
+    "text": "H⁻ = hydride",
+    "batch5": true,
+    "id": "G3-t58"
+   },
+   {
+    "style": "Normal",
+    "text": "מתכות מעבר ועוד מתכות עם כמה מטענים מציינות את המטען בספרה רומית. שמות הקטיונים ושם התרכובת FeCl₃ מופיעים בשורות שאחרי הפסקה. בתרכובת FeCl₃ שלושה יוני כלור מאזנים מטען של פלוס שלוש, ולכן המטען של הברזל הוא פלוס שלוש.",
     "batch5": true,
     "id": "G3-t23"
    },
    {
     "style": "Normal",
-    "text": "תרכובות בינאריות של שני אל-מתכות: כותבים תחילה את היסוד בעל דרגת החמצון החיובית, ומשתמשים בקידומות מספר. הקידומת mono פירושה 1, di פירושה 2, tri פירושה 3, tetra פירושה 4, penta פירושה 5, hexa פירושה 6, hepta פירושה 7 ו-octa פירושה 8. למשל CO נקרא carbon monoxide, CO₂ נקרא carbon dioxide, N₂O נקרא dinitrogen monoxide, N₂O₄ נקרא dinitrogen tetroxide, PCl₅ נקרא phosphorus pentachloride ו-SF₆ נקרא sulfur hexafluoride. ליסוד הראשון אין קידומת mono, ואות התנועה האחרונה של הקידומת נושרת לפני o או a, כמו ב-tetroxide.",
+    "text": "Fe²⁺ = iron(II)",
+    "batch5": true,
+    "id": "G3-t59"
+   },
+   {
+    "style": "Normal",
+    "text": "Fe³⁺ = iron(III)",
+    "batch5": true,
+    "id": "G3-t60"
+   },
+   {
+    "style": "Normal",
+    "text": "Cu⁺ = copper(I)",
+    "batch5": true,
+    "id": "G3-t61"
+   },
+   {
+    "style": "Normal",
+    "text": "Cu²⁺ = copper(II)",
+    "batch5": true,
+    "id": "G3-t62"
+   },
+   {
+    "style": "Normal",
+    "text": "Sn²⁺ = tin(II)",
+    "batch5": true,
+    "id": "G3-t63"
+   },
+   {
+    "style": "Normal",
+    "text": "Pb²⁺ = lead(II)",
+    "batch5": true,
+    "id": "G3-t64"
+   },
+   {
+    "style": "Normal",
+    "text": "Cr³⁺ = chromium(III)",
+    "batch5": true,
+    "id": "G3-t65"
+   },
+   {
+    "style": "Normal",
+    "text": "Co²⁺ = cobalt(II)",
+    "batch5": true,
+    "id": "G3-t66"
+   },
+   {
+    "style": "Normal",
+    "text": "Hg₂²⁺ = mercury(I)",
+    "batch5": true,
+    "id": "G3-t67"
+   },
+   {
+    "style": "Normal",
+    "text": "FeCl₃ = iron(III) chloride",
+    "batch5": true,
+    "id": "G3-t68"
+   },
+   {
+    "style": "Normal",
+    "text": "תרכובות בינאריות של שני אל-מתכות: כותבים תחילה את היסוד בעל דרגת החמצון החיובית, ומשתמשים בקידומות מספר. הקידומות ודוגמאות לשמות מופיעות בשורות שאחרי הפסקה. ליסוד הראשון אין קידומת של אחד. אות התנועה האחרונה של הקידומת נושרת לפני חמצן, ולכן כותבים tetroxide ולא tetraoxide, כפי שרואים בדוגמה האחרונה.",
     "batch5": true,
     "id": "G3-t24"
    },
    {
     "style": "Normal",
-    "text": "חומצות בינאריות במים מקבלות שם ייחודי. HCl נקראת hydrochloric acid, HBr נקראת hydrobromic acid, HI נקראת hydroiodic acid, HF נקראת hydrofluoric acid ו-H₂S נקראת hydrosulfuric acid. כשהתרכובת בגז או בנוזל נקייה, HCl נקראת hydrogen chloride, וכן הלאה.",
+    "text": "mono = 1",
+    "batch5": true,
+    "id": "G3-t69"
+   },
+   {
+    "style": "Normal",
+    "text": "di = 2",
+    "batch5": true,
+    "id": "G3-t70"
+   },
+   {
+    "style": "Normal",
+    "text": "tri = 3",
+    "batch5": true,
+    "id": "G3-t71"
+   },
+   {
+    "style": "Normal",
+    "text": "tetra = 4",
+    "batch5": true,
+    "id": "G3-t72"
+   },
+   {
+    "style": "Normal",
+    "text": "penta = 5",
+    "batch5": true,
+    "id": "G3-t73"
+   },
+   {
+    "style": "Normal",
+    "text": "hexa = 6",
+    "batch5": true,
+    "id": "G3-t74"
+   },
+   {
+    "style": "Normal",
+    "text": "hepta = 7",
+    "batch5": true,
+    "id": "G3-t75"
+   },
+   {
+    "style": "Normal",
+    "text": "octa = 8",
+    "batch5": true,
+    "id": "G3-t76"
+   },
+   {
+    "style": "Normal",
+    "text": "CO = carbon monoxide",
+    "batch5": true,
+    "id": "G3-t77"
+   },
+   {
+    "style": "Normal",
+    "text": "CO₂ = carbon dioxide",
+    "batch5": true,
+    "id": "G3-t78"
+   },
+   {
+    "style": "Normal",
+    "text": "N₂O = dinitrogen monoxide",
+    "batch5": true,
+    "id": "G3-t79"
+   },
+   {
+    "style": "Normal",
+    "text": "N₂O₄ = dinitrogen tetroxide",
+    "batch5": true,
+    "id": "G3-t80"
+   },
+   {
+    "style": "Normal",
+    "text": "PCl₅ = phosphorus pentachloride",
+    "batch5": true,
+    "id": "G3-t81"
+   },
+   {
+    "style": "Normal",
+    "text": "SF₆ = sulfur hexafluoride",
+    "batch5": true,
+    "id": "G3-t82"
+   },
+   {
+    "style": "Normal",
+    "text": "חומצות בינאריות במים מקבלות שם ייחודי, והשמות מופיעים בשורות שאחרי הפסקה. כשהתרכובת בגז או בנוזל נקייה, היא מקבלת שם רגיל של תרכובת בינארית, כמו בשורה השנייה.",
     "batch5": true,
     "id": "G3-t25"
    },
    {
     "style": "Normal",
-    "text": "יונים רב-אטומיים: NH₄⁺ הוא ammonium, C₂H₃O₂⁻ הוא acetate, CO₃²⁻ הוא carbonate, HCO₃⁻ הוא hydrogen carbonate, PO₄³⁻ הוא phosphate, HPO₄²⁻ הוא hydrogen phosphate, NO₃⁻ הוא nitrate, NO₂⁻ הוא nitrite, SO₄²⁻ הוא sulfate, SO₃²⁻ הוא sulfite ו-OH⁻ הוא hydroxide. בסדרת החמצנים של אל-מתכת, עלייה במספר אטומי ה-O ובדרגת החמצון נותנת את הסדר hypochlorite, chlorite, chlorate, perchlorate. כלומר ClO⁻ הוא hypochlorite, ClO₂⁻ הוא chlorite, ClO₃⁻ הוא chlorate ו-ClO₄⁻ הוא perchlorate. במלח שמים סוגריים סביב יון רב-אטומי כשצריך יותר מאחד, כמו ב-Mg(NO₃)₂ וב-(NH₄)₂SO₄.",
+    "text": "HCl = hydrochloric acid",
+    "batch5": true,
+    "id": "G3-t83"
+   },
+   {
+    "style": "Normal",
+    "text": "HBr = hydrobromic acid",
+    "batch5": true,
+    "id": "G3-t84"
+   },
+   {
+    "style": "Normal",
+    "text": "HI = hydroiodic acid",
+    "batch5": true,
+    "id": "G3-t85"
+   },
+   {
+    "style": "Normal",
+    "text": "HF = hydrofluoric acid",
+    "batch5": true,
+    "id": "G3-t86"
+   },
+   {
+    "style": "Normal",
+    "text": "H₂S = hydrosulfuric acid",
+    "batch5": true,
+    "id": "G3-t87"
+   },
+   {
+    "style": "Normal",
+    "text": "HCl = hydrogen chloride",
+    "batch5": true,
+    "id": "G3-t88"
+   },
+   {
+    "style": "Normal",
+    "text": "יונים רב-אטומיים נפוצים והשמות שלהם מופיעים בשורות שאחרי הפסקה. בסדרת החמצנים של אל-מתכת, עלייה במספר אטומי החמצן ובדרגת החמצון נותנת את הסדר של יוני הכלור שבשורות האחרונות, מהקטן לגדול. במלח שמים סוגריים סביב יון רב-אטומי כשצריך יותר מאחד, כמו בשתי השורות האחרונות.",
     "batch5": true,
     "id": "G3-t26"
+   },
+   {
+    "style": "Normal",
+    "text": "NH₄⁺ = ammonium",
+    "batch5": true,
+    "id": "G3-t89"
+   },
+   {
+    "style": "Normal",
+    "text": "C₂H₃O₂⁻ = acetate",
+    "batch5": true,
+    "id": "G3-t90"
+   },
+   {
+    "style": "Normal",
+    "text": "CO₃²⁻ = carbonate",
+    "batch5": true,
+    "id": "G3-t91"
+   },
+   {
+    "style": "Normal",
+    "text": "HCO₃⁻ = hydrogen carbonate",
+    "batch5": true,
+    "id": "G3-t92"
+   },
+   {
+    "style": "Normal",
+    "text": "PO₄³⁻ = phosphate",
+    "batch5": true,
+    "id": "G3-t93"
+   },
+   {
+    "style": "Normal",
+    "text": "HPO₄²⁻ = hydrogen phosphate",
+    "batch5": true,
+    "id": "G3-t94"
+   },
+   {
+    "style": "Normal",
+    "text": "NO₃⁻ = nitrate",
+    "batch5": true,
+    "id": "G3-t95"
+   },
+   {
+    "style": "Normal",
+    "text": "NO₂⁻ = nitrite",
+    "batch5": true,
+    "id": "G3-t96"
+   },
+   {
+    "style": "Normal",
+    "text": "SO₄²⁻ = sulfate",
+    "batch5": true,
+    "id": "G3-t97"
+   },
+   {
+    "style": "Normal",
+    "text": "SO₃²⁻ = sulfite",
+    "batch5": true,
+    "id": "G3-t98"
+   },
+   {
+    "style": "Normal",
+    "text": "OH⁻ = hydroxide",
+    "batch5": true,
+    "id": "G3-t99"
+   },
+   {
+    "style": "Normal",
+    "text": "ClO⁻ = hypochlorite",
+    "batch5": true,
+    "id": "G3-t100"
+   },
+   {
+    "style": "Normal",
+    "text": "ClO₂⁻ = chlorite",
+    "batch5": true,
+    "id": "G3-t101"
+   },
+   {
+    "style": "Normal",
+    "text": "ClO₃⁻ = chlorate",
+    "batch5": true,
+    "id": "G3-t102"
+   },
+   {
+    "style": "Normal",
+    "text": "ClO₄⁻ = perchlorate",
+    "batch5": true,
+    "id": "G3-t103"
+   },
+   {
+    "style": "Normal",
+    "text": "Mg(NO₃)₂",
+    "batch5": true,
+    "id": "G3-t104"
+   },
+   {
+    "style": "Normal",
+    "text": "(NH₄)₂SO₄",
+    "batch5": true,
+    "id": "G3-t105"
    },
    {
     "style": "Heading",
@@ -341,7 +695,7 @@
     "style": "Normal",
     "text": "M = (23.985×78.99 + 24.986×10.00 + 25.983×11.01)/100 = 24.31 u",
     "batch5": true,
-    "id": "G3-t47"
+    "id": "G3-t106"
    },
    {
     "style": "Normal",
@@ -353,19 +707,19 @@
     "style": "Normal",
     "text": "x·m₁ + (1−x)·m₂ = M",
     "batch5": true,
-    "id": "G3-t48"
+    "id": "G3-t107"
    },
    {
     "style": "Normal",
     "text": "x = (m₂ − M)/(m₂ − m₁)",
     "batch5": true,
-    "id": "G3-t49"
+    "id": "G3-t108"
    },
    {
     "style": "Normal",
     "text": "עם שלושה איזוטופים ושכיחות אחת ידועה צריך משוואה נוספת: סכום השכיחויות הוא 1. ואם נדרשת שכיחות באטומים, מכפילים את מספר האטומים הכולל בשכיחות השברית.",
     "batch5": true,
-    "id": "G3-t50"
+    "id": "G3-t109"
    },
    {
     "text": "השלמות מההרצאה",

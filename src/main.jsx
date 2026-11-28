@@ -29,6 +29,7 @@ import {resolveConstants} from './constants.js';
 import {wavelengthColor,numericCorrect,parseNumber,configuration,parseRoute} from './logic.js';
 import './style.css';
 import './equation-wrap.css';
+import './radii-lists.css';
 import {orbitalFor} from './orbitals.js';
 import {Figure as Gc1Figure,schematicFigures} from './figures-gc1.jsx';
 import {radiiFigures} from './figures-radii.jsx';

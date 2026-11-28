@@ -1,0 +1,581 @@
+{
+ "schema": 2,
+ "course": "84101",
+ "topic": "G8",
+ "authoredBy": [
+  "chat-01M8GZZB2M8XNNHRHCWAGZB0AC"
+ ],
+ "source": {
+  "sha256": "e35ac1e0306f9f970f5eb58e9b70c7d381631b43e7528f3889162a65effa3522",
+  "kind": "multi-file-deck",
+  "pageCount": 28,
+  "locatorScheme": "deck-page: local page 1-4 are General Chemistry 2.pdf pages 24-27, local pages 5-28 are pages 98-121 (page k+93). Per-page imageSha256 = sha256 of the 100-dpi PNG render (pdftoppm -r 100 -png) of the file's page. source.sha256 = sha256(JSON.stringify(source.files)).",
+  "files": [
+   {
+    "file": "General Chemistry 2.pdf",
+    "sha256": "5f9d11108c34824df77c657469b833e3f1f2c155343cee811a376f6b47af7f39",
+    "pages": "24-27",
+    "firstPage": 1
+   },
+   {
+    "file": "General Chemistry 2.pdf",
+    "sha256": "5f9d11108c34824df77c657469b833e3f1f2c155343cee811a376f6b47af7f39",
+    "pages": "98-121",
+    "firstPage": 5
+   }
+  ]
+ },
+ "semanticReview": {
+  "status": "pending"
+ },
+ "supportingSources": [
+  {
+   "file": "שאלות לדוגמא כימיה כללית תשפז.pdf",
+   "sha256": "d1fb53fa1569f32d12dfce8da10641929ac7bd4929e185631d277e628fe9d357",
+   "items": [
+    {
+     "ref": "Q4",
+     "use": "data-and-method",
+     "targets": [
+      "worked:13",
+      "quiz:14",
+      "quiz:16"
+     ]
+    },
+    {
+     "ref": "Q8",
+     "use": "data-and-method",
+     "targets": [
+      "worked:14",
+      "quiz:5",
+      "quiz:17"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "בוחן אמצע כימיה כללית תשפז.pdf",
+   "sha256": "f807caa1a2f6bc950bcf1afa74cfa35479e906679ef445778bb5d8714884ec1b",
+   "items": [
+    {
+     "ref": "Q3",
+     "use": "data-and-method",
+     "targets": [
+      "worked:2",
+      "quiz:3",
+      "quiz:4"
+     ]
+    }
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "cead3fb0d59e5c157dc1a47c62c5b6e7db70648c3eefcbf64d5d1fcab3cf548d",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מתכות ואל־מתכות, מחזרים ומחמצנים ודרגת חמצון",
+     "targets": [
+      "theory:G8-t26",
+      "theory:G8-t01"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "0bfcfbe9b19b54207311baf4a582c53e0d6980445798a98a53056feadca96920",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "שבעת כללי דרגות החמצון",
+     "targets": [
+      "theory:G8-t27",
+      "theory:G8-t28",
+      "theory:G8-t29",
+      "theory:G8-t30",
+      "theory:G8-t31",
+      "theory:G8-t02",
+      "theory:G8-t10"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "ea304db2c28060f7e0c21708e5cb74d05fbb0ad3c90d25ea97aea17bbfeff2a7",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "דוגמה: דרגות חמצון ב-P₄, Al₂O₃, MnO₄⁻ וב-NaH",
+     "targets": [
+      "worked:5",
+      "worked:1",
+      "quiz:1",
+      "quiz:8"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "imageSha256": "6d47c986abf1f384182252e81d1dc1fb8321e1e0ed8d57d41a95552e7f90b4f4",
+   "units": [
+    {
+     "id": "p04.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "דוגמה: דרגות חמצון ב-Li₂O, PF₃, HNO₃, MnO₄⁻ ו-Cr₂O₇²⁻",
+     "targets": [
+      "worked:6",
+      "worked:3",
+      "quiz:7"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "imageSha256": "cd86a9a5e9a673395744729d4c49839f672a4be3e72d5eeb3794652dd1ba5601",
+   "units": [
+    {
+     "id": "p05.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מתכות ואל־מתכות, מחזרים ומחמצנים ודרגת חמצון (חזרה)",
+     "targets": [
+      "theory:G8-t26",
+      "theory:G8-t01",
+      "theory:G8-t09"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "imageSha256": "c26facf757e9f0bd33b592172579089defb307f117e2e568e63b5c836923f28b",
+   "units": [
+    {
+     "id": "p06.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "חמצון וחיזור כהעברת חמצן, כבשן הנפץ",
+     "targets": [
+      "theory:G8-t14",
+      "theory:G8-t15",
+      "theory:G8-t16"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "imageSha256": "0414815fda801ccfec19c500cf36706e90faeaf3a0e007aa1bb8686d3eccde71",
+   "units": [
+    {
+     "id": "p07.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "שינוי דרגות חמצון בכבשן הנפץ",
+     "targets": [
+      "theory:G8-t17",
+      "worked:7",
+      "quiz:9"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "imageSha256": "d3400cc5004bca2804eb6e336f5c63570b60c5e6580cee69638b7456569dc885",
+   "units": [
+    {
+     "id": "p08.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "אבץ בתמיסת נחושת גופרתית",
+     "targets": [
+      "theory:G8-t19",
+      "theory:G8-t20",
+      "quiz:2",
+      "quiz:6"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "imageSha256": "49a4df0e9811fc8cbe94b1ce1783be7fb627496dea65bf9608fcf4bcb08a5d79",
+   "units": [
+    {
+     "id": "p09.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "חמצון וחיזור לפי דרגות ואלקטרונים בצדי המשוואה",
+     "targets": [
+      "theory:G8-t18"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "imageSha256": "29149611c158afcb8d810f7f851c068b2c745641e9e3176eeb7c7bc81b0787a2",
+   "units": [
+    {
+     "id": "p10.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "חצאי תגובה: אבץ ונחושת",
+     "targets": [
+      "theory:G8-t21",
+      "theory:G8-t22",
+      "theory:G8-t23",
+      "theory:G8-t24",
+      "theory:G8-t25",
+      "quiz:6"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 11,
+   "imageSha256": "35d629445889150eb35bdfd60f5dcd73d2c9eb0bcb67849aefb5fc315c26ea86",
+   "units": [
+    {
+     "id": "p11.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מחזר ומחמצן, מה קורה לדרגה ולאלקטרונים",
+     "targets": [
+      "theory:G8-t25",
+      "theory:G8-t01"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 12,
+   "imageSha256": "85cb4410ed6a5129d690aa62ccc99684960431a73391009999614474f837997b",
+   "units": [
+    {
+     "id": "p12.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "שיטת חצאי התגובה לאיזון בחומצה",
+     "targets": [
+      "theory:G8-t03",
+      "theory:G8-t32"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "imageSha256": "1f9269200d938ec5fd26620410ff062c87f4df5a6f918aa5ec6860561bddc59e",
+   "units": [
+    {
+     "id": "p13.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "סולפיט ופרמנגנט: התגובה לאיזון",
+     "targets": [
+      "theory:G8-t33"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 14,
+   "imageSha256": "aa0950b00e68f7bf431b5d04ece0ec8ebeb0a823e427b48ccbe42a421bd2e2f3",
+   "units": [
+    {
+     "id": "p14.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "דרגות חמצון וחצאי תגובה לסולפיט ופרמנגנט",
+     "targets": [
+      "theory:G8-t34",
+      "theory:G8-t35",
+      "theory:G8-t36"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 15,
+   "imageSha256": "c8a26cd1f6dab1906f0dc5ba6295ea049be4a7cb4752361f1784ff3f4a721dd1",
+   "units": [
+    {
+     "id": "p15.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "איזון חמצן בעזרת מים ומימן בעזרת H⁺",
+     "targets": [
+      "theory:G8-t37",
+      "theory:G8-t38",
+      "theory:G8-t39",
+      "theory:G8-t40",
+      "theory:G8-t41",
+      "theory:G8-t42"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 16,
+   "imageSha256": "84b722a0591fc81566d78b7e5b4f80340df9c63acadf92cc9f9a74452c77cfc1",
+   "units": [
+    {
+     "id": "p16.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "השוואת אלקטרונים, חיבור ובדיקה",
+     "targets": [
+      "theory:G8-t43",
+      "theory:G8-t44",
+      "theory:G8-t45",
+      "theory:G8-t46",
+      "theory:G8-t47",
+      "worked:8",
+      "worked:4",
+      "theory:G8-t05"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 17,
+   "imageSha256": "ae1a2a45ec8dda61c585063c68d1372d90ee969a5c60d146ffe1a97a8668690f",
+   "units": [
+    {
+     "id": "p17.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "סיכום האיזון בחומצה",
+     "targets": [
+      "theory:G8-t03",
+      "theory:G8-t11"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 18,
+   "imageSha256": "cdb9eb4b9b668234f7d30e42ab6ffdbc2ff95af3b6c17a0fefbc7b55df671bba",
+   "units": [
+    {
+     "id": "p18.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "איזון בסביבה בסיסית: הוספת OH⁻ וצמצום מים",
+     "targets": [
+      "theory:G8-t04",
+      "theory:G8-t48",
+      "quiz:12"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 19,
+   "imageSha256": "473ca5dde9c250f7725254545b6b613e16cc982b3524b6deafe68cbfe22974db",
+   "units": [
+    {
+     "id": "p19.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "סולפיט ופרמנגנט בסביבה בסיסית",
+     "targets": [
+      "theory:G8-t49",
+      "theory:G8-t50",
+      "theory:G8-t51",
+      "worked:9",
+      "quiz:5",
+      "quiz:12"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 20,
+   "imageSha256": "f19494bd2562f03d12574f19466fffb2a094578880a217d12ab70e0b77904afa",
+   "units": [
+    {
+     "id": "p20.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "דיספרופורציה של תיוסולפט",
+     "targets": [
+      "theory:G8-t52",
+      "theory:G8-t53",
+      "theory:G8-t54",
+      "theory:G8-t55",
+      "theory:G8-t56",
+      "theory:G8-t57",
+      "theory:G8-t58",
+      "worked:10",
+      "quiz:11"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 21,
+   "imageSha256": "bc8c1993b06ebade57040c0d75571908ffe1b833caf61eded03d69493f975b96",
+   "units": [
+    {
+     "id": "p21.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "חוזק של מחמצנים ומחזרים",
+     "targets": [
+      "theory:G8-t59"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 22,
+   "imageSha256": "2db6adaeef14f84ce73f536300618417bf0219ab615a7783737e98f0de2dd79a",
+   "units": [
+    {
+     "id": "p22.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מי חמצן יכול להיות מחמצן או מחזר",
+     "targets": [
+      "theory:G8-t60"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 23,
+   "imageSha256": "4ba9310b213669d81855aab96c8355ac7eca7e1c78b117ee047b16ab4acab30f",
+   "units": [
+    {
+     "id": "p23.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "מי חמצן עם ברזל ועם פרמנגנט",
+     "targets": [
+      "theory:G8-t61",
+      "theory:G8-t62",
+      "theory:G8-t63",
+      "theory:G8-t64",
+      "worked:11",
+      "quiz:10"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 24,
+   "imageSha256": "12993b7bbdddbebd65f8831b6809087ccaca14f6d91772fa9ac60e6357844059",
+   "units": [
+    {
+     "id": "p24.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "טיטרציה, נקודת שקילות ואינדיקטורים",
+     "targets": [
+      "theory:G8-t65",
+      "theory:G8-t12",
+      "theory:G8-t13"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 25,
+   "imageSha256": "69b4d398fab9a86b10833b9b8645342bfd0b6a46f52ede216f7b6c25518ccc62",
+   "units": [
+    {
+     "id": "p25.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "תמונת אינדיקטורים",
+     "targets": [
+      "theory:G8-t65"
+     ],
+     "rationale": "השקופית היא תמונה בלבד, והתוכן שלה תואר במילים ליד הגדרת האינדיקטור."
+    }
+   ]
+  },
+  {
+   "page": 26,
+   "imageSha256": "357c791b3e20365c9f4f1803a1bc72d4dd1239a550b4c902dbdbe46786497044",
+   "units": [
+    {
+     "id": "p26.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "סטנדרטיזציה של פרמנגנט: ברזל, הופעת ורוד ראשונה",
+     "targets": [
+      "theory:G8-t66",
+      "theory:G8-t67",
+      "theory:G8-t06",
+      "theory:G8-t07",
+      "theory:G8-t08",
+      "quiz:13"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 27,
+   "imageSha256": "3392bb186bfeeb4b7fd70a004e70c0a9f01a31f28c2b8a2f34a5792a879f9302",
+   "units": [
+    {
+     "id": "p27.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "דוגמה: חוט ברזל 0.1568 g ו-26.42 mL של פרמנגנט",
+     "targets": [
+      "theory:G8-t68",
+      "worked:12",
+      "quiz:15"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 28,
+   "imageSha256": "afa24041f2c9776d2fa037b72f24a575937bf1effd53e5ec34ae4f7b4cfc93a9",
+   "units": [
+    {
+     "id": "p28.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "חישוב ריכוז הפרמנגנט, כולל גורם ההמרה",
+     "targets": [
+      "theory:G8-t69",
+      "worked:12",
+      "quiz:15"
+     ]
+    },
+    {
+     "id": "p28.u2",
+     "kind": "claim",
+     "disposition": "corrected",
+     "label": "הריכוז המודפס 0.02140 M מבוסס על נפח 0.02624 L במקום 0.02642 L",
+     "targets": [
+      "theory:G8-t70",
+      "worked:12",
+      "quiz:15"
+     ],
+     "rationale": "בשקופית 120 הנפח הוא 26.42 mL, ובשקופית 121 מוצב 0.02624 L, כנראה החלפת ספרות. עם הנפח הנתון הריכוז הוא 0.02125 M, וזה הערך שנכתב."
+    }
+   ]
+  }
+ ]
+}

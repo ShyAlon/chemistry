@@ -214,6 +214,7 @@
      "label": "המגיב המגביל קובע את כמות התוצרים",
      "targets": [
       "theory:G5-t01",
+      "theory:G5-t02",
       "theory:G5-t13"
      ]
     },

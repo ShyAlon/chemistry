@@ -2,7 +2,7 @@
  "course": "84102",
  "kind": "baseline",
  "ledgerVersion": 2,
- "recordedAt": "2026-11-28T15:03:50.814Z",
+ "recordedAt": "2026-11-28T15:28:12.133Z",
  "note": "Post-reconciliation state of record.",
  "blocks": {
   "P7": {
@@ -2020,12 +2020,12 @@
      "final": "fec32a968b4ca2ce4223880176b5c8cdebd5ab6a9d8288372c6ba109683fb58b"
     },
     {
-     "base": "5d43b7bdbe76208a4ec2ce8f9f18b89276ec7548788f370162c439c7c33ae0d8",
-     "final": "5d43b7bdbe76208a4ec2ce8f9f18b89276ec7548788f370162c439c7c33ae0d8"
+     "base": "cf8a0b13589d1b6ac529a9ff2d6bfb28c80aae2b51a106d6a5c592a7baf3c19f",
+     "final": "cf8a0b13589d1b6ac529a9ff2d6bfb28c80aae2b51a106d6a5c592a7baf3c19f"
     },
     {
-     "base": "b5bf66c55de8f79340dc652d3b38b5d86931255918117750e82c1e96e00b51b8",
-     "final": "b5bf66c55de8f79340dc652d3b38b5d86931255918117750e82c1e96e00b51b8"
+     "base": "94be8f635aaf0766432402d69b92080cd260cdab750ccc09a70af893a460c70a",
+     "final": "94be8f635aaf0766432402d69b92080cd260cdab750ccc09a70af893a460c70a"
     },
     {
      "base": "05236e054ceaa668136d3ba72e834e7d7c3d1bf81b7f250ad6eeea31de4a7500",
@@ -2044,20 +2044,20 @@
      "final": "9139bf899fa5f3aefe95908de03f2b52038230eb55c4635a301480608dd7f9c3"
     },
     {
-     "base": "cd377e685c4fffcf072ca9a447636a926b6cddcff88ab2f58433def7450922d4",
-     "final": "cd377e685c4fffcf072ca9a447636a926b6cddcff88ab2f58433def7450922d4"
+     "base": "5560770e35e034d036f37836aff49acef3d5ac49e403d6027100845ea6bf62b1",
+     "final": "5560770e35e034d036f37836aff49acef3d5ac49e403d6027100845ea6bf62b1"
     },
     {
-     "base": "595c7234b6bcff70d9fbf81960b46d082e180a30a14b4042fea05019dcecc2a5",
-     "final": "595c7234b6bcff70d9fbf81960b46d082e180a30a14b4042fea05019dcecc2a5"
+     "base": "616a7e4a05c7ae76e2b157e19d8e8fe5630f84db27e945ae8344b88867c4b1e1",
+     "final": "616a7e4a05c7ae76e2b157e19d8e8fe5630f84db27e945ae8344b88867c4b1e1"
     },
     {
      "base": "a9e889d061f4afbe9c60ff0a66960a7684badf0f823a441a4a2b2928101db7c2",
      "final": "a9e889d061f4afbe9c60ff0a66960a7684badf0f823a441a4a2b2928101db7c2"
     },
     {
-     "base": "5bca28121a7e673c8609a515394a4f8c745877ceb716f324699a7ffa7f4ae2b5",
-     "final": "5bca28121a7e673c8609a515394a4f8c745877ceb716f324699a7ffa7f4ae2b5"
+     "base": "87518d90880bd496fba949ce8b6af0ba36689eb603d062efbd805224cb251bac",
+     "final": "87518d90880bd496fba949ce8b6af0ba36689eb603d062efbd805224cb251bac"
     },
     {
      "base": "680c5719fbb90e65b3300c7481ac4dca57c1f6fb5e01241dbb2e88dedfe9408c",
@@ -2100,12 +2100,12 @@
      "final": "321b086ac462d13c6fa92cbfb2e12006b38ed877b93fabcbfa2fb8739796cac4"
     },
     {
-     "base": "6b6a0403daaa29c6736aff738e9e13e91350c5c03841f9fd52a9b2d9d33de471",
-     "final": "6b6a0403daaa29c6736aff738e9e13e91350c5c03841f9fd52a9b2d9d33de471"
+     "base": "3094ba9c13da5bf8beecd551855766b74138fc72c0c6b242e114d928d26c4d6b",
+     "final": "3094ba9c13da5bf8beecd551855766b74138fc72c0c6b242e114d928d26c4d6b"
     },
     {
-     "base": "88913df2a0cb4d3aa93c30916de17787ffe66def444ada81b9569dfe84fa0477",
-     "final": "88913df2a0cb4d3aa93c30916de17787ffe66def444ada81b9569dfe84fa0477"
+     "base": "54d55f5b1ad1212e89bdd5237255a584df9cebd7f89bb0312e1ed9dfaefcd093",
+     "final": "54d55f5b1ad1212e89bdd5237255a584df9cebd7f89bb0312e1ed9dfaefcd093"
     },
     {
      "base": "210c5ceb5d33b22e13f97948a5e87903304989ea8ef978a1fd2b078d701acb4c",

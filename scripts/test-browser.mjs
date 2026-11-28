@@ -505,7 +505,8 @@ try{
   }
  }
  await call('Emulation.setDeviceMetricsOverride',{width:390,height:900,deviceScaleFactor:1,mobile:false});
- for(const topic of data.courses[0].topics.slice(10)){
+ // The all-correct scripted run below drives mcq, numeric and written questions only. P13 (appended after the recap topics) also has ranking questions, which this script does not drive, so it covers the two recap topics as before; P13 quiz states are inspected separately.
+ for(const topic of data.courses[0].topics.slice(10,12)){
   await call('Page.navigate',{url:origin+'/chemistry/index.html#/course/84102/'+topic.id});await ready('.tabs');
   await js(`document.querySelectorAll('.tabs button')[2].click()`);await ready('.question');
   for(const [i,q] of topic.content.quiz.entries()){
@@ -534,7 +535,7 @@ try{
  assert.equal(Object.keys(persisted['84102~P11'].answers).length,6);assert.equal(Object.keys(persisted['84102~P12'].answers).length,20);
  assert.ok(Object.values(persisted['84102~P11'].answers).every(a=>a.correct));assert.ok(Object.values(persisted['84102~P12'].answers).every(a=>a.correct));
  await call('Page.navigate',{url:origin+'/chemistry/index.html#/course/84102'});await ready('.topic-grid');
- assert.equal(await js(`document.querySelectorAll('.topic-card').length`),12);
+ assert.equal(await js(`document.querySelectorAll('.topic-card').length`),13);
  assert.equal(await js(`document.querySelectorAll('.topic-card.completed').length`),2);
  await shot('recap-course-progress-390');
  console.log('Inorganic recap checks passed: 36 topic/viewports, source mapping, new diagrams/solutions at 320/390/1280, all 26 answers marked via UI, P11/P12 complete after reload and existing P7/P3 answers unchanged.');

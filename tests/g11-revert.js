@@ -9,6 +9,11 @@ export function revertG11(t){
   if(t.provenance?.sourceReferences?.includes('תרגול 3, עמ׳ 15-21'))t.provenance.sourceReferences='General Chemistry 2.pdf, עמ׳ 37-52; בוחן אמצע שאלה 2';
   return t;
  }
+ if(t.id==='G5'){ // G5 completeness: source line and provenance now name the recitation, exercises and midterm used; baselines keep the original labels.
+  if(t.source.includes('תרגול 4'))t.source='מקורות: General Chemistry 2.pdf, עמ׳ 53-60; שאלות לדוגמא 6 ו-9 | סיכום ושאלות לימוד נגזרו מהחומר; הפתרונות חושבו מחדש, לא מפתח רשמי.';
+  if(t.provenance?.sourceReferences?.includes('תרגול 4'))t.provenance.sourceReferences='General Chemistry 2.pdf, עמ׳ 53-60; שאלות לדוגמא 6 ו-9';
+  return t;
+ }
  if(t.id==='G3'){ // G3: restore every explicitly listed rewrite to the exact pinned main (491a2fa) value. Nothing is deleted or restored unless it equals the listed new value; see tests/g3-narrowness.test.js.
   const m=JSON.parse(_rf(new URL('./g3-rewrites.json',import.meta.url)));
   const _si=o=>typeof o==='string'?o.replace(/[\u2066\u2069]/g,''):Array.isArray(o)?o.map(_si):(o&&typeof o==='object')?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,_si(v)])):o;
@@ -36,7 +41,7 @@ export function revertG11(t){
 // G1 audit: two reviewed prose corrections (practice-corrections.json) restore their pre-audit text for the layer baselines that do not apply practice-baseline.
 import {readFileSync as _rf} from 'node:fs';
 export function revertG1(t){
- if(t?.id==='G3')return revertG11(t);
+ if(t?.id==='G3'||t?.id==='G5')return revertG11(t);
  if(t?.id!=='G1'&&t?.id!=='G2'&&t?.id!=='G4')return t;
  const list=JSON.parse(_rf(new URL('../src/practice-corrections.json',import.meta.url))).filter(c=>c.topic===t.id);
  for(const c of list){if(c.worked){const w=t.content.worked.find(w=>w.title===c.worked&&w.content[1]===c.after);if(!w)throw new Error('G1 worked correction missing');w.content[1]=c.before;continue}const b=t.content.theory.find(b=>b.text===c.after);if(!b)throw new Error('G1 correction missing');b.text=c.before}

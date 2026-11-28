@@ -1,0 +1,433 @@
+{
+ "schema": 2,
+ "course": "84101",
+ "topic": "G5",
+ "authoredBy": [
+  "chat-01M8GZZB2M8XNNHRHCWAGZB0AC"
+ ],
+ "source": {
+  "sha256": "4dcd422773898fee385958b51e582e427cb773706d45fdb854ab21553d55799b",
+  "kind": "multi-file-deck",
+  "pageCount": 8,
+  "locatorScheme": "deck-page: global page k is General Chemistry 2.pdf page k+52 (pp53-60 are this topic). Per-page imageSha256 = sha256 of the 100-dpi PNG render (pdftoppm -r 100 -png) of the file's local page. source.sha256 = sha256(JSON.stringify(source.files)).",
+  "files": [
+   {
+    "file": "General Chemistry 2.pdf",
+    "sha256": "5f9d11108c34824df77c657469b833e3f1f2c155343cee811a376f6b47af7f39",
+    "pages": "53-60",
+    "firstPage": 1
+   }
+  ]
+ },
+ "semanticReview": {
+  "status": "pending"
+ },
+ "lessonAdditions": [
+  {
+   "id": "a1",
+   "targets": [
+    "theory:G5-t04",
+    "theory:G5-t06",
+    "theory:G5-t07",
+    "theory:G5-t08",
+    "theory:G5-t10",
+    "worked:3",
+    "worked:4",
+    "quiz:1",
+    "quiz:2",
+    "quiz:3",
+    "quiz:4"
+   ],
+   "rationale": "העמקה, בדיקות ושאלות תרגול מעבר לשקופיות."
+  },
+  {
+   "id": "a2",
+   "targets": [
+    "theory:G5-t14",
+    "theory:G5-t15",
+    "theory:G5-t20",
+    "theory:G5-t21"
+   ],
+   "rationale": "שיטות מהתרגול, ושילוב הגזים והתגובות העוקבות משאלות הבוחן והתרגול."
+  }
+ ],
+ "supportingSources": [
+  {
+   "file": "תרגול 4- גורם מגביל ותמיסות בת-אל.pdf",
+   "sha256": "367f0b5a5d2c168c38ae3ba420ae8cb76039eb078f13b261f4f1b0a470ef67ce",
+   "items": [
+    {
+     "ref": "p2-3",
+     "use": "data-and-method",
+     "targets": [
+      "theory:G5-t13",
+      "theory:G5-t14"
+     ]
+    },
+    {
+     "ref": "p4-9",
+     "use": "data-and-method",
+     "targets": [
+      "theory:G5-t15",
+      "worked:5",
+      "quiz:7"
+     ]
+    },
+    {
+     "ref": "p10-14",
+     "use": "data-and-method",
+     "targets": [
+      "worked:6",
+      "quiz:8"
+     ]
+    },
+    {
+     "ref": "p15-16",
+     "use": "data-and-method",
+     "targets": [
+      "theory:G5-t16",
+      "worked:2",
+      "quiz:5"
+     ]
+    },
+    {
+     "ref": "p17-29",
+     "use": "not-covered",
+     "reason": "הסעיפים עוסקים בתמיסות וריכוזים ושייכים לנושא G6."
+    }
+   ]
+  },
+  {
+   "file": "שאלות לדוגמא כימיה כללית תשפז.pdf",
+   "sha256": "d1fb53fa1569f32d12dfce8da10641929ac7bd4929e185631d277e628fe9d357",
+   "items": [
+    {
+     "ref": "Q6",
+     "use": "data-and-method",
+     "targets": [
+      "theory:G5-t20",
+      "worked:8",
+      "quiz:11"
+     ]
+    },
+    {
+     "ref": "Q9א",
+     "use": "data-and-method",
+     "targets": [
+      "worked:9"
+     ]
+    },
+    {
+     "ref": "Q9ב",
+     "use": "data-and-method",
+     "targets": [
+      "worked:9",
+      "quiz:12"
+     ]
+    },
+    {
+     "ref": "Q9ג",
+     "use": "data-and-method",
+     "targets": [
+      "worked:9"
+     ]
+    },
+    {
+     "ref": "Q9ד",
+     "use": "data-and-method",
+     "targets": [
+      "worked:9",
+      "quiz:13"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "שאלות נוספות תרגול לבחינה כימהי כללית א תשפז.pdf",
+   "sha256": "d7f1b7df22389e295547d58aab02837f54c6c1eec2a403602c781e077dfeda15",
+   "items": [
+    {
+     "ref": "Q3ד",
+     "use": "data-and-method",
+     "targets": [
+      "worked:10"
+     ]
+    },
+    {
+     "ref": "Q3ה",
+     "use": "data-and-method",
+     "targets": [
+      "theory:G5-t20",
+      "worked:10",
+      "quiz:14"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "בוחן אמצע כימיה כללית תשפז.pdf",
+   "sha256": "f807caa1a2f6bc950bcf1afa74cfa35479e906679ef445778bb5d8714884ec1b",
+   "items": [
+    {
+     "ref": "Q1א",
+     "use": "data-and-method",
+     "targets": [
+      "theory:G5-t21",
+      "worked:11",
+      "quiz:15"
+     ]
+    },
+    {
+     "ref": "Q1ב",
+     "use": "data-and-method",
+     "targets": [
+      "worked:11",
+      "quiz:16"
+     ]
+    },
+    {
+     "ref": "Q1ג",
+     "use": "method-only",
+     "targets": [
+      "worked:11"
+     ]
+    }
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "553e54aa998f8968e936064e4439fe437598dddc0e6b4d8e12860ebc2472f33d",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "המגיב המגביל קובע את כמות התוצרים",
+     "targets": [
+      "theory:G5-t01",
+      "theory:G5-t13"
+     ]
+    },
+    {
+     "id": "p01.u2",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "הרכבת חוברות ממלאי דפים שונה",
+     "targets": [
+      "theory:G5-t11",
+      "quiz:6"
+     ],
+     "rationale": "התמונה תוארה במילים ובמספרים."
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "0c8d0e001bfad27ab974131bc9962b9765543841facd7c7ad8275620ee7e2576",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "הכנת זרחן תלת-כלורי מזרחן וכלור",
+     "targets": [
+      "worked:1"
+     ]
+    },
+    {
+     "id": "p02.u2",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אסטרטגיה: השוואת יחס בפועל ליחס הנדרש",
+     "targets": [
+      "theory:G5-t01",
+      "theory:G5-t12"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "247bf7e8abc8a8185f24a042c213bef1929f4625878c846f41c64de607e0c051",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "חישוב מולי כלור ומולי זרחן",
+     "targets": [
+      "worked:1"
+     ]
+    },
+    {
+     "id": "p03.u2",
+     "kind": "equation",
+     "disposition": "corrected",
+     "label": "יחס כלור לזרחן בפועל מול היחס הנדרש",
+     "targets": [
+      "theory:G5-t12"
+     ],
+     "rationale": "בשקופית 4.55, והחישוב מהנתונים נותן 4.51."
+    },
+    {
+     "id": "p03.u3",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "מסת התוצר מהמגיב המגביל",
+     "targets": [
+      "worked:1"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "imageSha256": "708b5cbbdd360eae876f8698189671df98d3aee44075b47a76910e00d086b352",
+   "units": [
+    {
+     "id": "p04.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "תוצר תאורטי, תוצר בפועל ואחוז ניצולת",
+     "targets": [
+      "theory:G5-t03",
+      "theory:G5-t16"
+     ]
+    },
+    {
+     "id": "p04.u2",
+     "kind": "claim",
+     "disposition": "corrected",
+     "label": "תגובה כמותית",
+     "targets": [
+      "theory:G5-t16"
+     ],
+     "rationale": "הניסוח בשקופית אינו ברור, וההגדרה שנוסחה היא ניצולת של 100%."
+    },
+    {
+     "id": "p04.u3",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "סיבות לתוצר בפועל נמוך מהתאורטי",
+     "targets": [
+      "theory:G5-t09",
+      "theory:G5-t16"
+     ]
+    },
+    {
+     "id": "p04.u4",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "סיבות לתוצר בפועל גבוה מהתאורטי",
+     "targets": [
+      "theory:G5-t05",
+      "theory:G5-t16",
+      "quiz:10"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "imageSha256": "618a4956b21b72ca316318f33e9c3790a89a8f91118a40629fca7e9b0186c939",
+   "units": [
+    {
+     "id": "p05.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "ציקלוהקסנול לציקלוהקסן בניצולת 83%",
+     "targets": [
+      "worked:2"
+     ]
+    },
+    {
+     "id": "p05.u2",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "מבנה המולקולות בתגובה",
+     "targets": [
+      "worked:2"
+     ],
+     "rationale": "המבנים תוארו במשוואה."
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "imageSha256": "8379b12196148e2984db950b681cdf790ee468c5bd7f29adbf42926bb1931c44",
+   "units": [
+    {
+     "id": "p06.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "התוצר התאורטי מהכמות בפועל והניצולת",
+     "targets": [
+      "worked:2",
+      "quiz:5"
+     ]
+    },
+    {
+     "id": "p06.u2",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "מסת המגיב הדרושה לתוצר התאורטי",
+     "targets": [
+      "worked:2"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "imageSha256": "e87b5472657ae6e95f3319f42e8f739ca1d414fbd8490aeefc4a80709d992d0d",
+   "units": [
+    {
+     "id": "p07.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "תגובות עוקבות, מקבילות וסינתזה רב-שלבית",
+     "targets": [
+      "theory:G5-t17"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "imageSha256": "737d5f1f2e9a0588b60db30f47cc9c91643ffa0ff03155cf989c0a4a5c38c6ca",
+   "units": [
+    {
+     "id": "p08.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "תגובה כוללת ותוצר ביניים",
+     "targets": [
+      "theory:G5-t18",
+      "theory:G5-t19"
+     ]
+    },
+    {
+     "id": "p08.u2",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "שלוש תגובות ייצור ההידרזין",
+     "targets": [
+      "worked:7"
+     ]
+    },
+    {
+     "id": "p08.u3",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "התגובה הכוללת בייצור הידרזין",
+     "targets": [
+      "worked:7",
+      "quiz:9"
+     ]
+    }
+   ]
+  }
+ ]
+}

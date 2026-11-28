@@ -30,7 +30,9 @@ import {wavelengthColor,numericCorrect,parseNumber,configuration,parseRoute} fro
 import './style.css';
 import './equation-wrap.css';
 import {orbitalFor} from './orbitals.js';
-import {Figure,schematicFigures} from './figures-gc1.jsx';
+import {Figure as Gc1Figure,schematicFigures} from './figures-gc1.jsx';
+import {radiiFigures} from './figures-radii.jsx';
+const Figure=props=>{const R=radiiFigures[props.id];return R?<R accent={props.accent||'#71e4f4'}/>:<Gc1Figure {...props}/>};
 import {References,parseReferenceRoute} from './references.jsx';
 import {Glossary} from './Glossary.jsx';
 import {glossary,parseGlossaryRoute} from './glossary-data.js';

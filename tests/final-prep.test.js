@@ -32,6 +32,7 @@ test('final preparation is append-only on exact reviewed main; every other byte 
  delete original.courses.find(c=>c.id==='84101').topics.find(t=>t.id==='G3').content.quiz.find(q=>q.id===4).answerLines;for(const g of ['G2','G4'])for(const q of original.courses.find(c=>c.id==='84101').topics.find(t=>t.id===g).content.quiz){delete q.answerLines;delete q.answerNote}
  // Nano N13 is a new topic authored after the reviewed-main snapshot this hash protects; drop it so the hash still proves every pre-existing byte is retained.
  {const n=original.courses.find(c=>c.id==='nano');n.topics=n.topics.filter(t=>t.id!=='N13');}
+  {const n=original.courses.find(c=>c.id==='84102');n.topics=n.topics.filter(t=>t.id!=='P13');}
  for(const c of original.courses)for(const t of c.topics){
   if(c.id==='84101'&&t.id==='G15')for(const b of t.content.theory)fixT40(b);
   if(c.id==='84101')t.content.theory=undoNotation(t).content.theory;

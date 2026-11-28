@@ -5250,6 +5250,32 @@
     "P"
    ],
    "note": "New structured worked-solution line (batch5). Author-proposed binding, needs independent review."
+  },
+  "84102/P13/רדיוס קוולנטי": {
+   "expression": "רדיוס קוולנטי = חצי מהמרחק בין שני גרעינים של אטומים זהים הקשורים בקשר",
+   "contextDigest": "d7d28ce93aafb6e4d3188af09e717b74f07e4a6c8076c4815344d46e15657872",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "רדיוס קוולנטי = חצי מהמרחק בין שני גרעינים של אטומים זהים הקשורים בקשר",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Verbal rule in words; no algebraic quantity. Added with P13 (radii); not yet independently reviewed."
+  },
+  "84102/P13/סדרה איזואלקטרונית": {
+   "expression": "באותו מספר אלקטרונים: Z גדל ⇒ הרדיוס קטן",
+   "contextDigest": "b77a9ad3bb2fafe7f96f4efe63ac09fce1856f61192a20d4ec6ad5f81f33193b",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "באותו מספר אלקטרונים: Z גדל ⇒ הרדיוס קטן",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Verbal rule in words; no algebraic quantity. Added with P13 (radii); not yet independently reviewed."
   }
  },
  "legacyUnreviewed": {

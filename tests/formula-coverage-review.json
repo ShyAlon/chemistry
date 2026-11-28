@@ -18,7 +18,7 @@
    ],
    "note": "Audit register #1; explicit aliases are intentional, not global letter inference."
   },
-  "84101/G6/theory/2": {
+  "84101/G6/theory/12": {
    "expression": "C = n_solute / V_solution        b = n_solute / m_solvent        xᵢ = nᵢ/Σn        mass% = 100·m_solute / m_solution",
    "contextDigest": "e8f927569ae3909fa8eb654ca2ee75426e4a2ecd3a558451343bdf848cd80124",
    "bindings": {

@@ -18,6 +18,9 @@ export function revertG11(t){
   for(const p of f3.worked){const w=t.content.worked[p.i];if(w&&w.content[p.j]===p.new)w.content[p.j]=p.old}
   for(const p of f3.quiz){const q=t.content.quiz.find(q=>q.id===p.id);if(q&&q.prompt===p.new)q.prompt=p.old}
   for(const q of t.content.quiz){if(q.id<=5)delete q.answerLines;if(q.id===5)delete q.answerNote}
+  // Display-only bidi isolates (U+2066/U+2069) around number+unit runs are not part of the baseline text.
+  const _si=o=>typeof o==='string'?o.replace(/[\u2066\u2069]/g,''):Array.isArray(o)?o.map(_si):(o&&typeof o==='object')?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,_si(v)])):o;
+  t.content=_si(t.content);
   return t;
  }
  if(t.id==='G12'){ // G12 theory t03/t12/t16 inline math scrambled under RTL; display repaired in the G12 audit (reviewed). Baselines keep the pre-repair text, matched by text.

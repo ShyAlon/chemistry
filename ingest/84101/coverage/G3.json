@@ -8,10 +8,10 @@
  ],
  "semanticReview": {
   "status": "done",
-  "reviewer": "chat-01M8DZ3FFYTYYQATFMVNY389KH",
+  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "7f050fe663a80d48955188ae7d8755dea944c31dd2b20cdf27b3011f8f88acd6",
-  "contentSha256": "ca7244b545c0e73b925e1d9cf01a00468f3742f776a6d5ae4d36a3513e2e9eef",
-  "unitMapSha256": "27fe3e7408f2c4d98c922687905624605cc7041613ad9411a5b75ba01bfa7904",
+  "contentSha256": "b577ec2288c26384f0738d12ea861f7582b6c247c4da22292c93b9dbdb4caaa2",
+  "unitMapSha256": "ee21d72bed046959ddc654a193b03674e526b9ce3f11576c5f1522c3cc505094",
   "figuresSha256": "780710155c0456704f8cb7f19c358d900b054129b9949fdca8373536a1f5c205",
   "adminPagesAttested": []
  },
@@ -68,6 +68,105 @@
     "quiz:18"
    ],
    "rationale": "שלושה איזוטופים, הפרש מסות, השוואת כלים, תערובת ותרכובת עם סוגריים. מבוסס על תרגיל 2 (04d64393) שאלות 3, 4, 7, 14, 15; אין שקף מקור."
+  },
+  {
+   "id": "a4",
+   "targets": [
+    "theory:G3-t35",
+    "worked:14",
+    "worked:15",
+    "worked:16",
+    "quiz:19",
+    "quiz:20",
+    "quiz:21",
+    "worked:17",
+    "quiz:22"
+   ],
+   "rationale": "נוסחה אמפירית של תחמוצת מתכת, ניתוח שריפה ודרגות חמצון כולל חריג הפרוקסיד. מבוסס על תרגול 3 (e7042d64) עמודים 4-14; אין שקף מקור ב-GC2."
+  },
+  {
+   "id": "a5",
+   "targets": [
+    "theory:G3-t36",
+    "theory:G3-t37",
+    "theory:G3-t38",
+    "theory:G3-t39",
+    "theory:G3-t40",
+    "theory:G3-t41",
+    "theory:G3-t42",
+    "theory:G3-t43",
+    "theory:G3-t44",
+    "theory:G3-t45",
+    "theory:G3-t46",
+    "theory:G3-t47",
+    "theory:G3-t48",
+    "theory:G3-t49",
+    "theory:G3-t50",
+    "theory:G3-t51",
+    "theory:G3-t52",
+    "theory:G3-t53",
+    "theory:G3-t54",
+    "theory:G3-t55",
+    "theory:G3-t56",
+    "theory:G3-t57",
+    "theory:G3-t58",
+    "theory:G3-t59",
+    "theory:G3-t60",
+    "theory:G3-t61",
+    "theory:G3-t62",
+    "theory:G3-t63",
+    "theory:G3-t64",
+    "theory:G3-t65",
+    "theory:G3-t66",
+    "theory:G3-t67",
+    "theory:G3-t68",
+    "theory:G3-t69",
+    "theory:G3-t70",
+    "theory:G3-t71",
+    "theory:G3-t72",
+    "theory:G3-t73",
+    "theory:G3-t74",
+    "theory:G3-t75",
+    "theory:G3-t76",
+    "theory:G3-t77",
+    "theory:G3-t78",
+    "theory:G3-t79",
+    "theory:G3-t80",
+    "theory:G3-t81",
+    "theory:G3-t82",
+    "theory:G3-t83",
+    "theory:G3-t84",
+    "theory:G3-t85",
+    "theory:G3-t86",
+    "theory:G3-t87",
+    "theory:G3-t88",
+    "theory:G3-t89",
+    "theory:G3-t90",
+    "theory:G3-t91",
+    "theory:G3-t92",
+    "theory:G3-t93",
+    "theory:G3-t94",
+    "theory:G3-t95",
+    "theory:G3-t96",
+    "theory:G3-t97",
+    "theory:G3-t98",
+    "theory:G3-t99",
+    "theory:G3-t100",
+    "theory:G3-t101",
+    "theory:G3-t102",
+    "theory:G3-t103",
+    "theory:G3-t104",
+    "theory:G3-t105",
+    "theory:G3-t106",
+    "theory:G3-t107",
+    "theory:G3-t108",
+    "theory:G3-t109",
+    "theory:G3-t110",
+    "theory:G3-t111",
+    "theory:G3-t112",
+    "theory:G3-t113"
+   ],
+   "rationale": "שורות נוסחה שהופרדו מבלוקי תיאוריה קיימים, כדי שהנוסחה תוצג משמאל לימין בנפרד מהטקסט העברי. התוכן המספרי זהה לבלוק שאחריו הן מופיעות."
   }
  ],
  "supportingSources": [
@@ -273,6 +372,58 @@
      "use": "data-and-method",
      "targets": [
       "quiz:5"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "תרגול 3 - אטומים,מולקולות וסטויכומטריה בת-אל-b.pdf",
+   "sha256": "e7042d64efed3689137dd59df52dd108c5f08599366fa779e496cd8d59261cd4",
+   "items": [
+    {
+     "ref": "p1-2",
+     "use": "not-covered",
+     "reason": "הגדרות נוסחה אמפירית ומולקולרית ומבנה כללי: מכוסות בבלוקי התיאוריה של הנושא (t04, t20) ולא נוספה להן תוספת."
+    },
+    {
+     "ref": "p3",
+     "use": "data-and-method",
+     "targets": [
+      "theory:G3-t07"
+     ]
+    },
+    {
+     "ref": "p4-6",
+     "use": "data-and-method",
+     "targets": [
+      "worked:14",
+      "quiz:19"
+     ]
+    },
+    {
+     "ref": "p7",
+     "use": "data-and-method",
+     "targets": [
+      "worked:17",
+      "quiz:22"
+     ]
+    },
+    {
+     "ref": "p8-11",
+     "use": "data-and-method",
+     "targets": [
+      "worked:15",
+      "quiz:20"
+     ]
+    },
+    {
+     "ref": "p12-14",
+     "use": "data-and-method",
+     "targets": [
+      "theory:G3-t27",
+      "theory:G3-t35",
+      "worked:16",
+      "quiz:21"
      ]
     }
    ]

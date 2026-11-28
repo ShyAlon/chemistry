@@ -1,0 +1,320 @@
+{
+  "schema": 2,
+  "course": "84102",
+  "topic": "P13",
+  "source": {
+    "sha256": "cc0c3aaae1306e978818d77170f9304e2dc8184ff3336b53a153fdfee9f41481",
+    "kind": "multi-file-deck",
+    "pageCount": 12,
+    "locatorScheme": "deck-page: global pages 1-9 are lesson 9 slides 30-38 and 10-12 are lesson 10 slides 5-7. Lesson 10 slide 4 (electronegativity table) belongs to P11 and slides 8-78 are bonding, outside this topic. Per-page imageSha256 = sha256 of the 100-dpi PNG render (pdftoppm -r 100 -png) of the file's local page. source.sha256 = sha256(JSON.stringify(source.files)).",
+    "files": [
+      {
+        "file": "Inorganic Chemistry lesson 9.pdf",
+        "sha256": "69901c12895885bd4b2220c68cbd5b4502016ff79a2fd1ca5abdeab90f2cf651",
+        "pages": "30-38",
+        "firstPage": 1
+      },
+      {
+        "file": "Inorganic Chemistry lesson 10.pdf",
+        "sha256": "2f907c67d6ddf3e00927bb3797b46bf83c7a9c64f24a579c12c81bf16b950ff3",
+        "pages": "5-7",
+        "firstPage": 10
+      }
+    ]
+  },
+  "authoredBy": [
+    "chat-01M8H72CGVWA1KFPJB1ZTJM8BN"
+  ],
+  "semanticReview": {
+    "status": "pending"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "imageSha256": "03e14a7806f9550ab18232b73bc2ed5d78b4fa1ae7c4d5e130f024d785853c87",
+      "units": [
+        {
+          "id": "p01.u1",
+          "kind": "title",
+          "disposition": "admin",
+          "label": "שער הנושא: גודל אטומים ויונים",
+          "rationale": "שקופית כותרת בלבד."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "imageSha256": "4c96d13f8e800095bc6806a6a5a47faf4ca1c458ac9102023d9f7e70c3f71698",
+      "units": [
+        {
+          "id": "p02.u1",
+          "kind": "concept",
+          "disposition": "covered",
+          "label": "הגדרת הרדיוס הקוולנטי",
+          "targets": [
+            "theory:P13-t05",
+            "theory:P13-t06"
+          ]
+        },
+        {
+          "id": "p02.u2",
+          "kind": "claim",
+          "disposition": "corrected",
+          "label": "הערה על 90% מצפיפות ההסתברות",
+          "targets": [
+            "theory:P13-t03",
+            "theory:P13-t07"
+          ],
+          "rationale": "מוצגת כהגדרה נפרדת, לא כהגדרת הרדיוס הקוולנטי."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "imageSha256": "81c2dae15a9d5bb299dfd7c64cc10c36a0fe1079f47902c7e168e0c17d810e73",
+      "units": [
+        {
+          "id": "p03.u1",
+          "kind": "table",
+          "disposition": "covered",
+          "label": "טבלת רדיוסים אטומיים בפיקומטר",
+          "targets": [
+            "theory:P13-t09",
+            "theory:P13-t10",
+            "theory:P13-t11",
+            "theory:P13-t12",
+            "theory:P13-t13",
+            "theory:P13-t14"
+          ]
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "imageSha256": "f7cc0f05e69297e6aeb7595f6fd6895f2a3fc3dfe111e4b14c1059e3ea605db5",
+      "units": [
+        {
+          "id": "p04.u1",
+          "kind": "table",
+          "disposition": "covered",
+          "label": "הטבלה עם חיצי המגמה",
+          "targets": [
+            "theory:P13-t16",
+            "theory:P13-t17"
+          ]
+        },
+        {
+          "id": "p04.u2",
+          "kind": "claim",
+          "disposition": "corrected",
+          "label": "כלל כללי על גודל האטום ומטען הגרעין",
+          "targets": [
+            "theory:P13-t18"
+          ],
+          "rationale": "הניסוח הסיבתי סומן כניסוח המרצה, וההסבר המלא ניתן לפי n ו־Zeff."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "imageSha256": "1db0a8fbd66eedf52d65bfca0591a802d51094300dc482e0e70b8ac012703602",
+      "units": [
+        {
+          "id": "p05.u1",
+          "kind": "figure",
+          "disposition": "adapted",
+          "label": "גרף הרדיוס לפי מספר אטומי",
+          "targets": [
+            "theory:P13-t19"
+          ],
+          "rationale": "הגרף תואר במילים; האיור המקורי לא הועתק."
+        },
+        {
+          "id": "p05.u2",
+          "kind": "claim",
+          "disposition": "covered",
+          "label": "הקונפיגורציה מסבירה את החריגות",
+          "targets": [
+            "theory:P13-t19"
+          ]
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "imageSha256": "f625073118fd151a9780e84a974d6286e252878c9026ea87b6ff606bbb2cb60e",
+      "units": [
+        {
+          "id": "p06.u1",
+          "kind": "table",
+          "disposition": "covered",
+          "label": "טבלת רדיוסים של אטום ויון",
+          "targets": [
+            "theory:P13-t27",
+            "theory:P13-t28",
+            "theory:P13-t29",
+            "theory:P13-t30",
+            "theory:P13-t31",
+            "theory:P13-t32"
+          ]
+        },
+        {
+          "id": "p06.u2",
+          "kind": "claim",
+          "disposition": "adapted",
+          "label": "ערכי האטום שונים מהטבלה הקודמת",
+          "targets": [
+            "theory:P13-t34"
+          ],
+          "rationale": "ההבדל סומן בלי לייחס לו סיבה שלא נאמרה."
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "imageSha256": "d47c1a591a9edb6546a1c20f4f57900e05655a805605721aa24c14fffd04202f",
+      "units": [
+        {
+          "id": "p07.u1",
+          "kind": "concept",
+          "disposition": "covered",
+          "label": "קטיון קטן ואניון גדול מהאטום",
+          "targets": [
+            "theory:P13-t22",
+            "theory:P13-t23"
+          ]
+        },
+        {
+          "id": "p07.u2",
+          "kind": "table",
+          "disposition": "covered",
+          "label": "מגמות יוניות בקבוצה",
+          "targets": [
+            "theory:P13-t25"
+          ]
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "imageSha256": "b4dc3add0aec409302cfc55619e37c65fcfbe295613409969fdda60b3a5f8d1b",
+      "units": [
+        {
+          "id": "p08.u1",
+          "kind": "concept",
+          "disposition": "covered",
+          "label": "חשיבות הרדיוס היוני",
+          "targets": [
+            "theory:P13-t40"
+          ]
+        },
+        {
+          "id": "p08.u2",
+          "kind": "figure",
+          "disposition": "adapted",
+          "label": "תעלת יונים בקרום התא",
+          "targets": [
+            "theory:P13-t40"
+          ],
+          "rationale": "התעלה תוארה במילים; הסבר הבררות נבדק מול מקור חיצוני."
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "imageSha256": "484848264a9395a35d960b9901ddd64abefb6878eb07ef30c86f8c63876c3f59",
+      "units": [
+        {
+          "id": "p09.u1",
+          "kind": "table",
+          "disposition": "covered",
+          "label": "סיכום תכונות היסודות",
+          "targets": [
+            "theory:P13-t42"
+          ]
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "imageSha256": "c05426272a654896fb0aaf0121025fd3af45e1fd4130bb3e222a1f81eefd8335",
+      "units": [
+        {
+          "id": "p10.u1",
+          "kind": "table",
+          "disposition": "covered",
+          "label": "חזרה: רדיוס אטומי ומגמות",
+          "targets": [
+            "theory:P13-t09",
+            "theory:P13-t10",
+            "theory:P13-t11",
+            "theory:P13-t12",
+            "theory:P13-t13",
+            "theory:P13-t14",
+            "theory:P13-t16",
+            "theory:P13-t17"
+          ]
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "imageSha256": "093d9b7b754387550292972d49fb19b054fc7ee95967f4367b60e907b03c83d8",
+      "units": [
+        {
+          "id": "p11.u1",
+          "kind": "table",
+          "disposition": "covered",
+          "label": "חזרה: רדיוסים יוניים",
+          "targets": [
+            "theory:P13-t22",
+            "theory:P13-t23",
+            "theory:P13-t28",
+            "theory:P13-t29",
+            "theory:P13-t30",
+            "theory:P13-t31",
+            "theory:P13-t32"
+          ]
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "imageSha256": "484848264a9395a35d960b9901ddd64abefb6878eb07ef30c86f8c63876c3f59",
+      "units": [
+        {
+          "id": "p12.u1",
+          "kind": "table",
+          "disposition": "covered",
+          "label": "חזרה: סיכום תכונות היסודות",
+          "targets": [
+            "theory:P13-t42"
+          ]
+        }
+      ]
+    }
+  ],
+  "lessonAdditions": [
+    {
+      "id": "a1",
+      "targets": [
+        "theory:P13-t36",
+        "theory:P13-t37",
+        "theory:P13-t38"
+      ],
+      "rationale": "סדרה איזואלקטרונית: אינה בשקופיות; נבדקה מול OpenStax."
+    },
+    {
+      "id": "a2",
+      "targets": [
+        "theory:P13-t02",
+        "theory:P13-t20",
+        "theory:P13-t24",
+        "theory:P13-t33",
+        "theory:P13-t43",
+        "theory:P13-t44"
+      ],
+      "rationale": "הסבר קוונטי, מלכודת, מטען קטיון, איור מקורי וקישור ל־P9 וזיקה; נוסף להוראה."
+    }
+  ]
+}

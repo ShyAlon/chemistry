@@ -20,7 +20,13 @@
   ]
  },
  "semanticReview": {
-  "status": "pending"
+  "status": "done",
+  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
+  "sourceSha256": "9c62f7312361bc485451f8bee3ad41b7a982c8ad8003972f6edf77f1ac654404",
+  "contentSha256": "5af3f42ed05382e113c74f9d252ea9c0646b716d269bf5d6f3efa8d53c5b166c",
+  "unitMapSha256": "74a0dfac34ead09fc86a12874dfaf80f05e48624f22bcd95d7c17c11de3ee50d",
+  "figuresSha256": "012965fb81436540d45cce932f2b7a1e020cfd1ea35d80c3e5a6179c9d3d7835",
+  "adminPagesAttested": []
  },
  "lessonAdditions": [
   {

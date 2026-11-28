@@ -2,7 +2,7 @@
  "course": "84102",
  "kind": "baseline",
  "ledgerVersion": 2,
- "recordedAt": "2026-11-28T14:54:47.180Z",
+ "recordedAt": "2026-11-28T14:56:34.419Z",
  "note": "Post-reconciliation state of record.",
  "blocks": {
   "P7": {
@@ -2196,8 +2196,8 @@
    ],
    "quiz": [
     {
-     "base": "3303f8b45fe233b3c77f8660d9bc5458acb39918a17c23349033a3cdda95b6e4",
-     "final": "3303f8b45fe233b3c77f8660d9bc5458acb39918a17c23349033a3cdda95b6e4"
+     "base": "a2017dace3bfd975f7759a781ce2fe023daa97da4f9c044d5aaab9266bb8a1d7",
+     "final": "a2017dace3bfd975f7759a781ce2fe023daa97da4f9c044d5aaab9266bb8a1d7"
     },
     {
      "base": "ba6b0619a5a08b1fdef35b0b901bf5b01027e2c12e654091c37217cf0929b008",

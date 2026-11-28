@@ -23,4 +23,4 @@ test('G8 additions are flagged batch5 and keep baseline order',()=>{
  for(const w of cand.content.worked.slice(base.content.worked.length))assert.equal(w.batch5,true);
  assert.deepEqual(cand.content.theory.filter(t=>!t.batch5).map(t=>t.style),base.content.theory.map(t=>t.style));
 });
-test('G8 rewrite counts are the audited ones',()=>{assert.deepEqual(m.counts,{meta:0,theory:2,worked:4,quiz:4})});
+test('G8 rewrite counts are the audited ones',()=>{assert.deepEqual(m.counts,{meta:0,theory:4,worked:4,quiz:5})});

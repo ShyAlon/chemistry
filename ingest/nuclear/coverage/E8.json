@@ -19,28 +19,28 @@
   {
    "id": "a02",
    "targets": [
-    "theory:E8-t120"
+    "theory:E8-t122"
    ],
    "rationale": "הגדרת SMR: עד 300 MW(e) ליחידה: iaea.org/newscenter/news/what-are-small-modular-reactors-smrs. 470 MW חורג; השקופית מציגה אותו ב-SMR"
   },
   {
    "id": "a03",
    "targets": [
-    "theory:E8-t157"
+    "theory:E8-t159"
    ],
    "rationale": "GIF בחר שש טכנולוגיות דור IV ב-2002; הגבול בין דור II ל-III שרירותי: world-nuclear.org/information-library/nuclear-power-reactors/other/generation-iv-nuclear-reactors"
   },
   {
    "id": "a04",
    "targets": [
-    "theory:E8-t158"
+    "theory:E8-t160"
    ],
    "rationale": "U-235 טבעי בערך 0.7%; העשרה ל-4-5%: world-nuclear.org/information-library/nuclear-fuel-cycle/introduction/what-is-uranium-how-does-it-work"
   },
   {
    "id": "a05",
    "targets": [
-    "theory:E8-t159"
+    "theory:E8-t161"
    ],
    "rationale": "פוקושימה: קירור אבד כשעה אחרי כיבוי ולא שוחזר מספיק: world-nuclear.org/information-library/safety-and-security/safety-of-plants/safety-of-nuclear-power-reactors"
   }
@@ -258,7 +258,9 @@
      "targets": [
       "theory:E8-t71",
       "theory:E8-t72",
-      "theory:E8-t73"
+      "theory:E8-t73",
+      "theory:E8-t74",
+      "theory:E8-t75"
      ]
     }
    ]
@@ -273,13 +275,13 @@
      "disposition": "covered",
      "label": "תחזית תמהיל הדלקים בישראל וטבלת TWh",
      "targets": [
-      "theory:E8-t74",
-      "theory:E8-t75",
       "theory:E8-t76",
       "theory:E8-t77",
       "theory:E8-t78",
       "theory:E8-t79",
-      "theory:E8-t80"
+      "theory:E8-t80",
+      "theory:E8-t81",
+      "theory:E8-t82"
      ]
     }
    ]
@@ -294,14 +296,14 @@
      "disposition": "covered",
      "label": "טבלת השוואה: מקור, CO₂, פסולת, סביבה, נצילות ויציבות",
      "targets": [
-      "theory:E8-t81",
-      "theory:E8-t82",
       "theory:E8-t83",
       "theory:E8-t84",
       "theory:E8-t85",
       "theory:E8-t86",
       "theory:E8-t87",
-      "theory:E8-t88"
+      "theory:E8-t88",
+      "theory:E8-t89",
+      "theory:E8-t90"
      ]
     }
    ]
@@ -316,15 +318,15 @@
      "disposition": "covered",
      "label": "טבלאות שטח ודלק ל-5 TWh",
      "targets": [
-      "theory:E8-t89",
-      "theory:E8-t90",
       "theory:E8-t91",
       "theory:E8-t92",
       "theory:E8-t93",
       "theory:E8-t94",
       "theory:E8-t95",
       "theory:E8-t96",
-      "theory:E8-t97"
+      "theory:E8-t97",
+      "theory:E8-t98",
+      "theory:E8-t99"
      ]
     }
    ]
@@ -339,8 +341,6 @@
      "disposition": "corrected",
      "label": "טבלאות עלויות ופסולת",
      "targets": [
-      "theory:E8-t98",
-      "theory:E8-t99",
       "theory:E8-t100",
       "theory:E8-t101",
       "theory:E8-t102",
@@ -353,7 +353,9 @@
       "theory:E8-t109",
       "theory:E8-t110",
       "theory:E8-t111",
-      "theory:E8-t112"
+      "theory:E8-t112",
+      "theory:E8-t113",
+      "theory:E8-t114"
      ],
      "rationale": "חיבור עמודות השקופית: גז 1-1.3+30×0.15-0.3=5.5-10.3, פחם 2-3+30×0.1-0.2=5-9, לא 5.2-7.6 ו-6.8-12. חישוב ישיר"
     }
@@ -369,13 +371,13 @@
      "disposition": "covered",
      "label": "טבלת SMR בפיתוח",
      "targets": [
-      "theory:E8-t113",
-      "theory:E8-t114",
       "theory:E8-t115",
       "theory:E8-t116",
       "theory:E8-t117",
       "theory:E8-t118",
-      "theory:E8-t119"
+      "theory:E8-t119",
+      "theory:E8-t120",
+      "theory:E8-t121"
      ]
     }
    ]
@@ -390,8 +392,8 @@
      "disposition": "covered",
      "label": "שרשרת ייצור החשמל ומחזור הדלק",
      "targets": [
-      "theory:E8-t121",
-      "theory:E8-t122"
+      "theory:E8-t123",
+      "theory:E8-t124"
      ]
     }
    ]
@@ -406,7 +408,7 @@
      "disposition": "covered",
      "label": "תחזוקת ליבה: תמונת שטף ניטרונים",
      "targets": [
-      "theory:E8-t123"
+      "theory:E8-t125"
      ]
     }
    ]
@@ -421,8 +423,8 @@
      "disposition": "covered",
      "label": "Chicago Pile 1, הכור הראשון",
      "targets": [
-      "theory:E8-t124",
-      "theory:E8-t125"
+      "theory:E8-t126",
+      "theory:E8-t127"
      ]
     }
    ]
@@ -437,7 +439,7 @@
      "disposition": "covered",
      "label": "תמונה: כלי לחץ של כור",
      "targets": [
-      "theory:E8-t126"
+      "theory:E8-t128"
      ]
     }
    ]
@@ -452,8 +454,6 @@
      "disposition": "corrected",
      "label": "תרשים עוגה של כורי כוח בעולם",
      "targets": [
-      "theory:E8-t127",
-      "theory:E8-t128",
       "theory:E8-t129",
       "theory:E8-t130",
       "theory:E8-t131",
@@ -461,7 +461,9 @@
       "theory:E8-t133",
       "theory:E8-t134",
       "theory:E8-t135",
-      "theory:E8-t136"
+      "theory:E8-t136",
+      "theory:E8-t137",
+      "theory:E8-t138"
      ],
      "rationale": "העוגה נכונה (PHWR 47). הכיתוב הקטן של תרשים ה-PHWR \"(PWR)\" שגוי, ובכיתוב ה-BWR יש שגיאת כתיב; CANDU הוא כור מים כבדים לפי שקופית 23"
     }
@@ -477,11 +479,11 @@
      "disposition": "covered",
      "label": "מערכות הכור 1: דלק, מקור ניטרונים, מאט, מוטות בקרה",
      "targets": [
-      "theory:E8-t137",
-      "theory:E8-t138",
       "theory:E8-t139",
       "theory:E8-t140",
-      "theory:E8-t141"
+      "theory:E8-t141",
+      "theory:E8-t142",
+      "theory:E8-t143"
      ]
     }
    ]
@@ -496,10 +498,10 @@
      "disposition": "covered",
      "label": "מערכות הכור 2: נוזל קירור, מחולל קיטור ו-N-16",
      "targets": [
-      "theory:E8-t142",
-      "theory:E8-t143",
       "theory:E8-t144",
-      "theory:E8-t145"
+      "theory:E8-t145",
+      "theory:E8-t146",
+      "theory:E8-t147"
      ]
     }
    ]
@@ -514,8 +516,6 @@
      "disposition": "covered",
      "label": "סוגי כורים, דורות ומאטים",
      "targets": [
-      "theory:E8-t146",
-      "theory:E8-t147",
       "theory:E8-t148",
       "theory:E8-t149",
       "theory:E8-t150",
@@ -525,7 +525,9 @@
       "theory:E8-t154",
       "theory:E8-t155",
       "theory:E8-t156",
-      "theory:E8-t160"
+      "theory:E8-t157",
+      "theory:E8-t158",
+      "theory:E8-t162"
      ]
     }
    ]
@@ -540,12 +542,12 @@
      "disposition": "covered",
      "label": "כור PWR",
      "targets": [
-      "theory:E8-t161",
-      "theory:E8-t162",
       "theory:E8-t163",
       "theory:E8-t164",
       "theory:E8-t165",
-      "theory:E8-t166"
+      "theory:E8-t166",
+      "theory:E8-t167",
+      "theory:E8-t168"
      ]
     }
    ]
@@ -560,12 +562,12 @@
      "disposition": "covered",
      "label": "כור BWR",
      "targets": [
-      "theory:E8-t167",
-      "theory:E8-t168",
       "theory:E8-t169",
       "theory:E8-t170",
       "theory:E8-t171",
-      "theory:E8-t172"
+      "theory:E8-t172",
+      "theory:E8-t173",
+      "theory:E8-t174"
      ]
     }
    ]
@@ -580,13 +582,13 @@
      "disposition": "corrected",
      "label": "כור PHWR/CANDU",
      "targets": [
-      "theory:E8-t173",
-      "theory:E8-t174",
       "theory:E8-t175",
       "theory:E8-t176",
       "theory:E8-t177",
       "theory:E8-t178",
-      "theory:E8-t179"
+      "theory:E8-t179",
+      "theory:E8-t180",
+      "theory:E8-t181"
      ],
      "rationale": "כיתוב התרשים הקטן \"A pressurized heavy water reactor (PWR)\" שגוי; הכור המצויר הוא PHWR לפי תוכן השקופית (מים כבדים, אורניום טבעי)"
     }
@@ -602,9 +604,9 @@
      "disposition": "covered",
      "label": "תדלוק כורים",
      "targets": [
-      "theory:E8-t180",
-      "theory:E8-t181",
-      "theory:E8-t182"
+      "theory:E8-t182",
+      "theory:E8-t183",
+      "theory:E8-t184"
      ]
     }
    ]
@@ -619,9 +621,9 @@
      "disposition": "covered",
      "label": "SMR של NuScale: נתוני מודול",
      "targets": [
-      "theory:E8-t183",
-      "theory:E8-t184",
-      "theory:E8-t185"
+      "theory:E8-t185",
+      "theory:E8-t186",
+      "theory:E8-t187"
      ]
     }
    ]
@@ -636,7 +638,7 @@
      "disposition": "covered",
      "label": "תרשים מודול NuScale",
      "targets": [
-      "theory:E8-t186"
+      "theory:E8-t188"
      ]
     }
    ]
@@ -651,8 +653,8 @@
      "disposition": "covered",
      "label": "פסולת: דלק מושקע",
      "targets": [
-      "theory:E8-t187",
-      "theory:E8-t188"
+      "theory:E8-t189",
+      "theory:E8-t190"
      ]
     }
    ]
@@ -667,8 +669,8 @@
      "disposition": "covered",
      "label": "סיכום",
      "targets": [
-      "theory:E8-t189",
-      "theory:E8-t190"
+      "theory:E8-t191",
+      "theory:E8-t192"
      ]
     }
    ]

@@ -27,7 +27,7 @@ test('nuclear course content is pinned to its reviewed snapshot',()=>{
  const nuclear=data.courses.find(c=>c.id==='nuclear');
  assert.ok(nuclear);assert.equal(nuclear.topics.length,10);
  const copy=structuredClone(nuclear.topics).map(beforePractice);
- assert.equal(createHash('sha256').update(JSON.stringify(copy)).digest('hex'),'a4860199aefdbba2556cc4480f4b03d99f6747a1ed3f8f9f2e03f54acb664569');
+ assert.equal(createHash('sha256').update(JSON.stringify(copy)).digest('hex'),'2f41d090f6c82759f5ae1668fd1dacb044bf449e6e1e9b31a25e7332be500064');
 });
 
 test('course content and answer data stay identical except the explicit V+ worked-answer correction',()=>{

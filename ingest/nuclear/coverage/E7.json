@@ -1,0 +1,568 @@
+{
+ "schema": 2,
+ "course": "nuclear",
+ "topic": "E7",
+ "source": {
+  "sha256": "43b369c40b708d24891bf3d00af77a5003b3450b0b24345922d89729b8b06358",
+  "kind": "pdf",
+  "pageCount": 31,
+  "locatorScheme": "pdf-page"
+ },
+ "authoredBy": [
+  "chat-01M8KZZHVW7X5R0R4Z4VAKETEG"
+ ],
+ "semanticReview": {
+  "status": "pending"
+ },
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "368734bdffeebcab730dd577ff87cb5c4207a33986f56289b6f12f8d0f4e346e",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "title",
+     "disposition": "admin",
+     "label": "שער נושא 7",
+     "rationale": "שער בלבד"
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "3d8e361b9035c6c7b0053e25d074ea7e810c89b0062e2b277f60fc2c5c10b994",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "outline",
+     "disposition": "admin",
+     "label": "תוכן עניינים של ההרצאה",
+     "rationale": "מפת סילבוס, בלי תוכן מדעי"
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "7ba9d16c7316c35eab785f4a31f74d0bf1912fd03b6e3f9a160603451e5c616c",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "divider",
+     "disposition": "admin",
+     "label": "שקופית מעבר: השלמה למבנה הגרעין",
+     "rationale": "שקופית מעבר, בלי תוכן"
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "imageSha256": "0a55e36ad2bca9531b0be47016638e377ea0d44cab6e77ea399570fd4a63ed98",
+   "units": [
+    {
+     "id": "p04.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "ספריית נתוני דעיכה מקוונת (Nucléide-Lara)",
+     "targets": [
+      "theory:E7-t30",
+      "theory:E7-t31"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "imageSha256": "82e9040794dc49324fa37072567d5dede6bd2ffc4c311ee3a53bfbb65380c6c8",
+   "units": [
+    {
+     "id": "p05.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "שרשרת ותרשים דעיכה של פחמן-14, בלי פליטות",
+     "targets": [
+      "theory:E7-t32",
+      "theory:E7-t33",
+      "theory:E7-t34"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "imageSha256": "af78ba9ff3ed7d54fb583529e66d402a274979d493ca47936b215c94d4787b8b",
+   "units": [
+    {
+     "id": "p06.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "שרשרת ותרשים רמות של קובלט-60",
+     "targets": [
+      "theory:E7-t35",
+      "theory:E7-t36",
+      "theory:E7-t37"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "imageSha256": "711fde0df1fc44cbb5800c792cf7f91636bf2f1dac1083884cdc87820698be38",
+   "units": [
+    {
+     "id": "p07.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "טבלת פליטות וספקטרום גמא של קובלט-60",
+     "targets": [
+      "theory:E7-t37",
+      "theory:E7-t38",
+      "theory:E7-t39"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "imageSha256": "f8a72af829ced2a3dc87ab48e190eeb5e343ae28cc20bf58ad691aacc9cbd86c",
+   "units": [
+    {
+     "id": "p08.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "דעיכת תוריום-232: שרשרת, תרשים רמות וטבלת פליטות",
+     "targets": [
+      "theory:E7-t40",
+      "theory:E7-t41",
+      "theory:E7-t42"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "imageSha256": "66e51f711bede789cc877b6f71829fffe4e4b7c121fd399d3c7f9e99de6b22d4",
+   "units": [
+    {
+     "id": "p09.u1",
+     "kind": "divider",
+     "disposition": "admin",
+     "label": "שקופית מעבר: ניטרונים",
+     "rationale": "שקופית מעבר, בלי תוכן"
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "imageSha256": "35bff1f31025b4b6ad00f45be85e34ccd19ef3907c2073ede2ffe0d6e385f513",
+   "units": [
+    {
+     "id": "p10.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "גדלים בתוך האטום: מסות ומטענים של ניטרון, פרוטון ואלקטרון",
+     "targets": [
+      "theory:E7-t07",
+      "theory:E7-t08"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 11,
+   "imageSha256": "fa2ae73d2b53a3880c1ab589507691ad506ffbdd32a62ff4b20c9770c0a4e33f",
+   "units": [
+    {
+     "id": "p11.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "חדירות הניטרון ושלוש תוצאות של אינטראקציה",
+     "targets": [
+      "theory:E7-t09",
+      "theory:E7-t03"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 12,
+   "imageSha256": "9d5fe5f3bf59395a48e4e6fee5e44cd42c9af96cb9d64e28a93f238a672eaf28",
+   "units": [
+    {
+     "id": "p12.u1",
+     "kind": "equation",
+     "disposition": "corrected",
+     "label": "ריאקציות לכידה ושלוש דוגמאות",
+     "targets": [
+      "theory:E7-t03",
+      "theory:E7-t04",
+      "theory:E7-t05",
+      "theory:E7-t06"
+     ],
+     "rationale": "בגרסה הקודמת הופיע ²³²P במקום ³²P; האיזוטופ הוא ³²₁₅P (Z=15, A=32), כמו בשקופית"
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "imageSha256": "a0fb6c936c7088c1b1d16459d350046aa514230980ba8cfa0ab40c0c10b5c9f9",
+   "units": [
+    {
+     "id": "p13.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "שלוש משפחות אנרגיה והגדרתן",
+     "targets": [
+      "theory:E7-t10",
+      "theory:E7-t11",
+      "theory:E7-t12",
+      "theory:E7-t13",
+      "theory:E7-t14"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 14,
+   "imageSha256": "96462496e15b4164d4b3337ae2d69d9a701d33a7959e5f6f85a5be9b6cc5970d",
+   "units": [
+    {
+     "id": "p14.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חיי ההאטה של ניטרון וקטגוריות אנרגיה של IAEA",
+     "targets": [
+      "theory:E7-t15",
+      "theory:E7-t16"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 15,
+   "imageSha256": "16187ec1e78b58d96b27d4f053ceb1997c49f546324975ac1a16ce03f23e9112",
+   "units": [
+    {
+     "id": "p15.u1",
+     "kind": "concept",
+     "disposition": "corrected",
+     "label": "ניטרונים תרמיים: אנרגיה, מהירות, האטה, דיפרקציה",
+     "targets": [
+      "theory:E7-t17",
+      "theory:E7-t18",
+      "theory:E7-t19",
+      "theory:E7-t20",
+      "theory:E7-t21",
+      "theory:E7-t29",
+      "theory:E7-t30"
+     ],
+     "rationale": "השקופית מעגלת ל-2000 m/s; v=√(2E/m) עם E=0.025 eV ו-m=1.675e-27 kg (CODATA 2022, NIST) נותן כ-2186 m/s, כלומר 2,200"
+    }
+   ]
+  },
+  {
+   "page": 16,
+   "imageSha256": "c2ba203fe778e3acf1e93debfd0916389ebe1e5465168ec34de69badb57d792a",
+   "units": [
+    {
+     "id": "p16.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "ניטרונים מהירים: מקורות, חדירות ורדיוגרפיה",
+     "targets": [
+      "theory:E7-t22",
+      "theory:E7-t23",
+      "theory:E7-t24",
+      "theory:E7-t25",
+      "theory:E7-t26",
+      "theory:E7-t27",
+      "theory:E7-t28"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 17,
+   "imageSha256": "e231cc5e17777df6791832c2eeecbe1ab7367c7744865d2fdd5c535e7ad66568",
+   "units": [
+    {
+     "id": "p17.u1",
+     "kind": "divider",
+     "disposition": "admin",
+     "label": "שקופית מעבר: ביקוע",
+     "rationale": "שקופית מעבר, בלי תוכן"
+    }
+   ]
+  },
+  {
+   "page": 18,
+   "imageSha256": "f03fb6c7fc1c38de7933160c932e8526eafd1ae361fab7721c709ec09a247589",
+   "units": [
+    {
+     "id": "p18.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "ביקוע מול היתוך על עקומת אנרגיית הקשר",
+     "targets": [
+      "theory:E7-t45",
+      "theory:E7-t46",
+      "theory:E7-t47"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 19,
+   "imageSha256": "6e4c102e44e87bce39f5e2a88f37851fa3997af86f450e6785f7fc4c045dbd42",
+   "units": [
+    {
+     "id": "p19.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "ביקוע: הגדרה, תוצרי ביקוע, 2-3 ניטרונים וריאקציה לדוגמה",
+     "targets": [
+      "theory:E7-t45",
+      "theory:E7-t46",
+      "theory:E7-t48"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 20,
+   "imageSha256": "706d5f523df6ec9353bad29b9e8eed76742a75db11125b18f6d9b49fa052d47b",
+   "units": [
+    {
+     "id": "p20.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "חלוקת האנרגיה בביקוע ²³⁵U (סך 200 MeV)",
+     "targets": [
+      "theory:E7-t49",
+      "theory:E7-t50",
+      "theory:E7-t51",
+      "theory:E7-t52",
+      "theory:E7-t53",
+      "theory:E7-t54"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 21,
+   "imageSha256": "c3bc2e0488325101e1392474f0c88dc8d61431d1be8a4c7f65cae1a441415d4c",
+   "units": [
+    {
+     "id": "p21.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "ביקוע ספונטני: טבלת נוקלידים",
+     "targets": [
+      "theory:E7-t55",
+      "theory:E7-t56",
+      "theory:E7-t57",
+      "theory:E7-t58",
+      "theory:E7-t59",
+      "theory:E7-t60",
+      "theory:E7-t61",
+      "theory:E7-t62",
+      "theory:E7-t63",
+      "theory:E7-t64",
+      "theory:E7-t65"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 22,
+   "imageSha256": "404dc5b89ec00aa0063791ee1d616d93d87d629a24f09089245c2df8de2e8cfd",
+   "units": [
+    {
+     "id": "p22.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "ביקוע מאולץ ותלותו באנרגיית הניטרון",
+     "targets": [
+      "theory:E7-t67",
+      "theory:E7-t68",
+      "theory:E7-t69"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 23,
+   "imageSha256": "fb9000caf12d8fa7c6e4a8794aaf5f9fd23f404d0c62d0a239dab9b1db3a6e08",
+   "units": [
+    {
+     "id": "p23.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חתך פעולה לביקוע לפי אנרגיה עבור ²³⁵U, ²³⁸U, ²³²Th",
+     "targets": [
+      "theory:E7-t70",
+      "theory:E7-t71"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 24,
+   "imageSha256": "fc480ba20d66c7d6320bf92c88d4f27e1e79c0e42919769ea12f8597f188b09c",
+   "units": [
+    {
+     "id": "p24.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "תגובת שרשרת כבסיס להפעלת כור",
+     "targets": [
+      "theory:E7-t72",
+      "theory:E7-t73",
+      "theory:E7-t74"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 25,
+   "imageSha256": "890c851e9c5e9cae0fe7ba08cc0848efef87e4314ffd527b87e5530ab696e9e4",
+   "units": [
+    {
+     "id": "p25.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "התפלגות תוצרי הביקוע: תלות בניטרון ובגרעין, צורת אוכף",
+     "targets": [
+      "theory:E7-t75",
+      "theory:E7-t76",
+      "theory:E7-t77",
+      "theory:E7-t78"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 26,
+   "imageSha256": "2b45eb4e121029542bf595f3f76a0688162a65dce055d0bc475df5686474ea66",
+   "units": [
+    {
+     "id": "p26.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "דוגמאות לתוצרי ביקוע וטבלת דעיכות (Sibczynski 2013)",
+     "targets": [
+      "theory:E7-t79",
+      "theory:E7-t80",
+      "theory:E7-t83",
+      "theory:E7-t84",
+      "theory:E7-t85",
+      "theory:E7-t86",
+      "theory:E7-t87"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 27,
+   "imageSha256": "13673097373493a619ef14c81412fe68fdb5c0cda32ebfbe1ff3a12139f7ab5e",
+   "units": [
+    {
+     "id": "p27.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "רדיואקטיביות תוצרי הביקוע ושפעם בפסולת",
+     "targets": [
+      "theory:E7-t79",
+      "theory:E7-t81",
+      "theory:E7-t82"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 28,
+   "imageSha256": "8753d340a141e3c54575b00daca3c09c50686452cbf60db6256aa319a772ec75",
+   "units": [
+    {
+     "id": "p28.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "חומרים כבדים הנוצרים בכור: ²³⁸U לוכד ניטרון, פלוטוניום ואמריציום",
+     "targets": [
+      "theory:E7-t88",
+      "theory:E7-t89",
+      "theory:E7-t90",
+      "theory:E7-t91",
+      "theory:E7-t92",
+      "theory:E7-t93"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 29,
+   "imageSha256": "2bc8d1a96cee0598d5d242a6b8a069dd719ece9cde2b63571b53260a1c9f1d76",
+   "units": [
+    {
+     "id": "p29.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "שרשרת דעיכה של חומרים נוצרים, מ-²⁴¹Am עד ²⁰⁵Tl",
+     "targets": [
+      "theory:E7-t94",
+      "theory:E7-t95",
+      "theory:E7-t96"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 30,
+   "imageSha256": "6ecc4f7af836cb7f5079927336f6b8e9963d904fe00693b7a6ec79319c40216b",
+   "units": [
+    {
+     "id": "p30.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "היתוך: הגדרה, מחסום אנרגטי, טוקמק",
+     "targets": [
+      "theory:E7-t97",
+      "theory:E7-t98",
+      "theory:E7-t99",
+      "theory:E7-t100",
+      "theory:E7-t101",
+      "theory:E7-t102"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 31,
+   "imageSha256": "8fdd458044b322c05173cc38010320a0e920b628527d0d706c7ece7292fdc4e6",
+   "units": [
+    {
+     "id": "p31.u1",
+     "kind": "marker",
+     "disposition": "admin",
+     "label": "סוף נושא 7",
+     "rationale": "שקופית סיום, בלי תוכן"
+    }
+   ]
+  }
+ ],
+ "lessonAdditions": [
+  {
+   "id": "a1",
+   "targets": [
+    "theory:E7-t43"
+   ],
+   "rationale": "תזכורת לכלל דעיכת אלפא מנושא 4; לא מופיעה בשקופית 8"
+  },
+  {
+   "id": "a2",
+   "targets": [
+    "theory:E7-t66"
+   ],
+   "rationale": "מסקנה שנגזרת מהטבלה ומשקופית 16 (Cf-252 כמקור ניטרונים); לא מנוסחת בשקופית"
+  }
+ ]
+}

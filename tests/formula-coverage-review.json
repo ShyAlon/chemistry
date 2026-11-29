@@ -5276,6 +5276,43 @@
    ],
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P13 (radii)."
+  },
+  "nuclear/E7/theory/3": {
+   "expression": "⁵⁹₂₇Co + n   → ⁶⁰₂₇Co + γ   ²³⁸₉₂U + n   → ²³⁹₉₂U",
+   "contextDigest": "5d8e8b7b6e042be0349c08ff180c3b71690f6bbcd52a6113f4aa2310358ced65",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "⁵⁹₂₇Co",
+     "kind": "label"
+    },
+    {
+     "text": "⁶⁰₂₇Co",
+     "kind": "label"
+    },
+    {
+     "text": "²³⁸₉₂U",
+     "kind": "label"
+    },
+    {
+     "text": "²³⁹₉₂U",
+     "kind": "label"
+    },
+    {
+     "text": "n",
+     "kind": "label"
+    },
+    {
+     "text": "γ",
+     "kind": "label"
+    },
+    {
+     "text": "→",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Nuclear E7 source-coverage repair: legacy capture-reaction display split into two lines (reviewer finding t04); same two reactions, no quantities."
   }
  },
  "legacyUnreviewed": {
@@ -5372,7 +5409,6 @@
   "nuclear/E4/theory/18": "e8f58699a05fa1dc8fda939a28cbe40f375afeea13a1f9a2f364ac0a802d4b45",
   "nuclear/E5/theory/7": "917fc418b93fa224b4e9eed81079bd07077e485ad7db5255c436abcb2c2a4b00",
   "nuclear/E5/theory/8": "48650d54857393c1480c370beff81f8a964eda6006486e70c101790ae82d1c96",
-  "nuclear/E7/theory/3": "2f837a04b5f224ad365922a44ac9ad860dcae93c16f91e23930959475b2d22b7",
   "84102/P1/נפח": "467e18ecabce505bb71ef6243b6d23685f29d9a38b0713ed8464e29be2488da9",
   "84102/P1/אורך": "1eeba4fafc5629883ba04cfc3d4e463b87735511f29b1ac4c3fc96bd21d7ddf8",
   "84102/P1/מסה ואנרגיה": "61173db742835c8bfb357e7c0ddac078ffaeaa66095a54359a8f307a72a604a2",

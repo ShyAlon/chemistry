@@ -1,0 +1,568 @@
+{
+ "schema": 2,
+ "course": "nuclear",
+ "topic": "E8",
+ "source": {
+  "sha256": "e7830a7403224aa2153f8cfb848d471a184dbf8f1de15437fff852e7b4f3a60b",
+  "kind": "pdf",
+  "pageCount": 32,
+  "locatorScheme": "pdf-page"
+ },
+ "authoredBy": [
+  "chat-01M8KZZHVW7X5R0R4Z4VAKETEG"
+ ],
+ "semanticReview": {
+  "status": "pending"
+ },
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "680a02f84cd77c7f2b60f0003a3a0f8b5d95b80a148f21bbab48d11c01fb3cb5",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "title",
+     "disposition": "admin",
+     "label": "שער נושא 8",
+     "rationale": "שער בלבד"
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "f6e1ac79de5fb7e253e82af211fc796ce9047bd4becfcc6ffe62ff9c6f7dbf9e",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "outline",
+     "disposition": "admin",
+     "label": "תוכן עניינים של ההרצאה",
+     "rationale": "מפת סילבוס, בלי תוכן מדעי"
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "a6b83558ace73742096cbbc99065760463c0468fd472dc0a091077ca53528bdc",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "צריכת אנרגיה לנפש: מפה וגרף",
+     "targets": [
+      "theory:E8-t01",
+      "theory:E8-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "imageSha256": "c8d32a0671a2e5637a2ccc3ca2ca410fd00ad1afdeb26529af61901a9b09141a",
+   "units": [
+    {
+     "id": "p04.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "ייצור חשמל לנפש במדינות נבחרות",
+     "targets": [
+      "theory:E8-t03"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "imageSha256": "4ee7d25c0ccd15a89b85af7a24777574ae51ccb192f9acca308d4947b6f4dbe1",
+   "units": [
+    {
+     "id": "p05.u1",
+     "kind": "equation",
+     "disposition": "corrected",
+     "label": "יעד רוח ימית של 30 GW והחישוב של 4.5%",
+     "targets": [
+      "theory:E8-t04",
+      "theory:E8-t05"
+     ],
+     "rationale": "30 GW × 16 h × 365 = 175,200 GWh; ÷ 4,000,000 GWh = 4.38%, לא 4.5%. חישוב ישיר על נתוני השקופית"
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "imageSha256": "c15c59ccedb2fb9fa20d42c5459395b733b092f265dbb38d4a0e0a15f0d081ad",
+   "units": [
+    {
+     "id": "p06.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "טבלת פליטות CO₂ וטבלת אנרגיה גרעינית ב-2023",
+     "targets": [
+      "theory:E8-t06",
+      "theory:E8-t07",
+      "theory:E8-t08"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "imageSha256": "71593dcfd1f53c84054f41bc5a0abd79cf028da51ed915a0e7fb2275eba31adb",
+   "units": [
+    {
+     "id": "p07.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "שיטות אגירת אנרגיה",
+     "targets": [
+      "theory:E8-t09",
+      "theory:E8-t10"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "imageSha256": "99bbd4c163ec6200a3ea0cdaf9980e41c68aebbd705be958239c8f6da886ef43",
+   "units": [
+    {
+     "id": "p08.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "כלכלת מימן ויעד דולר, קילוגרם, עשור",
+     "targets": [
+      "theory:E8-t11"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "imageSha256": "d1a657c5ed0532f60bb15c6de5bfde9fc6fad525bfa5ee28ee4fabcd2dea6ce4",
+   "units": [
+    {
+     "id": "p09.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "ייצור חשמל עולמי לפי מקור",
+     "targets": [
+      "theory:E8-t12"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "imageSha256": "38d7174abc07a4bceff506e0ab8b74fae0e0058a49e1bfe561964e395ac536d1",
+   "units": [
+    {
+     "id": "p10.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "ציטוט IAEA: אין אפס פליטות בלי גרעין",
+     "targets": [
+      "theory:E8-t13"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 11,
+   "imageSha256": "a50fdd8ede596b34e42f7e9087332b71221ab17cc85e482dc2212b89bf3dfd12",
+   "units": [
+    {
+     "id": "p11.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "תחזית תמהיל הדלקים בישראל וטבלת TWh",
+     "targets": [
+      "theory:E8-t14",
+      "theory:E8-t15"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 12,
+   "imageSha256": "c5325dbdf44ae9b5673ebaa841f07df9cb306f625170ac5fa6d5b2699fb04551",
+   "units": [
+    {
+     "id": "p12.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "טבלת השוואה: נצילות ויציבות",
+     "targets": [
+      "theory:E8-t16",
+      "theory:E8-t17",
+      "theory:E8-t18",
+      "theory:E8-t19"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "imageSha256": "d741963d607df0163c8fc245c0c68b86002d0f77c38a3fd239c6c9753f33ac05",
+   "units": [
+    {
+     "id": "p13.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "טבלאות שטח ודלק ל-5 TWh",
+     "targets": [
+      "theory:E8-t20",
+      "theory:E8-t21",
+      "theory:E8-t22",
+      "theory:E8-t23",
+      "theory:E8-t24"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 14,
+   "imageSha256": "0450206a2394328c344a4a11614eef827c3123e7d4fd9ca70d6ba0c5d7430c46",
+   "units": [
+    {
+     "id": "p14.u1",
+     "kind": "table",
+     "disposition": "corrected",
+     "label": "טבלאות עלויות ופסולת",
+     "targets": [
+      "theory:E8-t25",
+      "theory:E8-t26",
+      "theory:E8-t27",
+      "theory:E8-t28",
+      "theory:E8-t29",
+      "theory:E8-t30",
+      "theory:E8-t31",
+      "theory:E8-t32",
+      "theory:E8-t33",
+      "theory:E8-t34",
+      "theory:E8-t35",
+      "theory:E8-t36",
+      "theory:E8-t37",
+      "theory:E8-t38"
+     ],
+     "rationale": "חיבור עמודות השקופית: גז 1-1.3+30×0.15-0.3=5.5-10.3, פחם 2-3+30×0.1-0.2=5-9, לא 5.2-7.6 ו-6.8-12. חישוב ישיר"
+    }
+   ]
+  },
+  {
+   "page": 15,
+   "imageSha256": "883b94056145feedee5a3278d1986b8bb97b42dbe651766e58ce8d04aad67c31",
+   "units": [
+    {
+     "id": "p15.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "טבלת SMR בפיתוח",
+     "targets": [
+      "theory:E8-t39",
+      "theory:E8-t40",
+      "theory:E8-t41",
+      "theory:E8-t42",
+      "theory:E8-t43",
+      "theory:E8-t44",
+      "theory:E8-t45"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 16,
+   "imageSha256": "40e6afb96b36bed2c0ecdc6bcf1552669b45f9d58e9593503e47b4ce2483ed16",
+   "units": [
+    {
+     "id": "p16.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "שרשרת ייצור החשמל ומחזור הדלק",
+     "targets": [
+      "theory:E8-t46",
+      "theory:E8-t47"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 17,
+   "imageSha256": "b54da3a792595b48344c5e92fdcad3e4b2e5087c4bd7fd8be1ae8def4b239f0d",
+   "units": [
+    {
+     "id": "p17.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "תחזוקת ליבה: תמונת שטף ניטרונים",
+     "targets": [
+      "theory:E8-t48"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 18,
+   "imageSha256": "dccb83f5d89a60fe40a93e2059dbbe15964ec2193769abedbf988a0f294985ca",
+   "units": [
+    {
+     "id": "p18.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Chicago Pile 1, הכור הראשון",
+     "targets": [
+      "theory:E8-t49",
+      "theory:E8-t50"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 19,
+   "imageSha256": "1cd7bde1fea64bc46ca7e1e7582ca1fadc4997edfd720530212960c62d186a3c",
+   "units": [
+    {
+     "id": "p19.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "תמונה: כלי לחץ של כור",
+     "targets": [
+      "theory:E8-t51"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 20,
+   "imageSha256": "07e11c7024d0e4fe89a61504bf112511026678a1498362ef3a933d73bd47e70a",
+   "units": [
+    {
+     "id": "p20.u1",
+     "kind": "figure",
+     "disposition": "corrected",
+     "label": "תרשים עוגה של כורי כוח בעולם",
+     "targets": [
+      "theory:E8-t52",
+      "theory:E8-t53"
+     ],
+     "rationale": "הכיתוב \"PWR\" לתרשים ה-PHWR בשקופית 20 אינו נכון; ב-CANDU ובשקופית 26 מדובר בכור מים כבדים, כמו בטבלת השקופית 23"
+    }
+   ]
+  },
+  {
+   "page": 21,
+   "imageSha256": "80c163d7263b6538f31f9e8d253918018b0f6c72a5726649048c7f236adf9560",
+   "units": [
+    {
+     "id": "p21.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מערכות הכור 1: דלק, מקור ניטרונים, מאט, מוטות בקרה",
+     "targets": [
+      "theory:E8-t54",
+      "theory:E8-t55",
+      "theory:E8-t56",
+      "theory:E8-t57",
+      "theory:E8-t58"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 22,
+   "imageSha256": "c53d60a5d8b637acbc5d13c2feb96fbd7d495589714d3032fb474b289bc4d4b1",
+   "units": [
+    {
+     "id": "p22.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מערכות הכור 2: נוזל קירור, מחולל קיטור ו-N-16",
+     "targets": [
+      "theory:E8-t59"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 23,
+   "imageSha256": "17b579fe86991f5d0d0d7e8c18ddb6313b22b2ae9f09119de1b41923e5d5f024",
+   "units": [
+    {
+     "id": "p23.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "סוגי כורים, דורות ומאטים",
+     "targets": [
+      "theory:E8-t60",
+      "theory:E8-t61",
+      "theory:E8-t62",
+      "theory:E8-t63",
+      "theory:E8-t64",
+      "theory:E8-t65",
+      "theory:E8-t66",
+      "theory:E8-t67",
+      "theory:E8-t68",
+      "theory:E8-t69",
+      "theory:E8-t70",
+      "theory:E8-t71"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 24,
+   "imageSha256": "ccca9daf02b7d97d33cac70f9eedd493247dfee39de47ce61b5d606ff8c03e36",
+   "units": [
+    {
+     "id": "p24.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "כור PWR",
+     "targets": [
+      "theory:E8-t72",
+      "theory:E8-t73",
+      "theory:E8-t74",
+      "theory:E8-t75",
+      "theory:E8-t76",
+      "theory:E8-t77"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 25,
+   "imageSha256": "e0bb5b837370e10d2c22a44ac18553c50681cc2838bcdd646324e8b299e182e0",
+   "units": [
+    {
+     "id": "p25.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "כור BWR",
+     "targets": [
+      "theory:E8-t78",
+      "theory:E8-t79",
+      "theory:E8-t80",
+      "theory:E8-t81",
+      "theory:E8-t82",
+      "theory:E8-t83"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 26,
+   "imageSha256": "b33e4155dfa55cf35403c04d692c8db2fe2c90b09170756f67362af314a31f1f",
+   "units": [
+    {
+     "id": "p26.u1",
+     "kind": "figure",
+     "disposition": "corrected",
+     "label": "כור PHWR/CANDU",
+     "targets": [
+      "theory:E8-t84",
+      "theory:E8-t85",
+      "theory:E8-t86",
+      "theory:E8-t87",
+      "theory:E8-t88",
+      "theory:E8-t89",
+      "theory:E8-t90"
+     ],
+     "rationale": "כותרת התרשים \"PWR\" בשקופית 26 שגויה; הכור המצויר הוא PHWR לפי תוכן השקופית (מים כבדים, אורניום טבעי)"
+    }
+   ]
+  },
+  {
+   "page": 27,
+   "imageSha256": "a3c45b0693215755ce53378579c407d90999cd7e08c297ef854c7ad54cca3fb8",
+   "units": [
+    {
+     "id": "p27.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "תדלוק כורים",
+     "targets": [
+      "theory:E8-t91",
+      "theory:E8-t92",
+      "theory:E8-t93"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 28,
+   "imageSha256": "287d94a24863169739463b6a7c74dade95cdde877fc65c7e1711da1e17ee8ce2",
+   "units": [
+    {
+     "id": "p28.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "SMR של NuScale: נתוני מודול",
+     "targets": [
+      "theory:E8-t94",
+      "theory:E8-t95"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 29,
+   "imageSha256": "485f1ad1e144eb5265c3c949035004c218716272fb5a34959362af5068ab7b79",
+   "units": [
+    {
+     "id": "p29.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "תרשים מודול NuScale",
+     "targets": [
+      "theory:E8-t96"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 30,
+   "imageSha256": "fc0e5e905092e9626676601b3651505d4010f07a00be13798b6a78a8d155652d",
+   "units": [
+    {
+     "id": "p30.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "פסולת: דלק מושקע",
+     "targets": [
+      "theory:E8-t97",
+      "theory:E8-t98"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 31,
+   "imageSha256": "ba1308bdf8a19fc2c1ab8e48cbd6fee92b19fdbe3342a380a4a700cd452572a7",
+   "units": [
+    {
+     "id": "p31.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "סיכום",
+     "targets": [
+      "theory:E8-t99",
+      "theory:E8-t100"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 32,
+   "imageSha256": "d40f8267c96bc33a0a437311b4a4d1ed84aa7f367aeb86327e0ef289bc4e54e6",
+   "units": [
+    {
+     "id": "p32.u1",
+     "kind": "marker",
+     "disposition": "admin",
+     "label": "שקופית סיום והכותבים",
+     "rationale": "שקופית סיום, בלי תוכן"
+    }
+   ]
+  }
+ ]
+}

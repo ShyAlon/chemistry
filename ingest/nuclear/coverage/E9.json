@@ -1,0 +1,893 @@
+{
+ "schema": 2,
+ "course": "nuclear",
+ "topic": "E9",
+ "source": {
+  "sha256": "dce4016a7248fe97e5295021c1d5d4de36049092d26990efe2b2054d0c4a65af",
+  "kind": "pdf",
+  "pageCount": 47,
+  "locatorScheme": "pdf-page"
+ },
+ "lessonAdditions": [
+  {
+   "id": "a01",
+   "targets": [
+    "theory:E9-t163"
+   ],
+   "rationale": "Rn-222: מחצית חיים 3.8 ימים; Po-218 כ-3 דקות: epa.gov/radtown/radtown-radon-activity-4-half-life-radon"
+  }
+ ],
+ "authoredBy": [
+  "chat-01M8KZZHVW7X5R0R4Z4VAKETEG"
+ ],
+ "semanticReview": {
+  "status": "pending"
+ },
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "0567b464c631c21aedc63c5eeadd05f3cd2b3df6be674508656dcfdb95e89939",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "title",
+     "disposition": "admin",
+     "label": "שער נושא 9",
+     "rationale": "שער בלבד"
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "6b624ccab0585d95b754860fc8a100f715b6d2caff180f58553e430cfc9fdd34",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "outline",
+     "disposition": "admin",
+     "label": "נושאים עיקריים",
+     "rationale": "תוכן עניינים, בלי תוכן מדעי"
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "48f5ae68d41788672a2824b7b5b40d2118421119cbb445cd7eab71a5b3c572e5",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "outline",
+     "disposition": "admin",
+     "label": "כותרת מקטע: הגדרות, גדלים ויחידות",
+     "rationale": "שקופית כותרת בלבד"
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "imageSha256": "e227da493eaf608a8acd06983aff2ffec543fceda8181eae25359dbe024adc9b",
+   "units": [
+    {
+     "id": "p04.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "טווחי החדירה בחומר ותמונת נייר, אלומיניום, עופרת ומים",
+     "targets": [
+      "theory:E9-t01",
+      "theory:E9-t02",
+      "theory:E9-t03"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "imageSha256": "3ca1c5c56258b0ec077c6caa1837ae16f33be27323deb2d3b4fb9c84184a95a9",
+   "units": [
+    {
+     "id": "p05.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חשיפה חיצונית, זיהום חיצוני וזיהום פנימי",
+     "targets": [
+      "theory:E9-t04",
+      "theory:E9-t05",
+      "theory:E9-t06"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "imageSha256": "f076f1bff15b62a8ce2e2f90a2162e5dc93916dee08ad1d198dc17d4350a3307",
+   "units": [
+    {
+     "id": "p06.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "סדר אלפא, בטא וגמא בחשיפה חיצונית ופנימית",
+     "targets": [
+      "theory:E9-t07"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "imageSha256": "e1b5cf001a07dfdcf95b8a81f9ab58f1d7c3294fd1576f0638bf67e819c2fb64",
+   "units": [
+    {
+     "id": "p07.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מקור חתום ומקור פתוח",
+     "targets": [
+      "theory:E9-t08"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "imageSha256": "2855e1585d5f2a35301b3a5472f505135013f1aba7463a4fa65ee6227b3d4ad4",
+   "units": [
+    {
+     "id": "p08.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "חשיפה תעסוקתית, רפואית וציבורית",
+     "targets": [
+      "theory:E9-t08"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "imageSha256": "4e637bef7908ba537dd240e7f14d56ae31b9ac8e6cd7b9fa82cf24af23d1c169",
+   "units": [
+    {
+     "id": "p09.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אקטיביות ובקרל",
+     "targets": [
+      "theory:E9-t09",
+      "theory:E9-t10"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "imageSha256": "0b19d9bf221c4949bf9d23d243b1f5c1868405047a0137a1de39e73e9b5c124d",
+   "units": [
+    {
+     "id": "p10.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מנה נבלעת וגריי",
+     "targets": [
+      "theory:E9-t11"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 11,
+   "imageSha256": "239c4e7322c50dcf6553abddfcbed254ba892a4f14ca73d52bc3759a601c724c",
+   "units": [
+    {
+     "id": "p11.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "מנה שקולה ואפקטיבית וזיורט",
+     "targets": [
+      "theory:E9-t12",
+      "theory:E9-t13",
+      "theory:E9-t14"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 12,
+   "imageSha256": "c15a6693c9b12170231aa70b4be7904d2067d33004c0201e9f072b5fe374db3f",
+   "units": [
+    {
+     "id": "p12.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "מקדמי wR ו-wT ועקומת ניטרונים",
+     "targets": [
+      "theory:E9-t15",
+      "theory:E9-t16",
+      "theory:E9-t17",
+      "theory:E9-t18",
+      "theory:E9-t19",
+      "theory:E9-t20"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "imageSha256": "0fb85a49461a77646e4baa93472a30895b6085e4010ff8f897d6692b89fe30c6",
+   "units": [
+    {
+     "id": "p13.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "טבלת סיכום גדלים ויחידות ישנות",
+     "targets": [
+      "theory:E9-t21"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 14,
+   "imageSha256": "46d20f1910d1cdd1df2c259d294618c6d08289df4ce4b9ed4030c6634d35c0e5",
+   "units": [
+    {
+     "id": "p14.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "מנות טיפוסיות",
+     "targets": [
+      "theory:E9-t22",
+      "theory:E9-t23",
+      "theory:E9-t24",
+      "theory:E9-t25",
+      "theory:E9-t26"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 15,
+   "imageSha256": "a6d85a08e946fb9df18ea79e7335a12318e0e68b6a4697e647afc09a044a33e4",
+   "units": [
+    {
+     "id": "p15.u1",
+     "kind": "outline",
+     "disposition": "admin",
+     "label": "כותרת מקטע: השפעות ביולוגיות",
+     "rationale": "שקופית כותרת בלבד"
+    }
+   ]
+  },
+  {
+   "page": 16,
+   "imageSha256": "720e400b86f1cf02762d5252f956672c2b72786296b0bde0b5e984e47c9ef352",
+   "units": [
+    {
+     "id": "p16.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מקורות המידע על נזקי קרינה",
+     "targets": [
+      "theory:E9-t27",
+      "theory:E9-t28",
+      "theory:E9-t29",
+      "theory:E9-t30",
+      "theory:E9-t31",
+      "theory:E9-t32",
+      "theory:E9-t33",
+      "theory:E9-t34"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 17,
+   "imageSha256": "492d9e54760365d616322807f4e8f3eb7e780531bf565454fc15e6f90fddeef5",
+   "units": [
+    {
+     "id": "p17.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "אפקט סטוכסטי מול דטרמיניסטי",
+     "targets": [
+      "theory:E9-t35",
+      "theory:E9-t36",
+      "theory:E9-t37"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 18,
+   "imageSha256": "bc30bf567c567b2d569cf2d0ce7b92c6791bad00ea6cf7d4f8db79f02ea95923",
+   "units": [
+    {
+     "id": "p18.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "מאטום לגוף שלם",
+     "targets": [
+      "theory:E9-t38",
+      "theory:E9-t39",
+      "theory:E9-t40"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 19,
+   "imageSha256": "d682af093b801a416ceeb64ab352ab0c1589a911b61ad437f2946e25ea73a59e",
+   "units": [
+    {
+     "id": "p19.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "איך נוצר סרטן",
+     "targets": [
+      "theory:E9-t41",
+      "theory:E9-t42"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 20,
+   "imageSha256": "e5fa0550966c009d7f29fce93fdaa5aa9429514b70daa87443300b328e8c30e6",
+   "units": [
+    {
+     "id": "p20.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "נזק ל-DNA",
+     "targets": [
+      "theory:E9-t43"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 21,
+   "imageSha256": "c3397d0d0189d56a4e3815184ed654e9073ebfba01c69e05f10091884fd0014b",
+   "units": [
+    {
+     "id": "p21.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "גרף סיכון לינארי עד 2 Sv",
+     "targets": [
+      "theory:E9-t44",
+      "theory:E9-t45",
+      "theory:E9-t46"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 22,
+   "imageSha256": "d32ee005794a4c77e93cf2d67ce58f93f322f086ca4e8bff776c9f95794b22e7",
+   "units": [
+    {
+     "id": "p22.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "מודל LNT",
+     "targets": [
+      "theory:E9-t47"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 23,
+   "imageSha256": "2aa7cc4179f63225fd4f4736651188a4e1681b39ef65cb081fc27704e94ba107",
+   "units": [
+    {
+     "id": "p23.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "עקומה ירוקה קעורה על גרף LNT",
+     "targets": [
+      "theory:E9-t48",
+      "theory:E9-t49",
+      "theory:E9-t50",
+      "theory:E9-t51",
+      "theory:E9-t52"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 24,
+   "imageSha256": "63f0b71afb9b8a1dd3e60ccbe6311a0587bcbb96e3bb69d831c61f2fa224d5cf",
+   "units": [
+    {
+     "id": "p24.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "עקומה צהובה קמורה על גרף LNT",
+     "targets": [
+      "theory:E9-t48",
+      "theory:E9-t49",
+      "theory:E9-t50",
+      "theory:E9-t51",
+      "theory:E9-t52"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 25,
+   "imageSha256": "3e7a459f8b8257d6bc0b7f7dff696d3acbacc790d4de67032155fb01c510d83d",
+   "units": [
+    {
+     "id": "p25.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "עקומה כחולה מתחת לאפס על גרף LNT",
+     "targets": [
+      "theory:E9-t48",
+      "theory:E9-t49",
+      "theory:E9-t50",
+      "theory:E9-t51",
+      "theory:E9-t52"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 26,
+   "imageSha256": "13891174a7d258d991c83072a3784568fc1c7b16cd06184909ace981ff82dc11",
+   "units": [
+    {
+     "id": "p26.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "טבלת סיכון: 1 Sv, 1 mSv ו-2 mSv",
+     "targets": [
+      "theory:E9-t53"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 27,
+   "imageSha256": "d711c8aae7d36bdb6fade3a995e5e02c16a6f1dc90c371658e87572c0182ec96",
+   "units": [
+    {
+     "id": "p27.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "גרף שנות הופעת סרטן בהירושימה",
+     "targets": [
+      "theory:E9-t54"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 28,
+   "imageSha256": "ef139e9366084c09e754607bc21872ec5f9410a86511e31f7fb5d93c190c1241",
+   "units": [
+    {
+     "id": "p28.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "עקומת תמותה וסיכויי מוות עם טיפול ובלעדיו",
+     "targets": [
+      "theory:E9-t55",
+      "theory:E9-t56",
+      "theory:E9-t57",
+      "theory:E9-t58",
+      "theory:E9-t59",
+      "theory:E9-t60",
+      "theory:E9-t61",
+      "theory:E9-t62",
+      "theory:E9-t63"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 29,
+   "imageSha256": "ecabb6b9731c595daef3dde1dcf5c6f915404fc45476130bf77883e9c9a6af66",
+   "units": [
+    {
+     "id": "p29.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "מחלת קרינה חריפה: איברים וזמני הופעה",
+     "targets": [
+      "theory:E9-t64",
+      "theory:E9-t65",
+      "theory:E9-t66",
+      "theory:E9-t67",
+      "theory:E9-t68",
+      "theory:E9-t69",
+      "theory:E9-t70",
+      "theory:E9-t71",
+      "theory:E9-t72",
+      "theory:E9-t73",
+      "theory:E9-t74",
+      "theory:E9-t75",
+      "theory:E9-t76",
+      "theory:E9-t77",
+      "theory:E9-t78",
+      "theory:E9-t79"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 30,
+   "imageSha256": "f3c4e29cb22d10c76de9bb8ec3698adc4f9750859705d70609dd8f223482faed",
+   "units": [
+    {
+     "id": "p30.u1",
+     "kind": "outline",
+     "disposition": "admin",
+     "label": "כותרת מקטע: עקרונות בהגנה מקרינה",
+     "rationale": "שקופית כותרת בלבד"
+    }
+   ]
+  },
+  {
+   "page": 31,
+   "imageSha256": "242fe686882ccaf0c650b6730783595d4f2ba0bda28136f14806ac87ba796cbb",
+   "units": [
+    {
+     "id": "p31.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "שלושת עקרונות ההגנה",
+     "targets": [
+      "theory:E9-t80",
+      "theory:E9-t81",
+      "theory:E9-t82",
+      "theory:E9-t83"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 32,
+   "imageSha256": "8809576af94b3e248b5ca0507dc80329c88912d50e5ffb410b7620fe7af989d3",
+   "units": [
+    {
+     "id": "p32.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "הצדקה: תועלת גדולה מהנזק",
+     "targets": [
+      "theory:E9-t80",
+      "theory:E9-t81",
+      "theory:E9-t82",
+      "theory:E9-t83"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 33,
+   "imageSha256": "9c1db69be4b0b1c39388155d869f82ae9d90a5f4e16da0c8d46fa0667092454e",
+   "units": [
+    {
+     "id": "p33.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אופטימיזציה: האם יש תחליף",
+     "targets": [
+      "theory:E9-t80",
+      "theory:E9-t81",
+      "theory:E9-t82",
+      "theory:E9-t83"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 34,
+   "imageSha256": "270f66cf846655c35eb09b398f3bb18ee32e6619792e391615fb33a3deba7e02",
+   "units": [
+    {
+     "id": "p34.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "ALARA",
+     "targets": [
+      "theory:E9-t80",
+      "theory:E9-t81",
+      "theory:E9-t82",
+      "theory:E9-t83"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 35,
+   "imageSha256": "3c73f1f24dd3823707a8db8dffb1f8832e4a04e3e0559f14a6fe1401bbbc7965",
+   "units": [
+    {
+     "id": "p35.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "חסמי מנה",
+     "targets": [
+      "theory:E9-t80",
+      "theory:E9-t81",
+      "theory:E9-t82",
+      "theory:E9-t83"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 36,
+   "imageSha256": "29b1c198577eeff503246e02d2ad28570762cc5773917e6c6bce4b1f3bf8e673",
+   "units": [
+    {
+     "id": "p36.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "גבולות מנה לציבור, לעובדים ולעובדות בהיריון",
+     "targets": [
+      "theory:E9-t84",
+      "theory:E9-t85",
+      "theory:E9-t86",
+      "theory:E9-t87",
+      "theory:E9-t88"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 37,
+   "imageSha256": "490716c8760ea12288b3cfc80f950ad1b78a7bcdbe806b3794c1a818b67fa848",
+   "units": [
+    {
+     "id": "p37.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "גבולות מנה לעובדי חירום",
+     "targets": [
+      "theory:E9-t89",
+      "theory:E9-t90",
+      "theory:E9-t91",
+      "theory:E9-t92"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 38,
+   "imageSha256": "3378ecdae324a435790a4c1f73bac11d1634679c882fbc98636217d0920a6f10",
+   "units": [
+    {
+     "id": "p38.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מיגון, מרחק וזמן",
+     "targets": [
+      "theory:E9-t93",
+      "theory:E9-t94",
+      "theory:E9-t95",
+      "theory:E9-t96"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 39,
+   "imageSha256": "d2a1a8dfeb05be4c9eee175163a9df3bb938ac9ef37d15c98fec896ba3e52203",
+   "units": [
+    {
+     "id": "p39.u1",
+     "kind": "outline",
+     "disposition": "admin",
+     "label": "כותרת מקטע: קרינת הרקע",
+     "rationale": "שקופית כותרת בלבד"
+    }
+   ]
+  },
+  {
+   "page": 40,
+   "imageSha256": "c0b551f7cc934fee150619da33f82d916351febb261a9fa0c9045d09140cfd99",
+   "units": [
+    {
+     "id": "p40.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מקורות טבעיים לקרינת הרקע",
+     "targets": [
+      "theory:E9-t97",
+      "theory:E9-t98"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 41,
+   "imageSha256": "c0aeab54373e35ccf536b4700b96fd9439ddea2948ccd53843297124ec774ecf",
+   "units": [
+    {
+     "id": "p41.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "קרינה קוסמית וגרף קצב מנה לפי גובה",
+     "targets": [
+      "theory:E9-t99",
+      "theory:E9-t100",
+      "theory:E9-t101",
+      "theory:E9-t102",
+      "theory:E9-t103",
+      "theory:E9-t104",
+      "theory:E9-t105"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 42,
+   "imageSha256": "2b5738d481aa6a12500dfe1514064bb3e2bd33a86594e512dca6ab6a737badf5",
+   "units": [
+    {
+     "id": "p42.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "רדיונוקלידים קוסמוגניים וראשוניים",
+     "targets": [
+      "theory:E9-t106",
+      "theory:E9-t107",
+      "theory:E9-t108",
+      "theory:E9-t109",
+      "theory:E9-t110",
+      "theory:E9-t111",
+      "theory:E9-t112",
+      "theory:E9-t113",
+      "theory:E9-t114",
+      "theory:E9-t115",
+      "theory:E9-t116",
+      "theory:E9-t117",
+      "theory:E9-t118",
+      "theory:E9-t119",
+      "theory:E9-t120",
+      "theory:E9-t121",
+      "theory:E9-t122",
+      "theory:E9-t123",
+      "theory:E9-t124",
+      "theory:E9-t125",
+      "theory:E9-t126",
+      "theory:E9-t127",
+      "theory:E9-t128",
+      "theory:E9-t129",
+      "theory:E9-t130",
+      "theory:E9-t131",
+      "theory:E9-t132",
+      "theory:E9-t133",
+      "theory:E9-t134",
+      "theory:E9-t135",
+      "theory:E9-t136",
+      "theory:E9-t137",
+      "theory:E9-t138",
+      "theory:E9-t139",
+      "theory:E9-t140",
+      "theory:E9-t141",
+      "theory:E9-t142",
+      "theory:E9-t143",
+      "theory:E9-t144",
+      "theory:E9-t145",
+      "theory:E9-t146"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 43,
+   "imageSha256": "46d1b158158296844053038bade848eff23b2aaf17ef9d5dc2a7831937d50368",
+   "units": [
+    {
+     "id": "p43.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "שרשראות דעיכה ורדיום במים",
+     "targets": [
+      "theory:E9-t147"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 44,
+   "imageSha256": "82635fe60c1f75237e1e702acef4aee7bcc169a1fe370aacaa6954f1b89dc5cb",
+   "units": [
+    {
+     "id": "p44.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "מפת רקע באירופה ועוגת הרקע בישראל",
+     "targets": [
+      "theory:E9-t148",
+      "theory:E9-t149",
+      "theory:E9-t150",
+      "theory:E9-t151",
+      "theory:E9-t152",
+      "theory:E9-t153",
+      "theory:E9-t154"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 45,
+   "imageSha256": "b494ffed8aeba0d9a13fef864f955378a0bfd70a746d39ee3438b1abb1b1105d",
+   "units": [
+    {
+     "id": "p45.u1",
+     "kind": "concept",
+     "disposition": "corrected",
+     "label": "גז הראדון",
+     "targets": [
+      "theory:E9-t155",
+      "theory:E9-t156",
+      "theory:E9-t157",
+      "theory:E9-t158",
+      "theory:E9-t159",
+      "theory:E9-t160",
+      "theory:E9-t161",
+      "theory:E9-t162"
+     ],
+     "rationale": "השקופית כותבת מחצית חיים של דקות; ראדון 222 הוא 3.8 ימים, ובנותיו כמו Po-218 כ-3 דקות: epa.gov/radtown/radtown-radon-activity-4-half-life-radon"
+    }
+   ]
+  },
+  {
+   "page": 46,
+   "imageSha256": "4389f8d14f3e15262ab3f8a43d648caea5a8c5598a9e5c53d32a284beeb1f49e",
+   "units": [
+    {
+     "id": "p46.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "מנה ממוצעת בארצות הברית 2006: עוגה וטבלה",
+     "targets": [
+      "theory:E9-t164",
+      "theory:E9-t165",
+      "theory:E9-t166",
+      "theory:E9-t167",
+      "theory:E9-t168",
+      "theory:E9-t169",
+      "theory:E9-t170",
+      "theory:E9-t171",
+      "theory:E9-t172",
+      "theory:E9-t173",
+      "theory:E9-t174",
+      "theory:E9-t175",
+      "theory:E9-t176",
+      "theory:E9-t177",
+      "theory:E9-t178",
+      "theory:E9-t179",
+      "theory:E9-t180",
+      "theory:E9-t181",
+      "theory:E9-t182",
+      "theory:E9-t183",
+      "theory:E9-t184",
+      "theory:E9-t185",
+      "theory:E9-t186",
+      "theory:E9-t187"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 47,
+   "imageSha256": "08d1763d8ee85edd8f6673d71b869b332972dc2053be4293b987410e5d8cdd5f",
+   "units": [
+    {
+     "id": "p47.u1",
+     "kind": "marker",
+     "disposition": "admin",
+     "label": "שקופית סיום והכותבים",
+     "rationale": "שקופית סיום; הכיתוב \"סוף נושא 7\" שגוי"
+    }
+   ]
+  }
+ ]
+}

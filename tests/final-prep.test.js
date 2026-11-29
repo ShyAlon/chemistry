@@ -27,6 +27,8 @@ test('final preparation is append-only on exact reviewed main; every other byte 
  {const n=original.courses.find(c=>c.id==='nuclear'),i=n.topics.findIndex(t=>t.id==='E6');n.topics[i]=JSON.parse(readFileSync(new URL('./fixtures/nuclear-E6-before-repair.json',import.meta.url)))}
  // Nuclear E7 was intentionally repaired (source coverage, stable ids, arithmetic and unit corrections); same fixture pattern as E5/E6.
  {const n=original.courses.find(c=>c.id==='nuclear'),i=n.topics.findIndex(t=>t.id==='E7');n.topics[i]=JSON.parse(readFileSync(new URL('./fixtures/nuclear-E7-before-repair.json',import.meta.url)))}
+ // Nuclear E9 was intentionally repaired (source coverage, stable ids, unsupported-claim and internal-code removals); same fixture pattern as E5-E7.
+ {const n=original.courses.find(c=>c.id==='nuclear'),i=n.topics.findIndex(t=>t.id==='E9');n.topics[i]=JSON.parse(readFileSync(new URL('./fixtures/nuclear-E9-before-repair.json',import.meta.url)))}
 // Solid State SS1-SS4 gained stable theory-block ids for source-coverage mapping; same fixture pattern as E5/E6.
  for(const id of ['SS1','SS2','SS3','SS4']){const n=original.courses.find(c=>c.id==='solid-state'),i=n.topics.findIndex(t=>t.id===id);n.topics[i]=JSON.parse(readFileSync(new URL('./fixtures/solid-state-'+id+'-before-repair.json',import.meta.url)))}
  original.courses=original.courses.filter(c=>c.id!=='general-chemistry-2');

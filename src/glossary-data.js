@@ -242,9 +242,9 @@ export const glossary={
  {slug:'radiation-weighting',he:'מקדמי הקרינה',en:'Radiation Weighting Factor',topic:'E9',aliases:['wR'],def:'מכפיל הנזק הביולוגי של סוג הקרינה: פוטונים ובטא wR=1, אלפא wR=20, ניטרונים 2.5-20 לפי אנרגיה. מגשר מ־Gy ל־Sv.'},
  {slug:'deterministic',he:'אפקטים דטרמיניסטיים',en:'Deterministic Effects',topic:'E9',def:'נזקים עם סף מנה: מחלת קרינה חריפה, כוויות, אובדן מח עצם. חומרתם עולה עם המנה.'},
  {slug:'stochastic',he:'אפקטים סטוכסטיים',en:'Stochastic Effects',topic:'E9',def:'נזקים הסתברותיים בלי סף ידוע: סרטן ואפקטים תורשתיים. ההסתברות עולה עם המנה, לא החומרה.'},
- {slug:'lnt',he:'המודל הלינארי ללא סף',en:'Linear No-Threshold Model',topic:'E9',aliases:['LNT'],def:'הנחת הזהירות: סיכון הקרינה פרופורציוני למנה עד אפס. מבוסס בעיקר על מחקר ניצולי הירושימה ונגסאקי (LSS).'},
- {slug:'alara',he:'עקרון ALARA',en:'ALARA',topic:'E9',def:'As Low As Reasonably Achievable: המנה נמוכה ככל הסביר תוך שקלול כלכלי וחברתי. זרוע האופטימיזציה של עקרונות ה־ICRP.'},
- {slug:'radiation-protection',he:'עקרונות ההגנה מקרינה',en:'Radiation Protection Principles',topic:'E9',aliases:['ICRP','Justification','Dose limitation','ALARA'],def:'עקרונות ה־ICRP: הצדקה (Justification), אופטימיזציה (ALARA) והגבלת מנה (Dose limitation). בפועל: זמן, מרחק ומיגון.'},
+ {slug:'lnt',he:'המודל הלינארי ללא סף',en:'Linear No-Threshold Model',topic:'E9',aliases:['LNT'],def:'מודל שבו סיכון הקרינה פרופורציוני למנה עד אפס. מבוסס בעיקר על מחקר ניצולי הירושימה ונגסאקי (LSS).'},
+ {slug:'alara',he:'עקרון ALARA',en:'ALARA',topic:'E9',def:'As Low As Reasonably Achievable: המנה נמוכה ככל הסביר תוך שקלול כלכלי וחברתי. זה עקרון האופטימיזציה.'},
+ {slug:'radiation-protection',he:'עקרונות ההגנה מקרינה',en:'Radiation Protection Principles',topic:'E9',aliases:['Justification','Dose limitation','ALARA'],def:'הצדקה (Justification), אופטימיזציה (ALARA) והגבלת מנה (Dose limitation). כללי עבודה בטוחה: מיגון, מרחק וזמן.'},
 ],
 'general-chemistry-2':[
  {slug:'reaction-quotient',he:'מנת התגובה',en:'Reaction Quotient',topic:'E1',aliases:['Q'],def:'Q בנוי כמו K מהריכוזים (או הלחצים) ברגע נתון, ללא מוצקים נקיים. השוואה בין Q ל-K קובעת לאיזה כיוון התגובה תתקדם.'},

@@ -12,7 +12,7 @@
   {
    "id": "a01",
    "targets": [
-    "theory:E9-t174"
+    "theory:E9-t179"
    ],
    "rationale": "Rn-222: מחצית חיים 3.8 ימים; Po-218 כ-3 דקות: epa.gov/radtown/radtown-radon-activity-4-half-life-radon"
   }
@@ -220,7 +220,12 @@
      "disposition": "covered",
      "label": "טבלת סיכום גדלים ויחידות ישנות",
      "targets": [
-      "theory:E9-t21"
+      "theory:E9-t21",
+      "theory:E9-t22",
+      "theory:E9-t23",
+      "theory:E9-t24",
+      "theory:E9-t25",
+      "theory:E9-t26"
      ]
     }
    ]
@@ -235,16 +240,16 @@
      "disposition": "covered",
      "label": "מנות טיפוסיות",
      "targets": [
-      "theory:E9-t22",
-      "theory:E9-t23",
-      "theory:E9-t24",
-      "theory:E9-t25",
-      "theory:E9-t26",
       "theory:E9-t27",
       "theory:E9-t28",
       "theory:E9-t29",
       "theory:E9-t30",
-      "theory:E9-t31"
+      "theory:E9-t31",
+      "theory:E9-t32",
+      "theory:E9-t33",
+      "theory:E9-t34",
+      "theory:E9-t35",
+      "theory:E9-t36"
      ]
     }
    ]
@@ -272,14 +277,14 @@
      "disposition": "covered",
      "label": "מקורות המידע על נזקי קרינה",
      "targets": [
-      "theory:E9-t32",
-      "theory:E9-t33",
-      "theory:E9-t34",
-      "theory:E9-t35",
-      "theory:E9-t36",
       "theory:E9-t37",
       "theory:E9-t38",
-      "theory:E9-t39"
+      "theory:E9-t39",
+      "theory:E9-t40",
+      "theory:E9-t41",
+      "theory:E9-t42",
+      "theory:E9-t43",
+      "theory:E9-t44"
      ]
     }
    ]
@@ -294,9 +299,9 @@
      "disposition": "covered",
      "label": "אפקט סטוכסטי מול דטרמיניסטי",
      "targets": [
-      "theory:E9-t40",
-      "theory:E9-t41",
-      "theory:E9-t42"
+      "theory:E9-t45",
+      "theory:E9-t46",
+      "theory:E9-t47"
      ]
     }
    ]
@@ -311,9 +316,9 @@
      "disposition": "covered",
      "label": "מאטום לגוף שלם",
      "targets": [
-      "theory:E9-t43",
-      "theory:E9-t44",
-      "theory:E9-t45"
+      "theory:E9-t48",
+      "theory:E9-t49",
+      "theory:E9-t50"
      ]
     }
    ]
@@ -328,8 +333,8 @@
      "disposition": "covered",
      "label": "איך נוצר סרטן",
      "targets": [
-      "theory:E9-t46",
-      "theory:E9-t47"
+      "theory:E9-t51",
+      "theory:E9-t52"
      ]
     }
    ]
@@ -344,7 +349,7 @@
      "disposition": "covered",
      "label": "נזק ל-DNA",
      "targets": [
-      "theory:E9-t48"
+      "theory:E9-t53"
      ]
     }
    ]
@@ -359,9 +364,9 @@
      "disposition": "covered",
      "label": "גרף סיכון לינארי עד 2 Sv",
      "targets": [
-      "theory:E9-t49",
-      "theory:E9-t50",
-      "theory:E9-t51"
+      "theory:E9-t54",
+      "theory:E9-t55",
+      "theory:E9-t56"
      ]
     }
    ]
@@ -376,7 +381,7 @@
      "disposition": "covered",
      "label": "מודל LNT",
      "targets": [
-      "theory:E9-t52"
+      "theory:E9-t57"
      ]
     }
    ]
@@ -391,11 +396,11 @@
      "disposition": "covered",
      "label": "עקומה ירוקה קעורה על גרף LNT",
      "targets": [
-      "theory:E9-t53",
-      "theory:E9-t54",
-      "theory:E9-t55",
-      "theory:E9-t56",
-      "theory:E9-t57"
+      "theory:E9-t58",
+      "theory:E9-t59",
+      "theory:E9-t60",
+      "theory:E9-t61",
+      "theory:E9-t62"
      ]
     }
    ]
@@ -410,11 +415,11 @@
      "disposition": "covered",
      "label": "עקומה צהובה קמורה על גרף LNT",
      "targets": [
-      "theory:E9-t53",
-      "theory:E9-t54",
-      "theory:E9-t55",
-      "theory:E9-t56",
-      "theory:E9-t57"
+      "theory:E9-t58",
+      "theory:E9-t59",
+      "theory:E9-t60",
+      "theory:E9-t61",
+      "theory:E9-t62"
      ]
     }
    ]
@@ -429,11 +434,11 @@
      "disposition": "covered",
      "label": "עקומה כחולה מתחת לאפס על גרף LNT",
      "targets": [
-      "theory:E9-t53",
-      "theory:E9-t54",
-      "theory:E9-t55",
-      "theory:E9-t56",
-      "theory:E9-t57"
+      "theory:E9-t58",
+      "theory:E9-t59",
+      "theory:E9-t60",
+      "theory:E9-t61",
+      "theory:E9-t62"
      ]
     }
    ]
@@ -448,11 +453,11 @@
      "disposition": "covered",
      "label": "טבלת סיכון: 1 Sv, 1 mSv ו-2 mSv",
      "targets": [
-      "theory:E9-t58",
-      "theory:E9-t59",
-      "theory:E9-t60",
-      "theory:E9-t61",
-      "theory:E9-t62"
+      "theory:E9-t63",
+      "theory:E9-t64",
+      "theory:E9-t65",
+      "theory:E9-t66",
+      "theory:E9-t67"
      ]
     }
    ]
@@ -467,7 +472,7 @@
      "disposition": "covered",
      "label": "גרף שנות הופעת סרטן בהירושימה",
      "targets": [
-      "theory:E9-t63"
+      "theory:E9-t68"
      ]
     }
    ]
@@ -482,16 +487,16 @@
      "disposition": "covered",
      "label": "עקומת תמותה וסיכויי מוות עם טיפול ובלעדיו",
      "targets": [
-      "theory:E9-t64",
-      "theory:E9-t65",
-      "theory:E9-t66",
-      "theory:E9-t67",
-      "theory:E9-t68",
       "theory:E9-t69",
       "theory:E9-t70",
       "theory:E9-t71",
       "theory:E9-t72",
-      "theory:E9-t73"
+      "theory:E9-t73",
+      "theory:E9-t74",
+      "theory:E9-t75",
+      "theory:E9-t76",
+      "theory:E9-t77",
+      "theory:E9-t78"
      ]
     }
    ]
@@ -506,11 +511,6 @@
      "disposition": "covered",
      "label": "מחלת קרינה חריפה: איברים וזמני הופעה",
      "targets": [
-      "theory:E9-t74",
-      "theory:E9-t75",
-      "theory:E9-t76",
-      "theory:E9-t77",
-      "theory:E9-t78",
       "theory:E9-t79",
       "theory:E9-t80",
       "theory:E9-t81",
@@ -521,7 +521,12 @@
       "theory:E9-t86",
       "theory:E9-t87",
       "theory:E9-t88",
-      "theory:E9-t89"
+      "theory:E9-t89",
+      "theory:E9-t90",
+      "theory:E9-t91",
+      "theory:E9-t92",
+      "theory:E9-t93",
+      "theory:E9-t94"
      ]
     }
    ]
@@ -549,10 +554,10 @@
      "disposition": "covered",
      "label": "שלושת עקרונות ההגנה",
      "targets": [
-      "theory:E9-t90",
-      "theory:E9-t91",
-      "theory:E9-t92",
-      "theory:E9-t93"
+      "theory:E9-t95",
+      "theory:E9-t96",
+      "theory:E9-t97",
+      "theory:E9-t98"
      ]
     }
    ]
@@ -567,10 +572,10 @@
      "disposition": "covered",
      "label": "הצדקה: תועלת גדולה מהנזק",
      "targets": [
-      "theory:E9-t90",
-      "theory:E9-t91",
-      "theory:E9-t92",
-      "theory:E9-t93"
+      "theory:E9-t95",
+      "theory:E9-t96",
+      "theory:E9-t97",
+      "theory:E9-t98"
      ]
     }
    ]
@@ -585,10 +590,10 @@
      "disposition": "covered",
      "label": "אופטימיזציה: האם יש תחליף",
      "targets": [
-      "theory:E9-t90",
-      "theory:E9-t91",
-      "theory:E9-t92",
-      "theory:E9-t93"
+      "theory:E9-t95",
+      "theory:E9-t96",
+      "theory:E9-t97",
+      "theory:E9-t98"
      ]
     }
    ]
@@ -603,10 +608,10 @@
      "disposition": "covered",
      "label": "ALARA",
      "targets": [
-      "theory:E9-t90",
-      "theory:E9-t91",
-      "theory:E9-t92",
-      "theory:E9-t93"
+      "theory:E9-t95",
+      "theory:E9-t96",
+      "theory:E9-t97",
+      "theory:E9-t98"
      ]
     }
    ]
@@ -621,10 +626,10 @@
      "disposition": "covered",
      "label": "חסמי מנה",
      "targets": [
-      "theory:E9-t90",
-      "theory:E9-t91",
-      "theory:E9-t92",
-      "theory:E9-t93"
+      "theory:E9-t95",
+      "theory:E9-t96",
+      "theory:E9-t97",
+      "theory:E9-t98"
      ]
     }
    ]
@@ -639,11 +644,11 @@
      "disposition": "covered",
      "label": "גבולות מנה לציבור, לעובדים ולעובדות בהיריון",
      "targets": [
-      "theory:E9-t94",
-      "theory:E9-t95",
-      "theory:E9-t96",
-      "theory:E9-t97",
-      "theory:E9-t98"
+      "theory:E9-t99",
+      "theory:E9-t100",
+      "theory:E9-t101",
+      "theory:E9-t102",
+      "theory:E9-t103"
      ]
     }
    ]
@@ -658,10 +663,10 @@
      "disposition": "covered",
      "label": "גבולות מנה לעובדי חירום",
      "targets": [
-      "theory:E9-t99",
-      "theory:E9-t100",
-      "theory:E9-t101",
-      "theory:E9-t102"
+      "theory:E9-t104",
+      "theory:E9-t105",
+      "theory:E9-t106",
+      "theory:E9-t107"
      ]
     }
    ]
@@ -676,10 +681,10 @@
      "disposition": "covered",
      "label": "מיגון, מרחק וזמן",
      "targets": [
-      "theory:E9-t103",
-      "theory:E9-t104",
-      "theory:E9-t105",
-      "theory:E9-t106"
+      "theory:E9-t108",
+      "theory:E9-t109",
+      "theory:E9-t110",
+      "theory:E9-t111"
      ]
     }
    ]
@@ -707,8 +712,8 @@
      "disposition": "covered",
      "label": "מקורות טבעיים לקרינת הרקע",
      "targets": [
-      "theory:E9-t107",
-      "theory:E9-t108"
+      "theory:E9-t112",
+      "theory:E9-t113"
      ]
     }
    ]
@@ -723,13 +728,13 @@
      "disposition": "covered",
      "label": "קרינה קוסמית וגרף קצב מנה לפי גובה",
      "targets": [
-      "theory:E9-t109",
-      "theory:E9-t110",
-      "theory:E9-t111",
-      "theory:E9-t112",
-      "theory:E9-t113",
       "theory:E9-t114",
-      "theory:E9-t115"
+      "theory:E9-t115",
+      "theory:E9-t116",
+      "theory:E9-t117",
+      "theory:E9-t118",
+      "theory:E9-t119",
+      "theory:E9-t120"
      ]
     }
    ]
@@ -744,11 +749,6 @@
      "disposition": "covered",
      "label": "רדיונוקלידים קוסמוגניים וראשוניים",
      "targets": [
-      "theory:E9-t116",
-      "theory:E9-t117",
-      "theory:E9-t118",
-      "theory:E9-t119",
-      "theory:E9-t120",
       "theory:E9-t121",
       "theory:E9-t122",
       "theory:E9-t123",
@@ -784,7 +784,12 @@
       "theory:E9-t153",
       "theory:E9-t154",
       "theory:E9-t155",
-      "theory:E9-t156"
+      "theory:E9-t156",
+      "theory:E9-t157",
+      "theory:E9-t158",
+      "theory:E9-t159",
+      "theory:E9-t160",
+      "theory:E9-t161"
      ]
     }
    ]
@@ -799,7 +804,7 @@
      "disposition": "covered",
      "label": "שרשראות דעיכה ורדיום במים",
      "targets": [
-      "theory:E9-t157"
+      "theory:E9-t162"
      ]
     }
    ]
@@ -814,14 +819,14 @@
      "disposition": "covered",
      "label": "מפת רקע באירופה ועוגת הרקע בישראל",
      "targets": [
-      "theory:E9-t158",
-      "theory:E9-t159",
-      "theory:E9-t160",
-      "theory:E9-t161",
-      "theory:E9-t162",
       "theory:E9-t163",
       "theory:E9-t164",
-      "theory:E9-t165"
+      "theory:E9-t165",
+      "theory:E9-t166",
+      "theory:E9-t167",
+      "theory:E9-t168",
+      "theory:E9-t169",
+      "theory:E9-t170"
      ]
     }
    ]
@@ -836,14 +841,14 @@
      "disposition": "corrected",
      "label": "גז הראדון",
      "targets": [
-      "theory:E9-t166",
-      "theory:E9-t167",
-      "theory:E9-t168",
-      "theory:E9-t169",
-      "theory:E9-t170",
       "theory:E9-t171",
       "theory:E9-t172",
-      "theory:E9-t173"
+      "theory:E9-t173",
+      "theory:E9-t174",
+      "theory:E9-t175",
+      "theory:E9-t176",
+      "theory:E9-t177",
+      "theory:E9-t178"
      ],
      "rationale": "השקופית כותבת מחצית חיים של דקות; ראדון 222 הוא 3.8 ימים, ובנותיו כמו Po-218 כ-3 דקות: epa.gov/radtown/radtown-radon-activity-4-half-life-radon"
     }
@@ -859,11 +864,6 @@
      "disposition": "covered",
      "label": "מנה ממוצעת בארצות הברית 2006: עוגה וטבלה",
      "targets": [
-      "theory:E9-t175",
-      "theory:E9-t176",
-      "theory:E9-t177",
-      "theory:E9-t178",
-      "theory:E9-t179",
       "theory:E9-t180",
       "theory:E9-t181",
       "theory:E9-t182",
@@ -882,7 +882,12 @@
       "theory:E9-t195",
       "theory:E9-t196",
       "theory:E9-t197",
-      "theory:E9-t198"
+      "theory:E9-t198",
+      "theory:E9-t199",
+      "theory:E9-t200",
+      "theory:E9-t201",
+      "theory:E9-t202",
+      "theory:E9-t203"
      ]
     }
    ]

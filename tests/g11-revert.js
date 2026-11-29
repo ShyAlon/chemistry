@@ -45,6 +45,18 @@ export function revertG11(t){
   for(const e of m.quiz){const q=t.content.quiz.find(q=>q.id===e.id);if(!q)continue;for(const [f,v] of Object.entries(e.fields)){if(!eq(q[f],v.new)||(f in q)!==v.newPresent)continue;if(v.oldPresent)q[f]=structuredClone(v.old);else delete q[f]}}
   return t;
  }
+ if(t.id==='G16'){ // G16 completeness: restore every explicitly listed rewrite to the exact pinned main (0e71ee4) value; see tests/g16-narrowness.test.js.
+  const m=JSON.parse(_rf(new URL('./g16-rewrites.json',import.meta.url)));
+  const _si=o=>typeof o==='string'?o.replace(/[\u2066\u2069]/g,''):Array.isArray(o)?o.map(_si):(o&&typeof o==='object')?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,_si(v)])):o;
+  t.content=_si(t.content);
+  const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  for(const e of m.meta)if(eq(t[e.path],e.new))t[e.path]=structuredClone(e.old);
+  const noId=o=>{const {id,...r}=o;return r};
+  for(const e of m.theory){const k=t.content.theory.findIndex(b=>eq(noId(b),noId(e.new)));if(k>=0){const hadId='id' in t.content.theory[k];t.content.theory[k]=hadId?structuredClone(e.old):noId(structuredClone(e.old))}}
+  for(const e of m.worked)if(eq(t.content.worked[e.index],e.new))t.content.worked[e.index]=structuredClone(e.old);
+  for(const e of m.quiz){const q=t.content.quiz.find(q=>q.id===e.id);if(!q)continue;for(const [f,v] of Object.entries(e.fields)){if(!eq(q[f],v.new)||(f in q)!==v.newPresent)continue;if(v.oldPresent)q[f]=structuredClone(v.old);else delete q[f]}}
+  return t;
+ }
  if(t.id==='G7'){ // G7 completeness: restore every explicitly listed rewrite to the exact pinned main (0e71ee4) value; see tests/g7-narrowness.test.js.
   const m=JSON.parse(_rf(new URL('./g7-rewrites.json',import.meta.url)));
   const _si=o=>typeof o==='string'?o.replace(/[\u2066\u2069]/g,''):Array.isArray(o)?o.map(_si):(o&&typeof o==='object')?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,_si(v)])):o;
@@ -84,7 +96,7 @@ export function revertG11(t){
 // G1 audit: two reviewed prose corrections (practice-corrections.json) restore their pre-audit text for the layer baselines that do not apply practice-baseline.
 import {readFileSync as _rf} from 'node:fs';
 export function revertG1(t){
- if(t?.id==='G3'||t?.id==='G5'||t?.id==='G6'||t?.id==='G7'||t?.id==='G8')return revertG11(t);
+ if(t?.id==='G3'||t?.id==='G5'||t?.id==='G6'||t?.id==='G7'||t?.id==='G8'||t?.id==='G16')return revertG11(t);
  if(t?.id!=='G1'&&t?.id!=='G2'&&t?.id!=='G4')return t;
  const list=JSON.parse(_rf(new URL('../src/practice-corrections.json',import.meta.url))).filter(c=>c.topic===t.id);
  for(const c of list){if(c.worked){const w=t.content.worked.find(w=>w.title===c.worked&&w.content[1]===c.after);if(!w)throw new Error('G1 worked correction missing');w.content[1]=c.before;continue}const b=t.content.theory.find(b=>b.text===c.after);if(!b)throw new Error('G1 correction missing');b.text=c.before}

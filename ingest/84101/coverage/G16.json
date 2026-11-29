@@ -1,0 +1,1179 @@
+{
+ "schema": 2,
+ "course": "84101",
+ "topic": "G16",
+ "authoredBy": [
+  "chat-01M8GZZB2M8XNNHRHCWAGZB0AC"
+ ],
+ "source": {
+  "sha256": "d83007e996d9d9e210180f8e81ec2e9b5243a5d976eb20eef3a05196b4de52c9",
+  "kind": "multi-file-deck",
+  "pageCount": 62,
+  "locatorScheme": "deck-page: local page k is General Chemistry 7.pdf page k. Per-page imageSha256 = sha256 of the 100-dpi PNG render (pdftoppm -r 100 -png) of the file's page. source.sha256 = sha256(JSON.stringify(source.files)).",
+  "files": [
+   {
+    "file": "General Chemistry 7.pdf",
+    "sha256": "712279a8d9eccdd536ae6dde982afd8441dc3e68a8a1738f34e8478cda5817d1",
+    "pages": "1-62",
+    "firstPage": 1
+   }
+  ]
+ },
+ "semanticReview": {
+  "status": "done",
+  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
+  "sourceSha256": "d83007e996d9d9e210180f8e81ec2e9b5243a5d976eb20eef3a05196b4de52c9",
+  "contentSha256": "a2448ccae5e9242028ce9b92225a26b0760a91fa6af1ab506f9d65d0adfc3133",
+  "unitMapSha256": "d555743460a541286c8337e2187919f7ca041bdf76e56b98fe9e2047f1e104d7",
+  "figuresSha256": "012965fb81436540d45cce932f2b7a1e020cfd1ea35d80c3e5a6179c9d3d7835",
+  "adminPagesAttested": []
+ },
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "05434eaf420b62ac590a105ae9672100ce2f41927c0340a86d83f97e1e9e8890",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "היסטוריה: בקרל וקירי ולידת הכימיה הגרעינית",
+     "targets": [
+      "theory:G16-t42"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "3b9c0a5bfbfd30ac76de4f04a8a2ebf367f0412d49b3df993b74bbbf23506a11",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "השוואה בין תגובה כימית לגרעינית בארבע נקודות",
+     "targets": [
+      "theory:G16-t43",
+      "theory:G16-t01",
+      "quiz:9"
+     ]
+    },
+    {
+     "id": "p02.u2",
+     "kind": "claim",
+     "disposition": "corrected",
+     "label": "בעמודת התגובה הגרעינית נכתב שאלקטרוני האורביטלים משתתפים",
+     "targets": [
+      "theory:G16-t44",
+      "theory:G16-t01"
+     ],
+     "rationale": "הטענה סותרת את הנקודה הקודמת בשקף ואת בלוק 1. תוקנה בבלוק התיקון, כולל היוצא מן הכלל של לכידת אלקטרון."
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "8438dc6fecc42ad556612d5d01857e3789b43ae7bf813c91958dbad0343e7483",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "רכיבי הגרעין: Z, N, A ואיזוטופים",
+     "targets": [
+      "theory:G16-t01",
+      "theory:G16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "imageSha256": "f8b6547d3567cc8275e2c941a22eb430446dbce92c1ddd7ce8a4b140b80c934a",
+   "units": [
+    {
+     "id": "p04.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "טבלת מטען ומסה של פרוטון, נויטרון ואלקטרון",
+     "targets": [
+      "theory:G16-t45",
+      "theory:G16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "imageSha256": "2014ed6cf6deee5a26076fc45960cb8102d6976e9f2f5c0b0a090977d9c6036c",
+   "units": [
+    {
+     "id": "p05.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "יחידת המסה u והאלקטרון־וולט",
+     "targets": [
+      "theory:G16-t46",
+      "theory:G16-t02",
+      "theory:G16-t13",
+      "theory:G16-t14"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "imageSha256": "c269535522325bce88f8cd7ca03c31a4d048a703de4c08c34e16558654804931",
+   "units": [
+    {
+     "id": "p06.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "המרת u ל־MeV",
+     "targets": [
+      "theory:G16-t46",
+      "theory:G16-t13",
+      "theory:G16-t14"
+     ]
+    },
+    {
+     "id": "p06.u2",
+     "kind": "claim",
+     "disposition": "corrected",
+     "label": "הערך 931.58 MeV ל־u במצגת לעומת 931.494 בקורס",
+     "targets": [
+      "theory:G16-t47",
+      "theory:G16-t14"
+     ],
+     "rationale": "הערך 931.58 נובע מהקבוע הישן של יחידת המסה (1.66043×10⁻²⁷ kg). בקורס נשאר הערך 931.494, וההערה בבלוק מציגה את ההבדל."
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "imageSha256": "0ae983bcb046a8f0b4e40935e2845cabbf3251832f873e2280a994035edc4c60",
+   "units": [
+    {
+     "id": "p07.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "אנרגיות מנוחה של חלקיקים וגרעינים קלים",
+     "targets": [
+      "theory:G16-t48",
+      "theory:G16-t45"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "imageSha256": "6be083fa553339e794fbc50b81004f8ee6fc0527b80ed299daee223a704676c2",
+   "units": [
+    {
+     "id": "p08.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "גודל הגרעין בפרמי וצפיפות כמעט קבועה",
+     "targets": [
+      "theory:G16-t49",
+      "theory:G16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "imageSha256": "c540571f38c965325a142ac5f56c506428cf5ef27236fb39d31380b2f9af1ae1",
+   "units": [
+    {
+     "id": "p09.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "יציבות הגרעין והכוח הגרעיני",
+     "targets": [
+      "theory:G16-t50",
+      "theory:G16-t03"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "imageSha256": "f4a87588c1bc9e1fee046fb9399109c4c5fd0ce2fb312418eeb864e4915437a1",
+   "units": [
+    {
+     "id": "p10.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "ארבעת כוחות היסוד",
+     "targets": [
+      "theory:G16-t51",
+      "theory:G16-t03",
+      "quiz:10"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 11,
+   "imageSha256": "c0ac7afdb91f549bda72587d38f0524df580c329a4fe31fe55d80dfdbb8401e2",
+   "units": [
+    {
+     "id": "p11.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "הכוח החזק אינו תלוי במטען",
+     "targets": [
+      "theory:G16-t52",
+      "theory:G16-t03"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 12,
+   "imageSha256": "86ac6ab8ba8a3f7dc8434d40451385ec5c3d2ea3fbd0e15fe03777aaa05b54bc",
+   "units": [
+    {
+     "id": "p12.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "איור כוחות חזקים וחשמליים בין חלקיקי הגרעין",
+     "targets": [
+      "theory:G16-t52",
+      "theory:G16-t03"
+     ],
+     "rationale": "האיור תואר במילים: הכוח החזק פועל בין כל זוגות הנוקלאונים והכוח החשמלי רק בין פרוטונים."
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "imageSha256": "cabf893f554c0bf760c3518f0515409df9a1b1f53761e461c8972d8ffe367585",
+   "units": [
+    {
+     "id": "p13.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "גרעין קטן וגרעין גדול: יותר כוחות חשמליים בגדול",
+     "targets": [
+      "theory:G16-t52",
+      "theory:G16-t03",
+      "quiz:14"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 14,
+   "imageSha256": "f5d772e08bae3b7d3931557145fe94963b09e7c936d576b5696b49cc5a1ec008",
+   "units": [
+    {
+     "id": "p14.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אנרגיית קשר כמדד ליציבות",
+     "targets": [
+      "theory:G16-t04",
+      "theory:G16-t05",
+      "theory:G16-t09"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 15,
+   "imageSha256": "0b408e32ab0dc011c5366e76d440c7d81fc8e3cf365dbfc6d2aa02b3206bb986",
+   "units": [
+    {
+     "id": "p15.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "שקילות מסה ואנרגיה, פגם מסה",
+     "targets": [
+      "theory:G16-t05",
+      "theory:G16-t06",
+      "theory:G16-t07",
+      "theory:G16-t08",
+      "theory:G16-t10",
+      "theory:G16-t11",
+      "theory:G16-t12"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 16,
+   "imageSha256": "b314a55d5869331bff130256cfc757607a858b4065e6c7a0756241ba5af6344e",
+   "units": [
+    {
+     "id": "p16.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "אנרגיית קשר בהליום־4",
+     "targets": [
+      "worked:1",
+      "theory:G16-t13",
+      "theory:G16-t14",
+      "theory:G16-t17",
+      "quiz:3"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 17,
+   "imageSha256": "cb2e7036f83b3764d01eddfebba9c85ceae37ed4e898e2ac50f8c19a8b405df3",
+   "units": [
+    {
+     "id": "p17.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "דוגמה: אנרגיית קשר של ביסמות־209, שאלה",
+     "targets": [
+      "worked:5",
+      "theory:G16-t11"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 18,
+   "imageSha256": "1604fa4bf68e31ac0a0776ddf30590fc292e244842da1d0a3a8b1b3372056c7a",
+   "units": [
+    {
+     "id": "p18.u1",
+     "kind": "exercise",
+     "disposition": "corrected",
+     "label": "חישוב פגם המסה של ביסמות עם 125 נויטרונים",
+     "targets": [
+      "theory:G16-t53",
+      "worked:5",
+      "theory:G16-t11"
+     ],
+     "rationale": "בשקף הנוקליד מסומן ב־208 נוקלאונים אך ניתנת מסת ביסמות־209 (208.9804) ונלקחים 125 נויטרונים. לביסמות־209 יש 126 נויטרונים ו־209 נוקלאונים. הדוגמה שלנו מחושבת מחדש."
+    }
+   ]
+  },
+  {
+   "page": 19,
+   "imageSha256": "a06852f7e3ec5ddb4e88c9c72ec4c4f6e04b3f36121153e05efdd96f19fe2824",
+   "units": [
+    {
+     "id": "p19.u1",
+     "kind": "equation",
+     "disposition": "corrected",
+     "label": "תוצאת ΔE בג׳אול למול מסומנת בקילוג׳אול למול",
+     "targets": [
+      "theory:G16-t53",
+      "worked:5"
+     ],
+     "rationale": "6.74×10¹³ הוא ג׳אול למול ולא קילוג׳אול למול. תוקן בבלוק התיקון ובדוגמה."
+    }
+   ]
+  },
+  {
+   "page": 20,
+   "imageSha256": "cbc3983dc974a09944c34f3f19634af3600200dc25f692578e6bed4497df1790",
+   "units": [
+    {
+     "id": "p20.u1",
+     "kind": "exercise",
+     "disposition": "corrected",
+     "label": "אנרגיה לנוקלאון של ביסמות מחולקת ב־208",
+     "targets": [
+      "theory:G16-t53",
+      "worked:5"
+     ],
+     "rationale": "החלוקה ב־208 נוקלאונים שגויה. בדוגמה מחלקים ב־209 ומתקבל בערך 1.26×10⁻¹² J."
+    }
+   ]
+  },
+  {
+   "page": 21,
+   "imageSha256": "887d3562e217b3d23ffe38977bf15c9c3a4dd19042cc5e79fc7e3eea1abaacaf",
+   "units": [
+    {
+     "id": "p21.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "דוגמה: אנרגיית קשר של פלואור־19",
+     "targets": [
+      "theory:G16-t54",
+      "worked:6",
+      "quiz:18"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 22,
+   "imageSha256": "e9f6a2311a53ed3799740ac83541d689d1b331aa97a051436d157965372a9c8e",
+   "units": [
+    {
+     "id": "p22.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "עקומת אנרגיית קשר לנוקלאון כנגד מספר מסה",
+     "targets": [
+      "theory:G16-t15",
+      "theory:G16-t16",
+      "theory:G16-t17",
+      "theory:G16-t18",
+      "theory:G16-t57"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 23,
+   "imageSha256": "2a8e370dbb3d8f9339f856c95b76ae3f49a09226cd0cbbea96d040572559b255",
+   "units": [
+    {
+     "id": "p23.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "עקומת אנרגיית קשר לנוקלאון עם שיא בסביבת ברזל",
+     "targets": [
+      "theory:G16-t18",
+      "theory:G16-t57"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 24,
+   "imageSha256": "63e84f37afe8cee55bbe0c8f20f85ccca4739ab434589df02521c651503d4d23",
+   "units": [
+    {
+     "id": "p24.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מספרים קסומים, זוגיות, Z מעל 83, Tc ו־Pm",
+     "targets": [
+      "theory:G16-t03",
+      "theory:G16-t55",
+      "quiz:11",
+      "quiz:12",
+      "quiz:13"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 25,
+   "imageSha256": "620224db0c0567c2d2f61ced3768796ea60f7cbcaf199a743dfb547a44ee778e",
+   "units": [
+    {
+     "id": "p25.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "יחס נויטרונים לפרוטונים ורדיואקטיביות",
+     "targets": [
+      "theory:G16-t56",
+      "theory:G16-t55",
+      "quiz:14"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 26,
+   "imageSha256": "d62406a649feaa7a6715bca74ad8a64eea38e8e1ea88e2bbd08fe6c56f65a667",
+   "units": [
+    {
+     "id": "p26.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "רצועת היציבות: N מול Z",
+     "targets": [
+      "theory:G16-t56",
+      "quiz:14"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 27,
+   "imageSha256": "5d311070bb44680f2d485a1a8843f77541c1efafaea4baa930aff2a7c74c8b0f",
+   "units": [
+    {
+     "id": "p27.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "דעיכה רדיואקטיבית ושלושה סוגים",
+     "targets": [
+      "theory:G16-t19",
+      "theory:G16-t20",
+      "theory:G16-t21"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 28,
+   "imageSha256": "15e1a5656ee6c52b76da0d850e2f663220206739801f618ff40a842e0027d600",
+   "units": [
+    {
+     "id": "p28.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "פוזיטרון כאנטי־חלקיק והסוגים העיקריים",
+     "targets": [
+      "theory:G16-t19",
+      "theory:G16-t20",
+      "theory:G16-t21"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 29,
+   "imageSha256": "4dd4039ae5fc6ec400d2b625ed534a07b16046b96ce338b3fc1cf6131ae364d0",
+   "units": [
+    {
+     "id": "p29.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "כותרת: קרינת אלפא",
+     "targets": [
+      "theory:G16-t19"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 30,
+   "imageSha256": "2c36c1ee7f9b536d054bced5544aace3c4d4af429c72711b481cd1e5835f11c6",
+   "units": [
+    {
+     "id": "p30.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "פליטת אלפא: A יורד ב־4 ו־Z ב־2",
+     "targets": [
+      "theory:G16-t19",
+      "quiz:6"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 31,
+   "imageSha256": "5971480c83bf2b15ef3b57a124532a3812d671fb14afe4187614d1ff42df0c46",
+   "units": [
+    {
+     "id": "p31.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "כותרת: קרינת בטא שלילית",
+     "targets": [
+      "theory:G16-t19"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 32,
+   "imageSha256": "f6644f2da496cdcf4c64241100fe479eca8221cc2c7c948b81188891c7a2b8b6",
+   "units": [
+    {
+     "id": "p32.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "פליטת בטא: A קבוע ו־Z עולה ב־1",
+     "targets": [
+      "theory:G16-t19",
+      "quiz:5",
+      "worked:2"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 33,
+   "imageSha256": "b6d701d2a7977e464bb359f459f69dda9bc757f50789d94944b12614f0631938",
+   "units": [
+    {
+     "id": "p33.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "פליטת פוזיטרון",
+     "targets": [
+      "theory:G16-t20",
+      "theory:G16-t41"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 34,
+   "imageSha256": "fd2ce2be7f7186e90358aa58c5f67993e404d6bafe2b018b064de39110b13f3c",
+   "units": [
+    {
+     "id": "p34.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "קרינת גמא",
+     "targets": [
+      "theory:G16-t21",
+      "quiz:8"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 35,
+   "imageSha256": "d8a793c66ebef5f33091ec7bb52c7e26635747e047d307f66a2159d2759a38e2",
+   "units": [
+    {
+     "id": "p35.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "גמא והדוגמה של תוריום־234",
+     "targets": [
+      "theory:G16-t21",
+      "theory:G16-t22",
+      "quiz:8"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 36,
+   "imageSha256": "36e25181c874784966292bd5f23f060be1ef00a85bf11a38e5ef9acb07021b07",
+   "units": [
+    {
+     "id": "p36.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "חדירות יחסית של אלפא, בטא וגמא",
+     "targets": [
+      "theory:G16-t58",
+      "theory:G16-t23"
+     ]
+    },
+    {
+     "id": "p36.u2",
+     "kind": "claim",
+     "disposition": "corrected",
+     "label": "השקף כותב שלאלפא אנרגיה נמוכה",
+     "targets": [
+      "theory:G16-t59",
+      "theory:G16-t23"
+     ],
+     "rationale": "אלפא: 4-9 MeV, טווח קצר ממסה ומטען. nucwik.cinch-project.eu/textbook/nrctextbook/chapter7 ; arpansa.gov.au/understanding-radiation/what-is-radiation/ionising-radiation/alpha-particles"
+    }
+   ]
+  },
+  {
+   "page": 37,
+   "imageSha256": "29389c72a6a60244848b071e34b18a430ee1905715a4cbcd671e9a20b8ccd845",
+   "units": [
+    {
+     "id": "p37.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "תגובות גרעיניות: דעיכה והפצצה בחלקיקים",
+     "targets": [
+      "theory:G16-t01",
+      "theory:G16-t35"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 38,
+   "imageSha256": "78d7ab96fe8615790d382eb9b73051538f7ea0e9be4b532afd22ca858fbaad0e",
+   "units": [
+    {
+     "id": "p38.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "איזון משוואה גרעינית: A ו־Z בביקוע אורניום־235",
+     "targets": [
+      "theory:G16-t60",
+      "theory:G16-t61",
+      "theory:G16-t62",
+      "theory:G16-t63",
+      "theory:G16-t64",
+      "theory:G16-t65",
+      "theory:G16-t19",
+      "worked:8",
+      "quiz:15"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 39,
+   "imageSha256": "6ba939f29f8aa81731102f283b593b8a3658f8c79aab4ecb9fbf081b06e7600a",
+   "units": [
+    {
+     "id": "p39.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "זיהוי X בדעיכת בטא של ארסן־78",
+     "targets": [
+      "theory:G16-t66",
+      "theory:G16-t67",
+      "worked:7"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 40,
+   "imageSha256": "c8c7e8c2c1193dc920fbb550a37ae292086e8d7648bcdf0ea90c469179e4d1ce",
+   "units": [
+    {
+     "id": "p40.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "דעיכת אלפא של פולוניום־212",
+     "targets": [
+      "theory:G16-t19",
+      "quiz:6",
+      "worked:2"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 41,
+   "imageSha256": "0f5ae62730965a9a534883ccf3be6c38a9623e1737edcf3c8e58fd4bdb6203a1",
+   "units": [
+    {
+     "id": "p41.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "קצב דעיכה, פעילות וזמן מחצית חיים",
+     "targets": [
+      "theory:G16-t24",
+      "theory:G16-t25",
+      "theory:G16-t26",
+      "theory:G16-t27"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 42,
+   "imageSha256": "42115fd713260adb2c082b6cf711112a173190fb448e550051bcb91d46502619",
+   "units": [
+    {
+     "id": "p42.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "טבלה 25.1: זמני מחצית חיים לדוגמה",
+     "targets": [
+      "theory:G16-t68",
+      "theory:G16-t69",
+      "theory:G16-t70",
+      "theory:G16-t71",
+      "theory:G16-t25"
+     ]
+    },
+    {
+     "id": "p42.u2",
+     "kind": "claim",
+     "disposition": "corrected",
+     "label": "פחמן־14 מופיע כ־5715 שנים בטבלה וכ־5730 בשקף התיארוך",
+     "targets": [
+      "theory:G16-t72",
+      "theory:G16-t68",
+      "theory:G16-t32"
+     ],
+     "rationale": "הערך בקורס הוא 5730 שנים, והבלוק מסביר את ההבדל."
+    }
+   ]
+  },
+  {
+   "page": 43,
+   "imageSha256": "62e5fbe6b0434ec22e4e45d96601a5c6922cfedb730325128dfe56823c9060c2",
+   "units": [
+    {
+     "id": "p43.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "קבוע הדעיכה, זמן מחצית חיים, Ci ו־Bq",
+     "targets": [
+      "theory:G16-t24",
+      "theory:G16-t25",
+      "theory:G16-t28",
+      "theory:G16-t29",
+      "theory:G16-t30",
+      "theory:G16-t31",
+      "worked:3",
+      "quiz:1",
+      "quiz:2",
+      "quiz:7"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 44,
+   "imageSha256": "8a74a5afb9bc7c7f6391fe4b638e95312c0b2b92510dad2d61f2b64e763a4ba6",
+   "units": [
+    {
+     "id": "p44.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "תיארוך בפחמן־14, יחס 14C/12C",
+     "targets": [
+      "theory:G16-t73",
+      "theory:G16-t74",
+      "theory:G16-t75",
+      "theory:G16-t32",
+      "theory:G16-t33",
+      "theory:G16-t34",
+      "worked:4"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 45,
+   "imageSha256": "efa1aaa3586be94c26df8eee0cc38301e46b335cfe85109ab8cd527604c31805",
+   "units": [
+    {
+     "id": "p45.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "כותרת: ביקוע והיתוך",
+     "targets": [
+      "theory:G16-t35",
+      "theory:G16-t36"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 46,
+   "imageSha256": "3f9e879f5db66337547c31d7f698b3dc00fc6e4a0e8e43b9da63f4fa9a2ad553",
+   "units": [
+    {
+     "id": "p46.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "היסטוריית הביקוע: פרמי, האן, מייטנר ושטרסמן",
+     "targets": [
+      "theory:G16-t76",
+      "theory:G16-t35"
+     ]
+    },
+    {
+     "id": "p46.u2",
+     "kind": "claim",
+     "disposition": "corrected",
+     "label": "רשימת התוצרים בשקף (רדיום, אקטיניום, תוריום, פרוטקטיניום) ללא בריום",
+     "targets": [
+      "theory:G16-t76"
+     ],
+     "rationale": "לפי מכון מקס פלנק לכימיה (mpic.de/4469988/die-entdeckung-der-kernspaltung) האן ושטרסמן זיהו בריום כתוצר ביקוע בדצמבר 1938; גם chem.libretexts.org מתאר שהרדיום החשוד היה בריום. נוסף בבלוק הערה."
+    }
+   ]
+  },
+  {
+   "page": 47,
+   "imageSha256": "563f978182f388615ee3881dafc9a92df9d40477491c2ecce69b282354a15e38",
+   "units": [
+    {
+     "id": "p47.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "ביקוע אורניום־235: גרעינים קטנים, נויטרונים ואנרגיה",
+     "targets": [
+      "theory:G16-t77",
+      "theory:G16-t35"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 48,
+   "imageSha256": "5044dd02aa7f563dd5ca9d22a9ea7a59124ab56df9a32e52b4924ee494b7083d",
+   "units": [
+    {
+     "id": "p48.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "ביקוע: נויטרון, תוצרים בלתי צפויים ואנרגיה",
+     "targets": [
+      "theory:G16-t77",
+      "theory:G16-t35"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 49,
+   "imageSha256": "ef6846d6ffe10a8a008162ea41c2d0dad6a1402c2eab661e291748cbfaa76add",
+   "units": [
+    {
+     "id": "p49.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "תגובת שרשרת ומסה קריטית",
+     "targets": [
+      "theory:G16-t78",
+      "theory:G16-t35"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 50,
+   "imageSha256": "f5b199db017f0fc4ffc3428ff15075368e9ea39d50deb64b3fbc818b03928bb5",
+   "units": [
+    {
+     "id": "p50.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "איור תגובת שרשרת",
+     "targets": [
+      "theory:G16-t78",
+      "theory:G16-t35"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 51,
+   "imageSha256": "05942fbb8bdd9463d9f89b297905579e86ead83ffb2d2467e34d7f26d02c9e5c",
+   "units": [
+    {
+     "id": "p51.u1",
+     "kind": "concept",
+     "disposition": "adapted",
+     "label": "פצצת ביקוע: שימוש צבאי",
+     "targets": [
+      "theory:G16-t78",
+      "theory:G16-t37"
+     ],
+     "rationale": "פירוט הרכבה ותכנון של נשק אינו נכלל, לפי מדיניות הבטיחות של הנושא (בלוק 37). נשמר רק העיקרון: תגובת שרשרת לא מבוקרת מול מבוקרת."
+    }
+   ]
+  },
+  {
+   "page": 52,
+   "imageSha256": "184b9b20d013c28e9ea98f8c9e30168ff1839826a49af86995041b9e0ab74228",
+   "units": [
+    {
+     "id": "p52.u1",
+     "kind": "concept",
+     "disposition": "adapted",
+     "label": "פצצת מימן: מבנה",
+     "targets": [
+      "theory:G16-t78",
+      "theory:G16-t37"
+     ],
+     "rationale": "פירוט מבנה נשק אינו נכלל, לפי מדיניות הבטיחות של הנושא. ההיתוך עצמו מוסבר בבלוקי ההיתוך."
+    }
+   ]
+  },
+  {
+   "page": 53,
+   "imageSha256": "6d15686cce5c5f5504e330f44e78f31b7e386c8073f11546e042acb53ebda658",
+   "units": [
+    {
+     "id": "p53.u1",
+     "kind": "concept",
+     "disposition": "adapted",
+     "label": "פצצת מימן ופצצת נויטרונים: השוואה",
+     "targets": [
+      "theory:G16-t78",
+      "theory:G16-t37"
+     ],
+     "rationale": "פירוט נשק אינו נכלל, לפי מדיניות הבטיחות של הנושא."
+    }
+   ]
+  },
+  {
+   "page": 54,
+   "imageSha256": "d50dc262d0fac36d021e39dd4209ce06c17eaadf4629910f76c28820f81dbe0f",
+   "units": [
+    {
+     "id": "p54.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "כור גרעיני ותחנת כוח",
+     "targets": [
+      "theory:G16-t79",
+      "theory:G16-t35"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 55,
+   "imageSha256": "4ceba0cb599628f7c2837897f9d5b9aba1a0c18d703c6e4d20362d0ba4fb4ef8",
+   "units": [
+    {
+     "id": "p55.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "סוגי כורים: מים קלים, מים כבדים ודוגר",
+     "targets": [
+      "theory:G16-t80",
+      "theory:G16-t37",
+      "quiz:16",
+      "quiz:17"
+     ]
+    },
+    {
+     "id": "p55.u2",
+     "kind": "claim",
+     "disposition": "corrected",
+     "label": "פלוטוניום־239 מופיע כאיזוטופ פורי",
+     "targets": [
+      "theory:G16-t81",
+      "theory:G16-t37"
+     ],
+     "rationale": "פוריים: U-238 ו-Th-232. Pu-239 בקיע. nrc.gov/reading-rm/basic-ref/glossary/fertile-material ; euronuclear.org/glossary/fertile-material"
+    }
+   ]
+  },
+  {
+   "page": 56,
+   "imageSha256": "3ed78bcad2758d662692b3c483a9aa5847cc62e374662b6f8efa496a857041e3",
+   "units": [
+    {
+     "id": "p56.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "היתוך גרעיני ותגובות תרמו־גרעיניות",
+     "targets": [
+      "theory:G16-t82",
+      "theory:G16-t36"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 57,
+   "imageSha256": "f5422312320863657b04b1e7a82c79abd089fbba5ca9d5a268c1671583499cbc",
+   "units": [
+    {
+     "id": "p57.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "היתוך בשמש",
+     "targets": [
+      "theory:G16-t82",
+      "theory:G16-t36"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 58,
+   "imageSha256": "3432bd12e6709ad6c07be86a362f2e8fe3ab1f238163befa6d1d983b7ebec819",
+   "units": [
+    {
+     "id": "p58.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "שלוש תגובות היתוך ואנרגיותיהן, וטוקמק",
+     "targets": [
+      "theory:G16-t83",
+      "theory:G16-t84",
+      "theory:G16-t85",
+      "theory:G16-t86",
+      "theory:G16-t87",
+      "theory:G16-t88",
+      "theory:G16-t89",
+      "worked:9",
+      "quiz:19"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 59,
+   "imageSha256": "abfce3fa779486b626670d26acbc95e26fd0f995eaa9c9f66e8bada7c6f60c99",
+   "units": [
+    {
+     "id": "p59.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "איזוטופים ברפואה",
+     "targets": [
+      "theory:G16-t90",
+      "theory:G16-t38"
+     ]
+    },
+    {
+     "id": "p59.u2",
+     "kind": "claim",
+     "disposition": "corrected",
+     "label": "זמן מחצית החיים של יוד־131 בשקף",
+     "targets": [
+      "theory:G16-t91",
+      "theory:G16-t38",
+      "theory:G16-t41"
+     ],
+     "rationale": "בשקף 14.8 שעות. הערך הנכון כשמונה ימים, ותוקן גם בתיקוני המקור."
+    }
+   ]
+  },
+  {
+   "page": 60,
+   "imageSha256": "47c9b9a5b1daf916ff37394006384609bf60bc8f904b270c4de8328773914213",
+   "units": [
+    {
+     "id": "p60.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "השפעת קרינה על חומר חי ויחידות מנה",
+     "targets": [
+      "theory:G16-t92",
+      "theory:G16-t94",
+      "theory:G16-t95",
+      "theory:G16-t39",
+      "theory:G16-t41",
+      "quiz:4"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 61,
+   "imageSha256": "0fb73637d4aed69f451bd0348ae1d3c292d9de77bc58454eaacac218e0a971f8",
+   "units": [
+    {
+     "id": "p61.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "טבלה 25.5: יחידות קרינה וגורם האיכות Q",
+     "targets": [
+      "theory:G16-t93",
+      "theory:G16-t94",
+      "theory:G16-t95",
+      "theory:G16-t39",
+      "quiz:4",
+      "quiz:20"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 62,
+   "imageSha256": "0b1a074f4e1626b483f0317f35a39fecc21f508a03dfedd09e6eb5262b95cba2",
+   "units": [
+    {
+     "id": "p62.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "תותים שנשמרו בהקרנה",
+     "targets": [
+      "theory:G16-t96",
+      "theory:G16-t40"
+     ]
+    }
+   ]
+  }
+ ]
+}

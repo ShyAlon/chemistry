@@ -15,7 +15,7 @@
  {
   "number": 2,
   "category": "Incomplete legend",
-  "key": "84101/G6/theory/2",
+  "key": "84101/G6/theory/12",
   "expression": "C = n_solute / V_solution        b = n_solute / m_solvent        xᵢ = nᵢ/Σn        mass% = 100·m_solute / m_solution",
   "metadata": {
    "kind": "equation",

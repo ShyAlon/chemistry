@@ -1,0 +1,556 @@
+{
+ "schema": 2,
+ "course": "84101",
+ "topic": "G6",
+ "authoredBy": [
+  "chat-01M8GZZB2M8XNNHRHCWAGZB0AC"
+ ],
+ "source": {
+  "sha256": "9c62f7312361bc485451f8bee3ad41b7a982c8ad8003972f6edf77f1ac654404",
+  "kind": "multi-file-deck",
+  "pageCount": 19,
+  "locatorScheme": "deck-page: global page k is General Chemistry 2.pdf page k+60 (pp61-79 are this topic). Per-page imageSha256 = sha256 of the 100-dpi PNG render (pdftoppm -r 100 -png) of the file's local page. source.sha256 = sha256(JSON.stringify(source.files)).",
+  "files": [
+   {
+    "file": "General Chemistry 2.pdf",
+    "sha256": "5f9d11108c34824df77c657469b833e3f1f2c155343cee811a376f6b47af7f39",
+    "pages": "61-79",
+    "firstPage": 1
+   }
+  ]
+ },
+ "semanticReview": {
+  "status": "done",
+  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
+  "sourceSha256": "9c62f7312361bc485451f8bee3ad41b7a982c8ad8003972f6edf77f1ac654404",
+  "contentSha256": "5af3f42ed05382e113c74f9d252ea9c0646b716d269bf5d6f3efa8d53c5b166c",
+  "unitMapSha256": "74a0dfac34ead09fc86a12874dfaf80f05e48624f22bcd95d7c17c11de3ee50d",
+  "figuresSha256": "012965fb81436540d45cce932f2b7a1e020cfd1ea35d80c3e5a6179c9d3d7835",
+  "adminPagesAttested": []
+ },
+ "lessonAdditions": [
+  {
+   "id": "a1",
+   "targets": [
+    "theory:G6-t05",
+    "theory:G6-t36",
+    "theory:G6-t37",
+    "theory:G6-t07",
+    "theory:G6-t09",
+    "theory:G6-t11",
+    "worked:1",
+    "worked:2",
+    "worked:3",
+    "worked:4",
+    "quiz:1",
+    "quiz:2",
+    "quiz:5",
+    "quiz:12",
+    "quiz:14"
+   ],
+   "rationale": "העמקה, בדיקות ושאלות תרגול מעבר לשקופיות."
+  }
+ ],
+ "supportingSources": [
+  {
+   "file": "תרגול 4- גורם מגביל ותמיסות בת-אל.pdf",
+   "sha256": "367f0b5a5d2c168c38ae3ba420ae8cb76039eb078f13b261f4f1b0a470ef67ce",
+   "items": [
+    {
+     "ref": "Q1",
+     "use": "data-and-method",
+     "targets": [
+      "worked:14"
+     ]
+    },
+    {
+     "ref": "Q2",
+     "use": "data-and-method",
+     "targets": [
+      "worked:2",
+      "quiz:12"
+     ]
+    },
+    {
+     "ref": "Q3",
+     "use": "data-and-method",
+     "targets": [
+      "worked:8",
+      "quiz:8"
+     ]
+    },
+    {
+     "ref": "Q4",
+     "use": "data-and-method",
+     "targets": [
+      "worked:7",
+      "quiz:11"
+     ]
+    },
+    {
+     "ref": "Q5",
+     "use": "data-and-method",
+     "targets": [
+      "worked:9",
+      "quiz:10"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "תרגיל בית 3.pdf",
+   "sha256": "8fce5513fb0607b3fcd4d06b2ec55e465a9a4265dfcb1f5ae41000bce7df35c0",
+   "items": [
+    {
+     "ref": "Q1",
+     "use": "data-and-method",
+     "targets": [
+      "worked:10"
+     ]
+    },
+    {
+     "ref": "Q2",
+     "use": "data-and-method",
+     "targets": [
+      "worked:1",
+      "quiz:1"
+     ]
+    },
+    {
+     "ref": "Q3",
+     "use": "data-and-method",
+     "targets": [
+      "worked:2",
+      "quiz:2"
+     ]
+    },
+    {
+     "ref": "Q4",
+     "use": "data-and-method",
+     "targets": [
+      "worked:11"
+     ]
+    },
+    {
+     "ref": "Q5",
+     "use": "data-and-method",
+     "targets": [
+      "worked:12",
+      "quiz:5",
+      "quiz:13"
+     ]
+    },
+    {
+     "ref": "Q7",
+     "use": "data-and-method",
+     "targets": [
+      "worked:13",
+      "quiz:14"
+     ]
+    },
+    {
+     "ref": "Q6",
+     "use": "not-covered",
+     "reason": "כימות בטיטרציה, שייך לנושא התגובות בתמיסה."
+    },
+    {
+     "ref": "Q8",
+     "use": "not-covered",
+     "reason": "כימות בטיטרציה, שייך לנושא התגובות בתמיסה."
+    },
+    {
+     "ref": "Q9",
+     "use": "not-covered",
+     "reason": "כימות בטיטרציה, שייך לנושא התגובות בתמיסה."
+    }
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "5e26a4b72ad1fd4bb4404c05b4d9ef30bb8c587ab72799d63163bfca0f5808af",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "תגובות בתמיסה דורשות מגע קרוב; ממיס ומומס",
+     "targets": [
+      "theory:G6-t12",
+      "theory:G6-t13"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "f26e2c5b5545a5d5a03dbf076b6c02c63cee023c6bfc6fe640c01a7d034ef88a",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "למה מים: ממיס זול, יוצר יונים, נפוץ",
+     "targets": [
+      "theory:G6-t12"
+     ]
+    },
+    {
+     "id": "p02.u2",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "הרבה מולקולות מים לעומת מעט מולקולות חמצן",
+     "targets": [
+      "theory:G6-t12"
+     ],
+     "rationale": "התמונה תוארה במילים."
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "3a4e8b8d87f2a6ac89188b9106f873e586a5aff8c937a9e2e5334ad5552817db",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "תרשים סיווג מומסים",
+     "targets": [
+      "theory:G6-t14",
+      "theory:G6-t15",
+      "quiz:6"
+     ],
+     "rationale": "התרשים תואר במילים ובדוגמאות."
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "imageSha256": "323d5b71a911fb11cf1f9151f9aba11fbe4c4bbc2b72fcade50af89d5e34c5b8",
+   "units": [
+    {
+     "id": "p04.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אלקטרוליט חזק, חלש ולא אלקטרוליט",
+     "targets": [
+      "theory:G6-t14",
+      "quiz:6"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "imageSha256": "4026529359609e15c2e2b95562397b42de62e9e61356aea100cdb8c91a5dd7eb",
+   "units": [
+    {
+     "id": "p05.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "משוואות התפרקות של MgCl₂, חומצה אצטית ומתנול",
+     "targets": [
+      "theory:G6-t15",
+      "theory:G6-t16",
+      "theory:G6-t27",
+      "theory:G6-t28",
+      "quiz:6"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "imageSha256": "2cce94d8a03077da0f5ec4609c01724443cda27f8a545cf0dc12c16c837bddd2",
+   "units": [
+    {
+     "id": "p06.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "התפרקות ויינון: מים מקיפים יונים",
+     "targets": [
+      "theory:G6-t17"
+     ],
+     "rationale": "התמונה תוארה במילים."
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "imageSha256": "843d02992db83104dad07e08d4c922510260632e1065aaea60583752652455ff",
+   "units": [
+    {
+     "id": "p07.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "H⁺ הוא פרוטון חשוף: H₃O⁺ ויוני מים נוספים",
+     "targets": [
+      "theory:G6-t18"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "imageSha256": "0d78eb3ff10581b17a2ededd376410dd3f01ea105cebe339efd94fac4734f689",
+   "units": [
+    {
+     "id": "p08.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מינוח: תמיסה, ממיס ומומס",
+     "targets": [
+      "theory:G6-t13"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "imageSha256": "e22dbbbee1243c76b5549aa663d3cdb27c23f267251ee930f50d3dd17ef401d5",
+   "units": [
+    {
+     "id": "p09.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "סגסוגת נחושת וניקל כתמיסה מוצקה",
+     "targets": [
+      "theory:G6-t13"
+     ],
+     "rationale": "התמונה תוארה במילים."
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "imageSha256": "010527e1d3217aae619ac26166390ddb5ec5df9415e666c75ba8f1c3a924a01b",
+   "units": [
+    {
+     "id": "p10.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אחוז מסה ואחוז נפח",
+     "targets": [
+      "theory:G6-t19",
+      "theory:G6-t20",
+      "theory:G6-t29",
+      "theory:G6-t30",
+      "theory:G6-t21"
+     ]
+    },
+    {
+     "id": "p10.u2",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "דוגמאות לאחוז מסה ונפח",
+     "targets": [
+      "theory:G6-t21",
+      "worked:7",
+      "quiz:9"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 11,
+   "imageSha256": "7724123838f285eba4643e80d23180bd48038fae6923d7920dbab10b8308a413",
+   "units": [
+    {
+     "id": "p11.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "ppm, ppb, ppt",
+     "targets": [
+      "theory:G6-t22",
+      "worked:8",
+      "quiz:8"
+     ]
+    },
+    {
+     "id": "p11.u2",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "שבר מולרי ואחוז מולרי",
+     "targets": [
+      "theory:G6-t23",
+      "theory:G6-t10",
+      "worked:7",
+      "quiz:11"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 12,
+   "imageSha256": "fa17a32626d970ff3e9986e10d2dcf501ee2e8351a4d36c43607b76ba6930216",
+   "units": [
+    {
+     "id": "p12.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מולריות ומולליות",
+     "targets": [
+      "theory:G6-t01",
+      "theory:G6-t02",
+      "theory:G6-t03",
+      "theory:G6-t08",
+      "theory:G6-t38",
+      "theory:G6-t39",
+      "worked:9",
+      "quiz:4",
+      "quiz:10",
+      "quiz:13"
+     ]
+    },
+    {
+     "id": "p12.u2",
+     "kind": "concept",
+     "disposition": "adapted",
+     "label": "ריכוז כללי: מכנה ובחירת יחידות",
+     "targets": [
+      "theory:G6-t01",
+      "theory:G6-t02",
+      "theory:G6-t03"
+     ],
+     "rationale": "השקופית מציגה מולריות ומולליות בלבד, והמכנה ובחירת היחידות נוסחו כאן במילים."
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "imageSha256": "5826dc31f90d228746fc3b524d20a72c296baf15cde3b070dea3ddf0a97c0f14",
+   "units": [
+    {
+     "id": "p13.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "ריכוז יונים ב-MgCl₂ וסטויכיומטריה",
+     "targets": [
+      "theory:G6-t04",
+      "theory:G6-t24",
+      "theory:G6-t31",
+      "theory:G6-t32",
+      "theory:G6-t33",
+      "theory:G6-t34",
+      "theory:G6-t35",
+      "quiz:7"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 14,
+   "imageSha256": "07408fe87a1c6f7db1330e958020f3072018909ec526c4b9eea9b5515c3e6fad",
+   "units": [
+    {
+     "id": "p14.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "ריכוזי יוני אלומיניום וסולפט ב-Al₂(SO₄)₃",
+     "targets": [
+      "worked:5",
+      "quiz:3",
+      "quiz:7"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 15,
+   "imageSha256": "9f48656f43bb53182c04b167a0813d49ba4e4e775a5602a8c2233810f82129e3",
+   "units": [
+    {
+     "id": "p15.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "דוגמה: ריכוז אתנול ביחידות שונות, הנתונים",
+     "targets": [
+      "worked:6",
+      "theory:G6-t25"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 16,
+   "imageSha256": "a538b8d6e58be5a5de3b564e2b65250c4311a555c3d6d4923dbb4534e36226c3",
+   "units": [
+    {
+     "id": "p16.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "אחוז נפח ומסת האתנול",
+     "targets": [
+      "worked:6",
+      "theory:G6-t06",
+      "theory:G6-t25",
+      "quiz:9"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 17,
+   "imageSha256": "7ea5b1d8ce896d30f888f2a124a0ad5fcd5644e3ce047602f598b135aa085dc8",
+   "units": [
+    {
+     "id": "p17.u1",
+     "kind": "equation",
+     "disposition": "corrected",
+     "label": "מסה מולרית של מים ומולי המים",
+     "targets": [
+      "worked:6",
+      "theory:G6-t26"
+     ],
+     "rationale": "בשקופית נכתב 18.2 g/mol, אבל 18.02 g/mol נותן את 5.01 mol המודפס. הצג בהערה בתוכן."
+    },
+    {
+     "id": "p17.u2",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "שבר מולרי של אתנול",
+     "targets": [
+      "worked:6",
+      "theory:G6-t10"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 18,
+   "imageSha256": "e0cd8aaab47685f5f8717f462f2ee2aa0c8cd143a29331745a448066cc23feea",
+   "units": [
+    {
+     "id": "p18.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "אחוז מולרי ומולריות של אתנול",
+     "targets": [
+      "worked:6",
+      "theory:G6-t10",
+      "theory:G6-t25"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 19,
+   "imageSha256": "26131a1ebb702642bbe5c0123f9b6f6ebbbc1687dc5aaa83b53cc146054c0488",
+   "units": [
+    {
+     "id": "p19.u1",
+     "kind": "equation",
+     "disposition": "corrected",
+     "label": "מולליות של אתנול",
+     "targets": [
+      "worked:6",
+      "theory:G6-t26"
+     ],
+     "rationale": "בשקופית נכתב 0.0930 kg למסת המים, אבל 90.3 g הם 0.0903 kg, וחישוב המולליות משתמש ב-0.0903."
+    }
+   ]
+  }
+ ]
+}

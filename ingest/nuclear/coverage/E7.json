@@ -208,16 +208,23 @@
    "units": [
     {
      "id": "p13.u1",
-     "kind": "table",
+     "kind": "figure",
      "disposition": "covered",
-     "label": "שלוש משפחות אנרגיה והגדרתן",
+     "label": "חיי ההאטה של ניטרון וקטגוריות אנרגיה של IAEA",
      "targets": [
-      "theory:E7-t10",
-      "theory:E7-t11",
-      "theory:E7-t12",
-      "theory:E7-t13",
-      "theory:E7-t14"
+      "theory:E7-t15",
+      "theory:E7-t29"
      ]
+    },
+    {
+     "id": "p13.u2",
+     "kind": "concept",
+     "disposition": "corrected",
+     "label": "אינטראקציית ניטרונים תלויה באנרגיה; ההשוואה לגמא תוקנה",
+     "targets": [
+      "theory:E7-t16"
+     ],
+     "rationale": "השקופית משווה ניטרונים לגמא (פוטואלקטרי/קומפטון). בפועל: פיזור, לכידה, ביקוע. Illinois NPRE441 neutron interactions notes; Springer 10.1007/978-3-031-58277-6_14"
     }
    ]
   },
@@ -227,12 +234,15 @@
    "units": [
     {
      "id": "p14.u1",
-     "kind": "figure",
+     "kind": "table",
      "disposition": "covered",
-     "label": "חיי ההאטה של ניטרון וקטגוריות אנרגיה של IAEA",
+     "label": "שלוש משפחות אנרגיה והגדרתן",
      "targets": [
-      "theory:E7-t15",
-      "theory:E7-t16"
+      "theory:E7-t10",
+      "theory:E7-t11",
+      "theory:E7-t12",
+      "theory:E7-t13",
+      "theory:E7-t14"
      ]
     }
    ]
@@ -252,8 +262,7 @@
       "theory:E7-t19",
       "theory:E7-t20",
       "theory:E7-t21",
-      "theory:E7-t29",
-      "theory:E7-t30"
+      "theory:E7-t28"
      ],
      "rationale": "השקופית מעגלת ל-2000 m/s; v=√(2E/m) עם E=0.025 eV ו-m=1.675e-27 kg (CODATA 2022, NIST) נותן כ-2186 m/s, כלומר 2,200"
     }
@@ -360,7 +369,15 @@
       "theory:E7-t55",
       "theory:E7-t56",
       "theory:E7-t57",
-      "theory:E7-t58",
+      "theory:E7-t58"
+     ]
+    },
+    {
+     "id": "p21.u2",
+     "kind": "table",
+     "disposition": "corrected",
+     "label": "עמודת הניטרונים: ערכים לביקוע, לא לדעיכה",
+     "targets": [
       "theory:E7-t59",
       "theory:E7-t60",
       "theory:E7-t61",
@@ -368,7 +385,8 @@
       "theory:E7-t63",
       "theory:E7-t64",
       "theory:E7-t65"
-     ]
+     ],
+     "rationale": "הכותרת בשקופית היא ניטרונים לדעיכה; הערכים הם ממוצע לביקוע (Cf-252: 3.7). en.wikipedia.org/wiki/Californium-252"
     }
    ]
   },
@@ -550,6 +568,20 @@
   }
  ],
  "lessonAdditions": [
+  {
+   "id": "a3",
+   "targets": [
+    "theory:E7-t02"
+   ],
+   "rationale": "זמן חיים ממוצע של ניטרון חופשי, 878.3±0.4 s: PDG, ccwww.kek.jp/pdg/2026/listings/rpp2026-list-n.pdf; לא בשקופיות"
+  },
+  {
+   "id": "a4",
+   "targets": [
+    "worked:4"
+   ],
+   "rationale": "18 התנגשויות במימן, 115 בפחמן, 2172 ב-U-238: CANDU Course 133, canteach.candu.org/Content Library/20031004.pdf; לא בשקופיות"
+  },
   {
    "id": "a1",
    "targets": [

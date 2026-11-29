@@ -40,7 +40,7 @@
   {
    "id": "a05",
    "targets": [
-    "theory:E9-t186"
+    "theory:E9-t187"
    ],
    "rationale": "Rn-222: מחצית חיים 3.8 ימים; Po-218 כ-3 דקות: epa.gov/radtown/radtown-radon-activity-4-half-life-radon"
   }
@@ -820,7 +820,8 @@
       "theory:E9-t165",
       "theory:E9-t166",
       "theory:E9-t167",
-      "theory:E9-t168"
+      "theory:E9-t168",
+      "theory:E9-t169"
      ]
     }
    ]
@@ -835,7 +836,7 @@
      "disposition": "covered",
      "label": "שרשראות דעיכה ורדיום במים",
      "targets": [
-      "theory:E9-t169"
+      "theory:E9-t170"
      ]
     }
    ]
@@ -850,14 +851,14 @@
      "disposition": "covered",
      "label": "מפת רקע באירופה ועוגת הרקע בישראל",
      "targets": [
-      "theory:E9-t170",
       "theory:E9-t171",
       "theory:E9-t172",
       "theory:E9-t173",
       "theory:E9-t174",
       "theory:E9-t175",
       "theory:E9-t176",
-      "theory:E9-t177"
+      "theory:E9-t177",
+      "theory:E9-t178"
      ]
     }
    ]
@@ -872,14 +873,14 @@
      "disposition": "corrected",
      "label": "גז הראדון",
      "targets": [
-      "theory:E9-t178",
       "theory:E9-t179",
       "theory:E9-t180",
       "theory:E9-t181",
       "theory:E9-t182",
       "theory:E9-t183",
       "theory:E9-t184",
-      "theory:E9-t185"
+      "theory:E9-t185",
+      "theory:E9-t186"
      ],
      "rationale": "השקופית כותבת מחצית חיים של דקות; ראדון 222 הוא 3.8 ימים, ובנותיו כמו Po-218 כ-3 דקות: epa.gov/radtown/radtown-radon-activity-4-half-life-radon"
     }
@@ -895,7 +896,6 @@
      "disposition": "covered",
      "label": "מנה ממוצעת בארצות הברית 2006: עוגה וטבלה",
      "targets": [
-      "theory:E9-t187",
       "theory:E9-t188",
       "theory:E9-t189",
       "theory:E9-t190",
@@ -918,7 +918,8 @@
       "theory:E9-t207",
       "theory:E9-t208",
       "theory:E9-t209",
-      "theory:E9-t210"
+      "theory:E9-t210",
+      "theory:E9-t211"
      ]
     }
    ]

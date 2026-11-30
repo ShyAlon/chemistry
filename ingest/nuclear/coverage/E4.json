@@ -63,21 +63,21 @@
    "targets": [
     "theory:E4-t77"
    ],
-   "rationale": "נוסחת הדעיכה המעריכית: en.wikipedia.org/wiki/Half-life"
+   "rationale": "בקרל הוא דעיכה אחת בשנייה: en.wikipedia.org/wiki/Radioactive_decay"
   },
   {
    "id": "a09",
    "targets": [
     "theory:E4-t78"
    ],
-   "rationale": "T½ שווה ln2 חלקי λ: en.wikipedia.org/wiki/Half-life"
+   "rationale": "נוסחת הדעיכה המעריכית: en.wikipedia.org/wiki/Half-life"
   },
   {
    "id": "a10",
    "targets": [
-    "theory:E4-t80"
+    "theory:E4-t79"
    ],
-   "rationale": "בקרל הוא דעיכה אחת בשנייה: en.wikipedia.org/wiki/Radioactive_decay"
+   "rationale": "T½ שווה ln2 חלקי λ: en.wikipedia.org/wiki/Half-life"
   }
  ],
  "authoredBy": [
@@ -464,7 +464,7 @@
       "theory:E4-t73",
       "theory:E4-t74",
       "theory:E4-t75",
-      "theory:E4-t79"
+      "theory:E4-t80"
      ]
     }
    ]

@@ -22,7 +22,7 @@ function Ozone({x,y,flip,accent}){
  </g>;
 }
 export function LewisResonance({accent}){
- return <svg viewBox="0 0 520 190" role="img" aria-label="שני מבני רזוננס של אוזון O3. בכל מבנה קשר כפול אחד וקשר יחיד אחד, ובמציאות שני הקשרים שווים בסדר קשר 1.5" className="fig-svg">
+ return <svg viewBox="0 -80 520 270" role="img" aria-label="שני מבני רזוננס של אוזון O3. בכל מבנה קשר כפול אחד וקשר יחיד אחד, ובמציאות שני הקשרים שווים בסדר קשר 1.5" className="fig-svg">
   <Ozone x={110} y={70} accent={accent}/>
   <T x={260} y={85} size={34} fill={C.mut} ltr>↔</T>
   <Ozone x={410} y={70} flip accent={accent}/>

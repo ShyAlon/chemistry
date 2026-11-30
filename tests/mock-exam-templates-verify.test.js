@@ -30,7 +30,7 @@ function close(actual,expected,rel=1e-9,msg=''){
 }
 // Every template: shape invariants over many seeds (all parts present, finite,
 // concept parts carry a model answer, numeric answers finite).
-test('all 23 templates: shape invariants over 300 seeds each',()=>{
+test('all 27 templates: shape invariants over 300 seeds each',()=>{
  for(const t of templates84101){
   for(let s=0;s<300;s++){
    const v=t.generate(rng('smoke:'+s+':'+t.id));
@@ -319,5 +319,121 @@ test('MX2: stepwise i, alpha, charge balance, osmosis',()=>{
   // Charge balance at the recovered alpha.
   const a=p['א'].answer;
   close(m.n0*(1+a)/V,m.n0*(1-a)/V+2*m.n0*a/V,1e-12,'MX2 charge balance');
+ }
+});
+
+// ---- Early-course templates CH1-CH4 (independent verification) ----
+const R_SHEET=0.082;
+// Parse a formula like "Al(OH)₄⁻" or "Cr₂O₇²⁻" is avoided: composition comes from
+// the exported reaction table and is checked by atom and charge balance here.
+test('CH1: chain stoichiometry with limiting reagent at stages II and III',()=>{
+ for(let s=0;s<200;s++){
+  const v=byId('CH1').generate(rng('ch1:'+s)),m=v.__meta,p=parts(v);
+  const nNa=m.mNa/23;
+  // Stage II: 2NaOH + CO2 -> Na2CO3; Na2CO3 limited by CO2 or NaOH/2.
+  const nNa2CO3=Math.min(nNa/2,m.nCO2);
+  // Stage III: Na2CO3 + 2HCl -> 2NaCl + CO2; NaCl limited by HCl or 2*Na2CO3.
+  const nNaCl=Math.min(m.nHCl,2*nNa2CO3);
+  close(p['א'].answer,nNa2CO3,1e-12,'CH1 Na2CO3');
+  close(p['ב'].answer,nNaCl,1e-12,'CH1 NaCl');
+  // Gas: H2 from stage I (1 per 2 Na) + CO2 released at stage III (1 per 2 NaCl).
+  close(p['ג'].answer,(nNa/2+nNaCl/2)*R_SHEET*m.T/m.P,1e-12,'CH1 gas V');
+  close(p['ד'].answer,nNaCl/(m.Vsol/1000),1e-12,'CH1 M');
+  close(p['ה'].answer,p['ד'].answer*m.aliq/m.Vf,1e-12,'CH1 diluted M');
+  // Conservation: sodium atoms in NaCl never exceed sodium fed.
+  assert.ok(nNaCl<=nNa+1e-12,'CH1 sodium conserved');
+  assert.ok(nNaCl>0);
+ }
+});
+
+test('CH1: both limiting-reagent branches occur across seeds',()=>{
+ const seen=new Set();
+ for(let s=0;s<200;s++){
+  const m=byId('CH1').generate(rng('ch1b:'+s)).__meta,nNa=m.mNa/23;
+  seen.add(m.nCO2<nNa/2?'co2-limits':m.nCO2>nNa/2?'naoh-limits':'exact');
+ }
+ assert.ok(seen.has('co2-limits')&&seen.has('naoh-limits'),[...seen].join());
+});
+
+test('CH2: titration stoichiometry (permanganate 1:5, dichromate 1:6)',()=>{
+ for(let s=0;s<200;s++){
+  const v=byId('CH2').generate(rng('ch2:'+s)),m=v.__meta,p=parts(v);
+  assert.ok(m.ratio===5||m.ratio===6);
+  const nOx=m.Cx*m.Vt/1000, nFe=m.ratio*nOx;
+  close(p['א'].answer,nFe,1e-12,'CH2 nFe');
+  close(p['ב'].answer,nFe*56*1000*100/m.Vs,1e-12,'CH2 mg Fe/100mL');
+  close(p['ג'].answer,nFe*90*1000*100/m.Vs,1e-12,'CH2 mg Fe(OH)2/100mL');
+  close(p['ד'].answer,nFe/(m.Vs/1000),1e-12,'CH2 M');
+  // Ratio check: precipitate mass / iron mass = 90/56 regardless of inputs.
+  close(p['ג'].answer/p['ב'].answer,90/56,1e-9,'CH2 mass ratio');
+ }
+});
+
+import {_redoxReactions} from '../src/mock-exam/templates-84101.js';
+test('CH3: every stored redox reaction balances atoms and charge',()=>{
+ for(const rx of _redoxReactions){
+  const side=(p)=>{
+   const atoms={};let q=0;
+   for(const sp of rx.species.filter(x=>!!x.p===p)){
+    for(const [el,n] of Object.entries(sp.el))atoms[el]=(atoms[el]||0)+n*sp.c;
+    q+=sp.q*sp.c;
+   }
+   return {atoms,q};
+  };
+  const L=side(false),Rr=side(true);
+  assert.deepEqual(L.atoms,Rr.atoms,`${rx.id} atoms`);
+  assert.equal(L.q,Rr.q,`${rx.id} charge`);
+  // Coefficients must be the smallest integers: gcd = 1.
+  const g=(a,b)=>b?g(b,a%b):a;
+  assert.equal(rx.species.map(x=>x.c).reduce(g),1,`${rx.id} not reduced`);
+ }
+});
+
+test('CH3: electrons, key coefficient and mole ratio from the balanced equation',()=>{
+ const E={MnFe:5,CrFe:6,MnSO3:10,MnH2O2:10,MnI:6,AlOH:6};   // total electrons, by hand
+ const KEY={MnFe:8,CrFe:14,MnSO3:6,MnH2O2:6,MnI:8,AlOH:2};  // H+ or OH- coefficient
+ const seen=new Set();
+ for(let s=0;s<300;s++){
+  const v=byId('CH3').generate(rng('ch3:'+s)),m=v.__meta,p=parts(v);
+  seen.add(m.id);
+  assert.equal(p['א'].answer,E[m.id],'CH3 electrons '+m.id);
+  assert.equal(p['ב'].answer,KEY[m.id],'CH3 key '+m.id);
+  close(p['ג'].answer,m.nOx*m.redC/m.oxC,1e-12,'CH3 mole ratio');
+ }
+ assert.equal(seen.size,6,'all six reactions drawn');
+});
+
+test('CH4: vessel mixing then effusion of the mixture',()=>{
+ for(let s=0;s<200;s++){
+  const v=byId('CH4').generate(rng('ch4:'+s)),m=v.__meta,p=parts(v);
+  // n = PV/RT with common T: pressure after mixing is the PV-weighted mean.
+  const nA=m.PA*m.VA,nB=m.PB*m.VB;
+  close(p['א'].answer,(nA+nB)/(m.VA+m.VB),1e-12,'CH4 P');
+  const xB=nB/(nA+nB);
+  close(p['ב'].answer,xB,1e-12,'CH4 xB');
+  // Effusion rate ~ x/sqrt(M): lighter gas B is enriched.
+  const rB=xB/Math.sqrt(m.Mb),rA=(1-xB)/Math.sqrt(m.Ma);
+  close(p['ג'].answer,rB/(rA+rB),1e-12,'CH4 yB');
+  assert.ok(p['ג'].answer>xB,'CH4 light gas enriched in effusate');
+  close(p['ד'].answer,1.5*R_J*m.T,1e-12,'CH4 Ek');
+ }
+});
+
+test('CH2/CH4 review fixes: endpoint text per oxidant, clean effusion ratios, singular electron',()=>{
+ let sawCr=false,sawMn=false;
+ for(let s=0;s<200;s++){
+  const v=byId('CH2').generate(rng('fix2:'+s)),m=v.__meta,c=parts(v)['ה'].modelAnswer;
+  if(m.ratio===6){sawCr=true;assert.ok(c.includes('אינדיקטור')&&!c.includes('הפרמנגנט'));}
+  else{sawMn=true;assert.ok(c.includes('הפרמנגנט')&&!c.includes('דיפנילאמין'));}
+  assert.ok([10,15,20,25].includes(m.Vt));
+ }
+ assert.ok(sawCr&&sawMn);
+ for(let s=0;s<200;s++){
+  const m=byId('CH4').generate(rng('fix4:'+s)).__meta,q=Math.sqrt(m.Ma/m.Mb);
+  assert.equal(q,Math.round(q),'CH4 mass ratio has an integer square root (hand-friendly)');
+ }
+ for(let s=0;s<100;s++){
+  const v=byId('CH3').generate(rng('fix3:'+s)),m=v.__meta;
+  if(m.e===1)assert.ok(parts(v)['א'].solution[0].includes('אלקטרון אחד'));
  }
 });

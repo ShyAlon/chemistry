@@ -86,6 +86,13 @@ test('long equations render as inline-block equation runs; text, words and short
  assert.equal(strip(rh).replace(/[\u2066-\u2069]/g,''),rxn);
  const shortArrow=renderToStaticMarkup(bidiElement('p',null,'התגובה: A → B נוצרת'));
  assert.ok(!shortArrow.includes('bidi-eq'));
+ // equilibrium harpoons behave like arrows: long ones become equation blocks, short ones stay atomic, source text unchanged
+ const eqRxn='בשקף נכתבה CuSO₄·5H₂O(s) ⇌ CuSO₄·3H₂O(s) + 2H₂O(g) נותן Kp.';
+ const eqh=renderToStaticMarkup(bidiElement('p',null,eqRxn));
+ assert.match(eqh,/class="bidi-run bidi-eq"/);
+ assert.equal(strip(eqh).replace(/[\u2066-\u2069]/g,''),eqRxn);
+ const shortEq=renderToStaticMarkup(bidiElement('p',null,'התגובה: A ⇌ B נוצרת'));
+ assert.ok(!shortEq.includes('bidi-eq'));
  // plain English LTR text and machine values are unchanged
  assert.ok(!renderToStaticMarkup(bidiElement('p',null,'The quick brown fox = jumps over the lazy dog')).includes('bidi-eq'));
  assert.equal(bidiElement('option',{value:'a = b + c = d'},'a = b + c = d').props.value,'a = b + c = d');

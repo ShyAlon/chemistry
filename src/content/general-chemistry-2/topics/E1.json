@@ -117,15 +117,100 @@
    },
    {
     "id": "E1-t16",
-    "text": "דוגמאות להטרוגני: H₂O(l) ⇌ H₂O(g) נותן Kp = P(H₂O), כלומר לחץ אדי המים בשיווי משקל, והוא אינו תלוי בכמות המים הנוזלית (כל עוד קיים נוזל). CuSO₄·5H₂O(s) ⇌ CuSO₄·3H₂O(s) + 2H₂O(g) נותן Kp = P(H₂O)².",
+    "text": "דוגמאות להטרוגני:",
     "style": "Normal",
     "emphasis": false
    },
    {
-    "id": "E1-t17",
-    "text": "C(s) + H₂O(g) ⇌ CO(g) + H₂(g) נותן Kc = [CO][H₂]/[H₂O]. 2H₂O(l) ⇌ H₃O⁺ + OH⁻ נותן Kw = [H₃O⁺][OH⁻]. התגובה La³⁺ + 3IO₃⁻ ⇌ La(IO₃)₃(s) נותנת Kc = 1 / ([La³⁺][IO₃⁻]³). בתגובה 3HNO₂(aq) ⇌ 2NO(g) + H⁺ + NO₃⁻ + H₂O(l) מערבבים ביטוי שיש בו ריכוזים (מומסים) ולחץ חלקי (גז): K = [H⁺][NO₃⁻]P(NO)² / [HNO₂]³.",
+    "id": "E1-t60",
+    "text": "H₂O(l) ⇌ H₂O(g)   Kp = P(H₂O)",
+    "style": "Normal",
+    "layout": "equation",
+    "symbols": [
+     "gc2:Kp",
+     "gc2:PH2O"
+    ],
+    "emphasis": false,
+    "card": true
+   },
+   {
+    "id": "E1-t61",
+    "text": "כלומר לחץ אדי המים בשיווי משקל, והוא אינו תלוי בכמות המים הנוזלית (כל עוד קיים נוזל).",
     "style": "Normal",
     "emphasis": false
+   },
+   {
+    "id": "E1-t62",
+    "text": "CuSO₄·5H₂O(s) ⇌   CuSO₄·3H₂O(s)   + 2H₂O(g)   Kp = P(H₂O)²",
+    "style": "Normal",
+    "layout": "equation",
+    "symbols": [
+     "gc2:Kp",
+     "gc2:PH2O"
+    ],
+    "emphasis": false,
+    "card": true
+   },
+   {
+    "id": "E1-t63",
+    "text": "C(s) + H₂O(g) ⇌   CO(g) + H₂(g)   Kc = frac{[CO][H₂]}{[H₂O]}",
+    "style": "Normal",
+    "layout": "equation",
+    "symbols": [
+     "gc2:Kc",
+     "gc2:CO",
+     "gc2:H2",
+     "gc2:H2O"
+    ],
+    "emphasis": false,
+    "card": true
+   },
+   {
+    "id": "E1-t64",
+    "text": "2H₂O(l) ⇌ H₃O⁺ + OH⁻   Kw = [H₃O⁺][OH⁻]",
+    "style": "Normal",
+    "layout": "equation",
+    "symbols": [
+     "gc2:Kw",
+     "gc2:H3O",
+     "gc2:OH"
+    ],
+    "emphasis": false,
+    "card": true
+   },
+   {
+    "id": "E1-t65",
+    "text": "La³⁺ + 3IO₃⁻ ⇌   La(IO₃)₃(s)   Kc = frac{1}{[La³⁺][IO₃⁻]³}",
+    "style": "Normal",
+    "layout": "equation",
+    "symbols": [
+     "gc2:Kc",
+     "gc2:La3",
+     "gc2:IO3"
+    ],
+    "emphasis": false,
+    "card": true
+   },
+   {
+    "id": "E1-t66",
+    "text": "בתגובה הבאה מערבבים ביטוי שיש בו ריכוזים (מומסים) ולחץ חלקי (גז):",
+    "style": "Normal",
+    "emphasis": false
+   },
+   {
+    "id": "E1-t67",
+    "text": "3HNO₂(aq) ⇌   2NO(g) + H⁺ + NO₃⁻   + H₂O(l)   K = frac{[H⁺][NO₃⁻]P(NO)²}{[HNO₂]³}",
+    "style": "Normal",
+    "layout": "equation",
+    "symbols": [
+     "gc2:K",
+     "gc2:Hp",
+     "gc2:NO3",
+     "gc2:PNO",
+     "gc2:HNO2"
+    ],
+    "emphasis": false,
+    "card": true
    },
    {
     "id": "E1-t18",

@@ -457,6 +457,21 @@ html{scroll-padding-top:calc(var(--chrome-header) + 12px);scroll-padding-bottom:
 @media(min-width:701px){.display-math:has(.math-fraction)>div,.formula-pop-eq:has(.math-fraction)>div{display:inline-block}}
 @media(max-width:700px){.display-math:has(.math-fraction){font-size:22px;padding:16px 18px;line-height:2.8}.formula-pop-eq:has(.math-fraction){font-size:22px}}
 @media(max-width:350px){.display-math:has(.math-fraction){font-size:20px;padding-inline:12px}}
+/* The symbol hint sits at the inline end of a card's first row; reserve its
+   space unconditionally (not only on hover-less devices) so it can never
+   overlap an equation glyph, on any viewport or emulation mode. */
+.formula-tip .display-math.eq-card{padding-inline-end:36px}
+/* Equation cards carry authored multi-line layouts: rows stay stacked at every
+   width and keep the standard card typography even when a row holds a fraction,
+   so reaction rows never inherit the big-formula line-height, size or desktop
+   inline flow. Only blocks authored as cards get this class. */
+.display-math.eq-card:has(.math-fraction){font-family:inherit;font-size:20px;line-height:1.9;padding:16px 36px 16px 20px}
+@media(max-width:600px){.display-math.eq-card:has(.math-fraction){font-size:18px;line-height:1.9;padding:12px 36px 12px 14px}}
+.display-math.eq-card:has(.math-fraction)>div{display:block}
+@media(min-width:701px){.display-math.eq-card:has(.math-fraction)>div{display:block}}
+.formula-pop-eq.eq-card:has(.math-fraction){font-family:inherit;font-size:20px;line-height:1.9}
+.formula-pop-eq.eq-card:has(.math-fraction)>div{display:block}
+@media(min-width:701px){.formula-pop-eq.eq-card:has(.math-fraction)>div{display:block}}
 
 .math-fenced{display:inline-flex;align-items:center;vertical-align:middle;white-space:nowrap}
 .math-fence{font-size:2.3em;line-height:.85;font-weight:normal}

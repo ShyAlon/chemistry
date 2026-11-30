@@ -8,6 +8,36 @@
   "pageCount": 41,
   "locatorScheme": "pdf-page"
  },
+ "lessonAdditions": [
+  {
+   "id": "a01",
+   "targets": [
+    "theory:E3-t17"
+   ],
+   "rationale": "ספקטרום בטא רציף, ואלפא וגמא בעלי התפלגות צרה: en.wikipedia.org/wiki/Beta_decay"
+  },
+  {
+   "id": "a02",
+   "targets": [
+    "theory:E3-t36"
+   ],
+   "rationale": "דיאגרמות XRD מציגות 2θ: USGS pubs.usgs.gov/info/diffraction/html/ ; ocf.berkeley.edu/~mwg/lab/xdocs/pxrdintro.pdf (2θ בין הקרן הנכנסת למוחזרת)"
+  },
+  {
+   "id": "a03",
+   "targets": [
+    "theory:E3-t62"
+   ],
+   "rationale": "כללי הבחירה IR (שינוי מומנט דיפול) ו־Raman (שינוי בכושר ההקטבה): en.wikipedia.org/wiki/Infrared_spectroscopy ; en.wikipedia.org/wiki/Raman_spectroscopy"
+  },
+  {
+   "id": "a04",
+   "targets": [
+    "theory:E3-t81"
+   ],
+   "rationale": "מסות NIST: Rh-103 102.9054980, Sr-87 86.9088775, O-16 15.9949146; physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=Rh ,ele=Sr ,ele=O"
+  }
+ ],
  "authoredBy": [
   "chat-01M8KZZHVW7X5R0R4Z4VAKETEG"
  ],
@@ -137,10 +167,10 @@
      "disposition": "covered",
      "label": "אנליזת הפעלת ניטרונים ושרשרת המדידה",
      "targets": [
-      "theory:E3-t17",
       "theory:E3-t18",
       "theory:E3-t19",
-      "theory:E3-t20"
+      "theory:E3-t20",
+      "theory:E3-t21"
      ]
     }
    ]
@@ -155,12 +185,12 @@
      "disposition": "covered",
      "label": "עשר שיטות לאפיון כימי והגדרות ספקטרוסקופיה אטומית ומסות",
      "targets": [
-      "theory:E3-t21",
       "theory:E3-t22",
       "theory:E3-t23",
       "theory:E3-t24",
       "theory:E3-t25",
-      "theory:E3-t26"
+      "theory:E3-t26",
+      "theory:E3-t27"
      ]
     }
    ]
@@ -175,7 +205,6 @@
      "disposition": "covered",
      "label": "XRD ומשוואת בראג",
      "targets": [
-      "theory:E3-t27",
       "theory:E3-t28",
       "theory:E3-t29",
       "theory:E3-t30",
@@ -184,8 +213,9 @@
       "theory:E3-t33",
       "theory:E3-t34",
       "theory:E3-t35",
-      "theory:E3-t36",
-      "theory:E3-t37"
+      "theory:E3-t37",
+      "theory:E3-t38",
+      "theory:E3-t39"
      ]
     }
    ]
@@ -200,7 +230,7 @@
      "disposition": "covered",
      "label": "XRD של TiO2: רוטיל, אנטז, ברוקיט",
      "targets": [
-      "theory:E3-t38"
+      "theory:E3-t40"
      ]
     }
    ]
@@ -215,9 +245,9 @@
      "disposition": "covered",
      "label": "התפתחות גלאי קרני X בין 2000 ל־2020",
      "targets": [
-      "theory:E3-t39",
-      "theory:E3-t40",
-      "theory:E3-t41"
+      "theory:E3-t41",
+      "theory:E3-t42",
+      "theory:E3-t43"
      ]
     }
    ]
@@ -232,7 +262,7 @@
      "disposition": "covered",
      "label": "השוואת תמונה מקורית ותמונת HDR",
      "targets": [
-      "theory:E3-t42"
+      "theory:E3-t44"
      ]
     }
    ]
@@ -247,7 +277,7 @@
      "disposition": "covered",
      "label": "גלאי מפריד אנרגיות וצילום רנטגן",
      "targets": [
-      "theory:E3-t42"
+      "theory:E3-t44"
      ]
     }
    ]
@@ -262,9 +292,9 @@
      "disposition": "covered",
      "label": "XRF: הגדרה, ספקטרום וטבלה מחזורית",
      "targets": [
-      "theory:E3-t43",
-      "theory:E3-t44",
-      "theory:E3-t45"
+      "theory:E3-t45",
+      "theory:E3-t46",
+      "theory:E3-t47"
      ]
     }
    ]
@@ -279,10 +309,10 @@
      "disposition": "covered",
      "label": "XRF סטנדרטלס מול רגרסיה וגרפי רגרסיה של עופרת",
      "targets": [
-      "theory:E3-t46",
-      "theory:E3-t47",
       "theory:E3-t48",
-      "theory:E3-t49"
+      "theory:E3-t49",
+      "theory:E3-t50",
+      "theory:E3-t51"
      ]
     }
    ]
@@ -297,9 +327,9 @@
      "disposition": "covered",
      "label": "SEM-EDS: עיקרון, אותות ונפח אינטראקציה",
      "targets": [
-      "theory:E3-t50",
-      "theory:E3-t51",
-      "theory:E3-t52"
+      "theory:E3-t52",
+      "theory:E3-t53",
+      "theory:E3-t54"
      ]
     }
    ]
@@ -314,7 +344,7 @@
      "disposition": "covered",
      "label": "תא SEM, קווי סריקה ותמונות ורד",
      "targets": [
-      "theory:E3-t53"
+      "theory:E3-t55"
      ]
     }
    ]
@@ -329,7 +359,7 @@
      "disposition": "covered",
      "label": "SEM-EDS: רגישות, ספקטרומים וטבלת קווי X",
      "targets": [
-      "theory:E3-t54"
+      "theory:E3-t56"
      ]
     }
    ]
@@ -344,11 +374,11 @@
      "disposition": "covered",
      "label": "Raman ו־IR: שיטות משלימות",
      "targets": [
-      "theory:E3-t55",
-      "theory:E3-t56",
       "theory:E3-t57",
       "theory:E3-t58",
-      "theory:E3-t59"
+      "theory:E3-t59",
+      "theory:E3-t60",
+      "theory:E3-t61"
      ]
     }
    ]
@@ -363,7 +393,7 @@
      "disposition": "covered",
      "label": "XRD מול Raman עבור TiO2",
      "targets": [
-      "theory:E3-t60"
+      "theory:E3-t63"
      ]
     }
    ]
@@ -378,10 +408,10 @@
      "disposition": "covered",
      "label": "ICP-AES: עיקרון, תרשים ובדיקת להבה",
      "targets": [
-      "theory:E3-t61",
-      "theory:E3-t62",
-      "theory:E3-t63",
-      "theory:E3-t64"
+      "theory:E3-t64",
+      "theory:E3-t65",
+      "theory:E3-t66",
+      "theory:E3-t67"
      ]
     }
    ]
@@ -396,9 +426,9 @@
      "disposition": "covered",
      "label": "ICP-MS: עיקרון ותרשים המכשיר",
      "targets": [
-      "theory:E3-t65",
-      "theory:E3-t66",
-      "theory:E3-t67"
+      "theory:E3-t68",
+      "theory:E3-t69",
+      "theory:E3-t70"
      ]
     }
    ]
@@ -413,7 +443,7 @@
      "disposition": "covered",
      "label": "ICP-MS: יתרונות, מגבלות וטבלת איזוטופי סיליקון",
      "targets": [
-      "theory:E3-t68"
+      "theory:E3-t71"
      ]
     }
    ]
@@ -428,8 +458,8 @@
      "disposition": "covered",
      "label": "גבולות גילוי של ICP-OES ו־ICP-MS",
      "targets": [
-      "theory:E3-t69",
-      "theory:E3-t70"
+      "theory:E3-t72",
+      "theory:E3-t73"
      ]
     }
    ]
@@ -444,9 +474,9 @@
      "disposition": "covered",
      "label": "ICP-MC: עיקרון ותרשים הקולטים",
      "targets": [
-      "theory:E3-t71",
-      "theory:E3-t72",
-      "theory:E3-t73"
+      "theory:E3-t74",
+      "theory:E3-t75",
+      "theory:E3-t76"
      ]
     }
    ]
@@ -461,7 +491,7 @@
      "disposition": "covered",
      "label": "ICP-MC: יתרונות וגרפי גליום",
      "targets": [
-      "theory:E3-t74"
+      "theory:E3-t77"
      ]
     }
    ]
@@ -476,8 +506,8 @@
      "disposition": "covered",
      "label": "ICP-MS-RC-MS: תרשים תא התגובה",
      "targets": [
-      "theory:E3-t75",
-      "theory:E3-t76"
+      "theory:E3-t78",
+      "theory:E3-t79"
      ]
     }
    ]
@@ -492,7 +522,7 @@
      "disposition": "covered",
      "label": "רזולוציית מסה נדרשת וגרף תא תגובה",
      "targets": [
-      "theory:E3-t77"
+      "theory:E3-t80"
      ]
     }
    ]
@@ -507,8 +537,8 @@
      "disposition": "covered",
      "label": "Laser Ablation: מערכת ותרשים",
      "targets": [
-      "theory:E3-t78",
-      "theory:E3-t79"
+      "theory:E3-t82",
+      "theory:E3-t83"
      ]
     }
    ]
@@ -523,12 +553,12 @@
      "disposition": "covered",
      "label": "Laser Ablation: יתרונות, מגבלה ומפות",
      "targets": [
-      "theory:E3-t80",
-      "theory:E3-t81",
-      "theory:E3-t82",
-      "theory:E3-t83",
       "theory:E3-t84",
-      "theory:E3-t85"
+      "theory:E3-t85",
+      "theory:E3-t86",
+      "theory:E3-t87",
+      "theory:E3-t88",
+      "theory:E3-t89"
      ]
     }
    ]
@@ -543,8 +573,8 @@
      "disposition": "covered",
      "label": "TOF-SIMS: מפל התנגשויות וזמן טיסה",
      "targets": [
-      "theory:E3-t86",
-      "theory:E3-t87"
+      "theory:E3-t90",
+      "theory:E3-t91"
      ]
     }
    ]
@@ -559,7 +589,7 @@
      "disposition": "covered",
      "label": "TOF-SIMS רגיל מול בסיוע פלואור",
      "targets": [
-      "theory:E3-t88"
+      "theory:E3-t92"
      ]
     }
    ]
@@ -574,7 +604,7 @@
      "disposition": "covered",
      "label": "פרופילי עומק ללא פלואור ועם פלואור",
      "targets": [
-      "theory:E3-t89"
+      "theory:E3-t93"
      ]
     }
    ]
@@ -589,7 +619,7 @@
      "disposition": "covered",
      "label": "TOF-SIMS: מפות Te, Bi, Si וספקטרום",
      "targets": [
-      "theory:E3-t90"
+      "theory:E3-t94"
      ]
     }
    ]
@@ -604,10 +634,10 @@
      "disposition": "covered",
      "label": "סיכום נושא 3",
      "targets": [
-      "theory:E3-t91",
-      "theory:E3-t92",
-      "theory:E3-t93",
-      "theory:E3-t94"
+      "theory:E3-t95",
+      "theory:E3-t96",
+      "theory:E3-t97",
+      "theory:E3-t98"
      ]
     }
    ]
@@ -622,7 +652,7 @@
      "disposition": "covered",
      "label": "TOF-SIMS וגרף יחס אורניום בחלקיקים",
      "targets": [
-      "theory:E3-t95"
+      "theory:E3-t99"
      ]
     }
    ]
@@ -637,7 +667,7 @@
      "disposition": "covered",
      "label": "SEM: ניגודיות ונפח אינטראקציה",
      "targets": [
-      "theory:E3-t96"
+      "theory:E3-t100"
      ]
     }
    ]
@@ -652,7 +682,7 @@
      "disposition": "covered",
      "label": "יחסי איזוטופי עופרת: עפר ותחמושת",
      "targets": [
-      "theory:E3-t97"
+      "theory:E3-t101"
      ]
     }
    ]
@@ -667,7 +697,7 @@
      "disposition": "covered",
      "label": "חזרה על מאמר ההפרדה של אורניום",
      "targets": [
-      "theory:E3-t98"
+      "theory:E3-t102"
      ]
     }
    ]
@@ -682,7 +712,7 @@
      "disposition": "covered",
      "label": "שקופית סיום עם שמות המרצים",
      "targets": [
-      "theory:E3-t99"
+      "theory:E3-t103"
      ]
     }
    ]

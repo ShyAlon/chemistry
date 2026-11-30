@@ -14,26 +14,75 @@
    "targets": [
     "theory:E2-t15"
    ],
-   "rationale": "בקרל: הקרינה נפלטת בלי שמש, ימים מעוננים: nobelprize.org/prizes/chemistry/marie-and-pierre-curie-and-the-discovery-of-polonium-and-radium"
+   "rationale": "בקרל השתמש באשלגן אורניל סולפט: LBL abc.lbl.gov/wallchart/chapters/03/4.html"
   },
   {
    "id": "a02",
    "targets": [
     "theory:E2-t16"
    ],
-   "rationale": "אורניום התגלה 1789 (קלפרוט) ונקרא על שם אורנוס: RSC periodic-table.rsc.org/element/92/uranium"
+   "rationale": "בקרל: הקרינה נפלטת בלי שמש, ימים מעוננים: nobelprize.org/prizes/chemistry/marie-and-pierre-curie-and-the-discovery-of-polonium-and-radium"
   },
   {
    "id": "a03",
    "targets": [
-    "theory:E2-t30"
+    "theory:E2-t17"
    ],
-   "rationale": "רתרפורד 1899: אלפא נבלעת בקלות, בטא חודרת יותר: ORAU orau.org/health-physics-museum/articles/selected-radiological-nuclear-terms.html"
+   "rationale": "אורניום התגלה 1789 (קלפרוט) ונקרא על שם אורנוס: RSC periodic-table.rsc.org/element/92/uranium"
   },
   {
    "id": "a04",
    "targets": [
+    "theory:E2-t25"
+   ],
+   "rationale": "בונזן וקירכהוף, ספקטרוסקופ 1859: Science History Institute sciencehistory.org/education/scientific-biographies/robert-bunsen-and-gustav-kirchhoff"
+  },
+  {
+   "id": "a05",
+   "targets": [
+    "theory:E2-t32"
+   ],
+   "rationale": "תורון, רדון 220, 55.6 שנ׳: Harvard sciencedemonstrations.fas.harvard.edu/presentations/thoron-decay ; תוריום 232, 14 מיליארד שנה: en.wikipedia.org/wiki/Thorium"
+  },
+  {
+   "id": "a06",
+   "targets": [
+    "theory:E2-t33"
+   ],
+   "rationale": "אלפא הוא הליום, אמנציית רדיום: Britannica 1911 en.wikisource.org/wiki/1911_Encyclopædia_Britannica/Radioactivity"
+  },
+  {
+   "id": "a07",
+   "targets": [
+    "theory:E2-t34"
+   ],
+   "rationale": "רתרפורד 1905: USGS pubs.usgs.gov/gip/geotime/radiometric.html ; ליבי, סוף שנות ה־40: news.uchicago.edu/explainer/what-is-carbon-14-dating"
+  },
+  {
+   "id": "a08",
+   "targets": [
+    "theory:E2-t35"
+   ],
+   "rationale": "שני סוגי קרינה נפרדים, אלפא ובטא: ORAU orau.org/health-physics-museum/articles/selected-radiological-nuclear-terms.html"
+  },
+  {
+   "id": "a09",
+   "targets": [
     "theory:E2-t36"
+   ],
+   "rationale": "רתרפורד 1899: אלפא נבלעת בקלות, בטא חודרת יותר: ORAU orau.org/health-physics-museum/articles/selected-radiological-nuclear-terms.html"
+  },
+  {
+   "id": "a10",
+   "targets": [
+    "theory:E2-t42"
+   ],
+   "rationale": "גמא לא נסטתה בשדה מגנטי: en.wikipedia.org/wiki/Gamma_ray"
+  },
+  {
+   "id": "a11",
+   "targets": [
+    "theory:E2-t43"
    ],
    "rationale": "ויאר גילה גמא 1900 בקרינה מרדיום: en.wikipedia.org/wiki/Gamma_ray"
   }
@@ -123,7 +172,7 @@
       "theory:E2-t12",
       "theory:E2-t13",
       "theory:E2-t14",
-      "theory:E2-t17"
+      "theory:E2-t18"
      ]
     }
    ]
@@ -138,13 +187,13 @@
      "disposition": "covered",
      "label": "בני הזוג קירי, אלקטרוסקופ, פולוניום ורדיום, גיזל ופרס נובל 1911",
      "targets": [
-      "theory:E2-t18",
       "theory:E2-t19",
       "theory:E2-t20",
       "theory:E2-t21",
       "theory:E2-t22",
       "theory:E2-t23",
-      "theory:E2-t24"
+      "theory:E2-t24",
+      "theory:E2-t26"
      ]
     }
    ]
@@ -159,12 +208,12 @@
      "disposition": "covered",
      "label": "רתרפורד וסודי, מחצית חיים והמרת רדיום להליום",
      "targets": [
-      "theory:E2-t25",
-      "theory:E2-t26",
       "theory:E2-t27",
       "theory:E2-t28",
       "theory:E2-t29",
-      "theory:E2-t31"
+      "theory:E2-t30",
+      "theory:E2-t31",
+      "theory:E2-t37"
      ]
     }
    ]
@@ -179,10 +228,10 @@
      "disposition": "covered",
      "label": "ויאר, קרני גמא 1900 ושלושה אזורים על פלטה בשדה מגנטי",
      "targets": [
-      "theory:E2-t32",
-      "theory:E2-t33",
-      "theory:E2-t34",
-      "theory:E2-t35"
+      "theory:E2-t38",
+      "theory:E2-t39",
+      "theory:E2-t40",
+      "theory:E2-t41"
      ]
     }
    ]
@@ -197,10 +246,10 @@
      "disposition": "covered",
      "label": "צ׳דוויק, גילוי הניטרון 1932 ותגובת בריליום והליום",
      "targets": [
-      "theory:E2-t37",
-      "theory:E2-t38",
-      "theory:E2-t39",
-      "theory:E2-t40"
+      "theory:E2-t44",
+      "theory:E2-t45",
+      "theory:E2-t46",
+      "theory:E2-t47"
      ]
     }
    ]
@@ -215,14 +264,14 @@
      "disposition": "covered",
      "label": "טבלת יחידות SI מול יחידות היסטוריות, וטבלת חומרים רדיואקטיביים",
      "targets": [
-      "theory:E2-t41",
-      "theory:E2-t42",
-      "theory:E2-t43",
-      "theory:E2-t44",
-      "theory:E2-t45",
-      "theory:E2-t46",
-      "theory:E2-t47",
-      "theory:E2-t48"
+      "theory:E2-t48",
+      "theory:E2-t49",
+      "theory:E2-t50",
+      "theory:E2-t51",
+      "theory:E2-t52",
+      "theory:E2-t53",
+      "theory:E2-t54",
+      "theory:E2-t55"
      ]
     }
    ]
@@ -237,9 +286,9 @@
      "disposition": "covered",
      "label": "סיכום נושא 2",
      "targets": [
-      "theory:E2-t49",
-      "theory:E2-t50",
-      "theory:E2-t51"
+      "theory:E2-t56",
+      "theory:E2-t57",
+      "theory:E2-t58"
      ]
     }
    ]
@@ -254,7 +303,7 @@
      "disposition": "covered",
      "label": "שקופית סיום עם שמות המרצים, סוף נושא 2",
      "targets": [
-      "theory:E2-t52"
+      "theory:E2-t59"
      ]
     }
    ]

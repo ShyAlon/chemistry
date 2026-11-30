@@ -12,7 +12,7 @@ test('split manifest preserves ordered course/topic identity and complete conten
  assert.deepEqual(catalogue.courses.map(c=>[c.id,c.topics.length]),[['84102',13],['84101',16],['nano',13],['nuclear',10],['solid-state',8],['general-chemistry-2',13]]);
  assert.deepEqual(catalogue.courses[0].topics.map(t=>t.id),['P7','P9','P10','P3','P2','P5','P6','P8','P1','P4','P11','P12','P13']);
  assert.equal(catalogue.courses.flatMap(c=>c.topics).length,73);
- assert.equal(catalogue.courses.flatMap(c=>c.topics.flatMap(t=>t.content.quiz)).length,840);
+ assert.equal(catalogue.courses.flatMap(c=>c.topics.flatMap(t=>t.content.quiz)).length,863);
  assert.deepEqual(loadCatalogue(),catalogue);
  assert.equal(Object.keys(readDocuments()).length,80); // 57 legacy (incl. nano/N13, inorganic P13) + solid-state topics.json + 8 topic files + general-chemistry-2 topics.json + 13 topic files
 });

@@ -1,0 +1,28 @@
+.pomo{position:fixed;inset-inline-start:22px;bottom:22px;z-index:60;display:flex;flex-direction:column;align-items:flex-start;gap:10px;pointer-events:none;max-width:calc(100vw - 110px)}
+.pomo>*{pointer-events:auto}
+.pomo-chip{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:6px 18px;border-radius:999px;border:1px solid #3c6774;background:radial-gradient(circle at 30% 30%,#16323f,#0b1623 75%);color:#dff6fa;font-size:17px;box-shadow:0 8px 28px #0008}
+.pomo-chip:hover,.pomo-chip[aria-expanded=true]{border-color:#a1edf4}
+.pomo-chip i{width:10px;height:10px;border-radius:50%;background:#6c7f93}
+.pomo[data-running=true] .pomo-chip i{background:var(--accent);box-shadow:0 0 12px var(--accent);animation:pomo-pulse 2s ease-in-out infinite}
+.pomo[data-mode=rest] .pomo-chip,.pomo[data-mode=long] .pomo-chip{border-color:#4b7a62}
+.pomo-chip bdi{font-family:monospace;font-size:18px;letter-spacing:.5px}
+@keyframes pomo-pulse{50%{opacity:.35}}
+.pomo-panel{width:330px;max-width:calc(100vw - 44px);padding:20px;background:#101c2c;box-shadow:0 22px 70px #000a;border-color:#426071;direction:rtl;text-align:right}
+.pomo-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:19px}
+.pomo-count{font-size:16px;color:#a9bbcd}
+.pomo-clock{font-family:monospace;font-size:64px;line-height:1.2;text-align:center;color:#eaf8fb;margin:10px 0 14px}
+.pomo-actions{display:flex;gap:8px;flex-wrap:wrap}
+.pomo-actions .primary,.pomo-actions .secondary{min-height:48px;padding:8px 14px;font-size:17px;flex:1}
+.pomo-settings{margin-top:14px;border-top:1px solid #334154;padding-top:12px}
+.pomo-settings summary{cursor:pointer;font-size:17px;color:#b9c9da;min-height:44px;display:flex;align-items:center}
+.pomo-field{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0;font-size:16px;color:#c3d1df}
+.pomo-field input{width:84px;padding:8px 10px;font-size:18px;direction:ltr;text-align:center}
+.pomo-check{display:flex;align-items:center;gap:10px;margin:12px 0;font-size:16px;color:#c3d1df;min-height:44px}
+.pomo-check input{width:22px;height:22px}
+.pomo-note{font-size:14px;color:#92a7bd;margin:10px 0 0;line-height:1.6}
+.pomo-toast:empty{display:none}
+.pomo-toast{display:flex;gap:10px;align-items:center;max-width:320px;padding:10px 14px;border-radius:10px;background:#12303a;border:1px solid #4d8f98;color:#dff8fb;font-size:16px;line-height:1.5}
+.pomo-x{background:none;color:#cfe8ee;font-size:24px;min-width:44px;min-height:44px;line-height:1}
+@media(max-width:800px){.pomo{inset-inline-start:14px;bottom:16px}.pomo-clock{font-size:56px}}
+@media(prefers-reduced-motion:reduce){.pomo[data-running=true] .pomo-chip i{animation:none!important}}
+@media print{.pomo{display:none}}

@@ -1,0 +1,92 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createState,start,pause,reset,skip,tick,remaining,setSettings,parseStored,serialize,sanitizeSettings,formatClock,DEFAULT_SETTINGS} from '../src/pomodoro/logic.js';
+
+const T0=new Date('2026-11-30T10:00:00').getTime(),MIN=60000;
+
+test('defaults are 25/5, long 15 after 4, sound off',()=>{
+ assert.deepEqual(DEFAULT_SETTINGS,{focus:25,rest:5,long:15,every:4,sound:false});
+ const s=createState(T0);
+ assert.equal(s.mode,'focus');assert.equal(s.running,false);assert.equal(remaining(s,T0),25*MIN);
+});
+
+test('start, pause and resume keep the remaining time exactly',()=>{
+ let s=start(createState(T0),T0);
+ assert.equal(remaining(s,T0+10*MIN),15*MIN);
+ s=pause(s,T0+10*MIN);
+ assert.equal(s.running,false);assert.equal(remaining(s,T0+99*MIN),15*MIN); // paused time does not count
+ s=start(s,T0+99*MIN);
+ assert.equal(remaining(s,T0+99*MIN+5*MIN),10*MIN);
+});
+
+test('a focus round ends once, counts for today, and waits for the user to start the break',()=>{
+ let s=start(createState(T0),T0);
+ let r=tick(s,T0+24*MIN+59000);assert.equal(r.event,null);
+ r=tick(s,T0+25*MIN);
+ assert.equal(r.event,'focus-done');
+ assert.equal(r.state.mode,'rest');assert.equal(r.state.running,false);
+ assert.equal(r.state.today.count,1);assert.equal(remaining(r.state,T0+25*MIN),5*MIN);
+ // ticking again does nothing (no double count)
+ assert.equal(tick(r.state,T0+26*MIN).event,null);
+});
+
+test('late wake (locked phone for an hour) completes exactly one round',()=>{
+ const s=start(createState(T0),T0);
+ const r=tick(s,T0+60*MIN);
+ assert.equal(r.event,'focus-done');assert.equal(r.state.today.count,1);
+});
+
+test('long break comes after every 4th focus round, then the cycle restarts',()=>{
+ let s=createState(T0),now=T0;
+ const modes=[];
+ for(let i=0;i<5;i++){
+  s=start(s,now);now+=25*MIN;s=tick(s,now).state;modes.push(s.mode);
+  s=start(s,now);now+=(s.mode==='long'?15:5)*MIN;s=tick(s,now).state; // finish the break
+ }
+ assert.deepEqual(modes,['rest','rest','rest','long','rest']);
+ assert.equal(s.today.count,5);
+});
+
+test('skip moves to the next phase without counting a round',()=>{
+ const s=skip(start(createState(T0),T0),T0+MIN);
+ assert.equal(s.mode,'rest');assert.equal(s.today.count,0);assert.equal(s.running,false);
+});
+
+test('reset restores the full length of the current phase and keeps the count',()=>{
+ let s=start(createState(T0),T0);s=tick(s,T0+25*MIN).state;           // 1 round counted, now rest
+ s=reset(pause(start(s,T0+25*MIN),T0+27*MIN),T0+27*MIN);
+ assert.equal(s.mode,'rest');assert.equal(remaining(s,T0+28*MIN),5*MIN);assert.equal(s.today.count,1);
+});
+
+test('today count rolls over at midnight',()=>{
+ let s=start(createState(T0),T0);s=tick(s,T0+25*MIN).state;assert.equal(s.today.count,1);
+ const next=T0+24*60*MIN;
+ s=start(s,next);assert.equal(s.today.count,0);
+});
+
+test('settings are clamped; unknown values fall back to defaults',()=>{
+ assert.deepEqual(sanitizeSettings({focus:0,rest:'x',long:999,every:1,sound:'yes'}),{focus:1,rest:5,long:90,every:2,sound:false});
+ assert.deepEqual(sanitizeSettings({focus:50,rest:10,long:20,every:3,sound:true}),{focus:50,rest:10,long:20,every:3,sound:true});
+});
+
+test('changing lengths re-arms an idle phase but never touches a running one',()=>{
+ let s=setSettings(createState(T0),{...DEFAULT_SETTINGS,focus:50},T0);
+ assert.equal(remaining(s,T0),50*MIN);
+ let run=start(createState(T0),T0);
+ run=setSettings(run,{...DEFAULT_SETTINGS,focus:50},T0+MIN);
+ assert.equal(remaining(run,T0+MIN),24*MIN);
+});
+
+test('storage round trip restores a running timer by its end time, and rejects garbage',()=>{
+ const s=start(createState(T0),T0);
+ const back=parseStored(serialize(s),T0+5*MIN);
+ assert.equal(back.running,true);assert.equal(remaining(back,T0+5*MIN),20*MIN);
+ assert.equal(parseStored('not json',T0).mode,'focus');
+ assert.equal(parseStored('{"mode":"hack","settings":{"focus":-5}}',T0).settings.focus,1);
+ const paused=parseStored(serialize(pause(s,T0+10*MIN)),T0+50*MIN);
+ assert.equal(remaining(paused,T0+50*MIN),15*MIN);
+});
+
+test('clock format',()=>{
+ assert.equal(formatClock(25*MIN),'25:00');assert.equal(formatClock(61000),'01:01');assert.equal(formatClock(999),'00:01');assert.equal(formatClock(0),'00:00');
+});

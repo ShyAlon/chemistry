@@ -1,0 +1,489 @@
+{
+ "schema": 2,
+ "course": "nuclear",
+ "topic": "E1",
+ "source": {
+  "sha256": "6fe09ddb7770c4d5a82f7bbe6cfafe287b6a4cbde105ec8962ef54eb95f2ae2e",
+  "kind": "pdf",
+  "pageCount": 27,
+  "locatorScheme": "pdf-page"
+ },
+ "lessonAdditions": [
+  {
+   "id": "a01",
+   "targets": [
+    "theory:E1-t05"
+   ],
+   "rationale": "סף יינון ~12 eV, אור נראה ~2 eV, פוטון סלולר קטן פי מיליון: IAEA Module 02 (gnssn.iaea.org BPTC)"
+  },
+  {
+   "id": "a02",
+   "targets": [
+    "theory:E1-t30"
+   ],
+   "rationale": "חדירות: אלפא נייר, בטא כמ״מ Al, גמא כדצ״מ Pb: IAEA Module 02 (gnssn.iaea.org BPTC), טבלה 1.1"
+  },
+  {
+   "id": "a03",
+   "targets": [
+    "theory:E1-t51"
+   ],
+   "rationale": "Tc-99m 6 ש׳, 140 keV גמא; I-131 ~8 ימים, בטא, בלוטת התריס: NASEM, Mo-99 for Medical Imaging, ncbi.nlm.nih.gov/books/NBK396163"
+  }
+ ],
+ "authoredBy": [
+  "chat-01M8KZZHVW7X5R0R4Z4VAKETEG"
+ ],
+ "semanticReview": {
+  "status": "pending"
+ },
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "1316b0880351fc4a0eba021771a1936248823480ca534d2a5326a6cadfe5a856",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "title",
+     "disposition": "admin",
+     "label": "שער נושא 1",
+     "rationale": "שער בלבד"
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "1a991c044e53c04793500c43e78e8ed4af82fce1d5025893118243314fac6443",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "outline",
+     "disposition": "admin",
+     "label": "נושאים עיקריים",
+     "rationale": "תוכן עניינים, בלי תוכן מדעי"
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "b842d573f3b21ec1e8399b79d15caf8500bde8bf88e2f6be4d275f6c4d15c781",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "מבנה האטום: פרוטונים, ניטרונים ואלקטרונים, יון",
+     "targets": [
+      "theory:E1-t01",
+      "theory:E1-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "imageSha256": "a0c7f19983617b84c11c9857872919c70299cd8573b225b74724c6b0a80ae124",
+   "units": [
+    {
+     "id": "p04.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "הגדרת קרינה מייננת ותמונות של קרינה מייננת ולא מייננת",
+     "targets": [
+      "theory:E1-t03",
+      "theory:E1-t04",
+      "theory:E1-t06",
+      "theory:E1-t07"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "imageSha256": "0b55a829aa85a346a6f18191095af072b14e79eedc779c77f260fa50a12c4417",
+   "units": [
+    {
+     "id": "p05.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "חומר רדיואקטיבי ומקורות של קרינה מייננת",
+     "targets": [
+      "theory:E1-t08",
+      "theory:E1-t09",
+      "theory:E1-t10"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "imageSha256": "1ca985a1dffd9067b2f073eadc9d2f37f3744822c5ee3b72b4b90daf72179748",
+   "units": [
+    {
+     "id": "p06.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "עובדים עם קרינה מייננת בישראל",
+     "targets": [
+      "theory:E1-t11"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "imageSha256": "efe1bb2ca057aa2638be004ea36d28464c22e43af77361a559df7607f55a67db",
+   "units": [
+    {
+     "id": "p07.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "שקופית מעבר: אנרגיה",
+     "targets": [
+      "theory:E1-t12",
+      "theory:E1-t13"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "imageSha256": "b11749e92458dab9cc32bd2aec3ff83f46d100e9975d9eca6259a21094a94200",
+   "units": [
+    {
+     "id": "p08.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "כורים גרעיניים, גרפיקת משרד האנרגיה וגרף ייצור חשמל",
+     "targets": [
+      "theory:E1-t14",
+      "theory:E1-t15",
+      "theory:E1-t16",
+      "theory:E1-t17",
+      "theory:E1-t18",
+      "theory:E1-t19",
+      "theory:E1-t20"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "imageSha256": "d494896d643079d74fe093edd08bcc45c51541c4f84e560e6c35dd7799f603f0",
+   "units": [
+    {
+     "id": "p09.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "היתוך גרעיני",
+     "targets": [
+      "theory:E1-t21",
+      "theory:E1-t22",
+      "theory:E1-t23",
+      "theory:E1-t24"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "imageSha256": "9eaff321faeb10d2d0e976a6f7142071288d98077b7bf4b5ca589cf9f13d48f1",
+   "units": [
+    {
+     "id": "p10.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "שקופית מעבר: אנרגיה ושיקוף",
+     "targets": [
+      "theory:E1-t12",
+      "theory:E1-t13"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 11,
+   "imageSha256": "40ef6c965057713a01d54753b751f5847718c0ed9172f52d2f42df09d88f0dc5",
+   "units": [
+    {
+     "id": "p11.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "רדיוגרפיה וטומוגרפיה",
+     "targets": [
+      "theory:E1-t25",
+      "theory:E1-t26",
+      "theory:E1-t27"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 12,
+   "imageSha256": "2ad3c9a63962b163d6c0fb23bfbb28bbe3d6572e90d9e1ee9af37f09ac5b4961",
+   "units": [
+    {
+     "id": "p12.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "עקרון השיקוף ותמונות של תיקים, כלי רכב, מעגל וצינורות",
+     "targets": [
+      "theory:E1-t28",
+      "theory:E1-t29"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "imageSha256": "7b32ec9045babc6fdd783d39d03cf7218f14a66dc5f601ad5b8c452929638f47",
+   "units": [
+    {
+     "id": "p13.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "שיקוף בני אדם: ביטחון ורפואה",
+     "targets": [
+      "theory:E1-t31"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 14,
+   "imageSha256": "7bfdbc175832ba76fbde8e56f6cb764016f66323480a496ccfd73d4b528622bd",
+   "units": [
+    {
+     "id": "p14.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "שקופית מעבר: שיקוף ועיקור",
+     "targets": [
+      "theory:E1-t12",
+      "theory:E1-t13"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 15,
+   "imageSha256": "28f36e0d313e000c05a127635890fcbff499bde3aec311243d679b83c5d84ee2",
+   "units": [
+    {
+     "id": "p15.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "מתקן הקרנה לעיקור",
+     "targets": [
+      "theory:E1-t32",
+      "theory:E1-t33",
+      "theory:E1-t34",
+      "theory:E1-t35"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 16,
+   "imageSha256": "0b4c93debb55626d46c17f0ddd450b8393b2b98de5fcb80e8467b0ef472cffa4",
+   "units": [
+    {
+     "id": "p16.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "שקופית מעבר: רפואה ועיקור",
+     "targets": [
+      "theory:E1-t12",
+      "theory:E1-t13"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 17,
+   "imageSha256": "dd787d414ba5b7fd6ffcc576cf4ba98ac273746ed9499252e08d66d94b29733e",
+   "units": [
+    {
+     "id": "p17.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "דימות רפואי בקרני X",
+     "targets": [
+      "theory:E1-t36",
+      "theory:E1-t37",
+      "theory:E1-t38",
+      "theory:E1-t39",
+      "theory:E1-t40",
+      "theory:E1-t41"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 18,
+   "imageSha256": "d4ab6072998ba0f263c548a3b9cd8ae1a6d3addf8c542c96927d60d1391ca294",
+   "units": [
+    {
+     "id": "p18.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "הקרנת גידולים",
+     "targets": [
+      "theory:E1-t42",
+      "theory:E1-t43",
+      "theory:E1-t44",
+      "theory:E1-t45"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 19,
+   "imageSha256": "0c5e11a01c493708291a0e4a2d4de9c061314b43634a41ed95017fc3912f4a05",
+   "units": [
+    {
+     "id": "p19.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "רפואה גרעינית: PET ו-SPECT וברכיתרפיה",
+     "targets": [
+      "theory:E1-t46",
+      "theory:E1-t47",
+      "theory:E1-t48",
+      "theory:E1-t49",
+      "theory:E1-t50"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 20,
+   "imageSha256": "a47b20d7223e3bbca3c57c419274cc5e6a38b0f8babe9f26400cf981acb14948",
+   "units": [
+    {
+     "id": "p20.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "שיטות מתקדמות: Alpha-Dart ודימות בשתי אנרגיות",
+     "targets": [
+      "theory:E1-t52"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 21,
+   "imageSha256": "51400f43c51001793210a4f65c57cbef9d9a50ed29286d7aa959e21b5f6e8d06",
+   "units": [
+    {
+     "id": "p21.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "סיכום רפואה: ארבע שיטות",
+     "targets": [
+      "theory:E1-t53"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 22,
+   "imageSha256": "44f6df607dfb72ee51178884dd15cbd2b174a5a02adbf0ce5745a01fd2da306f",
+   "units": [
+    {
+     "id": "p22.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "שקופית מעבר: רפואה ותעשיות",
+     "targets": [
+      "theory:E1-t12",
+      "theory:E1-t13"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 23,
+   "imageSha256": "aaff168baf12c73507f3733d55eea69abb07383359d2c0bfe43a5c9fc9519012",
+   "units": [
+    {
+     "id": "p23.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "שימושים בתעשיות",
+     "targets": [
+      "theory:E1-t54",
+      "theory:E1-t55"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 24,
+   "imageSha256": "ab422f3b96681d7a77e36c0285c1370ac59b3da2ec90606b9da1d5e1ce7c4e90",
+   "units": [
+    {
+     "id": "p24.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "שקופית מעבר: מחקר ותעשיות",
+     "targets": [
+      "theory:E1-t12",
+      "theory:E1-t13"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 25,
+   "imageSha256": "bc720df75ef162bc09ddcd12f0feb48060c55815574d3e3bd35f713fb8033f36",
+   "units": [
+    {
+     "id": "p25.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "שימושים במחקר",
+     "targets": [
+      "theory:E1-t56",
+      "theory:E1-t57",
+      "theory:E1-t58",
+      "theory:E1-t59",
+      "theory:E1-t60",
+      "theory:E1-t61"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 26,
+   "imageSha256": "110098e0692bb8af7db951ada0aa49928db39aea0a965129beadfdfc2f38304f",
+   "units": [
+    {
+     "id": "p26.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "סיכום ששת התחומים והערה על תכונות כימיות",
+     "targets": [
+      "theory:E1-t12",
+      "theory:E1-t13"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 27,
+   "imageSha256": "a2ef8295a95a6248c49b9119a77fbb09d0c3cc11273fb9beeabe477dcf471d05",
+   "units": [
+    {
+     "id": "p27.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "שקופית סיום והכותבים, הכיתוב: סוף נושא אחד",
+     "targets": [
+      "theory:E1-t62"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,321 @@
+{
+ "schema": 2,
+ "course": "nuclear",
+ "topic": "E2",
+ "source": {
+  "sha256": "2b70dbca01573e5e24e429ea3d30e70a363083e0dfc8faaf81b7e627c7f36fef",
+  "kind": "pdf",
+  "pageCount": 12,
+  "locatorScheme": "pdf-page"
+ },
+ "lessonAdditions": [
+  {
+   "id": "a01",
+   "targets": [
+    "theory:E2-t15"
+   ],
+   "rationale": "בקרל השתמש באשלגן אורניל סולפט: LBL abc.lbl.gov/wallchart/chapters/03/4.html"
+  },
+  {
+   "id": "a02",
+   "targets": [
+    "theory:E2-t16"
+   ],
+   "rationale": "בקרל: הקרינה נפלטת בלי שמש, ימים מעוננים: nobelprize.org/prizes/chemistry/marie-and-pierre-curie-and-the-discovery-of-polonium-and-radium"
+  },
+  {
+   "id": "a03",
+   "targets": [
+    "theory:E2-t17"
+   ],
+   "rationale": "אורניום התגלה 1789 (קלפרוט) ונקרא על שם אורנוס: RSC periodic-table.rsc.org/element/92/uranium"
+  },
+  {
+   "id": "a04",
+   "targets": [
+    "theory:E2-t25"
+   ],
+   "rationale": "בונזן וקירכהוף, ספקטרוסקופ 1859: Science History Institute sciencehistory.org/education/scientific-biographies/robert-bunsen-and-gustav-kirchhoff"
+  },
+  {
+   "id": "a05",
+   "targets": [
+    "theory:E2-t32"
+   ],
+   "rationale": "תורון, רדון 220, 55.6 שנ׳: Harvard sciencedemonstrations.fas.harvard.edu/presentations/thoron-decay ; תוריום 232, 14 מיליארד שנה: en.wikipedia.org/wiki/Thorium"
+  },
+  {
+   "id": "a06",
+   "targets": [
+    "theory:E2-t33"
+   ],
+   "rationale": "אלפא הוא הליום, אמנציית רדיום: Britannica 1911 en.wikisource.org/wiki/1911_Encyclopædia_Britannica/Radioactivity"
+  },
+  {
+   "id": "a07",
+   "targets": [
+    "theory:E2-t34"
+   ],
+   "rationale": "רתרפורד 1905: USGS pubs.usgs.gov/gip/geotime/radiometric.html ; ליבי, סוף שנות ה־40: news.uchicago.edu/explainer/what-is-carbon-14-dating"
+  },
+  {
+   "id": "a08",
+   "targets": [
+    "theory:E2-t35"
+   ],
+   "rationale": "שני סוגי קרינה נפרדים, אלפא ובטא: ORAU orau.org/health-physics-museum/articles/selected-radiological-nuclear-terms.html"
+  },
+  {
+   "id": "a09",
+   "targets": [
+    "theory:E2-t36"
+   ],
+   "rationale": "רתרפורד 1899: אלפא נבלעת בקלות, בטא חודרת יותר: ORAU orau.org/health-physics-museum/articles/selected-radiological-nuclear-terms.html"
+  },
+  {
+   "id": "a10",
+   "targets": [
+    "theory:E2-t42"
+   ],
+   "rationale": "גמא לא נסטתה בשדה מגנטי: en.wikipedia.org/wiki/Gamma_ray"
+  },
+  {
+   "id": "a11",
+   "targets": [
+    "theory:E2-t43"
+   ],
+   "rationale": "ויאר גילה גמא 1900 בקרינה מרדיום: en.wikipedia.org/wiki/Gamma_ray"
+  }
+ ],
+ "authoredBy": [
+  "chat-01M8KZZHVW7X5R0R4Z4VAKETEG"
+ ],
+ "semanticReview": {
+  "status": "done",
+  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
+  "sourceSha256": "2b70dbca01573e5e24e429ea3d30e70a363083e0dfc8faaf81b7e627c7f36fef",
+  "contentSha256": "17344fcc51dcb05f98a59006597acba96128c8b9fa403fbd277696c3434cfe20",
+  "unitMapSha256": "8881a391f9bfc638c394d4028734203f49becea9060397109bde7df6ec52dab2",
+  "figuresSha256": "012965fb81436540d45cce932f2b7a1e020cfd1ea35d80c3e5a6179c9d3d7835",
+  "adminPagesAttested": [
+   1,
+   2
+  ]
+ },
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "9d6baf2b0805101e41b5fa1b12dd88535961ba9870c6603628d27502314fa9e3",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "title",
+     "disposition": "admin",
+     "label": "שער נושא 2",
+     "rationale": "שער בלבד"
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "5d7533bc41090505e183adc9bb99cd29441531c2a725153210ba2bafe628b386",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "outline",
+     "disposition": "admin",
+     "label": "נושאים עיקריים",
+     "rationale": "תוכן עניינים, בלי תוכן מדעי"
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "5e894b905f4825ad730fa9583d2cfba7161db1d8243a463f645da311e7d52f8c",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "קרני קתודה 1859, שפופרת עם אנודה בצורת צלב, מינוח והגדרה",
+     "targets": [
+      "theory:E2-t01",
+      "theory:E2-t02",
+      "theory:E2-t03",
+      "theory:E2-t04",
+      "theory:E2-t05",
+      "theory:E2-t06"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "imageSha256": "fa8cbc0d36d7bd0ec3542998a82bcdcb0d4afd1901cd7012ab552e640ff523a4",
+   "units": [
+    {
+     "id": "p04.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "גילוי קרני X בידי רנטגן ב-1895, מסך פלטינו-בריום ופרס נובל 1901",
+     "targets": [
+      "theory:E2-t07",
+      "theory:E2-t08",
+      "theory:E2-t09",
+      "theory:E2-t10"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "imageSha256": "c11716701ce8fdb2194b6268ef4d949d834eff18c55433e472353f425921dbc5",
+   "units": [
+    {
+     "id": "p05.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "בקרל, אורניום, סרט צילום מכוסה ופרס נובל 1903",
+     "targets": [
+      "theory:E2-t11",
+      "theory:E2-t12",
+      "theory:E2-t13",
+      "theory:E2-t14",
+      "theory:E2-t18"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "imageSha256": "2adaef1cf35f0f6eece07247785d8cd192176ee991b801f869129b328b16c6db",
+   "units": [
+    {
+     "id": "p06.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "בני הזוג קירי, אלקטרוסקופ, פולוניום ורדיום, גיזל ופרס נובל 1911",
+     "targets": [
+      "theory:E2-t19",
+      "theory:E2-t20",
+      "theory:E2-t21",
+      "theory:E2-t22",
+      "theory:E2-t23",
+      "theory:E2-t24",
+      "theory:E2-t26"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "imageSha256": "80144a8c59a24531f45b66bf6640e93368de1e7357f78566d8d51656e2cff4f7",
+   "units": [
+    {
+     "id": "p07.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "רתרפורד וסודי, מחצית חיים והמרת רדיום להליום",
+     "targets": [
+      "theory:E2-t27",
+      "theory:E2-t28",
+      "theory:E2-t29",
+      "theory:E2-t30",
+      "theory:E2-t31",
+      "theory:E2-t37"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "imageSha256": "60667330f70f3c5f5f9a1bc581a826adde3c7656ee6cbd19d527017981ab9aa7",
+   "units": [
+    {
+     "id": "p08.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "ויאר, קרני גמא 1900 ושלושה אזורים על פלטה בשדה מגנטי",
+     "targets": [
+      "theory:E2-t38",
+      "theory:E2-t39",
+      "theory:E2-t40",
+      "theory:E2-t41"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "imageSha256": "059a8c626c63d5bbdbd8d9d2ed0b758971ba12110f26006838d1b61810eebd66",
+   "units": [
+    {
+     "id": "p09.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "צ׳דוויק, גילוי הניטרון 1932 ותגובת בריליום והליום",
+     "targets": [
+      "theory:E2-t44",
+      "theory:E2-t45",
+      "theory:E2-t46",
+      "theory:E2-t47"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "imageSha256": "5e8236f40d78b6db7e3fe15bbbda68d897be7fda049231963c57f449f6263eee",
+   "units": [
+    {
+     "id": "p10.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "טבלת יחידות SI מול יחידות היסטוריות, וטבלת חומרים רדיואקטיביים",
+     "targets": [
+      "theory:E2-t48",
+      "theory:E2-t49",
+      "theory:E2-t50",
+      "theory:E2-t51",
+      "theory:E2-t52",
+      "theory:E2-t53",
+      "theory:E2-t54",
+      "theory:E2-t55"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 11,
+   "imageSha256": "1a23456709520b36c8344d7c6bc2b93f588781dddb650cb66874e8217c9f2f97",
+   "units": [
+    {
+     "id": "p11.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "סיכום נושא 2",
+     "targets": [
+      "theory:E2-t56",
+      "theory:E2-t57",
+      "theory:E2-t58"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 12,
+   "imageSha256": "11e385727c892d1c2bcb1ec2676cccac915e5bdf559c530af9b5efd3a2c41c27",
+   "units": [
+    {
+     "id": "p12.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "שקופית סיום עם שמות המרצים, סוף נושא 2",
+     "targets": [
+      "theory:E2-t59"
+     ]
+    }
+   ]
+  }
+ ]
+}

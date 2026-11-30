@@ -103,7 +103,7 @@ test('retired one-shot attachment script refuses safely without writing referenc
 });
 test('moved legacy records stay hash-locked to their original key and content',()=>{
  const moves=Object.entries(review.legacyRekeys);
- assert.equal(moves.length,25);
+ assert.equal(moves.length,26);
  for(const [key,{origin,hash}] of moves){
   assert.ok(by.has(key),key);assert.ok(!Object.hasOwn(review.legacyUnreviewed,origin),'origin must not stay in the unmoved list');
   const [,topic,,oi]=origin.split('/'),[,topic2,,ni]=key.split('/');

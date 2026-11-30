@@ -28,7 +28,7 @@
    "targets": [
     "theory:E1-t51"
    ],
-   "rationale": "Tc-99m גמא 140 keV, ~6 ש׳: radiopaedia.org/cases/technetium-99m-decay ; I-131 ~8 ימים, בעיקר בטא וגם גמא 364 keV: jnm.snmjournals.org/content/53/10/1633"
+   "rationale": "Tc-99m ~6 ש׳ ו־140 keV: NASEM ncbi.nlm.nih.gov/books/NBK215133 ; I-131 ~8 ימים, בעיקר בטא וגם גמא 364 keV: SNMMI jnm.snmjournals.org/content/53/10/1633"
   }
  ],
  "authoredBy": [

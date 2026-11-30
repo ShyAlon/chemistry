@@ -101,6 +101,31 @@ window.__setField=(el,v)=>{const proto=el.tagName==='TEXTAREA'?HTMLTextAreaEleme
   await js(`document.querySelector('.pomo-check input').click()`);await wait(200);
   assert.equal((await st()).sound,false,'sound can be switched off again');
 
+  // Ambient: off by default; plays only while a focus round runs; stops on pause, skip and in breaks.
+  const amb=()=>js(`document.querySelector('.pomo').dataset.ambient`);
+  assert.equal((await st()).ambient,'off','ambient is off by default');
+  assert.equal(await js(`!!document.getElementById('pomo-ambvol')`),false,'no ambient volume until a scene is chosen');
+  const pick=async v=>{await js(`(()=>{const e=document.getElementById('pomo-amb');e.value=${JSON.stringify(v)};e.dispatchEvent(new Event('change',{bubbles:true}))})()`);await wait(250)};
+  const press=async label=>js(`[...document.querySelectorAll('.pomo-actions button')].find(b=>b.textContent==${JSON.stringify(label)}).click()`);
+  assert.equal(await js(`document.getElementById('pomo-amb').options.length`),4,'off, rain, spring, shore');
+  await pick('rain');
+  assert.equal(await amb(),'','choosing a scene while paused plays nothing');
+  await js(`window.__setField(document.getElementById('pomo-ambvol'),'20')`);await wait(150);
+  assert.equal((await st()).ambientVolume,20,'ambient volume saved');
+  await press('המשך');await wait(500);
+  assert.equal(await amb(),'rain','rain plays during a running focus round');
+  await pick('shore');assert.equal(await amb(),'shore','scene switches live');
+  await press('השהיה');await wait(250);assert.equal(await amb(),'','pause silences ambient');
+  await press('המשך');await wait(400);assert.equal(await amb(),'shore','resumes with the round');
+  await press('דילוג');await wait(300);
+  assert.equal(await js(`document.querySelector('.pomo').dataset.mode`),'rest');
+  assert.equal(await amb(),'','silent in a break');
+  await js(`[...document.querySelectorAll('.pomo-settings button')].find(b=>b.textContent.includes('ברירת מחדל')).click()`);await wait(200);
+  assert.equal((await st()).ambient,'shore','restore-defaults keeps the ambient choice');
+  assert.ok(await js('document.documentElement.scrollWidth<=innerWidth+1'),`${width}: no overflow with ambient controls`);
+  await shot('pomodoro-ambient-'+width);
+  await pick('off');await press('דילוג');await wait(200);await press('איפוס');await wait(200);assert.equal(await js(`document.querySelector('.pomo').dataset.mode`),'focus','back to a fresh focus round');
+
   // Finish a round: fake an end time in the past and wake the page.
   await js(`(()=>{const o=JSON.parse(localStorage.getItem(${JSON.stringify(KEY)}));o.running=true;o.endsAt=Date.now()-1000;localStorage.setItem(${JSON.stringify(KEY)},JSON.stringify(o))})()`);
   await call('Page.reload');await ready('.pomo-chip');await wait(1500);

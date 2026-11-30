@@ -5,7 +5,7 @@ import {createState,start,pause,reset,skip,tick,remaining,setSettings,parseStore
 const T0=new Date('2026-11-30T10:00:00').getTime(),MIN=60000;
 
 test('defaults are 25/5, long 15 after 4, sound off',()=>{
- assert.deepEqual(DEFAULT_SETTINGS,{focus:25,rest:5,long:15,every:4,sound:false,soundKind:'bell',volume:60});
+ assert.deepEqual(DEFAULT_SETTINGS,{focus:25,rest:5,long:15,every:4,sound:false,soundKind:'bell',volume:60,ambient:'off',ambientVolume:30});
  const s=createState(T0);
  assert.equal(s.mode,'focus');assert.equal(s.running,false);assert.equal(remaining(s,T0),25*MIN);
 });
@@ -65,8 +65,8 @@ test('today count rolls over at midnight',()=>{
 });
 
 test('settings are clamped; unknown values fall back to defaults',()=>{
- assert.deepEqual(sanitizeSettings({focus:0,rest:'x',long:999,every:1,sound:'yes'}),{focus:1,rest:5,long:90,every:2,sound:false,soundKind:'bell',volume:60});
- assert.deepEqual(sanitizeSettings({focus:50,rest:10,long:20,every:3,sound:true}),{focus:50,rest:10,long:20,every:3,sound:true,soundKind:'bell',volume:60});
+ assert.deepEqual(sanitizeSettings({focus:0,rest:'x',long:999,every:1,sound:'yes'}),{focus:1,rest:5,long:90,every:2,sound:false,soundKind:'bell',volume:60,ambient:'off',ambientVolume:30});
+ assert.deepEqual(sanitizeSettings({focus:50,rest:10,long:20,every:3,sound:true}),{focus:50,rest:10,long:20,every:3,sound:true,soundKind:'bell',volume:60,ambient:'off',ambientVolume:30});
  assert.deepEqual(sanitizeSettings({soundKind:'tap',volume:250}).volume,100);
  assert.equal(sanitizeSettings({soundKind:'tap',volume:-5}).volume,0);
  assert.equal(sanitizeSettings({soundKind:'laser'}).soundKind,'bell');
@@ -105,4 +105,20 @@ test('break cue rises, focus cue falls, for every sound',()=>{
 });
 test('volume maps to a gentle, even, capped gain and 0 is silent',()=>{
  assert.equal(gainFor(0),0);assert.ok(gainFor(100)<=0.35+1e-9);assert.ok(gainFor(50)<gainFor(100));assert.equal(gainFor('x'),0);
+});
+
+import {SCENES,ambientGain} from '../src/pomodoro/ambient.js';
+test('ambient settings: off by default, unknown scenes fall back, volume clamped',()=>{
+ assert.equal(DEFAULT_SETTINGS.ambient,'off');
+ assert.equal(sanitizeSettings({ambient:'rain'}).ambient,'rain');
+ assert.equal(sanitizeSettings({ambient:'thunder'}).ambient,'off');
+ assert.equal(sanitizeSettings({ambientVolume:400}).ambientVolume,100);
+ assert.equal(sanitizeSettings({ambientVolume:'x'}).ambientVolume,30);
+ assert.equal(sanitizeSettings({}).ambient,'off');
+});
+test('every scene has a sound plan; ambient gain is silent at 0 and capped',()=>{
+ for(const k of ['rain','spring','shore'])assert.ok(SCENES[k]&&SCENES[k].bed.freq>0);
+ assert.ok(SCENES.shore.swell&&!SCENES.shore.dropMs,'shore swells like waves');
+ assert.ok(SCENES.spring.dropMs&&SCENES.rain.dropMs,'rain and spring have drops and bubbles');
+ assert.equal(ambientGain(0),0);assert.ok(ambientGain(100)<=0.6+1e-9);assert.ok(ambientGain(30)<ambientGain(60));
 });

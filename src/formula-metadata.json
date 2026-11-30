@@ -390,6 +390,55 @@
   "kind": "rule",
   "explanation": "כלל השוואה בסדרה איזואלקטרונית; ללא משתנה אלגברי."
  },
+ "H₂O(l) ⇌ H₂O(g)   Kp = P(H₂O)": {
+  "kind": "equation",
+  "symbols": [
+   "gc2:Kp",
+   "gc2:PH2O"
+  ]
+ },
+ "2H₂O(l) ⇌ H₃O⁺ + OH⁻   Kw = [H₃O⁺][OH⁻]": {
+  "kind": "equation",
+  "symbols": [
+   "gc2:Kw",
+   "gc2:H3O",
+   "gc2:OH"
+  ]
+ },
+ "C(s) + H₂O(g) ⇌   CO(g) + H₂(g)   Kc = frac{[CO][H₂]}{[H₂O]}": {
+  "kind": "equation",
+  "symbols": [
+   "gc2:Kc",
+   "gc2:CO",
+   "gc2:H2",
+   "gc2:H2O"
+  ]
+ },
+ "CuSO₄·5H₂O(s) ⇌   CuSO₄·3H₂O(s)   + 2H₂O(g)   Kp = P(H₂O)²": {
+  "kind": "equation",
+  "symbols": [
+   "gc2:Kp",
+   "gc2:PH2O"
+  ]
+ },
+ "3HNO₂(aq) ⇌   2NO(g) + H⁺ + NO₃⁻   + H₂O(l)   K = frac{[H⁺][NO₃⁻]P(NO)²}{[HNO₂]³}": {
+  "kind": "equation",
+  "symbols": [
+   "gc2:K",
+   "gc2:Hp",
+   "gc2:NO3",
+   "gc2:PNO",
+   "gc2:HNO2"
+  ]
+ },
+ "La³⁺ + 3IO₃⁻ ⇌   La(IO₃)₃(s)   Kc = frac{1}{[La³⁺][IO₃⁻]³}": {
+  "kind": "equation",
+  "symbols": [
+   "gc2:Kc",
+   "gc2:La3",
+   "gc2:IO3"
+  ]
+ },
  "⁹⁸₄₂Mo + ¹₀n → ⁹⁹₄₂Mo": {
   "kind": "nuclear-reaction",
   "explanation": "המספר העליון A מספר מסה, התחתון Z מספר אטומי; n נייטרון, β אלקטרון (דעיכת בטא מינוס). כך מופיעה המשוואה בפוסטר."

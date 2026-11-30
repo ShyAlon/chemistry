@@ -13,7 +13,7 @@ const rows=collectFormulaRecords(),by=new Map(rows.map(r=>[r.key,r]));
 const effusion=rows.find(r=>r.expression==='r_mol ∝ P/√M');
 
 test('reviewed coverage is distinct from the explicitly unreviewed, change-locked legacy inventory',()=>{
- assert.deepEqual(validateCoverageManifest(rows,review),{reviewed:252, legacy:510, total:762});
+ assert.deepEqual(validateCoverageManifest(rows,review),{reviewed:258, legacy:510, total:768});
  assert.ok(review.scope.includes('do not certify'));
  assert.ok(!Object.keys(review.reviewed).some(k=>Object.hasOwn(review.legacyUnreviewed,k)));
 });
@@ -75,7 +75,7 @@ test('reviewed definition meanings are locked as well as the IDs, while the corr
 test('all 18 repaired theory records replay from the stored notation source with the same complete bindings',()=>{
  const entries=JSON.parse(fs.readFileSync(new URL('../src/notation-blocks.json',import.meta.url)));
  let checked=0;
- for(const row of rows.filter(r=>review.reviewed[r.key]&&r.key.includes('/theory/')&&!r.key.startsWith('nuclear/E5/')&&!r.key.startsWith('nuclear/E6/')&&!r.key.startsWith('nuclear/E7/')&&!r.key.startsWith('nuclear/E10/'))){
+ for(const row of rows.filter(r=>review.reviewed[r.key]&&r.key.includes('/theory/')&&!r.key.startsWith('nuclear/E5/')&&!r.key.startsWith('nuclear/E6/')&&!r.key.startsWith('nuclear/E7/')&&!r.key.startsWith('general-chemistry-2/E1/')&&!r.key.startsWith('nuclear/E10/'))){
   const topic=row.key.split('/')[1],entry=entries.find(e=>e.topic===topic&&e.blocks.some(b=>b.text===row.expression&&JSON.stringify(b.symbols)===JSON.stringify(row.metadata.symbols)));assert.ok(entry,row.key);
   const fixture={courses:[{id:'84101',topics:[{id:topic,content:{theory:[{text:entry.before}]}}]}]};assert.equal(applyNotation(fixture,[entry]),1);
   const block=fixture.courses[0].topics[0].content.theory.find(b=>b.text===row.expression&&JSON.stringify(b.symbols)===JSON.stringify(row.metadata.symbols));
@@ -103,7 +103,7 @@ test('retired one-shot attachment script refuses safely without writing referenc
 });
 test('moved legacy records stay hash-locked to their original key and content',()=>{
  const moves=Object.entries(review.legacyRekeys);
- assert.equal(moves.length,23);
+ assert.equal(moves.length,26);
  for(const [key,{origin,hash}] of moves){
   assert.ok(by.has(key),key);assert.ok(!Object.hasOwn(review.legacyUnreviewed,origin),'origin must not stay in the unmoved list');
   const [,topic,,oi]=origin.split('/'),[,topic2,,ni]=key.split('/');

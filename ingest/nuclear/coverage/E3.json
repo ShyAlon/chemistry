@@ -1,0 +1,730 @@
+{
+ "schema": 2,
+ "course": "nuclear",
+ "topic": "E3",
+ "source": {
+  "sha256": "1abc56071e736712ed6d44d24507146cd14c67d955d3b24f039450b79bfd1656",
+  "kind": "pdf",
+  "pageCount": 41,
+  "locatorScheme": "pdf-page"
+ },
+ "lessonAdditions": [
+  {
+   "id": "a01",
+   "targets": [
+    "theory:E3-t17"
+   ],
+   "rationale": "ספקטרום בטא רציף, ואלפא וגמא בעלי התפלגות צרה: en.wikipedia.org/wiki/Beta_decay"
+  },
+  {
+   "id": "a02",
+   "targets": [
+    "theory:E3-t36"
+   ],
+   "rationale": "דיאגרמות XRD מציגות 2θ: USGS pubs.usgs.gov/info/diffraction/html/ ; ocf.berkeley.edu/~mwg/lab/xdocs/pxrdintro.pdf (2θ בין הקרן הנכנסת למוחזרת)"
+  },
+  {
+   "id": "a03",
+   "targets": [
+    "theory:E3-t62"
+   ],
+   "rationale": "כללי הבחירה IR (שינוי מומנט דיפול) ו־Raman (שינוי בכושר ההקטבה): en.wikipedia.org/wiki/Infrared_spectroscopy ; en.wikipedia.org/wiki/Raman_spectroscopy"
+  },
+  {
+   "id": "a04",
+   "targets": [
+    "theory:E3-t81"
+   ],
+   "rationale": "מסות NIST: Rh-103 102.9054980, Sr-87 86.9088775, O-16 15.9949146; physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=Rh ,ele=Sr ,ele=O"
+  }
+ ],
+ "authoredBy": [
+  "chat-01M8KZZHVW7X5R0R4Z4VAKETEG"
+ ],
+ "semanticReview": {
+  "status": "done",
+  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
+  "sourceSha256": "1abc56071e736712ed6d44d24507146cd14c67d955d3b24f039450b79bfd1656",
+  "contentSha256": "9d87b5288a22de9664f5f47e0fda3392ef7d92fd3ddcc13bfef9bcd0b26d24c3",
+  "unitMapSha256": "7932f25e59bfebd2bac00af3e3e7e039d54b01e02d7cdf0d2839c7501c655ae0",
+  "figuresSha256": "012965fb81436540d45cce932f2b7a1e020cfd1ea35d80c3e5a6179c9d3d7835",
+  "adminPagesAttested": [
+   1,
+   2
+  ]
+ },
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "0d0b42fd2039fc5033964c98f84b60affb0d75d7a903b3eb67edda2fce6e2b75",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "title",
+     "disposition": "admin",
+     "label": "שער נושא 3",
+     "rationale": "שער בלבד"
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "c3c7bc78a023f1d4a4a8dd01bd2605702cdd3a2bbc5c276776c2459fbb67983a",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "outline",
+     "disposition": "admin",
+     "label": "נושאים עיקריים",
+     "rationale": "תוכן עניינים, בלי תוכן מדעי"
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "912fa0aede28de8c2ab58539fa7e607d1a94d993507c601127beb842b52b3c6f",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "תמונה בלבד: נמלה על קצה ספינה",
+     "targets": [
+      "theory:E3-t01"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "imageSha256": "27b041296a0e74078da595201e76a64d1b7a4acacac2cfee172e0701d13a574c",
+   "units": [
+    {
+     "id": "p04.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "מאמר על הפרדת אורניום ומדידת יחסים איזוטופיים בקרקע, ופוקושימה",
+     "targets": [
+      "theory:E3-t02",
+      "theory:E3-t03",
+      "theory:E3-t04"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "imageSha256": "a927a5bbbb28d3ecf7ad532349b7780bc631904e6707fbd3f628dec5885e9b57",
+   "units": [
+    {
+     "id": "p05.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "ספקטרוסקופיה גרעינית: אלפא, בטא וגמא",
+     "targets": [
+      "theory:E3-t05",
+      "theory:E3-t06",
+      "theory:E3-t07",
+      "theory:E3-t08",
+      "theory:E3-t09",
+      "theory:E3-t10"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "imageSha256": "88dcaa2d2165b06fc195273969e432c2a82efbd222f3e9ba1240a9f3478b0b7d",
+   "units": [
+    {
+     "id": "p06.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "מונה גייגר, סינטילטור ופוטומכפל",
+     "targets": [
+      "theory:E3-t11",
+      "theory:E3-t12",
+      "theory:E3-t13"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "imageSha256": "28fd6f6e15ce1b284de5db5f184db0139f2b2d14dd5750a21f618669ab79ed09",
+   "units": [
+    {
+     "id": "p07.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "ספקטרום גמא וספקטרום אלפא של איזוטופי אורניום",
+     "targets": [
+      "theory:E3-t14",
+      "theory:E3-t15",
+      "theory:E3-t16"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "imageSha256": "1589abeae3b114eedeb388b8de0479209fcac4448f2fa1264f97fb6f901f1e14",
+   "units": [
+    {
+     "id": "p08.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "אנליזת הפעלת ניטרונים ושרשרת המדידה",
+     "targets": [
+      "theory:E3-t18",
+      "theory:E3-t19",
+      "theory:E3-t20",
+      "theory:E3-t21"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "imageSha256": "8dee39be7eb498cc63f48e50bf590d7aa9dfd3ce8bb34902ff7b6c60c8b110c1",
+   "units": [
+    {
+     "id": "p09.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "עשר שיטות לאפיון כימי והגדרות ספקטרוסקופיה אטומית ומסות",
+     "targets": [
+      "theory:E3-t22",
+      "theory:E3-t23",
+      "theory:E3-t24",
+      "theory:E3-t25",
+      "theory:E3-t26",
+      "theory:E3-t27"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "imageSha256": "f82990d658c0b3855cb6e0f5b25069de29c3d151bd4a1501e966e4e81ee1a3f8",
+   "units": [
+    {
+     "id": "p10.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "XRD ומשוואת בראג",
+     "targets": [
+      "theory:E3-t28",
+      "theory:E3-t29",
+      "theory:E3-t30",
+      "theory:E3-t31",
+      "theory:E3-t32",
+      "theory:E3-t33",
+      "theory:E3-t34",
+      "theory:E3-t35",
+      "theory:E3-t37",
+      "theory:E3-t38",
+      "theory:E3-t39"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 11,
+   "imageSha256": "e49b54d8293f547957e117574c11a2b018e35b2614796a96f2f27ce408c41190",
+   "units": [
+    {
+     "id": "p11.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "XRD של TiO2: רוטיל, אנטז, ברוקיט",
+     "targets": [
+      "theory:E3-t40"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 12,
+   "imageSha256": "85a115ea0c2ba7495da530cb00df9c5039884cb07c9e8b53118ac84a59184275",
+   "units": [
+    {
+     "id": "p12.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "התפתחות גלאי קרני X בין 2000 ל־2020",
+     "targets": [
+      "theory:E3-t41",
+      "theory:E3-t42",
+      "theory:E3-t43"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "imageSha256": "101665fb2d62ed72729f8c1a99ed68220c8e5c63b1474f07d0702f16f8159b02",
+   "units": [
+    {
+     "id": "p13.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "השוואת תמונה מקורית ותמונת HDR",
+     "targets": [
+      "theory:E3-t44"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 14,
+   "imageSha256": "bdef9b6953035ba4181f8928670e579f7162dc0f497b34a42d76a16aa1d930d2",
+   "units": [
+    {
+     "id": "p14.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "גלאי מפריד אנרגיות וצילום רנטגן",
+     "targets": [
+      "theory:E3-t44"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 15,
+   "imageSha256": "9a2cfea1b244d12dfa6720787c38002299d05be9d23f1a17f5cce3c62df12920",
+   "units": [
+    {
+     "id": "p15.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "XRF: הגדרה, ספקטרום וטבלה מחזורית",
+     "targets": [
+      "theory:E3-t45",
+      "theory:E3-t46",
+      "theory:E3-t47"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 16,
+   "imageSha256": "b3a85c4020c99c3a36193c25637dd3f13d388943572d8b962e7b26e30521c69f",
+   "units": [
+    {
+     "id": "p16.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "XRF סטנדרטלס מול רגרסיה וגרפי רגרסיה של עופרת",
+     "targets": [
+      "theory:E3-t48",
+      "theory:E3-t49",
+      "theory:E3-t50",
+      "theory:E3-t51"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 17,
+   "imageSha256": "040cbd271a11052bbe9cae11d08353b96d3082f64a1c98061cc2636d5e1d1828",
+   "units": [
+    {
+     "id": "p17.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "SEM-EDS: עיקרון, אותות ונפח אינטראקציה",
+     "targets": [
+      "theory:E3-t52",
+      "theory:E3-t53",
+      "theory:E3-t54"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 18,
+   "imageSha256": "26acd23c0e9ae53d9ef7c8952794384405a68a145e079d1b8d9a2e7b8dbc6a55",
+   "units": [
+    {
+     "id": "p18.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "תא SEM, קווי סריקה ותמונות ורד",
+     "targets": [
+      "theory:E3-t55"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 19,
+   "imageSha256": "a4ce83bca3f3b8b6f6c7c007485f803858a77bb7d1b2bd28ed446eb002a35419",
+   "units": [
+    {
+     "id": "p19.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "SEM-EDS: רגישות, ספקטרומים וטבלת קווי X",
+     "targets": [
+      "theory:E3-t56"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 20,
+   "imageSha256": "fac84afd366fbc4640806fd3681cd4afb12923621d449025f2fb0e12b35283a9",
+   "units": [
+    {
+     "id": "p20.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Raman ו־IR: שיטות משלימות",
+     "targets": [
+      "theory:E3-t57",
+      "theory:E3-t58",
+      "theory:E3-t59",
+      "theory:E3-t60",
+      "theory:E3-t61"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 21,
+   "imageSha256": "221d7069eb55a97922f55b2af69c3c29336f46b5f6183a554e00b57cf4d29551",
+   "units": [
+    {
+     "id": "p21.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "XRD מול Raman עבור TiO2",
+     "targets": [
+      "theory:E3-t63"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 22,
+   "imageSha256": "ebcb73a4f1a6d5447a0d11ed79f7b227415d0345cced21cc6a3bc5994e38ad7f",
+   "units": [
+    {
+     "id": "p22.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "ICP-AES: עיקרון, תרשים ובדיקת להבה",
+     "targets": [
+      "theory:E3-t64",
+      "theory:E3-t65",
+      "theory:E3-t66",
+      "theory:E3-t67"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 23,
+   "imageSha256": "9ec3ab1d98b4fd058eadfce2e16823d64e91244f8565c3ca44b03ace191ebb7c",
+   "units": [
+    {
+     "id": "p23.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "ICP-MS: עיקרון ותרשים המכשיר",
+     "targets": [
+      "theory:E3-t68",
+      "theory:E3-t69",
+      "theory:E3-t70"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 24,
+   "imageSha256": "c85f8e848bceb4624030fb9666351b3c29999a43c236ca7b2cdf6686af180efc",
+   "units": [
+    {
+     "id": "p24.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "ICP-MS: יתרונות, מגבלות וטבלת איזוטופי סיליקון",
+     "targets": [
+      "theory:E3-t71"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 25,
+   "imageSha256": "3a3bdf2743e0309b845a7674dcdb8a6bdb7e0c0f7c0c248b3c9a39efbe1e93ed",
+   "units": [
+    {
+     "id": "p25.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "גבולות גילוי של ICP-OES ו־ICP-MS",
+     "targets": [
+      "theory:E3-t72",
+      "theory:E3-t73"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 26,
+   "imageSha256": "00f76cb838c47edc094e3412e80c6092b9fa52297293b05f838e9fa4ea6b02ed",
+   "units": [
+    {
+     "id": "p26.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "ICP-MC: עיקרון ותרשים הקולטים",
+     "targets": [
+      "theory:E3-t74",
+      "theory:E3-t75",
+      "theory:E3-t76"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 27,
+   "imageSha256": "a8a2abea17818147d99711008e7e428bb8b6559141ab2b6e0dbca376661352c8",
+   "units": [
+    {
+     "id": "p27.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "ICP-MC: יתרונות וגרפי גליום",
+     "targets": [
+      "theory:E3-t77"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 28,
+   "imageSha256": "ef30dc53e53414905794f7cbe10a19e094d789097cbabaf724d1eb193dbfdfef",
+   "units": [
+    {
+     "id": "p28.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "ICP-MS-RC-MS: תרשים תא התגובה",
+     "targets": [
+      "theory:E3-t78",
+      "theory:E3-t79"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 29,
+   "imageSha256": "98051b86be994cfc0d2c46e884aea375f6d3e9895e63cfc923769ed339be84c9",
+   "units": [
+    {
+     "id": "p29.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "רזולוציית מסה נדרשת וגרף תא תגובה",
+     "targets": [
+      "theory:E3-t80"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 30,
+   "imageSha256": "f584d8abfa7b5f5a58dbf27c4e9c90f40d4dbb192287d7334a40e44e27226e26",
+   "units": [
+    {
+     "id": "p30.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "Laser Ablation: מערכת ותרשים",
+     "targets": [
+      "theory:E3-t82",
+      "theory:E3-t83"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 31,
+   "imageSha256": "3aa1b55cbe446fa779c34cb9901352c33a07fa137f7bac78da112450264c9a87",
+   "units": [
+    {
+     "id": "p31.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "Laser Ablation: יתרונות, מגבלה ומפות",
+     "targets": [
+      "theory:E3-t84",
+      "theory:E3-t85",
+      "theory:E3-t86",
+      "theory:E3-t87",
+      "theory:E3-t88",
+      "theory:E3-t89"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 32,
+   "imageSha256": "d52323a352fb68a70fd7db737b41374ca6ce017fe7380f427b90a7c6cb9f4b5a",
+   "units": [
+    {
+     "id": "p32.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "TOF-SIMS: מפל התנגשויות וזמן טיסה",
+     "targets": [
+      "theory:E3-t90",
+      "theory:E3-t91"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 33,
+   "imageSha256": "546a702328f6d8ca013d8cf7322ffa667fcf4c0dd4a47de6829b9206317e3393",
+   "units": [
+    {
+     "id": "p33.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "TOF-SIMS רגיל מול בסיוע פלואור",
+     "targets": [
+      "theory:E3-t92"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 34,
+   "imageSha256": "5b9dff45829ed0e7ec4e0b8f16ed60579adfda836d4f0ccc430d1ad070d4311b",
+   "units": [
+    {
+     "id": "p34.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "פרופילי עומק ללא פלואור ועם פלואור",
+     "targets": [
+      "theory:E3-t93"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 35,
+   "imageSha256": "baa1ca199660692153073ae920e480f89c32ac2508af4e3f4cced35fc6e3bde7",
+   "units": [
+    {
+     "id": "p35.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "TOF-SIMS: מפות Te, Bi, Si וספקטרום",
+     "targets": [
+      "theory:E3-t94"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 36,
+   "imageSha256": "fb0236be63bf26b6ca6bac1753bb25b8ef8e9ff2c5872bafa3b90c236d66a4b9",
+   "units": [
+    {
+     "id": "p36.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "סיכום נושא 3",
+     "targets": [
+      "theory:E3-t95",
+      "theory:E3-t96",
+      "theory:E3-t97",
+      "theory:E3-t98"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 37,
+   "imageSha256": "eb9fed62a66b5816b43c721715ca4f51098560a10a72996d27d807e515610255",
+   "units": [
+    {
+     "id": "p37.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "TOF-SIMS וגרף יחס אורניום בחלקיקים",
+     "targets": [
+      "theory:E3-t99"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 38,
+   "imageSha256": "4c23625516cd27b93285bfc2fc5d19064f882eddbf39bebeb543cbe8f6cffcdc",
+   "units": [
+    {
+     "id": "p38.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "SEM: ניגודיות ונפח אינטראקציה",
+     "targets": [
+      "theory:E3-t100"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 39,
+   "imageSha256": "00e9704693081881f2a0a12370add54d52515e9914de1b158bf753f16540954b",
+   "units": [
+    {
+     "id": "p39.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "יחסי איזוטופי עופרת: עפר ותחמושת",
+     "targets": [
+      "theory:E3-t101"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 40,
+   "imageSha256": "27b041296a0e74078da595201e76a64d1b7a4acacac2cfee172e0701d13a574c",
+   "units": [
+    {
+     "id": "p40.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חזרה על מאמר ההפרדה של אורניום",
+     "targets": [
+      "theory:E3-t102"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 41,
+   "imageSha256": "d445f72c91360b3ba1c22761b46049913546e1b34fda90db8cd165f1f4582d2e",
+   "units": [
+    {
+     "id": "p41.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "שקופית סיום עם שמות המרצים",
+     "targets": [
+      "theory:E3-t103"
+     ]
+    }
+   ]
+  }
+ ]
+}

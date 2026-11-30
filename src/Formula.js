@@ -8,7 +8,7 @@ import {formulaPresentation} from './formula-presentation.js';
 
 // The only public formula-display decision point. Callers supply content and
 // context, never choose a tooltip implementation, parse math or assemble styles.
-export function Formula({text,expr,symbols,context,variant='block'}){
+export function Formula({text,expr,symbols,context,variant='block',card}){
  const value=expr??text;
  const metadata=formulaMetadata(value,{symbols,context});
  symbols=metadata?.symbols;
@@ -18,7 +18,7 @@ export function Formula({text,expr,symbols,context,variant='block'}){
  const source=String(value??'');
  if(variant==='block'&&source.includes(' ; ')&&!explanation)return React.createElement(React.Fragment,null,...source.split(' ; ').map((part,i)=>React.createElement(Formula,{key:i,text:part,symbols,context:metadata,variant})));
  const typeset=formulaPresentation(source);
- return (symbols?.length||explanation)&&variant!=='print'?React.createElement(SymbolFormula,{text:source,typeset,symbols,explanation,variant}):React.createElement(PlainDisplay,{text:source,typeset,variant});
+ return (symbols?.length||explanation)&&variant!=='print'?React.createElement(SymbolFormula,{text:source,typeset,symbols,explanation,variant,card}):React.createElement(PlainDisplay,{text:source,typeset,variant,card});
 }
 // Compatibility API for existing tests/consumers. Both route into Formula.
 export const DisplayMath=props=>React.createElement(Formula,props);
@@ -59,7 +59,7 @@ const displayTokens=nodes=>{
  return out.map((x,i)=>typeof x==='string'?x:React.cloneElement(x,{key:'d'+i}));
 };
 const displayLine=line=>displayTokens(mathLine(line));
-function PlainDisplay({text,typeset,variant}){if(variant==='compact'||variant==='print')return React.createElement(CompactFace,{text:typeset||text});return React.createElement('div',{className:'display-math',dir:mathDir(text),tabIndex:0,'aria-label':'נוסחה'},...resolveConstants(typeset||text).split(/ {3,}/).map((line,i)=>React.createElement('div',{key:i},...displayLine(line))));}
+function PlainDisplay({text,typeset,variant,card}){if(variant==='compact'||variant==='print')return React.createElement(CompactFace,{text:typeset||text});return React.createElement('div',{className:card?'display-math eq-card':'display-math',dir:mathDir(text),tabIndex:0,'aria-label':'נוסחה'},...resolveConstants(typeset||text).split(/ {3,}/).map((line,i)=>React.createElement('div',{key:i},...displayLine(line))));}
 
 // A formula with a symbol popup. The trigger is the formula itself: hovering it
 // (mouse) for half a second opens the popup, keyboard focus opens it at once and
@@ -70,7 +70,7 @@ function PlainDisplay({text,typeset,variant}){if(variant==='compact'||variant===
 export const FORMULA_TIP_HOVER_MS=500;
 const LEAVE_GRACE_MS=180;
 export function SymbolList({rows}){return React.createElement('dl',null,...rows.map(([sym,meaning],i)=>React.createElement('div',{key:i},React.createElement('dt',null,React.createElement('bdi',{dir:'ltr'},...mathNotation(sym))),React.createElement('dd',null,React.createElement(ScientificText,{runs:Array.isArray(meaning)?meaning:[meaning]})))))}
-function SymbolFormula({text,symbols=[],explanation,typeset,variant}){
+function SymbolFormula({text,symbols=[],explanation,typeset,variant,card}){
  const [open,setOpen]=React.useState(false);const [place,setPlace]=React.useState(null);const id=React.useId();const rows=symbolRows(symbols);
  const touch=React.useRef(null);const tip=React.useRef(null);const pop=React.useRef(null);const face=React.useRef(null);const timers=React.useRef({open:0,close:0});
  React.useEffect(()=>()=>{clearTimeout(timers.current.open);clearTimeout(timers.current.close)},[]);
@@ -109,7 +109,7 @@ function SymbolFormula({text,symbols=[],explanation,typeset,variant}){
   onFocus:()=>{cancel();setOpen(true)},onBlur:e=>{if(!e.currentTarget.contains(e.relatedTarget))setOpen(false)},
   onKeyDown:e=>{if(e.key==='Escape'){cancel();setOpen(false);face.current&&face.current.focus()}}},
   React.createElement('div',{className:'formula-face'},
-   React.createElement('div',{ref:face,className:variant==='compact'?'display-math formula-compact-face':'display-math',dir:mathDir(text),tabIndex:0,'aria-describedby':id,'aria-label':'נוסחה, עם הסבר לסמלים',
+   React.createElement('div',{ref:face,className:variant==='compact'?'display-math formula-compact-face':card?'display-math eq-card':'display-math',dir:mathDir(text),tabIndex:0,'aria-describedby':id,'aria-label':'נוסחה, עם הסבר לסמלים',
     onPointerEnter:e=>{if(e.pointerType==='mouse')scheduleOpen()},onPointerLeave:e=>{if(e.pointerType==='mouse')scheduleClose()},
     onPointerDown:e=>{touch.current=e.pointerType==='mouse'?null:{wasOpen:open}},
     onClick:()=>{if(touch.current){const w=touch.current.wasOpen;touch.current=null;cancel();setOpen(!w)}}},
@@ -118,7 +118,7 @@ function SymbolFormula({text,symbols=[],explanation,typeset,variant}){
   React.createElement('div',{ref:pop,className:'formula-pop',id,role:'tooltip',style:place&&!place.above?{maxHeight:place.max}:place?{maxHeight:place.max}:undefined,
    onPointerEnter:e=>{if(e.pointerType==='mouse')cancel()},onPointerLeave:e=>{if(e.pointerType==='mouse')scheduleClose()}},
    React.createElement('div',{className:'formula-pop-head'},React.createElement('div',{className:'formula-pop-title'},heading),React.createElement('button',{type:'button',className:'formula-pop-close','aria-label':'סגירת המקרא',onClick:e=>{e.stopPropagation();touch.current=null;cancel();setOpen(false);face.current&&face.current.focus()}},'✕')),
-   React.createElement('div',{className:'formula-pop-eq',dir:mathDir(text)},...lines()),
+   React.createElement('div',{className:card?'formula-pop-eq eq-card':'formula-pop-eq',dir:mathDir(text)},...lines()),
    legend()),
   React.createElement('div',{className:'formula-print-key'},React.createElement('div',{className:'formula-pop-title'},heading),legend()));
 }

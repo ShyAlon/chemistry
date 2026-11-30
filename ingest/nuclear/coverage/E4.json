@@ -26,58 +26,79 @@
   {
    "id": "a03",
    "targets": [
-    "theory:E4-t29"
+    "theory:E4-t23"
    ],
-   "rationale": "118 יסודות, 94 טבעיים ו־24 סינתטיים: en.wikipedia.org/wiki/Chemical_element"
+   "rationale": "כ־339 נוקלידים טבעיים על כדור הארץ: en.wikipedia.org/wiki/Isotope"
   },
   {
    "id": "a04",
    "targets": [
-    "theory:E4-t33"
+    "theory:E4-t30"
    ],
-   "rationale": "טבלת נוקלידים היא גרף דו־ממדי לפי N ו־Z: en.wikipedia.org/wiki/Table_of_nuclides"
+   "rationale": "118 יסודות, 94 טבעיים ו־24 סינתטיים: en.wikipedia.org/wiki/Chemical_element"
   },
   {
    "id": "a05",
    "targets": [
-    "theory:E4-t57"
+    "theory:E4-t34"
    ],
-   "rationale": "בדיקה חשבונית: 107 פחות 47 שווה 60 ניטרונים, ו־60 חלקי 47 שווה כ־1.28"
+   "rationale": "טבלת נוקלידים היא גרף דו־ממדי לפי N ו־Z: en.wikipedia.org/wiki/Table_of_nuclides"
   },
   {
    "id": "a06",
    "targets": [
-    "theory:E4-t58"
+    "theory:E4-t52"
    ],
-   "rationale": "עודף ניטרונים בטא מינוס, עודף פרוטונים בטא פלוס: en.wikipedia.org/wiki/Valley_of_stability"
+   "rationale": "כוח חזק בין קווארקים אינו נחלש עם המרחק; בקנה מידה של 10 בחזקת מינוס 15 מטר; כוח שיורי בין נוקלאונים: en.wikipedia.org/wiki/Strong_interaction"
   },
   {
    "id": "a07",
    "targets": [
-    "theory:E4-t76"
+    "theory:E4-t59"
    ],
-   "rationale": "חוק הדעיכה המעריכי וקשר המחצית לקבוע הדעיכה: en.wikipedia.org/wiki/Half-life ; en.wikipedia.org/wiki/Radioactive_decay"
+   "rationale": "בדיקה חשבונית: 107 פחות 47 שווה 60 ניטרונים, ו־60 חלקי 47 שווה כ־1.28"
   },
   {
    "id": "a08",
    "targets": [
-    "theory:E4-t77"
+    "theory:E4-t60"
    ],
-   "rationale": "בקרל הוא דעיכה אחת בשנייה: en.wikipedia.org/wiki/Radioactive_decay"
+   "rationale": "עודף ניטרונים בטא מינוס, עודף פרוטונים בטא פלוס: en.wikipedia.org/wiki/Valley_of_stability"
   },
   {
    "id": "a09",
    "targets": [
     "theory:E4-t78"
    ],
-   "rationale": "נוסחת הדעיכה המעריכית: en.wikipedia.org/wiki/Half-life"
+   "rationale": "חוק הדעיכה המעריכי וקשר המחצית לקבוע הדעיכה: en.wikipedia.org/wiki/Half-life ; en.wikipedia.org/wiki/Radioactive_decay"
   },
   {
    "id": "a10",
    "targets": [
     "theory:E4-t79"
    ],
+   "rationale": "בקרל הוא דעיכה אחת בשנייה: en.wikipedia.org/wiki/Radioactive_decay"
+  },
+  {
+   "id": "a11",
+   "targets": [
+    "theory:E4-t80"
+   ],
+   "rationale": "נוסחת הדעיכה המעריכית: en.wikipedia.org/wiki/Half-life"
+  },
+  {
+   "id": "a12",
+   "targets": [
+    "theory:E4-t81"
+   ],
    "rationale": "T½ שווה ln2 חלקי λ: en.wikipedia.org/wiki/Half-life"
+  },
+  {
+   "id": "a13",
+   "targets": [
+    "theory:E4-t92"
+   ],
+   "rationale": "קרינה קוסמית עד כ־3 כפול 10 בחזקת 20 אלקטרון וולט: en.wikipedia.org/wiki/Cosmic_ray"
   }
  ],
  "authoredBy": [
@@ -241,10 +262,10 @@
      "disposition": "covered",
      "label": "איזוטופים: מימן, חמצן וקובלט",
      "targets": [
-      "theory:E4-t23",
       "theory:E4-t24",
       "theory:E4-t25",
-      "theory:E4-t26"
+      "theory:E4-t26",
+      "theory:E4-t27"
      ]
     }
    ]
@@ -259,8 +280,8 @@
      "disposition": "covered",
      "label": "הטבלה המחזורית: יסודות טבעיים ואנתרופוגניים",
      "targets": [
-      "theory:E4-t27",
-      "theory:E4-t28"
+      "theory:E4-t28",
+      "theory:E4-t29"
      ]
     }
    ]
@@ -275,9 +296,9 @@
      "disposition": "covered",
      "label": "טבלת האיזוטופים: Z מול N, מקרא ותוויות",
      "targets": [
-      "theory:E4-t30",
       "theory:E4-t31",
-      "theory:E4-t32"
+      "theory:E4-t32",
+      "theory:E4-t33"
      ]
     }
    ]
@@ -292,7 +313,7 @@
      "disposition": "covered",
      "label": "תצוגה מוגדלת של טבלת האיזוטופים",
      "targets": [
-      "theory:E4-t34"
+      "theory:E4-t35"
      ]
     }
    ]
@@ -307,10 +328,10 @@
      "disposition": "covered",
      "label": "שורת החמצן: איזוטופים, שפע ומחצית חיים",
      "targets": [
-      "theory:E4-t35",
       "theory:E4-t36",
       "theory:E4-t37",
-      "theory:E4-t38"
+      "theory:E4-t38",
+      "theory:E4-t39"
      ]
     }
    ]
@@ -325,11 +346,11 @@
      "disposition": "covered",
      "label": "מימן, הליום וליתיום בטבלת האיזוטופים",
      "targets": [
-      "theory:E4-t39",
       "theory:E4-t40",
       "theory:E4-t41",
       "theory:E4-t42",
-      "theory:E4-t43"
+      "theory:E4-t43",
+      "theory:E4-t44"
      ]
     }
    ]
@@ -344,13 +365,13 @@
      "disposition": "covered",
      "label": "ארבעת הכוחות הבסיסיים והקריקטורה",
      "targets": [
-      "theory:E4-t44",
       "theory:E4-t45",
       "theory:E4-t46",
       "theory:E4-t47",
       "theory:E4-t48",
       "theory:E4-t49",
-      "theory:E4-t50"
+      "theory:E4-t50",
+      "theory:E4-t51"
      ]
     }
    ]
@@ -365,12 +386,12 @@
      "disposition": "covered",
      "label": "גרעין יציב: מיסוך ויחס ניטרונים לפרוטונים",
      "targets": [
-      "theory:E4-t51",
-      "theory:E4-t52",
       "theory:E4-t53",
       "theory:E4-t54",
       "theory:E4-t55",
-      "theory:E4-t56"
+      "theory:E4-t56",
+      "theory:E4-t57",
+      "theory:E4-t58"
      ]
     }
    ]
@@ -385,13 +406,13 @@
      "disposition": "covered",
      "label": "גרף ניטרונים מול פרוטונים עם קו שוויון",
      "targets": [
-      "theory:E4-t51",
-      "theory:E4-t52",
       "theory:E4-t53",
       "theory:E4-t54",
       "theory:E4-t55",
       "theory:E4-t56",
-      "theory:E4-t59"
+      "theory:E4-t57",
+      "theory:E4-t58",
+      "theory:E4-t61"
      ]
     }
    ]
@@ -406,9 +427,9 @@
      "disposition": "covered",
      "label": "התפרקות רדיואקטיבית: גרעין לא יציב וקרינה",
      "targets": [
-      "theory:E4-t60",
-      "theory:E4-t61",
-      "theory:E4-t62"
+      "theory:E4-t62",
+      "theory:E4-t63",
+      "theory:E4-t64"
      ]
     }
    ]
@@ -423,9 +444,9 @@
      "disposition": "covered",
      "label": "דוגמאות לדעיכה: טריטיום ואורניום 238",
      "targets": [
-      "theory:E4-t63",
-      "theory:E4-t64",
-      "theory:E4-t65"
+      "theory:E4-t65",
+      "theory:E4-t66",
+      "theory:E4-t67"
      ]
     }
    ]
@@ -440,13 +461,13 @@
      "disposition": "covered",
      "label": "שרשרת הדעיכה של אורניום 238 וזמני מחצית חיים",
      "targets": [
-      "theory:E4-t66",
-      "theory:E4-t67",
       "theory:E4-t68",
       "theory:E4-t69",
       "theory:E4-t70",
       "theory:E4-t71",
-      "theory:E4-t72"
+      "theory:E4-t72",
+      "theory:E4-t73",
+      "theory:E4-t74"
      ]
     }
    ]
@@ -461,10 +482,10 @@
      "disposition": "covered",
      "label": "גרף זמן מחצית חיים, אב ובת",
      "targets": [
-      "theory:E4-t73",
-      "theory:E4-t74",
       "theory:E4-t75",
-      "theory:E4-t80"
+      "theory:E4-t76",
+      "theory:E4-t77",
+      "theory:E4-t82"
      ]
     }
    ]
@@ -479,11 +500,11 @@
      "disposition": "covered",
      "label": "טבלת זמני מחצית חיים וציור הריבועים",
      "targets": [
-      "theory:E4-t81",
-      "theory:E4-t82",
       "theory:E4-t83",
       "theory:E4-t84",
-      "theory:E4-t85"
+      "theory:E4-t85",
+      "theory:E4-t86",
+      "theory:E4-t87"
      ]
     }
    ]
@@ -498,10 +519,10 @@
      "disposition": "covered",
      "label": "יחידות אנרגיה ואלקטרון וולט",
      "targets": [
-      "theory:E4-t86",
-      "theory:E4-t87",
       "theory:E4-t88",
-      "theory:E4-t89"
+      "theory:E4-t89",
+      "theory:E4-t90",
+      "theory:E4-t91"
      ]
     }
    ]
@@ -516,12 +537,12 @@
      "disposition": "covered",
      "label": "טבלת סוגי הקרינה המייננת",
      "targets": [
-      "theory:E4-t90",
-      "theory:E4-t91",
-      "theory:E4-t92",
       "theory:E4-t93",
       "theory:E4-t94",
-      "theory:E4-t95"
+      "theory:E4-t95",
+      "theory:E4-t96",
+      "theory:E4-t97",
+      "theory:E4-t98"
      ]
     }
    ]
@@ -536,7 +557,7 @@
      "disposition": "covered",
      "label": "שקופית סיום עם שמות המרצים",
      "targets": [
-      "theory:E4-t96"
+      "theory:E4-t99"
      ]
     }
    ]

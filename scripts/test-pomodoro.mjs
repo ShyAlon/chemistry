@@ -82,6 +82,25 @@ window.__setField=(el,v)=>{const proto=el.tagName==='TEXTAREA'?HTMLTextAreaEleme
   await js(`[...document.querySelectorAll('.pomo-settings button')].find(b=>b.textContent.includes('ברירת מחדל')).click()`);
   assert.equal(JSON.parse(await js(`localStorage.getItem(${JSON.stringify(KEY)})`)).settings.focus,25,'defaults restored');
 
+  // Sounds: off by default, then kind and volume appear and are saved; restore-defaults keeps them.
+  const st=()=>js(`JSON.parse(localStorage.getItem(${JSON.stringify(KEY)})).settings`);
+  assert.equal((await st()).sound,false,'sound is off by default');
+  assert.equal(await js(`!!document.getElementById('pomo-kind')`),false,'no sound controls until ticked');
+  await js(`document.querySelector('.pomo-check input').click()`);await wait(200);
+  assert.equal((await st()).sound,true);
+  assert.equal(await js(`document.getElementById('pomo-kind').options.length`),3,'three sounds');
+  await js(`(()=>{const e=document.getElementById('pomo-kind');e.value='tap';e.dispatchEvent(new Event('change',{bubbles:true}))})()`);
+  await js(`window.__setField(document.getElementById('pomo-vol'),'30')`);await wait(200);
+  const ss=await st();assert.equal(ss.soundKind,'tap','sound choice saved');assert.equal(ss.volume,30,'volume saved');
+  assert.ok(await js(`!![...document.querySelectorAll('.pomo-settings button')].find(b=>b.textContent.includes('השמעה לדוגמה'))`),'preview button');
+  assert.ok(await js('document.documentElement.scrollWidth<=innerWidth+1'),`${width}: no overflow with sound controls`);
+  const pr=await rect('.pomo-panel');assert.ok(pr.t>=0&&pr.b<=844&&pr.r<=width,`${width}: panel with all settings stays inside the viewport`);
+  await shot('pomodoro-sound-'+width);
+  await js(`[...document.querySelectorAll('.pomo-settings button')].find(b=>b.textContent.includes('ברירת מחדל')).click()`);await wait(200);
+  const sd=await st();assert.equal(sd.soundKind,'tap','restore-defaults keeps sound choice');assert.equal(sd.volume,30);
+  await js(`document.querySelector('.pomo-check input').click()`);await wait(200);
+  assert.equal((await st()).sound,false,'sound can be switched off again');
+
   // Finish a round: fake an end time in the past and wake the page.
   await js(`(()=>{const o=JSON.parse(localStorage.getItem(${JSON.stringify(KEY)}));o.running=true;o.endsAt=Date.now()-1000;localStorage.setItem(${JSON.stringify(KEY)},JSON.stringify(o))})()`);
   await call('Page.reload');await ready('.pomo-chip');await wait(1500);

@@ -1,7 +1,8 @@
 // Variable-number mock-exam templates for General Chemistry I (84101).
 // Derived from question TYPES in the course example set and supplied past exams;
 // no lecturer text is copied. Constants follow the professor's current formula
-// sheet: R = 0.08206 L·atm/(mol·K) = 8.314 J/(mol·K), Nₐ = 6.022e23.
+// sheet: R = 0.082 L·atm/(mol·K) as printed (older templates compute with
+// 0.08206; the 5% marking tolerance covers it), 8.314 J/(mol·K), Nₐ = 6.022e23.
 // Every generate() returns unrounded answers; display rounds to 3 sig figs.
 import {rng,intRange,pick} from './rng.js';
 
@@ -835,6 +836,224 @@ function genMX2(rand){
   ]};
 }
 
+// ---- Early-course exam families (hand-calculation friendly) ----
+// The course exams waive the calculator and attach a formula sheet, so these
+// templates use round atomic masses (Na 23, Cl 35.5, Fe 56 ...) and the sheet's
+// R = 0.082 L·atm/(mol·K). Marking tolerance (5%) absorbs rounding.
+const R_SHEET=0.082;
+const r2=x=>Math.round(x*100)/100;
+
+// CH1: three-stage chain with a limiting reagent at stages II and III
+// (type of the midterm Na -> NaOH -> Na2CO3 -> NaCl question).
+function genCH1(rand){
+ const mNa=pick(rand,[11.5,23,34.5,46]);
+ const nNa=mNa/23;
+ const needCO2=nNa/2;
+ const nCO2=r2(needCO2*pick(rand,[0.8,1,1.2]));
+ const nNa2CO3=Math.min(needCO2,nCO2);                // stage II
+ const needHCl=2*nNa2CO3;
+ const nHCl=r2(needHCl*pick(rand,[0.75,1,1.25]));
+ const nNaCl=Math.min(nHCl,needHCl);                  // stage III
+ const nNa2CO3used=nNaCl/2;
+ const nH2=nNa/2,nCO2out=nNa2CO3used;
+ const T=pick(rand,[300,310]),P=pick(rand,[0.5,0.8,1.0]);
+ const Vgas=(nH2+nCO2out)*R_SHEET*T/P;
+ const Vsol=pick(rand,[500,1000,1500]);               // mL
+ const M=nNaCl/(Vsol/1000);
+ const aliq=pick(rand,[50,100,200]),Vf=pick(rand,[500,1000]);
+ const Mdil=M*aliq/Vf;
+ const limII=nCO2<needCO2?'CO₂':(nCO2>needCO2?'NaOH':'שניהם (כמויות סטויכיומטריות)');
+ const limIII=nHCl<needHCl?'HCl':(nHCl>needHCl?'Na₂CO₃':'שניהם (כמויות סטויכיומטריות)');
+ return {
+  __meta:{mNa,nCO2,nHCl,T,P,Vsol,aliq,Vf},
+  given:`בתהליך תעשייתי מכניסים ${fmtHe(mNa)} g נתרן (M = 23 g/mol) לשלוש תגובות עוקבות. I: 2Na(s) + 2H₂O(l) → 2NaOH(aq) + H₂(g). II: 2NaOH(aq) + CO₂(g) → Na₂CO₃(s) + H₂O(l); בשלב זה מספקים ${nCO2} mol CO₂. III: Na₂CO₃(s) + 2HCl(aq) → 2NaCl(aq) + H₂O(l) + CO₂(g); בשלב זה מספקים ${nHCl} mol HCl. כל NaOH שנוצר בשלב I עובר לשלב II, ו-Na₂CO₃ שנוצר עובר לשלב III. הטמפרטורה ${T} K והלחץ ${fmtHe(P)} atm. R = 0.082 L·atm/(mol·K).`,
+  parts:[
+   {label:'א',kind:'numeric',unit:'mol',
+    question:'כמה mol Na₂CO₃ נוצרים בשלב II? (חשבו כל שלב בנפרד.)',
+    answer:nNa2CO3,
+    solution:[
+     `n(Na) = ${fmtHe(mNa)}/23 = ${fmtHe(nNa)} mol, ולכן n(NaOH) = ${fmtHe(nNa)} mol (יחס 1:1).`,
+     `שלב II דורש ${fmtHe(needCO2)} mol CO₂ (יחס 2NaOH:CO₂). מסופקים ${nCO2} mol.`,
+     `המגיב המגביל: ${nCO2<needCO2?'CO₂':nCO2>needCO2?'NaOH':'אין מגביל, הכמויות סטויכיומטריות'}. n(Na₂CO₃) = ${fmtHe(nNa2CO3)} mol.`]},
+   {label:'ב',kind:'numeric',unit:'mol',
+    question:'כמה mol NaCl נוצרים בשלב III?',
+    answer:nNaCl,
+    solution:[
+     `שלב III דורש 2·${fmtHe(nNa2CO3)} = ${fmtHe(needHCl)} mol HCl. מסופקים ${nHCl} mol.`,
+     `המגביל: ${nHCl<needHCl?'HCl':nHCl>needHCl?'Na₂CO₃':'אין מגביל, הכמויות סטויכיומטריות'}. n(NaCl) = ${fmtHe(nNaCl)} mol.`]},
+   {label:'ג',kind:'numeric',unit:'L',
+    question:'מהו הנפח הכולל של הגזים שנוצרים בתהליך (H₂ בשלב I ו-CO₂ בשלב III) בתנאי הטמפרטורה והלחץ הנתונים?',
+    answer:Vgas,
+    solution:[
+     `n(H₂) = ${fmtHe(nNa)}/2 = ${fmtHe(nH2)} mol. n(CO₂ שנוצר בשלב III) = ${fmtHe(nNaCl)}/2 = ${fmtHe(nCO2out)} mol.`,
+     `V = nRT/P = ${fmtHe(nH2+nCO2out)}·0.082·${T}/${fmtHe(P)} = ${fmtHe(Vgas)} L.`]},
+   {label:'ד',kind:'numeric',unit:'M',
+    question:`את כל ה-NaCl מומסים במים ומכינים תמיסה בנפח סופי ${Vsol} mL. מהי המולריות?`,
+    answer:M,
+    solution:[`M = n/V = ${fmtHe(nNaCl)}/${fmtHe(Vsol/1000)} = ${fmtHe(M)} mol/L.`]},
+   {label:'ה',kind:'numeric',unit:'M',
+    question:`לוקחים ${aliq} mL מהתמיסה ומדללים במים לנפח סופי ${Vf} mL. מהי המולריות החדשה?`,
+    answer:Mdil,
+    solution:[`M₁V₁ = M₂V₂ ⇒ M₂ = ${fmtHe(M)}·${aliq}/${Vf} = ${fmtHe(Mdil)} mol/L.`]},
+   {label:'ו',kind:'concept',
+    question:'איזה חומר היה המגביל בכל אחד משלבים II ו-III, ומדוע אי אפשר לחשב את כל התהליך ממשוואה כוללת אחת?',
+    modelAnswer:`שלב II: ${limII}. שלב III: ${limIII}. בכל שלב כמות המגיב הנוסף שונה, ולכן מה שעובר לשלב הבא נקבע לפי המגביל של השלב הנוכחי; משוואה כוללת מניחה שבכל שלב יש מספיק מהמגיב הנוסף ומסתירה את המגביל.`},
+  ]};
+}
+
+// CH2: redox titration of Fe(II) with permanganate or dichromate, with gravimetric
+// precipitate (type of the midterm Fe(OH)2 / KMnO4 question).
+function genCH2(rand){
+ const ox=pick(rand,[
+  {name:'KMnO₄',ion:'MnO₄⁻',ratio:5,eq:'MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O'},
+  {name:'K₂Cr₂O₇',ion:'Cr₂O₇²⁻',ratio:6,eq:'Cr₂O₇²⁻ + 6Fe²⁺ + 14H⁺ → 2Cr³⁺ + 6Fe³⁺ + 7H₂O'},
+ ]);
+ const Cx=pick(rand,[0.02,0.025,0.04,0.05]);
+ const Vs=pick(rand,[25,50]);
+ const Vt=pick(rand,[10,12.5,15,18.4,20,24]);
+ const nFe=ox.ratio*Cx*Vt/1000;
+ const mgFe100=nFe*56*1000*(100/Vs);
+ const mgFeOH2=nFe*90*1000*(100/Vs);
+ const conc=nFe/(Vs/1000);
+ return {
+  __meta:{ratio:ox.ratio,Cx,Vs,Vt},
+  given:`ריכוז יוני Fe²⁺ במים נקבע כך: מוסיפים OH⁻ ומשקיעים Fe(OH)₂, מפרידים את המשקע, ממיסים אותו בתמיסה חומצית ומבצעים טיטרציה עם תמיסת ${ox.name} בריכוז ${Cx} M. דגימת המים היא ${Vs} mL והטיטרציה צרכה ${Vt} mL תמיסת ${ox.name}. התגובה: ${ox.eq}. (M(Fe) = 56, M(Fe(OH)₂) = 90 g/mol.)`,
+  parts:[
+   {label:'א',kind:'numeric',unit:'mol',
+    question:`כמה mol Fe²⁺ הכיל המשקע שהומס? (חשבו קודם את מספר ה-mol של ${ox.ion} שנצרכו.)`,
+    answer:nFe,
+    solution:[
+     `n(${ox.ion}) = ${Cx}·${fmtHe(Vt/1000)} = ${fmtHe(Cx*Vt/1000)} mol.`,
+     `יחס התגובה 1:${ox.ratio}, ולכן n(Fe²⁺) = ${ox.ratio}·${fmtHe(Cx*Vt/1000)} = ${fmtHe(nFe)} mol.`]},
+   {label:'ב',kind:'numeric',unit:'mg',
+    question:'מהי כמות הברזל במיליגרמים ב-100 mL מים?',
+    answer:mgFe100,
+    solution:[
+     `m(Fe) בדגימה = ${fmtHe(nFe)}·56 = ${fmtHe(nFe*56,4)} g = ${fmtHe(nFe*56000)} mg ב-${Vs} mL.`,
+     `ב-100 mL: ${fmtHe(nFe*56000)}·100/${Vs} = ${fmtHe(mgFe100)} mg.`]},
+   {label:'ג',kind:'numeric',unit:'mg',
+    question:'מה מסת המשקע Fe(OH)₂ שהתקבל מדגימה של 100 mL מים?',
+    answer:mgFeOH2,
+    solution:[
+     `כל Fe²⁺ נותן Fe(OH)₂ ביחס 1:1, ולכן n(Fe(OH)₂) = ${fmtHe(nFe)} mol בדגימה.`,
+     `m = ${fmtHe(nFe)}·90 = ${fmtHe(nFe*90,4)} g, כלומר ${fmtHe(nFe*90000)} mg ב-${Vs} mL. ל-100 mL: ${fmtHe(mgFeOH2)} mg.`]},
+   {label:'ד',kind:'numeric',unit:'M',
+    question:'מהי מולריות Fe²⁺ בדגימת המים המקורית?',
+    answer:conc,
+    solution:[`M = n/V = ${fmtHe(nFe)}/${fmtHe(Vs/1000)} = ${fmtHe(conc)} mol/L.`]},
+   {label:'ה',kind:'concept',
+    question:'מדוע הטיטרציה מתבצעת בתמיסה חומצית, ומה מציין את נקודת הסיום?',
+    modelAnswer:`בתגובת החיזור של ${ox.ion} משתתפים יוני H⁺ (${ox.ratio===5?'8':'14'} לכל יון מחמצן), ולכן בלי חומצה התגובה אינה מאוזנת ואינה מתקדמת עד הסוף. נקודת הסיום היא הרגע שבו כל ה-Fe²⁺ נצרך והטיפה הבאה של ${ox.name} משאירה צבע שאינו נעלם, כי העודף של המחמצן עצמו צבוע.`},
+  ]};
+}
+
+// e = electrons lost by one unit of the reducing agent.
+// CH3: redox coefficient balancing in acidic/basic medium. Each reaction is stored
+// with species composition and charge, so the test can verify atom and charge
+// balance independently of the generator.
+const REDOX=[
+ {id:'MnFe',medium:'חומצית',ox:'MnO₄⁻',red:'Fe²⁺',key:'H⁺',
+  skeleton:'MnO₄⁻ + Fe²⁺ → Mn²⁺ + Fe³⁺',e:1,
+  species:[{f:'MnO₄⁻',el:{Mn:1,O:4},q:-1,c:1},{f:'Fe²⁺',el:{Fe:1},q:2,c:5},{f:'H⁺',el:{H:1},q:1,c:8},
+           {f:'Mn²⁺',el:{Mn:1},q:2,c:1,p:1},{f:'Fe³⁺',el:{Fe:1},q:3,c:5,p:1},{f:'H₂O',el:{H:2,O:1},q:0,c:4,p:1}]},
+ {id:'CrFe',medium:'חומצית',ox:'Cr₂O₇²⁻',red:'Fe²⁺',key:'H⁺',
+  skeleton:'Cr₂O₇²⁻ + Fe²⁺ → Cr³⁺ + Fe³⁺',e:1,
+  species:[{f:'Cr₂O₇²⁻',el:{Cr:2,O:7},q:-2,c:1},{f:'Fe²⁺',el:{Fe:1},q:2,c:6},{f:'H⁺',el:{H:1},q:1,c:14},
+           {f:'Cr³⁺',el:{Cr:1},q:3,c:2,p:1},{f:'Fe³⁺',el:{Fe:1},q:3,c:6,p:1},{f:'H₂O',el:{H:2,O:1},q:0,c:7,p:1}]},
+ {id:'MnSO3',medium:'חומצית',ox:'MnO₄⁻',red:'SO₃²⁻',key:'H⁺',
+  skeleton:'MnO₄⁻ + SO₃²⁻ → Mn²⁺ + SO₄²⁻',e:2,
+  species:[{f:'MnO₄⁻',el:{Mn:1,O:4},q:-1,c:2},{f:'SO₃²⁻',el:{S:1,O:3},q:-2,c:5},{f:'H⁺',el:{H:1},q:1,c:6},
+           {f:'Mn²⁺',el:{Mn:1},q:2,c:2,p:1},{f:'SO₄²⁻',el:{S:1,O:4},q:-2,c:5,p:1},{f:'H₂O',el:{H:2,O:1},q:0,c:3,p:1}]},
+ {id:'MnH2O2',medium:'חומצית',ox:'MnO₄⁻',red:'H₂O₂',key:'H⁺',
+  skeleton:'MnO₄⁻ + H₂O₂ → Mn²⁺ + O₂',e:2,
+  species:[{f:'MnO₄⁻',el:{Mn:1,O:4},q:-1,c:2},{f:'H₂O₂',el:{H:2,O:2},q:0,c:5},{f:'H⁺',el:{H:1},q:1,c:6},
+           {f:'Mn²⁺',el:{Mn:1},q:2,c:2,p:1},{f:'O₂',el:{O:2},q:0,c:5,p:1},{f:'H₂O',el:{H:2,O:1},q:0,c:8,p:1}]},
+ {id:'MnI',medium:'בסיסית',ox:'MnO₄⁻',red:'I⁻',key:'OH⁻',
+  skeleton:'MnO₄⁻ + I⁻ → MnO₂ + I₂',e:1,
+  species:[{f:'MnO₄⁻',el:{Mn:1,O:4},q:-1,c:2},{f:'I⁻',el:{I:1},q:-1,c:6},{f:'H₂O',el:{H:2,O:1},q:0,c:4},
+           {f:'MnO₂',el:{Mn:1,O:2},q:0,c:2,p:1},{f:'I₂',el:{I:2},q:0,c:3,p:1},{f:'OH⁻',el:{O:1,H:1},q:-1,c:8,p:1}]},
+ {id:'AlOH',medium:'בסיסית',ox:'H₂O',red:'Al',key:'OH⁻',
+  skeleton:'Al + OH⁻ + H₂O → Al(OH)₄⁻ + H₂',e:3,
+  species:[{f:'Al',el:{Al:1},q:0,c:2},{f:'OH⁻',el:{O:1,H:1},q:-1,c:2},{f:'H₂O',el:{H:2,O:1},q:0,c:6},
+           {f:'Al(OH)₄⁻',el:{Al:1,O:4,H:4},q:-1,c:2,p:1},{f:'H₂',el:{H:2},q:0,c:3,p:1}]},
+];
+function genCH3(rand){
+ const rx=pick(rand,REDOX);
+ const keyC=rx.species.find(s=>s.f===rx.key).c;
+ const waterC=rx.species.find(s=>s.f==='H₂O')?.c;
+ const redC=rx.species.find(s=>s.f===rx.red).c, oxC=rx.species.find(s=>s.f===rx.ox).c;
+ const nOx=pick(rand,[0.02,0.04,0.05,0.1,0.2]);
+ const nRed=nOx*redC/oxC;
+ const full=rx.species.filter(s=>!s.p).map(s=>`${s.c>1?s.c:''}${s.f}`).join(' + ')+' → '+rx.species.filter(s=>s.p).map(s=>`${s.c>1?s.c:''}${s.f}`).join(' + ');
+ return {
+  __meta:{id:rx.id,keyC,waterC,redC,oxC,nOx,e:rx.e,totalE:rx.e*redC},
+  given:`התגובה הבאה מתרחשת בתמיסה ${rx.medium}: ${rx.skeleton}. אזנו אותה בשיטת חצאי התגובות (חמצון וחיזור ואז איזון חמצן ומימן לפי הסביבה).`,
+  parts:[
+   {label:'א',kind:'numeric',unit:'',
+    question:'כמה אלקטרונים מועברים בסך הכל מהמחזר למחמצן במשוואה המאוזנת?',
+    answer:rx.e*redC,
+    solution:[`כל יחידה של ${rx.red} מוסרת ${rx.e} אלקטרונים. במשוואה המאוזנת יש ${redC} יחידות, ולכן ${rx.e}·${redC} = ${rx.e*redC} אלקטרונים. כמות זו חייבת להיות שווה למה שהמחמצן מקבל.`]},
+   {label:'ב',kind:'numeric',unit:'',
+    question:`מהו המקדם של ${rx.key} במשוואה המאוזנת (במקדמים השלמים הקטנים ביותר)?`,
+    answer:keyC,
+    solution:[`המשוואה המאוזנת: ${full}.`,`מקדם ${rx.key} = ${keyC}. בדיקה: מספר האטומים והמטען שווים משני הצדדים.`]},
+   {label:'ג',kind:'numeric',unit:'mol',
+    question:`כמה mol ${rx.red} מגיבים עם ${nOx} mol ${rx.ox === 'H₂O' ? 'מים (כמחמצן)' : rx.ox}?`,
+    answer:nRed,
+    solution:[`לפי המשוואה המאוזנת היחס ${rx.red}:${rx.ox} הוא ${redC}:${oxC}.`,`n = ${nOx}·${redC}/${oxC} = ${fmtHe(nRed)} mol.`]},
+   {label:'ד',kind:'concept',
+    question:'מי המחמצן ומי המחזר בתגובה, ובאיזה כיוון משתנה מספר החמצון של כל אחד?',
+    modelAnswer:`המחמצן הוא ${rx.ox === 'H₂O' ? 'H₂O (המימן בה מחוזר ל-H₂)' : rx.ox} ומספר החמצון של האטום המרכזי שלו יורד (הוא מקבל אלקטרונים). המחזר הוא ${rx.red} ומספר החמצון שלו עולה (הוא מוסר אלקטרונים).`},
+  ]};
+}
+
+// CH4: connected vessels, mixing, then effusion of the mixture
+// (type of the extra-set Q3: N2 in A, He in B, valve opened, leak into vacuum).
+function genCH4(rand){
+ const pair=pick(rand,[
+  {a:{n:'O₂',M:32},b:{n:'H₂',M:2}},
+  {a:{n:'CH₄',M:16},b:{n:'He',M:4}},
+  {a:{n:'N₂',M:28},b:{n:'He',M:4}},
+  {a:{n:'N₂',M:28},b:{n:'H₂',M:2}},
+ ]);
+ const VA=pick(rand,[10,20,40]),VB=pick(rand,[10,20,40]);
+ const PA=pick(rand,[2,4,6]),PB=pick(rand,[1,3,5]);
+ const T=pick(rand,[300,400]);
+ const Pf=(PA*VA+PB*VB)/(VA+VB);
+ const xB=(PB*VB)/(PA*VA+PB*VB), xA=1-xB;
+ const ratio=Math.sqrt(pair.a.M/pair.b.M);
+ const yB=xB*ratio/(xB*ratio+xA);
+ const Ek=1.5*R_J*T;
+ return {
+  __meta:{Ma:pair.a.M,Mb:pair.b.M,VA,VB,PA,PB,T},
+  given:`כלי A בנפח ${VA} L מכיל ${pair.a.n} (M = ${pair.a.M} g/mol) בלחץ ${PA} atm. כלי B בנפח ${VB} L מכיל ${pair.b.n} (M = ${pair.b.M} g/mol) בלחץ ${PB} atm. שניהם בטמפרטורה ${T} K. פותחים את הברז בין הכלים והגזים מתערבבים בטמפרטורה קבועה (שני הגזים אידיאליים ולא מגיבים). אחר כך מאפשרים לתערובת לדלוף (אפוזיה) דרך נקב זעיר אל כלי מרוקן.`,
+  parts:[
+   {label:'א',kind:'numeric',unit:'atm',
+    question:'מהו הלחץ הכולל לאחר הערבוב?',
+    answer:Pf,
+    solution:[
+     `כמות כל גז נשמרת: n = PV/RT, והטמפרטורה קבועה, ולכן ${PA}·${VA} + ${PB}·${VB} = P·(${VA}+${VB}).`,
+     `P = (${PA*VA} + ${PB*VB})/${VA+VB} = ${fmtHe(Pf)} atm.`]},
+   {label:'ב',kind:'numeric',unit:'',
+    question:`מהו השבר המולרי של ${pair.b.n} בתערובת?`,
+    answer:xB,
+    solution:[`x = n(${pair.b.n})/n כולל = ${PB*VB}/${PA*VA+PB*VB} = ${fmtHe(xB)} (היחס בין מכפלות PV, כי T קבוע).`]},
+   {label:'ג',kind:'numeric',unit:'',
+    question:`מהו השבר המולרי של ${pair.b.n} בגז שדולף בתחילת האפוזיה?`,
+    answer:yB,
+    solution:[
+     `קצב האפוזיה פרופורציוני ל-x/√M. יחס הקצבים: r(${pair.b.n})/r(${pair.a.n}) = (x(${pair.b.n})/x(${pair.a.n}))·√(M(${pair.a.n})/M(${pair.b.n})) = (${fmtHe(xB)}/${fmtHe(xA)})·${fmtHe(ratio)}.`,
+     `y(${pair.b.n}) = ${fmtHe(yB)}. הגז הקל יותר מועשר בגז שדלף.`]},
+   {label:'ד',kind:'numeric',unit:'J/mol',
+    question:'מהי האנרגיה הקינטית הממוצעת של מול מולקולות בכל אחד מהגזים בתערובת?',
+    answer:Ek,
+    solution:[`E = (3/2)RT = 1.5·8.314·${T} = ${fmtHe(Ek)} J/mol. האנרגיה זהה לשני הגזים כי היא תלויה רק ב-T.`]},
+   {label:'ה',kind:'concept',
+    question:'מדוע הגז הדולף מועשר ברכיב הקל, ומה קורה להרכב הגז שנשאר בכלי עם הזמן?',
+    modelAnswer:`בטמפרטורה זהה האנרגיה הקינטית זהה, ולכן המולקולות הקלות מהירות יותר (v ~ 1/√M) ופוגעות בנקב לעתים קרובות יותר. הגז הדולף עשיר ברכיב הקל, ולכן הגז שנשאר בכלי מתעשר בהדרגה ברכיב הכבד.`},
+  ]};
+}
+
 export const templates84101=[
  {id:'RG1',area:'גזים ממשיים',title:'גז ממשי: לחץ, מקדם דחיסות ומשמעותו',generate:genRG1},
  {id:'RG2',area:'גזים ממשיים',title:'אותו משקל, תיקונים שונים',generate:genRG2},
@@ -859,6 +1078,11 @@ export const templates84101=[
  {id:'PH1',area:'גבישים ופאזות',title:'פאזות: מחשבים ואז מחליטים',generate:genPH1},
  {id:'MX1',area:'תכונות קוליגטיביות',title:'מלח וסוכר יחד',generate:genMX1},
  {id:'MX2',area:'תכונות קוליגטיביות',title:'פירוק מדורג ומטען נשמר',generate:genMX2},
+ {id:'CH1',area:'מגיב מגביל ותגובות עוקבות',title:'שלושה שלבים עם מגביל בכל שלב',generate:genCH1},
+ {id:'CH2',area:'תמיסות וטיטרציות',title:'טיטרציית חמצון-חיזור של ברזל ומשקע',generate:genCH2},
+ {id:'CH3',area:'חמצון-חיזור',title:'איזון חמצון-חיזור בסביבה חומצית או בסיסית',generate:genCH3},
+ {id:'CH4',area:'גזים אידיאליים ותערובות',title:'ערבוב כלים ואז אפוזיה של התערובת',generate:genCH4},
 ];
+export const _redoxReactions=REDOX;
 export const _internals={GASES,vdW,fmtHe,R_ATM,R_J,NA,KB};
 export {fmtHe};

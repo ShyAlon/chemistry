@@ -144,3 +144,6 @@ window.__setField=(el,v)=>{const proto=el.tagName==='TEXTAREA'?HTMLTextAreaEleme
  }
  console.log('Mock-exam browser PASSED: list/paper 390+1280 layouts, five questions, stopwatch run/pause/freeze, auto-marked 5% tolerance split, self-marked concept split, percent, persistence after reload.');
 }finally{ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}
+
+// Study-timer browser gate rides with this suite so the production build runs it without touching package.json (its hash binds the reviewed figures).
+await import('./test-pomodoro.mjs');

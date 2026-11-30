@@ -1,0 +1,94 @@
+// Pomodoro timer browser gates: real Chromium against the local stub build.
+// No external network, models, databases or accounts.
+import {reloadDocument} from './browser-page.mjs';
+import {launchChrome} from './launch-chrome.mjs';
+import {createServer} from 'node:http';
+import {readFile,mkdir,mkdtemp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+
+const root=path.resolve(new URL('..',import.meta.url).pathname);
+const screenshots=process.env.SCREENSHOTS;
+if(screenshots)await mkdir(screenshots,{recursive:true});
+const server=createServer(async(req,res)=>{
+ try{const file=path.join(root,process.env.DIST_DIR||'dist',decodeURIComponent(req.url.split('?')[0]).replace(/^\/chemistry\//,'')||'index.html');
+ res.setHeader('Content-Type',({'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png'})[path.extname(file)]||'application/octet-stream');res.end(await readFile(file));
+ }catch{res.statusCode=404;res.end('Not found')}
+});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const origin=`http://127.0.0.1:${server.address().port}`;
+const profile=await mkdtemp(path.join(tmpdir(),'chem-pomo-'));
+const {chrome,endpoint}=await launchChrome(profile);
+let ws;
+try{
+ const port=new URL(endpoint).port;
+ const tabs=await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
+ ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);
+ await new Promise(r=>ws.addEventListener('open',r,{once:true}));
+ let id=0;const pending=new Map();
+ ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.method==='Fetch.requestPaused'){const p=m.params;ws.send(JSON.stringify({id:++id,method:p.request.url.startsWith(origin+'/')?'Fetch.continueRequest':'Fetch.failRequest',params:p.request.url.startsWith(origin+'/')?{requestId:p.requestId}:{requestId:p.requestId,errorReason:'BlockedByClient'}}))}if(m.method==='Runtime.exceptionThrown')console.error('PAGE EXCEPTION',m.params.exceptionDetails?.exception?.description||JSON.stringify(m.params).slice(0,1500));if(m.id){const [resolve,reject]=pending.get(m.id)||[];pending.delete(m.id);m.error?reject?.(Error(JSON.stringify(m.error))):resolve?.(m.result)}});
+ const call=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,[resolve,reject]);ws.send(JSON.stringify({id:n,method,params}))});
+ const js=async expression=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value};
+ const ready=async selector=>{for(let i=0;i<100;i++){if(await js(`document.readyState==='complete' && !!document.querySelector(${JSON.stringify(selector)})`)){await js('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');return;}await new Promise(r=>setTimeout(r,50))}throw Error('Missing '+selector+' :: '+(await js('document.body.innerText.slice(0,1200)')))};
+ const shot=async name=>{if(screenshots){const r=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await (await import('node:fs/promises')).writeFile(path.join(screenshots,name+'.png'),Buffer.from(r.data,'base64'))}};
+ await call('Fetch.enable',{patterns:[{urlPattern:'*'}]});
+ await call('Network.enable');await call('Runtime.enable');await call('Page.enable');
+ await call('Page.addScriptToEvaluateOnNewDocument',{source:`navigator.serviceWorker.register=()=>Promise.reject(new Error('Workers tested by dedicated PWA suite'));
+window.__setField=(el,v)=>{const proto=el.tagName==='TEXTAREA'?HTMLTextAreaElement.prototype:HTMLInputElement.prototype;Object.getOwnPropertyDescriptor(proto,'value').set.call(el,v);el.dispatchEvent(new Event('input',{bubbles:true}));};`});
+ const KEY='spectra-pomodoro-v1';
+ const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ const rect=sel=>js(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});if(!e)return null;const r=e.getBoundingClientRect();return {l:r.left,t:r.top,r:r.right,b:r.bottom,w:r.width,h:r.height}})()`);
+ const overlap=(a,b)=>!(a.r<=b.l||b.r<=a.l||a.b<=b.t||b.b<=a.t);
+
+ for(const width of [390,1280]){
+  await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:false});
+  await call('Page.navigate',{url:origin+'/chemistry/index.html#course/84101'});await ready('.action-bar').catch(async e=>{console.log('ERRS',JSON.stringify(globalThis.__errs||0));console.log('BODY',(await js('document.body.innerText')).slice(0,300));throw e});
+  await js(`localStorage.removeItem(${JSON.stringify(KEY)})`);
+  await call('Page.reload');await wait(800);await ready('.pomo-chip');
+  // Default on, no setup: chip is visible with the default focus length.
+  assert.match(await js(`document.querySelector('.pomo-chip').textContent`),/ריכוז.*25:00/,'default 25:00 focus');
+  const chip=await rect('.pomo-chip'),chat=await rect('.chat-fab');
+  assert.ok(chip&&chip.w>0&&chip.h>=44,'chip has a 44px tap height');
+  if(chat)assert.ok(!overlap(chip,chat),`${width}: chip does not overlap the chat button`);
+  assert.ok(await js('document.documentElement.scrollWidth<=innerWidth+1'),`${width}: no horizontal overflow`);
+  await shot('pomodoro-chip-'+width);
+
+  // Open, start, check it counts down, and that it survives a reload by end time.
+  await js(`document.querySelector('.pomo-chip').click()`);await ready('.pomo-panel');
+  const panel=await rect('.pomo-panel');
+  assert.ok(panel.l>=0&&panel.r<=width&&panel.t>=0,`${width}: panel inside the viewport`);
+  assert.equal(await js(`document.querySelector('.pomo-clock').textContent`),'25:00');
+  await js(`[...document.querySelectorAll('.pomo-actions button')].find(b=>b.textContent==='התחלה').click()`);
+  await wait(2300);
+  const t1=await js(`document.querySelector('.pomo-clock').textContent`);
+  assert.notEqual(t1,'25:00','clock is running');
+  await shot('pomodoro-panel-'+width);
+  await call('Page.reload');await ready('.pomo-chip');await wait(300);
+  const stored=JSON.parse(await js(`localStorage.getItem(${JSON.stringify(KEY)})`));
+  assert.equal(stored.running,true,'running state persisted');
+  assert.match(await js(`document.querySelector('.pomo-chip').textContent`),/24:5\d|25:00/,'resumed after reload');
+
+  // Pause freezes the clock.
+  await js(`document.querySelector('.pomo-chip').click()`);await ready('.pomo-panel');
+  await js(`[...document.querySelectorAll('.pomo-actions button')].find(b=>b.textContent==='השהיה').click()`);
+  const p1=await js(`document.querySelector('.pomo-clock').textContent`);await wait(1600);
+  assert.equal(await js(`document.querySelector('.pomo-clock').textContent`),p1,'paused clock is frozen');
+
+  // Settings: change the focus length; default restore.
+  await js(`document.querySelector('.pomo-settings summary').click()`);
+  await js(`window.__setField(document.getElementById('pomo-focus'),'50')`);
+  assert.equal(JSON.parse(await js(`localStorage.getItem(${JSON.stringify(KEY)})`)).settings.focus,50,'focus length saved');
+  await js(`[...document.querySelectorAll('.pomo-settings button')].find(b=>b.textContent.includes('ברירת מחדל')).click()`);
+  assert.equal(JSON.parse(await js(`localStorage.getItem(${JSON.stringify(KEY)})`)).settings.focus,25,'defaults restored');
+
+  // Finish a round: fake an end time in the past and wake the page.
+  await js(`(()=>{const o=JSON.parse(localStorage.getItem(${JSON.stringify(KEY)}));o.running=true;o.endsAt=Date.now()-1000;localStorage.setItem(${JSON.stringify(KEY)},JSON.stringify(o))})()`);
+  await call('Page.reload');await ready('.pomo-chip');await wait(1500);
+  assert.match(await js(`document.querySelector('.pomo-toast').textContent`),/סבב ריכוז הסתיים/,'end-of-round message');
+  const done=JSON.parse(await js(`localStorage.getItem(${JSON.stringify(KEY)})`));
+  assert.equal(done.today.count,1,'round counted once');assert.equal(done.mode,'rest');assert.equal(done.running,false,'break waits for the user');
+  await shot('pomodoro-done-'+width);
+ }
+ console.log('Pomodoro browser PASSED: default-on chip, no overlap with chat, 390+1280 layouts, countdown, reload by end time, pause, settings, end-of-round message and count.');
+}finally{ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}

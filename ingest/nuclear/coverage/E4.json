@@ -1,0 +1,545 @@
+{
+ "schema": 2,
+ "course": "nuclear",
+ "topic": "E4",
+ "source": {
+  "sha256": "42be6d80dac5c10143d414a0459f514dd0aa911714f878914d51db53195e7d59",
+  "kind": "pdf",
+  "pageCount": 26,
+  "locatorScheme": "pdf-page"
+ },
+ "lessonAdditions": [
+  {
+   "id": "a01",
+   "targets": [
+    "theory:E4-t09"
+   ],
+   "rationale": "יחס אורכים 41,667 ולא נפחים; קוטר הגרעין קטן פי 27,000 עד 60,000: en.wikipedia.org/wiki/Atomic_nucleus"
+  },
+  {
+   "id": "a02",
+   "targets": [
+    "theory:E4-t20"
+   ],
+   "rationale": "מימן 1 הוא הגרעין היציב היחיד ללא ניטרונים: en.wikipedia.org/wiki/Protium"
+  },
+  {
+   "id": "a03",
+   "targets": [
+    "theory:E4-t29"
+   ],
+   "rationale": "118 יסודות, 94 טבעיים ו־24 סינתטיים: en.wikipedia.org/wiki/Chemical_element"
+  },
+  {
+   "id": "a04",
+   "targets": [
+    "theory:E4-t33"
+   ],
+   "rationale": "טבלת נוקלידים היא גרף דו־ממדי לפי N ו־Z: en.wikipedia.org/wiki/Table_of_nuclides"
+  },
+  {
+   "id": "a05",
+   "targets": [
+    "theory:E4-t57"
+   ],
+   "rationale": "בדיקה חשבונית: 107 פחות 47 שווה 60 ניטרונים, ו־60 חלקי 47 שווה כ־1.28"
+  },
+  {
+   "id": "a06",
+   "targets": [
+    "theory:E4-t58"
+   ],
+   "rationale": "עודף ניטרונים בטא מינוס, עודף פרוטונים בטא פלוס: en.wikipedia.org/wiki/Valley_of_stability"
+  },
+  {
+   "id": "a07",
+   "targets": [
+    "theory:E4-t76"
+   ],
+   "rationale": "חוק הדעיכה המעריכי וקשר המחצית לקבוע הדעיכה: en.wikipedia.org/wiki/Half-life ; en.wikipedia.org/wiki/Radioactive_decay"
+  },
+  {
+   "id": "a08",
+   "targets": [
+    "theory:E4-t77"
+   ],
+   "rationale": "נוסחת הדעיכה המעריכית: en.wikipedia.org/wiki/Half-life"
+  },
+  {
+   "id": "a09",
+   "targets": [
+    "theory:E4-t78"
+   ],
+   "rationale": "T½ שווה ln2 חלקי λ: en.wikipedia.org/wiki/Half-life"
+  },
+  {
+   "id": "a10",
+   "targets": [
+    "theory:E4-t80"
+   ],
+   "rationale": "בקרל הוא דעיכה אחת בשנייה: en.wikipedia.org/wiki/Radioactive_decay"
+  }
+ ],
+ "authoredBy": [
+  "chat-01M8KZZHVW7X5R0R4Z4VAKETEG"
+ ],
+ "semanticReview": {
+  "status": "pending"
+ },
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "2e573ada9100044d8f98e8a88305429317573cbc1e319a321757cf3fb8942e0d",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "title",
+     "disposition": "admin",
+     "label": "שער נושא 4",
+     "rationale": "שער בלבד"
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "a4a97337e8466870aa95495bf7b09f4a7f4ada24fc0b566ea1c0158921e472eb",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "outline",
+     "disposition": "admin",
+     "label": "נושאים עיקריים",
+     "rationale": "תוכן עניינים, בלי תוכן מדעי"
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "fcf1af4e9594f03720a863551dcbf7c898b7ab35e0edb0337d8c1d69c2c765f5",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מבנה האטום, אטום ניטרלי ויון",
+     "targets": [
+      "theory:E4-t01",
+      "theory:E4-t02",
+      "theory:E4-t03"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "imageSha256": "5a153d642314a6bbc7df27cad151ac1cc795a4a135d278e19e3cb5b297d84b49",
+   "units": [
+    {
+     "id": "p04.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "קרינה מייננת וקרינה לא מייננת, עם תמונות",
+     "targets": [
+      "theory:E4-t04",
+      "theory:E4-t05",
+      "theory:E4-t06"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "imageSha256": "a63963bbbffc372667f3270fbc49c89aa104f1cf7287d9eaa1397ea606e4968c",
+   "units": [
+    {
+     "id": "p05.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "גדלים בתוך האטום: גרעין מול אטום",
+     "targets": [
+      "theory:E4-t07",
+      "theory:E4-t08"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "imageSha256": "69f955e18902dbe48334556aef87f3e8b90b319697bfeb4347705bbd511e2869",
+   "units": [
+    {
+     "id": "p06.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "מסה ומטען של פרוטון, ניטרון ואלקטרון",
+     "targets": [
+      "theory:E4-t10",
+      "theory:E4-t11",
+      "theory:E4-t12",
+      "theory:E4-t13",
+      "theory:E4-t14"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "imageSha256": "9a81d9b745e29150bc60685fc9512b479fcd68149dd07ebdca07aec0613b423f",
+   "units": [
+    {
+     "id": "p07.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "סימון יסוד: A, Z ומספר היסודות",
+     "targets": [
+      "theory:E4-t15",
+      "theory:E4-t16",
+      "theory:E4-t17"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "imageSha256": "f8309c0d9b579893a7bc8a4ef3ef3f46489beaa4b9447239f4f5167e1750e88c",
+   "units": [
+    {
+     "id": "p08.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "דוגמאות לסימון: מימן וחמצן",
+     "targets": [
+      "theory:E4-t18",
+      "theory:E4-t19"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "imageSha256": "792d2fb8ef4e86e09528934fc1d67523b4023bc55c73606439f1ed8a521ff2ab",
+   "units": [
+    {
+     "id": "p09.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "איזוטופים",
+     "targets": [
+      "theory:E4-t21",
+      "theory:E4-t22"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "imageSha256": "8ff88c8b55bde642407650c4775f71ce91960364f8aebe2f5ed38e7b3d951fb0",
+   "units": [
+    {
+     "id": "p10.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "איזוטופים: מימן, חמצן וקובלט",
+     "targets": [
+      "theory:E4-t23",
+      "theory:E4-t24",
+      "theory:E4-t25",
+      "theory:E4-t26"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 11,
+   "imageSha256": "61678554112971ae65dd1ab3373df401279cf9c8f7b7bb6701c5029125088ac6",
+   "units": [
+    {
+     "id": "p11.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "הטבלה המחזורית: יסודות טבעיים ואנתרופוגניים",
+     "targets": [
+      "theory:E4-t27",
+      "theory:E4-t28"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 12,
+   "imageSha256": "211b6e43f8ac7ee6c821d96d1e03fc78be9fcfd15b64cd0ed585c71526629838",
+   "units": [
+    {
+     "id": "p12.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "טבלת האיזוטופים: Z מול N, מקרא ותוויות",
+     "targets": [
+      "theory:E4-t30",
+      "theory:E4-t31",
+      "theory:E4-t32"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "imageSha256": "81d240e68f189d25287c77ae4512860682c008543b817a41b63b7b40ea116dd8",
+   "units": [
+    {
+     "id": "p13.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "תצוגה מוגדלת של טבלת האיזוטופים",
+     "targets": [
+      "theory:E4-t34"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 14,
+   "imageSha256": "98859e7c8691a6a5c3eace16de44595a5413467ff9919f2f0a9b97f0da3b2863",
+   "units": [
+    {
+     "id": "p14.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "שורת החמצן: איזוטופים, שפע ומחצית חיים",
+     "targets": [
+      "theory:E4-t35",
+      "theory:E4-t36",
+      "theory:E4-t37",
+      "theory:E4-t38"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 15,
+   "imageSha256": "fc388d602609a2786fa69508dea8f63b3456d549893c28e9da331464d47e9fcf",
+   "units": [
+    {
+     "id": "p15.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "מימן, הליום וליתיום בטבלת האיזוטופים",
+     "targets": [
+      "theory:E4-t39",
+      "theory:E4-t40",
+      "theory:E4-t41",
+      "theory:E4-t42",
+      "theory:E4-t43"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 16,
+   "imageSha256": "46fc57b2608e51db960eb78a25924b309beacb5a06f41c3c35ae76c366272a00",
+   "units": [
+    {
+     "id": "p16.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "ארבעת הכוחות הבסיסיים והקריקטורה",
+     "targets": [
+      "theory:E4-t44",
+      "theory:E4-t45",
+      "theory:E4-t46",
+      "theory:E4-t47",
+      "theory:E4-t48",
+      "theory:E4-t49",
+      "theory:E4-t50"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 17,
+   "imageSha256": "a1b1609229c107e095c07d672e3cabf6b4e406cf86afd3c14130ca85a350c825",
+   "units": [
+    {
+     "id": "p17.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "גרעין יציב: מיסוך ויחס ניטרונים לפרוטונים",
+     "targets": [
+      "theory:E4-t51",
+      "theory:E4-t52",
+      "theory:E4-t53",
+      "theory:E4-t54",
+      "theory:E4-t55",
+      "theory:E4-t56"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 18,
+   "imageSha256": "d159f6aeccd4ce27be0f8d5aa93c7fa7023b8652c7a7080fc221e06bfacf8262",
+   "units": [
+    {
+     "id": "p18.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "גרף ניטרונים מול פרוטונים עם קו שוויון",
+     "targets": [
+      "theory:E4-t51",
+      "theory:E4-t52",
+      "theory:E4-t53",
+      "theory:E4-t54",
+      "theory:E4-t55",
+      "theory:E4-t56",
+      "theory:E4-t59"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 19,
+   "imageSha256": "1b3e4e3824c2e9ee9711332debd217821b5599e39ac84968156d5ec3b3970b81",
+   "units": [
+    {
+     "id": "p19.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "התפרקות רדיואקטיבית: גרעין לא יציב וקרינה",
+     "targets": [
+      "theory:E4-t60",
+      "theory:E4-t61",
+      "theory:E4-t62"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 20,
+   "imageSha256": "6617170d228e376bcc5e87319cc7a69693bd66eba873ce2fdc8c52372674a694",
+   "units": [
+    {
+     "id": "p20.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "דוגמאות לדעיכה: טריטיום ואורניום 238",
+     "targets": [
+      "theory:E4-t63",
+      "theory:E4-t64",
+      "theory:E4-t65"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 21,
+   "imageSha256": "feee377f3cc0960dee67042b506b83bdb162894c34ca657e4bfc073f886977ac",
+   "units": [
+    {
+     "id": "p21.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "שרשרת הדעיכה של אורניום 238 וזמני מחצית חיים",
+     "targets": [
+      "theory:E4-t66",
+      "theory:E4-t67",
+      "theory:E4-t68",
+      "theory:E4-t69",
+      "theory:E4-t70",
+      "theory:E4-t71",
+      "theory:E4-t72"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 22,
+   "imageSha256": "52aa94149e187d22af66c6ecddf750cd1deaf5cf9de0564c6ea2009ffc6175ef",
+   "units": [
+    {
+     "id": "p22.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "גרף זמן מחצית חיים, אב ובת",
+     "targets": [
+      "theory:E4-t73",
+      "theory:E4-t74",
+      "theory:E4-t75",
+      "theory:E4-t79"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 23,
+   "imageSha256": "144536d9342fa1f728809d44fc78e53804bb0cff2c3ecefbd800285fea37562b",
+   "units": [
+    {
+     "id": "p23.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "טבלת זמני מחצית חיים וציור הריבועים",
+     "targets": [
+      "theory:E4-t81",
+      "theory:E4-t82",
+      "theory:E4-t83",
+      "theory:E4-t84",
+      "theory:E4-t85"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 24,
+   "imageSha256": "8b7a140c2643afc99dcd4efea0a015997a5d31136d4be680da357c4a25a2a18a",
+   "units": [
+    {
+     "id": "p24.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "יחידות אנרגיה ואלקטרון וולט",
+     "targets": [
+      "theory:E4-t86",
+      "theory:E4-t87",
+      "theory:E4-t88",
+      "theory:E4-t89"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 25,
+   "imageSha256": "f317d6f93d9d8c526b4e5b87cd4a77dba676af9e766f7dc23426ca44809c0c04",
+   "units": [
+    {
+     "id": "p25.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "טבלת סוגי הקרינה המייננת",
+     "targets": [
+      "theory:E4-t90",
+      "theory:E4-t91",
+      "theory:E4-t92",
+      "theory:E4-t93",
+      "theory:E4-t94",
+      "theory:E4-t95"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 26,
+   "imageSha256": "70e885567432a509cf26d68cc717eb55bad486bbe8c127763a8dba45cb3ed30e",
+   "units": [
+    {
+     "id": "p26.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "שקופית סיום עם שמות המרצים",
+     "targets": [
+      "theory:E4-t96"
+     ]
+    }
+   ]
+  }
+ ]
+}

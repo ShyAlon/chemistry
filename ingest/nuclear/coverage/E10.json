@@ -1,0 +1,423 @@
+{
+ "schema": 2,
+ "course": "nuclear",
+ "topic": "E10",
+ "source": {
+  "sha256": "0d70654bc9dd0ca4b0e7568871f9e2af19e20f6da739ff2572c7cf1eec91c177",
+  "kind": "pdf",
+  "pageCount": 1,
+  "locatorScheme": "pdf-page"
+ },
+ "lessonAdditions": [
+  {
+   "id": "a01",
+   "targets": [
+    "theory:E10-t02"
+   ],
+   "rationale": "מצב החומר שנמסר: פוסטר דוגמה בלבד, בלי הנחיות הגשה או קריטריונים (הערת מקור הנושא, לאימות מול המרצים)"
+  },
+  {
+   "id": "a02",
+   "targets": [
+    "theory:E10-t05"
+   ],
+   "rationale": "פסקת הכוונה בלבד, ללא טענה מדעית חדשה"
+  },
+  {
+   "id": "a03",
+   "targets": [
+    "theory:E10-t09"
+   ],
+   "rationale": "עשרות מיליוני בדיקות בשנה, הרדיואיזוטופ הרפואי הנפוץ ביותר: en.wikipedia.org/wiki/Technetium-99m"
+  },
+  {
+   "id": "a04",
+   "targets": [
+    "theory:E10-t25"
+   ],
+   "rationale": "מחצית חיים 6.0066 שעות, גמא 140.5 keV, 93.7% התפרקו ב־24 שעות: en.wikipedia.org/wiki/Technetium-99m"
+  },
+  {
+   "id": "a05",
+   "targets": [
+    "theory:E10-t29"
+   ],
+   "rationale": "מחסור עולמי בסוף שנות ה־2000, שני כורים ישנים, כשני שלישים מהאספקה: en.wikipedia.org/wiki/Technetium-99m"
+  },
+  {
+   "id": "a06",
+   "targets": [
+    "theory:E10-t30"
+   ],
+   "rationale": "מוליבדן 99 בדרך כלל מביקוע אורניום; הפעלה נייטרונית של מוליבדן 98 היא דרך קטנה: en.wikipedia.org/wiki/Technetium-99m"
+  },
+  {
+   "id": "a07",
+   "targets": [
+    "theory:E10-t36"
+   ],
+   "rationale": "סכום האחוזים הוא 100 (חשבון); מעל 87% מהדעיכות לטכנציום 99m: en.wikipedia.org/wiki/Technetium-99m"
+  },
+  {
+   "id": "a08",
+   "targets": [
+    "theory:E10-t59"
+   ],
+   "rationale": "בדיקת חשבון בלבד על משוואות הפוסטר, ללא טענה מדעית חדשה"
+  },
+  {
+   "id": "a09",
+   "targets": [
+    "theory:E10-t60"
+   ],
+   "rationale": "מוליבדן 99 לטכנציום 99m עם β מינוס ואנטי־נייטרינו אלקטרוני: en.wikipedia.org/wiki/Technetium-99m"
+  },
+  {
+   "id": "a10",
+   "targets": [
+    "theory:E10-t71"
+   ],
+   "rationale": "התגובה של מוליבדן 100 עם פרוטון ושני נייטרונים נפלטים; ייצור בציקלוטרונים רפואיים: en.wikipedia.org/wiki/Technetium-99m"
+  },
+  {
+   "id": "a11",
+   "targets": [
+    "theory:E10-t78"
+   ],
+   "rationale": "רוב מוליבדן 99 מאורניום מועשר מאוד, מעט יותר ממועשר מעט בלפחות שלושה כורים: en.wikipedia.org/wiki/Technetium-99m"
+  },
+  {
+   "id": "a12",
+   "targets": [
+    "theory:E10-t87"
+   ],
+   "rationale": "טכנציום 99 במצב יסוד, מחצית חיים 211,000 שנה: en.wikipedia.org/wiki/Technetium-99m ; en.wikipedia.org/wiki/Technetium (2.111e5 y)"
+  },
+  {
+   "id": "a13",
+   "targets": [
+    "theory:E10-t95"
+   ],
+   "rationale": "חשבון: 6.54 חלקי 4.95 הם 1.32, והשורש השביעי של 1.32 הוא כ־1.04"
+  },
+  {
+   "id": "a14",
+   "targets": [
+    "theory:E10-t96"
+   ],
+   "rationale": "תצפית על הפוסטר: חמשת המקורות עוסקים בלוקליזציה, כימות בפסולת וייצור; אין מקור לנתוני שוק"
+  },
+  {
+   "id": "a15",
+   "targets": [
+    "theory:E10-t106"
+   ],
+   "rationale": "הבהרת מעמד: תצפיות על מבנה הדוגמה, לא דרישות"
+  },
+  {
+   "id": "a16",
+   "targets": [
+    "theory:E10-t107"
+   ],
+   "rationale": "תצפית על הנושא והכותרות בפוסטר הדוגמה"
+  },
+  {
+   "id": "a17",
+   "targets": [
+    "theory:E10-t108"
+   ],
+   "rationale": "תצפית על פסקת הפתיחה בפוסטר הדוגמה"
+  },
+  {
+   "id": "a18",
+   "targets": [
+    "theory:E10-t109"
+   ],
+   "rationale": "תצפית על הנתונים בפוסטר הדוגמה"
+  },
+  {
+   "id": "a19",
+   "targets": [
+    "theory:E10-t110"
+   ],
+   "rationale": "תצפית על פוסטר הדוגמה"
+  },
+  {
+   "id": "a20",
+   "targets": [
+    "theory:E10-t111"
+   ],
+   "rationale": "תצפית על פוסטר הדוגמה"
+  },
+  {
+   "id": "a21",
+   "targets": [
+    "theory:E10-t113"
+   ],
+   "rationale": "שלוש בדיקות; אי־הדיוקים שנמצאו בפוסטר מובאים בהערות המצוטטות שלמעלה"
+  }
+ ],
+ "authoredBy": [
+  "chat-01M8KZZHVW7X5R0R4Z4VAKETEG"
+ ],
+ "semanticReview": {
+  "status": "done",
+  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
+  "sourceSha256": "0d70654bc9dd0ca4b0e7568871f9e2af19e20f6da739ff2572c7cf1eec91c177",
+  "contentSha256": "11dea765b23029dcc15f2ac9cc285a14762ddc0c03820787bf5ba44b05c80476",
+  "unitMapSha256": "5a7f5f3581d5472d71d2440923d650a446838d3b48ffa406c312138f011afbfb",
+  "figuresSha256": "012965fb81436540d45cce932f2b7a1e020cfd1ea35d80c3e5a6179c9d3d7835",
+  "adminPagesAttested": []
+ },
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "1dd338f5df8fa2adf5759eb51614e485df7329d03a228eeef82719bbb1eb143c",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "כותרת הפוסטר ומבנה הדף",
+     "targets": [
+      "theory:E10-t01",
+      "theory:E10-t03",
+      "theory:E10-t04"
+     ]
+    },
+    {
+     "id": "p01.u2",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "פסקת הפתיחה עם המספר המרכזי",
+     "targets": [
+      "theory:E10-t06",
+      "theory:E10-t07",
+      "theory:E10-t08"
+     ]
+    },
+    {
+     "id": "p01.u3",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "יישומים קליניים עיקריים",
+     "targets": [
+      "theory:E10-t10",
+      "theory:E10-t11",
+      "theory:E10-t12",
+      "theory:E10-t13",
+      "theory:E10-t14"
+     ]
+    },
+    {
+     "id": "p01.u4",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "יתרונות מול חלופות",
+     "targets": [
+      "theory:E10-t15",
+      "theory:E10-t16",
+      "theory:E10-t17",
+      "theory:E10-t18"
+     ]
+    },
+    {
+     "id": "p01.u5",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "משבצת היסוד בטבלה המחזורית",
+     "targets": [
+      "theory:E10-t19",
+      "theory:E10-t20"
+     ]
+    },
+    {
+     "id": "p01.u6",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "תכונות ייחודיות של הרדיואיזוטופ",
+     "targets": [
+      "theory:E10-t21",
+      "theory:E10-t22",
+      "theory:E10-t23",
+      "theory:E10-t24"
+     ]
+    },
+    {
+     "id": "p01.u7",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "ייצור וזמינות בגנרטורים",
+     "targets": [
+      "theory:E10-t26",
+      "theory:E10-t27",
+      "theory:E10-t28"
+     ]
+    },
+    {
+     "id": "p01.u8",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "תרשים דעיכה של מוליבדן 99 וטכנציום 99m",
+     "targets": [
+      "theory:E10-t31",
+      "theory:E10-t32",
+      "theory:E10-t33",
+      "theory:E10-t34",
+      "theory:E10-t35"
+     ]
+    },
+    {
+     "id": "p01.u9",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "קליטת תאים: טקסט, שרטוט ותמונת הדמיה",
+     "targets": [
+      "theory:E10-t37",
+      "theory:E10-t38",
+      "theory:E10-t39",
+      "theory:E10-t40",
+      "theory:E10-t41"
+     ]
+    },
+    {
+     "id": "p01.u10",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חסימת נימים: טקסט, שרטוט ותמונת ריאות",
+     "targets": [
+      "theory:E10-t42",
+      "theory:E10-t43",
+      "theory:E10-t44",
+      "theory:E10-t45"
+     ]
+    },
+    {
+     "id": "p01.u11",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "דיפוזיה פסיבית: טקסט, שרטוט ותמונות מוח",
+     "targets": [
+      "theory:E10-t46",
+      "theory:E10-t47",
+      "theory:E10-t48",
+      "theory:E10-t49"
+     ]
+    },
+    {
+     "id": "p01.u12",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "התהליך הגרעיני: משוואות ושרטוט הגנרטור",
+     "targets": [
+      "theory:E10-t50",
+      "theory:E10-t51",
+      "theory:E10-t52",
+      "theory:E10-t53",
+      "theory:E10-t54",
+      "theory:E10-t55",
+      "theory:E10-t56",
+      "theory:E10-t57",
+      "theory:E10-t58"
+     ]
+    },
+    {
+     "id": "p01.u13",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "ייצור בציקלוטרון: טקסט, שרטוט ותרשים זרימה",
+     "targets": [
+      "theory:E10-t61",
+      "theory:E10-t62",
+      "theory:E10-t63",
+      "theory:E10-t64",
+      "theory:E10-t65",
+      "theory:E10-t66",
+      "theory:E10-t67",
+      "theory:E10-t68",
+      "theory:E10-t69",
+      "theory:E10-t70"
+     ]
+    },
+    {
+     "id": "p01.u14",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "טבלת יתרונות וחסרונות של שיטות הייצור",
+     "targets": [
+      "theory:E10-t72",
+      "theory:E10-t73",
+      "theory:E10-t74",
+      "theory:E10-t75",
+      "theory:E10-t76",
+      "theory:E10-t77"
+     ]
+    },
+    {
+     "id": "p01.u15",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "טיפול בפסולת: שיטות, יישומים ואיור",
+     "targets": [
+      "theory:E10-t79",
+      "theory:E10-t80",
+      "theory:E10-t81",
+      "theory:E10-t82",
+      "theory:E10-t83",
+      "theory:E10-t84",
+      "theory:E10-t85",
+      "theory:E10-t86"
+     ]
+    },
+    {
+     "id": "p01.u16",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "נתוני שוק: טקסט וארבעה תרשימים",
+     "targets": [
+      "theory:E10-t88",
+      "theory:E10-t89",
+      "theory:E10-t90",
+      "theory:E10-t91",
+      "theory:E10-t92",
+      "theory:E10-t93",
+      "theory:E10-t94"
+     ]
+    },
+    {
+     "id": "p01.u17",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "רשימת חמשת המקורות",
+     "targets": [
+      "theory:E10-t97",
+      "theory:E10-t98",
+      "theory:E10-t99",
+      "theory:E10-t100",
+      "theory:E10-t101",
+      "theory:E10-t102",
+      "theory:E10-t103",
+      "theory:E10-t104"
+     ]
+    },
+    {
+     "id": "p01.u18",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מבנה הפוסטר כולו, כמבנה ללמידה",
+     "targets": [
+      "theory:E10-t105",
+      "theory:E10-t112"
+     ]
+    },
+    {
+     "id": "p01.u19",
+     "kind": "title",
+     "disposition": "admin",
+     "label": "שם המציגה ולוגו המוסד",
+     "rationale": "פרטי מציגה ולוגו, בלי תוכן מדעי"
+    }
+   ]
+  }
+ ]
+}

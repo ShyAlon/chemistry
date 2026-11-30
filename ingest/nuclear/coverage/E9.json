@@ -930,10 +930,12 @@
    "units": [
     {
      "id": "p47.u1",
-     "kind": "marker",
-     "disposition": "admin",
-     "label": "שקופית סיום והכותבים",
-     "rationale": "שקופית סיום; הכיתוב \"סוף נושא 7\" שגוי"
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "שקופית סיום והכותבים, הכיתוב: סוף נושא שבע",
+     "targets": [
+      "theory:E9-t212"
+     ]
     }
    ]
   }

@@ -5330,6 +5330,10 @@
     {
      "text": "⁹⁹₄₂Mo",
      "kind": "label"
+    },
+    {
+     "text": "→",
+     "kind": "label"
     }
    ],
    "allowedSymbols": [],
@@ -5350,6 +5354,10 @@
     },
     {
      "text": "⁰₋₁β",
+     "kind": "label"
+    },
+    {
+     "text": "→",
      "kind": "label"
     }
    ],

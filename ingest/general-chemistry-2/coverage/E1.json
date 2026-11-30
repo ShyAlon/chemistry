@@ -13,11 +13,11 @@
  ],
  "semanticReview": {
   "status": "done",
-  "reviewer": "chat-01M895MYCPX5JJ1B175RM4FRQP",
+  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "e4acd959fc561ee6bb0dc70acf409ebfb5c45aa70828c6190fedc4ba6539503d",
-  "contentSha256": "24641b369bed3ce74eae5998f65c36b47c648a0512ede542dd5367d1e0dfdfad",
-  "unitMapSha256": "5fce85de2bdca55bf34d6fbc9d82f1d55cb3e8eac2f07dea62d0d46847d9c013",
-  "figuresSha256": "bfbdb8aba580f6a3d8288fb8027367b21b21e3d7253df3facfc57e2d483a651c",
+  "contentSha256": "ca9d3dd1e6272141dcc590d4e9dbbba8edf255f26fce47eaeb8397e4ab0d42d2",
+  "unitMapSha256": "3386ef39d281b7474b0a433fd271e4b913d1f36193c1ef7667054a005fb4e3d3",
+  "figuresSha256": "bb726ed819cadae7abbcec0e55d5168da27a1de61d1082ed9899957fd70d9bc0",
   "adminPagesAttested": []
  },
  "pages": [
@@ -435,7 +435,8 @@
      "targets": [
       "theory:E1-t12",
       "theory:E1-t13",
-      "theory:E1-t48"
+      "theory:E1-t48",
+      "theory:E1-t63"
      ],
      "rationale": "Added original sentence on constant effective concentration."
     }
@@ -468,7 +469,8 @@
      "label": "vapor pressure as a Kp value",
      "targets": [
       "theory:E1-t16",
-      "theory:E1-t58"
+      "theory:E1-t58",
+      "theory:E1-t60"
      ]
     }
    ]
@@ -543,7 +545,9 @@
      "disposition": "covered",
      "label": "H2O(s) and H2O(l) with H2O(g): Kp = P(H2O)",
      "targets": [
-      "theory:E1-t16"
+      "theory:E1-t16",
+      "theory:E1-t60",
+      "theory:E1-t61"
      ]
     },
     {
@@ -552,7 +556,7 @@
      "disposition": "covered",
      "label": "autoionization of water: Kc = [H3O+][OH-]",
      "targets": [
-      "theory:E1-t17",
+      "theory:E1-t64",
       "theory:E1-t14"
      ]
     }
@@ -569,7 +573,8 @@
      "label": "CuSO4 hydrate loses water vapor: Kp = P(H2O)^2",
      "targets": [
       "theory:E1-t13",
-      "theory:E1-t16"
+      "theory:E1-t16",
+      "theory:E1-t62"
      ]
     },
     {
@@ -590,7 +595,7 @@
      "label": "La(IO3)3 precipitation: Kc = 1/([La3+][IO3-]^3)",
      "targets": [
       "theory:E1-t13",
-      "theory:E1-t17"
+      "theory:E1-t65"
      ]
     },
     {
@@ -601,7 +606,8 @@
      "targets": [
       "theory:E1-t12",
       "theory:E1-t14",
-      "theory:E1-t17"
+      "theory:E1-t66",
+      "theory:E1-t67"
      ]
     }
    ]

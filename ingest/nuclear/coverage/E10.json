@@ -61,91 +61,98 @@
   {
    "id": "a08",
    "targets": [
-    "theory:E10-t57"
+    "theory:E10-t59"
    ],
-   "rationale": "מוליבדן 99 לטכנציום 99m עם β מינוס ואנטי־נייטרינו אלקטרוני: en.wikipedia.org/wiki/Technetium-99m"
+   "rationale": "בדיקת חשבון בלבד על משוואות הפוסטר, ללא טענה מדעית חדשה"
   },
   {
    "id": "a09",
    "targets": [
-    "theory:E10-t68"
+    "theory:E10-t60"
    ],
-   "rationale": "התגובה של מוליבדן 100 עם פרוטון ושני נייטרונים נפלטים; ייצור בציקלוטרונים רפואיים: en.wikipedia.org/wiki/Technetium-99m"
+   "rationale": "מוליבדן 99 לטכנציום 99m עם β מינוס ואנטי־נייטרינו אלקטרוני: en.wikipedia.org/wiki/Technetium-99m"
   },
   {
    "id": "a10",
    "targets": [
-    "theory:E10-t75"
+    "theory:E10-t71"
    ],
-   "rationale": "רוב מוליבדן 99 מאורניום מועשר מאוד, מעט יותר ממועשר מעט בלפחות שלושה כורים: en.wikipedia.org/wiki/Technetium-99m"
+   "rationale": "התגובה של מוליבדן 100 עם פרוטון ושני נייטרונים נפלטים; ייצור בציקלוטרונים רפואיים: en.wikipedia.org/wiki/Technetium-99m"
   },
   {
    "id": "a11",
    "targets": [
-    "theory:E10-t84"
+    "theory:E10-t78"
    ],
-   "rationale": "טכנציום 99 במצב יסוד, מחצית חיים 211,000 שנה: en.wikipedia.org/wiki/Technetium-99m ; en.wikipedia.org/wiki/Technetium (2.111e5 y)"
+   "rationale": "רוב מוליבדן 99 מאורניום מועשר מאוד, מעט יותר ממועשר מעט בלפחות שלושה כורים: en.wikipedia.org/wiki/Technetium-99m"
   },
   {
    "id": "a12",
    "targets": [
-    "theory:E10-t92"
+    "theory:E10-t87"
    ],
-   "rationale": "חשבון: 6.54 חלקי 4.95 הם 1.32, והשורש השביעי של 1.32 הוא כ־1.04"
+   "rationale": "טכנציום 99 במצב יסוד, מחצית חיים 211,000 שנה: en.wikipedia.org/wiki/Technetium-99m ; en.wikipedia.org/wiki/Technetium (2.111e5 y)"
   },
   {
    "id": "a13",
    "targets": [
-    "theory:E10-t93"
+    "theory:E10-t95"
    ],
-   "rationale": "תצפית על הפוסטר: חמשת המקורות עוסקים בלוקליזציה, כימות בפסולת וייצור; אין מקור לנתוני שוק"
+   "rationale": "חשבון: 6.54 חלקי 4.95 הם 1.32, והשורש השביעי של 1.32 הוא כ־1.04"
   },
   {
    "id": "a14",
    "targets": [
-    "theory:E10-t103"
+    "theory:E10-t96"
    ],
-   "rationale": "הבהרת מעמד: תצפיות על מבנה הדוגמה, לא דרישות"
+   "rationale": "תצפית על הפוסטר: חמשת המקורות עוסקים בלוקליזציה, כימות בפסולת וייצור; אין מקור לנתוני שוק"
   },
   {
    "id": "a15",
    "targets": [
-    "theory:E10-t104"
+    "theory:E10-t106"
    ],
-   "rationale": "תצפית על הנושא והכותרות בפוסטר הדוגמה"
+   "rationale": "הבהרת מעמד: תצפיות על מבנה הדוגמה, לא דרישות"
   },
   {
    "id": "a16",
    "targets": [
-    "theory:E10-t105"
+    "theory:E10-t107"
    ],
-   "rationale": "תצפית על פסקת הפתיחה בפוסטר הדוגמה"
+   "rationale": "תצפית על הנושא והכותרות בפוסטר הדוגמה"
   },
   {
    "id": "a17",
    "targets": [
-    "theory:E10-t106"
+    "theory:E10-t108"
    ],
-   "rationale": "תצפית על הנתונים בפוסטר הדוגמה"
+   "rationale": "תצפית על פסקת הפתיחה בפוסטר הדוגמה"
   },
   {
    "id": "a18",
    "targets": [
-    "theory:E10-t107"
+    "theory:E10-t109"
    ],
-   "rationale": "תצפית על פוסטר הדוגמה"
+   "rationale": "תצפית על הנתונים בפוסטר הדוגמה"
   },
   {
    "id": "a19",
    "targets": [
-    "theory:E10-t108"
+    "theory:E10-t110"
    ],
    "rationale": "תצפית על פוסטר הדוגמה"
   },
   {
    "id": "a20",
    "targets": [
-    "theory:E10-t110"
+    "theory:E10-t111"
+   ],
+   "rationale": "תצפית על פוסטר הדוגמה"
+  },
+  {
+   "id": "a21",
+   "targets": [
+    "theory:E10-t113"
    ],
    "rationale": "שלוש בדיקות; אי־הדיוקים שנמצאו בפוסטר מובאים בהערות המצוטטות שלמעלה"
   }
@@ -303,7 +310,9 @@
       "theory:E10-t53",
       "theory:E10-t54",
       "theory:E10-t55",
-      "theory:E10-t56"
+      "theory:E10-t56",
+      "theory:E10-t57",
+      "theory:E10-t58"
      ]
     },
     {
@@ -312,16 +321,16 @@
      "disposition": "covered",
      "label": "ייצור בציקלוטרון: טקסט, שרטוט ותרשים זרימה",
      "targets": [
-      "theory:E10-t58",
-      "theory:E10-t59",
-      "theory:E10-t60",
       "theory:E10-t61",
       "theory:E10-t62",
       "theory:E10-t63",
       "theory:E10-t64",
       "theory:E10-t65",
       "theory:E10-t66",
-      "theory:E10-t67"
+      "theory:E10-t67",
+      "theory:E10-t68",
+      "theory:E10-t69",
+      "theory:E10-t70"
      ]
     },
     {
@@ -330,12 +339,12 @@
      "disposition": "covered",
      "label": "טבלת יתרונות וחסרונות של שיטות הייצור",
      "targets": [
-      "theory:E10-t69",
-      "theory:E10-t70",
-      "theory:E10-t71",
       "theory:E10-t72",
       "theory:E10-t73",
-      "theory:E10-t74"
+      "theory:E10-t74",
+      "theory:E10-t75",
+      "theory:E10-t76",
+      "theory:E10-t77"
      ]
     },
     {
@@ -344,14 +353,14 @@
      "disposition": "covered",
      "label": "טיפול בפסולת: שיטות, יישומים ואיור",
      "targets": [
-      "theory:E10-t76",
-      "theory:E10-t77",
-      "theory:E10-t78",
       "theory:E10-t79",
       "theory:E10-t80",
       "theory:E10-t81",
       "theory:E10-t82",
-      "theory:E10-t83"
+      "theory:E10-t83",
+      "theory:E10-t84",
+      "theory:E10-t85",
+      "theory:E10-t86"
      ]
     },
     {
@@ -360,13 +369,13 @@
      "disposition": "covered",
      "label": "נתוני שוק: טקסט וארבעה תרשימים",
      "targets": [
-      "theory:E10-t85",
-      "theory:E10-t86",
-      "theory:E10-t87",
       "theory:E10-t88",
       "theory:E10-t89",
       "theory:E10-t90",
-      "theory:E10-t91"
+      "theory:E10-t91",
+      "theory:E10-t92",
+      "theory:E10-t93",
+      "theory:E10-t94"
      ]
     },
     {
@@ -375,14 +384,14 @@
      "disposition": "covered",
      "label": "רשימת חמשת המקורות",
      "targets": [
-      "theory:E10-t94",
-      "theory:E10-t95",
-      "theory:E10-t96",
       "theory:E10-t97",
       "theory:E10-t98",
       "theory:E10-t99",
       "theory:E10-t100",
-      "theory:E10-t101"
+      "theory:E10-t101",
+      "theory:E10-t102",
+      "theory:E10-t103",
+      "theory:E10-t104"
      ]
     },
     {
@@ -391,8 +400,8 @@
      "disposition": "covered",
      "label": "מבנה הפוסטר כולו, כמבנה ללמידה",
      "targets": [
-      "theory:E10-t102",
-      "theory:E10-t109"
+      "theory:E10-t105",
+      "theory:E10-t112"
      ]
     },
     {

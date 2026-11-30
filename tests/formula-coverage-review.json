@@ -5313,6 +5313,48 @@
    ],
    "allowedSymbols": [],
    "note": "Nuclear E7 source-coverage repair: legacy capture-reaction display split into two lines (reviewer finding t04); same two reactions, no quantities."
+  },
+  "nuclear/E10/theory/54": {
+   "expression": "⁹⁸₄₂Mo + ¹₀n → ⁹⁹₄₂Mo",
+   "contextDigest": "c4443476e6c7d9e92ad9f0977bfa9f56b31bc3c00a9096be49e8e41bdfc850fa",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "⁹⁸₄₂Mo",
+     "kind": "label"
+    },
+    {
+     "text": "¹₀n",
+     "kind": "label"
+    },
+    {
+     "text": "⁹⁹₄₂Mo",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Nuclear equation as printed on the E10 poster; A and Z are notation, no algebraic quantity."
+  },
+  "nuclear/E10/theory/56": {
+   "expression": "⁹⁹₄₂Mo → ⁹⁹₄₃Tc + ⁰₋₁β",
+   "contextDigest": "c4443476e6c7d9e92ad9f0977bfa9f56b31bc3c00a9096be49e8e41bdfc850fa",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "⁹⁹₄₂Mo",
+     "kind": "label"
+    },
+    {
+     "text": "⁹⁹₄₃Tc",
+     "kind": "label"
+    },
+    {
+     "text": "⁰₋₁β",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Nuclear equation as printed on the E10 poster; A and Z are notation, no algebraic quantity."
   }
  },
  "legacyUnreviewed": {

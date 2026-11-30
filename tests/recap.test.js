@@ -16,7 +16,7 @@ const q=(t,n)=>find(t).content.quiz.find(q=>q.id===n);
 
 test('recap edition integrates all ten topics plus affinity and mixed review, with full answers',()=>{
  assert.deepEqual(added.map(t=>t.id),['P11','P12']);
- assert.equal(course.topics.length,13);assert.equal(course.topics.flatMap(t=>t.content.quiz).length,94);
+ assert.equal(course.topics.length,14);assert.equal(course.topics.flatMap(t=>t.content.quiz).length,114);
  assert.equal(course.topics.flatMap(t=>t.content.worked.filter(w=>w.recap)).length,23);
  for(const t of course.topics.slice(0,10)){
   assert.ok(t.source.includes('Recap lesson 1'));assert.ok(t.source.includes('שיעור הכנה לבוחן'));

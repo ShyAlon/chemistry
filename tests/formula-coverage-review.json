@@ -5559,6 +5559,32 @@
    ],
    "allowedSymbols": [],
    "note": "Nuclear equation as printed on the E10 poster; A and Z are notation, no algebraic quantity."
+  },
+  "84102/P14/מטען פורמלי": {
+   "expression": "מטען פורמלי = אלקטרוני ערכיות של האטום החופשי − אלקטרונים בזוגות לא קושרים − מספר הקשרים",
+   "contextDigest": "e706f6ea9fe9ccfa66a158ae0169673c48cbb4dbbfc22fe9a00087e5506f4e3f",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "מטען פורמלי = אלקטרוני ערכיות של האטום החופשי − אלקטרונים בזוגות לא קושרים − מספר הקשרים",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
+  },
+  "84102/P14/מומנט דיפול": {
+   "expression": "מומנט דיפול = מטען חלקי × אורך הקשר",
+   "contextDigest": "d814472d1f5a124830446445eebcd7c9c0a17129b4d04c5f0ba5e0da78128282",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "מומנט דיפול = מטען חלקי × אורך הקשר",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   }
  },
  "legacyUnreviewed": {

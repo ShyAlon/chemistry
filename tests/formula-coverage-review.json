@@ -5600,8 +5600,6 @@
   "84101/G16/theory/30": "5465aaf281ac1d716a581b22ed72f99bcbee37bee47a0d0ff24d5acb6dd956f0",
   "84101/G16/theory/32": "d3566da9cee0b935a2e857c4f68a46fd08ea2c62b9687626d993b748b3556398",
   "84101/G16/theory/36": "68f90e74fef9c481fbdde07e8c43f3e8e12a24e4cc83ada73a18d77172908177",
-  "nuclear/E4/theory/16": "2e8c1c64ef5cd6956acbb2be56146c236bfcaf0c0d06f16eaf8bf6fc725f5cbf",
-  "nuclear/E4/theory/18": "e8f58699a05fa1dc8fda939a28cbe40f375afeea13a1f9a2f364ac0a802d4b45",
   "nuclear/E5/theory/7": "917fc418b93fa224b4e9eed81079bd07077e485ad7db5255c436abcb2c2a4b00",
   "nuclear/E5/theory/8": "48650d54857393c1480c370beff81f8a964eda6006486e70c101790ae82d1c96",
   "84102/P1/נפח": "467e18ecabce505bb71ef6243b6d23685f29d9a38b0713ed8464e29be2488da9",
@@ -6415,6 +6413,14 @@
   "nuclear/E3/theory/30": {
    "origin": "nuclear/E3/theory/11",
    "hash": "4d11b0eea4d78d3b9b81cf7ca935394bdcb6bf0c01433d9479ee9d588aa7320e"
+  },
+  "nuclear/E4/theory/79": {
+   "origin": "nuclear/E4/theory/16",
+   "hash": "2e8c1c64ef5cd6956acbb2be56146c236bfcaf0c0d06f16eaf8bf6fc725f5cbf"
+  },
+  "nuclear/E4/theory/80": {
+   "origin": "nuclear/E4/theory/18",
+   "hash": "e8f58699a05fa1dc8fda939a28cbe40f375afeea13a1f9a2f364ac0a802d4b45"
   }
  }
 }

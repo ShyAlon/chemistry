@@ -27,6 +27,8 @@ test('final preparation is append-only on exact reviewed main; every other byte 
  {const n=original.courses.find(c=>c.id==='nuclear'),i=n.topics.findIndex(t=>t.id==='E6');n.topics[i]=JSON.parse(readFileSync(new URL('./fixtures/nuclear-E6-before-repair.json',import.meta.url)))}
  // Nuclear E7 was intentionally repaired (source coverage, stable ids, arithmetic and unit corrections); same fixture pattern as E5/E6.
  {const n=original.courses.find(c=>c.id==='nuclear'),i=n.topics.findIndex(t=>t.id==='E7');n.topics[i]=JSON.parse(readFileSync(new URL('./fixtures/nuclear-E7-before-repair.json',import.meta.url)))}
+ // Nuclear E4 was intentionally repaired (source coverage, stable ids, corrections with citations); same fixture pattern as E7.
+{const n=original.courses.find(c=>c.id==='nuclear'),i=n.topics.findIndex(t=>t.id==='E4');n.topics[i]=JSON.parse(readFileSync(new URL('./fixtures/nuclear-E4-before-repair.json',import.meta.url)))}
 // Nuclear E3 was intentionally repaired (source coverage, stable ids, unsupported-claim and internal-code removals); same fixture pattern as E5-E7.
 {const n=original.courses.find(c=>c.id==='nuclear'),i=n.topics.findIndex(t=>t.id==='E3');n.topics[i]=JSON.parse(readFileSync(new URL('./fixtures/nuclear-E3-before-repair.json',import.meta.url)))}
 // Nuclear E2 was intentionally repaired (source coverage, stable ids, unsupported-claim and internal-code removals); same fixture pattern as E5-E7.

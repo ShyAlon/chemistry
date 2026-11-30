@@ -856,7 +856,7 @@ function genCH1(rand){
  const nNaCl=Math.min(nHCl,needHCl);                  // stage III
  const nNa2CO3used=nNaCl/2;
  const nH2=nNa/2,nCO2out=nNa2CO3used;
- const T=pick(rand,[300,310]),P=pick(rand,[0.5,0.8,1.0]);
+ const T=pick(rand,[300,400]),P=pick(rand,[0.5,1.0,2.0]);
  const Vgas=(nH2+nCO2out)*R_SHEET*T/P;
  const Vsol=pick(rand,[500,1000,1500]);               // mL
  const M=nNaCl/(Vsol/1000);
@@ -905,12 +905,16 @@ function genCH1(rand){
 // precipitate (type of the midterm Fe(OH)2 / KMnO4 question).
 function genCH2(rand){
  const ox=pick(rand,[
-  {name:'KMnO₄',ion:'MnO₄⁻',ratio:5,eq:'MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O'},
-  {name:'K₂Cr₂O₇',ion:'Cr₂O₇²⁻',ratio:6,eq:'Cr₂O₇²⁻ + 6Fe²⁺ + 14H⁺ → 2Cr³⁺ + 6Fe³⁺ + 7H₂O'},
+  {name:'KMnO₄',ion:'MnO₄⁻',ratio:5,hplus:8,
+   end:'נקודת הסיום היא הרגע שבו כל ה-Fe²⁺ נצרך והטיפה הבאה של KMnO₄ צובעת את התמיסה בוורוד חלש שאינו נעלם: הפרמנגנט הוא גם מחמצן וגם האינדיקטור של עצמו (סגול בעודף, כמעט חסר צבע כ-Mn²⁺).',
+   eq:'MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O'},
+  {name:'K₂Cr₂O₇',ion:'Cr₂O₇²⁻',ratio:6,hplus:14,
+   end:'הדיכרומט אינו מצביע בעצמו על הסיום, כי הכתום שלו מוסתר על ידי הירוק של Cr³⁺. לכן מוסיפים אינדיקטור חיזור (למשל דיפנילאמין סולפונט), שמשנה צבע בטיפה הראשונה של דיכרומט עודף, ועוצרים בנקודה זו.',
+   eq:'Cr₂O₇²⁻ + 6Fe²⁺ + 14H⁺ → 2Cr³⁺ + 6Fe³⁺ + 7H₂O'},
  ]);
- const Cx=pick(rand,[0.02,0.025,0.04,0.05]);
+ const Cx=pick(rand,[0.02,0.04,0.05]);
  const Vs=pick(rand,[25,50]);
- const Vt=pick(rand,[10,12.5,15,18.4,20,24]);
+ const Vt=pick(rand,[10,15,20,25]);
  const nFe=ox.ratio*Cx*Vt/1000;
  const mgFe100=nFe*56*1000*(100/Vs);
  const mgFeOH2=nFe*90*1000*(100/Vs);
@@ -926,13 +930,13 @@ function genCH2(rand){
      `n(${ox.ion}) = ${Cx}·${fmtHe(Vt/1000)} = ${fmtHe(Cx*Vt/1000)} mol.`,
      `יחס התגובה 1:${ox.ratio}, ולכן n(Fe²⁺) = ${ox.ratio}·${fmtHe(Cx*Vt/1000)} = ${fmtHe(nFe)} mol.`]},
    {label:'ב',kind:'numeric',unit:'mg',
-    question:'מהי כמות הברזל במיליגרמים ב-100 mL מים?',
+    question:'מהי כמות הברזל במיליגרמים ב-100 mL מים (חשבו מהדגימה והגדילו ליחס)?',
     answer:mgFe100,
     solution:[
      `m(Fe) בדגימה = ${fmtHe(nFe)}·56 = ${fmtHe(nFe*56,4)} g = ${fmtHe(nFe*56000)} mg ב-${Vs} mL.`,
      `ב-100 mL: ${fmtHe(nFe*56000)}·100/${Vs} = ${fmtHe(mgFe100)} mg.`]},
    {label:'ג',kind:'numeric',unit:'mg',
-    question:'מה מסת המשקע Fe(OH)₂ שהתקבל מדגימה של 100 mL מים?',
+    question:'מה מסת המשקע Fe(OH)₂ שהיה מתקבל מ-100 mL מים (חשבו מהדגימה והגדילו ליחס)?',
     answer:mgFeOH2,
     solution:[
      `כל Fe²⁺ נותן Fe(OH)₂ ביחס 1:1, ולכן n(Fe(OH)₂) = ${fmtHe(nFe)} mol בדגימה.`,
@@ -943,7 +947,7 @@ function genCH2(rand){
     solution:[`M = n/V = ${fmtHe(nFe)}/${fmtHe(Vs/1000)} = ${fmtHe(conc)} mol/L.`]},
    {label:'ה',kind:'concept',
     question:'מדוע הטיטרציה מתבצעת בתמיסה חומצית, ומה מציין את נקודת הסיום?',
-    modelAnswer:`בתגובת החיזור של ${ox.ion} משתתפים יוני H⁺ (${ox.ratio===5?'8':'14'} לכל יון מחמצן), ולכן בלי חומצה התגובה אינה מאוזנת ואינה מתקדמת עד הסוף. נקודת הסיום היא הרגע שבו כל ה-Fe²⁺ נצרך והטיפה הבאה של ${ox.name} משאירה צבע שאינו נעלם, כי העודף של המחמצן עצמו צבוע.`},
+    modelAnswer:`בתגובת החיזור של ${ox.ion} משתתפים יוני H⁺ (${ox.hplus} לכל יון מחמצן), ולכן בלי חומצה התגובה אינה מאוזנת ואינה מתקדמת עד הסוף. ${ox.end}`},
   ]};
 }
 
@@ -992,7 +996,7 @@ function genCH3(rand){
    {label:'א',kind:'numeric',unit:'',
     question:'כמה אלקטרונים מועברים בסך הכל מהמחזר למחמצן במשוואה המאוזנת?',
     answer:rx.e*redC,
-    solution:[`כל יחידה של ${rx.red} מוסרת ${rx.e} אלקטרונים. במשוואה המאוזנת יש ${redC} יחידות, ולכן ${rx.e}·${redC} = ${rx.e*redC} אלקטרונים. כמות זו חייבת להיות שווה למה שהמחמצן מקבל.`]},
+    solution:[`כל יחידה של ${rx.red} מוסרת ${rx.e===1?'אלקטרון אחד':rx.e+' אלקטרונים'}. במשוואה המאוזנת יש ${redC} יחידות, ולכן ${rx.e}·${redC} = ${rx.e*redC} אלקטרונים. כמות זו חייבת להיות שווה למה שהמחמצן מקבל.`]},
    {label:'ב',kind:'numeric',unit:'',
     question:`מהו המקדם של ${rx.key} במשוואה המאוזנת (במקדמים השלמים הקטנים ביותר)?`,
     answer:keyC,
@@ -1013,8 +1017,7 @@ function genCH4(rand){
  const pair=pick(rand,[
   {a:{n:'O₂',M:32},b:{n:'H₂',M:2}},
   {a:{n:'CH₄',M:16},b:{n:'He',M:4}},
-  {a:{n:'N₂',M:28},b:{n:'He',M:4}},
-  {a:{n:'N₂',M:28},b:{n:'H₂',M:2}},
+  {a:{n:'SO₂',M:64},b:{n:'He',M:4}},
  ]);
  const VA=pick(rand,[10,20,40]),VB=pick(rand,[10,20,40]);
  const PA=pick(rand,[2,4,6]),PB=pick(rand,[1,3,5]);

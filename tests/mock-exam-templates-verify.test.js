@@ -418,3 +418,22 @@ test('CH4: vessel mixing then effusion of the mixture',()=>{
   close(p['ד'].answer,1.5*R_J*m.T,1e-12,'CH4 Ek');
  }
 });
+
+test('CH2/CH4 review fixes: endpoint text per oxidant, clean effusion ratios, singular electron',()=>{
+ let sawCr=false,sawMn=false;
+ for(let s=0;s<200;s++){
+  const v=byId('CH2').generate(rng('fix2:'+s)),m=v.__meta,c=parts(v)['ה'].modelAnswer;
+  if(m.ratio===6){sawCr=true;assert.ok(c.includes('אינדיקטור')&&!c.includes('הפרמנגנט'));}
+  else{sawMn=true;assert.ok(c.includes('הפרמנגנט')&&!c.includes('דיפנילאמין'));}
+  assert.ok([10,15,20,25].includes(m.Vt));
+ }
+ assert.ok(sawCr&&sawMn);
+ for(let s=0;s<200;s++){
+  const m=byId('CH4').generate(rng('fix4:'+s)).__meta,q=Math.sqrt(m.Ma/m.Mb);
+  assert.equal(q,Math.round(q),'CH4 mass ratio has an integer square root (hand-friendly)');
+ }
+ for(let s=0;s<100;s++){
+  const v=byId('CH3').generate(rng('fix3:'+s)),m=v.__meta;
+  if(m.e===1)assert.ok(parts(v)['א'].solution[0].includes('אלקטרון אחד'));
+ }
+});

@@ -49,7 +49,20 @@
   "chat-01M8KZZHVW7X5R0R4Z4VAKETEG"
  ],
  "semanticReview": {
-  "status": "pending"
+  "status": "done",
+  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
+  "sourceSha256": "dce4016a7248fe97e5295021c1d5d4de36049092d26990efe2b2054d0c4a65af",
+  "contentSha256": "7d23e298aed758239cd4552d2b8e6b777829178b5bc5368e0c77c1b18fcdadcc",
+  "unitMapSha256": "00f59e1fe02327a63a39cfaf94b27352b554f65c931203a80fc58b7af794b501",
+  "figuresSha256": "012965fb81436540d45cce932f2b7a1e020cfd1ea35d80c3e5a6179c9d3d7835",
+  "adminPagesAttested": [
+   1,
+   2,
+   3,
+   15,
+   30,
+   39
+  ]
  },
  "pages": [
   {

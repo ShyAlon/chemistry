@@ -5,7 +5,7 @@ import {createState,start,pause,reset,skip,tick,remaining,setSettings,parseStore
 const T0=new Date('2026-11-30T10:00:00').getTime(),MIN=60000;
 
 test('defaults are 25/5, long 15 after 4, sound off',()=>{
- assert.deepEqual(DEFAULT_SETTINGS,{focus:25,rest:5,long:15,every:4,sound:false});
+ assert.deepEqual(DEFAULT_SETTINGS,{focus:25,rest:5,long:15,every:4,sound:false,soundKind:'bell',volume:60});
  const s=createState(T0);
  assert.equal(s.mode,'focus');assert.equal(s.running,false);assert.equal(remaining(s,T0),25*MIN);
 });
@@ -65,8 +65,12 @@ test('today count rolls over at midnight',()=>{
 });
 
 test('settings are clamped; unknown values fall back to defaults',()=>{
- assert.deepEqual(sanitizeSettings({focus:0,rest:'x',long:999,every:1,sound:'yes'}),{focus:1,rest:5,long:90,every:2,sound:false});
- assert.deepEqual(sanitizeSettings({focus:50,rest:10,long:20,every:3,sound:true}),{focus:50,rest:10,long:20,every:3,sound:true});
+ assert.deepEqual(sanitizeSettings({focus:0,rest:'x',long:999,every:1,sound:'yes'}),{focus:1,rest:5,long:90,every:2,sound:false,soundKind:'bell',volume:60});
+ assert.deepEqual(sanitizeSettings({focus:50,rest:10,long:20,every:3,sound:true}),{focus:50,rest:10,long:20,every:3,sound:true,soundKind:'bell',volume:60});
+ assert.deepEqual(sanitizeSettings({soundKind:'tap',volume:250}).volume,100);
+ assert.equal(sanitizeSettings({soundKind:'tap',volume:-5}).volume,0);
+ assert.equal(sanitizeSettings({soundKind:'laser'}).soundKind,'bell');
+ assert.equal(sanitizeSettings({volume:'x'}).volume,60);
 });
 
 test('changing lengths re-arms an idle phase but never touches a running one',()=>{
@@ -89,4 +93,16 @@ test('storage round trip restores a running timer by its end time, and rejects g
 
 test('clock format',()=>{
  assert.equal(formatClock(25*MIN),'25:00');assert.equal(formatClock(61000),'01:01');assert.equal(formatClock(999),'00:01');assert.equal(formatClock(0),'00:00');
+});
+
+import {cueNotes,gainFor} from '../src/pomodoro/sound.js';
+test('break cue rises, focus cue falls, for every sound',()=>{
+ for(const k of ['bell','tap','tone','unknown']){
+  const up=cueNotes(k,'break'),down=cueNotes(k,'focus');
+  assert.ok(up[1][0]>up[0][0]&&down[1][0]<down[0][0]);
+  assert.ok(up[0][1]<up[1][1]);
+ }
+});
+test('volume maps to a gentle, even, capped gain and 0 is silent',()=>{
+ assert.equal(gainFor(0),0);assert.ok(gainFor(100)<=0.35+1e-9);assert.ok(gainFor(50)<gainFor(100));assert.equal(gainFor('x'),0);
 });

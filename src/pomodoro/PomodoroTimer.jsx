@@ -1,27 +1,13 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {bidiElement} from '../bidi-react.js';
-import {STORAGE_KEY,LIMITS,DEFAULT_SETTINGS,createState,start,pause,reset,skip,tick,remaining,setSettings,parseStored,serialize,formatClock} from './logic.js';
+import {STORAGE_KEY,LIMITS,DEFAULT_SETTINGS,SOUND_KINDS,createState,start,pause,reset,skip,tick,remaining,setSettings,parseStored,serialize,formatClock} from './logic.js';
+import {playCue} from './sound.js';
 import './pomodoro.css';
 
+const SOUND_LABELS={bell:'פעמון',tap:'נקישה',tone:'צליל רך'};
 const LABELS={focus:'ריכוז',rest:'הפסקה',long:'הפסקה ארוכה'};
 const load=()=>{try{const raw=localStorage.getItem(STORAGE_KEY);return raw?parseStored(raw,Date.now()):createState(Date.now())}catch{return createState(Date.now())}};
 const save=s=>{try{localStorage.setItem(STORAGE_KEY,serialize(s))}catch{}};
-
-// Two soft beeps. Only runs after the user switched the chime on (that tap is the
-// gesture browsers require), so nothing ever plays by surprise.
-function chime(){
- try{
-  const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
-  const ctx=new Ctx();
-  [0,0.32].forEach(at=>{
-   const o=ctx.createOscillator(),g=ctx.createGain();
-   o.type='sine';o.frequency.value=880;o.connect(g);g.connect(ctx.destination);
-   const t=ctx.currentTime+at;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.2,t+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t+0.25);
-   o.start(t);o.stop(t+0.28);
-  });
-  setTimeout(()=>ctx.close().catch(()=>{}),900);
- }catch{}
-}
 
 function NumberField({id,label,value,range,onCommit}){
  const [draft,setDraft]=useState(String(value));
@@ -47,7 +33,7 @@ export function PomodoroTimer(){
   if(event){
    commit(state);
    setNotice(event==='focus-done'?`סבב ריכוז הסתיים. הגיע זמן ל${LABELS[state.mode]}.`:'ההפסקה הסתיימה. מוכנים לסבב ריכוז הבא?');
-   if(state.settings.sound)chime();
+   if(state.settings.sound)playCue(state.settings.soundKind,event==='focus-done'?'break':'focus',state.settings.volume);
   }
  };
  useEffect(()=>{
@@ -82,8 +68,14 @@ export function PomodoroTimer(){
     <NumberField id="pomo-rest" label="הפסקה (דקות)" value={s.settings.rest} range={LIMITS.rest} onCommit={setting('rest')}/>
     <NumberField id="pomo-long" label="הפסקה ארוכה (דקות)" value={s.settings.long} range={LIMITS.long} onCommit={setting('long')}/>
     <NumberField id="pomo-every" label="הפסקה ארוכה אחרי כמה סבבים" value={s.settings.every} range={LIMITS.every} onCommit={setting('every')}/>
-    <label className="pomo-check"><input type="checkbox" checked={s.settings.sound} onChange={e=>{const on=e.target.checked;run((cur,t)=>setSettings(cur,{...cur.settings,sound:on},t));if(on)chime()}}/> צליל בסיום סבב</label>
-    <button className="quiet" onClick={()=>run((cur,t)=>setSettings(cur,{...DEFAULT_SETTINGS,sound:cur.settings.sound},t))}>החזרה לברירת מחדל (25/5)</button>
+    <label className="pomo-check"><input type="checkbox" checked={s.settings.sound} onChange={e=>{const on=e.target.checked;run((cur,t)=>setSettings(cur,{...cur.settings,sound:on},t));if(on)playCue(s.settings.soundKind,'break',s.settings.volume)}}/> צליל בסיום סבב</label>
+    {s.settings.sound&&<>
+     <label className="pomo-field" htmlFor="pomo-kind"><span>סוג הצליל</span><select id="pomo-kind" value={s.settings.soundKind} onChange={e=>{const k=e.target.value;run((cur,t)=>setSettings(cur,{...cur.settings,soundKind:k},t));playCue(k,'break',s.settings.volume)}}>{SOUND_KINDS.map(k=><option key={k} value={k}>{SOUND_LABELS[k]}</option>)}</select></label>
+     <label className="pomo-field" htmlFor="pomo-vol"><span>עוצמה</span><input id="pomo-vol" type="range" min="0" max="100" step="5" value={s.settings.volume} onChange={e=>{const v=Number(e.target.value);run((cur,t)=>setSettings(cur,{...cur.settings,volume:v},t))}}/></label>
+     <button className="secondary" onClick={()=>{playCue(s.settings.soundKind,'break',s.settings.volume);setTimeout(()=>playCue(s.settings.soundKind,'focus',s.settings.volume),900)}}>השמעה לדוגמה</button>
+     <p className="pomo-note">לדוגמה: צליל עולה מסמן הפסקה, צליל יורד מסמן חזרה לריכוז.</p>
+    </>}
+    <button className="quiet" onClick={()=>run((cur,t)=>setSettings(cur,{...DEFAULT_SETTINGS,sound:cur.settings.sound,soundKind:cur.settings.soundKind,volume:cur.settings.volume},t))}>החזרה לברירת מחדל (25/5)</button>
     <p className="pomo-note">הטיימר נשמר בדפדפן הזה בלבד. אין חשבון, שרת או איסוף נתונים. מכשיר נעול עלול לעכב את הצליל, אבל זמן הסיום נשאר מדויק.</p>
    </details>
   </section>}

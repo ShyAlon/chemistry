@@ -7,7 +7,7 @@
 .pomo[data-mode=rest] .pomo-chip,.pomo[data-mode=long] .pomo-chip{border-color:#4b7a62}
 .pomo-chip bdi{font-family:monospace;font-size:18px;letter-spacing:.5px}
 @keyframes pomo-pulse{50%{opacity:.35}}
-.pomo-panel{width:330px;max-width:calc(100vw - 44px);padding:20px;background:#101c2c;box-shadow:0 22px 70px #000a;border-color:#426071;direction:rtl;text-align:right}
+.pomo-panel{width:330px;max-width:calc(100vw - 44px);padding:20px;background:#101c2c;box-shadow:0 22px 70px #000a;border-color:#426071;direction:rtl;max-height:calc(100dvh - 120px);overflow-y:auto;color-scheme:dark;scrollbar-width:thin;overscroll-behavior:contain;text-align:right}
 .pomo-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:19px}
 .pomo-count{font-size:16px;color:#a9bbcd}
 .pomo-clock{font-family:monospace;font-size:64px;line-height:1.2;text-align:center;color:#eaf8fb;margin:10px 0 14px}
@@ -26,3 +26,6 @@
 @media(max-width:800px){.pomo{inset-inline-start:14px;bottom:16px}.pomo-clock{font-size:56px}}
 @media(prefers-reduced-motion:reduce){.pomo[data-running=true] .pomo-chip i{animation:none!important}}
 @media print{.pomo{display:none}}
+
+.pomo-field select{padding:8px 10px;font-size:16px;min-height:44px}
+.pomo-field input[type=range]{width:55%;min-height:44px;padding:0}

@@ -2,7 +2,8 @@
 // timestamp, so a locked phone, a throttled background tab or a reload never loses
 // time. Nothing here touches the network or an account.
 export const STORAGE_KEY='spectra-pomodoro-v1';
-export const DEFAULT_SETTINGS={focus:25,rest:5,long:15,every:4,sound:false};
+export const DEFAULT_SETTINGS={focus:25,rest:5,long:15,every:4,sound:false,soundKind:'bell',volume:60};
+export const SOUND_KINDS=['bell','tap','tone'];
 export const LIMITS={focus:[1,180],rest:[1,60],long:[1,90],every:[2,10]};
 const MIN=60000;
 
@@ -17,6 +18,8 @@ export function sanitizeSettings(s={}){
   long:clampInt(s.long,LIMITS.long,DEFAULT_SETTINGS.long),
   every:clampInt(s.every,LIMITS.every,DEFAULT_SETTINGS.every),
   sound:s.sound===true,
+  soundKind:SOUND_KINDS.includes(s.soundKind)?s.soundKind:DEFAULT_SETTINGS.soundKind,
+  volume:clampInt(s.volume,[0,100],DEFAULT_SETTINGS.volume),
  };
 }
 export const dayKey=(now)=>{const d=new Date(now);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};

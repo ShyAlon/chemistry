@@ -8,7 +8,7 @@ export const fromMin=n=>pad(Math.floor(n/60))+':'+pad(n%60);
 const addDays=(date,n)=>{const [y,m,d]=date.split('-').map(Number);const t=new Date(Date.UTC(y,m-1,d+n));return `${t.getUTCFullYear()}-${pad(t.getUTCMonth()+1)}-${pad(t.getUTCDate())}`};
 const weekday=date=>{const [y,m,d]=date.split('-').map(Number);return new Date(Date.UTC(y,m-1,d)).getUTCDay()};
 export function validSettings(s){
- return Array.isArray(s.days)&&s.days.every(d=>Number.isInteger(d)&&d>=0&&d<=6)&&toMin(s.start)<toMin(s.end)&&Number.isInteger(s.blockMinutes)&&s.blockMinutes>=15&&s.blockMinutes<=240&&Number.isInteger(s.maxPerDay)&&s.maxPerDay>=1&&s.maxPerDay<=6&&Number.isInteger(s.lead)&&s.lead>=1&&s.lead<=60;
+ return Array.isArray(s.days)&&s.days.length>0&&s.days.every(d=>Number.isInteger(d)&&d>=0&&d<=6)&&toMin(s.start)<toMin(s.end)&&Number.isInteger(s.blockMinutes)&&s.blockMinutes>=15&&s.blockMinutes<=240&&Number.isInteger(s.maxPerDay)&&s.maxPerDay>=1&&s.maxPerDay<=6&&Number.isInteger(s.lead)&&s.lead>=1&&s.lead<=60;
 }
 // Free blocks on one date: slots of blockMinutes inside [start,end] that do not overlap any busy interval.
 export function freeSlots(date,settings,busy){

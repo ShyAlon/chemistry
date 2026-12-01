@@ -44,7 +44,7 @@ try{
  const setVal=(sel,v)=>js(`(()=>{const el=document.querySelector(${JSON.stringify(sel)});const proto=el.tagName==='SELECT'?HTMLSelectElement.prototype:HTMLInputElement.prototype;Object.getOwnPropertyDescriptor(proto,'value').set.call(el,${JSON.stringify(v)});el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}))})()`);
  const iso=n=>js(`(()=>{const d=new Date();d.setDate(d.getDate()+${n});const p=x=>String(x).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())})()`);
  for(const width of [320,390,1280]){
-  await call('Emulation.setDeviceMetricsOverride',{width,height:1500,deviceScaleFactor:1,mobile:false});
+  await call('Emulation.setDeviceMetricsOverride',{width,height:2800,deviceScaleFactor:1,mobile:false});
   await call('Page.navigate',{url:origin+'/chemistry/index.html#/'});await ready('.course-picker');
   await js(`localStorage.removeItem(${JSON.stringify(KEY)})`);
   assert.equal(await js(`document.querySelector('.planner-entry a').getAttribute('href')`),'#planner','entry link on the course picker');
@@ -63,6 +63,15 @@ try{
   const stored=JSON.parse(await js(`localStorage.getItem(${JSON.stringify(KEY)})`));assert.equal(stored.events.length,2);assert.equal(stored.uid,'stub-learner');
   assert.ok(await js(`document.documentElement.scrollWidth<=innerWidth+1`),'no horizontal overflow at '+width);
   for(const sel of ['.planner-form input','.planner-form select','.planner-form button','.planner-remove']){const small=await js(`[...document.querySelectorAll(${JSON.stringify(sel)})].filter(e=>e.getBoundingClientRect().height<44).length`);assert.equal(small,0,sel+' tap size at '+width)}
+  await js(`document.querySelector('.planner-plan .primary').click()`);await wait(150);
+  const nb=await js(`document.querySelectorAll('.planner-blocks .planner-item').length`);assert.ok(nb>=3,'plan proposes blocks: '+nb);
+  assert.ok(await js(`!!document.querySelector('.planner-download')`),'ics download button');
+  for(const sel of ['.planner-day','.planner-settings input','.planner-settings select','.planner-download','.planner-plan .primary']){const small=await js(`[...document.querySelectorAll(${JSON.stringify(sel)})].filter(e=>e.getBoundingClientRect().height<44).length`);assert.equal(small,0,sel+' tap size at '+width)}
+  assert.ok(await js(`document.documentElement.scrollWidth<=innerWidth+1`),'no overflow with plan at '+width);
+  await js(`document.querySelectorAll('.planner-day input')[0].click();document.querySelectorAll('.planner-day input')[1].click();document.querySelectorAll('.planner-day input')[2].click();document.querySelectorAll('.planner-day input')[3].click();document.querySelectorAll('.planner-day input')[4].click()`);await wait(100);
+  assert.match(await js(`document.querySelector('.planner-plan [role=alert]')?.textContent||''`),/לפחות יום/,'no study days is refused');
+  assert.equal(await js(`document.querySelector('.planner-plan .primary').disabled`),true);
+  await js(`document.querySelectorAll('.planner-day input')[0].click();document.querySelectorAll('.planner-day input')[1].click();document.querySelectorAll('.planner-day input')[2].click();document.querySelectorAll('.planner-day input')[3].click();document.querySelectorAll('.planner-day input')[4].click()`);await wait(100);
   await shot('planner-'+width);
   // Reload keeps data; a different account sees none.
   await reload('.planner-item');assert.equal(await js(`document.querySelectorAll('.planner-item').length`),2,'persists across reload');

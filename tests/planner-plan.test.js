@@ -6,7 +6,7 @@ const ev=(id,date,kind='exam',title='GC1')=>({id,title,kind,course:'84101',date,
 const all={...DEFAULT_SETTINGS,days:[0,1,2,3,4,5,6]};
 test('time helpers round-trip and settings validate',()=>{
  assert.equal(toMin('17:30'),1050);assert.equal(fromMin(1050),'17:30');assert.ok(validSettings(DEFAULT_SETTINGS));
- assert.ok(!validSettings({...DEFAULT_SETTINGS,start:'21:00',end:'17:00'}));assert.ok(!validSettings({...DEFAULT_SETTINGS,blockMinutes:5}));assert.ok(!validSettings({...DEFAULT_SETTINGS,days:[7]}));
+ assert.ok(!validSettings({...DEFAULT_SETTINGS,start:'21:00',end:'17:00'}));assert.ok(!validSettings({...DEFAULT_SETTINGS,blockMinutes:5}));assert.ok(!validSettings({...DEFAULT_SETTINGS,days:[7]}));assert.ok(!validSettings({...DEFAULT_SETTINGS,days:[]}));
 });
 test('free slots skip busy intervals',()=>{
  const s=freeSlots('2026-12-02',all,[{date:'2026-12-02',start:'18:00',end:'18:30'}]);

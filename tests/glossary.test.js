@@ -1,6 +1,7 @@
 import catalogueSource from '#catalogue';
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 import {glossary,glossaryDocs,parseGlossaryRoute,glossaryCourseIds} from '../src/glossary-data.js';
+import {symbolRow} from '../src/symbols.js';
 import {enrichment84101} from '../src/enrichment-84101.js';
 import {enrichment84102} from '../src/enrichment-84102.js';
 import {exam84101} from '../src/exam-84101.js';
@@ -36,6 +37,16 @@ test('every course ships a glossary, with well-formed unique entries on real top
    assert.ok(!slugs.has(e.slug),'duplicate slug '+course.id+'/'+e.slug);slugs.add(e.slug);
    assert.ok(e.he&&e.def,'hebrew term and definition for '+e.slug);
    assert.ok(course.topics.some(t=>t.id===e.topic),e.slug+' points at a real topic');
+   // Optional formula block: a display equation with its symbol legend, and
+   // optional course-source note kept visibly separate from the definition.
+   if(e.eq){
+    assert.equal(typeof e.eq,'string','eq text for '+e.slug);
+    assert.ok(Array.isArray(e.eqSymbols)&&e.eqSymbols.length,'eqSymbols legend for '+e.slug);
+    for(const s of e.eqSymbols)symbolRow(s);
+    assert.ok(!e.def.includes(e.eq),e.slug+' formula lives in eq, not duplicated in def');
+   }else assert.ok(!e.eqSymbols,'eqSymbols without eq on '+e.slug);
+   if(e.note)assert.equal(typeof e.note,'string','note text for '+e.slug);
+   assert.ok(!/בעמודים|בעמ\s/.test(e.def),e.slug+' source references belong in note, not def');
   }
  }
 });

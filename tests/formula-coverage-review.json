@@ -5626,12 +5626,12 @@
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
   "84102/P14/theory/31": {
-   "expression": "Ve − (Oe − Ve) = 26 − 6 = 20",
+   "expression": "Ve − (Oe − Ve) = 26 − 6 ; Ve − (Oe − Ve) = 20",
    "contextDigest": "600849940b4832ac9acfcaa5b24d75af2d8b9cdf833130ad4aa44c0efa5a4189",
    "bindings": {},
    "literals": [
     {
-     "text": "Ve − (Oe − Ve) = 26 − 6 = 20",
+     "text": "Ve − (Oe − Ve) = 26 − 6 ; Ve − (Oe − Ve) = 20",
      "kind": "label"
     }
    ],
@@ -5717,12 +5717,12 @@
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
   "84102/P14/theory/51": {
-   "expression": "FC(N) = 5 − 2·1 − 3 = 0 ; FC(O) = 6 − 2·2 − 2 = 0 ; FC(Cl) = 7 − 2·3 − 1 = 0",
+   "expression": "FC(N) = 5 − 2·1 − 3 ; FC(N) = 0 ; FC(O) = 6 − 2·2 − 2 ; FC(O) = 0 ; FC(Cl) = 7 − 2·3 − 1 ; FC(Cl) = 0",
    "contextDigest": "2c11821cc7cee8075180cd38b98628a380880c082a0627c596dfb2b879bcb769",
    "bindings": {},
    "literals": [
     {
-     "text": "FC(N) = 5 − 2·1 − 3 = 0 ; FC(O) = 6 − 2·2 − 2 = 0 ; FC(Cl) = 7 − 2·3 − 1 = 0",
+     "text": "FC(N) = 5 − 2·1 − 3 ; FC(N) = 0 ; FC(O) = 6 − 2·2 − 2 ; FC(O) = 0 ; FC(Cl) = 7 − 2·3 − 1 ; FC(Cl) = 0",
      "kind": "label"
     }
    ],
@@ -5782,12 +5782,12 @@
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
   "84102/P14/theory/62": {
-   "expression": "FC(N) = 5 − 2·0 − 4 = +1 ; FC(O) = 6 − 2·2 − 2 = 0",
+   "expression": "FC(N) = 5 − 2·0 − 4 ; FC(N) = +1 ; FC(O) = 6 − 2·2 − 2 ; FC(O) = 0",
    "contextDigest": "2c11821cc7cee8075180cd38b98628a380880c082a0627c596dfb2b879bcb769",
    "bindings": {},
    "literals": [
     {
-     "text": "FC(N) = 5 − 2·0 − 4 = +1 ; FC(O) = 6 − 2·2 − 2 = 0",
+     "text": "FC(N) = 5 − 2·0 − 4 ; FC(N) = +1 ; FC(O) = 6 − 2·2 − 2 ; FC(O) = 0",
      "kind": "label"
     }
    ],
@@ -5847,12 +5847,12 @@
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
   "84102/P14/theory/76": {
-   "expression": "Ve = 3×1 + 2×4 + 2×6 + 1 = 24",
+   "expression": "Ve = 3×1 + 2×4 + 2×6 + 1 ; Ve = 24",
    "contextDigest": "027ec8916813206973b52395c2a751cf21ebdb1361b903f2511894e2417e0bb7",
    "bindings": {},
    "literals": [
     {
-     "text": "Ve = 3×1 + 2×4 + 2×6 + 1 = 24",
+     "text": "Ve = 3×1 + 2×4 + 2×6 + 1 ; Ve = 24",
      "kind": "label"
     }
    ],
@@ -5912,12 +5912,12 @@
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
   "84102/P14/theory/100": {
-   "expression": "Ve = 24 ; Oe = 32 ; (Oe − Ve)/2 = (32 − 24)/2 = 4",
+   "expression": "Ve = 24 ; Oe = 32 ; (Oe − Ve)/2 = (32 − 24)/2 ; (Oe − Ve)/2 = 4",
    "contextDigest": "027ec8916813206973b52395c2a751cf21ebdb1361b903f2511894e2417e0bb7",
    "bindings": {},
    "literals": [
     {
-     "text": "Ve = 24 ; Oe = 32 ; (Oe − Ve)/2 = (32 − 24)/2 = 4",
+     "text": "Ve = 24 ; Oe = 32 ; (Oe − Ve)/2 = (32 − 24)/2 ; (Oe − Ve)/2 = 4",
      "kind": "label"
     }
    ],
@@ -6120,12 +6120,12 @@
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
   "84102/P14/theory/157": {
-   "expression": "Ve = 5 + 6 + 2×4 + 3 = 22",
+   "expression": "Ve = 5 + 6 + 2×4 + 3 ; Ve = 22",
    "contextDigest": "027ec8916813206973b52395c2a751cf21ebdb1361b903f2511894e2417e0bb7",
    "bindings": {},
    "literals": [
     {
-     "text": "Ve = 5 + 6 + 2×4 + 3 = 22",
+     "text": "Ve = 5 + 6 + 2×4 + 3 ; Ve = 22",
      "kind": "label"
     }
    ],
@@ -6224,12 +6224,12 @@
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
   "84102/P14/theory/173": {
-   "expression": "δ/e = 2.70×10⁻²⁰/1.602×10⁻¹⁹ = 0.17",
+   "expression": "δ/e = 2.70×10⁻²⁰ / 1.602×10⁻¹⁹ ; δ/e = 0.17",
    "contextDigest": "4064bd01e9f1ad8684a3be501c5ef008b7957ba4d70714a151173dcebb043d9c",
    "bindings": {},
    "literals": [
     {
-     "text": "δ/e = 2.70×10⁻²⁰/1.602×10⁻¹⁹ = 0.17",
+     "text": "δ/e = 2.70×10⁻²⁰ / 1.602×10⁻¹⁹ ; δ/e = 0.17",
      "kind": "label"
     }
    ],

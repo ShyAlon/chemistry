@@ -202,7 +202,7 @@
     "style": "Normal",
     "emphasis": false,
     "layout": "equation",
-    "text": "Ve − (Oe − Ve) = 26 − 6 = 20",
+    "text": "Ve − (Oe − Ve) = 26 − 6 ; Ve − (Oe − Ve) = 20",
     "id": "P14-t32"
    },
    {
@@ -331,7 +331,7 @@
     "style": "Normal",
     "emphasis": false,
     "layout": "equation",
-    "text": "FC(N) = 5 − 2·1 − 3 = 0 ; FC(O) = 6 − 2·2 − 2 = 0 ; FC(Cl) = 7 − 2·3 − 1 = 0",
+    "text": "FC(N) = 5 − 2·1 − 3 ; FC(N) = 0 ; FC(O) = 6 − 2·2 − 2 ; FC(O) = 0 ; FC(Cl) = 7 − 2·3 − 1 ; FC(Cl) = 0",
     "id": "P14-t52"
    },
    {
@@ -406,7 +406,7 @@
     "style": "Normal",
     "emphasis": false,
     "layout": "equation",
-    "text": "FC(N) = 5 − 2·0 − 4 = +1 ; FC(O) = 6 − 2·2 − 2 = 0",
+    "text": "FC(N) = 5 − 2·0 − 4 ; FC(N) = +1 ; FC(O) = 6 − 2·2 − 2 ; FC(O) = 0",
     "id": "P14-t63"
    },
    {
@@ -499,7 +499,7 @@
     "style": "Normal",
     "emphasis": false,
     "layout": "equation",
-    "text": "Ve = 3×1 + 2×4 + 2×6 + 1 = 24",
+    "text": "Ve = 3×1 + 2×4 + 2×6 + 1 ; Ve = 24",
     "id": "P14-t77"
    },
    {
@@ -659,7 +659,7 @@
     "style": "Normal",
     "emphasis": false,
     "layout": "equation",
-    "text": "Ve = 24 ; Oe = 32 ; (Oe − Ve)/2 = (32 − 24)/2 = 4",
+    "text": "Ve = 24 ; Oe = 32 ; (Oe − Ve)/2 = (32 − 24)/2 ; (Oe − Ve)/2 = 4",
     "id": "P14-t101"
    },
    {
@@ -1035,7 +1035,7 @@
     "style": "Normal",
     "emphasis": false,
     "layout": "equation",
-    "text": "Ve = 5 + 6 + 2×4 + 3 = 22",
+    "text": "Ve = 5 + 6 + 2×4 + 3 ; Ve = 22",
     "id": "P14-t158"
    },
    {
@@ -1142,7 +1142,7 @@
     "style": "Normal",
     "emphasis": false,
     "layout": "equation",
-    "text": "δ/e = 2.70×10⁻²⁰/1.602×10⁻¹⁹ = 0.17",
+    "text": "δ/e = 2.70×10⁻²⁰ / 1.602×10⁻¹⁹ ; δ/e = 0.17",
     "id": "P14-t174"
    },
    {

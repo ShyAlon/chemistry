@@ -69,6 +69,7 @@ try{
   for(const sel of ['.planner-day','.planner-settings input','.planner-settings select','.planner-download','.planner-plan .primary']){const small=await js(`[...document.querySelectorAll(${JSON.stringify(sel)})].filter(e=>e.getBoundingClientRect().height<44).length`);assert.equal(small,0,sel+' tap size at '+width)}
   assert.ok(await js(`document.documentElement.scrollWidth<=innerWidth+1`),'no overflow with plan at '+width);
   await js(`document.querySelectorAll('.planner-day input')[0].click();document.querySelectorAll('.planner-day input')[1].click();document.querySelectorAll('.planner-day input')[2].click();document.querySelectorAll('.planner-day input')[3].click();document.querySelectorAll('.planner-day input')[4].click()`);await wait(100);
+  assert.equal(await js(`document.querySelectorAll('.planner-blocks').length`),0,'settings change clears the stale plan at '+width);
   assert.match(await js(`document.querySelector('.planner-plan [role=alert]')?.textContent||''`),/לפחות יום/,'no study days is refused');
   assert.equal(await js(`document.querySelector('.planner-plan .primary').disabled`),true);
   await js(`document.querySelectorAll('.planner-day input')[0].click();document.querySelectorAll('.planner-day input')[1].click();document.querySelectorAll('.planner-day input')[2].click();document.querySelectorAll('.planner-day input')[3].click();document.querySelectorAll('.planner-day input')[4].click()`);await wait(100);

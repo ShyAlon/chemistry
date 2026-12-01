@@ -19,11 +19,11 @@ export function Planner({user,courses}){
  const [error,setError]=useState(''),[storageFailed,setStorageFailed]=useState(false);
  const today=todayISO();
  const [settings,setSettings]=useState(DEFAULT_SETTINGS),[plan,setPlan]=useState(null);
- const toggleDay=d=>setSettings(x=>({...x,days:x.days.includes(d)?x.days.filter(y=>y!==d):[...x.days,d].sort()}));
- const setField=k=>e=>setSettings(x=>({...x,[k]:k==='blockMinutes'?Number(e.target.value):e.target.value}));
+ const toggleDay=d=>{setPlan(null);setSettings(x=>({...x,days:x.days.includes(d)?x.days.filter(y=>y!==d):[...x.days,d].sort()}))};
+ const setField=k=>e=>{setPlan(null);setSettings(x=>({...x,[k]:k==='blockMinutes'?Number(e.target.value):e.target.value}))};
  const settingsOk=validSettings(settings);
  const propose=()=>setPlan(settingsOk?proposePlan({events,today,settings}):null);
- const commit=next=>{setEvents(next);try{localStorage.setItem(key,serialize(user.uid,next));setStorageFailed(false)}catch{setStorageFailed(true)}};
+ const commit=next=>{setPlan(null);setEvents(next);try{localStorage.setItem(key,serialize(user.uid,next));setStorageFailed(false)}catch{setStorageFailed(true)}};
  const set=k=>e=>setForm({...form,[k]:e.target.value});
  const submit=e=>{
   e.preventDefault();

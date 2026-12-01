@@ -28,7 +28,7 @@ export function proposePlan({events,today,settings=DEFAULT_SETTINGS,busy=[]}){
   const days=[];for(let i=1;i<=span&&addDays(today,i)<ev.date;i++){const d=addDays(today,i);if(settings.days.includes(weekday(d)))days.push(d)}
   // Include today only if tomorrow does not exist (event is tomorrow): study today instead.
   if(!days.length&&daysUntil(ev.date,today)===1&&settings.days.includes(weekday(today)))days.push(today);
-  let placed=0;const target=Math.min(want,days.length*settings.maxPerDay);
+  let placed=0;
   // Round-robin over evenly spaced days, nearest-first spacing, so sessions spread out instead of piling up.
   const order=[];if(days.length){const k=Math.min(want,days.length);for(let i=0;i<k;i++)order.push(days[k===1?days.length-1:Math.round(i*(days.length-1)/(k-1))])}
   const rest=days.filter(d=>!order.includes(d));
@@ -43,7 +43,6 @@ export function proposePlan({events,today,settings=DEFAULT_SETTINGS,busy=[]}){
    used.set(d,[...(used.get(d)||[]),b]);blocks.push(b);placed++;
   }
   if(placed<want)short[ev.id]=want-placed;
-  void target;
  }
  blocks.sort((x,y)=>(x.date+x.start+x.eventId).localeCompare(y.date+y.start+y.eventId));
  return {blocks,short};

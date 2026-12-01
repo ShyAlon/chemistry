@@ -1,3 +1,4 @@
+// Required: the JSX transform in this repo emits bidiElement calls for text, so every JSX file imports it.
 import {bidiElement} from '../bidi-react.js';
 import React,{useMemo,useState} from 'react';
 import {KINDS,MAX_EVENTS,MAX_TITLE,plannerKey,todayISO,makeEvent,addEvent,removeEvent,parseStored,serialize,daysUntil,describeDays} from './model.js';

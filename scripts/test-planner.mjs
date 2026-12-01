@@ -36,6 +36,9 @@ try{
  await call('Network.enable');await call('Runtime.enable');await call('Page.enable');
  await call('Page.addScriptToEvaluateOnNewDocument',{source:`navigator.serviceWorker.register=()=>Promise.reject(new Error('Workers tested by dedicated PWA suite'))`});
  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ // Deterministic waits: reload is confirmed by a marker that only the old document carries, and an account switch by the avatar label.
+ const reload=async sel=>{await js('window.__old=1');await call('Page.reload');for(let i=0;i<200;i++){if(await js(`!window.__old&&document.readyState==='complete'&&!!document.querySelector(${JSON.stringify(sel)})`)){await js('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');return}await wait(50)}throw Error('reload: missing '+sel)};
+ const asUser=async(uid,label)=>{await js(`window.__setStubUser(${uid?JSON.stringify(uid):'null'})`);for(let i=0;i<200;i++){if(await js(`(document.querySelector('.avatar-trigger')?.getAttribute('aria-label')||'').includes(${JSON.stringify(label)})`))return;await wait(50)}throw Error('account switch not shown: '+label)};
  const KEY='spectra-planner-v1:'+encodeURIComponent('stub-learner');
  const setVal=(sel,v)=>js(`(()=>{const el=document.querySelector(${JSON.stringify(sel)});const proto=el.tagName==='SELECT'?HTMLSelectElement.prototype:HTMLInputElement.prototype;Object.getOwnPropertyDescriptor(proto,'value').set.call(el,${JSON.stringify(v)});el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}))})()`);
  const iso=n=>js(`(()=>{const d=new Date();d.setDate(d.getDate()+${n});const p=x=>String(x).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())})()`);
@@ -61,12 +64,12 @@ try{
   for(const sel of ['.planner-form input','.planner-form select','.planner-form button','.planner-remove']){const small=await js(`[...document.querySelectorAll(${JSON.stringify(sel)})].filter(e=>e.getBoundingClientRect().height<44).length`);assert.equal(small,0,sel+' tap size at '+width)}
   await shot('planner-'+width);
   // Reload keeps data; a different account sees none.
-  await js(`location.reload()`);await ready('.planner-item');assert.equal(await js(`document.querySelectorAll('.planner-item').length`),2,'persists across reload');
-  await js(`window.__setStubUser('other')`);await wait(300);await call('Page.navigate',{url:origin+'/chemistry/index.html#/planner'});await js(`location.reload()`);await ready('.planner-form');
+  await reload('.planner-item');assert.equal(await js(`document.querySelectorAll('.planner-item').length`),2,'persists across reload');
+  await asUser('other','לומד other');await reload('.planner-form');
   assert.equal(await js(`document.querySelectorAll('.planner-item').length`),0,'other account sees none');
-  await js(`window.__setStubUser('stub-learner')`);await wait(300);
+  await asUser('stub-learner','לומד stub-learner');
   // Delete.
-  await js(`location.reload()`);await ready('.planner-item');await js(`document.querySelector('.planner-remove').click()`);await wait(150);
+  await reload('.planner-item');await js(`document.querySelector('.planner-remove').click()`);await wait(150);
   assert.equal(await js(`document.querySelectorAll('.planner-item').length`),1,'delete removes one');
  }
  console.log('Planner browser PASSED: entry link, validation, add/sort/countdown, persistence per account, delete, tap sizes and no overflow at 320/390/1280.');

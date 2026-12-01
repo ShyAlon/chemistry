@@ -2,6 +2,7 @@ import React,{useState,useEffect,useMemo} from 'react';
 import {PageTitle} from './PageTitle.jsx';
 import {bidiElement} from './bidi-react.js';
 import {glossary,parseGlossaryRoute} from './glossary-data.js';
+import {Formula} from './Formula.js';
 
 // Per-course glossary page. Static study aid: never reads or writes saved progress.
 // Data lives in glossary-data.js (plain JS) so the search index imports the same module.
@@ -27,7 +28,7 @@ export function Glossary({course,route}){
   <button className="back quiet" onClick={()=>{location.hash='course/'+course.id}}>→ למפת הקורס</button>
   <div className="eyebrow"><bdi>{course.id}</bdi> / {course.name}</div>
   <PageTitle className="ref-title">מילון מונחים</PageTitle>
-  <p className="ref-lead">{entries.length} מונחים מוגדרים לקורס, מקובצים לפי נושאי הלימוד. כל מונח מעוגן בנושא שמלמד אותו, וההגדרות נכתבו ונבדקו מול חומר הקורס. המילון גדל יחד עם הקורס.</p>
+  <p className="ref-lead">{entries.length} מונחים מוגדרים לקורס, מקובצים לפי נושאי הלימוד. כל מונח מעוגן בנושא שמלמד אותו, וההגדרות נכתבו ונבדקו מול חומר הקורס. המילון גדל יחד עם הקורס. במונחים עם נוסחה, ריחוף, מקלדת או הקשה על הנוסחה מציגים את מקרא הסמלים שלה.</p>
   {badSlug&&<p className="warning">המונח בקישור לא נמצא במילון. כל המונחים מופיעים כאן.</p>}
   <div className="glossary-toolbar">
    <input className="glossary-filter" type="search" value={filter} onChange={e=>setFilter(e.target.value)} placeholder="סינון מונחים — בעברית או באנגלית..." aria-label="סינון מונחים"/>
@@ -39,7 +40,11 @@ export function Glossary({course,route}){
     <dl className="glossary-terms">
      {g.items.map(e=><div key={e.slug} id={'g-'+e.slug} className="g-term">
       <dt>{bidiElement('span',{},e.he)}{e.en&&<bdi dir="ltr" className="g-en">{e.en}</bdi>}</dt>
-      <dd>{bidiElement('p',{},e.def)}</dd>
+      <dd>
+       {bidiElement('p',{},e.def)}
+       {e.eq&&<Formula expr={e.eq} symbols={e.eqSymbols}/>}
+       {e.note&&bidiElement('p',{className:'ref-note'},'הערה על חומר הקורס: '+e.note)}
+      </dd>
      </div>)}
     </dl>
    </section>)}

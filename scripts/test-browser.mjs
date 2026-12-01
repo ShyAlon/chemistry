@@ -59,7 +59,7 @@ try{
  const routeViewports=matrixHalf?allViewports.filter((_,i)=>matrixHalf==='first'?i<6:i>=6):allViewports;
  for(const [width,height] of routeViewports){
   await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
-  for(const route of ['','course/84102/P7','references/formulas','references/periodic','references/diagrams','references/aufbau','references/chemistry1-sheet','references/read-aloud']){
+  for(const route of ['','course/84102/P7','references/formulas','references/periodic','references/diagrams','references/aufbau','references/chemistry1-sheet','references/read-aloud','planner']){
    await call('Page.navigate',{url:origin+'/chemistry/index.html#/'+route});await ready('.header');
    const navigation=await js(`(()=>{const buttons=[...document.querySelectorAll('.header-tools>.quiet')];return buttons.map(e=>{const r=e.getBoundingClientRect();return {text:e.textContent,display:getComputedStyle(e).display,font:parseFloat(getComputedStyle(e).fontSize),width:r.width,height:r.height,disabled:e.disabled}})})()`);
    assert.deepEqual(navigation.map(n=>n.text),route.startsWith('course/')?['כל הקורסים','מקראות','על המעבדה']:['מקראות','על המעבדה'],'All route-appropriate navigation buttons must exist');
@@ -715,5 +715,8 @@ try{
   await shot('g3-quiz4-answer-'+width);
  }
  console.log('G3 quiz 4 answer lines passed at 320 and 390: three complete LTR lines, no wrap, no overflow.');
- console.log(`Browser regression matrix passed: ${routeViewports.length*8} route/viewports plus ${routeViewports.length} notation fixtures, full desktop table bounds and electron controls.`);
+ console.log(`Browser regression matrix passed: ${routeViewports.length*9} route/viewports plus ${routeViewports.length} notation fixtures, full desktop table bounds and electron controls.`);
 }finally{ws?.close();chrome.kill();server.close();await rm(profile,{recursive:true,force:true,maxRetries:5,retryDelay:200})}
+
+// Planner browser checks run as part of the same CI step (package.json is bound by coverage reviews, so it stays untouched).
+await import('./test-planner.mjs');

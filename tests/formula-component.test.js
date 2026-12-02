@@ -21,11 +21,14 @@ test('shared display overrides apply transparently in every variant without sour
  const eq=courses.find(c=>c.id==='84101').topics.find(t=>t.id==='G10').items.find(i=>i[0]==='מקסוול–בולצמן')[1];
  assert.ok(!eq.includes('frac{'));
  assert.ok(formulaPresentation(eq).includes('frac{'));
- for(const variant of ['block','compact','print']){
+ for(const variant of ['block','compact']){
   const out=html({text:eq,symbols:['ΔN/N','Mw','exp'],variant});
   assert.ok(out.includes('class="math-fraction"'));
   assert.ok(!out.includes('frac{'));assert.ok(out.includes('class="math-fenced"'));
  }
+ // The two-page print sheet stays compact: overrides are on-screen readability only.
+ const print=html({text:eq,symbols:['ΔN/N','Mw','exp'],variant:'print'});
+ assert.ok(!print.includes('class="math-fraction"'));assert.ok(!print.includes('frac{'));
 });
 test('app formula callers never choose legacy popup/plain components or parse notation',()=>{
  for(const file of ['main.jsx','TopicFormulas.jsx','FinalPrepSolution.jsx','references.jsx','FormulaPrint.jsx']){

@@ -1,0 +1,8 @@
+.given-lines{display:grid;gap:10px}
+.given-line{margin:0;line-height:1.8;overflow-wrap:break-word}
+.given-line-ltr{direction:ltr;text-align:left}
+/* A value run ("20.0 g He") never splits across lines: a dangling unit or
+   minus on the next line reads as a different number on a phone. Runs are
+   short (longest in the data is 17 chars), and operator-bearing equations are
+   already unbreakable blocks. */
+.given-line .bidi-run{white-space:nowrap}

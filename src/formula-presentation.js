@@ -51,7 +51,7 @@ export const formulaPresentations=new Map([
  ["1/(1 − bc) ≈ 1 + bc","frac{1}{1 − bc} ≈ 1 + bc"],
  ["Z ≈ 1 + [b − a/(RT)]·c","Z ≈ 1 + [b − frac{a}{RT}]·c"],
  ["T_B = a/(Rb)        Z(T_B) − 1 = (bc)²/(1 − bc)","T_B = frac{a}{Rb}        Z(T_B) − 1 = frac{(bc)²}{1 − bc}"],
- ["a = (VRT/n)·[V/(V − nb) − Z]","a = frac{VRT}{n}·[frac{V}{V − nb} − Z]"],
+ ["a = (VRT/n)·[V/(V − nb) − Z]","a = frac{VRT}{n}   ·[frac{V}{V − nb} − Z]"],
  ["ΔP = nRΔT/(V − nb)","ΔP = frac{nRΔT}{V − nb}"],
  ["D = V − nb = nR(T₁ − T₂)/(P₁ − P₂)","D = V − nb   = frac{nR(T₁ − T₂)}{P₁ − P₂}"],
  ["b = (V − D)/n        a = [nRT₁/D − P₁]V²/n²","b = frac{V − D}{n}        a = [frac{nRT₁}{D} − P₁]·frac{V²}{n²}"],

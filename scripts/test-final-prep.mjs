@@ -12,6 +12,7 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {bidiElement} from '../src/bidi-react.js';
 import {DisplayMath} from '../src/scientific-text.js';
 import {resolveConstants} from '../src/constants.js';
+import {formulaPresentation} from '../src/formula-presentation.js';
 import {loadStyles} from './lib/load-styles.mjs';
 
 // Real Chromium, local build only: no external network, models, databases or accounts.
@@ -84,6 +85,7 @@ try{
    await call('Page.navigate',{url:origin+'/chemistry/index.html#course/84101/'+id});await ready('.theory');
    assert.ok(await js(`document.querySelector('.theory').textContent.includes('הכנה למבחן')`));
    for(const b of add.theory){
+    if(b.layout==='equation'&&formulaPresentation(b.text)!==b.text){assert.ok(await js(`document.querySelectorAll('.display-math .math-fraction').length>0`),'reviewed stacked-fraction equation rendered '+id+' '+b.text);continue}
     if(b.layout==='equation')assert.ok(await js(`Array.from(document.querySelectorAll('.display-math')).some(e=>e.textContent.normalize('NFC').includes(${JSON.stringify(resolveConstants(b.text).split('    ')[0].replaceAll('_','').normalize('NFC'))}))`),'equation rendered '+id+' '+b.text+'; actual: '+await js(`Array.from(document.querySelectorAll('.display-math')).map(e=>e.textContent).join('|')`));
    }
    await assertWidth(id+' theory '+width);

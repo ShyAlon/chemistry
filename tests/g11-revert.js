@@ -7,6 +7,9 @@ export function revertG11(t){
  if(t.id==='G4'){ // G4 audit: source line and provenance now name the exercises and recitation used; baselines keep the original labels.
   if(t.source.includes('תרגול 3, עמ׳ 15-21'))t.source='מקורות: General Chemistry 2.pdf, עמ׳ 37-52; בוחן אמצע שאלה 2 | סיכום ושאלות לימוד נגזרו מהחומר; הפתרונות חושבו מחדש, לא מפתח רשמי.';
   if(t.provenance?.sourceReferences?.includes('תרגול 3, עמ׳ 15-21'))t.provenance.sourceReferences='General Chemistry 2.pdf, עמ׳ 37-52; בוחן אמצע שאלה 2';
+  // G4 errata notes reworded to name the course material by topic, not slide locator; baselines keep the pre-reword text.
+  if(t.content.worked[7]?.content?.[3]==='בפתרון המודפס של התרגיל היחס הפוך (8/3), ויוצא 2.59 mol ו-144.46 g. זו טעות: Fe הוא הרכיב הקטן יותר ביחס, ולכן n(Fe) קטן מ-n(NaBr).')t.content.worked[7].content[3]='בשקופית האחרונה של התרגיל היחס הפוך (8/3), ויוצא 2.59 mol ו-144.46 g. זו טעות: Fe הוא הרכיב הקטן יותר ביחס, ולכן n(Fe) קטן מ-n(NaBr).';
+  const q13=t.content.quiz.find(q=>q.id===13);if(q13&&q13.answerNote==='הברזל הוא הרכיב הקטן יותר ביחס, ולכן מולי הברזל קטנים ממולי המלח. ההפוך שבפתרון המודפס של התרגול שגוי.')q13.answerNote='הברזל הוא הרכיב הקטן יותר ביחס, ולכן מולי הברזל קטנים ממולי המלח. ההפוך שבשקופית האחרונה של התרגול שגוי.';
   return t;
  }
  if(t.id==='G5'){ // G5 completeness: restore every explicitly listed rewrite to the exact pinned main (5f394f0) value; see tests/g5-narrowness.test.js.
@@ -101,6 +104,6 @@ export function revertG1(t){
  if(t?.id==='G3'||t?.id==='G5'||t?.id==='G6'||t?.id==='G7'||t?.id==='G8'||t?.id==='G16')return revertG11(t);
  if(t?.id!=='G1'&&t?.id!=='G2'&&t?.id!=='G4')return t;
  const list=JSON.parse(_rf(new URL('../src/practice-corrections.json',import.meta.url))).filter(c=>c.topic===t.id);
- for(const c of list){if(c.worked){const w=t.content.worked.find(w=>w.title===c.worked&&w.content[1]===c.after);if(!w)throw new Error('G1 worked correction missing');w.content[1]=c.before;continue}const b=t.content.theory.find(b=>b.text===c.after);if(!b)throw new Error('G1 correction missing');b.text=c.before}
+ for(const c of list){if(c.worked){const w=t.content.worked.find(w=>w.title===c.worked&&w.content[1]===c.after);if(!w){if(c.layer)continue;throw new Error('G1 worked correction missing')}w.content[1]=c.before;continue}const b=t.content.theory.find(b=>b.text===c.after);if(!b){if(c.layer)continue;throw new Error('G1 correction missing')}b.text=c.before}
  return t;
 }

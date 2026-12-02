@@ -37,7 +37,11 @@ function genRG1(rand){
  const Z=P*1/(n*R_ATM*T);
  return {
   __meta:{gas:g.name,n,T,a:g.a,b:g.b},
-  given:`כלי בנפח 1.00 L מכיל ${fmtHe(n)} mol של ${g.name} בטמפרטורה ${T} K. מקדמי ואן דר ואלס: a = ${g.a} L²·atm/mol², b = ${g.b} L/mol. R = 0.08206 L·atm/(mol·K).`,
+  given:`כלי בנפח 1.00 L מכיל ${fmtHe(n)} mol של ${g.name} בטמפרטורה ${T} K.
+מקדמי ואן דר ואלס:
+a = ${g.a} L²·atm/mol²
+b = ${g.b} L/mol
+R = 0.08206 L·atm/(mol·K)`,
   parts:[
    {label:'א',kind:'numeric',unit:'atm',
     question:'מהו הלחץ בכלי לפי משוואת ואן דר ואלס?',
@@ -77,7 +81,14 @@ function genRG2(rand){
  const nH=m/heavy.M,nL=m/light.M;
  return {
   __meta:{heavy:heavy.name,m,V,T},
-  given:`שתי דגימות נפרדות: ${m} g של ${heavy.name} ו-${m} g של He. כל דגימה בכלי ${fmtHe(V)} L בטמפרטורה ${T} K. M(${heavy.name}) = ${heavy.M}, M(He) = 4.00 g/mol. ואן דר ואלס: ${heavy.name} עם a = ${heavy.a}, b = ${heavy.b}; He עם a = 0.0341, b = 0.0237 (L ו-atm). R = 0.08206.`,
+  given:`שתי דגימות נפרדות: ${m} g ${heavy.name} ועוד ${m} g He.
+כל דגימה בכלי ${fmtHe(V)} L בטמפרטורה ${T} K.
+M(${heavy.name}) = ${heavy.M} g/mol
+M(He) = 4.00 g/mol
+מקדמי ואן דר ואלס:
+${heavy.name}: a = ${heavy.a} L²·atm/mol², b = ${heavy.b} L/mol
+He: a = 0.0341 L²·atm/mol², b = 0.0237 L/mol
+R = 0.08206 L·atm/(mol·K)`,
   parts:[
    {label:'א',kind:'numeric',unit:'atm',
     question:'מהו הלחץ האידיאלי של כל דגימה? (רשמו את הלחץ של ה-He)',
@@ -110,7 +121,11 @@ function genRG3(rand){
  }while((P1<2||P1>150)&&++tries<50);
  return {
   __meta:{gas:g.name,n,T,V1,V2},
-  given:`דגימה של ${fmtHe(n)} mol גז לא ידוע בטמפרטורה קבועה ${T} K נמדדה בשני נפחים: בנפח ${fmtHe(V1)} L נמדד לחץ ${fmtHe(P1)} atm, ובנפח ${fmtHe(V2)} L נמדד לחץ ${fmtHe(P2)} atm. הגז מציית למשוואת ואן דר ואלס. R = 0.08206.`,
+  given:`דגימה של ${fmtHe(n)} mol גז לא ידוע בטמפרטורה קבועה ${T} K נמדדה בשני נפחים:
+בנפח ${fmtHe(V1)} L נמדד לחץ ${fmtHe(P1)} atm.
+בנפח ${fmtHe(V2)} L נמדד לחץ ${fmtHe(P2)} atm.
+הגז מציית למשוואת ואן דר ואלס.
+R = 0.08206 L·atm/(mol·K)`,
   parts:[
    {label:'א',kind:'numeric',unit:'L/mol',
     question:'שחזרו את המקדם b של הגז. (רמז: בידוד b ממערכת שתי המשוואות)',
@@ -143,7 +158,11 @@ function genKT1(rand){
  const z=speeds.vavg/lambda;
  return {
   __meta:{M:g.M,V,T,P,sKey,d:g.d},
-  given:`בלון מכיל ${g.name} (M = ${g.M} g/mol) בנפח ${fmtHe(V)} L, בטמפרטורה ${T} K ובלחץ ${fmtHe(P)} atm. קוטר המולקולרי האפקטיבי: ${Math.round(g.d*1e12)} pm. R = 0.08206 L·atm/(mol·K) = 8.314 J/(mol·K); Nₐ = 6.022·10²³.`,
+  given:`בלון מכיל ${g.name} בנפח ${fmtHe(V)} L, בטמפרטורה ${T} K ובלחץ ${fmtHe(P)} atm.
+M(${g.name}) = ${g.M} g/mol
+קוטר המולקולרי האפקטיבי: ${Math.round(g.d*1e12)} pm.
+R = 0.08206 L·atm/(mol·K) = 8.314 J/(mol·K)
+Nₐ = 6.022·10²³`,
   parts:[
    {label:'א',kind:'numeric',unit:'mol',
     question:'כמה מולים של הגז יש בבלון?',
@@ -180,7 +199,10 @@ function genKT2(rand){
  const tB=tA*Math.sqrt(b.M/a.M);           // same amount through same hole
  return {
   __meta:{Ma:a.M,Mb:b.M,tA},
-  given:`שני גזים, ${a.name} (M = ${a.M} g/mol) ו-${b.name} (M = ${b.M} g/mol), מחלחלים (אפוזיה) דרך אותו נקב זעיר באותה טמפרטורה. לאותה כמות של ${a.name} לוקח ${tA} שניות לחלחל.`,
+  given:`שני גזים מחלחלים (אפוזיה) דרך אותו נקב זעיר באותה טמפרטורה:
+${a.name}: M = ${a.M} g/mol
+${b.name}: M = ${b.M} g/mol
+לאותה כמות של ${a.name} לוקח ${tA} שניות לחלחל.`,
   parts:[
    {label:'א',kind:'numeric',unit:'',
     question:`מהו היחס בין קצבי החלחול r(${a.name})/r(${b.name})?`,
@@ -211,7 +233,10 @@ function genKT3(rand){
  const ratioPop=(v1*v1*Math.exp(-Mkg*v1*v1/(2*R_J*T)))/(v2*v2*Math.exp(-Mkg*v2*v2/(2*R_J*T)));
  return {
   __meta:{M:g.M,T,v1,v2},
-  given:`גז ${g.name} (M = ${g.M} g/mol) בטמפרטורה ${T} K. התפלגות המהירויות של מקסוול-בולצמן: f(v) פרופורציונית ל-v²·exp(−Mv²/2RT), כאשר M בקילוגרמים למול ו-R = 8.314 J/(mol·K).`,
+  given:`גז ${g.name} בטמפרטורה ${T} K.
+M(${g.name}) = ${g.M} g/mol
+התפלגות מקסוול-בולצמן: f(v) פרופורציונית ל-v²·exp(−Mv²/2RT), כאשר M בקילוגרמים למול.
+R = 8.314 J/(mol·K)`,
   parts:[
    {label:'א',kind:'numeric',unit:'m/s',
     question:'מהי המהירות ההסתברות ביותר v_mp?',
@@ -243,7 +268,10 @@ function genIG1(rand){
  const n=pDry*(Vml/1000)/(R_ATM*T);
  return {
   __meta:{T,pH2Omm,Vml,pTotmm},
-  given:`גז נאסף מעל מים בטמפרטורה ${tc}°C. נפח הגז שנאסף ${Vml} mL, והברומטר מראה ${pTotmm} mmHg. לחץ אדי המים הרווי ב-${tc}°C הוא ${pH2Omm} mmHg.`,
+  given:`גז נאסף מעל מים בטמפרטורה ${tc}°C.
+נפח הגז שנאסף: ${Vml} mL.
+הברומטר מראה ${pTotmm} mmHg.
+לחץ אדי המים הרווי ב-${tc}°C הוא ${pH2Omm} mmHg.`,
   parts:[
    {label:'א',kind:'numeric',unit:'mmHg',
     question:'מהו הלחץ החלקי של הגז היבש?',
@@ -275,7 +303,10 @@ function genCC1(rand){
  const P2=Math.exp(lnP2);
  return {
   __meta:{Hvap:s.Hvap,T1:s.T1,P1:s.P1,T2},
-  given:`לחץ האדים הרווי של ${s.name} ב-${s.T1} K הוא ${s.P1} mmHg. משוואת קלאוזיוס-קלפירון: ln(P₂/P₁) = −(ΔHvap/R)·(1/T₂ − 1/T₁), R = 8.314 J/(mol·K).`,
+  given:`לחץ האדים הרווי של ${s.name} ב-${s.T1} K הוא ${s.P1} mmHg.
+משוואת קלאוזיוס-קלפיירון:
+ln(P₂/P₁) = −(ΔHvap/R)·(1/T₂ − 1/T₁)
+R = 8.314 J/(mol·K)`,
   parts:[
    {label:'א',kind:'numeric',unit:'kJ/mol',
     question:`נמדד שב-${T2} K לחץ האדים הוא ${fmt(P2,4)} mmHg. חשבו את אנתלפיית האידוי ΔHvap.`,
@@ -310,7 +341,12 @@ function genCL1(rand){
  const osm=s.i*C*R_ATM*298;
  return {
   __meta:{M:s.M,i:s.i,grams,water},
-  given:`ממיסים ${fmtHe(grams)} גרם ${s.f} (M = ${s.M} g/mol) ב-${water} גרם מים. מניחים פירוק מלא (i = ${s.i}). Kf של מים 1.86 °C·kg/mol, R = 0.08206 L·atm/(mol·K), והטמפרטורה 25°C.`,
+  given:`ממיסים ${fmtHe(grams)} גרם ${s.f} ב-${water} גרם מים.
+M(${s.f}) = ${s.M} g/mol
+מניחים פירוק מלא: i = ${s.i}.
+Kf של מים: 1.86 °C·kg/mol.
+הטמפרטורה: 25°C.
+R = 0.08206 L·atm/(mol·K)`,
   parts:[
    {label:'א',kind:'numeric',unit:'°C',
     question:'בכמה מעלות מתחת לאפס תקפא התמיסה?',
@@ -345,7 +381,9 @@ function genCL2(rand){
  const aBack=(iBack-1)/(s.nu-1);
  return {
   __meta:{nu:s.nu,alpha,molal},
-  given:`תמיסה של ${s.f} במולליות ${fmtHe(molal)} mol/kg נקפאת ב-−${dTfR}°C. Kf של מים 1.86 °C·kg/mol. אילו הייתה התמיסה אידיאלית עם פירוק מלא, i היה ${s.nu}.`,
+  given:`תמיסה של ${s.f} במולליות ${fmtHe(molal)} mol/kg נקפאת ב-−${dTfR}°C.
+Kf של מים: 1.86 °C·kg/mol.
+אילו הייתה התמיסה אידיאלית עם פירוק מלא, i היה ${s.nu}.`,
   parts:[
    {label:'א',kind:'numeric',unit:'',
     question:'מהו גורם ואן \'ט הוף האפקטיבי i בתמיסה?',
@@ -390,7 +428,19 @@ function genNC1(rand){
  const Emol=E*96.485e6;                       // kJ per mole (1 eV/molecule = 96.485 kJ/mol)
  return {
   __meta:{react:r.react,prod:r.prod,missing:r.missing},
-  given:`נתונה התגובה הגרעינית (בצורתה המלאה): ${r.text}. מסות אטומיות (u): H-1 = 1.00783; H-2 = 2.01410; H-3 = 3.01605; He-4 = 4.00260; Li-7 = 7.01600; n = 1.00866; Th-234 = 234.04360; U-238 = 238.05079. ההמרה: 1 u = 931.5 MeV, ו-1 eV לחלקיק שווה 96.485 kJ/mol.`,
+  given:`נתונה התגובה הגרעינית (בצורתה המלאה): ${r.text}
+מסות אטומיות (u):
+H-1 = 1.00783
+H-2 = 2.01410
+H-3 = 3.01605
+He-4 = 4.00260
+Li-7 = 7.01600
+n = 1.00866
+Th-234 = 234.04360
+U-238 = 238.05079
+המרות:
+1 u = 931.5 MeV
+1 eV לחלקיק = 96.485 kJ/mol`,
   parts:[
    {label:'א',kind:'concept',
     question:`השלימו את התגובה: ${r.shown} נמקו במאזן מספר מסה ומטען.`,
@@ -431,7 +481,10 @@ function genNC2(rand){
  const x1=(p.avg-p.m2)/(p.m1-p.m2);
  return {
   __meta:{m1:p.m1,m2:p.m2,avg:p.avg},
-  given:`ליסוד ${p.el} שני איזוטופים טבעיים: ${p.a1} במסה ${p.m1} u ו-${p.a2} במסה ${p.m2} u. המסה האטומית הממוצעת בטבע היא ${p.avg} u.`,
+  given:`ליסוד ${p.el} שני איזוטופים טבעיים:
+${p.a1} = ${p.m1} u
+${p.a2} = ${p.m2} u
+המסה האטומית הממוצעת בטבע היא ${p.avg} u.`,
   parts:[
    {label:'א',kind:'numeric',unit:'',
     question:`מהו השבר המולרי של ${p.a1} בטבע?`,
@@ -465,7 +518,13 @@ function genST1(rand){
  const VO2=n*c.o2*22.414;
  return {
   __meta:{M:c.M,co2:c.co2,h2o:c.h2o,o2:c.o2,grams,nCO2,nH2O},
-  given:`${fmtHe(grams)} גרם של תרכובת אורגנית המכילה C, H ו-O בלבד נשרפו לחלוטין. התקבלו ${nCO2} mol של CO₂ ו-${nH2O} mol של H₂O. (מסות אטומיות: C = 12.011, H = 1.008, O = 15.999; נפח מולרי ב-STP: 22.414 L.)`,
+  given:`${fmtHe(grams)} גרם של תרכובת אורגנית המכילה C, H ו-O בלבד נשרפו לחלוטין.
+התקבלו ${nCO2} mol CO₂ ועוד ${nH2O} mol H₂O.
+מסות אטומיות:
+C = 12.011
+H = 1.008
+O = 15.999
+נפח מולרי ב-STP: 22.414 L.`,
   parts:[
    {label:'א',kind:'numeric',unit:'g',
     question:'כמה גרמים של חמצן היו בדגימה?',
@@ -501,7 +560,13 @@ function genDS1(rand){
  const P2=y1*p.a.P+(1-y1)*p.b.P, y2=y1*p.a.P/P2;
  return {
   __meta:{Pa:p.a.P,Pb:p.b.P,Ma:p.a.M,Mb:p.b.M,mA,mB},
-  given:`מערבבים ${mA} גרם ${p.a.name} (M = ${p.a.M} g/mol) עם ${mB} גרם ${p.b.name} (M = ${p.b.M} g/mol). התמיסה אידיאלית. לחצני האדים הרוויים: ${p.a.name} ${p.a.P} mmHg, ${p.b.name} ${p.b.P} mmHg.`,
+  given:`מערבבים ${mA} גרם ${p.a.name} עם ${mB} גרם ${p.b.name}.
+M(${p.a.name}) = ${p.a.M} g/mol
+M(${p.b.name}) = ${p.b.M} g/mol
+התמיסה אידיאלית.
+לחצני האדים הרוויים:
+${p.a.name}: ${p.a.P} mmHg
+${p.b.name}: ${p.b.P} mmHg`,
   parts:[
    {label:'א',kind:'numeric',unit:'mmHg',
     question:'מה לחץ האדים הכולל מעל התמיסה?',
@@ -540,7 +605,12 @@ function genDS2(rand){
  const xA=Pdew*yA/p.a.P;
  return {
   __meta:{Pa:p.a.P,Pb:p.b.P,yA},
-  given:`תערובת אדים של ${p.a.name} ו-${p.b.name} עם שבר מולרי ${p.a.name} y = ${fmtHe(yA)} נדחסת באטיות בטמפרטורה קבועה. לחצני הרוויה: ${p.a.name} ${p.a.P} mmHg, ${p.b.name} ${p.b.P} mmHg. התמיסה אידיאלית.`,
+  given:`תערובת אדים של ${p.a.name} ושל ${p.b.name} נדחסת באטיות בטמפרטורה קבועה.
+שבר מולרי ${p.a.name}: y = ${fmtHe(yA)}
+לחצני הרוויה:
+${p.a.name}: ${p.a.P} mmHg
+${p.b.name}: ${p.b.P} mmHg
+התמיסה אידיאלית.`,
   parts:[
    {label:'א',kind:'numeric',unit:'mmHg',
     question:'באיזה לחץ מתחילה הטיפה הראשונה להתעבות (נקודת הטל)?',
@@ -575,7 +645,9 @@ function genRA1(rand){
  const PAs=(P1r*xb2-P2r*xb1)/det,PBs=(xa1*P2r-xa2*P1r)/det;
  return {
   __meta:{PA,PB,nA1,nB1,addA},
-  given:`שני נוזלים A ו-B יוצרים תמיסה אידיאלית. תמיסה של ${fmtHe(nA1)} mol מ-A ו-${fmtHe(nB1)} mol מ-B נותנת לחץ אדים כולל ${P1r} mmHg. אחרי הוספת ${fmtHe(addA)} mol של A הלחץ הכולל הוא ${P2r} mmHg.`,
+  given:`שני נוזלים A ו-B יוצרים תמיסה אידיאלית.
+תמיסה של ${fmtHe(nA1)} mol מ-A ועוד ${fmtHe(nB1)} mol מ-B נותנת לחץ אדים כולל של ${P1r} mmHg.
+אחרי הוספת ${fmtHe(addA)} mol של A הלחץ הכולל הוא ${P2r} mmHg.`,
   parts:[
    {label:'א',kind:'numeric',unit:'mmHg',
     question:'מהו לחץ האדים הרווי של A הטהור?',
@@ -613,7 +685,10 @@ function genHC1(rand){
  const qMono=n*1.5*R_J*dT;
  return {
   __meta:{cv:k.cv,n,dT,q},
-  given:`${fmtHe(n)} mol של גז לא ידוע בכלי קשיח מחוממים ב-${dT} K, ונמדד שהחום הנדרש הוא ${q} J. הגז אידיאלי; R = 8.314 J/(mol·K).`,
+  given:`${fmtHe(n)} mol של גז לא ידוע בכלי קשיח מחוממים ב-${dT} K.
+החום הנדרש שנמדד: ${q} J.
+הגז אידיאלי.
+R = 8.314 J/(mol·K)`,
   parts:[
    {label:'א',kind:'numeric',unit:'J/(mol·K)',
     question:'מהו קיבול החום המולרי בנפח קבוע של הגז?',
@@ -651,7 +726,13 @@ function genRG4(rand){
  const Z2=P2*V2/(nCO2*R_ATM*T2);
  return {
   __meta:{V,nCO,nO2,T,Pr,V2,T2},
-  given:`בכלי ${V}.00 L יש ${fmtHe(nCO)} mol CO ו-${fmtHe(nO2)} mol O₂ ב-${T} K. מתרחשת תגובה חלקית 2CO + O₂ → 2CO₂ והלחץ הסופי הוא ${Pr} atm (בקירוב אידיאלי). לאחר מכן מבודדים את כל ה-CO₂ ומעבירים לכלי ${fmtHe(V2)} L ב-${T2} K (שם: a = ${g.a}, b = ${g.b}).`,
+  given:`בכלי ${V}.00 L יש ${fmtHe(nCO)} mol CO ועוד ${fmtHe(nO2)} mol O₂ ב-${T} K.
+מתרחשת תגובה חלקית: 2CO + O₂ → 2CO₂
+הלחץ הסופי הוא ${Pr} atm (בקירוב אידיאלי).
+לאחר מכן מבודדים את כל ה-CO₂ ומעבירים לכלי ${fmtHe(V2)} L ב-${T2} K.
+פרמטרי הגז המבודד:
+a = ${g.a} L²·atm/mol²
+b = ${g.b} L/mol`,
   parts:[
    {label:'א',kind:'numeric',unit:'%',
     question:'אחוז ה-CO שהגיב?',
@@ -685,7 +766,10 @@ function genRG5(rand){
  const Z=1/(1-g.b*rho)-g.a*rho/(R_ATM*TB);
  return {
   __meta:{a:g.a,b:g.b,rho},
-  given:`גז מודל עם a = ${g.a} L²·atm/mol² ו-b = ${g.b} L/mol (R = 0.08206).`,
+  given:`גז מודל עם הפרמטרים:
+a = ${g.a} L²·atm/mol²
+b = ${g.b} L/mol
+R = 0.08206 L·atm/(mol·K)`,
   parts:[
    {label:'א',kind:'numeric',unit:'K',
     question:'מהי טמפרטורת בויל T_B של הגז?',
@@ -721,7 +805,12 @@ function genCR1(rand){
  const mass=intRange(rand,50,300);
  return {
   __meta:{M:m.M,r:m.r,z:m.z,mass},
-  given:`מתכת ${m.name} עם M = ${m.M} g/mol ורדיוס אטומי ${m.r} pm. הצפיפות הנמדדת ${fmtHe(rhoTrue,5)} g/cm³. המבנה הוא BCC או FCC. Nₐ = 6.022×10²³.`,
+  given:`מתכת ${m.name}:
+M = ${m.M} g/mol
+רדיוס אטומי: ${m.r} pm.
+הצפיפות הנמדדת: ${fmtHe(rhoTrue,5)} g/cm³.
+המבנה הוא BCC או FCC.
+Nₐ = 6.022×10²³`,
   parts:[
    {label:'א',kind:'numeric',unit:'pm',
     question:'מהי צלע תא היחידה אם המבנה BCC?',
@@ -754,7 +843,13 @@ function genPH1(rand){
  const PextLow=Math.round(P2*intRange(rand,4,7)/10),PextHigh=Math.round(P2*intRange(rand,13,18)/10);
  return {
   __meta:{Hvap,T1,P1,T2,PextLow,PextHigh},
-  given:`לחומר מודל T_c = ${Tc} K ו-P_c = ${Pc} MPa. בטווח ${T1}-${T2} K אין מוצק. P°(${T1} K) = ${P1} kPa ו-ΔHvap = ${fmtHe(Hvap/1000)} kJ/mol בקירוב קבוע. R = 8.314 J/(mol·K).`,
+  given:`לחומר מודל:
+T_c = ${Tc} K
+P_c = ${Pc} MPa
+בטווח ${T1}-${T2} K אין מוצק.
+P°(${T1} K) = ${P1} kPa
+ΔHvap = ${fmtHe(Hvap/1000)} kJ/mol (בקירוב קבוע)
+R = 8.314 J/(mol·K)`,
   parts:[
    {label:'א',kind:'numeric',unit:'kPa',
     question:`חשבו את לחץ האדים הרווי ב-${T2} K.`,
@@ -784,7 +879,12 @@ function genMX1(rand){
  const P0=intRange(rand,23,30);
  return {
   __meta:{i:salt.i,nSalt,nSugar,water,P0},
-  given:`תמיסה מכילה ${fmtHe(nSalt,4)} mol ${salt.f} בפירוק מלא (i = ${salt.i}) ו-${fmtHe(nSugar,4)} mol סוכר שאינו מתפרק, ב-${water} גרם מים. Kf = 1.86 °C·kg/mol; ב-300 K, P°(מים) = ${P0} mmHg ו-R = 0.08206.`,
+  given:`תמיסה ב-${water} גרם מים, מכילה:
+${fmtHe(nSalt,4)} mol ${salt.f} בפירוק מלא: i = ${salt.i}
+${fmtHe(nSugar,4)} mol סוכר שאינו מתפרק
+Kf = 1.86 °C·kg/mol
+ב-300 K נתון: P°(מים) = ${P0} mmHg
+R = 0.08206 L·atm/(mol·K)`,
   parts:[
    {label:'א',kind:'numeric',unit:'°C',
     question:'בכמה מעלות מתחת לאפס תקפא התמיסה?',
@@ -817,7 +917,11 @@ function genMX2(rand){
  const osm=iBack*(n0/V)*R_ATM*300;
  return {
   __meta:{n0,water,alpha},
-  given:`${fmtHe(n0,4)} mol NaHA הומסו ב-${water} גרם מים. המלח מתפרק מלא ל-Na⁺ ו-HA⁻; חלק מה-HA⁻ מתפרק ל-H⁺ ו-A²⁻. נמדדה ירידת קיפאון ${dTf}°C (Kf = 1.86). נפח התמיסה ${fmtHe(V)} L.`,
+  given:`${fmtHe(n0,4)} mol NaHA הומסו ב-${water} גרם מים.
+המלח מתפרק מלא ליוני Na⁺ ו-HA⁻, וחלק מה-HA⁻ מתפרק ל-H⁺ ו-A²⁻.
+נמדדה ירידת קיפאון ${dTf}°C.
+Kf = 1.86 °C·kg/mol
+נפח התמיסה: ${fmtHe(V)} L.`,
   parts:[
    {label:'א',kind:'numeric',unit:'',
     question:'מהם i ודרגת הפירוק השניוני α?',
@@ -866,7 +970,14 @@ function genCH1(rand){
  const limIII=nHCl<needHCl?'HCl':(nHCl>needHCl?'Na₂CO₃':'שניהם (כמויות סטויכיומטריות)');
  return {
   __meta:{mNa,nCO2,nHCl,T,P,Vsol,aliq,Vf},
-  given:`בתהליך תעשייתי מכניסים ${fmtHe(mNa)} g נתרן (M = 23 g/mol) לשלוש תגובות עוקבות. I: 2Na(s) + 2H₂O(l) → 2NaOH(aq) + H₂(g). II: 2NaOH(aq) + CO₂(g) → Na₂CO₃(s) + H₂O(l); בשלב זה מספקים ${nCO2} mol CO₂. III: Na₂CO₃(s) + 2HCl(aq) → 2NaCl(aq) + H₂O(l) + CO₂(g); בשלב זה מספקים ${nHCl} mol HCl. כל NaOH שנוצר בשלב I עובר לשלב II, ו-Na₂CO₃ שנוצר עובר לשלב III. הטמפרטורה ${T} K והלחץ ${fmtHe(P)} atm. R = 0.082 L·atm/(mol·K).`,
+  given:`בתהליך תעשייתי מכניסים ${fmtHe(mNa)} g נתרן לשלוש תגובות עוקבות:
+I: 2Na(s) + 2H₂O(l) → 2NaOH(aq) + H₂(g)
+II: 2NaOH(aq) + CO₂(g) → Na₂CO₃(s) + H₂O(l) — מספקים ${nCO2} mol CO₂
+III: Na₂CO₃(s) + 2HCl(aq) → 2NaCl(aq) + H₂O(l) + CO₂(g) — מספקים ${nHCl} mol HCl
+כל NaOH שנוצר בשלב I עובר לשלב II, וכל Na₂CO₃ שנוצר עובר לשלב III.
+M(Na) = 23 g/mol
+הטמפרטורה ${T} K והלחץ ${fmtHe(P)} atm.
+R = 0.082 L·atm/(mol·K)`,
   parts:[
    {label:'א',kind:'numeric',unit:'mol',
     question:'כמה mol Na₂CO₃ נוצרים בשלב II? (חשבו כל שלב בנפרד.)',
@@ -921,7 +1032,12 @@ function genCH2(rand){
  const conc=nFe/(Vs/1000);
  return {
   __meta:{ratio:ox.ratio,Cx,Vs,Vt},
-  given:`ריכוז יוני Fe²⁺ במים נקבע כך: מוסיפים OH⁻ ומשקיעים Fe(OH)₂, מפרידים את המשקע, ממיסים אותו בתמיסה חומצית ומבצעים טיטרציה עם תמיסת ${ox.name} בריכוז ${Cx} M. דגימת המים היא ${Vs} mL והטיטרציה צרכה ${Vt} mL תמיסת ${ox.name}. התגובה: ${ox.eq}. (M(Fe) = 56, M(Fe(OH)₂) = 90 g/mol.)`,
+  given:`ריכוז יוני Fe²⁺ במים נקבע כך: מוסיפים OH⁻ ומשקיעים Fe(OH)₂, מפרידים את המשקע, ממיסים אותו בתמיסה חומצית ומבצעים טיטרציה עם תמיסת ${ox.name} בריכוז ${Cx} M.
+דגימת המים: ${Vs} mL.
+הטיטרציה צרכה ${Vt} mL תמיסת ${ox.name}.
+התגובה: ${ox.eq}
+M(Fe) = 56 g/mol
+M(Fe(OH)₂) = 90 g/mol`,
   parts:[
    {label:'א',kind:'numeric',unit:'mol',
     question:`כמה mol Fe²⁺ הכיל המשקע שהומס? (חשבו קודם את מספר ה-mol של ${ox.ion} שנצרכו.)`,
@@ -991,7 +1107,9 @@ function genCH3(rand){
  const full=rx.species.filter(s=>!s.p).map(s=>`${s.c>1?s.c:''}${s.f}`).join(' + ')+' → '+rx.species.filter(s=>s.p).map(s=>`${s.c>1?s.c:''}${s.f}`).join(' + ');
  return {
   __meta:{id:rx.id,keyC,waterC,redC,oxC,nOx,e:rx.e,totalE:rx.e*redC},
-  given:`התגובה הבאה מתרחשת בתמיסה ${rx.medium}: ${rx.skeleton}. אזנו אותה בשיטת חצאי התגובות (חמצון וחיזור ואז איזון חמצן ומימן לפי הסביבה).`,
+  given:`התגובה הבאה מתרחשת בתמיסה ${rx.medium}:
+${rx.skeleton}
+אזנו אותה בשיטת חצאי התגובות: חמצון וחיזור, ואז איזון חמצן ומימן לפי הסביבה.`,
   parts:[
    {label:'א',kind:'numeric',unit:'',
     question:'כמה אלקטרונים מועברים בסך הכל מהמחזר למחמצן במשוואה המאוזנת?',
@@ -1029,7 +1147,13 @@ function genCH4(rand){
  const Ek=1.5*R_J*T;
  return {
   __meta:{Ma:pair.a.M,Mb:pair.b.M,VA,VB,PA,PB,T},
-  given:`כלי A בנפח ${VA} L מכיל ${pair.a.n} (M = ${pair.a.M} g/mol) בלחץ ${PA} atm. כלי B בנפח ${VB} L מכיל ${pair.b.n} (M = ${pair.b.M} g/mol) בלחץ ${PB} atm. שניהם בטמפרטורה ${T} K. פותחים את הברז בין הכלים והגזים מתערבבים בטמפרטורה קבועה (שני הגזים אידיאליים ולא מגיבים). אחר כך מאפשרים לתערובת לדלוף (אפוזיה) דרך נקב זעיר אל כלי מרוקן.`,
+  given:`שני כלים בטמפרטורה ${T} K:
+כלי A: נפח ${VA} L, מכיל ${pair.a.n} בלחץ ${PA} atm.
+כלי B: נפח ${VB} L, מכיל ${pair.b.n} בלחץ ${PB} atm.
+M(${pair.a.name}) = ${pair.a.M} g/mol
+M(${pair.b.name}) = ${pair.b.M} g/mol
+פותחים את הברז בין הכלים והגזים מתערבבים בטמפרטורה קבועה (שני הגזים אידיאליים ולא מגיבים).
+אחר כך מאפשרים לתערובת לדלוף (אפוזיה) דרך נקב זעיר אל כלי מרוקן.`,
   parts:[
    {label:'א',kind:'numeric',unit:'atm',
     question:'מהו הלחץ הכולל לאחר הערבוב?',

@@ -1,4 +1,4 @@
-import {bidiElement} from './bidi-react.js';
+import {bidiElement} from './bidi-display.js';
 import React,{useEffect,useState} from 'react';
 import {onAuthStateChanged,signInWithPopup,signInWithEmailAndPassword,createUserWithEmailAndPassword,GoogleAuthProvider} from 'firebase/auth';
 import {auth} from './firebase-init.js';

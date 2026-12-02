@@ -2,7 +2,7 @@ import {ReadAloudTrial} from './ReadAloudTrial.jsx';
 import {ProfessorFormulaSheet} from './ProfessorFormulaSheet.jsx';
 import {FormulaPrint} from './FormulaPrint.jsx';
 import {PageTitle} from './PageTitle.jsx';
-import {bidiElement} from './bidi-react.js';
+import {bidiElement} from './bidi-display.js';
 import {SourceTooltip} from './SourceTooltip.jsx';
 import React,{useState,useEffect,useRef} from 'react';
 import catalogue from '#catalogue';

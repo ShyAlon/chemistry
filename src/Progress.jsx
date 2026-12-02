@@ -1,5 +1,5 @@
 import React,{useEffect,useMemo,useState} from 'react';
-import {bidiElement} from './bidi-react.js';
+import {bidiElement} from './bidi-display.js';
 import {sessions} from './practice-sessions.js';import {buildManifest,recordId} from './progress-model.js';import {createProgressStore} from './progress-store.js';import {auth,db} from './firebase-init.js';import {firebaseProgressGateway} from './progress-firebase.js';
 const empty={phase:'loading',progress:{},pending:0,storageFailed:false,error:''};
 export function useProgress(uid,courses){const [state,setState]=useState(empty),manifest=useMemo(()=>buildManifest(courses,sessions),[courses]);const store=useMemo(()=>{let storage;try{storage=localStorage}catch{storage={getItem(){throw Error('storage')},setItem(){throw Error('storage')}}}return createProgressStore({uid,storage,manifest,online:()=>navigator.onLine,gateway:firebaseProgressGateway(uid,manifest,{db,account:()=>auth.currentUser}),changed:setState});},[uid,manifest]);

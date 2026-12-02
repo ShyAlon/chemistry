@@ -1,4 +1,4 @@
-import {bidiElement} from './bidi-react.js';
+import {bidiElement} from './bidi-display.js';
 import React,{useEffect,useRef,useState} from 'react';
 import {getSession,subscribeSession,getPrefs,subscribePrefs,setVoice,setRate,setStripVisible,localHebrewVoices} from './read-aloud/session.js';
 const statusLabels={idle:'מוכן להקראה',starting:'מתחיל להקריא',playing:'מקריא',paused:'מושהה',finished:'הנושא הסתיים',error:'ההקראה נעצרה'};

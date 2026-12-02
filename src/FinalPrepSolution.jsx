@@ -1,5 +1,5 @@
 import React from 'react';
-import {bidiElement} from './bidi-react.js';
+import {bidiElement} from './bidi-display.js';
 import {exerciseFormulaContext} from './formula-metadata.js';
 import {Formula} from './Formula.js';
 // Explicit authored blocks only. Historical lessons and bidi inference are unchanged.

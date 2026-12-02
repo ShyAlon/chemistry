@@ -1,4 +1,4 @@
-import {bidiElement} from './bidi-react.js';
+import {bidiElement} from './bidi-display.js';
 import React from 'react';
 import {SourceTooltip} from './SourceTooltip.jsx';
 import {papers} from './paper-discussions.js';

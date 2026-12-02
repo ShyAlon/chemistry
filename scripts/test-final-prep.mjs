@@ -13,6 +13,8 @@ import {bidiElement} from '../src/bidi-react.js';
 import {DisplayMath} from '../src/scientific-text.js';
 import {resolveConstants} from '../src/constants.js';
 import {formulaPresentation} from '../src/formula-presentation.js';
+import {normalizeSuperscripts} from '../src/superscripts.js';
+const shownText=t=>normalizeSuperscripts(t).replace(/\^\{([^}]*)\}/g,'$1');
 import {loadStyles} from './lib/load-styles.mjs';
 
 // Real Chromium, local build only: no external network, models, databases or accounts.
@@ -91,7 +93,7 @@ try{
      // A plain left side (no slash/bracket) must open the display, so a different stacked equation cannot satisfy this one.
      const lead=/[\/()^√]/.test(left)?'':left.replaceAll('_','').replace(/\s/g,'').normalize('NFC')+'=';
      assert.ok(await js(`Array.from(document.querySelectorAll('.display-math')).some(e=>{const t=e.textContent.normalize('NFC');return e.querySelector('.math-fraction')&&t.includes(${JSON.stringify(token)})&&t.replace(/\\s/g,'').startsWith(${JSON.stringify(lead)})})`),'reviewed stacked-fraction equation missing '+id+' '+b.text+' (token '+token+')');continue}
-    if(b.layout==='equation')assert.ok(await js(`Array.from(document.querySelectorAll('.display-math')).some(e=>e.textContent.normalize('NFC').includes(${JSON.stringify(resolveConstants(b.text).split('    ')[0].replaceAll('_','').normalize('NFC'))}))`),'equation rendered '+id+' '+b.text+'; actual: '+await js(`Array.from(document.querySelectorAll('.display-math')).map(e=>e.textContent).join('|')`));
+    if(b.layout==='equation')assert.ok(await js(`Array.from(document.querySelectorAll('.display-math')).some(e=>e.textContent.normalize('NFC').includes(${JSON.stringify(shownText(resolveConstants(b.text).split('    ')[0]).replaceAll('_','').normalize('NFC'))}))`),'equation rendered '+id+' '+b.text+'; actual: '+await js(`Array.from(document.querySelectorAll('.display-math')).map(e=>e.textContent).join('|')`));
    }
    await assertWidth(id+' theory '+width);
    if(id==='G10'){

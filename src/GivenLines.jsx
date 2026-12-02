@@ -1,6 +1,6 @@
 import './given-lines.css';
 import React from 'react';
-import {bidiElement} from './bidi-react.js';
+import {bidiElement} from './bidi-display.js';
 import {ScientificText} from './scientific-text.js';
 import {splitGivenLines,givenLineDir} from './given-lines.js';
 // One statement per line, so a phone never wraps one statement's numbers into

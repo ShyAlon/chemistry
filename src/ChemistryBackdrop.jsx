@@ -1,4 +1,4 @@
-import {bidiElement} from './bidi-react.js';
+import {bidiElement} from './bidi-display.js';
 import React,{useEffect,useRef} from 'react';
 
 // Decorative orbital/bond sketches, not diagrams used to teach a chemical model.

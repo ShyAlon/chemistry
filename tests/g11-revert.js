@@ -104,6 +104,6 @@ export function revertG1(t){
  if(t?.id==='G3'||t?.id==='G5'||t?.id==='G6'||t?.id==='G7'||t?.id==='G8'||t?.id==='G16')return revertG11(t);
  if(t?.id!=='G1'&&t?.id!=='G2'&&t?.id!=='G4')return t;
  const list=JSON.parse(_rf(new URL('../src/practice-corrections.json',import.meta.url))).filter(c=>c.topic===t.id);
- for(const c of list){if(c.worked){const w=t.content.worked.find(w=>w.title===c.worked&&w.content[1]===c.after);if(!w){if(c.layer)continue;throw new Error('G1 worked correction missing')}w.content[1]=c.before;continue}const b=t.content.theory.find(b=>b.text===c.after);if(!b){if(c.layer)continue;throw new Error('G1 correction missing')}b.text=c.before}
+ for(const c of list){if(c.worked){const line=c.workedLine??1;const w=t.content.worked.find(w=>w.title===c.worked&&w.content[line]===c.after);if(!w){if(c.layer)continue;throw new Error('G1 worked correction missing')}w.content[line]=c.before;continue}if(c.quizId){const q=t.content.quiz.find(q=>q.id===c.quizId&&q.prompt===c.after);if(!q){if(c.layer)continue;throw new Error('G1 quiz correction missing')}q.prompt=c.before;continue}const b=t.content.theory.find(b=>b.text===c.after);if(!b){if(c.layer)continue;throw new Error('G1 correction missing')}b.text=c.before}
  return t;
 }

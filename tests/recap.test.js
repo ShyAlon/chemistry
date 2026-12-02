@@ -45,6 +45,8 @@ test('entire General Chemistry course is unchanged outside the flagged batch3 ex
  c.topics.find(t=>t.id==='G10').content.worked[0].content=['GC4 עמ׳ 7: מה האנרגיה הקינטית התרגומית הממוצעת למול ב-25°C? R=8.3145.','E=1.5×8.3145×298.15=3718.55 J/mol. למולקולה מחלקים ב-6.022×10²³ ומקבלים כ-6.175×10⁻²¹ J.'];
  // G10 worked 2 question line lost its GC4 page locators in the page-locator sweep; baselines keep the pre-sweep line.
  c.topics.find(t=>t.id==='G10').content.worked[1].content[0]='GC4 עמ׳ 20: N₂ נותן בתא ריק 0.200 atm לאחר זמן נתון. מה לחץ Br₂ באותו זמן ובאותם תנאים? M(N₂)=28, M(Br₂)=160.';
+ // G9 question lines lost their course-material locators in the page-locator sweep; baselines keep the pre-sweep lines.
+ {const g9=c.topics.find(t=>t.id==='G9');g9.content.worked[0].content[0]='תרגיל בית 4 שאלה 2: גז עובר מ-2.50 ל-1.50 L ומ-25°C ל-50°C. הלחץ ההתחלתי 1.10 atm.';g9.content.worked[1].content[0]='שאלות לדוגמא 2: H₂ ב-762 mmHg וב-2.35 L, He ב-728 mmHg וב-3.17 L, אותה טמפרטורה. מה הלחץ הסופי?';g9.content.quiz.find(q=>q.id===3).prompt='תרגיל בית 4 שאלה 5: גז שמסתו 0.382 g נאסף בנפח 0.256 L ב-28°C. לחץ כולל 1.006 atm ולחץ אדי מים 0.037 atm. R=0.082. מה המסה המולרית?';g9.content.quiz.find(q=>q.id===4).prompt='תרגיל בית 4 שאלה 1: תערובת CH₄ ו-C₂H₂ בלחץ 63 mmHg נותנת בשריפה CO₂ בלחץ 96 mmHg באותו V,T. מה השבר המולי של CH₄?';g9.content.quiz.find(q=>q.id===5).prompt='תרגיל בית 4 שאלה 7: 3 mol N₂F₄, מחצית מתפרקת ל-2NF₂. מה הלחץ החלקי של NF₂ אם הלחץ הכולל 750 mmHg?'}
  {const th=c.topics.find(t=>t.id==='G10').content.theory;
  for(const b of th)delete b.id; // stable ids added for source-coverage mapping; baseline keeps the pre-id digest.
  }

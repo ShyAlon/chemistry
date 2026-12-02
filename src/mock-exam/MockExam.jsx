@@ -3,6 +3,7 @@ import {bidiElement} from '../bidi-react.js';
 import {mathNotation} from '../math-notation.js';
 import {normalizeBidiText} from '../bidi.js';
 import {PageTitle} from '../PageTitle.jsx';
+import {GivenLines} from '../GivenLines.jsx';
 import {templates84101,fmtHe} from './templates-84101.js';
 import {createAttempt,scoreAttempt,submitAttempt,markNumeric,PAPER_SIZE} from './attempt.js';
 import {createMockExamStore} from './store.js';
@@ -140,7 +141,7 @@ export function MockExam({user}){
   {active.questions.map((q,qi)=><article key={q.templateId} className="question panel practice-question" aria-labelledby={q.templateId}>
    <div className="exercise-index">שאלה <bdi dir="ltr">{qi+1}/{active.questions.length}</bdi> · <bdi dir="ltr">{q.area}</bdi></div>
    <h3 id={q.templateId}>{q.title}</h3>
-   {bidiElement('p',null,q.given)}
+   <GivenLines text={q.given}/>
    {q.parts.map(p=>{
     const draft=active.drafts?.[q.templateId]?.[p.label]??'';
     const correct=submitted&&p.kind==='numeric'?markNumeric(draft,p.answer):null;

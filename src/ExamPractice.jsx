@@ -3,6 +3,7 @@ import React,{useState} from 'react';
 import {bidiElement} from './bidi-react.js';
 import {PageTitle} from './PageTitle.jsx';
 import {ScientificText} from './scientific-text.js';
+import {GivenLines} from './GivenLines.jsx';
 import {SolutionText,ProblemText} from './SolutionText.jsx';
 const RichRun=({text})=><ScientificText runs={[text]}/>;
 import {exam84101,examNote} from './exam-84101.js';
@@ -18,7 +19,7 @@ export function ExamPractice(){
   <details className="practice-source"><summary>על השאלות והקבועים</summary><p><ScientificText runs={[examNote]}/></p><p>השאלות נבנו מסוגי השאלות בסט הדוגמאות של הקורס, בלי להעתיק ממנו: הדגש הוא גזים ממשיים, חישוב a ו-b ממדידות, מאזן מולים לפני דחיסה, טמפרטורת בויל, גבישים ותמיסות, לצד התרגול הקיים בתורה קינטית, זיקוק וגרעין. הנתונים החדשים הם תרחישי לימוד מקוריים, לא מפתח רשמי ולא טענה לכיסוי סילבוס שלא נמסר.</p></details>
   {!problem?<section className="practice-session-grid" aria-label="בחירת שאלה">{ordered.map((p,i)=><article className="panel practice-session-card" key={p.id}><div className="exercise-index" dir="ltr">PROBLEM {i+1}/{exam84101.length}</div><h2>{p.title}</h2><p><bdi dir="rtl">{p.topics}</bdi> · {p.parts.length} סעיפים</p><button className="primary" onClick={()=>open(p.id)}>לשאלה ←</button></article>)}</section>:<>
    <div className="practice-session-heading"><h2>{problem.title}</h2><button className="secondary" onClick={()=>setActive(null)}>כל השאלות</button></div>
-   <section className="panel exam-given"><span className="eyebrow">נתונים</span><p><ScientificText runs={[problem.given]}/></p></section>
+   <section className="panel exam-given"><span className="eyebrow">נתונים</span><GivenLines text={problem.given}/></section>
    {problem.parts.map((part,i)=><ExamPart key={part.label} part={part} index={i} contextId={problem.title}/>)}
   </>}
  </main>;

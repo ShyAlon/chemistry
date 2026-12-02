@@ -30,6 +30,7 @@ import catalogue from '#catalogue';
 import {resolveConstants} from './constants.js';
 import {wavelengthColor,numericCorrect,parseNumber,configuration,parseRoute} from './logic.js';
 import './style.css';
+import './floating-clearance.css';
 import './equation-wrap.css';
 import './radii-lists.css';
 import {orbitalFor} from './orbitals.js';

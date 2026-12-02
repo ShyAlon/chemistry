@@ -61,11 +61,12 @@ test('displayed compact Maxwell expression retains pi in its exponent',()=>{
 
 test('batch4 slide-10 layer: explicit Maxwell-Boltzmann fraction equation, legend and equivalence',()=>{
  const allG10=t('G10').content.theory;
- const mbIntro=allG10.find(b=>b.batch4&&b.text?.includes('שקופית 10'));
+ // The intro text no longer carries the slide reference; locate the batch4 intro by its self-sufficient lead phrase.
+ const mbIntro=allG10.find(b=>b.batch4&&b.text?.includes('הצורה המפורשת לחישוב שבר המולקולות'));
  const blocks=allG10.slice(allG10.indexOf(mbIntro),allG10.indexOf(mbIntro)+3);
  assert.equal(blocks.length,3);
  const [intro,eq,legend]=blocks;
- assert.ok(intro.text.includes('משוואת מקסוול–בולצמן')&&intro.text.includes('שקופית 10'));
+ assert.ok(intro.text.includes('משוואת מקסוול–בולצמן'));
  assert.equal(eq.layout,'equation');
  assert.ok(eq.text.replace(/ +/g,'').includes('ΔN/N≈4π(Mw/(2πRT))^(3/2)·v²·exp(−Mwv²/(2RT))·Δv'));
  for(const [v,dv,M,T] of [[410,20,.017,313.15],[571,1,.044,473.15]]){

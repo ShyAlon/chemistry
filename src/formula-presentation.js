@@ -10,7 +10,7 @@ export const formulaPresentations=new Map([
  ["ΔN/N ≈ 4π(Mw/(2πRT))^(3/2)·v²·exp(−Mwv²/(2RT))·Δv","frac{ΔN}{N} ≈ 4π(frac{Mw}{2πRT})^(3/2)   ·v²·e^(−frac{Mwv²}{2RT})·Δv"],
  ["r_A/r_B = √(M_B/M_A)","frac{r_A}{r_B} = √(M_B/M_A)"],
  ["Z = PV/(nRT)","Z = frac{PV}{nRT}"],
- ["(P + a·n²/V²)(V − nb) = nRT","(P + frac{a·n²}{V²})(V − nb) = nRT"],
+ ["(P + a·n²/V²)(V − nb) = nRT","(P + frac{a·n²}{V²})   (V − nb) = nRT"],
  ["T_B = a/(Rb)","T_B = frac{a}{Rb}"],
  ["z = v_avg/λ","z = frac{v_avg}{λ}"],
  ["t½ = ln2/λ","t½ = frac{ln2}{λ}"],

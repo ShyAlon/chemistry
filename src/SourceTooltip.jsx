@@ -1,4 +1,4 @@
-import {bidiElement} from './bidi-react.js';
+import {bidiElement} from './bidi-display.js';
 import React,{useState,useRef,useId,useLayoutEffect,useEffect} from 'react';
 import {createPortal} from 'react-dom';
 

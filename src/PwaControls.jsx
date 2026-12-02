@@ -3,7 +3,7 @@ import {createPortal} from 'react-dom';
 const store={ready:false,error:false,online:navigator.onLine},subs=new Set();
 function publish(next){Object.assign(store,next);subs.forEach(f=>f({...store}))}
 function usePwaStatus(){const [v,setV]=useState({...store});useEffect(()=>{subs.add(setV);setV({...store});return()=>subs.delete(setV)},[]);return v}
-import {bidiElement} from './bidi-react.js';
+import {bidiElement} from './bidi-display.js';
 export function PwaControls(){
  const [ready,setReady]=useState(false),[waiting,setWaiting]=useState(null),[error,setError]=useState(false),[online,setOnline]=useState(navigator.onLine),[applying,setApplying]=useState(false);
  useEffect(()=>{

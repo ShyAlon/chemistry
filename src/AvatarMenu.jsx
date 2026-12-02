@@ -1,5 +1,5 @@
 import React,{useState,useEffect,useRef} from 'react';
-import {bidiElement} from './bidi-react.js';
+import {bidiElement} from './bidi-display.js';
 import {initialsFor} from './auth-logic.js';
 import {ReadAloudDialog} from './ReaderChrome.jsx';
 import {createPortal} from 'react-dom';

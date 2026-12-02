@@ -1,6 +1,6 @@
 import React,{useState,useEffect,useMemo} from 'react';
 import {PageTitle} from './PageTitle.jsx';
-import {bidiElement} from './bidi-react.js';
+import {bidiElement} from './bidi-display.js';
 import {glossary,parseGlossaryRoute} from './glossary-data.js';
 import {Formula} from './Formula.js';
 

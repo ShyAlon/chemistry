@@ -1,5 +1,5 @@
 import React,{useEffect,useRef,useState} from 'react';
-import {bidiElement} from './bidi-react.js';
+import {bidiElement} from './bidi-display.js';
 import {DisplayMath} from './Formula.js';
 import {Narrator} from './read-aloud/narrator.js';
 import {sections} from './read-aloud/sections.js';

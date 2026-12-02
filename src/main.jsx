@@ -22,7 +22,7 @@ import {Formula} from './Formula.js';
 import {TopicFormulas,topicFormulas} from './TopicFormulas.jsx';
 import {AvatarMenu} from './AvatarMenu.jsx';
 import {ReaderStrip} from './ReaderChrome.jsx';
-import {bidiElement} from './bidi-react.js';
+import {bidiElement} from './bidi-display.js';
 import {SolutionText,ProblemText,PromptText} from './SolutionText.jsx';
 import React,{useState,useEffect,useRef} from 'react';
 import {createRoot} from 'react-dom/client';

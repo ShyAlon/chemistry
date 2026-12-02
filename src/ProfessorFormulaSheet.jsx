@@ -1,5 +1,5 @@
 import React from 'react';
-import {bidiElement} from './bidi-react.js';
+import {bidiElement} from './bidi-display.js';
 import {PageTitle} from './PageTitle.jsx';
 import {ScientificText} from './ScientificContent.js';
 import {Formula} from './Formula.js';

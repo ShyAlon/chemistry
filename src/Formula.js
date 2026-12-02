@@ -1,5 +1,6 @@
 import React from 'react';
 import {mathNotation} from './math-notation.js';
+import {normalizeSuperscripts} from './superscripts.js';
 import {normalizeBidiText} from './bidi.js';
 import {resolveConstants,symbolRows} from './symbols.js';
 import {ScientificText,Definition} from './ScientificContent.js';
@@ -13,8 +14,8 @@ export function Formula({text,expr,symbols,context,variant='block',card}){
  const metadata=formulaMetadata(value,{symbols,context});
  symbols=metadata?.symbols;
  const explanation=metadata?.explanation;
- if(value?.def)return React.createElement(Definition,{definition:value.def});
- if(value?.order)return React.createElement('div',{className:'orbital-order',dir:'ltr'},...value.order.map((line,i)=>React.createElement('div',{key:i,className:'fx'},...mathLine(line))));
+ if(value?.def)return React.createElement(Definition,{definition:value.def,raw:variant==='print'});
+ if(value?.order)return React.createElement('div',{className:'orbital-order',dir:'ltr'},...value.order.map((line,i)=>React.createElement('div',{key:i,className:'fx'},...mathLine(line,variant==='print'))));
  const source=String(value??'');
  if(variant==='block'&&source.includes(' ; ')&&!explanation)return React.createElement(React.Fragment,null,...source.split(' ; ').map((part,i)=>React.createElement(Formula,{key:i,text:part,symbols,context:metadata,variant})));
  const typeset=formulaPresentation(source);
@@ -25,22 +26,22 @@ export const DisplayMath=props=>React.createElement(Formula,props);
 export const FormulaTip=props=>React.createElement(Formula,props);
 
 const isFormula=t=>/[=≥≤≈→<>]|[+−·×√]/.test(t);
-function CompactFace({text}){
- if(text.includes('frac{')&&/ {3,}/.test(text))return React.createElement('span',{className:'chips'},React.createElement('bdi',{dir:'ltr',className:'chip fx authored-math-lines'},...resolveConstants(text).split(/ {3,}/).map((line,i)=>React.createElement('span',{key:i,className:'authored-math-line'},...mathLine(line)))));
+function CompactFace({text,raw}){
+ if(text.includes('frac{')&&/ {3,}/.test(text))return React.createElement('span',{className:'chips'},React.createElement('bdi',{dir:'ltr',className:'chip fx authored-math-lines'},...resolveConstants(text).split(/ {3,}/).map((line,i)=>React.createElement('span',{key:i,className:'authored-math-line'},...mathLine(line,raw)))));
  const parts=resolveConstants(text).split(/ ; /).map(x=>x.trim()).filter(Boolean);
  if(parts.length===1&&!isFormula(parts[0]))return React.createElement('span',{className:'ref-prose'},parts[0]);
  return React.createElement('span',{className:'chips'},...parts.map((c,i)=>{
-  if(c.includes(' → '))return React.createElement('span',{key:i,className:'chain'},...c.split(' → ').flatMap((x,j)=>[j>0&&React.createElement('span',{key:'a'+j,className:'chain-arrow','aria-hidden':'true'},'←'),React.createElement('bdi',{key:j,dir:'ltr',className:'chip fx'},...mathLine(x))]));
+  if(c.includes(' → '))return React.createElement('span',{key:i,className:'chain'},...c.split(' → ').flatMap((x,j)=>[j>0&&React.createElement('span',{key:'a'+j,className:'chain-arrow','aria-hidden':'true'},'←'),React.createElement('bdi',{key:j,dir:'ltr',className:'chip fx'},...mathLine(x,raw))]));
   const hp=c.match(/^([\u0590-\u05ff][\u0590-\u05ff ]*): (.+)$/);
-  if(hp&&isFormula(hp[2]))return React.createElement('span',{key:i,className:'chip-group'},React.createElement('span',{className:'chip-label'},hp[1]+':'),React.createElement('bdi',{dir:'ltr',className:'chip fx'},...mathLine(hp[2])));
-  return isFormula(c)?React.createElement('bdi',{key:i,dir:'ltr',className:'chip fx'},...mathLine(c)):React.createElement('span',{key:i,className:'chip chip-text'},c);
+  if(hp&&isFormula(hp[2]))return React.createElement('span',{key:i,className:'chip-group'},React.createElement('span',{className:'chip-label'},hp[1]+':'),React.createElement('bdi',{dir:'ltr',className:'chip fx'},...mathLine(hp[2],raw)));
+  return isFormula(c)?React.createElement('bdi',{key:i,dir:'ltr',className:'chip fx'},...mathLine(c,raw)):React.createElement('span',{key:i,className:'chip chip-text'},c);
  }));
 }
 // Equations are LTR; items that mix Hebrew prose (sheet alternatives like
 // 'כליאה ∝ 1/R²') get an RTL paragraph direction, with each math run LTR-isolated
 // by normalizeBidiText so reciprocals and operators keep their order and meaning.
 const mathDir=text=>/[\u0590-\u05ff]/.test(text)?'rtl':'ltr';
-const mathLine=line=>/[\u0590-\u05ff]/.test(line)?mathNotation(normalizeBidiText(line)):mathNotation(line);
+const mathLine=(line,raw)=>{const text=raw?line:normalizeSuperscripts(line);return /[\u0590-\u05ff]/.test(text)?mathNotation(normalizeBidiText(text)):mathNotation(text)};
 // Display equations wrap on phones (equation-wrap.css). Numbers, signs and a symbol with its subscript stay whole tokens, so
 // a break can fall between operands but never inside 0.468750 or m_solvent. Text content is unchanged.
 const displayTokens=nodes=>{
@@ -59,7 +60,7 @@ const displayTokens=nodes=>{
  return out.map((x,i)=>typeof x==='string'?x:React.cloneElement(x,{key:'d'+i}));
 };
 const displayLine=line=>displayTokens(mathLine(line));
-function PlainDisplay({text,typeset,variant,card}){if(variant==='compact'||variant==='print')return React.createElement(CompactFace,{text:typeset||text});return React.createElement('div',{className:card?'display-math eq-card':'display-math',dir:mathDir(text),tabIndex:0,'aria-label':'נוסחה'},...resolveConstants(typeset||text).split(/ {3,}/).map((line,i)=>React.createElement('div',{key:i},...displayLine(line))));}
+function PlainDisplay({text,typeset,variant,card}){if(variant==='compact'||variant==='print')return React.createElement(CompactFace,{text:typeset||text,raw:variant==='print'});return React.createElement('div',{className:card?'display-math eq-card':'display-math',dir:mathDir(text),tabIndex:0,'aria-label':'נוסחה'},...resolveConstants(typeset||text).split(/ {3,}/).map((line,i)=>React.createElement('div',{key:i},...displayLine(line))));}
 
 // A formula with a symbol popup. The trigger is the formula itself: hovering it
 // (mouse) for half a second opens the popup, keyboard focus opens it at once and

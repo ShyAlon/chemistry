@@ -1,6 +1,6 @@
 import './solution-steps.css';
 import React from 'react';
-import {bidiElement} from './bidi-react.js';
+import {bidiElement} from './bidi-display.js';
 import {Formula} from './Formula.js';
 import {splitSolutionSteps,isCalculationStep,solutionDisplayText,splitSignedQuantities,splitEquationRuns,splitQuantities,glueCalculation,breakMath} from './solution-steps.js';
 // Same display rule as lessons: one idea per block. Calculations use the lesson equation block (Formula),

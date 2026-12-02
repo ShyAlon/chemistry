@@ -1,4 +1,4 @@
-import {bidiElement} from './bidi-react.js';
+import {bidiElement} from './bidi-display.js';
 import React,{useEffect,useRef} from 'react';
 
 // Compact the actual page title over the first 80px of scroll. Its reserved

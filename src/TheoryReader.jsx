@@ -1,4 +1,4 @@
-import {bidiElement} from './bidi-react.js';
+import {bidiElement} from './bidi-display.js';
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {Narrator} from './read-aloud/narrator.js';
 import {topicNarration} from './read-aloud/topic-sections.js';

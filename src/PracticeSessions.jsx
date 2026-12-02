@@ -1,5 +1,5 @@
 import React,{useState} from 'react';
-import {bidiElement} from './bidi-react.js';
+import {bidiElement} from './bidi-display.js';
 import {PageTitle} from './PageTitle.jsx';
 import {ScientificText} from './scientific-text.js';
 import {sessions,practiceSourceNote} from './practice-sessions.js';

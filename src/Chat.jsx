@@ -1,4 +1,4 @@
-import {bidiElement} from './bidi-react.js';
+import {bidiElement} from './bidi-display.js';
 import React,{useEffect,useRef,useState} from 'react';
 import {getGenerativeModel} from 'firebase/ai';
 import {doc,getDoc,setDoc,addDoc,collection,serverTimestamp} from 'firebase/firestore';

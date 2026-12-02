@@ -40,6 +40,6 @@ test('no content string renders a stray caret or brace that its raw render did n
  const mixedStrings=[...new Set(out)].filter(s=>normalizeSuperscripts(s)!==s);
  assert.ok(mixedStrings.length>100,'sample must be substantial: '+mixedStrings.length);
  const bad=[];
- for(const s of mixedStrings){const raw=html(rawElement('p',{},s)),now=html(bidiElement('p',{},s));if(strays(now)>strays(raw))bad.push(s.slice(0,60))}
+ for(const s of mixedStrings){const raw=html(rawElement('p',{},s));for(const mk of [()=>bidiElement('p',{},s),()=>bidiElement('bdi',{dir:'ltr'},s),()=>bidiElement('div',{dir:'ltr'},s),()=>bidiElement('div',{dir:'ltr',className:'display-math'},s),()=>bidiElement('p',{},'אטום ',s)]){if(strays(html(mk()))>strays(raw)){bad.push(s.slice(0,60));break}}}
  assert.deepEqual(bad,[]);
 });

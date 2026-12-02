@@ -33,6 +33,7 @@ import './style.css';
 import './floating-clearance.css';
 import './equation-wrap.css';
 import './radii-lists.css';
+import './element-pills.css';
 import {orbitalFor} from './orbitals.js';
 import {Figure as Gc1Figure,schematicFigures} from './figures-gc1.jsx';
 import {radiiFigures} from './figures-radii.jsx';

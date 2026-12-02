@@ -18,8 +18,10 @@ test('quantum-number definition preserves all four mappings, range and original 
  const html=render(React.createElement(Definition,{definition:p.definition}));assert.equal((html.match(/<dt>/g)||[]).length,4);assert.match(html,/n−1/);assert.match(html,/Angular momentum/);
 });
 test('only authored equation blocks get standalone layout; long source lines are not rewritten',()=>{
- const text='E = h·ν = h·c/λ        h = 6.626×10⁻³⁴ J·s';
- const html=render(React.createElement(DisplayMath,{text}));assert.match(html,/class="display-math" dir="ltr"/);assert.ok(html.includes('<div>E = h·ν = h·c/λ</div>'));assert.ok(html.includes('h = 6.626×10⁻³⁴ J·s'));
+ const text='PV = nRT        R = 8.314 J/(mol·K)';
+ const html=render(React.createElement(DisplayMath,{text}));assert.match(html,/class="display-math" dir="ltr"/);assert.ok(html.includes('<div>PV = nRT</div>'));assert.ok(html.includes('J/(mol·K)'));assert.ok(!html.includes('math-fraction'));
+ // Reviewed display overrides typeset fractions while the authored source stays untouched.
+ const overridden=render(React.createElement(DisplayMath,{text:'E = h·ν = h·c/λ        h = 6.626×10⁻³⁴ J·s'}));assert.ok(overridden.includes('math-fraction'));assert.ok(overridden.includes('h = 6.626×10⁻³⁴ J·s'));
  const equations=data.courses.flatMap(c=>c.topics.filter(t=>!/^G1[3-6]$/.test(t.id)).flatMap(t=>t.content.theory.filter(p=>p.layout==='equation'&&!p.batch2&&!p.batch3&&!p.batch4&&!p.recap&&!p.finalPrep&&p.notationOf===undefined)));assert.equal(equations.length,78);for(const p of equations)assert.ok(!/[\u0590-\u05ff]/.test(p.text));
 });
 

@@ -90,6 +90,8 @@ export function revertG11(t){
   if(!t.spectrum){const rest=Object.entries(t);for(const [k] of rest)delete t[k];for(const [k,v] of rest){t[k]=v;if(k==='source')t.spectrum=structuredClone(fxd.meta.spectrum)}}
   for(const {new:n,old} of fx12){const b=t.content.theory.find(b=>b.text===n);if(b)b.text=old;}return t;}
  if(t.id!=='G11')return t;
+ // G11 worked 0 lost its trailing GC5 page reference in the provenance cleanup; baselines keep the pre-cleanup line.
+ if(t.content.worked[0].content[0]==='למה לאתנול רתיחה גבוהה מדימתיל אתר?')t.content.worked[0].content[0]='למה לאתנול רתיחה גבוהה מדימתיל אתר, כפי שמוצג ב-GC5 עמ׳ 26?';
  t.content.worked[1].content=structuredClone(fx.worked2);
  const q=t.content.quiz.find(q=>q.id===3);q.answer=fx.quiz3answer;q.prompt=fx.quiz3prompt;return t;
 }

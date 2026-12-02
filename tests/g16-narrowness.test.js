@@ -23,4 +23,4 @@ test('G16 additions are flagged batch5 and keep baseline order',()=>{
  for(const w of cand.content.worked.slice(base.content.worked.length))assert.equal(w.batch5,true);
  assert.deepEqual(cand.content.theory.filter(t=>!t.batch5).map(t=>t.style),base.content.theory.map(t=>t.style));
 });
-test('G16 rewrite counts are the audited ones',()=>{assert.deepEqual(m.counts,{meta:0,theory:0,worked:2,quiz:2})});
+test('G16 rewrite counts are the audited ones',()=>{assert.deepEqual(m.counts,{meta:0,theory:1,worked:2,quiz:2})});

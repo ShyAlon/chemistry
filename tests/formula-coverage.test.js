@@ -13,7 +13,7 @@ const rows=collectFormulaRecords(),by=new Map(rows.map(r=>[r.key,r]));
 const effusion=rows.find(r=>r.expression==='r_mol ∝ P/√M');
 
 test('reviewed coverage is distinct from the explicitly unreviewed, change-locked legacy inventory',()=>{
- assert.deepEqual(validateCoverageManifest(rows,review),{reviewed:332, legacy:510, total:842});
+ assert.deepEqual(validateCoverageManifest(rows,review),{reviewed:333, legacy:509, total:842});
  assert.ok(review.scope.includes('do not certify'));
  assert.ok(!Object.keys(review.reviewed).some(k=>Object.hasOwn(review.legacyUnreviewed,k)));
 });
@@ -72,7 +72,7 @@ test('reviewed definition meanings are locked as well as the IDs, while the corr
  const copy=structuredClone(rows),changed=copy.find(r=>r.key===average.key);changed.metadata.symbols=changed.metadata.symbols.map(id=>id==='M@gas-average'?'M̄':id);
  assert.throws(()=>validateCoverageManifest(copy,review),/legacy record changed/);
 });
-test('all 18 repaired theory records replay from the stored notation source with the same complete bindings',()=>{
+test('all 19 repaired theory records replay from the stored notation source with the same complete bindings',()=>{
  const entries=JSON.parse(fs.readFileSync(new URL('../src/notation-blocks.json',import.meta.url)));
  let checked=0;
  for(const row of rows.filter(r=>review.reviewed[r.key]&&r.key.includes('/theory/')&&!r.key.startsWith('nuclear/E5/')&&!r.key.startsWith('nuclear/E6/')&&!r.key.startsWith('nuclear/E7/')&&!r.key.startsWith('general-chemistry-2/E1/')&&!r.key.startsWith('nuclear/E10/')&&!r.key.startsWith('84102/P14/'))){
@@ -82,7 +82,7 @@ test('all 18 repaired theory records replay from the stored notation source with
   const metadata=formulaMetadata(block.text,{symbols:block.symbols});assert.deepEqual(metadata,row.metadata,row.key);
   assert.doesNotThrow(()=>validateCoverage({...row,metadata},review.reviewed[row.key]));checked++;
  }
- assert.equal(checked,18);
+ assert.equal(checked,19);
 });
 test('nuclear/E5 reviewed theory records replay from the live block with the same complete bindings (equivalent of the notation replay)',()=>{
  const keys=rows.filter(r=>review.reviewed[r.key]&&r.key.startsWith('nuclear/E5/theory/')||review.reviewed[r.key]&&r.key.startsWith('nuclear/E6/theory/')||review.reviewed[r.key]&&r.key.startsWith('nuclear/E7/theory/')||review.reviewed[r.key]&&r.key.startsWith('nuclear/E10/theory/'));
@@ -103,7 +103,7 @@ test('retired one-shot attachment script refuses safely without writing referenc
 });
 test('moved legacy records stay hash-locked to their original key and content',()=>{
  const moves=Object.entries(review.legacyRekeys);
- assert.equal(moves.length,26);
+ assert.equal(moves.length,25);
  for(const [key,{origin,hash}] of moves){
   assert.ok(by.has(key),key);assert.ok(!Object.hasOwn(review.legacyUnreviewed,origin),'origin must not stay in the unmoved list');
   const [,topic,,oi]=origin.split('/'),[,topic2,,ni]=key.split('/');

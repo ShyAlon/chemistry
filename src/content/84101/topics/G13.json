@@ -101,7 +101,7 @@
     "style": "Heading"
    },
    {
-    "text": "ln(P₂/P₁) =        (ΔH_vap/R)·        (1/T₁ − 1/T₂)",
+    "text": "ln(P₂/P₁) = (ΔH_vap/R)·(1/T₁ − 1/T₂)",
     "style": "Normal",
     "layout": "equation",
     "symbols": [

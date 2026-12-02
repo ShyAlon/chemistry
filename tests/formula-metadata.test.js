@@ -7,6 +7,7 @@ import {exam84101} from '../src/exam-84101.js';
 import {formulaMetadata,exerciseFormulaContext,explicitFormulaMetadata,exerciseFormulaContexts} from '../src/formula-metadata.js';
 import {compactFormulaTopics} from '../src/formula-print-data.js';
 import {formulaPresentations} from '../src/formula-presentation.js';
+import {glossary} from '../src/glossary-data.js';
 import {SYMBOLS} from '../src/symbol-defs.js';
 const catalogue=structuredClone(catalogueSource);
 const types=new Set(['equation','conversion','prefix-table','definition-table','configuration-table','rule','reaction','comparison','ratio-with-prose-labels','navigation','nuclear-reaction','numeric-threshold','numeric-value','numeric-estimate','course-values','constant-or-conversion','worked-context']);
@@ -41,6 +42,7 @@ test('metadata and reviewed presentation overrides cannot become unmatched',()=>
  for(const c of courses)for(const t of c.topics)for(const item of t.items){add(item[1]);if(item[2])add(item[2])}
  for(const c of courses)for(const t of compactFormulaTopics(c))for(const [,value,,symbols]of t.items){add(value);validate(formulaMetadata(value,{symbols}),'print/'+t.id)}
  for(const [,value]of constants)add(value);
+ for(const entries of Object.values(glossary))for(const e of entries)if(e.eq)add(e.eq);
  for(const c of catalogue.courses)for(const t of c.topics)for(const b of t.content.theory)if(b.layout==='equation')add(b.text);
  for(const [text,record]of Object.entries(explicitFormulaMetadata)){assert.ok(authored.has(text),'Unmatched metadata: '+text);validate(record,text)}
  for(const [text,value]of formulaPresentations){assert.ok(authored.has(text),'Unmatched presentation override: '+text);assert.ok(value.includes('frac{'),'Reviewed override should use fraction notation')}

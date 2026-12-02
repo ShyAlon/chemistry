@@ -85,7 +85,12 @@ try{
    await call('Page.navigate',{url:origin+'/chemistry/index.html#course/84101/'+id});await ready('.theory');
    assert.ok(await js(`document.querySelector('.theory').textContent.includes('הכנה למבחן')`));
    for(const b of add.theory){
-    if(b.layout==='equation'&&formulaPresentation(b.text)!==b.text){assert.ok(await js(`document.querySelectorAll('.display-math .math-fraction').length>0`),'reviewed stacked-fraction equation rendered '+id+' '+b.text);continue}
+    if(b.layout==='equation'&&formulaPresentation(b.text)!==b.text){
+     // Per equation: one display must be stacked AND carry this equation's own left-of-= token (stable, slash-free).
+     const left=resolveConstants(b.text).split('    ')[0].split('=')[0],token=(left.match(/[^\s\/()=^√·×+−-]+/g)||[]).sort((x,y)=>y.length-x.length)[0].replaceAll('_','').normalize('NFC');
+     // A plain left side (no slash/bracket) must open the display, so a different stacked equation cannot satisfy this one.
+     const lead=/[\/()^√]/.test(left)?'':left.replaceAll('_','').replace(/\s/g,'').normalize('NFC')+'=';
+     assert.ok(await js(`Array.from(document.querySelectorAll('.display-math')).some(e=>{const t=e.textContent.normalize('NFC');return e.querySelector('.math-fraction')&&t.includes(${JSON.stringify(token)})&&t.replace(/\\s/g,'').startsWith(${JSON.stringify(lead)})})`),'reviewed stacked-fraction equation missing '+id+' '+b.text+' (token '+token+')');continue}
     if(b.layout==='equation')assert.ok(await js(`Array.from(document.querySelectorAll('.display-math')).some(e=>e.textContent.normalize('NFC').includes(${JSON.stringify(resolveConstants(b.text).split('    ')[0].replaceAll('_','').normalize('NFC'))}))`),'equation rendered '+id+' '+b.text+'; actual: '+await js(`Array.from(document.querySelectorAll('.display-math')).map(e=>e.textContent).join('|')`));
    }
    await assertWidth(id+' theory '+width);

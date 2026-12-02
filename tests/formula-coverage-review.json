@@ -6521,6 +6521,31 @@
    ],
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
+  },
+  "84101/G13/theory/14": {
+   "expression": "ln(P₂/P₁) = (ΔH_vap/R)·(1/T₁ − 1/T₂)",
+   "contextDigest": "e8f927569ae3909fa8eb654ca2ee75426e4a2ecd3a558451343bdf848cd80124",
+   "bindings": {
+    "P₁": "P₁, P₂#2",
+    "P₂": "P₁, P₂#2",
+    "ΔH_vap": "ΔH_vap",
+    "R": "R",
+    "T₁": "T₁, T₂#2",
+    "T₂": "T₁, T₂#2"
+   },
+   "literals": [
+    {
+     "text": "ln",
+     "kind": "function"
+    }
+   ],
+   "allowedSymbols": [
+    "P₁, P₂#2",
+    "ΔH_vap",
+    "R",
+    "T₁, T₂#2"
+   ],
+   "note": "Reflowed to a single flowing line (dialog width fix 2026-12-02); identical tokens and symbols to the locked theory/16 record."
   }
  },
  "legacyUnreviewed": {

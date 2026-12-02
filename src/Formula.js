@@ -18,7 +18,7 @@ export function Formula({text,expr,symbols,context,variant='block',card}){
  const source=String(value??'');
  if(variant==='block'&&source.includes(' ; ')&&!explanation)return React.createElement(React.Fragment,null,...source.split(' ; ').map((part,i)=>React.createElement(Formula,{key:i,text:part,symbols,context:metadata,variant})));
  const typeset=formulaPresentation(source);
- return (symbols?.length||explanation)&&variant!=='print'?React.createElement(SymbolFormula,{text:source,typeset,symbols,explanation,variant,card}):React.createElement(PlainDisplay,{text:source,typeset,variant,card});
+ return (symbols?.length||explanation)&&variant!=='print'?React.createElement(SymbolFormula,{text:source,typeset,symbols,explanation,variant,card}):React.createElement(PlainDisplay,{text:source,typeset:variant==='print'?null:typeset,variant,card});
 }
 // Compatibility API for existing tests/consumers. Both route into Formula.
 export const DisplayMath=props=>React.createElement(Formula,props);

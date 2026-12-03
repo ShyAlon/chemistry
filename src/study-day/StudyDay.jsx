@@ -1,8 +1,6 @@
 // Required: the JSX transform in this repo emits bidiElement calls for text, so every JSX file imports it.
 import {bidiElement} from '../bidi-react.js';
 import React,{useEffect,useMemo,useRef,useState} from 'react';
-import {auth,db} from '../firebase-init.js';
-import {studyDayGateway} from './store.js';
 import {BLOCKS,STUDY_BLOCKS,TARGET_DATE,dayKey,isStudyDay,nextStudyDay,previousStudyDay,pickerPool,assignBlocks,classify,settle,accrue,startBlock,pauseBlock,summarize,daysTo,blockMinutes,atTime} from './model.js';
 import {STORAGE_KEY,createState,parseStored,setSettings,start,pause,reset,serialize,formatClock} from '../pomodoro/logic.js';
 import './study-day.css';
@@ -26,12 +24,11 @@ function pauseTimer(){
  dispatchEvent(new Event('pomodoro-sync'));
 }
 
-export function StudyDay({user}){
- const gateway=useMemo(()=>studyDayGateway(user.uid,{db,account:()=>auth.currentUser}),[user.uid]);
- const [tasks,setTasks]=useState(null),[days,setDays]=useState(null),[error,setError]=useState('');
+export function StudyDay({user,gateway,initialTasks=null,initialDays=null}){
+ const [tasks,setTasks]=useState(initialTasks),[days,setDays]=useState(initialDays),[error,setError]=useState('');
  const [tick,setTick]=useState(Date.now());
  useEffect(()=>{const id=setInterval(()=>setTick(Date.now()),5000);return()=>clearInterval(id)},[]);
- useEffect(()=>{let live=true;(async()=>{try{const [t,d]=await Promise.all([gateway.loadTasks(),gateway.loadDay()]);if(live){setTasks(t);setDays(d)}}catch(e){if(live)setError('הטעינה נכשלה: '+(e.code||e.message||'נסו שוב'))}})();return()=>{live=false}},[gateway]);
+ useEffect(()=>{if(initialTasks&&initialDays)return;let live=true;(async()=>{try{const [t,d]=await Promise.all([gateway.loadTasks(),gateway.loadDay()]);if(live){setTasks(t);setDays(d)}}catch(e){if(live)setError('הטעינה נכשלה: '+(e.code||e.message||'נסו שוב'))}})();return()=>{live=false}},[gateway]);
 
  const now=tick,todayKey=dayKey(new Date());
  const studyToday=isStudyDay(new Date());
@@ -90,8 +87,8 @@ export function StudyDay({user}){
  return <main className="sd">
   <section className="sd-head">
    <div className="eyebrow">יום לימוד · {planKey}</div>
-   <h1>{studyToday?'יום הלימוד של היום':'בחירת המטלות ל'+planKey}</h1>
-   <p className="muted" dir="ltr">{daysTo(TARGET_DATE,now)} days to 31.12 · {planDay.toLocaleDateString('he-IL',{weekday:'long'})}</p>
+   <h1>{studyToday?'יום הלימוד של היום':dayDoc.blocks?.B1?'התכנית ל-'+planKey:'בחירת המטלות ל-'+planKey}</h1>
+   <p className="muted">עוד {daysTo(TARGET_DATE,now)} ימים ל-31.12 · {planDay.toLocaleDateString('he-IL',{weekday:'long'})}</p>
   </section>
 
   {!studyToday&&!dayDoc.blocks?.B1&&<section className="sd-panel">

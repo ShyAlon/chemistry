@@ -12,9 +12,10 @@ export function limit(n){return {limit:n}}
 export function serverTimestamp(){return {stub:'serverTimestamp'}}
 const snap=ref=>({id:ref.path.split('/').at(-1),exists:()=>cloud.has(ref.path),data:()=>structuredClone(cloud.get(ref.path))});
 export async function getDoc(ref){return ref.path?.split('/').length===2?{exists:()=>true,data:()=>({adultConfirmed:true})}:snap(ref)}
-export async function getDocsFromServer(ref){await gate();const docs=[...cloud].filter(([p])=>p.startsWith(ref.path+'/')&&!p.slice(ref.path.length+1).includes('/')).slice(0,ref.constraints?.find(c=>c.limit)?.limit||1000).map(([path])=>snap({path}));return {docs,size:docs.length};}
+export async function getDocsFromServer(ref){await gate();const docs=[...cloud].filter(([p])=>p.startsWith(ref.path+'/')&&!p.slice(ref.path.length+1).includes('/')).slice(0,ref.constraints?.find(c=>c.limit)?.limit||1000).map(([path])=>snap({path}));return {docs,size:docs.length,empty:docs.length===0};}
 export async function setDoc(ref,value,options={}){await gate();const merge=(a,b)=>Object.fromEntries([...new Set([...Object.keys(a||{}),...Object.keys(b)])].map(k=>[k,k in b?(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])?merge(a?.[k],b[k]):structuredClone(b[k])):a[k]]));cloud.set(ref.path,options.merge?merge(cloud.get(ref.path),value):structuredClone(value));save();}
-export function writeBatch(){const refs=[];return {delete:ref=>refs.push(ref),commit:async()=>{await gate();for(const ref of refs)cloud.delete(ref.path);save();}};}
+export function writeBatch(){const ops=[];return {set:(ref,value)=>ops.push(()=>cloud.set(ref.path,structuredClone(value))),delete:ref=>ops.push(()=>cloud.delete(ref.path)),commit:async()=>{await gate();for(const op of ops)op();save();}};}
 export function addDoc(){return Promise.resolve({id:'stub-miss'})}
+export async function deleteDoc(ref){await gate();cloud.delete(ref.path);save();}
 let tail=Promise.resolve();
 export function runTransaction(_db,callback){const run=tail.then(async()=>{await gate();const writes=[];const result=await callback({get:async ref=>snap(ref),set:(ref,value)=>writes.push(()=>cloud.set(ref.path,structuredClone(value))),delete:ref=>writes.push(()=>cloud.delete(ref.path))});writes.forEach(f=>f());save();return result;});tail=run.catch(()=>{});return run;}

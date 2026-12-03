@@ -30,3 +30,10 @@
 .sd-form{display:flex;flex-direction:column;gap:.5rem;margin-top:.8rem}
 .sd-form label{display:flex;flex-direction:column;gap:.2rem;font-size:.9rem;color:var(--mut,#93a5b8)}
 .sd .muted{color:var(--mut,#93a5b8)}
+@media(max-width:800px){
+ .sd-block{flex-wrap:wrap;gap:.5rem .7rem}
+ .sd-block-time{flex:1}
+ .sd-block-actions{flex-direction:row;align-items:center;gap:.3rem .8rem;flex-wrap:wrap}
+ .sd-block-main{order:3;flex-basis:100%}
+ .sd-block-actions .quiet{padding:6px 0}
+}

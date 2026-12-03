@@ -1,0 +1,1409 @@
+{
+ "schema": 2,
+ "course": "84102",
+ "topic": "P15",
+ "source": {
+  "sha256": "fba4aa9cb117c1f82408fa44877879527f80356690266ff30db4cf94b929a6f4",
+  "kind": "single-file-deck",
+  "pageCount": 85,
+  "locatorScheme": "deck-page: page N is slide N of Inorganic Chemistry lesson 13",
+  "files": [
+   {
+    "file": "Inorganic Chemistry lesson 13.pdf",
+    "sha256": "8b6da24949264e0cf140a5797eb011ecbdc6abe654c72804ed5b2dd2dd93aa2f",
+    "pages": "1-85",
+    "firstPage": 1
+   }
+  ]
+ },
+ "authoredBy": [
+  "chat-01M8PAM8C1VTAM6AY1CBMV50N1"
+ ],
+ "semanticReview": {
+  "status": "done",
+  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
+  "sourceSha256": "fba4aa9cb117c1f82408fa44877879527f80356690266ff30db4cf94b929a6f4",
+  "contentSha256": "e2f89d4a4b8ca436af2b78c025356787f3ce4a996d65f373d9759edf99746034",
+  "unitMapSha256": "08d6ce738eeec26d1d1b4ebc69b6fe07869ed32c7c9e39c4fcb87fc695126a5d",
+  "figuresSha256": "ba6de489e7e28fba4d2954e5b005c43740b6931b9f51f7422858597581233550",
+  "adminPagesAttested": [
+   1,
+   49
+  ]
+ },
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "47b802f621ef634b87108030d32cdcd7d00a47854361c5c4fd3198bcc0466f55",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "title",
+     "disposition": "admin",
+     "label": "שער השיעור",
+     "rationale": "שקופית שער בלבד; אין תוכן לימודי."
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "602ce53d33e647f2e44f3a29705bd5a2951d59f20ace21caf7be046e26fc9c18",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מבוא: הרחבות לתורת לואיס ושבירת האוקטט",
+     "targets": [
+      "theory:P15-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "2ed045489811414ebd3d7da62838feafbfede5d3adaf1b31e2784970f8996e24",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "רדיקלים: הגדרה ודוגמאות NO, CH3, OH",
+     "targets": [
+      "theory:P15-t04",
+      "theory:P15-t05",
+      "theory:P15-t06",
+      "theory:P15-t07",
+      "theory:P15-t09",
+      "quiz:9"
+     ]
+    },
+    {
+     "id": "p03.u2",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "תגובת שרשרת של רדיקלים",
+     "targets": [
+      "theory:P15-t08"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "imageSha256": "f038c4ac10496ea723501d6aaed6d163a0346f23e39237652418d9ce6bec444c",
+   "units": [
+    {
+     "id": "p04.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אוקטט לא מלא: BF3, AlCl4-, הידרידים, BF4-",
+     "targets": [
+      "theory:P15-t11",
+      "theory:P15-t12",
+      "theory:P15-t13",
+      "theory:P15-t14",
+      "theory:P15-t15",
+      "quiz:11"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "imageSha256": "47b504eaad9c9809f30f468347d8a9e44e94b62579fe20240a9a46d2b1671304",
+   "units": [
+    {
+     "id": "p05.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אוקטט מורחב: PCl5, SF6, SO4^2-",
+     "targets": [
+      "theory:P15-t17",
+      "theory:P15-t18",
+      "theory:P15-t19",
+      "theory:P15-t20",
+      "theory:P15-t21",
+      "quiz:10"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "imageSha256": "b2b3f0537f520d63e4b0c1f539448d9c0b8b882b0f746e03e157b8edda569622",
+   "units": [
+    {
+     "id": "p06.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מבוא לצורה: דוגמת מולקולת המים",
+     "targets": [
+      "theory:P15-t23"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "imageSha256": "88bbbf4a0bca9bf21be65e293ce1712d1f8bd6346934705902752c4b26e8fa21",
+   "units": [
+    {
+     "id": "p07.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "שיטת VSEPR: ארבעה שלבים",
+     "targets": [
+      "theory:P15-t25",
+      "theory:P15-t26",
+      "theory:P15-t27",
+      "theory:P15-t28",
+      "theory:P15-t29"
+     ]
+    },
+    {
+     "id": "p07.u2",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "כללי הדחייה בין קבוצות האלקטרונים",
+     "targets": [
+      "theory:P15-t30",
+      "theory:P15-t31",
+      "quiz:16",
+      "quiz:21"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "imageSha256": "e5207153f3f2c74887c690706d5b25e8718c1bafd170a2bb211d9a2326ee71c8",
+   "units": [
+    {
+     "id": "p08.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "סימון AXE",
+     "targets": [
+      "theory:P15-t33"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "imageSha256": "9b30fe37db7f126512b061d6db2a3fa97e3077f78ab8669d64a9787729ff00e5",
+   "units": [
+    {
+     "id": "p09.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "טבלת צורות: שתיים ושלוש קבוצות",
+     "targets": [
+      "theory:P15-t34",
+      "theory:P15-t35"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "imageSha256": "44fc29efa14f03d21fa85dfdf529c0a19e83827cd3d72cdb79392639d19f1c69",
+   "units": [
+    {
+     "id": "p10.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "טבלת צורות: ארבע קבוצות",
+     "targets": [
+      "theory:P15-t36"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 11,
+   "imageSha256": "865858a24d4e47928aff8d07210c53dda0816c0637338b7e63823dc8f90475c3",
+   "units": [
+    {
+     "id": "p11.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "טבלת צורות: שש קבוצות",
+     "targets": [
+      "theory:P15-t37",
+      "theory:P15-t38",
+      "theory:P15-t41"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 12,
+   "imageSha256": "825ce72cbfb8b9ca3479962ce930731287f18e6d67180a9969dab38b88a636a5",
+   "units": [
+    {
+     "id": "p12.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "PCl3: פתיחת הדוגמה ומבנה לואיס",
+     "targets": [
+      "theory:P15-t43",
+      "worked:1"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "imageSha256": "f4863fec92bb6ea78c084356f5b2595fbb970b8a26f81531a841660e283c2613",
+   "units": [
+    {
+     "id": "p13.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "PCl3: ספירת אלקטרוני ערכיות 26",
+     "targets": [
+      "worked:1"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 14,
+   "imageSha256": "e6ccced5cbd2115a6c978b29b62c46e27768755f79cf751dca143df97eb134fe",
+   "units": [
+    {
+     "id": "p14.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "PCl3: מבנה לואיס מלא",
+     "targets": [
+      "worked:1"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 15,
+   "imageSha256": "e2d074a09cf61607ff062bb8c90469f4a86ced926f9fed04b2fc92c8f4bb3498",
+   "units": [
+    {
+     "id": "p15.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "PCl3: ארבע קבוצות, גיאומטריה טטרהדרלית",
+     "targets": [
+      "worked:1"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 16,
+   "imageSha256": "34f1b772be62a1502c4cfcd27b369c93b2730b04c0598b8ad2ee5b4208552231",
+   "units": [
+    {
+     "id": "p16.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "PCl3: צורת פירמידה טריגונלית",
+     "targets": [
+      "worked:1"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 17,
+   "imageSha256": "4c0345179b8ec272d106ce434c063c252815e547c92cc390768b91feaebab232",
+   "units": [
+    {
+     "id": "p17.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "ICl4-: ספירת אלקטרוני ערכיות 36",
+     "targets": [
+      "theory:P15-t44",
+      "worked:2",
+      "quiz:1"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 18,
+   "imageSha256": "187ed7d36ea1acdaec759e608ee7272da1a5065e7add0e4741b5f2b25073d13b",
+   "units": [
+    {
+     "id": "p18.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "ICl4-: מבנה לואיס עם אוקטט מורחב",
+     "targets": [
+      "worked:2"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 19,
+   "imageSha256": "adee8867be3f7978e76eb770f70db3987c3aada8f38c70f781f249c7e0ee3bf5",
+   "units": [
+    {
+     "id": "p19.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "ICl4-: שש קבוצות, גיאומטריה אוקטהדרלית",
+     "targets": [
+      "worked:2",
+      "quiz:13"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 20,
+   "imageSha256": "81b744e0814b4542afb1905004b09531b6e75ab1fca40896cfd49cb8d01e21e3",
+   "units": [
+    {
+     "id": "p20.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "ICl4-: מרובע מישורי, זוגות נגדיים",
+     "targets": [
+      "worked:2",
+      "quiz:12"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 21,
+   "imageSha256": "e57ab4de1b69207a504389eaa8dc220051546784cf06cb6e72f36457347b25d4",
+   "units": [
+    {
+     "id": "p21.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "SO2: ספירת אלקטרוני ערכיות 18",
+     "targets": [
+      "theory:P15-t45",
+      "worked:3",
+      "quiz:2"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 22,
+   "imageSha256": "1c849da6c94738ca315aa32e9544db724a640f70751a21753c504dd1df457da8",
+   "units": [
+    {
+     "id": "p22.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "SO2: שלוש קבוצות, צורה זוויתית",
+     "targets": [
+      "worked:3"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 23,
+   "imageSha256": "732bd362e0680a6a2291a5647b86b3e187d005d5af90ba34b2d8e338036db731",
+   "units": [
+    {
+     "id": "p23.u1",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "SO2: צפוי 120 מעלות, נמדד 119",
+     "targets": [
+      "worked:3",
+      "quiz:15"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 24,
+   "imageSha256": "873f8c0985bc4e944be20170e3d50c353b980e305449fb61b948a6ef3d15229a",
+   "units": [
+    {
+     "id": "p24.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "CH3NCO: יותר ממרכז אחד",
+     "targets": [
+      "theory:P15-t46",
+      "worked:4"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 25,
+   "imageSha256": "c5f875afb3cdacf6625a9565b0d578ad885bb00a92b7aed86e8960c183ffec0c",
+   "units": [
+    {
+     "id": "p25.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "CH3NCO: ספירת אלקטרוני ערכיות 22",
+     "targets": [
+      "worked:4"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 26,
+   "imageSha256": "40b90ddc994c28c8ca6f897fdaf6bf7e51b7adb7d0788153ff8b92d0aa022c94",
+   "units": [
+    {
+     "id": "p26.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "CH3NCO: גיאומטריה סביב C1",
+     "targets": [
+      "worked:4"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 27,
+   "imageSha256": "2a33305426a2b281cf5e2b8cfecc38f30bd48e61152a5720adb3f10af290fc1f",
+   "units": [
+    {
+     "id": "p27.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "CH3NCO: גיאומטריה סביב C2",
+     "targets": [
+      "worked:4"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 28,
+   "imageSha256": "12dde95e4b2853c85fa712074507532aaa7048c71dd43b1fe8d7a403651c8187",
+   "units": [
+    {
+     "id": "p28.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "CH3NCO: גיאומטריה סביב N",
+     "targets": [
+      "worked:4"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 29,
+   "imageSha256": "437b36cca41c88a3a55b02a08055bc4b90d2b825c761be398e82b4ce7e6abb18",
+   "units": [
+    {
+     "id": "p29.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "הפרדת מטענים יוצרת מומנט דיפול",
+     "targets": [
+      "theory:P15-t48"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 30,
+   "imageSha256": "4f24031d08f9b90da85f0d1951c986ef383a488c04647e00839a5444807348ea",
+   "units": [
+    {
+     "id": "p30.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "וקטור הדיפול והסימון δ",
+     "targets": [
+      "theory:P15-t50"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 31,
+   "imageSha256": "26dffa67ee1fac5a062f31427e819f4500345a3fcab3a243d029ee3a80dd1c43",
+   "units": [
+    {
+     "id": "p31.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "הגדרת מומנט דיפול ויחידת דיביי",
+     "targets": [
+      "theory:P15-t49"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 32,
+   "imageSha256": "64a54c8a04f75233664e7819d34dd54c940431e04f17cc010bb255f66f1aa6ea",
+   "units": [
+    {
+     "id": "p32.u1",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "HCl: נתוני מומנט ואורך קשר",
+     "targets": [
+      "theory:P15-t51",
+      "theory:P15-t52",
+      "worked:5"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 33,
+   "imageSha256": "965f23364df67be9a261c866a6e36681a1c3995f9816dac1e9c7b635e128b8e4",
+   "units": [
+    {
+     "id": "p33.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "HCl: חישוב המטען החלקי",
+     "targets": [
+      "worked:5"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 34,
+   "imageSha256": "3f62f46eaba46ca40804f6566146ff864246e73e40bab43e336450a3fdcc02c2",
+   "units": [
+    {
+     "id": "p34.u1",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "HCl: כ-17 אחוז אופי יוני",
+     "targets": [
+      "theory:P15-t53",
+      "worked:5",
+      "quiz:8"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 35,
+   "imageSha256": "4569d1f0d71eadfa9bdcfb3946d0754f685d66910482f6b9eb25632211bc3b55",
+   "units": [
+    {
+     "id": "p35.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "קבל: מולקולות קוטביות מעלות קיבול",
+     "targets": [
+      "theory:P15-t55",
+      "theory:P15-t56",
+      "theory:P15-t57"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 36,
+   "imageSha256": "868af7bc395c73961095a2d68d6e34dfce8a698f90cc6dee31db164315a04a7e",
+   "units": [
+    {
+     "id": "p36.u1",
+     "kind": "equation",
+     "disposition": "corrected",
+     "label": "אנרגיית דיפול בשדה; סימון הפרמיטיביות במקור",
+     "targets": [
+      "theory:P15-t58",
+      "theory:P15-t59"
+     ],
+     "rationale": "במקור ξ0 מכונה פרמיטיביות של האוויר; ההערה מתקנת לפרמיטיביות של הריק ולסימון ε המקובל."
+    }
+   ]
+  },
+  {
+   "page": 37,
+   "imageSha256": "d6259dc2956df7c7f01495e3d9c311233f4cc3817a68c4b5cafe233a384e8216",
+   "units": [
+    {
+     "id": "p37.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מומנט דיפול הוא מדידה וקטורית",
+     "targets": [
+      "theory:P15-t61"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 38,
+   "imageSha256": "661646fa0eddde53473535736efc686995252cc84c2382e3c46e71ed21f815ef",
+   "units": [
+    {
+     "id": "p38.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "ביטול וקטורים: CO2, H2O, BF3, NH3, CCl4",
+     "targets": [
+      "theory:P15-t62",
+      "theory:P15-t63",
+      "theory:P15-t64",
+      "theory:P15-t65",
+      "theory:P15-t66",
+      "theory:P15-t67",
+      "theory:P15-t68",
+      "quiz:23"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 39,
+   "imageSha256": "b00ce45c86a70f565e6d3d587ec7dda32c5b3c86c9c0d98cbfe98f0de242eb09",
+   "units": [
+    {
+     "id": "p39.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "מבחן עצמי: קוטביות CO2",
+     "targets": [
+      "quiz:14"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 40,
+   "imageSha256": "9208ca04948c926d825c552322a0e07e3c6428470e4b03d102670e5237191f01",
+   "units": [
+    {
+     "id": "p40.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "מבחן עצמי: H2O קוטבית",
+     "targets": [
+      "quiz:14"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 41,
+   "imageSha256": "fe83e934c2811be2ef5b214818e6ba4d155e8cd6e72fa80a04f8efd7c19de423",
+   "units": [
+    {
+     "id": "p41.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "מבחן עצמי: CCl4 לא קוטבית",
+     "targets": [
+      "quiz:14"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 42,
+   "imageSha256": "992f5b79bc3d341b5dcdb018b8b716ade351904122d47265bb37c58dda695c3a",
+   "units": [
+    {
+     "id": "p42.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "מבחן עצמי: CHCl3 קוטבית",
+     "targets": [
+      "quiz:14"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 43,
+   "imageSha256": "ca76246372a728b9f94f454598d865dec5a1519f896e0e571ec0e050371ae720",
+   "units": [
+    {
+     "id": "p43.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "מבחן עצמי: סיכום התשובות",
+     "targets": [
+      "quiz:14"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 44,
+   "imageSha256": "16594089f0aaa4126616ce74765dd97ac132a4d50ed98b8eb6a9e8aab0e11684",
+   "units": [
+    {
+     "id": "p44.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "תרגיל המים: נתוני השאלה",
+     "targets": [
+      "theory:P15-t69",
+      "worked:6"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 45,
+   "imageSha256": "56298007bd546b68d4c7abc501dbb7414aa3c6928e18ec625f049c2deec6275f",
+   "units": [
+    {
+     "id": "p45.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "תרגיל המים: פירוק וקטורי עם קוסינוס",
+     "targets": [
+      "worked:6"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 46,
+   "imageSha256": "34e10369d346efda2c4e250a51c15a3f013e88be02049cc7c4ae7355fe9bc45b",
+   "units": [
+    {
+     "id": "p46.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "תרגיל המים: מומנט הקשר הבודד",
+     "targets": [
+      "worked:6"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 47,
+   "imageSha256": "88a38e1eed4c517f8ea2c341cb1c1fdfdd79bd2991df5c3c0f1be3650452de7c",
+   "units": [
+    {
+     "id": "p47.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "תרגיל המים: המטען החלקי",
+     "targets": [
+      "worked:6"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 48,
+   "imageSha256": "1aa8b33ed76024372fbff2dec0486c69c8cd5c1ae57c8faea9e00cc47bb40a3d",
+   "units": [
+    {
+     "id": "p48.u1",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "תרגיל המים: כ-32 אחוז אופי יוני",
+     "targets": [
+      "worked:6"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 49,
+   "imageSha256": "f73db59d5fd547709bd2712b9db1d62ae58c936147623e13fbd88ee986c6ff54",
+   "units": [
+    {
+     "id": "p49.u1",
+     "kind": "title",
+     "disposition": "admin",
+     "label": "שער חלק האורביטלים המולקולריים",
+     "rationale": "שקופית מעבר בין חלקי השיעור; אין תוכן לימודי."
+    }
+   ]
+  },
+  {
+   "page": 50,
+   "imageSha256": "15c91c2fac330c1854bd673b543b9b1ab90697382aead25427ad35f0da0ca2d6",
+   "units": [
+    {
+     "id": "p50.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "פאראמגנטי מול דיאמגנטי",
+     "targets": [
+      "theory:P15-t71"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 51,
+   "imageSha256": "df910f22a3000a53dfce7208600abd0144059839f84711c0335e4efd033f8752",
+   "units": [
+    {
+     "id": "p51.u1",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "O2 פאראמגנטי במדידה",
+     "targets": [
+      "quiz:17"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 52,
+   "imageSha256": "ff645e92b2a98f6c0cee55ac1459f9f50e352f8aea67f9c61fa35de0b36a0cfb",
+   "units": [
+    {
+     "id": "p52.u1",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "הסתירה בין לואיס לבין המדידה",
+     "targets": [
+      "theory:P15-t72",
+      "quiz:24"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 53,
+   "imageSha256": "b111b72077c8e218d7a04bd1e141440ffd369f91e58c850ac0e297f98c411e0e",
+   "units": [
+    {
+     "id": "p53.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "LCAO: חיבור וחיסור של אורביטלים אטומיים",
+     "targets": [
+      "theory:P15-t74"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 54,
+   "imageSha256": "efba2b8f3c81b563de7b59d4c1b42aa0e238a53d6002ced9cbdfdc3e5592798d",
+   "units": [
+    {
+     "id": "p54.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "חיבור גלים: צפיפות בין הגרעינים",
+     "targets": [
+      "theory:P15-t75"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 55,
+   "imageSha256": "28fb0044c3238075b7f41dc176088709f4a346bdbb6b3ecb06edcfccc5ff75ba",
+   "units": [
+    {
+     "id": "p55.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "חיסור גלים: צומת; אורביטל σ",
+     "targets": [
+      "theory:P15-t76",
+      "theory:P15-t77"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 56,
+   "imageSha256": "4a07b953b954c5f11703cd2ff624d7bef26a12ca04d505e1d1403bc21dcca403",
+   "units": [
+    {
+     "id": "p56.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "עקרונות תורת MO",
+     "targets": [
+      "theory:P15-t74"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 57,
+   "imageSha256": "a661e2455b830b5c8ec0455fe54e7add6f54f9ad3e823eb1889f7103495fc108",
+   "units": [
+    {
+     "id": "p57.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חיזוק וביטול של גלים",
+     "targets": [
+      "theory:P15-t75",
+      "theory:P15-t76"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 58,
+   "imageSha256": "e507b38babdedf616ce9af0ac0716903d1035552ab5e1d43b455030f38a45825",
+   "units": [
+    {
+     "id": "p58.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "MO של H2: קושר ואנטי-קושר",
+     "targets": [
+      "theory:P15-t78",
+      "theory:P15-t89"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 59,
+   "imageSha256": "4c823253143a97b3ed7555dbbf1da58e97863c9cf6d47d89639e25d67708156a",
+   "units": [
+    {
+     "id": "p59.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "כלל: מספר MO שווה למספר AO",
+     "targets": [
+      "theory:P15-t80",
+      "theory:P15-t81"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 60,
+   "imageSha256": "2d2d7158c7ce62fbc8237e17fecd5250874175dc748b65694412dc6f350a2c87",
+   "units": [
+    {
+     "id": "p60.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "כללי מילוי: Aufbau, פאולי, הונד",
+     "targets": [
+      "theory:P15-t82",
+      "theory:P15-t83",
+      "theory:P15-t84"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 61,
+   "imageSha256": "e09ddd689ed97c497eaf629d08df9a9024bea12288fd92842c1a0207ac3a9ccd",
+   "units": [
+    {
+     "id": "p61.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "נוסחת סדר הקשר",
+     "targets": [
+      "theory:P15-t85",
+      "theory:P15-t86",
+      "theory:P15-t87"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 62,
+   "imageSha256": "a04349c6e34c914789608179baf5d6ebba1db35056006405ffd1a50ebbfe0d95",
+   "units": [
+    {
+     "id": "p62.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "דיאגרמת H2 עם BO=1",
+     "targets": [
+      "theory:P15-t89"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 63,
+   "imageSha256": "6a303bd19d621da2288a50458befcf1c95888d7627f0b852245fa71d3c0a98ac",
+   "units": [
+    {
+     "id": "p63.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "פירוק H2 בקרינה, BO=0",
+     "targets": [
+      "theory:P15-t89"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 64,
+   "imageSha256": "978e50566e60ee6de0a71794c09a202d84ec0190b6b4853c910e9e3f7445c06a",
+   "units": [
+    {
+     "id": "p64.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "He2+ עם BO=1/2 ו-He2 עם BO=0",
+     "targets": [
+      "theory:P15-t90",
+      "quiz:3"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 65,
+   "imageSha256": "58e3d20cc8a565a8021e7047476313c92dcb5936e23b95fa5130ddba38249464",
+   "units": [
+    {
+     "id": "p65.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "פתיחת בלוק s: Li2, Be2, Be2+",
+     "targets": [
+      "theory:P15-t92"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 66,
+   "imageSha256": "8a9d82ce226801a9881c29e07dbd5a88bad0a244b8a229ea65f5b10d27aabddb",
+   "units": [
+    {
+     "id": "p66.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "דיאגרמת Li2, BO=1",
+     "targets": [
+      "theory:P15-t93"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 67,
+   "imageSha256": "b6a1fb4d4ad7a76297a2813b65a8fffdff7e2adc4c26b76c66501e664a2edce5",
+   "units": [
+    {
+     "id": "p67.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "דיאגרמת Be2, BO=0",
+     "targets": [
+      "theory:P15-t94",
+      "quiz:4"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 68,
+   "imageSha256": "33f2ba40c97f758f0f32f600c2001c0baf89450e1e7dac44fb4d3efc1e69fe5b",
+   "units": [
+    {
+     "id": "p68.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "דיאגרמת Be2+, BO=1/2",
+     "targets": [
+      "theory:P15-t95"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 69,
+   "imageSha256": "b710267e683f6e937d1757d892804b4065cc7272aaeff98e89ba017d9a7ea657",
+   "units": [
+    {
+     "id": "p69.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "בלוק p: שתי דרכי חפיפה",
+     "targets": [
+      "theory:P15-t97",
+      "theory:P15-t98",
+      "theory:P15-t99"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 70,
+   "imageSha256": "7d00b8a237153a7342aa882fe4a0dfdfe708530a193e3de009ce2cfbd10a5c5d",
+   "units": [
+    {
+     "id": "p70.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "אורביטלי px ו-py",
+     "targets": [
+      "theory:P15-t100"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 71,
+   "imageSha256": "564a0f9f3675dfe537973d11fd46c33d19f843ed6f8b9439ce56cd59dfc2fcf0",
+   "units": [
+    {
+     "id": "p71.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חפיפה צידית בפאזה: π2p קושר",
+     "targets": [
+      "theory:P15-t100"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 72,
+   "imageSha256": "eb5d2c6fd44e1f8f92da89fc1987699ecc02557bab8f264cbed302f7a25b3f85",
+   "units": [
+    {
+     "id": "p72.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חפיפה צידית: שתי אפשרויות פאזה",
+     "targets": [
+      "theory:P15-t100"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 73,
+   "imageSha256": "ee6044c2223eba516ed8494b81bcadfe20f805e6fd020a944ff825e2c2399a27",
+   "units": [
+    {
+     "id": "p73.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "π2p ו-π*2p",
+     "targets": [
+      "theory:P15-t100",
+      "quiz:19"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 74,
+   "imageSha256": "b20b78fc007fabc502684e15ca8e6b8621801c34d5d2e461c91688f12f9347d3",
+   "units": [
+    {
+     "id": "p74.u1",
+     "kind": "exercise",
+     "disposition": "corrected",
+     "label": "תרגיל C2: אופציות 3 ו-4 זהות במקור",
+     "targets": [
+      "theory:P15-t103",
+      "quiz:5",
+      "quiz:20"
+     ],
+     "rationale": "במקור מודפסות אופציות 3 ו-4 זהות; באתר השאלה מתוקנת והטעות מתויגת."
+    }
+   ]
+  },
+  {
+   "page": 75,
+   "imageSha256": "71f0cfabd6e73aa0090fecd04e734ba64102e70515b8dd0d5734c892597e793f",
+   "units": [
+    {
+     "id": "p75.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "אורביטל pz: פתיחת המקרה",
+     "targets": [
+      "theory:P15-t98"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 76,
+   "imageSha256": "c9ae9c66734cdfa2cb731d612fd570a741276b8d9a3462bbf6a39b49eadda249",
+   "units": [
+    {
+     "id": "p76.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "pz בפאזה: σ2p קושר",
+     "targets": [
+      "theory:P15-t98"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 77,
+   "imageSha256": "aa40ab4b2d4dce7e31d67219bc5b1578e8badc4ef51e705c7ea77b7028e2379f",
+   "units": [
+    {
+     "id": "p77.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "pz: שתי אפשרויות פאזה",
+     "targets": [
+      "theory:P15-t98"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 78,
+   "imageSha256": "1ef99b5533e945c15b2fc386a5c3cadda74ad5cf9773ab3d169fc95706fdc0b0",
+   "units": [
+    {
+     "id": "p78.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "pz מחוץ לפאזה: σ*2p",
+     "targets": [
+      "theory:P15-t98"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 79,
+   "imageSha256": "55279c28825a150108dd63f27b53c63866865432d20abdcad9628c38b32e5f2a",
+   "units": [
+    {
+     "id": "p79.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "השוואת סדרי האנרגיות לאורך העידן",
+     "targets": [
+      "theory:P15-t102",
+      "quiz:6",
+      "quiz:18",
+      "quiz:22"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 80,
+   "imageSha256": "25befb0b1d2a4c3718fb06bf6fcfabeb632affd53ed8f0ef17650720c12cfc6d",
+   "units": [
+    {
+     "id": "p80.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "דיאגרמת p-block: שלב פתיחה",
+     "targets": [
+      "theory:P15-t104"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 81,
+   "imageSha256": "87630be0ea306cdab70f2a574eee9b83f3aaa4a61caf8135aa37afde656c0222",
+   "units": [
+    {
+     "id": "p81.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "מילוי σ2s",
+     "targets": [
+      "theory:P15-t104"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 82,
+   "imageSha256": "a2c55399cdb67968852c318309d2cbd484ba11b606e12b1b7a3d0a4270b4bddf",
+   "units": [
+    {
+     "id": "p82.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "מילוי σ*2s",
+     "targets": [
+      "theory:P15-t104"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 83,
+   "imageSha256": "2cbef498c5fe69cccb92723699209160b9dbffeb305343184ba673c1da2e13bc",
+   "units": [
+    {
+     "id": "p83.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "מילוי σ2p",
+     "targets": [
+      "theory:P15-t104"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 84,
+   "imageSha256": "348d299aed63fa5b6aa974a021284eaf10037ad21e7e33cd4b30e95501cea899",
+   "units": [
+    {
+     "id": "p84.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "מילוי π2p",
+     "targets": [
+      "theory:P15-t104"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 85,
+   "imageSha256": "9f1d320ea99fc9e150cd10542d2f6873e1288e803d322fbdb33231866d216a36",
+   "units": [
+    {
+     "id": "p85.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "מילוי π* לפי הונד; O2 פאראמגנטי",
+     "targets": [
+      "theory:P15-t104",
+      "theory:P15-t105",
+      "theory:P15-t106",
+      "quiz:7",
+      "worked:7"
+     ]
+    }
+   ]
+  }
+ ],
+ "lessonAdditions": [
+  {
+   "id": "a1",
+   "targets": [
+    "theory:P15-t39",
+    "theory:P15-t40"
+   ],
+   "rationale": "משפחת X+E=5 אינה בדק השיעור; נבדקה מול OpenStax Chemistry 2e."
+  }
+ ]
+}

@@ -36,7 +36,43 @@ test('classify: terminal states stick; expired pending blocks read as missed',()
  assert.equal(classify(null,def,SUN,noon),'missed');
  assert.equal(classify({status:'done'},def,SUN,noon),'done');
  assert.equal(classify({status:'skipped'},def,SUN,noon),'skipped');
- assert.equal(classify({status:'active',runningSince:early},def,SUN,noon),'active');
+ assert.equal(classify({status:'active',runningSince:early},def,SUN,noon),'missed','active blocks expire at their block end, same as pending');
+ assert.equal(classify({status:'active',runningSince:early},def,SUN,atTime(SUN,'09:30').getTime()),'active');
+});
+
+test('F3: an active block expires at its block end - a forgotten block is missed',()=>{
+ const def=STUDY_BLOCKS[0]; // 09:00-09:50
+ const start=atTime(SUN,'09:00').getTime(),inside=atTime(SUN,'09:49').getTime(),after=atTime(SUN,'09:50').getTime()+1;
+ assert.equal(classify({status:'active',runningSince:start},def,SUN,inside),'active');
+ assert.equal(classify({status:'active',runningSince:start},def,SUN,after),'missed','started and abandoned can never pass the 75% rule on wall-clock');
+});
+
+test('F3: accrued focus seconds are capped at the block length',()=>{
+ const def=STUDY_BLOCKS[0];
+ const t0=atTime(SUN,'09:00').getTime();
+ let r=startBlock({taskId:'a',status:'pending',focusSec:0,note:''},t0);
+ r=accrue(r,t0+3*3600*1000,def);
+ assert.equal(r.focusSec,3000,'three hours on a 50-minute block cap at 3000s');
+ r=accrue(r,t0+4*3600*1000,def);
+ assert.equal(r.focusSec,3000,'stays capped on later calls');
+ assert.equal(pauseBlock(r,t0+4*3600*1000,def).focusSec,3000,'cap survives pause');
+ assert.equal(settle(3000,def),'done','a full block still settles done');
+});
+
+test('F3: pause/resume keeps accrued seconds; summary counts an expired active block as missed',()=>{
+ const def=STUDY_BLOCKS[0];
+ const t0=atTime(SUN,'09:00').getTime();
+ let r=startBlock({taskId:'a',status:'pending',focusSec:0,note:''},t0);
+ const paused=pauseBlock(r,t0+20*60*1000,def);
+ assert.equal(paused.focusSec,1200);
+ const resumed=startBlock(paused,t0+25*60*1000);
+ assert.equal(resumed.focusSec,1200,'resume keeps the accrued seconds');
+ assert.equal(accrue(resumed,t0+35*60*1000,def).focusSec,1800);
+ const doc={blocks:{B1:{taskId:'a',status:'active',focusSec:0,runningSince:t0}}};
+ const late=summarize(doc,STUDY_BLOCKS,SUN,atTime(SUN,'12:00').getTime());
+ assert.deepEqual([late.missed,late.pending],[1,5],'expired active counts as missed in the summary');
+ const during=summarize(doc,STUDY_BLOCKS,SUN,atTime(SUN,'09:30').getTime());
+ assert.deepEqual([during.missed,during.pending],[0,6],'while running, the block is not missed');
 });
 
 test('interleave round-robins courses, deadline order inside each course',()=>{

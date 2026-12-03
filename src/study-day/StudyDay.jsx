@@ -2,27 +2,17 @@
 import {bidiElement} from '../bidi-react.js';
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {BLOCKS,STUDY_BLOCKS,TARGET_DATE,dayKey,isStudyDay,nextStudyDay,previousStudyDay,pickerPool,assignBlocks,classify,settle,accrue,startBlock,pauseBlock,summarize,daysTo,blockMinutes,atTime} from './model.js';
-import {STORAGE_KEY,createState,parseStored,setSettings,start,pause,reset,serialize,formatClock} from '../pomodoro/logic.js';
+import {launchTimer as launchBlockTimer,pauseTimer as pauseBlockTimer} from './timer-sync.js';
 import './study-day.css';
 
 const COURSES={'84102':'כימיה אי-אורגנית','84101':'כימיה כללית 1','general':'כללי'};
 const STATUS_LABEL={pending:'ממתין',active:'פעיל',done:'בוצע',missed:'הוחמץ',skipped:'דולג'};
 const fmtSec=s=>{const m=Math.floor(s/60);return m>=60?Math.floor(m/60)+':'+String(m%60).padStart(2,'0')+' ש׳':m+' דק׳'};
 
-// Launch the existing floating timer in its 50/10 setup, or pause it.
-function launchTimer(){
- const now=Date.now();
- let s;try{s=parseStored(localStorage.getItem(STORAGE_KEY),now)}catch{s=createState(now)}
- s=setSettings(s,{...s.settings,focus:50,rest:10},now);
- s=start(reset(s),now);
- try{localStorage.setItem(STORAGE_KEY,serialize(s))}catch{}
- dispatchEvent(new Event('pomodoro-sync'));
-}
-function pauseTimer(){
- const now=Date.now();
- try{const s=pause(parseStored(localStorage.getItem(STORAGE_KEY),now),now);localStorage.setItem(STORAGE_KEY,serialize(s))}catch{}
- dispatchEvent(new Event('pomodoro-sync'));
-}
+// Launch the existing floating timer in its 50/10 setup, or hand it back.
+// timer-sync.js keeps the user's own pomodoro settings and running rounds safe.
+const launchTimer=()=>launchBlockTimer(localStorage);
+const pauseTimer=()=>pauseBlockTimer(localStorage);
 
 export function StudyDay({user,gateway,initialTasks=null,initialDays=null}){
  const [tasks,setTasks]=useState(initialTasks),[days,setDays]=useState(initialDays),[error,setError]=useState('');
@@ -48,8 +38,9 @@ export function StudyDay({user,gateway,initialTasks=null,initialDays=null}){
 
  const setBlock=(bid,rec)=>saveDay(planKey,{blocks:{...dayDoc.blocks,[bid]:rec}});
  const onStart=bid=>{setBlock(bid,startBlock(dayDoc.blocks[bid]||{status:'pending',focusSec:0,note:''},now));launchTimer()};
- const onDone=(bid,def)=>{const a=accrue(dayDoc.blocks[bid],now);const {runningSince,...rest}=a;setBlock(bid,{...rest,status:settle(a.focusSec,def)});pauseTimer()};
- const onSkip=bid=>{const r=dayDoc.blocks[bid]||{taskId:'',focusSec:0,note:''};setBlock(bid,{taskId:r.taskId||'',status:'skipped',focusSec:r.focusSec||0,note:r.note||'',skippedReason:'פגישה'})};
+ const onPause=(bid,def)=>{setBlock(bid,pauseBlock(dayDoc.blocks[bid],now,def));pauseTimer()};
+ const onDone=(bid,def)=>{const a=accrue(dayDoc.blocks[bid],now,def);const {runningSince,...rest}=a;setBlock(bid,{...rest,status:settle(a.focusSec,def)});pauseTimer()};
+ const onSkip=(bid,def)=>{const a=accrue(dayDoc.blocks[bid],now,def);setBlock(bid,{taskId:a?.taskId||'',status:'skipped',focusSec:a?.focusSec||0,note:a?.note||'',skippedReason:'פגישה'});if(dayDoc.blocks[bid]?.status==='active')pauseTimer()};
  const onUnskip=bid=>{const r=dayDoc.blocks[bid];setBlock(bid,{taskId:r.taskId||'',status:'pending',focusSec:r.focusSec||0,note:r.note||''})};
  const onNote=(bid,text)=>{const r=dayDoc.blocks[bid];setBlock(bid,{...r,note:text.slice(0,200)})};
  const onReassign=(bid,taskId)=>{const r=dayDoc.blocks[bid]||{status:'pending',focusSec:0,note:''};setBlock(bid,{...r,taskId,status:'pending'})};
@@ -79,10 +70,14 @@ export function StudyDay({user,gateway,initialTasks=null,initialDays=null}){
  if(error)return <main className="sd"><p className="warning" role="alert">{error}</p></main>;
  if(!tasks||!days)return <main className="sd"><p className="muted">טוען את יום הלימוד…</p></main>;
 
- const sum=summarize(dayDoc);
+ const sum=summarize(dayDoc,STUDY_BLOCKS,planKey,now);
  const focusByCourse={};
- for(const b of STUDY_BLOCKS){const r=dayDoc.blocks[b.id];if(r?.taskId&&tasks[r.taskId])focusByCourse[tasks[r.taskId].course]=(focusByCourse[tasks[r.taskId].course]||0)+(r.focusSec||0)+(r.status==='active'&&r.runningSince?Math.round((now-r.runningSince)/1000):0)}
- const liveFocus=r=>Math.round((r.focusSec||0)+(r.status==='active'&&r.runningSince?(now-r.runningSince)/1000:0));
+ for(const b of STUDY_BLOCKS){const r=dayDoc.blocks[b.id];if(r?.taskId&&tasks[r.taskId])focusByCourse[tasks[r.taskId].course]=(focusByCourse[tasks[r.taskId].course]||0)+liveFocus(r,b)}
+ // Live focus display: accrued plus the running stretch, capped at block length.
+ function liveFocus(r,def){
+  const cap=blockMinutes(def)*60;
+  return Math.min(cap,Math.round((r.focusSec||0)+(r.status==='active'&&r.runningSince?(now-r.runningSince)/1000:0)));
+ }
 
  return <main className="sd">
   <section className="sd-head">
@@ -113,15 +108,17 @@ export function StudyDay({user,gateway,initialTasks=null,initialDays=null}){
        <option value="">— בחירת מטלה —</option>
        {taskList.filter(t=>t.status==='open').sort((a,b)=>a.deadline.localeCompare(b.deadline)).map(t=><option key={t.id} value={t.id}>{t.title}</option>)}
       </select></label>
-      {st==='active'&&<span className="sd-focus" dir="ltr">⏱ {fmtSec(liveFocus(r))} / {blockMinutes(def)} דק׳</span>}
+      {def.standingOverlap&&<span className="muted sd-overlap">{def.standingOverlap}</span>}
+      {st==='active'&&<span className="sd-focus" dir="ltr">⏱ {fmtSec(liveFocus(r,def))} / {blockMinutes(def)} דק׳</span>}
       {(st==='done'||st==='missed')&&<span className="muted" dir="ltr">{fmtSec(r.focusSec||0)} מתוך {blockMinutes(def)} דק׳</span>}
       {r&&(st==='done'||st==='missed'||st==='skipped')&&<input className="sd-note" placeholder="הערה בשורה אחת (רשות)" defaultValue={r.note||''} maxLength={200} onBlur={e=>e.target.value!==(r.note||'')&&onNote(def.id,e.target.value)}/>}
      </div>
      <div className="sd-block-actions">
       <span className={'sd-chip sd-chip-'+st}>{STATUS_LABEL[st]}</span>
       {st==='pending'&&r?.taskId&&<button className="quiet" onClick={()=>onStart(def.id)}>התחלה</button>}
+      {st==='active'&&<button className="quiet" onClick={()=>onPause(def.id,def)}>השהיה</button>}
       {st==='active'&&<button className="quiet" onClick={()=>onDone(def.id,def)}>סיימתי</button>}
-      {(st==='pending'||st==='active')&&<button className="quiet" onClick={()=>onSkip(def.id)}>יש לי פגישה</button>}
+      {(st==='pending'||st==='active')&&<button className="quiet" onClick={()=>onSkip(def.id,def)}>יש לי פגישה</button>}
       {st==='skipped'&&<button className="quiet" onClick={()=>onUnskip(def.id)}>ביטול דילוג</button>}
      </div>
     </div>;

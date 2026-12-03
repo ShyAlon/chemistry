@@ -34,11 +34,15 @@ export const daysTo=(target,now)=>Math.ceil((atTime(target,'00:00').getTime()-no
 
 export function blockMinutes(def){return (atTime('2000-01-01',def.end)-atTime('2000-01-01',def.start))/MIN}
 
-// Current display state of one block on a given day.
+// Current display state of one block on a given day. An active block expires
+// at its block end, exactly like a pending one: settle before the end or the
+// block is missed. This is the accountability core - a forgotten block can
+// never drift past the 75% rule on wall-clock time.
 export function classify(rec,def,day,now){
  if(rec&&['done','missed','skipped'].includes(rec.status))return rec.status;
+ if(now>atTime(day,def.end).getTime())return 'missed';
  if(rec&&rec.status==='active')return 'active';
- return now>atTime(day,def.end).getTime()?'missed':'pending';
+ return 'pending';
 }
 
 // Settle a block the user finishes or that expires: done only when the
@@ -74,17 +78,28 @@ export function assignBlocks(pool){
 }
 
 // Focus-seconds accumulator: call with the stored record and a timestamp.
-export function accrue(rec,now){
+// With a block definition, accrued seconds are capped at the block length, so
+// no block can ever record more focus than it had minutes.
+export function accrue(rec,now,def){
  if(!rec||rec.status!=='active'||!rec.runningSince)return rec;
  const add=Math.max(0,Math.round((now-rec.runningSince)/1000));
- return {...rec,focusSec:(rec.focusSec||0)+add,runningSince:now};
+ let focusSec=(rec.focusSec||0)+add;
+ if(def)focusSec=Math.min(focusSec,blockMinutes(def)*60);
+ return {...rec,focusSec,runningSince:now};
 }
 export const startBlock=(rec,now)=>({...rec,status:'active',runningSince:now});
-export function pauseBlock(rec,now){const a=accrue(rec,now);return {taskId:a.taskId,status:'pending',focusSec:a.focusSec,note:a.note||''}}
+export function pauseBlock(rec,now,def){const a=accrue(rec,now,def);return {taskId:a.taskId,status:'pending',focusSec:a.focusSec,note:a.note||''}}
 
-export function summarize(dayDoc,defs=STUDY_BLOCKS){
+// Day summary. With day+now given, blocks are counted by their live
+// classification, so an expired active block counts as missed, not pending.
+export function summarize(dayDoc,defs=STUDY_BLOCKS,day,now){
  const blocks=dayDoc?.blocks||{};const out={done:0,missed:0,skipped:0,pending:0,focusSec:0};
- for(const d of defs){const r=blocks[d.id];if(!r){out.pending++;continue}out[r.status==='done'?'done':r.status==='missed'?'missed':r.status==='skipped'?'skipped':'pending']++;out.focusSec+=r.focusSec||0}
+ for(const d of defs){
+  const r=blocks[d.id];if(!r){out.pending++;continue}
+  const st=day!=null&&now!=null?classify(r,d,day,now):r.status;
+  out[st==='done'?'done':st==='missed'?'missed':st==='skipped'?'skipped':'pending']++;
+  out.focusSec+=r.focusSec||0;
+ }
  return out;
 }
 

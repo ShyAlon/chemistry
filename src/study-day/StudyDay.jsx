@@ -109,10 +109,10 @@ export function StudyDay({user,gateway,initialTasks=null,initialDays=null}){
      <div className="sd-block-time" dir="ltr">{def.start}–{def.end}</div>
      <div className="sd-block-main">
       {task?<><strong>{task.title}</strong><span className="muted">{COURSES[task.course]||task.course} · {task.minutes} דק׳</span></>:<span className="muted">אין מטלה — בחרו מהרשימה</span>}
-      <select value={r?.taskId||''} onChange={e=>onReassign(def.id,e.target.value)}>
+      <label className="sd-select"><select value={r?.taskId||''} onChange={e=>onReassign(def.id,e.target.value)}>
        <option value="">— בחירת מטלה —</option>
        {taskList.filter(t=>t.status==='open').sort((a,b)=>a.deadline.localeCompare(b.deadline)).map(t=><option key={t.id} value={t.id}>{t.title}</option>)}
-      </select>
+      </select></label>
       {st==='active'&&<span className="sd-focus" dir="ltr">⏱ {fmtSec(liveFocus(r))} / {blockMinutes(def)} דק׳</span>}
       {(st==='done'||st==='missed')&&<span className="muted" dir="ltr">{fmtSec(r.focusSec||0)} מתוך {blockMinutes(def)} דק׳</span>}
       {r&&(st==='done'||st==='missed'||st==='skipped')&&<input className="sd-note" placeholder="הערה בשורה אחת (רשות)" defaultValue={r.note||''} maxLength={200} onBlur={e=>e.target.value!==(r.note||'')&&onNote(def.id,e.target.value)}/>}
@@ -128,8 +128,13 @@ export function StudyDay({user,gateway,initialTasks=null,initialDays=null}){
    })}
    <section className="sd-panel sd-summary">
     <h2>סיכום היום</h2>
-    <p>בוצעו {sum.done} · הוחמצו {sum.missed} · דולגו {sum.skipped}{sum.pending?` · ממתינים ${sum.pending}`:''}</p>
-    <p dir="ltr">{Object.entries(focusByCourse).map(([c,s])=>(COURSES[c]||c)+' '+fmtSec(s)).join(' · ')||'0:00'}</p>
+    <div className="sd-stats">
+     <span className="sd-stat done"><strong>{sum.done}</strong><small>בוצעו</small></span>
+     <span className="sd-stat missed"><strong>{sum.missed}</strong><small>הוחמצו</small></span>
+     <span className="sd-stat skipped"><strong>{sum.skipped}</strong><small>דולגו</small></span>
+     <span className="sd-stat pending"><strong>{sum.pending}</strong><small>ממתינים</small></span>
+    </div>
+    <div className="sd-focus-row">{Object.keys(focusByCourse).length?Object.entries(focusByCourse).map(([c,s])=><span key={c} className="sd-focus-chip">{COURSES[c]||c} · {fmtSec(s)}</span>):<span className="sd-focus-chip">עדיין 0 דק׳ ריכוז</span>}</div>
     <p className="muted">נשארו {daysTo(TARGET_DATE,now)} ימים לבוחן ולמבחן החוזר (31.12).</p>
    </section>
   </section>}

@@ -18,3 +18,16 @@ export function givenLineDir(line){
  const lat=line.search(LATIN);
  return lat!==-1&&lat<line.search(HEBREW)&&hebrews.length<=6?'ltr':'rtl';
 }
+
+// Longest Hebrew-free segment of a line. Such a segment renders as one bidi-run
+// with white-space:nowrap; past GIVEN_LTR_LIMIT chars it is wider than a phone
+// column and must be allowed to wrap at its spaces.
+export const GIVEN_LTR_LIMIT=30;
+export function longestLtrSegment(line){
+ let best=0;
+ for(const seg of line.split(/[\u0590-\u05ff]+/)){
+  const len=seg.trim().length;
+  if(len>best)best=len;
+ }
+ return best;
+}

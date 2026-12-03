@@ -8132,6 +8132,1155 @@
     "P"
    ],
    "note": "PR3 retake prep (phase diagram from table + Q4-style mock); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 1: דליפת גז ממשי — שרשרת ואן דר ואלס/0": {
+   "allowedSymbols": [
+    "n",
+    "P",
+    "V#2",
+    "T",
+    "R",
+    "R",
+    "a#2",
+    "b#2",
+    "v_rms",
+    "f(v)",
+    "Δv@width",
+    "λ",
+    "k_B",
+    "d",
+    "M"
+   ],
+   "bindings": {
+    "n_(k+1)": "n",
+    "n_k": "n",
+    "P": "P",
+    "a": "a#2",
+    "V": "V#2",
+    "b": "b#2",
+    "R": "R",
+    "T": "T"
+   },
+   "contextDigest": "172d03aa323de286821e370cefd1d2591f5a4e924695dd48997ded0c1e7633d8",
+   "expression": "n_(k+1) = (P + a·n_k²/V²)·(V − n_k·b) / (R·T)",
+   "literals": [],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 1: דליפת גז ממשי — שרשרת ואן דר ואלס/1": {
+   "allowedSymbols": [
+    "n",
+    "P",
+    "V#2",
+    "T",
+    "R",
+    "R",
+    "a#2",
+    "b#2",
+    "v_rms",
+    "f(v)",
+    "Δv@width",
+    "λ",
+    "k_B",
+    "d",
+    "M"
+   ],
+   "bindings": {
+    "n_בוקר": "n"
+   },
+   "contextDigest": "172d03aa323de286821e370cefd1d2591f5a4e924695dd48997ded0c1e7633d8",
+   "expression": "n_בוקר = 1.234 mol   (אידיאלי: 1.193)",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "mol"
+    },
+    {
+     "kind": "label",
+     "text": "(אידיאלי: 1.193)"
+    }
+   ],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 1: דליפת גז ממשי — שרשרת ואן דר ואלס/2": {
+   "allowedSymbols": [
+    "n",
+    "P",
+    "V#2",
+    "T",
+    "R",
+    "R",
+    "a#2",
+    "b#2",
+    "v_rms",
+    "f(v)",
+    "Δv@width",
+    "λ",
+    "k_B",
+    "d",
+    "M"
+   ],
+   "bindings": {
+    "n_ערב": "n"
+   },
+   "contextDigest": "172d03aa323de286821e370cefd1d2591f5a4e924695dd48997ded0c1e7633d8",
+   "expression": "n_ערב = 1.066 mol   (אידיאלי: 1.035)",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "mol"
+    },
+    {
+     "kind": "label",
+     "text": "(אידיאלי: 1.035)"
+    }
+   ],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 1: דליפת גז ממשי — שרשרת ואן דר ואלס/3": {
+   "allowedSymbols": [
+    "n",
+    "P",
+    "V#2",
+    "T",
+    "R",
+    "R",
+    "a#2",
+    "b#2",
+    "v_rms",
+    "f(v)",
+    "Δv@width",
+    "λ",
+    "k_B",
+    "d",
+    "M"
+   ],
+   "bindings": {
+    "Δn": "n"
+   },
+   "contextDigest": "172d03aa323de286821e370cefd1d2591f5a4e924695dd48997ded0c1e7633d8",
+   "expression": "Δn = 1.234 − 1.066 = 0.168 mol ≈ 10.8 g",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "mol"
+    },
+    {
+     "kind": "unit",
+     "text": "g"
+    }
+   ],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 1: דליפת גז ממשי — שרשרת ואן דר ואלס/4": {
+   "allowedSymbols": [
+    "n",
+    "P",
+    "V#2",
+    "T",
+    "R",
+    "R",
+    "a#2",
+    "b#2",
+    "v_rms",
+    "f(v)",
+    "Δv@width",
+    "λ",
+    "k_B",
+    "d",
+    "M"
+   ],
+   "bindings": {
+    "Vrms": "v_rms",
+    "R": "R",
+    "T": "T",
+    "M": "M"
+   },
+   "contextDigest": "172d03aa323de286821e370cefd1d2591f5a4e924695dd48997ded0c1e7633d8",
+   "expression": "Vrms = √(3·R·T/M) = √(3·8.314·295.15/0.064058) = 339 m/s",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "m/s"
+    }
+   ],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 1: דליפת גז ממשי — שרשרת ואן דר ואלס/5": {
+   "allowedSymbols": [
+    "n",
+    "P",
+    "V#2",
+    "T",
+    "R",
+    "R",
+    "a#2",
+    "b#2",
+    "v_rms",
+    "f(v)",
+    "Δv@width",
+    "λ",
+    "k_B",
+    "d",
+    "M"
+   ],
+   "bindings": {
+    "f(Vrms)": "f(v)",
+    "Δv": "Δv@width"
+   },
+   "contextDigest": "172d03aa323de286821e370cefd1d2591f5a4e924695dd48997ded0c1e7633d8",
+   "expression": "fraction ≈ f(Vrms)·Δv = 2.73×10⁻³ · 2 = 5.5×10⁻³ ≈ 0.55%",
+   "literals": [
+    {
+     "kind": "label",
+     "text": "fraction"
+    },
+    {
+     "kind": "label",
+     "text": "%"
+    }
+   ],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 1: דליפת גז ממשי — שרשרת ואן דר ואלס/6": {
+   "allowedSymbols": [
+    "n",
+    "P",
+    "V#2",
+    "T",
+    "R",
+    "R",
+    "a#2",
+    "b#2",
+    "v_rms",
+    "f(v)",
+    "Δv@width",
+    "λ",
+    "k_B",
+    "d",
+    "M"
+   ],
+   "bindings": {
+    "λ": "λ",
+    "k": "k_B",
+    "T": "T",
+    "d": "d",
+    "P": "P"
+   },
+   "contextDigest": "172d03aa323de286821e370cefd1d2591f5a4e924695dd48997ded0c1e7633d8",
+   "expression": "λ = k·T / (√2·π·d²·P)",
+   "literals": [
+    {
+     "kind": "label",
+     "text": "π"
+    }
+   ],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 1: דליפת גז ממשי — שרשרת ואן דר ואלס/7": {
+   "allowedSymbols": [
+    "n",
+    "P",
+    "V#2",
+    "T",
+    "R",
+    "R",
+    "a#2",
+    "b#2",
+    "v_rms",
+    "f(v)",
+    "Δv@width",
+    "λ",
+    "k_B",
+    "d",
+    "M"
+   ],
+   "bindings": {
+    "λ_בוקר": "λ"
+   },
+   "contextDigest": "172d03aa323de286821e370cefd1d2591f5a4e924695dd48997ded0c1e7633d8",
+   "expression": "λ_בוקר = 1.62×10⁻⁸ m = 16.2 nm",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "nm"
+    },
+    {
+     "kind": "unit",
+     "text": "m"
+    }
+   ],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 1: דליפת גז ממשי — שרשרת ואן דר ואלס/8": {
+   "allowedSymbols": [
+    "n",
+    "P",
+    "V#2",
+    "T",
+    "R",
+    "R",
+    "a#2",
+    "b#2",
+    "v_rms",
+    "f(v)",
+    "Δv@width",
+    "λ",
+    "k_B",
+    "d",
+    "M"
+   ],
+   "bindings": {
+    "λ_ערב": "λ"
+   },
+   "contextDigest": "172d03aa323de286821e370cefd1d2591f5a4e924695dd48997ded0c1e7633d8",
+   "expression": "λ_ערב = 16.2 · (3.40/2.95) = 18.6 nm   (גידול של ~2.5 nm, פי 1.15)",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "nm"
+    },
+    {
+     "kind": "label",
+     "text": "(גידול של ~2.5 nm, פי 1.15)"
+    }
+   ],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 1: דליפת גז ממשי — שרשרת ואן דר ואלס/9": {
+   "allowedSymbols": [
+    "n",
+    "P",
+    "V#2",
+    "T",
+    "R",
+    "R",
+    "a#2",
+    "b#2",
+    "v_rms",
+    "f(v)",
+    "Δv@width",
+    "λ",
+    "k_B",
+    "d",
+    "M"
+   ],
+   "bindings": {
+    "n_אוויר": "n",
+    "P": "P",
+    "V": "V#2",
+    "R": "R",
+    "T": "T"
+   },
+   "contextDigest": "172d03aa323de286821e370cefd1d2591f5a4e924695dd48997ded0c1e7633d8",
+   "expression": "n_אוויר = P·V/(R·T) = 480,000/(0.08206·295.15) = 1.98×10⁴ mol",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "mol"
+    }
+   ],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 1: דליפת גז ממשי — שרשרת ואן דר ואלס/10": {
+   "allowedSymbols": [
+    "n",
+    "P",
+    "V#2",
+    "T",
+    "R",
+    "R",
+    "a#2",
+    "b#2",
+    "v_rms",
+    "f(v)",
+    "Δv@width",
+    "λ",
+    "k_B",
+    "d",
+    "M"
+   ],
+   "bindings": {},
+   "contextDigest": "172d03aa323de286821e370cefd1d2591f5a4e924695dd48997ded0c1e7633d8",
+   "expression": "ppm = 0.168/1.98×10⁴ ×10⁶ = 8.5 ppm > 2.0 ppm — מסוכן",
+   "literals": [
+    {
+     "kind": "label",
+     "text": "ppm"
+    },
+    {
+     "kind": "label",
+     "text": "— מסוכן"
+    }
+   ],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 1: דליפת גז ממשי — שרשרת ואן דר ואלס/11": {
+   "allowedSymbols": [
+    "n",
+    "P",
+    "V#2",
+    "T",
+    "R",
+    "R",
+    "a#2",
+    "b#2",
+    "v_rms",
+    "f(v)",
+    "Δv@width",
+    "λ",
+    "k_B",
+    "d",
+    "M"
+   ],
+   "bindings": {},
+   "contextDigest": "172d03aa323de286821e370cefd1d2591f5a4e924695dd48997ded0c1e7633d8",
+   "expression": "דליפה מותרת: 2.0×10⁻⁶ · 1.98×10⁴ = 0.040 mol ≈ 2.5 g",
+   "literals": [
+    {
+     "kind": "label",
+     "text": "דליפה מותרת:"
+    },
+    {
+     "kind": "unit",
+     "text": "mol"
+    },
+    {
+     "kind": "unit",
+     "text": "g"
+    }
+   ],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 2: שריפה רב־ניסיונית — נוסחה משלוש דגימות שונות/0": {
+   "allowedSymbols": [
+    "n",
+    "m",
+    "g3:w",
+    "M@meas",
+    "M@emp",
+    "P",
+    "V#2",
+    "T",
+    "R:latm"
+   ],
+   "bindings": {
+    "w(C)": "g3:w"
+   },
+   "contextDigest": "4896314e61365e7be377771571c329251eb0ddc30090c533893bfe640200ce0c",
+   "expression": "w(C) = (3.438/44.009)·12.011/2.134 = 0.440",
+   "literals": [],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 2: שריפה רב־ניסיונית — נוסחה משלוש דגימות שונות/1": {
+   "allowedSymbols": [
+    "n",
+    "m",
+    "g3:w",
+    "M@meas",
+    "M@emp",
+    "P",
+    "V#2",
+    "T",
+    "R:latm"
+   ],
+   "bindings": {
+    "w(H)": "g3:w"
+   },
+   "contextDigest": "4896314e61365e7be377771571c329251eb0ddc30090c533893bfe640200ce0c",
+   "expression": "w(H) = 2·(1.267/18.015)·1.008/2.134 = 0.0664",
+   "literals": [],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 2: שריפה רב־ניסיונית — נוסחה משלוש דגימות שונות/2": {
+   "allowedSymbols": [
+    "n",
+    "m",
+    "g3:w",
+    "M@meas",
+    "M@emp",
+    "P",
+    "V#2",
+    "T",
+    "R:latm"
+   ],
+   "bindings": {
+    "w(Cl)": "g3:w"
+   },
+   "contextDigest": "4896314e61365e7be377771571c329251eb0ddc30090c533893bfe640200ce0c",
+   "expression": "w(Cl) = (1.524/143.32)·35.45/1.452 = 0.260",
+   "literals": [],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 2: שריפה רב־ניסיונית — נוסחה משלוש דגימות שונות/3": {
+   "allowedSymbols": [
+    "n",
+    "m",
+    "g3:w",
+    "M@meas",
+    "M@emp",
+    "P",
+    "V#2",
+    "T",
+    "R:latm"
+   ],
+   "bindings": {
+    "w(O)": "g3:w"
+   },
+   "contextDigest": "4896314e61365e7be377771571c329251eb0ddc30090c533893bfe640200ce0c",
+   "expression": "w(O) = 1 − 0.440 − 0.0664 − 0.260 = 0.234",
+   "literals": [],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 2: שריפה רב־ניסיונית — נוסחה משלוש דגימות שונות/4": {
+   "allowedSymbols": [
+    "n",
+    "m",
+    "g3:w",
+    "M@meas",
+    "M@emp",
+    "P",
+    "V#2",
+    "T",
+    "R:latm"
+   ],
+   "bindings": {},
+   "contextDigest": "4896314e61365e7be377771571c329251eb0ddc30090c533893bfe640200ce0c",
+   "expression": "C 3.66 : H 6.59 : Cl 0.732 : O 1.46  →  5 : 9 : 1 : 2  →  C₅H₉ClO₂",
+   "literals": [
+    {
+     "kind": "label",
+     "text": "C₅H₉ClO₂"
+    },
+    {
+     "kind": "label",
+     "text": "Cl"
+    },
+    {
+     "kind": "label",
+     "text": "C"
+    },
+    {
+     "kind": "label",
+     "text": "H"
+    },
+    {
+     "kind": "label",
+     "text": "O"
+    },
+    {
+     "kind": "label",
+     "text": "→"
+    }
+   ],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 2: שריפה רב־ניסיונית — נוסחה משלוש דגימות שונות/5": {
+   "allowedSymbols": [
+    "n",
+    "m",
+    "g3:w",
+    "M@meas",
+    "M@emp",
+    "P",
+    "V#2",
+    "T",
+    "R:latm"
+   ],
+   "bindings": {
+    "M": "M@meas",
+    "m": "m",
+    "R": "R:latm",
+    "T": "T",
+    "P": "P",
+    "V": "V#2"
+   },
+   "contextDigest": "4896314e61365e7be377771571c329251eb0ddc30090c533893bfe640200ce0c",
+   "expression": "M = m·R·T/(P·V) = 0.719·0.08206·433.15/(0.624·0.300) = 136.5 g/mol",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "g/mol"
+    }
+   ],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 2: שריפה רב־ניסיונית — נוסחה משלוש דגימות שונות/6": {
+   "allowedSymbols": [
+    "n",
+    "m",
+    "g3:w",
+    "M@meas",
+    "M@emp",
+    "P",
+    "V#2",
+    "T",
+    "R:latm"
+   ],
+   "bindings": {
+    "M_אמפירית": "M@emp"
+   },
+   "contextDigest": "4896314e61365e7be377771571c329251eb0ddc30090c533893bfe640200ce0c",
+   "expression": "M_אמפירית = 5·12.011 + 9·1.008 + 35.45 + 2·15.999 = 136.58 → נוסחה מולקולרית = אמפירית",
+   "literals": [
+    {
+     "kind": "label",
+     "text": "→ נוסחה מולקולרית = אמפירית"
+    }
+   ],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 2: שריפה רב־ניסיונית — נוסחה משלוש דגימות שונות/7": {
+   "allowedSymbols": [
+    "n",
+    "m",
+    "g3:w",
+    "M@meas",
+    "M@emp",
+    "P",
+    "V#2",
+    "T",
+    "R:latm"
+   ],
+   "bindings": {},
+   "contextDigest": "4896314e61365e7be377771571c329251eb0ddc30090c533893bfe640200ce0c",
+   "expression": "C₅H₉ClO₂ + 6.25 O₂ → 5 CO₂ + 4.5 H₂O + 0.5 Cl₂",
+   "literals": [
+    {
+     "kind": "label",
+     "text": "C₅H₉ClO₂"
+    },
+    {
+     "kind": "label",
+     "text": "CO₂"
+    },
+    {
+     "kind": "label",
+     "text": "H₂O"
+    },
+    {
+     "kind": "label",
+     "text": "O₂"
+    },
+    {
+     "kind": "label",
+     "text": "Cl₂"
+    },
+    {
+     "kind": "label",
+     "text": "→"
+    }
+   ],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 2: שריפה רב־ניסיונית — נוסחה משלוש דגימות שונות/8": {
+   "allowedSymbols": [
+    "n",
+    "m",
+    "g3:w",
+    "M@meas",
+    "M@emp",
+    "P",
+    "V#2",
+    "T",
+    "R:latm"
+   ],
+   "bindings": {
+    "n(O₂)": "n"
+   },
+   "contextDigest": "4896314e61365e7be377771571c329251eb0ddc30090c533893bfe640200ce0c",
+   "expression": "n(O₂) = 6.25 · (2.134/136.58) = 0.0977 mol = 3.12 g",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "mol"
+    },
+    {
+     "kind": "unit",
+     "text": "g"
+    }
+   ],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 2: שריפה רב־ניסיונית — נוסחה משלוש דגימות שונות/9": {
+   "allowedSymbols": [
+    "n",
+    "m",
+    "g3:w",
+    "M@meas",
+    "M@emp",
+    "P",
+    "V#2",
+    "T",
+    "R:latm"
+   ],
+   "bindings": {
+    "n": "n"
+   },
+   "contextDigest": "4896314e61365e7be377771571c329251eb0ddc30090c533893bfe640200ce0c",
+   "expression": "n = 1.000/136.58 = 7.322×10⁻³ mol",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "mol"
+    }
+   ],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 2: שריפה רב־ניסיונית — נוסחה משלוש דגימות שונות/10": {
+   "allowedSymbols": [
+    "n",
+    "m",
+    "g3:w",
+    "M@meas",
+    "M@emp",
+    "P",
+    "V#2",
+    "T",
+    "R:latm"
+   ],
+   "bindings": {
+    "m(CO₂)": "m",
+    "m(H₂O)": "m",
+    "n": "n"
+   },
+   "contextDigest": "4896314e61365e7be377771571c329251eb0ddc30090c533893bfe640200ce0c",
+   "expression": "m(CO₂) = 5·n·44.009 = 1.611 g ;  m(H₂O) = 4.5·n·18.015 = 0.594 g",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "g"
+    }
+   ],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 3: תמיסות — ראול הפוך, אי־אידיאליות ותכונות קוליגטיביות/0": {
+   "allowedSymbols": [
+    "x_A",
+    "y_A",
+    "P°_A",
+    "P°_A, P°_B",
+    "P_total",
+    "m@molality",
+    "ΔT_b, ΔT_f",
+    "T_b@solution",
+    "K_b, K_f",
+    "C",
+    "Π",
+    "R:latm",
+    "T"
+   ],
+   "bindings": {
+    "x_A": "x_A"
+   },
+   "contextDigest": "1d2855dd68d7f86b69500ceb604f02ac7122d17bc10c849a363fb4ec25ad3975",
+   "expression": "x_A(1) = 0.1997/(0.1997+0.3544) = 0.360 ;  x_A(2) = 0.278",
+   "literals": [],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 3: תמיסות — ראול הפוך, אי־אידיאליות ותכונות קוליגטיביות/1": {
+   "allowedSymbols": [
+    "x_A",
+    "y_A",
+    "P°_A",
+    "P°_A, P°_B",
+    "P_total",
+    "m@molality",
+    "ΔT_b, ΔT_f",
+    "T_b@solution",
+    "K_b, K_f",
+    "C",
+    "Π",
+    "R:latm",
+    "T"
+   ],
+   "bindings": {
+    "P°_A": "P°_A",
+    "P°_B": "P°_A, P°_B"
+   },
+   "contextDigest": "1d2855dd68d7f86b69500ceb604f02ac7122d17bc10c849a363fb4ec25ad3975",
+   "expression": "0.360·P°_A + 0.640·P°_B = 97.8",
+   "literals": [],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 3: תמיסות — ראול הפוך, אי־אידיאליות ותכונות קוליגטיביות/2": {
+   "allowedSymbols": [
+    "x_A",
+    "y_A",
+    "P°_A",
+    "P°_A, P°_B",
+    "P_total",
+    "m@molality",
+    "ΔT_b, ΔT_f",
+    "T_b@solution",
+    "K_b, K_f",
+    "C",
+    "Π",
+    "R:latm",
+    "T"
+   ],
+   "bindings": {
+    "P°_A": "P°_A",
+    "P°_B": "P°_A, P°_B"
+   },
+   "contextDigest": "1d2855dd68d7f86b69500ceb604f02ac7122d17bc10c849a363fb4ec25ad3975",
+   "expression": "0.278·P°_A + 0.722·P°_B = 88.1",
+   "literals": [],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 3: תמיסות — ראול הפוך, אי־אידיאליות ותכונות קוליגטיביות/3": {
+   "allowedSymbols": [
+    "x_A",
+    "y_A",
+    "P°_A",
+    "P°_A, P°_B",
+    "P_total",
+    "m@molality",
+    "ΔT_b, ΔT_f",
+    "T_b@solution",
+    "K_b, K_f",
+    "C",
+    "Π",
+    "R:latm",
+    "T"
+   ],
+   "bindings": {
+    "P°_A": "P°_A",
+    "P°_B": "P°_A, P°_B"
+   },
+   "contextDigest": "1d2855dd68d7f86b69500ceb604f02ac7122d17bc10c849a363fb4ec25ad3975",
+   "expression": "P°_A ≈ 173.5 mmHg ;  P°_B ≈ 55.1 mmHg",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "mmHg"
+    }
+   ],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 3: תמיסות — ראול הפוך, אי־אידיאליות ותכונות קוליגטיביות/4": {
+   "allowedSymbols": [
+    "x_A",
+    "y_A",
+    "P°_A",
+    "P°_A, P°_B",
+    "P_total",
+    "m@molality",
+    "ΔT_b, ΔT_f",
+    "T_b@solution",
+    "K_b, K_f",
+    "C",
+    "Π",
+    "R:latm",
+    "T"
+   ],
+   "bindings": {
+    "y_A": "y_A",
+    "x_A": "x_A",
+    "P°_A": "P°_A",
+    "P_total": "P_total"
+   },
+   "contextDigest": "1d2855dd68d7f86b69500ceb604f02ac7122d17bc10c849a363fb4ec25ad3975",
+   "expression": "y_A = x_A·P°_A/P_total = 0.360·173.5/97.8 = 0.639",
+   "literals": [],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 3: תמיסות — ראול הפוך, אי־אידיאליות ותכונות קוליגטיביות/5": {
+   "allowedSymbols": [
+    "x_A",
+    "y_A",
+    "P°_A",
+    "P°_A, P°_B",
+    "P_total",
+    "m@molality",
+    "ΔT_b, ΔT_f",
+    "T_b@solution",
+    "K_b, K_f",
+    "C",
+    "Π",
+    "R:latm",
+    "T"
+   ],
+   "bindings": {
+    "P_אידיאלי": "P_total"
+   },
+   "contextDigest": "1d2855dd68d7f86b69500ceb604f02ac7122d17bc10c849a363fb4ec25ad3975",
+   "expression": "P_אידיאלי = 0.278·173.5 + 0.493·55.1 + 0.229·271 = 137.5 mmHg",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "mmHg"
+    }
+   ],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 3: תמיסות — ראול הפוך, אי־אידיאליות ותכונות קוליגטיביות/6": {
+   "allowedSymbols": [
+    "x_A",
+    "y_A",
+    "P°_A",
+    "P°_A, P°_B",
+    "P_total",
+    "m@molality",
+    "ΔT_b, ΔT_f",
+    "T_b@solution",
+    "K_b, K_f",
+    "C",
+    "Π",
+    "R:latm",
+    "T"
+   ],
+   "bindings": {},
+   "contextDigest": "1d2855dd68d7f86b69500ceb604f02ac7122d17bc10c849a363fb4ec25ad3975",
+   "expression": "151 > 137.5 (+10%) — סטייה חיובית: לא אידיאלית",
+   "literals": [
+    {
+     "kind": "label",
+     "text": "(+10%) — סטייה חיובית: לא אידיאלית"
+    }
+   ],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 3: תמיסות — ראול הפוך, אי־אידיאליות ותכונות קוליגטיביות/7": {
+   "allowedSymbols": [
+    "x_A",
+    "y_A",
+    "P°_A",
+    "P°_A, P°_B",
+    "P_total",
+    "m@molality",
+    "ΔT_b, ΔT_f",
+    "T_b@solution",
+    "K_b, K_f",
+    "C",
+    "Π",
+    "R:latm",
+    "T"
+   ],
+   "bindings": {
+    "m_מוללית": "m@molality"
+   },
+   "contextDigest": "1d2855dd68d7f86b69500ceb604f02ac7122d17bc10c849a363fb4ec25ad3975",
+   "expression": "m_מוללית = (15.6/180.156)/0.200 = 0.4330 mol/kg",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "mol/kg"
+    }
+   ],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 3: תמיסות — ראול הפוך, אי־אידיאליות ותכונות קוליגטיביות/8": {
+   "allowedSymbols": [
+    "x_A",
+    "y_A",
+    "P°_A",
+    "P°_A, P°_B",
+    "P_total",
+    "m@molality",
+    "ΔT_b, ΔT_f",
+    "T_b@solution",
+    "K_b, K_f",
+    "C",
+    "Π",
+    "R:latm",
+    "T"
+   ],
+   "bindings": {
+    "ΔT_b": "ΔT_b, ΔT_f",
+    "T_b": "T_b@solution"
+   },
+   "contextDigest": "1d2855dd68d7f86b69500ceb604f02ac7122d17bc10c849a363fb4ec25ad3975",
+   "expression": "ΔT_b = 1.22·0.4330 = 0.528°C → T_b = 78.90°C",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "°C"
+    },
+    {
+     "kind": "label",
+     "text": "→"
+    }
+   ],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 3: תמיסות — ראול הפוך, אי־אידיאליות ותכונות קוליגטיביות/9": {
+   "allowedSymbols": [
+    "x_A",
+    "y_A",
+    "P°_A",
+    "P°_A, P°_B",
+    "P_total",
+    "m@molality",
+    "ΔT_b, ΔT_f",
+    "T_b@solution",
+    "K_b, K_f",
+    "C",
+    "Π",
+    "R:latm",
+    "T"
+   ],
+   "bindings": {
+    "C": "C"
+   },
+   "contextDigest": "1d2855dd68d7f86b69500ceb604f02ac7122d17bc10c849a363fb4ec25ad3975",
+   "expression": "C = 0.08659/0.270 = 0.3207 M",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "M"
+    }
+   ],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 3: תמיסות — ראול הפוך, אי־אידיאליות ותכונות קוליגטיביות/10": {
+   "allowedSymbols": [
+    "x_A",
+    "y_A",
+    "P°_A",
+    "P°_A, P°_B",
+    "P_total",
+    "m@molality",
+    "ΔT_b, ΔT_f",
+    "T_b@solution",
+    "K_b, K_f",
+    "C",
+    "Π",
+    "R:latm",
+    "T"
+   ],
+   "bindings": {
+    "π": "Π",
+    "C": "C",
+    "R": "R:latm",
+    "T": "T"
+   },
+   "contextDigest": "1d2855dd68d7f86b69500ceb604f02ac7122d17bc10c849a363fb4ec25ad3975",
+   "expression": "π = C·R·T = 0.3207·0.08206·298.15 = 7.85 atm",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "atm"
+    }
+   ],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 4: דיאגרמת פאזות מהנתונים — ורדיוס גבישי/0": {
+   "allowedSymbols": [
+    "ΔH_vap",
+    "R",
+    "T",
+    "P",
+    "a@crystal-context",
+    "r#6",
+    "ρ@crystal-context",
+    "M",
+    "Nₐ"
+   ],
+   "bindings": {
+    "ΔH_vap": "ΔH_vap",
+    "R": "R"
+   },
+   "contextDigest": "e25ce982dcd90ff0a17e5e35b000b77ead061d4a848d1bb068a62f268a953cef",
+   "expression": "ΔH_vap = R·ln(1.000/0.815)/(1/161.35 − 1/165.05) = 12.24 kJ/mol",
+   "literals": [
+    {
+     "kind": "function",
+     "text": "ln"
+    },
+    {
+     "kind": "unit",
+     "text": "kJ/mol"
+    }
+   ],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 4: דיאגרמת פאזות מהנתונים — ורדיוס גבישי/1": {
+   "allowedSymbols": [
+    "ΔH_vap",
+    "R",
+    "T",
+    "P",
+    "a@crystal-context",
+    "r#6",
+    "ρ@crystal-context",
+    "M",
+    "Nₐ"
+   ],
+   "bindings": {
+    "a": "a@crystal-context"
+   },
+   "contextDigest": "e25ce982dcd90ff0a17e5e35b000b77ead061d4a848d1bb068a62f268a953cef",
+   "expression": "a = [4·131.29/(6.022×10²³·3.640)]^⅓ = 621.1 pm",
+   "literals": [
+    {
+     "kind": "label",
+     "text": "⅓"
+    },
+    {
+     "kind": "unit",
+     "text": "pm"
+    }
+   ],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 4: דיאגרמת פאזות מהנתונים — ורדיוס גבישי/2": {
+   "allowedSymbols": [
+    "ΔH_vap",
+    "R",
+    "T",
+    "P",
+    "a@crystal-context",
+    "r#6",
+    "ρ@crystal-context",
+    "M",
+    "Nₐ"
+   ],
+   "bindings": {
+    "r": "r#6",
+    "a": "a@crystal-context"
+   },
+   "contextDigest": "e25ce982dcd90ff0a17e5e35b000b77ead061d4a848d1bb068a62f268a953cef",
+   "expression": "r = a/(2√2) = 219.6 pm",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "pm"
+    }
+   ],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
+  },
+  "שאלה 4: דיאגרמת פאזות מהנתונים — ורדיוס גבישי/3": {
+   "allowedSymbols": [
+    "ΔH_vap",
+    "R",
+    "T",
+    "P",
+    "a@crystal-context",
+    "r#6",
+    "ρ@crystal-context",
+    "M",
+    "Nₐ"
+   ],
+   "bindings": {
+    "P": "P"
+   },
+   "contextDigest": "e25ce982dcd90ff0a17e5e35b000b77ead061d4a848d1bb068a62f268a953cef",
+   "expression": "ln(P/1.000) = −(12,240/8.314)·(1/170 − 1/165.05) → P = 1.30 atm",
+   "literals": [
+    {
+     "kind": "function",
+     "text": "ln"
+    },
+    {
+     "kind": "label",
+     "text": "→"
+    },
+    {
+     "kind": "unit",
+     "text": "atm"
+    }
+   ],
+   "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
   }
  },
  "legacyUnreviewed": {

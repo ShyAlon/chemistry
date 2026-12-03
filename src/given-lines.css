@@ -6,3 +6,4 @@
    short (longest in the data is 17 chars), and operator-bearing equations are
    already unbreakable blocks. */
 .given-line .bidi-run{white-space:nowrap}
+.given-line-wrap .bidi-run{white-space:normal}

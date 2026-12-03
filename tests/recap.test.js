@@ -61,7 +61,7 @@ test('entire General Chemistry course is unchanged outside the flagged batch3 ex
 test('reviewed earlier inorganic data reconstructs with only documented additions and corrections',()=>{
  assert.equal(digest(course.topics.slice(0,10).map(beforeRecap)),'aece875a727588a716dded08242ca9b3cbd2bab2bf28e5d3848b4bff13c5defa');
  const changes=JSON.parse(readFileSync(new URL('../src/recap-corrections.json',import.meta.url)));
- assert.equal(changes.length,14);
+ assert.equal(changes.length,15);
  assert.ok(find('P6').content.theory.some(b=>b.text.includes('P(r)=r²|R(r)|²')));
  assert.ok(find('P8').content.theory.some(b=>b.text.includes('אינו פתרון מדויק')));
  assert.ok(find('P10').content.theory.some(b=>b.text.includes('אנרגיית קשירה חיובית')));

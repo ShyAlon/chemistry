@@ -84,7 +84,7 @@ test('final preparation is append-only on exact reviewed main; every other byte 
   th.find(b=>(b.text||'').includes('המהלך החופשי הממוצע λ')).text='המהלך החופשי הממוצע λ הוא המרחק שמולקולה עוברת בין התנגשות להתנגשות. הוא מתקצר כשהלחץ עולה (יותר מולקולות בדרך) וכשהמולקולות גדולות (קוטר ρ גדול — שטח חתך גדול יותר).';
   const cvb=th.find(b=>(b.text||'').includes('אלו ערכי מינימום'));
   cvb.text=cvb.text.replace('מתעוררת ו-Cv גדל מעבר להם, וגם סביב טמפרטורת החדר הערכים הנמדדים בגזים ממשיים מעט גבוהים מהמודל הקלאסי. לכן','מתעוררת ו-Cv גדל מעבר להם. לכן');}
- assert.equal(createHash('sha256').update(JSON.stringify(original)).digest('hex'),'9c48dffab85dd52c9efe20c7d4507416d68ed5d8291ab164f437cfac164c1072');
+ assert.equal(createHash('sha256').update(JSON.stringify(original)).digest('hex'),'259c3a7b19c214905509c3593a751f1666e3ce141890708311b7f32796fd4552');
  assert.equal(course.topics.length,16);
  for(const [id,add] of Object.entries(layer)){
   for(const k of ['theory','worked','quiz'])assert.deepEqual(topic(id).content[k].filter(x=>x.finalPrep).map(x=>{if(k!=='theory'||id!=='G12')return x;const {id:_ignored,...r}=x;return r}),add[k]);

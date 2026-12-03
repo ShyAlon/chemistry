@@ -3674,32 +3674,6 @@
    ],
    "note": "Round-3 repair: duplicated z = v_avg/λ tail dropped (stated in its own block right below); explicit quantity coverage added per manifest policy."
   },
-  "84102/P13/רדיוס קוולנטי": {
-   "expression": "רדיוס קוולנטי = חצי מהמרחק בין שני גרעינים של אטומים זהים הקשורים בקשר",
-   "contextDigest": "d7d28ce93aafb6e4d3188af09e717b74f07e4a6c8076c4815344d46e15657872",
-   "bindings": {},
-   "literals": [
-    {
-     "text": "רדיוס קוולנטי = חצי מהמרחק בין שני גרעינים של אטומים זהים הקשורים בקשר",
-     "kind": "label"
-    }
-   ],
-   "allowedSymbols": [],
-   "note": "Verbal rule in words; no algebraic quantity. Added with P13 (radii)."
-  },
-  "84102/P13/סדרה איזואלקטרונית": {
-   "expression": "באותו מספר אלקטרונים: Z גדל ⇒ הרדיוס קטן",
-   "contextDigest": "b77a9ad3bb2fafe7f96f4efe63ac09fce1856f61192a20d4ec6ad5f81f33193b",
-   "bindings": {},
-   "literals": [
-    {
-     "text": "באותו מספר אלקטרונים: Z גדל ⇒ הרדיוס קטן",
-     "kind": "label"
-    }
-   ],
-   "allowedSymbols": [],
-   "note": "Verbal rule in words; no algebraic quantity. Added with P13 (radii)."
-  },
   "nuclear/E7/theory/3": {
    "expression": "⁵⁹₂₇Co + n   → ⁶⁰₂₇Co + γ   ²³⁸₉₂U + n   → ²³⁹₉₂U",
    "contextDigest": "5d8e8b7b6e042be0349c08ff180c3b71690f6bbcd52a6113f4aa2310358ced65",
@@ -3982,19 +3956,6 @@
    ],
    "allowedSymbols": [],
    "note": "Nuclear equation as printed on the E10 poster; A and Z are notation, no algebraic quantity."
-  },
-  "84102/P14/מטען פורמלי": {
-   "expression": "מטען פורמלי = אלקטרוני ערכיות של האטום החופשי − אלקטרונים בזוגות לא קושרים − מספר הקשרים",
-   "contextDigest": "e706f6ea9fe9ccfa66a158ae0169673c48cbb4dbbfc22fe9a00087e5506f4e3f",
-   "bindings": {},
-   "literals": [
-    {
-     "text": "מטען פורמלי = אלקטרוני ערכיות של האטום החופשי − אלקטרונים בזוגות לא קושרים − מספר הקשרים",
-     "kind": "label"
-    }
-   ],
-   "allowedSymbols": [],
-   "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
   "84102/P14/מומנט דיפול": {
    "expression": "מומנט דיפול = מטען חלקי × אורך הקשר",
@@ -7072,6 +7033,72 @@
    ],
    "allowedSymbols": [],
    "note": "Worked step in words and numbers; no algebraic quantity. Added with P16; not yet independently reviewed."
+  },
+  "84102/P16/בחירת סדר האורביטלים": {
+   "expression": "O או F בזוג: סדר O₂",
+   "contextDigest": "7d3db953a1690e0aa6b1bd06e93cd5eb8170b3083ba5b312c4ddae69005dd1fb",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "O או F בזוג: סדר O₂",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Verbal rule in words; no algebraic quantity. Added with P16 (heteronuclear MO)."
+  },
+  "84102/P16/תרומת אטום לאורביטל": {
+   "expression": "P = Cᵢ²",
+   "contextDigest": "8025a0996309ced43f239f1bdcb1248498727a8b617e3496c80d040b268b702c",
+   "bindings": {
+    "P": "p16:P-prob",
+    "Cᵢ": "p16:Ci-coef"
+   },
+   "literals": [],
+   "allowedSymbols": [
+    "p16:P-prob",
+    "p16:Ci-coef"
+   ],
+   "note": "Atomic-orbital contribution to a molecular orbital; added with P16 (heteronuclear MO)."
+  },
+  "84102/P13/רדיוס קוולנטי": {
+   "expression": "רדיוס קוולנטי = חצי המרחק בין גרעינים זהים קשורים",
+   "contextDigest": "d7d28ce93aafb6e4d3188af09e717b74f07e4a6c8076c4815344d46e15657872",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "רדיוס קוולנטי = חצי המרחק בין גרעינים זהים קשורים",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Verbal rule in words; no algebraic quantity. Added with P13 (radii)."
+  },
+  "84102/P13/סדרה איזואלקטרונית": {
+   "expression": "אותו מספר אלקטרונים: Z גדל ⇒ רדיוס קטן",
+   "contextDigest": "b77a9ad3bb2fafe7f96f4efe63ac09fce1856f61192a20d4ec6ad5f81f33193b",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "אותו מספר אלקטרונים: Z גדל ⇒ רדיוס קטן",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Verbal rule in words; no algebraic quantity. Added with P13 (radii)."
+  },
+  "84102/P14/מטען פורמלי": {
+   "expression": "מטען פורמלי = ערכיות חופשי − זוגות לא קושרים − קשרים",
+   "contextDigest": "e706f6ea9fe9ccfa66a158ae0169673c48cbb4dbbfc22fe9a00087e5506f4e3f",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "מטען פורמלי = ערכיות חופשי − זוגות לא קושרים − קשרים",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   }
  },
  "legacyUnreviewed": {
@@ -7880,7 +7907,9 @@
   "ρ": "31fa7147f347f24eed2a49aed42d88a3007735d97db64a3c7c3edf8551ff0d4d",
   "ρ#4": "50d05ceb5b232f328177fda6c21a9197a3c0219932c415487fa10817805d50b8",
   "p15:delta": "5cfbce26f491c8fcd6bcb8ab00cabd75a9d91af193e91880c13deb2617c6cc47",
-  "p15:e-charge": "ddea73447b282f4dbb5e3bf4c5e1783678e40448ebdb5f0b727edeb459337892"
+  "p15:e-charge": "ddea73447b282f4dbb5e3bf4c5e1783678e40448ebdb5f0b727edeb459337892",
+  "p16:P-prob": "a7b2ea7bcd81313709ea5470efe2785aa14481ab0a7120f50d8430dbd08fb956",
+  "p16:Ci-coef": "d801ed19bac4be520a2dd756f2e91225ccc3bdccf3571b2eaae50efd90fe6ab7"
  },
  "legacyRekeys": {
   "84101/G13/theory/16": {

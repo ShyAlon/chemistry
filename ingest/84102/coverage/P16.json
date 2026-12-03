@@ -1,0 +1,1113 @@
+{
+ "schema": 2,
+ "course": "84102",
+ "topic": "P16",
+ "source": {
+  "sha256": "ee123dfba52afb1b3c8d9404b96de46621c24cb07b1b76daa0f368ee688d44bf",
+  "kind": "single-file-deck",
+  "pageCount": 67,
+  "locatorScheme": "deck-page: page N is slide N of Inorganic Chemistry lesson 14 (pdftoppm -png -r 96, pg-NN.png)",
+  "files": [
+   {
+    "file": "Inorganic Chemistry lesson 14.pdf",
+    "sha256": "1005b6a7c9b21ab3faf1d7b6824486af50ffb9b6299492faeb4662f9cf10bfb3",
+    "pages": "1-67",
+    "firstPage": 1
+   }
+  ]
+ },
+ "authoredBy": [
+  "chat-01M8PAM8C1VTAM6AY1CBMV50N1"
+ ],
+ "semanticReview": {
+  "status": "done",
+  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
+  "sourceSha256": "ee123dfba52afb1b3c8d9404b96de46621c24cb07b1b76daa0f368ee688d44bf",
+  "contentSha256": "0132bd8997082f313434fa4895f64c97ba1ef31b85a263024deaa7d6417067a5",
+  "unitMapSha256": "180d940eae18a75194ff31ec10204deae8ff82311e0a696e023e98ffae247e6a",
+  "figuresSha256": "f67bd5e0d0ec9ebb2747a2f0ec63e111d9c4fb4ad006e0ef34b787f5d3d11870",
+  "adminPagesAttested": [
+   1,
+   6,
+   7
+  ]
+ },
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "8ee7a69aa0c2d669bd4b3dcdc652ddd4795aae03f126ba3e9a86570428099915",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "title",
+     "disposition": "admin",
+     "label": "שער השיעור",
+     "rationale": "שקופית שער בלבד; אין תוכן לימודי."
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "b41aeb7b88c099a717f5c074ffa623f4696f951b9a211ccb24f2227f5193fb4e",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "concept",
+     "disposition": "adapted",
+     "label": "חזרה: צעדי VSEPR לצורת מולקולה",
+     "targets": [
+      "theory:P16-t01"
+     ],
+     "rationale": "שקופית חזרה משיעור P14; מקופלת לבלוק הפתיחה."
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "17fe7ccbdc856658b0febeaa883f405ec8cf5abcd5b6570faf8da32710b8684f",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "concept",
+     "disposition": "adapted",
+     "label": "חזרה: מומנט דיפול — הגדרה, חץ ויחידת דביי",
+     "targets": [
+      "theory:P16-t01"
+     ],
+     "rationale": "שקופית חזרה משיעור P14; מקופלת לבלוק הפתיחה."
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "imageSha256": "cdf11fde9bb8dc6ea817dd70e3bda463f5bf5aee04b6d10304c6129651a752ec",
+   "units": [
+    {
+     "id": "p04.u1",
+     "kind": "equation",
+     "disposition": "adapted",
+     "label": "חזרה: אנרגיית דיפול בשדה וקיבול לוחות",
+     "targets": [
+      "theory:P16-t01"
+     ],
+     "rationale": "שקופית חזרה משיעור P14; מקופלת לבלוק הפתיחה."
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "imageSha256": "083efd9d52654e50b8e382075e5467d06089992410434d59f9ea988c1023fe31",
+   "units": [
+    {
+     "id": "p05.u1",
+     "kind": "concept",
+     "disposition": "adapted",
+     "label": "חזרה: דיפול הוא וקטור; דיפולים מנוגדים מבטלים",
+     "targets": [
+      "theory:P16-t01"
+     ],
+     "rationale": "שקופית חזרה משיעור P14; מקופלת לבלוק הפתיחה."
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "imageSha256": "1053aa60d08c8a11b019691b9a7f5a741d7299efba8da11a31fa3c4d630c75f3",
+   "units": [
+    {
+     "id": "p06.u1",
+     "kind": "divider",
+     "disposition": "admin",
+     "label": "מחיצה: אורביטלים מולקולריים",
+     "rationale": "שקופית מחיצה בלבד."
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "imageSha256": "b0779e31e37685f60051f4305b6120c591e218430ff215a4bfb64e45cc8dbb33",
+   "units": [
+    {
+     "id": "p07.u1",
+     "kind": "divider",
+     "disposition": "admin",
+     "label": "מחיצה: פאראמגנטי מול דיאמגנטי",
+     "rationale": "שקופית מחיצה בלבד."
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "imageSha256": "0451ed409a69b66187b2d0a5b3b3e3febfd7c42809e9e314d625f0276904f4fa",
+   "units": [
+    {
+     "id": "p08.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "חזרה: לואיס ו-VSEPR מראים את כל האלקטרונים מזווגים",
+     "targets": [
+      "theory:P16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "imageSha256": "064d4fb5981adcad08a5f0c96977a8fcf10877733762e4449542ea134befb1a6",
+   "units": [
+    {
+     "id": "p09.u1",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "חזרה: O2 פאראמגנטי — נדרשת תורה חדשה",
+     "targets": [
+      "theory:P16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "imageSha256": "c2464078cde87b526a8e3bde89208eb23cca605b8a62b0564f35e20d9573e430",
+   "units": [
+    {
+     "id": "p10.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חזרה: LCAO — צירוף לינארי של אורביטלים אטומיים",
+     "targets": [
+      "theory:P16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 11,
+   "imageSha256": "13f62081acd92cc8406f2ebc3c599b99dec02e18d8722e9da1b1c8f67024e33f",
+   "units": [
+    {
+     "id": "p11.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חזרה: LCAO — צירופים קושר ואנטי־קושר",
+     "targets": [
+      "theory:P16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 12,
+   "imageSha256": "6b055a5936ca6c57d94f17d304a1200cda2f5ed4fe042ec26838fe42dadc42a2",
+   "units": [
+    {
+     "id": "p12.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חזרה: LCAO — דיאגרמת אנרגיה סכמטית",
+     "targets": [
+      "theory:P16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "imageSha256": "fd7f11495b5ccdae7eebabea4e96b52e3d54601c4d75aeddc40dc072dc42c82e",
+   "units": [
+    {
+     "id": "p13.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "חזרה: עקרונות תורת MO — שימור מספר אורביטלים",
+     "targets": [
+      "theory:P16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 14,
+   "imageSha256": "7748c3120f105248aa3e484f8bb7fc65906167b2b3e0bae88b0fee476f10c244",
+   "units": [
+    {
+     "id": "p14.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "חזרה: עקרונות תורת MO — המשך",
+     "targets": [
+      "theory:P16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 15,
+   "imageSha256": "36a71ba624376cc64b2543c48e08fe46d6b9cc18314257bc56413d5c471185fe",
+   "units": [
+    {
+     "id": "p15.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חזרה: דיאגרמת MO של H2",
+     "targets": [
+      "theory:P16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 16,
+   "imageSha256": "fdcb8f4fea08f130b1d0ac6436eb7cf21e404ca9432e6747673885633938ee08",
+   "units": [
+    {
+     "id": "p16.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "חזרה: חוקי מילוי — Aufbau, פאולי והונד",
+     "targets": [
+      "theory:P16-t02",
+      "theory:P16-t04"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 17,
+   "imageSha256": "f263e6e1280c7d4f307fac191aa208cee6e36ebc94226446650709dcc1a9bcf0",
+   "units": [
+    {
+     "id": "p17.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "חזרה: חוקי תורת MO — סדר קשר",
+     "targets": [
+      "theory:P16-t02",
+      "theory:P16-t04"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 18,
+   "imageSha256": "c6e39ac580b11f09d30df15db691e23371366a331053b67ef213b545d4baa554",
+   "units": [
+    {
+     "id": "p18.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "חזרה: חוקי תורת MO — המשך",
+     "targets": [
+      "theory:P16-t02",
+      "theory:P16-t04"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 19,
+   "imageSha256": "0a4cf686edf58f594092416d095db179bc8552fa2abfb5053f15fa382fceaa31",
+   "units": [
+    {
+     "id": "p19.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חזרה: MO של דו־אטומיות מהמחזור הראשון",
+     "targets": [
+      "theory:P16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 20,
+   "imageSha256": "16e97af94b18cbbb91fbc8daac0e21abe257f42ad6a48c96e4fded25df8db568",
+   "units": [
+    {
+     "id": "p20.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חזרה: מחזור ראשון — המשך",
+     "targets": [
+      "theory:P16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 21,
+   "imageSha256": "d083f5c0438ab30da1a3015c8491a20369163a79b72ce29fb4c45c32d90176ea",
+   "units": [
+    {
+     "id": "p21.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חזרה: מחזור ראשון — סיכום",
+     "targets": [
+      "theory:P16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 22,
+   "imageSha256": "196343776c6d3f5d1c5f36d04fa56f3a9589cba3a7ddd9ae2e5708df0bc9e840",
+   "units": [
+    {
+     "id": "p22.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חזרה: מחזור שני, בלוק s — Li2 ו־Be2",
+     "targets": [
+      "theory:P16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 23,
+   "imageSha256": "3d1118943a7c398c739e4509415ddd5c4324c253613ef90812194a1589fcfc4f",
+   "units": [
+    {
+     "id": "p23.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חזרה: בלוק s — המשך",
+     "targets": [
+      "theory:P16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 24,
+   "imageSha256": "4818438626f7de27cfe62a4512130e7dd23a335b3f0166fc0f264b21847c3d6e",
+   "units": [
+    {
+     "id": "p24.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חזרה: בלוק s — סדרי קשר ומגנטיות",
+     "targets": [
+      "theory:P16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 25,
+   "imageSha256": "18e7c22214480bdec1a971e3135181e8d4d6be7653e89ae90df33ec5270c3ca1",
+   "units": [
+    {
+     "id": "p25.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חזרה: בלוק s — סיכום",
+     "targets": [
+      "theory:P16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 26,
+   "imageSha256": "04c8e4501eefb16a283e0d55475b96bd6527cf98152c1382e8897e86e790a210",
+   "units": [
+    {
+     "id": "p26.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חזרה: מחזור שני, בלוק p — פתיחה",
+     "targets": [
+      "theory:P16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 27,
+   "imageSha256": "34980148a3937be438a8685d5e527f1d78bf701584a5b9ae9820a5f43fe755e2",
+   "units": [
+    {
+     "id": "p27.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חזרה: המקרה של אורביטלי Px ו־Py",
+     "targets": [
+      "theory:P16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 28,
+   "imageSha256": "4fb060e25cc907e4dd59237bfae5518b47744f120a7ac733db07c169741b68cc",
+   "units": [
+    {
+     "id": "p28.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חזרה: Px ו־Py — חפיפה צדית",
+     "targets": [
+      "theory:P16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 29,
+   "imageSha256": "acf711fca197b534af71ca8a3ab944ec7884b4dc8f2951e2c0a05ff4b73a01cc",
+   "units": [
+    {
+     "id": "p29.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חזרה: Px ו־Py — זוג אורביטלי π ניוונים",
+     "targets": [
+      "theory:P16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 30,
+   "imageSha256": "9af07747625c51266c6435042c26d6d2117b878ff2a6218fdc39b07fd4b4caa6",
+   "units": [
+    {
+     "id": "p30.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חזרה: Px ו־Py — סיכום",
+     "targets": [
+      "theory:P16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 31,
+   "imageSha256": "24346c954ac1c3e7178975690d7042b4cde9f4cda815acd60e4aba3d19bc2e0a",
+   "units": [
+    {
+     "id": "p31.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "חזרה: תרגיל — מילוי דיאגרמת MO של C2 ובחירת טענה",
+     "targets": [
+      "theory:P16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 32,
+   "imageSha256": "e0b6a1b48264bc3ad0b132db08e05345642604527ad36cc3864ea154ac2137cb",
+   "units": [
+    {
+     "id": "p32.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חזרה: ומה עם Pz — חפיפה קדמית",
+     "targets": [
+      "theory:P16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 33,
+   "imageSha256": "c397578055f0c2ac58d79baee5b981da70c725aa8deb2d10777247cefa179369",
+   "units": [
+    {
+     "id": "p33.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חזרה: Pz — אורביטל σ",
+     "targets": [
+      "theory:P16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 34,
+   "imageSha256": "5079f7d078739752ea2305479ab024d0ddee85b10de22cdead3289f7cfcc547c",
+   "units": [
+    {
+     "id": "p34.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חזרה: Pz — המשך",
+     "targets": [
+      "theory:P16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 35,
+   "imageSha256": "1a9608617eb1b6b966f47c07f5f9d8bd7c9622cfa4af9d169ecffe695c7c382b",
+   "units": [
+    {
+     "id": "p35.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חזרה: Pz — סיכום",
+     "targets": [
+      "theory:P16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 36,
+   "imageSha256": "7cab052da1be27bcadb7554ca4e85656f3232339671b67678d85b77248c19998",
+   "units": [
+    {
+     "id": "p36.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "חזרה: השוואת דיאגרמות MO לאורך המחזור השני",
+     "targets": [
+      "theory:P16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 37,
+   "imageSha256": "67a7cceba9b45f5c05eef98ff8b00301bc30ccbf6536be61aa63eb676a3d410c",
+   "units": [
+    {
+     "id": "p37.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חזרה: בלוק p — N2",
+     "targets": [
+      "theory:P16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 38,
+   "imageSha256": "ec3552918aa5b68bb8ee2843ca156cc4a7b3b282d13d9070716fe5aff1037eb0",
+   "units": [
+    {
+     "id": "p38.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חזרה: בלוק p — O2",
+     "targets": [
+      "theory:P16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 39,
+   "imageSha256": "f1e822c54af3590b560f6a0bb6a1c0415325e2fb87d1ea6fd4bbaade39f4e64e",
+   "units": [
+    {
+     "id": "p39.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חזרה: בלוק p — O2 פאראמגנטי",
+     "targets": [
+      "theory:P16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 40,
+   "imageSha256": "2be7941698aa080a0afc79533b4c666ae08236885236398a2f083545fd63edb7",
+   "units": [
+    {
+     "id": "p40.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חזרה: בלוק p — F2",
+     "targets": [
+      "theory:P16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 41,
+   "imageSha256": "75e6399c46c6cccd68854f31bb4304e217b8dd5cda5ede54512382068d1c4562",
+   "units": [
+    {
+     "id": "p41.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חזרה: בלוק p — Ne2 לא מתגבש",
+     "targets": [
+      "theory:P16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 42,
+   "imageSha256": "5dff9293e06f54db43a4d2101bd52bb6954004317c592d3d18467bc000fad9e7",
+   "units": [
+    {
+     "id": "p42.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חזרה: בלוק p — סיכום",
+     "targets": [
+      "theory:P16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 43,
+   "imageSha256": "54ac04ad96068a59fede9053352ac4a5ca3e987811eca6438481070785c404cd",
+   "units": [
+    {
+     "id": "p43.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "חזרה: מדוע הסדר מתהפך — ערבוב 2s-2p",
+     "targets": [
+      "theory:P16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 44,
+   "imageSha256": "8254736387ed2dd5424100b62df8a901ab34523f6b7ab65538c270f1bf0e0d9a",
+   "units": [
+    {
+     "id": "p44.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חזרה: טבלת סיכום — דיאגרמות, סדרי קשר, אנרגיות ומגנטיות",
+     "targets": [
+      "theory:P16-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 45,
+   "imageSha256": "27bb45d9bc6d653c03e99775c4ea21262f6b6151a30b2d961e5f19a997f27f47",
+   "units": [
+    {
+     "id": "p45.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "MO הטרו־גרעיני: אותם תנאי חפיפה ואנרגיה",
+     "targets": [
+      "theory:P16-t03",
+      "theory:P16-t06"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 46,
+   "imageSha256": "697e2ca82a1b1426e85abd91a8e32d80b3168b239bec1f98f9f4215c95a3bd8e",
+   "units": [
+    {
+     "id": "p46.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "תנאי יצירת אורביטל מולקולרי בין אטומים שונים",
+     "targets": [
+      "theory:P16-t06"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 47,
+   "imageSha256": "f7272ca52d8f2c9bd6bcce6a750000f01142a5c25ba1cbf54f47608c9cf14330",
+   "units": [
+    {
+     "id": "p47.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "דיאגרמה הטרו־גרעינית: הטיה לצד האלקטרושלילי",
+     "targets": [
+      "theory:P16-t08",
+      "theory:P16-t09"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 48,
+   "imageSha256": "538b5be7ca1b58f4054921ac719a711e5ab151459323f5c8b2751fe231e5f7d7",
+   "units": [
+    {
+     "id": "p48.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "האטום הפחות אלקטרושלילי תורם יותר לאנטי־קושר",
+     "targets": [
+      "theory:P16-t07",
+      "theory:P16-t09",
+      "theory:P16-t10"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 49,
+   "imageSha256": "b52c4f0f5b2e250c9060639e18a5cb9adec4a90074f06029a2df46c0d154646a",
+   "units": [
+    {
+     "id": "p49.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "האטום האלקטרושלילי תורם יותר לקושר",
+     "targets": [
+      "theory:P16-t10"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 50,
+   "imageSha256": "1f7b83ae0c9e73c24788c04b504e628a89a58b54e6df959596c3ffb37f8d4d23",
+   "units": [
+    {
+     "id": "p50.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "נוסחאות LCAO עם מקדמים לא שווים",
+     "targets": [
+      "theory:P16-t11",
+      "theory:P16-t12",
+      "theory:P16-t13",
+      "theory:P16-t14",
+      "theory:P16-t15"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 51,
+   "imageSha256": "35653bf117c2e7231f7c229c88f4c0df03ad1a9ab2744a4c66e584a381a63f6f",
+   "units": [
+    {
+     "id": "p51.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "דוגמת CO: החמצן אלקטרושלילי יותר",
+     "targets": [
+      "theory:P16-t23",
+      "theory:P16-t24"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 52,
+   "imageSha256": "259298aa35eabc55b634ff31d93a2c81f8a184f2f4508fc1691dd6fbf832929a",
+   "units": [
+    {
+     "id": "p52.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "רק אורביטלים קרובים באנרגיה מתאחדים",
+     "targets": [
+      "theory:P16-t22"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 53,
+   "imageSha256": "b67c37422469dbb69597c676b4f4fd6ddc61a36ad0ffa4e824af305c4f454d1f",
+   "units": [
+    {
+     "id": "p53.u1",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "עם אטום ממשפחת O,F,Ne — סדר משפחת החמצן",
+     "targets": [
+      "theory:P16-t20",
+      "theory:P16-t21"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 54,
+   "imageSha256": "06377710f475ebb0ef079bbdd8574493446d75fd28a94484a6214c7388bbecd4",
+   "units": [
+    {
+     "id": "p54.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "שאלה בכיתה: מה סדר הקשר של CO",
+     "targets": [
+      "theory:P16-t23",
+      "theory:P16-t29",
+      "theory:P16-t30"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 55,
+   "imageSha256": "04cdd68db88ee78eb3b852da4646dbae1faa2d1b0bb35a5883a447f7ab134dbb",
+   "units": [
+    {
+     "id": "p55.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "CO: עשרה אלקטרוני ערכיות למילוי",
+     "targets": [
+      "theory:P16-t25",
+      "theory:P16-t57"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 56,
+   "imageSha256": "eea288da859b1058d76b65ab256fa0ab216043170571d2ac482dfba3d0ef0815",
+   "units": [
+    {
+     "id": "p56.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "בניית דיאגרמת MO של CO",
+     "targets": [
+      "theory:P16-t57"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 57,
+   "imageSha256": "8a15dd5f12c74225dfd481d687122d5d6718da5080ff5d27d0ad7be4d90a0fb5",
+   "units": [
+    {
+     "id": "p57.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "דיאגרמת MO של CO — המשך",
+     "targets": [
+      "theory:P16-t57"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 58,
+   "imageSha256": "b12fc4666912e36eb2f9ade112a1bfa1d7f98bb0b7be1bba707f9351716b8f57",
+   "units": [
+    {
+     "id": "p58.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "קונפיגורציית הערכיות של CO",
+     "targets": [
+      "theory:P16-t26",
+      "theory:P16-t27",
+      "theory:P16-t28"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 59,
+   "imageSha256": "844287fb3d891bea6efadfa25fc3350cba1f42377bc3de11c690eacc5e3d70db",
+   "units": [
+    {
+     "id": "p59.u1",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "CO: סדר קשר 3 ודיאמגנטי",
+     "targets": [
+      "theory:P16-t29",
+      "theory:P16-t30",
+      "theory:P16-t31"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 60,
+   "imageSha256": "43a439e8dd66372a50f0987dac22d061e4c0f31ba88fd4149f9c85d5a1b11f85",
+   "units": [
+    {
+     "id": "p60.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "שאלה בכיתה: היציבות של CO+ ושל CO-",
+     "targets": [
+      "theory:P16-t33",
+      "theory:P16-t34",
+      "theory:P16-t35",
+      "theory:P16-t36",
+      "theory:P16-t37",
+      "quiz:4",
+      "quiz:5"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 61,
+   "imageSha256": "2e2d4d685d44f902ccaa1f12f1124d7dbacda74e307326a80e1853a0e2eebf76",
+   "units": [
+    {
+     "id": "p61.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "דוגמת NO: אלקטרון ערכיות אחד יותר מ־CO",
+     "targets": [
+      "theory:P16-t39",
+      "theory:P16-t40",
+      "theory:P16-t41",
+      "quiz:1"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 62,
+   "imageSha256": "371bb43f53f75da9b3f8eb2f30569406c5225eee005c64379a291ba9c6935416",
+   "units": [
+    {
+     "id": "p62.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "קונפיגורציית הערכיות של NO",
+     "targets": [
+      "theory:P16-t41",
+      "theory:P16-t42",
+      "theory:P16-t58"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 63,
+   "imageSha256": "d6263be0bd454371bc95e7caeb97cc5f1aaebf004d14978e39af777d2414a797",
+   "units": [
+    {
+     "id": "p63.u1",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "NO: סדר קשר 2.5 ופאראמגנטי",
+     "targets": [
+      "theory:P16-t43",
+      "theory:P16-t44",
+      "theory:P16-t45",
+      "quiz:2",
+      "quiz:11"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 64,
+   "imageSha256": "740aa2e0bda0f1a0df928fb301005dfefbbcfdc4481bc8b0a3831b8602ed2bdd",
+   "units": [
+    {
+     "id": "p64.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "חיזוי אורך ואנרגיית קשר של NO מהתורה",
+     "targets": [
+      "theory:P16-t46",
+      "theory:P16-t47"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 65,
+   "imageSha256": "c72d4d9ae09d953b3aab2f7e4d54ebd2721914570428b81ccacc7d37fa728dc3",
+   "units": [
+    {
+     "id": "p65.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "חיזוי תכונות NO — המשך",
+     "targets": [
+      "theory:P16-t46",
+      "theory:P16-t47"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 66,
+   "imageSha256": "f98cfa86ac79375c58a9c8b03ebfddea52736defe12dd3e0960eb86ab79521a2",
+   "units": [
+    {
+     "id": "p66.u1",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "NO+ יציב: סדר קשר 3 והתגובה NOF+BF3",
+     "targets": [
+      "theory:P16-t48",
+      "theory:P16-t49",
+      "theory:P16-t50",
+      "theory:P16-t51",
+      "quiz:3",
+      "quiz:12",
+      "quiz:13"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 67,
+   "imageSha256": "38b423be2d771ae278f43c814f3551ff7641b628350ad72133d911b610548485",
+   "units": [
+    {
+     "id": "p67.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "אנרגיות קשר מול סדר קשר — N2 ו־NO+ החזקות",
+     "targets": [
+      "theory:P16-t53",
+      "theory:P16-t54",
+      "theory:P16-t55"
+     ]
+    }
+   ]
+  }
+ ],
+ "lessonAdditions": [
+  {
+   "id": "a1",
+   "targets": [
+    "theory:P16-t16",
+    "theory:P16-t17",
+    "theory:P16-t18",
+    "theory:P16-t19"
+   ],
+   "rationale": "פיתוח הריבוע (Ψ_MO)² והמעבר מהסתברות למקדמים נכתב פדגוגית; בשקופית מופיעות רק נוסחאות LCAO עצמן."
+  },
+  {
+   "id": "a2",
+   "targets": [
+    "theory:P16-t32",
+    "theory:P16-t38",
+    "theory:P16-t52"
+   ],
+   "rationale": "הערות האיזו־אלקטרוניות CO/N2 וסיכומי השרשרת CO+/CO- ו־NO/NO+ נכתבו כגיבוב הוראה; אין להן שקופית ייעודית."
+  },
+  {
+   "id": "a3",
+   "targets": [
+    "theory:P16-t56"
+   ],
+   "rationale": "סיכום השיעור נכתב לאתר; בדק אין שקופית סיכום."
+  }
+ ]
+}

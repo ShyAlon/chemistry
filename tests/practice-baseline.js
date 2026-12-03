@@ -16,6 +16,7 @@ export function beforePractice(topic){
  for(const c of corrections.filter(c=>c.topic===t.id)){
   if(c.layer)continue; // this block is a flagged batch addition, already removed above
   if(c.worked){const line=c.workedLine??1;const w=t.content.worked.find(w=>w.title===c.worked&&w.content[line]===c.after);assert.ok(w,'reviewed worked correction missing: '+t.id);w.content[line]=c.before;continue}
+  if(c.quizId&&c.quizField==='answer'){const q=t.content.quiz.find(q=>q.id===c.quizId&&q.answer===c.after);assert.ok(q,'reviewed quiz answer correction missing: '+t.id);q.answer=c.before;continue}
   if(c.quizId){const q=t.content.quiz.find(q=>q.id===c.quizId&&q.prompt===c.after);assert.ok(q,'reviewed quiz correction missing: '+t.id);q.prompt=c.before;continue}
   const b=t.content.theory.find(b=>b.text===c.after);
   assert.ok(b,'reviewed correction missing: '+t.id);b.text=c.before;

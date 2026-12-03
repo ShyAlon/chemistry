@@ -78,11 +78,19 @@ export function ElementPill({sym,a,children}){
 }
 // Replace isotope text in rendered prose children with pills. Only the strings of this element and of its own bidi runs are
 // touched: nested elements were already processed when they were created.
-const pill=(p,i)=>h(ElementPill,{key:'el'+i+p.text,sym:p.iso.sym,a:p.iso.a},p.text);
+const pill=p=>h(ElementPill,{sym:p.iso.sym,a:p.iso.a},p.text);
 const isPill=x=>React.isValidElement(x)&&x.type===ElementPill;
+// Duplicate sibling keys make React repeat or drop children on update. The pieces come from several strings and runs that
+// were separate arrays before they were flattened here, so their own keys collide; only those duplicates are re-keyed.
+// Authored keys (like a routed page's key) must survive pillify: React uses them for component identity and remounts.
+const rekey=list=>{const seen=new Set();return list.map((x,i)=>{
+ if(!React.isValidElement(x)||x.key===null)return x;
+ if(seen.has(x.key))return React.cloneElement(x,{key:'pk'+i});
+ seen.add(x.key);return x;
+})};
 export function pillify(children){
- return [].concat(children??[]).flat(Infinity).flatMap(c=>{
-  if(typeof c==='string')return splitIsotopes(c).map((p,i)=>typeof p==='string'?p:pill(p,i));
+ return rekey([].concat(children??[]).flat(Infinity).flatMap(c=>{
+  if(typeof c==='string')return splitIsotopes(c).map(p=>typeof p==='string'?p:pill(p));
   if(React.isValidElement(c)&&typeof c.props?.className==='string'&&c.props.className.includes('bidi-run')){
    const inner=pillify(c.props.children);
    // An equation block (arrows, =) is one left-to-right unit: its pills stay inside it. Any other run is split around its pills,
@@ -90,10 +98,10 @@ export function pillify(children){
    if(!inner.some(isPill)||c.props.className.includes('bidi-eq')||c.props.dir!=='ltr')return [React.cloneElement(c,undefined,...inner)];
    const out=[];let group=[];
    const flush=()=>{if(group.length){let tail='';const last=group[group.length-1];if(typeof last==='string'){const m=last.match(/[\s,;:.]+$/);if(m&&m[0].length<last.length){tail=m[0];group[group.length-1]=last.slice(0,-tail.length)}}
-    if(group.every(x=>typeof x==='string'&&!x.trim()))out.push(group.join(''));else out.push(React.cloneElement(c,{key:'g'+out.length},...group));if(tail)out.push(tail);group=[]}};
+    if(group.every(x=>typeof x==='string'&&!x.trim()))out.push(group.join(''));else out.push(React.cloneElement(c,undefined,...group));if(tail)out.push(tail);group=[]}};
    for(const x of inner){if(isPill(x)){flush();out.push(x)}else group.push(x)}
    flush();return out;
   }
   return [c];
- });
+ }));
 }

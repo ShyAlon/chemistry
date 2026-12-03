@@ -138,14 +138,29 @@ class ReleaseTests(unittest.TestCase):
      p=Path('dist')/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(b)
     Path('dist/sw.js').write_bytes(b'const VERSION="1234abcd";')
     tracked='100644 blob 0\tsource.txt\0'
+    injected={**F,'sw.js':b'const VERSION="1234abcd";'}
     with patch.object(r,'git',return_value=tracked):
-     r.refresh_snapshot();first=Path('recovery/known-good.zip').read_bytes();record=Path('recovery/known-good.json').read_bytes()
-     r.refresh_snapshot();self.assertEqual(Path('recovery/known-good.zip').read_bytes(),first);self.assertEqual(Path('recovery/known-good.json').read_bytes(),record)
+     r.refresh_snapshot(files=injected);first=Path('recovery/known-good.zip').read_bytes();record=Path('recovery/known-good.json').read_bytes()
+     r.refresh_snapshot(files=injected);self.assertEqual(Path('recovery/known-good.zip').read_bytes(),first);self.assertEqual(Path('recovery/known-good.json').read_bytes(),record)
      r.check_snapshot()
      Path('dist/assets/a.js').write_bytes(b'changed')
      with self.assertRaisesRegex(r.Stop,'differs from tested production'):r.check_snapshot()
      Path('source.txt').write_bytes(b'new source')
      with self.assertRaisesRegex(r.Stop,'source identity stale'):r.current_snapshot()
+   finally:os.chdir(old)
+ def test_refresh_refuses_unstaged_untracked_or_failed_build(self):
+  # The guard is the whole point: a real refresh never reads a pre-existing dist.
+  with tempfile.TemporaryDirectory() as t:
+   old=os.getcwd();os.chdir(t)
+   try:
+    with patch.object(r.subprocess,'run',return_value=type('X',(),{'returncode':1})()):
+     with self.assertRaisesRegex(r.Stop,'unstaged changes'):r.refresh_snapshot()
+    ok=type('X',(),{'returncode':0})
+    with patch.object(r.subprocess,'run',return_value=ok()),patch.object(r,'git',return_value='stray.txt'):
+     with self.assertRaisesRegex(r.Stop,'untracked files'):r.refresh_snapshot()
+    calls=iter([ok(),type('X',(),{'returncode':1})()])
+    with patch.object(r.subprocess,'run',side_effect=lambda *a,**k:next(calls)),patch.object(r,'git',return_value=''):
+     with self.assertRaisesRegex(r.Stop,'production build failed'):r.refresh_snapshot()
    finally:os.chdir(old)
  def test_identity_excludes_only_generated_backup(self):
   with tempfile.TemporaryDirectory() as t:

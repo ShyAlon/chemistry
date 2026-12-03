@@ -1,8 +1,8 @@
 {
   "schema": 2,
-  "archive_sha256": "a89d7a1b8e8c0a197b8b3c045e96e3201a43f8f1a38c4b78b638819a62f44d4b",
-  "source_identity": "983d3cd83dbe8887c01fba84f7ddfab107f5268e62e1e19011a7f0691e5ff3ea",
+  "archive_sha256": "59ba9e950175e4feb28faae5d87d9c84a2be5a107fab54bc6d2fe4e5ce36e593",
+  "source_identity": "66eb9320a42a7a6414b0b702f2622b77f424d4cb6899652648f239536ce21948",
   "origin": "https://shyalon.github.io/chemistry/",
-  "service_worker_version": "3bd44d233ab82eca",
+  "service_worker_version": "d6003b659bd43256",
   "provenance": "Prepared from production dist; exact bytes and tracked source must pass CI before promotion"
 }

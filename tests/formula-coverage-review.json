@@ -7099,6 +7099,319 @@
    ],
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
+  },
+  "ממשיים 8: ואן דר ואלס הפוך — מוצאים n מהלחץ/0": {
+   "allowedSymbols": [
+    "P",
+    "V#2",
+    "n",
+    "R:latm",
+    "T",
+    "a#2",
+    "b#2"
+   ],
+   "bindings": {
+    "n₀": "n",
+    "P": "P",
+    "V": "V#2",
+    "R": "R:latm",
+    "T": "T"
+   },
+   "contextDigest": "8618eb3b0f823ec85957c4bcd7227e392a4e0d4cbafeff81ad6a95e9fd11de59",
+   "expression": "n₀ = PV/(RT) = 1.2968 mol",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "mol"
+    }
+   ],
+   "note": "PR1 retake prep (vdW-inverse and ppm chain); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 8: ואן דר ואלס הפוך — מוצאים n מהלחץ/1": {
+   "allowedSymbols": [
+    "P",
+    "V#2",
+    "n",
+    "R:latm",
+    "T",
+    "a#2",
+    "b#2"
+   ],
+   "bindings": {
+    "n₁": "n",
+    "n₀": "n",
+    "P": "P",
+    "a": "a#2",
+    "V": "V#2",
+    "b": "b#2",
+    "R": "R:latm",
+    "T": "T"
+   },
+   "contextDigest": "8618eb3b0f823ec85957c4bcd7227e392a4e0d4cbafeff81ad6a95e9fd11de59",
+   "expression": "n₁ = (P + a·n₀²/V²)·(V − n₀·b)/(RT) = 1.3231 mol",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "mol"
+    }
+   ],
+   "note": "PR1 retake prep (vdW-inverse and ppm chain); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 8: ואן דר ואלס הפוך — מוצאים n מהלחץ/2": {
+   "allowedSymbols": [
+    "P",
+    "V#2",
+    "n",
+    "R:latm",
+    "T",
+    "a#2",
+    "b#2"
+   ],
+   "bindings": {
+    "n₂": "n"
+   },
+   "contextDigest": "8618eb3b0f823ec85957c4bcd7227e392a4e0d4cbafeff81ad6a95e9fd11de59",
+   "expression": "n₂ = 1.3243 mol (converged)",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "mol"
+    },
+    {
+     "kind": "label",
+     "text": "converged"
+    }
+   ],
+   "note": "PR1 retake prep (vdW-inverse and ppm chain); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 8: ואן דר ואלס הפוך — מוצאים n מהלחץ/3": {
+   "allowedSymbols": [
+    "P",
+    "V#2",
+    "n",
+    "R:latm",
+    "T",
+    "a#2",
+    "b#2"
+   ],
+   "bindings": {
+    "P": "P",
+    "n": "n",
+    "R": "R:latm",
+    "T": "T",
+    "V": "V#2",
+    "b": "b#2",
+    "a": "a#2"
+   },
+   "contextDigest": "8618eb3b0f823ec85957c4bcd7227e392a4e0d4cbafeff81ad6a95e9fd11de59",
+   "expression": "check: P = nRT/(V − nb) − a·n²/V² = 3.72 atm",
+   "literals": [
+    {
+     "kind": "label",
+     "text": "check"
+    },
+    {
+     "kind": "unit",
+     "text": "atm"
+    }
+   ],
+   "note": "PR1 retake prep (vdW-inverse and ppm chain); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 9: דליפת H₂S — מולים, מהלך חופשי ובדיקת בטיחות/0": {
+   "allowedSymbols": [
+    "n@gas-species",
+    "g10:dn",
+    "v_rms",
+    "g10:f",
+    "λ",
+    "g10:dl",
+    "g10:x",
+    "M",
+    "R",
+    "T",
+    "V",
+    "Nₐ",
+    "g10:d"
+   ],
+   "bindings": {
+    "n1": "n@gas-species",
+    "n2": "n@gas-species",
+    "Δn": "g10:dn"
+   },
+   "contextDigest": "7f012fb4e43a5f25e977d0913691fa3fdd4828174d301347911d5c90762bc4b9",
+   "expression": "n1 = 0.7375 mol; n2 = 0.6644 mol; Δn = 0.0731 mol = 2.49 g",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "mol"
+    },
+    {
+     "kind": "unit",
+     "text": "g"
+    }
+   ],
+   "note": "PR1 retake prep (vdW-inverse and ppm chain); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 9: דליפת H₂S — מולים, מהלך חופשי ובדיקת בטיחות/1": {
+   "allowedSymbols": [
+    "n@gas-species",
+    "g10:dn",
+    "v_rms",
+    "g10:f",
+    "λ",
+    "g10:dl",
+    "g10:x",
+    "M",
+    "R",
+    "T",
+    "V",
+    "Nₐ",
+    "g10:d"
+   ],
+   "bindings": {
+    "Vrms": "v_rms",
+    "f": "g10:f"
+   },
+   "contextDigest": "7f012fb4e43a5f25e977d0913691fa3fdd4828174d301347911d5c90762bc4b9",
+   "expression": "Vrms = 467.9 m/s; f(469.2)·2.5 ≈ 0.0049 ≈ 0.5%",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "m/s"
+    },
+    {
+     "kind": "unit",
+     "text": "%"
+    }
+   ],
+   "note": "PR1 retake prep (vdW-inverse and ppm chain); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 9: דליפת H₂S — מולים, מהלך חופשי ובדיקת בטיחות/2": {
+   "allowedSymbols": [
+    "n@gas-species",
+    "g10:dn",
+    "v_rms",
+    "g10:f",
+    "λ",
+    "g10:dl",
+    "g10:x",
+    "M",
+    "R",
+    "T",
+    "V",
+    "Nₐ",
+    "g10:d"
+   ],
+   "bindings": {
+    "λ1": "λ",
+    "λ2": "λ",
+    "Δλ": "g10:dl"
+   },
+   "contextDigest": "7f012fb4e43a5f25e977d0913691fa3fdd4828174d301347911d5c90762bc4b9",
+   "expression": "λ1 = 29.7 nm; λ2 = 33.0 nm; Δλ = +3.3 nm",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "nm"
+    }
+   ],
+   "note": "PR1 retake prep (vdW-inverse and ppm chain); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 9: דליפת H₂S — מולים, מהלך חופשי ובדיקת בטיחות/3": {
+   "allowedSymbols": [
+    "n@gas-species",
+    "g10:dn",
+    "v_rms",
+    "g10:f",
+    "λ",
+    "g10:dl",
+    "g10:x",
+    "M",
+    "R",
+    "T",
+    "V",
+    "Nₐ",
+    "g10:d"
+   ],
+   "bindings": {
+    "n(air)": "n@gas-species",
+    "x": "g10:x"
+   },
+   "contextDigest": "7f012fb4e43a5f25e977d0913691fa3fdd4828174d301347911d5c90762bc4b9",
+   "expression": "n(air) = 67200/24.548 = 2737.5 mol; x = 0.0731/2737.5 = 26.7 ppm > 5 ppm",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "mol"
+    },
+    {
+     "kind": "unit",
+     "text": "ppm"
+    }
+   ],
+   "note": "PR1 retake prep (vdW-inverse and ppm chain); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 10: כמה מותר שידלוף — סף ה-ppm הפוך/0": {
+   "allowedSymbols": [
+    "g10:nmax",
+    "n@gas-species",
+    "g10:x",
+    "P",
+    "V#2",
+    "T",
+    "R:latm",
+    "a#2",
+    "b#2",
+    "g10:dP"
+   ],
+   "bindings": {
+    "n_max": "g10:nmax"
+   },
+   "contextDigest": "853bd025a116f7a4577e3db32092f4c63aea838f2ee286e643e57a9cd4f3e82e",
+   "expression": "n_max = 5·10⁻⁶·2737.5 = 0.0137 mol ≈ 0.47 g",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "mol"
+    },
+    {
+     "kind": "unit",
+     "text": "g"
+    }
+   ],
+   "note": "PR1 retake prep (vdW-inverse and ppm chain); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 10: כמה מותר שידלוף — סף ה-ppm הפוך/1": {
+   "allowedSymbols": [
+    "g10:nmax",
+    "n@gas-species",
+    "g10:x",
+    "P",
+    "V#2",
+    "T",
+    "R:latm",
+    "a#2",
+    "b#2",
+    "g10:dP"
+   ],
+   "bindings": {
+    "n(remaining)": "n@gas-species",
+    "P": "P",
+    "ΔP": "g10:dP"
+   },
+   "contextDigest": "853bd025a116f7a4577e3db32092f4c63aea838f2ee286e643e57a9cd4f3e82e",
+   "expression": "n(remaining) = 0.7238 mol; P = 2.307 atm (ΔP = 0.043 atm)",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "mol"
+    },
+    {
+     "kind": "unit",
+     "text": "atm"
+    }
+   ],
+   "note": "PR1 retake prep (vdW-inverse and ppm chain); every expression numerically verified, bindings reviewed."
   }
  },
  "legacyUnreviewed": {

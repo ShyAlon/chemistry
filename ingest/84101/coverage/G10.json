@@ -44,21 +44,6 @@
   "chat-01M89RY0MBEE8YJNW0XSDTVYDY",
   "agent-01M89RY0MXDEQWC4Q42F62CKET"
  ],
- "semanticReview": {
-  "status": "done",
-  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
-  "sourceSha256": "48472176052948cdd0a42f7cdaba7575ea6a6f6037f916a7d1fbe51f8f42e366",
-  "contentSha256": "201f8d7110af200ef0c88ef9737df12a807d06df486358f115aa1ecd1672a96d",
-  "unitMapSha256": "b378c3edb6d718e0d16a8bd1fa3a28a705e43f057fca959ff514027606097530",
-  "figuresSha256": "012965fb81436540d45cce932f2b7a1e020cfd1ea35d80c3e5a6179c9d3d7835",
-  "adminPagesAttested": [
-   1,
-   36,
-   77,
-   78,
-   106
-  ]
- },
  "pages": [
   {
    "page": 1,
@@ -2540,6 +2525,37 @@
     "theory:G10-t69"
    ],
    "rationale": "מתודולוגיית הכנה למבחן: סינתזה של דפוסי הבעיות בתרגול 5ב ובתרגיל 7; אין שקף מקור יחיד."
+  },
+  {
+   "id": "a4",
+   "targets": [
+    "theory:G10-t114",
+    "theory:G10-t115",
+    "theory:G10-t116",
+    "theory:G10-t117",
+    "quiz:25",
+    "quiz:26",
+    "quiz:27",
+    "worked:26",
+    "worked:27",
+    "worked:28"
+   ],
+   "rationale": "איטרציה לפתרון ואן דר ואלס הפוכה (n מ-P,V,T), דליפה דו־מצבית מכלי קשיח ושרשרת ppm מול סף בטיחות: הרחבת בחינה סטנדרטית; המשוואה והמהלך החופשי בשקפי המקור, שיטת האיטרציה וסף ה-ppm ללא שקף מקור יחיד."
   }
- ]
+ ],
+ "semanticReview": {
+  "status": "done",
+  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
+  "sourceSha256": "48472176052948cdd0a42f7cdaba7575ea6a6f6037f916a7d1fbe51f8f42e366",
+  "contentSha256": "848a3a1c55e27f031d5d46dbd7edbca28b371785eca885fbf279e1f627601862",
+  "unitMapSha256": "aec263bc2b4f250863ae6fe653168f7c235a58bab02ba1f812923ab860d290d2",
+  "figuresSha256": "012965fb81436540d45cce932f2b7a1e020cfd1ea35d80c3e5a6179c9d3d7835",
+  "adminPagesAttested": [
+   1,
+   36,
+   77,
+   78,
+   106
+  ]
+ }
 }

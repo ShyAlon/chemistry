@@ -48,6 +48,41 @@ const block=`
       allow get,list,delete: if owned(uid);
       allow create,update: if owned(uid) && validMock(id,request.resource.data);
     }
+    // Study Day: editable task list and one bounded doc per study day.
+    function dayStr(v) { return v is string && v.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$'); }
+    function validStudyTask(id,d) {
+      return d.schema==1 && d.keys().hasOnly(['schema','course','title','minutes','deadline','status','order','updatedAt'])
+        && d.course is string && d.course.size()<=20 && d.title is string && d.title.size()>=1 && d.title.size()<=120
+        && d.minutes is int && d.minutes>=5 && d.minutes<=600 && dayStr(d.deadline)
+        && (d.status=='open'||d.status=='done') && d.order is int && d.order>=1 && d.order<=500
+        && d.updatedAt==request.time;
+    }
+    function validBlock(v) { return v is map
+      && v.keys().hasOnly(['taskId','status','focusSec','note','skippedReason','runningSince'])
+      && (!v.keys().hasAny(['taskId']) || (v.taskId is string && v.taskId.size()<=64))
+      && (v.status=='pending'||v.status=='active'||v.status=='done'||v.status=='missed'||v.status=='skipped')
+      && v.focusSec is int && v.focusSec>=0 && v.focusSec<=86400
+      && (!v.keys().hasAny(['note']) || (v.note is string && v.note.size()<=200))
+      && (!v.keys().hasAny(['skippedReason']) || (v.skippedReason is string && v.skippedReason.size()<=120))
+      && (!v.keys().hasAny(['runningSince']) || (v.runningSince is int && v.runningSince>=0));
+    }
+    function validStudyDay(id,d) { let b=d.blocks;
+      return id==d.date && d.schema==1 && dayStr(d.date)
+        && d.keys().hasOnly(['schema','date','blocks','updatedAt'])
+        && b is map && b.keys().hasOnly(['B1','B2','B3','B4','B5','B6'])
+        && (!b.keys().hasAny(['B1']) || validBlock(b.B1)) && (!b.keys().hasAny(['B2']) || validBlock(b.B2))
+        && (!b.keys().hasAny(['B3']) || validBlock(b.B3)) && (!b.keys().hasAny(['B4']) || validBlock(b.B4))
+        && (!b.keys().hasAny(['B5']) || validBlock(b.B5)) && (!b.keys().hasAny(['B6']) || validBlock(b.B6))
+        && d.updatedAt==request.time;
+    }
+    match /users/{uid}/studyTasks/{id} {
+      allow get,list,delete: if owned(uid);
+      allow create,update: if owned(uid) && validStudyTask(id,request.resource.data);
+    }
+    match /users/{uid}/studyDays/{id} {
+      allow get,list,delete: if owned(uid);
+      allow create,update: if owned(uid) && validStudyDay(id,request.resource.data);
+    }
     // Privacy/account closure only, never used for ordinary progress reset.
     match /users/{uid}/studyAccess/{id} { allow read,write: if false; }
 `;

@@ -1,0 +1,163 @@
+// Required: the JSX transform in this repo emits bidiElement calls for text, so every JSX file imports it.
+import {bidiElement} from '../bidi-react.js';
+import React,{useEffect,useMemo,useRef,useState} from 'react';
+import {auth,db} from '../firebase-init.js';
+import {studyDayGateway} from './store.js';
+import {BLOCKS,STUDY_BLOCKS,TARGET_DATE,dayKey,isStudyDay,nextStudyDay,previousStudyDay,pickerPool,assignBlocks,classify,settle,accrue,startBlock,pauseBlock,summarize,daysTo,blockMinutes,atTime} from './model.js';
+import {STORAGE_KEY,createState,parseStored,setSettings,start,pause,reset,serialize,formatClock} from '../pomodoro/logic.js';
+import './study-day.css';
+
+const COURSES={'84102':'כימיה אי-אורגנית','84101':'כימיה כללית 1','general':'כללי'};
+const STATUS_LABEL={pending:'ממתין',active:'פעיל',done:'בוצע',missed:'הוחמץ',skipped:'דולג'};
+const fmtSec=s=>{const m=Math.floor(s/60);return m>=60?Math.floor(m/60)+':'+String(m%60).padStart(2,'0')+' ש׳':m+' דק׳'};
+
+// Launch the existing floating timer in its 50/10 setup, or pause it.
+function launchTimer(){
+ const now=Date.now();
+ let s;try{s=parseStored(localStorage.getItem(STORAGE_KEY),now)}catch{s=createState(now)}
+ s=setSettings(s,{...s.settings,focus:50,rest:10},now);
+ s=start(reset(s),now);
+ try{localStorage.setItem(STORAGE_KEY,serialize(s))}catch{}
+ dispatchEvent(new Event('pomodoro-sync'));
+}
+function pauseTimer(){
+ const now=Date.now();
+ try{const s=pause(parseStored(localStorage.getItem(STORAGE_KEY),now),now);localStorage.setItem(STORAGE_KEY,serialize(s))}catch{}
+ dispatchEvent(new Event('pomodoro-sync'));
+}
+
+export function StudyDay({user}){
+ const gateway=useMemo(()=>studyDayGateway(user.uid,{db,account:()=>auth.currentUser}),[user.uid]);
+ const [tasks,setTasks]=useState(null),[days,setDays]=useState(null),[error,setError]=useState('');
+ const [tick,setTick]=useState(Date.now());
+ useEffect(()=>{const id=setInterval(()=>setTick(Date.now()),5000);return()=>clearInterval(id)},[]);
+ useEffect(()=>{let live=true;(async()=>{try{const [t,d]=await Promise.all([gateway.loadTasks(),gateway.loadDay()]);if(live){setTasks(t);setDays(d)}}catch(e){if(live)setError('הטעינה נכשלה: '+(e.code||e.message||'נסו שוב'))}})();return()=>{live=false}},[gateway]);
+
+ const now=tick,todayKey=dayKey(new Date());
+ const studyToday=isStudyDay(new Date());
+ const planDay=studyToday?new Date():nextStudyDay(Date.now());
+ const planKey=dayKey(planDay);
+ const prevDay=previousStudyDay(Date.now());
+ const prevDoc=prevDay?days?.[dayKey(prevDay)]:null;
+
+ // Carry-overs: open tasks assigned on the previous study day but not done.
+ const carryOverIds=useMemo(()=>{
+  if(!prevDoc||!tasks)return [];
+  return Object.values(prevDoc.blocks||{}).filter(b=>b.taskId&&b.status!=='done'&&tasks[b.taskId]?.status==='open').map(b=>b.taskId);
+ },[prevDoc,tasks]);
+
+ const saveDay=async(key,data)=>{setDays(d=>({...d,[key]:data}));try{await gateway.saveDay(key,data)}catch(e){setError('השמירה נכשלה: '+(e.code||'נסו שוב'))}};
+ const dayDoc=days?.[planKey]||{blocks:{}};
+
+ const setBlock=(bid,rec)=>saveDay(planKey,{blocks:{...dayDoc.blocks,[bid]:rec}});
+ const onStart=bid=>{setBlock(bid,startBlock(dayDoc.blocks[bid]||{status:'pending',focusSec:0,note:''},now));launchTimer()};
+ const onDone=(bid,def)=>{const a=accrue(dayDoc.blocks[bid],now);const {runningSince,...rest}=a;setBlock(bid,{...rest,status:settle(a.focusSec,def)});pauseTimer()};
+ const onSkip=bid=>{const r=dayDoc.blocks[bid]||{taskId:'',focusSec:0,note:''};setBlock(bid,{taskId:r.taskId||'',status:'skipped',focusSec:r.focusSec||0,note:r.note||'',skippedReason:'פגישה'})};
+ const onUnskip=bid=>{const r=dayDoc.blocks[bid];setBlock(bid,{taskId:r.taskId||'',status:'pending',focusSec:r.focusSec||0,note:r.note||''})};
+ const onNote=(bid,text)=>{const r=dayDoc.blocks[bid];setBlock(bid,{...r,note:text.slice(0,200)})};
+ const onReassign=(bid,taskId)=>{const r=dayDoc.blocks[bid]||{status:'pending',focusSec:0,note:''};setBlock(bid,{...r,taskId,status:'pending'})};
+
+ // Picker (weekend planning for the next study day)
+ const [checked,setChecked]=useState(null);
+ const taskList=useMemo(()=>tasks?Object.entries(tasks).map(([id,t])=>({...t,id})):[],[tasks]);
+ const poolWithIds=useMemo(()=>taskList.length?pickerPool(taskList,{carryOverIds}):{pool:[],carryOvers:[]},[taskList,carryOverIds]);
+ const chosen=checked??poolWithIds.pool.map(t=>t.id);
+ const toggle=id=>setChecked((checked??poolWithIds.pool.map(t=>t.id)).includes(id)?(checked??poolWithIds.pool.map(t=>t.id)).filter(x=>x!==id):[...(checked??poolWithIds.pool.map(t=>t.id)),id]);
+ const confirmPlan=()=>{const sel=taskList.filter(t=>chosen.includes(t.id));saveDay(planKey,{blocks:assignBlocks(sel)});setChecked(null)};
+
+ // Task editor
+ const emptyForm={course:'84102',title:'',minutes:50,deadline:todayKey};
+ const [form,setForm]=useState(emptyForm),[editId,setEditId]=useState(null);
+ const saveTaskForm=async e=>{
+  e.preventDefault();
+  const f=editId?{...tasks[editId],...form,minutes:Number(form.minutes)}:{...form,minutes:Number(form.minutes),status:'open',order:(taskList.reduce((m,t)=>Math.max(m,t.order||0),0))+1};
+  if(!f.title.trim()||!/^\d{4}-\d{2}-\d{2}$/.test(f.deadline))return;
+  const id=editId||'task-'+Date.now().toString(36);
+  setTasks(t=>({...t,[id]:f}));setEditId(null);setForm(emptyForm);
+  try{await gateway.saveTask(id,f)}catch(e2){setError('השמירה נכשלה: '+(e2.code||'נסו שוב'))}
+ };
+ const markTask=async(id,status)=>{const t={...tasks[id],status};setTasks(x=>({...x,[id]:t}));try{await gateway.saveTask(id,t)}catch(e){setError('השמירה נכשלה: '+(e.code||'נסו שוב'))}};
+ const removeTask=async id=>{setTasks(x=>{const n={...x};delete n[id];return n});try{await gateway.deleteTask(id)}catch(e){setError('המחיקה נכשלה: '+(e.code||'נסו שוב'))}};
+
+ if(error)return <main className="sd"><p className="warning" role="alert">{error}</p></main>;
+ if(!tasks||!days)return <main className="sd"><p className="muted">טוען את יום הלימוד…</p></main>;
+
+ const sum=summarize(dayDoc);
+ const focusByCourse={};
+ for(const b of STUDY_BLOCKS){const r=dayDoc.blocks[b.id];if(r?.taskId&&tasks[r.taskId])focusByCourse[tasks[r.taskId].course]=(focusByCourse[tasks[r.taskId].course]||0)+(r.focusSec||0)+(r.status==='active'&&r.runningSince?Math.round((now-r.runningSince)/1000):0)}
+ const liveFocus=r=>Math.round((r.focusSec||0)+(r.status==='active'&&r.runningSince?(now-r.runningSince)/1000:0));
+
+ return <main className="sd">
+  <section className="sd-head">
+   <div className="eyebrow">יום לימוד · {planKey}</div>
+   <h1>{studyToday?'יום הלימוד של היום':'בחירת המטלות ל'+planKey}</h1>
+   <p className="muted" dir="ltr">{daysTo(TARGET_DATE,now)} days to 31.12 · {planDay.toLocaleDateString('he-IL',{weekday:'long'})}</p>
+  </section>
+
+  {!studyToday&&!dayDoc.blocks?.B1&&<section className="sd-panel">
+   <h2>המטלות המובילות לפי דדליין{poolWithIds.carryOvers.length?` (+${poolWithIds.carryOvers.length} שנגררות)` :''}</h2>
+   <ul className="sd-pick">
+    {poolWithIds.pool.map(t=><li key={t.id} className={poolWithIds.carryOvers.some(c=>c.id===t.id)?'carry':''}>
+     <label><input type="checkbox" checked={chosen.includes(t.id)} onChange={()=>toggle(t.id)}/>
+      <span className="sd-pick-title">{t.title}</span><span className="muted">{COURSES[t.course]||t.course} · {t.minutes} דק׳ · דדליין {t.deadline}</span></label></li>)}
+   </ul>
+   <button className="primary" onClick={confirmPlan} disabled={!chosen.length}>מאשרים ומסדרים את היום</button>
+  </section>}
+
+  {(studyToday||dayDoc.blocks?.B1)&&<section className="sd-day">
+   {BLOCKS.map(def=>{
+    if(def.kind==='lunch')return <div key={def.id} className="sd-lunch" dir="rtl"><span dir="ltr">{def.start}–{def.end}</span> {def.label}</div>;
+    const r=dayDoc.blocks[def.id],st=classify(r,def,planKey,now),task=r?.taskId?tasks[r.taskId]:null;
+    return <div key={def.id} className={'sd-block sd-'+st}>
+     <div className="sd-block-time" dir="ltr">{def.start}–{def.end}</div>
+     <div className="sd-block-main">
+      {task?<><strong>{task.title}</strong><span className="muted">{COURSES[task.course]||task.course} · {task.minutes} דק׳</span></>:<span className="muted">אין מטלה — בחרו מהרשימה</span>}
+      <select value={r?.taskId||''} onChange={e=>onReassign(def.id,e.target.value)}>
+       <option value="">— בחירת מטלה —</option>
+       {taskList.filter(t=>t.status==='open').sort((a,b)=>a.deadline.localeCompare(b.deadline)).map(t=><option key={t.id} value={t.id}>{t.title}</option>)}
+      </select>
+      {st==='active'&&<span className="sd-focus" dir="ltr">⏱ {fmtSec(liveFocus(r))} / {blockMinutes(def)} דק׳</span>}
+      {(st==='done'||st==='missed')&&<span className="muted" dir="ltr">{fmtSec(r.focusSec||0)} מתוך {blockMinutes(def)} דק׳</span>}
+      {r&&(st==='done'||st==='missed'||st==='skipped')&&<input className="sd-note" placeholder="הערה בשורה אחת (רשות)" defaultValue={r.note||''} maxLength={200} onBlur={e=>e.target.value!==(r.note||'')&&onNote(def.id,e.target.value)}/>}
+     </div>
+     <div className="sd-block-actions">
+      <span className={'sd-chip sd-chip-'+st}>{STATUS_LABEL[st]}</span>
+      {st==='pending'&&r?.taskId&&<button className="quiet" onClick={()=>onStart(def.id)}>התחלה</button>}
+      {st==='active'&&<button className="quiet" onClick={()=>onDone(def.id,def)}>סיימתי</button>}
+      {(st==='pending'||st==='active')&&<button className="quiet" onClick={()=>onSkip(def.id)}>יש לי פגישה</button>}
+      {st==='skipped'&&<button className="quiet" onClick={()=>onUnskip(def.id)}>ביטול דילוג</button>}
+     </div>
+    </div>;
+   })}
+   <section className="sd-panel sd-summary">
+    <h2>סיכום היום</h2>
+    <p>בוצעו {sum.done} · הוחמצו {sum.missed} · דולגו {sum.skipped}{sum.pending?` · ממתינים ${sum.pending}`:''}</p>
+    <p dir="ltr">{Object.entries(focusByCourse).map(([c,s])=>(COURSES[c]||c)+' '+fmtSec(s)).join(' · ')||'0:00'}</p>
+    <p className="muted">נשארו {daysTo(TARGET_DATE,now)} ימים לבוחן ולמבחן החוזר (31.12).</p>
+   </section>
+  </section>}
+
+  <section className="sd-panel">
+   <h2>רשימת המטלות</h2>
+   <ul className="sd-tasks">
+    {taskList.sort((a,b)=>a.status.localeCompare(b.status)||a.deadline.localeCompare(b.deadline)).map(t=><li key={t.id} className={t.status==='done'?'done':''}>
+     <span className="sd-pick-title">{t.title}</span>
+     <span className="muted">{COURSES[t.course]||t.course} · {t.minutes} דק׳ · {t.deadline}</span>
+     <span className="sd-task-actions">
+      {t.status==='open'?<button className="quiet" onClick={()=>markTask(t.id,'done')}>סיימתי</button>:<button className="quiet" onClick={()=>markTask(t.id,'open')}>פתיחה מחדש</button>}
+      <button className="quiet" onClick={()=>{setEditId(t.id);setForm({course:t.course,title:t.title,minutes:t.minutes,deadline:t.deadline})}}>עריכה</button>
+      <button className="quiet danger" onClick={()=>removeTask(t.id)}>מחיקה</button>
+     </span></li>)}
+   </ul>
+   <form className="sd-form" onSubmit={saveTaskForm}>
+    <h3>{editId?'עריכת מטלה':'מטלה חדשה'}</h3>
+    <label>קורס <select value={form.course} onChange={e=>setForm({...form,course:e.target.value})}>{Object.entries(COURSES).map(([id,n])=><option key={id} value={id}>{n}</option>)}</select></label>
+    <label>שם <input value={form.title} maxLength={120} onChange={e=>setForm({...form,title:e.target.value})} placeholder="מה לומדים?"/></label>
+    <label>דקות <input type="number" min="5" max="600" value={form.minutes} onChange={e=>setForm({...form,minutes:e.target.value})}/></label>
+    <label>דדליין <input type="date" value={form.deadline} onChange={e=>setForm({...form,deadline:e.target.value})}/></label>
+    <button className="primary" type="submit">{editId?'שמירה':'הוספה'}</button>
+    {editId&&<button className="quiet" type="button" onClick={()=>{setEditId(null);setForm(emptyForm)}}>ביטול</button>}
+   </form>
+  </section>
+ </main>;
+}

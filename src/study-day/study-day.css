@@ -1,0 +1,32 @@
+/* Study Day v1: scoped styles, .sd prefix only. */
+.sd{max-width:44rem;margin:0 auto;padding:1rem;display:flex;flex-direction:column;gap:1rem}
+.sd-head h1{margin:.2rem 0}
+.sd-panel{background:var(--panel,#101a2b);border:1px solid var(--line,#26344a);border-radius:14px;padding:1rem}
+.sd-pick,.sd-tasks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5rem}
+.sd-pick li label{display:flex;gap:.6rem;align-items:flex-start;cursor:pointer}
+.sd-pick li.carry .sd-pick-title::after{content:' (נגרר מאתמול)';color:var(--mut,#93a5b8);font-size:.85em}
+.sd-pick-title{font-weight:600}
+.sd-day{display:flex;flex-direction:column;gap:.5rem}
+.sd-block{display:flex;gap:.7rem;align-items:flex-start;background:var(--panel,#101a2b);border:1px solid var(--line,#26344a);border-radius:12px;padding:.7rem}
+.sd-block.sd-done{border-color:#3f7d5a}
+.sd-block.sd-missed{border-color:#8a4a4a}
+.sd-block.sd-skipped{opacity:.7}
+.sd-block.sd-active{border-color:var(--accent,#71e4f4)}
+.sd-block-time{font-variant-numeric:tabular-nums;color:var(--mut,#93a5b8);white-space:nowrap;padding-top:.2rem}
+.sd-block-main{flex:1;display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.sd-block-main select{max-width:100%}
+.sd-block-actions{display:flex;flex-direction:column;gap:.35rem;align-items:flex-end}
+.sd-chip{border-radius:999px;padding:.1rem .6rem;font-size:.8rem;border:1px solid var(--line,#26344a);color:var(--mut,#93a5b8)}
+.sd-chip-done{color:#8fd6ae;border-color:#3f7d5a}
+.sd-chip-missed{color:#f09797;border-color:#8a4a4a}
+.sd-chip-active{color:var(--accent,#71e4f4);border-color:var(--accent,#71e4f4)}
+.sd-lunch{display:flex;gap:.6rem;color:var(--mut,#93a5b8);padding:.3rem .7rem;font-size:.9rem}
+.sd-focus{color:var(--accent,#71e4f4);font-variant-numeric:tabular-nums}
+.sd-note{font-size:.9rem}
+.sd-summary{margin-top:.5rem}
+.sd-tasks li{display:flex;flex-direction:column;gap:.15rem;border-bottom:1px solid var(--line,#26344a);padding:.45rem 0}
+.sd-tasks li.done .sd-pick-title{text-decoration:line-through;color:var(--mut,#93a5b8)}
+.sd-task-actions{display:flex;gap:.4rem}
+.sd-form{display:flex;flex-direction:column;gap:.5rem;margin-top:.8rem}
+.sd-form label{display:flex;flex-direction:column;gap:.2rem;font-size:.9rem;color:var(--mut,#93a5b8)}
+.sd .muted{color:var(--mut,#93a5b8)}

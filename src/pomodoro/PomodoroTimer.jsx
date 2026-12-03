@@ -46,9 +46,10 @@ export function PomodoroTimer(){
  useEffect(()=>{
   const wake=()=>{if(!document.hidden)check()};
   const sync=e=>{if(e.key===STORAGE_KEY&&e.newValue){const next=parseStored(e.newValue,Date.now());ref.current=next;setS(next)}};
-  document.addEventListener('visibilitychange',wake);addEventListener('focus',wake);addEventListener('storage',sync);
+  const external=()=>{const next=load();ref.current=next;setS(next)};
+  document.addEventListener('visibilitychange',wake);addEventListener('focus',wake);addEventListener('storage',sync);addEventListener('pomodoro-sync',external);
   check();
-  return()=>{document.removeEventListener('visibilitychange',wake);removeEventListener('focus',wake);removeEventListener('storage',sync)};
+  return()=>{document.removeEventListener('visibilitychange',wake);removeEventListener('focus',wake);removeEventListener('storage',sync);removeEventListener('pomodoro-sync',external)};
  },[]);
 
  // Ambient plays only while a focus round is running and a scene is chosen. It fades out when the round

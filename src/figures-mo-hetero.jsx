@@ -21,7 +21,7 @@ const Side=({x,y,label,electrons,accent})=>{
   {electrons==='updown'&&<T x={x+22} y={y+6} size={16} fill={accent} ltr>↑↓</T>}
  </g>;
 };
-const Hetero=({partner,lastFill,bo,unpaired,ariaLabel})=>{
+const Hetero=({partner,lastFill,bo,unpaired,ariaLabel,accent})=>{
  // lastFill: electrons in the pi*2p pair ('' for CO, 'up' for NO)
  return <svg viewBox="0 0 520 240" role="img" aria-label={ariaLabel} className="fig-svg">
   <Arrow x1={30} y1={215} x2={30} y2={15} stroke={C.line}/>

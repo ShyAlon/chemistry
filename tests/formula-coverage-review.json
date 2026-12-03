@@ -7035,12 +7035,12 @@
    "note": "Worked step in words and numbers; no algebraic quantity. Added with P16; not yet independently reviewed."
   },
   "84102/P16/בחירת סדר האורביטלים": {
-   "expression": "O או F בזוג: סדר O₂",
+   "expression": "O, F או Ne בזוג: סדר O₂",
    "contextDigest": "7d3db953a1690e0aa6b1bd06e93cd5eb8170b3083ba5b312c4ddae69005dd1fb",
    "bindings": {},
    "literals": [
     {
-     "text": "O או F בזוג: סדר O₂",
+     "text": "O, F או Ne בזוג: סדר O₂",
      "kind": "label"
     }
    ],

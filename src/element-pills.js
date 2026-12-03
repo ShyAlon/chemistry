@@ -80,9 +80,14 @@ export function ElementPill({sym,a,children}){
 // touched: nested elements were already processed when they were created.
 const pill=p=>h(ElementPill,{sym:p.iso.sym,a:p.iso.a},p.text);
 const isPill=x=>React.isValidElement(x)&&x.type===ElementPill;
-// Every element gets a key unique among its final siblings. The pieces come from several strings and runs that were separate
-// arrays before they were flattened here, so their own keys collide; duplicate keys make React repeat or drop children on update.
-const rekey=list=>list.map((x,i)=>React.isValidElement(x)?React.cloneElement(x,{key:'k'+i}):x);
+// Duplicate sibling keys make React repeat or drop children on update. The pieces come from several strings and runs that
+// were separate arrays before they were flattened here, so their own keys collide; only those duplicates are re-keyed.
+// Authored keys (like a routed page's key) must survive pillify: React uses them for component identity and remounts.
+const rekey=list=>{const seen=new Set();return list.map((x,i)=>{
+ if(!React.isValidElement(x)||x.key===null)return x;
+ if(seen.has(x.key))return React.cloneElement(x,{key:'pk'+i});
+ seen.add(x.key);return x;
+})};
 export function pillify(children){
  return rekey([].concat(children??[]).flat(Infinity).flatMap(c=>{
   if(typeof c==='string')return splitIsotopes(c).map(p=>typeof p==='string'?p:pill(p));

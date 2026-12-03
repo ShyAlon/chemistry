@@ -68,3 +68,9 @@ test('for every content string the rendered pills are exactly its isotope matche
  }
  assert.ok(strings>150);assert.deepEqual(bad,[]);
 });
+test('pillify keeps authored keys: React needs them for component identity and remounts',()=>{
+ const keyed=React.createElement('span',{key:'g-84102'},'מונח');
+ const out=bidiElement('div',{},'טקסט עם ²³⁵U ועוד',keyed,'עוד ²³⁵U');
+ const kids=[].concat(out.props.children);
+ assert.ok(kids.some(k=>React.isValidElement(k)&&k.key==='g-84102'),'authored key preserved: '+kids.map(k=>React.isValidElement(k)?k.key:k).join('|'));
+});

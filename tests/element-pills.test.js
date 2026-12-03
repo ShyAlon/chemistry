@@ -39,3 +39,32 @@ test('every detected isotope names a real element, A is plausible, and the card 
  const u=html(React.createElement(IsotopeCard,{sym:'U',a:235}));
  for(const x of ['92','143','238.03','[Rn] 7s','אורניום','Uranium'])assert.ok(u.includes(x),x);
 });
+
+// Walk a rendered React tree: every element must have a key that is unique among its siblings. Duplicate sibling keys make
+// React repeat or drop children when the component updates (the Oklo paragraph showed extra pills on the live site).
+function dupKeys(node,path='root',bad=[]){
+ const kids=[].concat(node?.props?.children??[]).flat(Infinity).filter(React.isValidElement);
+ const seen=new Set();
+ for(const k of kids){if(k.key!==null){if(seen.has(k.key))bad.push(path+':'+k.key);seen.add(k.key)}dupKeys(k,path+'>'+(k.key??'_'),bad)}
+ return bad;
+}
+test('pill elements and runs never share a key among siblings (the live duplicate-pill bug)',()=>{
+ const oklo='לפני כ-2 מיליארד שנה היו בגבון: אז היה חלק ה-²³⁵U כ-3.6% (לא 0.72% כיום), כי ²³⁵U דועך מהר יותר מ-²³⁸U. בסך הכול בוקעו שם כ-5 טונות ²³⁵U, ורוב.';
+ assert.deepEqual(dupKeys(bidiElement('p',{},oklo)),[]);
+ assert.deepEqual(dupKeys(bidiElement('p',{},oklo,' ',oklo)),[]);
+});
+test('for every content string the rendered pills are exactly its isotope matches, in order, and no sibling keys repeat',()=>{
+ const seen=new Set();const walk=v=>{if(typeof v==='string')seen.add(v);else if(Array.isArray(v))v.forEach(walk);else if(v&&typeof v==='object')Object.values(v).forEach(walk)};
+ for(const f of fs.readdirSync(new URL('../src/content/',import.meta.url),{recursive:true}).filter(f=>f.endsWith('.json')))walk(JSON.parse(fs.readFileSync(new URL('../src/content/'+f,import.meta.url),'utf8')));
+ let strings=0;const bad=[];
+ for(const s of seen){
+  const expected=splitIsotopes(s).filter(p=>p.iso).map(p=>p.text);
+  for(const make of [()=>bidiElement('p',{},s),()=>bidiElement('p',{},s,' | ',s),()=>bidiElement('div',{},'אטום ',s)]){
+   const el=make();const got=pills(s);
+   if(dupKeys(el).length)bad.push('keys '+s.slice(0,50));
+  }
+  const got=pills(s);if(JSON.stringify(got)!==JSON.stringify(expected))bad.push('seq '+s.slice(0,50)+' '+got+' vs '+expected);
+  if(expected.length)strings++;
+ }
+ assert.ok(strings>150);assert.deepEqual(bad,[]);
+});

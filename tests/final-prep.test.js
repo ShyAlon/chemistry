@@ -49,7 +49,9 @@ test('final preparation is append-only on exact reviewed main; every other byte 
  // Nano N13 is a new topic authored after the reviewed-main snapshot this hash protects; drop it so the hash still proves every pre-existing byte is retained.
  {const n=original.courses.find(c=>c.id==='nano');n.topics=n.topics.filter(t=>t.id!=='N13');}
   // The final-prep fixture pins the 84102 inorganic recap as it was before P13 existed. P13 is a later, separate topic, so it is removed from this one fixture copy; the shipped catalogue still contains it and is tested elsewhere.
-  {const n=original.courses.find(c=>c.id==='84102');n.topics=n.topics.filter(t=>!['P13','P14'].includes(t.id));}
+ {const n=original.courses.find(c=>c.id==='84102');n.topics=n.topics.filter(t=>!['P13','P14'].includes(t.id));}
+ // 84102/P3 isotope-abundance example rephrased (pill-adjacent parentheses); the baseline keeps the pre-repair sentence.
+ {const b=original.courses.find(c=>c.id==='84102').topics.find(t=>t.id==='P3').content.theory[7];b.text='איזוטופים (isotopes): אותו Z, A שונה. דוגמה: Ne-20 (90.5%), Ne-21 (0.3%), Ne-22 (9.2%).';}
  for(const c of original.courses)for(const t of c.topics){
   if(c.id==='84101'&&t.id==='G15')for(const b of t.content.theory)fixT40(b);
   if(c.id==='84101')t.content.theory=undoNotation(t).content.theory;

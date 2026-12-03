@@ -6548,36 +6548,20 @@
    "note": "New structured worked-solution line (batch5). Author-proposed binding, needs independent review."
   },
   "84102/P15/ספירת קבוצות VSEPR": {
-   "expression": "קבוצות = מספר האטומים הקשורים + מספר הזוגות הלא קושרים על האטום המרכזי",
+   "expression": "קבוצות = קשרים + זוגות בודדים",
    "contextDigest": "ee859dc6b703497269d6e19ed4e3daef609449dbd13ed25db8dd6b542221b451",
    "bindings": {},
    "literals": [
     {
-     "text": "קבוצות = מספר האטומים הקשורים + מספר הזוגות הלא קושרים על האטום המרכזי",
+     "text": "קבוצות = קשרים + זוגות בודדים",
      "kind": "label"
     }
    ],
    "allowedSymbols": [],
-   "note": "Verbal counting rule in words; no algebraic quantity. Added with P15 (VSEPR, dipole, MO); not yet independently reviewed."
-  },
-  "84102/P15/מומנט דיפול של קשר": {
-   "expression": "μ = δ × d",
-   "contextDigest": "ceebe4a632ff2857b2532817bdefd473a29c6d9adf32e9e0eddd53839da041c1",
-   "bindings": {
-    "μ": "p15:mu",
-    "δ": "p15:delta",
-    "d": "p15:d-bond"
-   },
-   "literals": [],
-   "allowedSymbols": [
-    "p15:mu",
-    "p15:delta",
-    "p15:d-bond"
-   ],
-   "note": "Added with P15 (VSEPR, dipole, MO); not yet independently reviewed."
+   "note": "Verbal counting rule in words; no algebraic quantity. Added with P15 (VSEPR, dipole, MO); not yet independently reviewed. Print wording shortened for the two-page fit; meaning unchanged."
   },
   "84102/P15/אופי יוני של קשר": {
-   "expression": "אחוז יוני = δ / e × 100",
+   "expression": "אחוז יוני = 100·δ/e",
    "contextDigest": "a6479b1b803d12b519bf93ad16dbed5f258b3253992c01b55d1dc78b89f949a4",
    "bindings": {
     "δ": "p15:delta",
@@ -6593,48 +6577,7 @@
     "p15:delta",
     "p15:e-charge"
    ],
-   "note": "Added with P15 (VSEPR, dipole, MO); not yet independently reviewed."
-  },
-  "84102/P15/קיבול של קבל לוחות": {
-   "expression": "C = ξr × ξ0 × A / d",
-   "contextDigest": "504c1ded8e6d31458ff627c6833a1cdccd89bb067a8a1c86c7ff822fb3c67dba",
-   "bindings": {
-    "C": "p15:C-cap",
-    "ξr": "p15:xir",
-    "ξ0": "p15:xi0",
-    "A": "p15:A-plate",
-    "d": "p15:d-plate"
-   },
-   "literals": [],
-   "allowedSymbols": [
-    "p15:C-cap",
-    "p15:xir",
-    "p15:xi0",
-    "p15:A-plate",
-    "p15:d-plate"
-   ],
-   "note": "Added with P15 (VSEPR, dipole, MO); not yet independently reviewed."
-  },
-  "84102/P15/סדר קשר MO": {
-   "expression": "BO = (אלקטרונים קושרים − אלקטרונים אנטי־קושרים) / 2",
-   "contextDigest": "fa167c0bb7c914991f15af79baaf4a7b94aa2719edfb935798382c87c58bd7ab",
-   "bindings": {
-    "BO": "p15:BO"
-   },
-   "literals": [
-    {
-     "text": "אלקטרונים קושרים",
-     "kind": "label"
-    },
-    {
-     "text": "אלקטרונים אנטי־קושרים",
-     "kind": "label"
-    }
-   ],
-   "allowedSymbols": [
-    "p15:BO"
-   ],
-   "note": "Added with P15 (VSEPR, dipole, MO); not yet independently reviewed."
+   "note": "Added with P15 (VSEPR, dipole, MO); not yet independently reviewed. Print wording shortened for the two-page fit; meaning unchanged."
   },
   "צורת PCl₃ בשיטת VSEPR/0": {
    "expression": "Ve = 5 + 3×7 = 26",
@@ -7780,16 +7723,8 @@
   "Π": "01cfef5f431d97d4d66798a2d063d9f2cc967abe49aedd5c4db556b99936f22e",
   "ρ": "31fa7147f347f24eed2a49aed42d88a3007735d97db64a3c7c3edf8551ff0d4d",
   "ρ#4": "50d05ceb5b232f328177fda6c21a9197a3c0219932c415487fa10817805d50b8",
-  "p15:mu": "eba10c9d9e2c0b9867fb13ef883439b7d15f7c0d7e9ffb38f0b01e9206d43f69",
   "p15:delta": "5cfbce26f491c8fcd6bcb8ab00cabd75a9d91af193e91880c13deb2617c6cc47",
-  "p15:d-bond": "ef45ea753e575480964664775c9ba4720901876e103daff8f5dff9ea4d2718ec",
-  "p15:e-charge": "ddea73447b282f4dbb5e3bf4c5e1783678e40448ebdb5f0b727edeb459337892",
-  "p15:xir": "4b31779808ec5cf9f8ea918b86ff6143c46945ec6ed12cd8296fbfc9b0d71fed",
-  "p15:xi0": "7198660fbd8ba5c459f73a1c94b538eb2e595d17d91fe391d9255e68b942bd60",
-  "p15:A-plate": "5109bee87a20f8d2f5a8a0767b5496e4a39cc721e36c207e55f2d6957244dc83",
-  "p15:d-plate": "680885ce02af5f340038dc16a08097b75d6203fb4abcaefbfdd2620948f66d90",
-  "p15:C-cap": "f60525a12fbd93a85783c3a956b47da81f647702dec34538a4ed50c8d2813565",
-  "p15:BO": "3f33456317e51da6e7cd03ed36c33cf0dc4e69f5f4d077335ffd8ab23427ca83"
+  "p15:e-charge": "ddea73447b282f4dbb5e3bf4c5e1783678e40448ebdb5f0b727edeb459337892"
  },
  "legacyRekeys": {
   "84101/G13/theory/16": {

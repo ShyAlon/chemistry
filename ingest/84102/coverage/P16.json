@@ -20,7 +20,17 @@
   "chat-01M8PAM8C1VTAM6AY1CBMV50N1"
  ],
  "semanticReview": {
-  "status": "pending"
+  "status": "done",
+  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
+  "sourceSha256": "ee123dfba52afb1b3c8d9404b96de46621c24cb07b1b76daa0f368ee688d44bf",
+  "contentSha256": "0132bd8997082f313434fa4895f64c97ba1ef31b85a263024deaa7d6417067a5",
+  "unitMapSha256": "180d940eae18a75194ff31ec10204deae8ff82311e0a696e023e98ffae247e6a",
+  "figuresSha256": "f67bd5e0d0ec9ebb2747a2f0ec63e111d9c4fb4ad006e0ef34b787f5d3d11870",
+  "adminPagesAttested": [
+   1,
+   6,
+   7
+  ]
  },
  "pages": [
   {
@@ -741,6 +751,7 @@
      "disposition": "covered",
      "label": "האטום הפחות אלקטרושלילי תורם יותר לאנטי־קושר",
      "targets": [
+      "theory:P16-t07",
       "theory:P16-t09",
       "theory:P16-t10"
      ]

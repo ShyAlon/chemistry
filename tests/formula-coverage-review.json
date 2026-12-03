@@ -6546,6 +6546,376 @@
     "P"
    ],
    "note": "New structured worked-solution line (batch5). Author-proposed binding, needs independent review."
+  },
+  "84102/P15/ספירת קבוצות VSEPR": {
+   "expression": "קבוצות = קשרים + זוגות בודדים",
+   "contextDigest": "ee859dc6b703497269d6e19ed4e3daef609449dbd13ed25db8dd6b542221b451",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "קבוצות = קשרים + זוגות בודדים",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Verbal counting rule in words; no algebraic quantity. Added with P15 (VSEPR, dipole, MO); not yet independently reviewed. Print wording shortened for the two-page fit; meaning unchanged."
+  },
+  "84102/P15/אופי יוני של קשר": {
+   "expression": "אחוז יוני = 100·δ/e",
+   "contextDigest": "a6479b1b803d12b519bf93ad16dbed5f258b3253992c01b55d1dc78b89f949a4",
+   "bindings": {
+    "δ": "p15:delta",
+    "e": "p15:e-charge"
+   },
+   "literals": [
+    {
+     "text": "אחוז יוני",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [
+    "p15:delta",
+    "p15:e-charge"
+   ],
+   "note": "Added with P15 (VSEPR, dipole, MO); not yet independently reviewed. Print wording shortened for the two-page fit; meaning unchanged."
+  },
+  "צורת PCl₃ בשיטת VSEPR/0": {
+   "expression": "Ve = 5 + 3×7 = 26",
+   "contextDigest": "ff23dbedf8c0b6efcc12ef29b656030d67379ea73e688e64e11611e0da008fa1",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "Ve = 5 + 3×7 = 26",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
+  },
+  "צורת PCl₃ בשיטת VSEPR/1": {
+   "expression": "3 קשרים + 1 LP = 4 קבוצות",
+   "contextDigest": "ff23dbedf8c0b6efcc12ef29b656030d67379ea73e688e64e11611e0da008fa1",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "3 קשרים + 1 LP = 4 קבוצות",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
+  },
+  "צורת ICl₄⁻: אוקטט מורחב ומרובע מישורי/0": {
+   "expression": "Ve = 7 + 4×7 + 1 = 36",
+   "contextDigest": "3d55cd2cd33fc5d2a978b984cfc9a9c5be7c8f0c90923bef0356797ea429689e",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "Ve = 7 + 4×7 + 1 = 36",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
+  },
+  "צורת ICl₄⁻: אוקטט מורחב ומרובע מישורי/1": {
+   "expression": "36 − 8 − 4×6 = 4",
+   "contextDigest": "3d55cd2cd33fc5d2a978b984cfc9a9c5be7c8f0c90923bef0356797ea429689e",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "36 − 8 − 4×6 = 4",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
+  },
+  "צורת ICl₄⁻: אוקטט מורחב ומרובע מישורי/2": {
+   "expression": "4 קשרים + 2 LP = 6 קבוצות",
+   "contextDigest": "3d55cd2cd33fc5d2a978b984cfc9a9c5be7c8f0c90923bef0356797ea429689e",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "4 קשרים + 2 LP = 6 קבוצות",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
+  },
+  "SO₂: רזוננס וזווית נמדדת/0": {
+   "expression": "Ve = 6 + 2×6 = 18",
+   "contextDigest": "fe42147b1f14bc831a1c98a93c4878a54883089cec317825a1460f45a834f30e",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "Ve = 6 + 2×6 = 18",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
+  },
+  "SO₂: רזוננס וזווית נמדדת/1": {
+   "expression": "2 קשרים כפולים (8) + LP על S (2) + 2×LP על כל O (8) = 18",
+   "contextDigest": "fe42147b1f14bc831a1c98a93c4878a54883089cec317825a1460f45a834f30e",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "2 קשרים כפולים (8) + LP על S (2) + 2×LP על כל O (8) = 18",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
+  },
+  "SO₂: רזוננס וזווית נמדדת/2": {
+   "expression": "2 קשרים כפולים + 1 LP = 3 קבוצות",
+   "contextDigest": "fe42147b1f14bc831a1c98a93c4878a54883089cec317825a1460f45a834f30e",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "2 קשרים כפולים + 1 LP = 3 קבוצות",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
+  },
+  "CH₃NCO: צורה סביב כמה מרכזים/0": {
+   "expression": "Ve = 4 + 3×1 + 5 + 4 + 6 = 22",
+   "contextDigest": "49352b6fb8c4891b1fef5c4c95e550a9cc30ecc2a698697d9b2b24620fe41df8",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "Ve = 4 + 3×1 + 5 + 4 + 6 = 22",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
+  },
+  "CH₃NCO: צורה סביב כמה מרכזים/1": {
+   "expression": "C1: 4 קשרים + 0 LP = 4 קבוצות ⇒ טטרהדרלי, ~109°",
+   "contextDigest": "49352b6fb8c4891b1fef5c4c95e550a9cc30ecc2a698697d9b2b24620fe41df8",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "C1: 4 קשרים + 0 LP = 4 קבוצות ⇒ טטרהדרלי, ~109°",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
+  },
+  "CH₃NCO: צורה סביב כמה מרכזים/2": {
+   "expression": "C2: 2 קשרים כפולים + 0 LP = 2 קבוצות ⇒ קווי, 180°",
+   "contextDigest": "49352b6fb8c4891b1fef5c4c95e550a9cc30ecc2a698697d9b2b24620fe41df8",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "C2: 2 קשרים כפולים + 0 LP = 2 קבוצות ⇒ קווי, 180°",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
+  },
+  "CH₃NCO: צורה סביב כמה מרכזים/3": {
+   "expression": "N: קשר כפול + קשר יחיד + LP = 3 קבוצות ⇒ זוויתי, ~120°",
+   "contextDigest": "49352b6fb8c4891b1fef5c4c95e550a9cc30ecc2a698697d9b2b24620fe41df8",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "N: קשר כפול + קשר יחיד + LP = 3 קבוצות ⇒ זוויתי, ~120°",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
+  },
+  "חישוב מטען חלקי מתוך מומנט דיפול: HCl/0": {
+   "expression": "μ = 1.03 D × 3.34×10⁻³⁰ C·m/D = 3.44×10⁻³⁰ C·m",
+   "contextDigest": "3ea48dbf298191dbd6b2120eba72b909f3993500f388ee98ac6e3bb23e80f71a",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "μ = 1.03 D × 3.34×10⁻³⁰ C·m/D = 3.44×10⁻³⁰ C·m",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
+  },
+  "חישוב מטען חלקי מתוך מומנט דיפול: HCl/1": {
+   "expression": "d = 127.4 pm = 1.274×10⁻¹⁰ m",
+   "contextDigest": "3ea48dbf298191dbd6b2120eba72b909f3993500f388ee98ac6e3bb23e80f71a",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "d = 127.4 pm = 1.274×10⁻¹⁰ m",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
+  },
+  "חישוב מטען חלקי מתוך מומנט דיפול: HCl/2": {
+   "expression": "δ = μ ÷ d = 3.44×10⁻³⁰ ÷ 1.274×10⁻¹⁰ = 2.70×10⁻²⁰ C",
+   "contextDigest": "3ea48dbf298191dbd6b2120eba72b909f3993500f388ee98ac6e3bb23e80f71a",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "δ = μ ÷ d = 3.44×10⁻³⁰ ÷ 1.274×10⁻¹⁰ = 2.70×10⁻²⁰ C",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
+  },
+  "חישוב מטען חלקי מתוך מומנט דיפול: HCl/3": {
+   "expression": "δ ÷ e = 2.70×10⁻²⁰ ÷ 1.602×10⁻¹⁹ = 0.17",
+   "contextDigest": "3ea48dbf298191dbd6b2120eba72b909f3993500f388ee98ac6e3bb23e80f71a",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "δ ÷ e = 2.70×10⁻²⁰ ÷ 1.602×10⁻¹⁹ = 0.17",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
+  },
+  "פירוק מומנט הדיפול של מים לשני קשרים/0": {
+   "expression": "μ(מולקולה) = 2 × μ(O−H) × cos(104.5° ÷ 2) = 2 × μ(O−H) × cos 52°",
+   "contextDigest": "13e38c3116fd8ad52d135f54e3542b42445f8dee4c2e84b428ef58d702391134",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "μ(מולקולה) = 2 × μ(O−H) × cos(104.5° ÷ 2) = 2 × μ(O−H) × cos 52°",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
+  },
+  "פירוק מומנט הדיפול של מים לשני קשרים/1": {
+   "expression": "2 × cos 52° = 1.23",
+   "contextDigest": "13e38c3116fd8ad52d135f54e3542b42445f8dee4c2e84b428ef58d702391134",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "2 × cos 52° = 1.23",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
+  },
+  "פירוק מומנט הדיפול של מים לשני קשרים/2": {
+   "expression": "μ(O−H) = 1.85 D ÷ 1.23 = 1.50 D",
+   "contextDigest": "13e38c3116fd8ad52d135f54e3542b42445f8dee4c2e84b428ef58d702391134",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "μ(O−H) = 1.85 D ÷ 1.23 = 1.50 D",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
+  },
+  "פירוק מומנט הדיפול של מים לשני קשרים/3": {
+   "expression": "μ = 1.50 D × 3.34×10⁻³⁰ = 5.02×10⁻³⁰ C·m",
+   "contextDigest": "13e38c3116fd8ad52d135f54e3542b42445f8dee4c2e84b428ef58d702391134",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "μ = 1.50 D × 3.34×10⁻³⁰ = 5.02×10⁻³⁰ C·m",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
+  },
+  "פירוק מומנט הדיפול של מים לשני קשרים/4": {
+   "expression": "δ = 5.02×10⁻³⁰ ÷ 97×10⁻¹² = 5.18×10⁻²⁰ C",
+   "contextDigest": "13e38c3116fd8ad52d135f54e3542b42445f8dee4c2e84b428ef58d702391134",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "δ = 5.02×10⁻³⁰ ÷ 97×10⁻¹² = 5.18×10⁻²⁰ C",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
+  },
+  "פירוק מומנט הדיפול של מים לשני קשרים/5": {
+   "expression": "δ ÷ e = 5.18×10⁻²⁰ ÷ 1.602×10⁻¹⁹ = 0.32",
+   "contextDigest": "13e38c3116fd8ad52d135f54e3542b42445f8dee4c2e84b428ef58d702391134",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "δ ÷ e = 5.18×10⁻²⁰ ÷ 1.602×10⁻¹⁹ = 0.32",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
+  },
+  "דיאגרמת MO של O₂ ופתרון חידת המגנטיות/0": {
+   "expression": "Ve = 2×6 = 12",
+   "contextDigest": "775fbf39b81fac87644843ba3ca96db90593bff0e0850216c7ecff46bdb4411c",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "Ve = 2×6 = 12",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
+  },
+  "דיאגרמת MO של O₂ ופתרון חידת המגנטיות/1": {
+   "expression": "σ2s < σ*2s < σ2p < π2p < π*2p < σ*2p",
+   "contextDigest": "775fbf39b81fac87644843ba3ca96db90593bff0e0850216c7ecff46bdb4411c",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "σ2s < σ*2s < σ2p < π2p < π*2p < σ*2p",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
+  },
+  "דיאגרמת MO של O₂ ופתרון חידת המגנטיות/2": {
+   "expression": "(σ2s)² (σ*2s)² (σ2p)² (π2px)² (π2py)² (π*2px)¹ (π*2py)¹",
+   "contextDigest": "775fbf39b81fac87644843ba3ca96db90593bff0e0850216c7ecff46bdb4411c",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "(σ2s)² (σ*2s)² (σ2p)² (π2px)² (π2py)² (π*2px)¹ (π*2py)¹",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
+  },
+  "דיאגרמת MO של O₂ ופתרון חידת המגנטיות/3": {
+   "expression": "BO = (8 − 4) ÷ 2 = 2",
+   "contextDigest": "775fbf39b81fac87644843ba3ca96db90593bff0e0850216c7ecff46bdb4411c",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "BO = (8 − 4) ÷ 2 = 2",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
   }
  },
  "legacyUnreviewed": {
@@ -7352,7 +7722,9 @@
   "λ@wavelength": "68770648ed769f85b42cced44a156a9ba317f0dfb5e1e18c7e0048065de47746",
   "Π": "01cfef5f431d97d4d66798a2d063d9f2cc967abe49aedd5c4db556b99936f22e",
   "ρ": "31fa7147f347f24eed2a49aed42d88a3007735d97db64a3c7c3edf8551ff0d4d",
-  "ρ#4": "50d05ceb5b232f328177fda6c21a9197a3c0219932c415487fa10817805d50b8"
+  "ρ#4": "50d05ceb5b232f328177fda6c21a9197a3c0219932c415487fa10817805d50b8",
+  "p15:delta": "5cfbce26f491c8fcd6bcb8ab00cabd75a9d91af193e91880c13deb2617c6cc47",
+  "p15:e-charge": "ddea73447b282f4dbb5e3bf4c5e1783678e40448ebdb5f0b727edeb459337892"
  },
  "legacyRekeys": {
   "84101/G13/theory/16": {

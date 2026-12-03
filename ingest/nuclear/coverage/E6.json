@@ -14,9 +14,9 @@
   ],
   "semanticReview": {
     "status": "done",
-    "reviewer": "chat-01M8B9ZAAD3HVWPYYYXSQY9MR5",
+    "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
     "sourceSha256": "1d287b2db61c29ef1aad6e307c57612e1a7eb50fe3c1c61df4c5ed2c0e6377b0",
-    "contentSha256": "a2cb960f400e6fe78f39f9a43c9c4ffe4bf19897aad07ca80d9f7478fe6c1c9e",
+    "contentSha256": "505584a47b8a993d33732e50bdf7deeddd73e26e1cb98fc181cbf53cae431b5f",
     "unitMapSha256": "db1cbb064fef7f453e7576ed4423fce19db6a9566b4907a83302a90d60745408",
     "figuresSha256": "012965fb81436540d45cce932f2b7a1e020cfd1ea35d80c3e5a6179c9d3d7835",
     "adminPagesAttested": [

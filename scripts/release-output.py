@@ -201,9 +201,21 @@ def check_snapshot(files=None):
     require(saved==actual,'snapshot differs from tested production output; refresh in this PR')
     print('Snapshot matches',len(saved),'tested production files and current tracked source')
 
-def refresh_snapshot():
+def refresh_snapshot(files=None):
     # Explicit local preparation. CI never calls this and never silently fixes it.
-    files=production_files();identity=source_identity()
+    # dist/ is untracked and survives checkouts, so a pre-existing dist can belong
+    # to a different source state (or a test-stub build); stamping from it once
+    # recorded bytes the stamped source does not build. Require the worktree to
+    # match the index, then rebuild production output from the staged source.
+    # files= is a test seam (same shape as check_snapshot); real refreshes get
+    # their bytes only from the guarded rebuild below.
+    if files is None:
+        require(subprocess.run(['git','diff','--quiet']).returncode==0,'unstaged changes; stage everything (git add -A) before refresh')
+        require(git('ls-files','--others','--exclude-standard')=='','untracked files; stage or remove them before refresh')
+        env=dict(os.environ);env.pop('BROWSER_TEST_STUB',None)
+        require(subprocess.run(['./node_modules/.bin/vite','build'],env=env).returncode==0,'production build failed; refresh refuses to stamp a non-production or stale dist')
+        files=production_files()
+    identity=source_identity()
     worker=files['sw.js'].decode()
     version=re.search(r'const VERSION="([0-9a-f]+)";',worker)
     require(version is not None,'missing generated worker version')

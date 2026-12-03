@@ -77,7 +77,7 @@ export function revertG11(t){
   const _si=o=>typeof o==='string'?o.replace(/[\u2066\u2069]/g,''):Array.isArray(o)?o.map(_si):(o&&typeof o==='object')?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,_si(v)])):o;
   t.content=_si(t.content);
   const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-  for(const e of m.meta)if(eq(t[e.path],e.new))t[e.path]=structuredClone(e.old);
+  for(const e of m.meta){const sfx=s=>typeof s==='string'?s.split(' תוספת הכנה למבחן:')[0]:s;if(eq(sfx(t[e.path]),sfx(e.new)))t[e.path]=structuredClone(e.old)} // final-prep source suffix is stripped before this revert runs, so compare both sides without it
   const noId=o=>{const {id,...r}=o;return r};
   for(const e of m.theory){const k=t.content.theory.findIndex(b=>eq(noId(b),noId(e.new)));if(k>=0){const hadId='id' in t.content.theory[k];t.content.theory[k]=hadId?structuredClone(e.old):noId(structuredClone(e.old))}}
   for(const e of m.worked)if(eq(t.content.worked[e.index],e.new))t.content.worked[e.index]=structuredClone(e.old);

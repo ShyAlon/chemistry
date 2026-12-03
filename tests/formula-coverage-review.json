@@ -6916,6 +6916,162 @@
    ],
    "allowedSymbols": [],
    "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
+  },
+  "מילוי MO מלא של CO, סדר קשר ומגנטיות/0": {
+   "expression": "Ve = 4 + 6 = 10",
+   "contextDigest": "aa569dcd9d1de5562600e183ddd35b061a896801e1023aeae484526ab3392bff",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "Ve = 4 + 6 = 10",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P16; not yet independently reviewed."
+  },
+  "מילוי MO מלא של CO, סדר קשר ומגנטיות/1": {
+   "expression": "σ2s < σ*2s < σ2p < π2p < π*2p < σ*2p",
+   "contextDigest": "aa569dcd9d1de5562600e183ddd35b061a896801e1023aeae484526ab3392bff",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "σ2s < σ*2s < σ2p < π2p < π*2p < σ*2p",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P16; not yet independently reviewed."
+  },
+  "מילוי MO מלא של CO, סדר קשר ומגנטיות/2": {
+   "expression": "(σ2s)² (σ*2s)² (σ2p)² (π2px)² (π2py)²",
+   "contextDigest": "aa569dcd9d1de5562600e183ddd35b061a896801e1023aeae484526ab3392bff",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "(σ2s)² (σ*2s)² (σ2p)² (π2px)² (π2py)²",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P16; not yet independently reviewed."
+  },
+  "מילוי MO מלא של CO, סדר קשר ומגנטיות/3": {
+   "expression": "BO = (8 − 2) ÷ 2 = 3",
+   "contextDigest": "aa569dcd9d1de5562600e183ddd35b061a896801e1023aeae484526ab3392bff",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "BO = (8 − 2) ÷ 2 = 3",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P16; not yet independently reviewed."
+  },
+  "CO מול CO⁺ ו־CO⁻: מי היציב ביותר?/0": {
+   "expression": "CO⁺: BO = (7 − 2) ÷ 2 = 2.5",
+   "contextDigest": "ebdab8210eeba2a329ae40a8ef0c9ffcc1012656cec309cccac2a03e309f0f7e",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "CO⁺: BO = (7 − 2) ÷ 2 = 2.5",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P16; not yet independently reviewed."
+  },
+  "CO מול CO⁺ ו־CO⁻: מי היציב ביותר?/1": {
+   "expression": "CO⁻: BO = (8 − 3) ÷ 2 = 2.5",
+   "contextDigest": "ebdab8210eeba2a329ae40a8ef0c9ffcc1012656cec309cccac2a03e309f0f7e",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "CO⁻: BO = (8 − 3) ÷ 2 = 2.5",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P16; not yet independently reviewed."
+  },
+  "NO ו־NO⁺: ניבוי ובדיקה ניסיונית/0": {
+   "expression": "Ve = 5 + 6 = 11",
+   "contextDigest": "51e6109f7e4cf882bffe521a67447f05e14c88eb3215843c076808865ef38dd2",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "Ve = 5 + 6 = 11",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P16; not yet independently reviewed."
+  },
+  "NO ו־NO⁺: ניבוי ובדיקה ניסיונית/1": {
+   "expression": "(σ2s)² (σ*2s)² (σ2p)² (π2px)² (π2py)² (π*2p)¹",
+   "contextDigest": "51e6109f7e4cf882bffe521a67447f05e14c88eb3215843c076808865ef38dd2",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "(σ2s)² (σ*2s)² (σ2p)² (π2px)² (π2py)² (π*2p)¹",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P16; not yet independently reviewed."
+  },
+  "NO ו־NO⁺: ניבוי ובדיקה ניסיונית/2": {
+   "expression": "NO: BO = (8 − 3) ÷ 2 = 2.5",
+   "contextDigest": "51e6109f7e4cf882bffe521a67447f05e14c88eb3215843c076808865ef38dd2",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "NO: BO = (8 − 3) ÷ 2 = 2.5",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P16; not yet independently reviewed."
+  },
+  "NO ו־NO⁺: ניבוי ובדיקה ניסיונית/3": {
+   "expression": "NO⁺: BO = (8 − 2) ÷ 2 = 3",
+   "contextDigest": "51e6109f7e4cf882bffe521a67447f05e14c88eb3215843c076808865ef38dd2",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "NO⁺: BO = (8 − 2) ÷ 2 = 3",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P16; not yet independently reviewed."
+  },
+  "קריאת מקדמים: מי תורם יותר לקשר/0": {
+   "expression": "P(F) = (0.94)² = 0.8836 ≈ 88%",
+   "contextDigest": "cd12e04b822b5ca4bbaec0f20b20da752982a7053c81ef3420329abdd1926ce6",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "P(F) = (0.94)² = 0.8836 ≈ 88%",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P16; not yet independently reviewed."
+  },
+  "קריאת מקדמים: מי תורם יותר לקשר/1": {
+   "expression": "P(H) = (0.33)² = 0.1089 ≈ 11%",
+   "contextDigest": "cd12e04b822b5ca4bbaec0f20b20da752982a7053c81ef3420329abdd1926ce6",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "P(H) = (0.33)² = 0.1089 ≈ 11%",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Worked step in words and numbers; no algebraic quantity. Added with P16; not yet independently reviewed."
   }
  },
  "legacyUnreviewed": {

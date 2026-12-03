@@ -70,6 +70,15 @@
     "package.json",
     "package-lock.json"
    ]
+  },
+  "84102/P16": {
+   "roots": [
+    "figures-mo-hetero.jsx"
+   ],
+   "extraFiles": [
+    "package.json",
+    "package-lock.json"
+   ]
   }
  },
  "legacyUnaudited": [

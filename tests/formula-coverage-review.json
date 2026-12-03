@@ -7413,7 +7413,7 @@
    ],
    "note": "PR1 retake prep (vdW-inverse and ppm chain); every expression numerically verified, bindings reviewed."
   },
-  "ממשיים 1: שריפה רב־ניסיונית — C, H, Cl ו-O/0": {
+  "ממשיים 11: שריפה רב־ניסיונית — C, H, Cl ו-O/0": {
    "allowedSymbols": [
     "m",
     "n",
@@ -7439,7 +7439,7 @@
    ],
    "note": "PR2 retake prep (multi-experiment combustion); every expression numerically verified, bindings reviewed."
   },
-  "ממשיים 1: שריפה רב־ניסיונית — C, H, Cl ו-O/1": {
+  "ממשיים 11: שריפה רב־ניסיונית — C, H, Cl ו-O/1": {
    "allowedSymbols": [
     "m",
     "n",
@@ -7465,7 +7465,7 @@
    ],
    "note": "PR2 retake prep (multi-experiment combustion); every expression numerically verified, bindings reviewed."
   },
-  "ממשיים 1: שריפה רב־ניסיונית — C, H, Cl ו-O/2": {
+  "ממשיים 11: שריפה רב־ניסיונית — C, H, Cl ו-O/2": {
    "allowedSymbols": [
     "m",
     "n",
@@ -7486,7 +7486,7 @@
    "literals": [],
    "note": "PR2 retake prep (multi-experiment combustion); every expression numerically verified, bindings reviewed."
   },
-  "ממשיים 1: שריפה רב־ניסיונית — C, H, Cl ו-O/3": {
+  "ממשיים 11: שריפה רב־ניסיונית — C, H, Cl ו-O/3": {
    "allowedSymbols": [
     "m",
     "n",
@@ -7512,7 +7512,7 @@
    ],
    "note": "PR2 retake prep (multi-experiment combustion); every expression numerically verified, bindings reviewed."
   },
-  "ממשיים 1: שריפה רב־ניסיונית — C, H, Cl ו-O/4": {
+  "ממשיים 11: שריפה רב־ניסיונית — C, H, Cl ו-O/4": {
    "allowedSymbols": [
     "m",
     "n",
@@ -7538,7 +7538,7 @@
    ],
    "note": "PR2 retake prep (multi-experiment combustion); every expression numerically verified, bindings reviewed."
   },
-  "ממשיים 1: שריפה רב־ניסיונית — C, H, Cl ו-O/5": {
+  "ממשיים 11: שריפה רב־ניסיונית — C, H, Cl ו-O/5": {
    "allowedSymbols": [
     "m",
     "n",
@@ -7564,7 +7564,7 @@
    ],
    "note": "PR2 retake prep (multi-experiment combustion); every expression numerically verified, bindings reviewed."
   },
-  "ממשיים 1: שריפה רב־ניסיונית — C, H, Cl ו-O/6": {
+  "ממשיים 11: שריפה רב־ניסיונית — C, H, Cl ו-O/6": {
    "allowedSymbols": [
     "m",
     "n",
@@ -7588,7 +7588,7 @@
    ],
    "note": "PR2 retake prep (multi-experiment combustion); every expression numerically verified, bindings reviewed."
   },
-  "ממשיים 1: שריפה רב־ניסיונית — C, H, Cl ו-O/7": {
+  "ממשיים 11: שריפה רב־ניסיונית — C, H, Cl ו-O/7": {
    "allowedSymbols": [
     "m",
     "n",
@@ -7619,7 +7619,7 @@
    ],
    "note": "PR2 retake prep (multi-experiment combustion); every expression numerically verified, bindings reviewed."
   },
-  "ממשיים 1: שריפה רב־ניסיונית — C, H, Cl ו-O/8": {
+  "ממשיים 11: שריפה רב־ניסיונית — C, H, Cl ו-O/8": {
    "allowedSymbols": [
     "m",
     "n",
@@ -7645,7 +7645,7 @@
    ],
    "note": "PR2 retake prep (multi-experiment combustion); every expression numerically verified, bindings reviewed."
   },
-  "ממשיים 2: אותה שרשרת עם ברום — AgBr ודגימות שונות/0": {
+  "ממשיים 12: אותה שרשרת עם ברום — AgBr ודגימות שונות/0": {
    "allowedSymbols": [
     "m",
     "n",
@@ -7671,7 +7671,7 @@
    ],
    "note": "PR2 retake prep (multi-experiment combustion); every expression numerically verified, bindings reviewed."
   },
-  "ממשיים 2: אותה שרשרת עם ברום — AgBr ודגימות שונות/1": {
+  "ממשיים 12: אותה שרשרת עם ברום — AgBr ודגימות שונות/1": {
    "allowedSymbols": [
     "m",
     "n",
@@ -7697,7 +7697,7 @@
    ],
    "note": "PR2 retake prep (multi-experiment combustion); every expression numerically verified, bindings reviewed."
   },
-  "ממשיים 2: אותה שרשרת עם ברום — AgBr ודגימות שונות/2": {
+  "ממשיים 12: אותה שרשרת עם ברום — AgBr ודגימות שונות/2": {
    "allowedSymbols": [
     "m",
     "n",
@@ -7718,7 +7718,7 @@
    "literals": [],
    "note": "PR2 retake prep (multi-experiment combustion); every expression numerically verified, bindings reviewed."
   },
-  "ממשיים 2: אותה שרשרת עם ברום — AgBr ודגימות שונות/3": {
+  "ממשיים 12: אותה שרשרת עם ברום — AgBr ודגימות שונות/3": {
    "allowedSymbols": [
     "m",
     "n",
@@ -7744,7 +7744,7 @@
    ],
    "note": "PR2 retake prep (multi-experiment combustion); every expression numerically verified, bindings reviewed."
   },
-  "ממשיים 2: אותה שרשרת עם ברום — AgBr ודגימות שונות/4": {
+  "ממשיים 12: אותה שרשרת עם ברום — AgBr ודגימות שונות/4": {
    "allowedSymbols": [
     "m",
     "n",
@@ -7770,7 +7770,7 @@
    ],
    "note": "PR2 retake prep (multi-experiment combustion); every expression numerically verified, bindings reviewed."
   },
-  "ממשיים 2: אותה שרשרת עם ברום — AgBr ודגימות שונות/5": {
+  "ממשיים 12: אותה שרשרת עם ברום — AgBr ודגימות שונות/5": {
    "allowedSymbols": [
     "m",
     "n",
@@ -7796,7 +7796,7 @@
    ],
    "note": "PR2 retake prep (multi-experiment combustion); every expression numerically verified, bindings reviewed."
   },
-  "ממשיים 2: אותה שרשרת עם ברום — AgBr ודגימות שונות/6": {
+  "ממשיים 12: אותה שרשרת עם ברום — AgBr ודגימות שונות/6": {
    "allowedSymbols": [
     "m",
     "n",
@@ -7820,7 +7820,7 @@
    ],
    "note": "PR2 retake prep (multi-experiment combustion); every expression numerically verified, bindings reviewed."
   },
-  "ממשיים 2: אותה שרשרת עם ברום — AgBr ודגימות שונות/7": {
+  "ממשיים 12: אותה שרשרת עם ברום — AgBr ודגימות שונות/7": {
    "allowedSymbols": [
     "m",
     "n",

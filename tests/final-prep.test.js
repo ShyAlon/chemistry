@@ -90,10 +90,12 @@ test('final preparation is append-only on exact reviewed main; every other byte 
   for(const k of ['theory','worked','quiz'])assert.deepEqual(topic(id).content[k].filter(x=>x.finalPrep).map(x=>{if(k!=='theory'||id!=='G12')return x;const {id:_ignored,...r}=x;return r}),add[k]);
   const ids=topic(id).content.quiz.map(q=>q.id);assert.equal(new Set(ids).size,ids.length);
   const origIds=topic(id).content.quiz.filter(q=>!q.finalPrep&&!q.batch5).map(q=>q.id);
-  assert.equal(add.quiz[0].id,Math.max(...origIds)+1);
+  // G3's batch5 quiz additions (ids 6-22) already continue its original 1-5; the final-prep batch continues after all existing ids.
+  const priorIds=topic(id).content.quiz.filter(q=>!q.finalPrep).map(q=>q.id);
+  assert.equal(add.quiz[0].id,Math.max(...(id==='G3'?priorIds:origIds))+1);
  }
- assert.equal(Object.values(layer).flatMap(x=>x.worked).length,17);
- assert.equal(Object.values(layer).flatMap(x=>x.quiz).length,22);
+ assert.equal(Object.values(layer).flatMap(x=>x.worked).length,19);
+ assert.equal(Object.values(layer).flatMap(x=>x.quiz).length,25);
  // The original eight exam objects are pinned down to their source serialization.
  // The eight givens were intentionally restructured for phone readability (one item per line, pure-LTR value lines,
  // explicit units; facts and numbers unchanged); the fixture digest was re-pinned, same pattern as the repairs above.
@@ -106,7 +108,7 @@ test('final preparation is append-only on exact reviewed main; every other byte 
 test('all new numeric quiz answers are independently recalculated and accepted with their units',()=>{
  const pressure=R*320/(.75-.04)-3.6/.75**2;
  const radius=Math.sqrt(3)/4*(200/(NA*12))**(1/3)*1e10;
- const expected={G10:[3.6/(R*.04),pressure*.75/(R*320),R*300/.5*(1/.98-.95),1/.96-.04,(()=>{const nr=1*4*6*2.8*1000/(R*299.15);return .0731/(nr+.0731)*1e6})(),R*297.15*1.3243/(8.5-1.3243*.03707)-4.17*1.3243**2/8.5**2],G12:[radius,2000/12],G13:[20*Math.exp(30000/8.314*(1/300-1/330)),.035*1.505*18/(R*300.15)],G15:[1.86*(3*.01+.02)/.1,.4,.05*R*298.15/.105,.7]};
+ const expected={G3:[1.433/143.32*35.45/1.466*100,.512*R*428.15/(.706*.2)],G10:[3.6/(R*.04),pressure*.75/(R*320),R*300/.5*(1/.98-.95),1/.96-.04,(()=>{const nr=1*4*6*2.8*1000/(R*299.15);return .0731/(nr+.0731)*1e6})(),R*297.15*1.3243/(8.5-1.3243*.03707)-4.17*1.3243**2/8.5**2],G12:[radius,2000/12],G13:[20*Math.exp(30000/8.314*(1/300-1/330)),.035*1.505*18/(R*300.15)],G15:[1.86*(3*.01+.02)/.1,.4,.05*R*298.15/.105,.7]};
  for(const [id,values] of Object.entries(expected)){
   const qs=layer[id].quiz.filter(q=>q.type==='numeric');assert.equal(qs.length,values.length);
   qs.forEach((q,i)=>{close(q.fields[0].value,values[i]);assert.ok(numericCorrect([String(values[i])],[q.fields[0].unit],q.fields));});
@@ -181,8 +183,8 @@ test('Boyle curve values and model warnings are explicit',()=>{
 });
 
 
-test('all 41 new solutions use explicit prose/math blocks with no RTL text inside calculations',()=>{
+test('all 43 new solutions use explicit prose/math blocks with no RTL text inside calculations',()=>{
  const solutions=[...Object.values(layer).flatMap(t=>t.worked),...exam.flatMap(p=>p.parts)];
- assert.equal(solutions.length,41);
+ assert.equal(solutions.length,43);
  for(const s of solutions){assert.ok(s.solutionBlocks.length>0);for(const b of s.solutionBlocks){assert.ok(b.math||b.text);if(b.math)assert.ok(!/[\u0590-\u05ff]/u.test(b.math));}}
 });

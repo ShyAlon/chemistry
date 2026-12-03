@@ -7,13 +7,7 @@
   "agent-01M89RY0MXDEQWC4Q42F62CKET"
  ],
  "semanticReview": {
-  "status": "done",
-  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
-  "sourceSha256": "7f050fe663a80d48955188ae7d8755dea944c31dd2b20cdf27b3011f8f88acd6",
-  "contentSha256": "57e2e063bc23f85c723e3e299998bbc4e2888805ae82463f3ebd99050338b1e6",
-  "unitMapSha256": "ee21d72bed046959ddc654a193b03674e526b9ce3f11576c5f1522c3cc505094",
-  "figuresSha256": "8db37d1c1c411145427080a49265a5497cd57730aa8a47ef174bd0af282c5259",
-  "adminPagesAttested": []
+  "status": "pending"
  },
  "source": {
   "sha256": "7f050fe663a80d48955188ae7d8755dea944c31dd2b20cdf27b3011f8f88acd6",
@@ -167,6 +161,22 @@
     "theory:G3-t113"
    ],
    "rationale": "שורות נוסחה שהופרדו מבלוקי תיאוריה קיימים, כדי שהנוסחה תוצג משמאל לימין בנפרד מהטקסט העברי. התוכן המספרי זהה לבלוק שאחריו הן מופיעות."
+  },
+  {
+   "id": "a6",
+   "targets": [
+    "theory:G3-t114",
+    "theory:G3-t115",
+    "theory:G3-t116",
+    "theory:G3-t117",
+    "theory:G3-t118",
+    "quiz:23",
+    "quiz:24",
+    "quiz:25",
+    "worked:18",
+    "worked:19"
+   ],
+   "rationale": "שרשרת שריפה רב־ניסיונית: C ו-H מהשריפה, הלוגן משקיעה בדגימה נפרדת דרך שבר מסה, O בהפרש, M מניסוי גז. ניתוח השריפה הבסיסי בשקפי המקור; השילוב הרב־ניסיוני וההכללה בין דגימות ללא שקף מקור יחיד."
   }
  ],
  "supportingSources": [

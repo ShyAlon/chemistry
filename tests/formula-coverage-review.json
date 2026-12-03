@@ -7412,6 +7412,444 @@
     }
    ],
    "note": "PR1 retake prep (vdW-inverse and ppm chain); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 1: שריפה רב־ניסיונית — C, H, Cl ו-O/0": {
+   "allowedSymbols": [
+    "m",
+    "n",
+    "g3:w",
+    "g3:k",
+    "M@meas",
+    "M@emp",
+    "P",
+    "V#2",
+    "T",
+    "R:latm"
+   ],
+   "bindings": {
+    "n(C)": "n"
+   },
+   "contextDigest": "b51271f0555ba62556f7403dc1e66cbca4887d3dc4a3beaad3173edcaf7c2263",
+   "expression": "n(C) = 3.961/44.01 = 0.0900 mol",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "mol"
+    }
+   ],
+   "note": "PR2 retake prep (multi-experiment combustion); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 1: שריפה רב־ניסיונית — C, H, Cl ו-O/1": {
+   "allowedSymbols": [
+    "m",
+    "n",
+    "g3:w",
+    "g3:k",
+    "M@meas",
+    "M@emp",
+    "P",
+    "V#2",
+    "T",
+    "R:latm"
+   ],
+   "bindings": {
+    "n(H)": "n"
+   },
+   "contextDigest": "b51271f0555ba62556f7403dc1e66cbca4887d3dc4a3beaad3173edcaf7c2263",
+   "expression": "n(H) = 2·0.946/18.015 = 0.1050 mol",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "mol"
+    }
+   ],
+   "note": "PR2 retake prep (multi-experiment combustion); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 1: שריפה רב־ניסיונית — C, H, Cl ו-O/2": {
+   "allowedSymbols": [
+    "m",
+    "n",
+    "g3:w",
+    "g3:k",
+    "M@meas",
+    "M@emp",
+    "P",
+    "V#2",
+    "T",
+    "R:latm"
+   ],
+   "bindings": {
+    "w(Cl)": "g3:w"
+   },
+   "contextDigest": "b51271f0555ba62556f7403dc1e66cbca4887d3dc4a3beaad3173edcaf7c2263",
+   "expression": "w(Cl) = (1.433/143.32)·35.45/1.466 = 0.2418",
+   "literals": [],
+   "note": "PR2 retake prep (multi-experiment combustion); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 1: שריפה רב־ניסיונית — C, H, Cl ו-O/3": {
+   "allowedSymbols": [
+    "m",
+    "n",
+    "g3:w",
+    "g3:k",
+    "M@meas",
+    "M@emp",
+    "P",
+    "V#2",
+    "T",
+    "R:latm"
+   ],
+   "bindings": {
+    "n(Cl)": "n"
+   },
+   "contextDigest": "b51271f0555ba62556f7403dc1e66cbca4887d3dc4a3beaad3173edcaf7c2263",
+   "expression": "n(Cl) = 2.198·0.2418/35.45 = 0.01500 mol",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "mol"
+    }
+   ],
+   "note": "PR2 retake prep (multi-experiment combustion); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 1: שריפה רב־ניסיונית — C, H, Cl ו-O/4": {
+   "allowedSymbols": [
+    "m",
+    "n",
+    "g3:w",
+    "g3:k",
+    "M@meas",
+    "M@emp",
+    "P",
+    "V#2",
+    "T",
+    "R:latm"
+   ],
+   "bindings": {
+    "m(O)": "m"
+   },
+   "contextDigest": "b51271f0555ba62556f7403dc1e66cbca4887d3dc4a3beaad3173edcaf7c2263",
+   "expression": "m(O) = 2.198 − 1.0809 − 0.1058 − 0.5315 = 0.4798 g",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "g"
+    }
+   ],
+   "note": "PR2 retake prep (multi-experiment combustion); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 1: שריפה רב־ניסיונית — C, H, Cl ו-O/5": {
+   "allowedSymbols": [
+    "m",
+    "n",
+    "g3:w",
+    "g3:k",
+    "M@meas",
+    "M@emp",
+    "P",
+    "V#2",
+    "T",
+    "R:latm"
+   ],
+   "bindings": {
+    "n(O)": "n"
+   },
+   "contextDigest": "b51271f0555ba62556f7403dc1e66cbca4887d3dc4a3beaad3173edcaf7c2263",
+   "expression": "n(O) = 0.4798/16.00 = 0.0300 mol",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "mol"
+    }
+   ],
+   "note": "PR2 retake prep (multi-experiment combustion); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 1: שריפה רב־ניסיונית — C, H, Cl ו-O/6": {
+   "allowedSymbols": [
+    "m",
+    "n",
+    "g3:w",
+    "g3:k",
+    "M@meas",
+    "M@emp",
+    "P",
+    "V#2",
+    "T",
+    "R:latm"
+   ],
+   "bindings": {},
+   "contextDigest": "b51271f0555ba62556f7403dc1e66cbca4887d3dc4a3beaad3173edcaf7c2263",
+   "expression": "C:H:Cl:O = 0.0900:0.1050:0.0150:0.0300 = 6:7:1:2",
+   "literals": [
+    {
+     "kind": "label",
+     "text": "C:H:Cl:O"
+    }
+   ],
+   "note": "PR2 retake prep (multi-experiment combustion); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 1: שריפה רב־ניסיונית — C, H, Cl ו-O/7": {
+   "allowedSymbols": [
+    "m",
+    "n",
+    "g3:w",
+    "g3:k",
+    "M@meas",
+    "M@emp",
+    "P",
+    "V#2",
+    "T",
+    "R:latm"
+   ],
+   "bindings": {
+    "M": "M@meas",
+    "m": "m",
+    "R": "R:latm",
+    "T": "T",
+    "P": "P",
+    "V": "V#2"
+   },
+   "contextDigest": "b51271f0555ba62556f7403dc1e66cbca4887d3dc4a3beaad3173edcaf7c2263",
+   "expression": "M = mRT/(PV) = 0.733·0.08206·423.15/(0.694·0.250) = 146.7 g/mol",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "g/mol"
+    }
+   ],
+   "note": "PR2 retake prep (multi-experiment combustion); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 1: שריפה רב־ניסיונית — C, H, Cl ו-O/8": {
+   "allowedSymbols": [
+    "m",
+    "n",
+    "g3:w",
+    "g3:k",
+    "M@meas",
+    "M@emp",
+    "P",
+    "V#2",
+    "T",
+    "R:latm"
+   ],
+   "bindings": {
+    "k": "g3:k"
+   },
+   "contextDigest": "b51271f0555ba62556f7403dc1e66cbca4887d3dc4a3beaad3173edcaf7c2263",
+   "expression": "k = 146.7/146.6 = 1; C6H7ClO2",
+   "literals": [
+    {
+     "kind": "label",
+     "text": "C6H7ClO2"
+    }
+   ],
+   "note": "PR2 retake prep (multi-experiment combustion); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 2: אותה שרשרת עם ברום — AgBr ודגימות שונות/0": {
+   "allowedSymbols": [
+    "m",
+    "n",
+    "g3:w",
+    "g3:k",
+    "M@meas",
+    "M@emp",
+    "P",
+    "V#2",
+    "T",
+    "R:latm"
+   ],
+   "bindings": {
+    "n(C)": "n"
+   },
+   "contextDigest": "efdd9bc175d87272f456d5ae6a7bde818333bad8a8490c62047c45f552d86f22",
+   "expression": "n(C) = 2.112/44.01 = 0.0480 mol",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "mol"
+    }
+   ],
+   "note": "PR2 retake prep (multi-experiment combustion); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 2: אותה שרשרת עם ברום — AgBr ודגימות שונות/1": {
+   "allowedSymbols": [
+    "m",
+    "n",
+    "g3:w",
+    "g3:k",
+    "M@meas",
+    "M@emp",
+    "P",
+    "V#2",
+    "T",
+    "R:latm"
+   ],
+   "bindings": {
+    "n(H)": "n"
+   },
+   "contextDigest": "efdd9bc175d87272f456d5ae6a7bde818333bad8a8490c62047c45f552d86f22",
+   "expression": "n(H) = 2·0.540/18.015 = 0.0600 mol",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "mol"
+    }
+   ],
+   "note": "PR2 retake prep (multi-experiment combustion); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 2: אותה שרשרת עם ברום — AgBr ודגימות שונות/2": {
+   "allowedSymbols": [
+    "m",
+    "n",
+    "g3:w",
+    "g3:k",
+    "M@meas",
+    "M@emp",
+    "P",
+    "V#2",
+    "T",
+    "R:latm"
+   ],
+   "bindings": {
+    "w(Br)": "g3:w"
+   },
+   "contextDigest": "efdd9bc175d87272f456d5ae6a7bde818333bad8a8490c62047c45f552d86f22",
+   "expression": "w(Br) = (1.502/187.77)·79.90/1.192 = 0.5362",
+   "literals": [],
+   "note": "PR2 retake prep (multi-experiment combustion); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 2: אותה שרשרת עם ברום — AgBr ודגימות שונות/3": {
+   "allowedSymbols": [
+    "m",
+    "n",
+    "g3:w",
+    "g3:k",
+    "M@meas",
+    "M@emp",
+    "P",
+    "V#2",
+    "T",
+    "R:latm"
+   ],
+   "bindings": {
+    "n(Br)": "n"
+   },
+   "contextDigest": "efdd9bc175d87272f456d5ae6a7bde818333bad8a8490c62047c45f552d86f22",
+   "expression": "n(Br) = 1.788·0.5362/79.90 = 0.01200 mol",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "mol"
+    }
+   ],
+   "note": "PR2 retake prep (multi-experiment combustion); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 2: אותה שרשרת עם ברום — AgBr ודגימות שונות/4": {
+   "allowedSymbols": [
+    "m",
+    "n",
+    "g3:w",
+    "g3:k",
+    "M@meas",
+    "M@emp",
+    "P",
+    "V#2",
+    "T",
+    "R:latm"
+   ],
+   "bindings": {
+    "m(O)": "m"
+   },
+   "contextDigest": "efdd9bc175d87272f456d5ae6a7bde818333bad8a8490c62047c45f552d86f22",
+   "expression": "m(O) = 1.788 − 0.5765 − 0.0605 − 0.9587 = 0.1923 g",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "g"
+    }
+   ],
+   "note": "PR2 retake prep (multi-experiment combustion); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 2: אותה שרשרת עם ברום — AgBr ודגימות שונות/5": {
+   "allowedSymbols": [
+    "m",
+    "n",
+    "g3:w",
+    "g3:k",
+    "M@meas",
+    "M@emp",
+    "P",
+    "V#2",
+    "T",
+    "R:latm"
+   ],
+   "bindings": {
+    "n(O)": "n"
+   },
+   "contextDigest": "efdd9bc175d87272f456d5ae6a7bde818333bad8a8490c62047c45f552d86f22",
+   "expression": "n(O) = 0.1923/16.00 = 0.0120 mol",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "mol"
+    }
+   ],
+   "note": "PR2 retake prep (multi-experiment combustion); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 2: אותה שרשרת עם ברום — AgBr ודגימות שונות/6": {
+   "allowedSymbols": [
+    "m",
+    "n",
+    "g3:w",
+    "g3:k",
+    "M@meas",
+    "M@emp",
+    "P",
+    "V#2",
+    "T",
+    "R:latm"
+   ],
+   "bindings": {},
+   "contextDigest": "efdd9bc175d87272f456d5ae6a7bde818333bad8a8490c62047c45f552d86f22",
+   "expression": "C:H:Br:O = 0.0480:0.0600:0.0120:0.0120 = 4:5:1:1",
+   "literals": [
+    {
+     "kind": "label",
+     "text": "C:H:Br:O"
+    }
+   ],
+   "note": "PR2 retake prep (multi-experiment combustion); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 2: אותה שרשרת עם ברום — AgBr ודגימות שונות/7": {
+   "allowedSymbols": [
+    "m",
+    "n",
+    "g3:w",
+    "g3:k",
+    "M@meas",
+    "M@emp",
+    "P",
+    "V#2",
+    "T",
+    "R:latm"
+   ],
+   "bindings": {
+    "M": "M@meas",
+    "m": "m",
+    "R": "R:latm",
+    "T": "T",
+    "P": "P",
+    "V": "V#2"
+   },
+   "contextDigest": "efdd9bc175d87272f456d5ae6a7bde818333bad8a8490c62047c45f552d86f22",
+   "expression": "M = mRT/(PV) = 0.596·0.08206·413.15/(0.904·0.150) = 149.0 g/mol",
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "g/mol"
+    }
+   ],
+   "note": "PR2 retake prep (multi-experiment combustion); every expression numerically verified, bindings reviewed."
   }
  },
  "legacyUnreviewed": {

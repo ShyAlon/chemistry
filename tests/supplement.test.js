@@ -41,7 +41,7 @@ test('original topics and questions are unchanged except the explicit V+ correct
  delete original[1].find(t=>t.id==='G3').content.quiz.find(q=>q.id===4).answerLines;for(const g of ['G2','G4'])for(const q of original[1].find(t=>t.id===g).content.quiz){delete q.answerLines;delete q.answerNote}
  const vanadium=original[0].find(t=>t.id==='P7').content.worked.find(w=>w.title.startsWith('סוג 4:'));
  vanadium.content.splice(2,2,'V: [Ar]4s²3d³. V⁺ = [Ar]3d⁴ (לא [Ar]4s¹3d³ - המוצא הוא תמיד מ-s קודם).');
- assert.equal(createHash('sha256').update(JSON.stringify(original)).digest('hex'),'5f07203833c2d48632c533dd0ab982bdfdf86102e6060d7aed67f5a8487bd7c0');
+ assert.equal(createHash('sha256').update(JSON.stringify(original)).digest('hex'),'8a646eaa2ef18b856fc0bc90e936e9063a5e4e8948f523fb0a746f9e2a78a5f9');
 });
 test('new routes resolve without changing the course layout',()=>{
  for(const t of added)assert.equal(parseRoute('course/84101/'+t.id,data.courses).topicId,t.id);

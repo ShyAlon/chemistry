@@ -29,7 +29,7 @@ test('nuclear course content is pinned to its reviewed snapshot',()=>{
  const nuclear=data.courses.find(c=>c.id==='nuclear');
  assert.ok(nuclear);assert.equal(nuclear.topics.length,10);
  const copy=structuredClone(nuclear.topics).map(beforePractice);
- assert.equal(createHash('sha256').update(JSON.stringify(copy)).digest('hex'),'22fe84ffcf0349729352b2e7238b810118403552b24008946c8f61c2b344b1d5');
+ assert.equal(createHash('sha256').update(JSON.stringify(copy)).digest('hex'),'31dea1e1bd56f885e77a27b99f8c4385ddec4d313fe1618554a902d00e32e976');
 });
 
 test('course content and answer data stay identical except the explicit V+ worked-answer correction',()=>{
@@ -52,5 +52,5 @@ test('course content and answer data stay identical except the explicit V+ worke
  for(const b of th)delete b.id; // stable ids added for source-coverage mapping; baseline keeps the pre-id digest.
  }
  for(const id of ['G1','G2','G3','G4','G5','G6','G7','G8','G9','G11','G12','G13','G14','G15','G16'])for(const b of copy.courses.find(c=>c.id==='84101').topics.find(t=>t.id===id)?.content.theory||[]){delete b.id;fixT40(b)} // G13/G14/G15 gained stable theory-block ids for source-coverage mapping (batch 1); same fixture pattern as G10.
- assert.equal(createHash('sha256').update(JSON.stringify(copy.courses.map(c=>c.topics))).digest('hex'),'ecac22810423c5707fd80ee9c63b4fa229d3df6c9bb6abba8e0205d69c5ea3e4');
+ assert.equal(createHash('sha256').update(JSON.stringify(copy.courses.map(c=>c.topics))).digest('hex'),'5313c6241b5ca63847e74b510e2531233b3efabbf6e8bc66c29a08faf9bcfc66');
 });

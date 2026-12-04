@@ -95,3 +95,22 @@ test('corpus: the set of distinct pill tokens equals the reviewed snapshot',()=>
  assert.deepEqual(now.filter(x=>!ref.includes(x)),[],'new pill tokens need review');
  assert.deepEqual(ref.filter(x=>!now.includes(x)),[],'snapshot tokens no longer pill');
 });
+
+test('parenthesised formulas pill whole, with the group multiplier in the molar mass',()=>{
+ assert.deepEqual(found('Ca(OH)₂ ו-Al₂(SO₄)₃ ו-(NH₄)₂SO₄ ו-Fe(CN)₆³⁻ ו-Ag(NH₃)₂⁺'),['Ca(OH)₂','Al₂(SO₄)₃','(NH₄)₂SO₄','Fe(CN)₆³⁻','Ag(NH₃)₂⁺']);
+ assert.deepEqual(found('Mg(OH)₂·2H₂O וגם CO(NH₂)₂'),['Mg(OH)₂·2H₂O','CO(NH₂)₂']);
+ const same=[['Ca(OH)₂','CaO₂H₂'],['Al₂(SO₄)₃','Al₂S₃O₁₂'],['(NH₄)₂SO₄','N₂H₈SO₄'],['Fe(CN)₆³⁻','FeC₆N₆'],['Mg(OH)₂·2H₂O','MgO₂H₂·2H₂O'],['CO(NH₂)₂','CON₂H₄']];
+ for(const [a,b] of same)assert.equal(formulaMolarMass(a),formulaMolarMass(b),a);
+ assert.equal(formulaMolarMass('Ca(OH)₂'),74.09);
+ assert.equal(formulaMolarMass('(OH'),null);assert.equal(formulaMolarMass('OH)'),null);
+});
+test('a group pills inside prose, with the surrounding parentheses kept as text',()=>{
+ assert.deepEqual(found('בנזואט (C₆H₅COONa) ו-(CF₃COOH) וגם (CO)'),['C₆H₅COONa','CF₃COOH','CO']);
+ assert.deepEqual(found('Cl₂(g) ו-NaCl(aq)'),['Cl₂','NaCl']);
+});
+test('quantities and oxidation states in parentheses never pill',()=>{
+ for(const t of ['P(CO₂)','P(N₂)=0.5','FC(N)','FC(Cl)','N(O)','V(SO₂)','ΔH(CO₂)','Fe(III)','Mn(VII)','P(V)','S(IV)','f(x)','T(K)','[Fe(CN)₆]³⁻','[Cu(NH₃)₄]²⁺'])assert.deepEqual(found(t),[],t);
+});
+test('a formula with a variable or non-subscript tail does not pill part of itself',()=>{
+ assert.deepEqual(found('U(SiO₄)₁₋ₓ(OH)₄ₓ').includes('U(SiO₄)₁'),false);
+});

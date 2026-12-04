@@ -60,7 +60,7 @@ try{
   assert.ok(await js(`[...document.querySelectorAll('.geo-table svg')].every(e=>{const r=e.getBoundingClientRect();return r.width>=80&&r.height>=70})`),'drawings stay readable');
   await shot('geometry-'+width);
  }
- for(const width of [320,390,521,560,600]){
+ for(const width of [320,390,521,600,700]){
   await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
   await call('Page.navigate',{url:origin+'/chemistry/index.html#/course/84102/P15'});await wait(1500);
   for(const [f,expect] of [['SO₄²⁻','תהודה'],['SO₂','אוקטט מורחב'],['NO','רדיקל'],['BF₃','חסר אלקטרונים'],['BF₄⁻','יון'],['AlCl₄⁻','יון'],['ICl₄⁻','אוקטט מורחב'],['PCl₅','אוקטט מורחב']]){
@@ -81,7 +81,7 @@ try{
   await call('Page.navigate',{url:origin+'/chemistry/index.html#/course/84101/G1'});await ready('.header-tools');await wait(500);
   const bar=await js(`(()=>({h:document.querySelector('.header').getBoundingClientRect().height,over:document.documentElement.scrollWidth>innerWidth,shown:[...document.querySelectorAll('.header-tools button')].filter(e=>getComputedStyle(e).display!=='none'&&!e.closest('.hd-more-panel')).map(e=>e.textContent.trim())}))()`);
   if(width<=520)assert.equal(bar.h,104,'phone bar at '+width);assert.ok(!bar.over,'no horizontal overflow at '+width);
-  assert.deepEqual(bar.shown.map(t=>t.replace(/\s*▾/,'')),['יום לימוד','עוד'],'two buttons on the phone bar at '+width);
+  assert.deepEqual(bar.shown.map(t=>t.replace(/\s*▾/,'')),['יום לימוד','כלים','עוד'],'three buttons on the phone bar at '+width);
   await js(`document.querySelector('.hd-more-btn').click()`);await wait(200);
   const menu=await js(`(()=>({exp:document.querySelector('.hd-more-btn').getAttribute('aria-expanded'),items:[...document.querySelectorAll('.hd-more-item')].map(e=>[e.textContent,Math.round(e.getBoundingClientRect().height)])}))()`);
   assert.equal(menu.exp,'true');assert.deepEqual(menu.items.map(i=>i[0]),['כל הקורסים','מקראות','על המעבדה']);assert.ok(menu.items.every(i=>i[1]>=44),'44px menu items at '+width);
@@ -107,9 +107,33 @@ try{
  assert.equal(await js(`document.activeElement.classList.contains('hd-more-btn')`),true,'focus returns to the more button');
  const about=await js(`(()=>{const r=document.querySelector('.about')?.getBoundingClientRect();return r?{top:r.top,h:r.height}:null})()`);
  assert.ok(about&&about.top>=0&&about.top<400,'About section scrolled into view: '+JSON.stringify(about));
+
+ // Tools: landing with filter, VSEPR tool with prefill from the geometry table, back arrow.
+ for(const width of [320,390,1280]){
+  await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
+  await call('Page.navigate',{url:origin+'/chemistry/index.html#/references/geometry'});await ready('.geo-table');await wait(400);
+  const links=await js(`[...document.querySelectorAll('.geo-open')].map(a=>a.getAttribute('href'))`);
+  assert.equal(links.length,15,'one open-in-tool link per geometry cell');assert.ok(links.includes('#/tools/vsepr/3-1')&&links.includes('#/tools/vsepr/4-2'));
+  await js(`document.querySelector('.geo-open[href="#/tools/vsepr/3-1"]').click()`);await ready('.tool-result');await wait(300);
+  let t=await js(`(()=>({h:document.querySelector('.tool-result h2').textContent,x:document.querySelector('.tool-stepper .val').textContent,over:document.documentElement.scrollWidth>innerWidth,small:[...document.querySelectorAll('.tools-page *')].filter(e=>e.children.length===0&&e.textContent.trim()&&parseFloat(getComputedStyle(e).fontSize)<18&&!e.closest('svg')).map(e=>e.textContent.slice(0,20)),tap:[...document.querySelectorAll('.tools-page button,.tools-page a')].filter(e=>e.getBoundingClientRect().height<44).map(e=>e.textContent)}))()`);
+  assert.equal(t.h,'פירמידה משולשת','NH3-type prefill shows the pyramid');assert.equal(t.x,'3');assert.ok(!t.over,'no overflow at '+width);assert.deepEqual(t.small,[],'tools text is 18px or larger');assert.deepEqual(t.tap,[],'tools targets are 44px or taller');
+  await js(`[...document.querySelectorAll('.tool-chip')].find(b=>b.textContent==='CH₄').click()`);await wait(200);
+  assert.equal(await js(`document.querySelector('.tool-result h2').textContent`),'טטראדרית');
+  await js(`[...document.querySelectorAll('.tool-bar .tool-btn')].find(b=>b.textContent.includes('איפוס')).click()`);await wait(150);
+  assert.equal(await js(`document.querySelector('.tool-result dd').textContent`),'AX₄ · CH₄');
+  await js(`[...document.querySelectorAll('.tool-bar .tool-btn')].find(b=>b.textContent.includes('חזרה')).click()`);await wait(500);
+  assert.ok((await js('location.hash')).includes('references/geometry'),'back returns to the geometry table');
+  await call('Page.navigate',{url:origin+'/chemistry/index.html#/tools'});await ready('.tools-filter');await wait(300);
+  assert.equal(await js(`document.querySelectorAll('.tool-card').length`),1);
+  await js(`(()=>{const i=document.querySelector('.tools-filter');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,'zzz');i.dispatchEvent(new Event('input',{bubbles:true}))})()`);await wait(200);
+  assert.equal(await js(`document.querySelectorAll('.tool-card').length`),0,'filter hides non-matching tools');
+  await js(`(()=>{const i=document.querySelector('.tools-filter');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,'צורה');i.dispatchEvent(new Event('input',{bubbles:true}))})()`);await wait(200);
+  assert.equal(await js(`document.querySelectorAll('.tool-card').length`),1,'filter finds the VSEPR tool');
+  assert.ok(!(await js(`document.documentElement.scrollWidth>innerWidth`)),'landing has no overflow at '+width);
+ }
  await call('Emulation.setDeviceMetricsOverride',{width:1280,height:700,deviceScaleFactor:1,mobile:false});
  await call('Page.navigate',{url:origin+'/chemistry/index.html#/course/84101/G1'});await ready('.header-tools');await wait(500);
  const wide=await js(`[...document.querySelectorAll('.header-tools button')].filter(e=>getComputedStyle(e).display!=='none'&&!e.closest('.hd-more')).map(e=>e.textContent.trim())`);
- assert.deepEqual(wide,['כל הקורסים','יום לימוד','מקראות','על המעבדה'],'wide screens keep every button on the bar');
- console.log('REFERENCES PASSED: no read-aloud trial entry, old route falls back to the landing, grouped landing, phone top bar with the עוד menu, Lewis section in the formula cards, geometry table with 15 drawings at 320/390/1280 without page overflow.');
+ assert.deepEqual(wide,['כל הקורסים','יום לימוד','כלים','מקראות','על המעבדה'],'wide screens keep every button on the bar');
+ console.log('REFERENCES PASSED: no read-aloud trial entry, old route falls back to the landing, grouped landing, Tools landing with filter and VSEPR tool (prefill, chips, back, 18px text, no overflow at 320/390/1280), phone top bar with the עוד menu, Lewis section in the formula cards, geometry table with 15 drawings at 320/390/1280 without page overflow.');
 }finally{ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}

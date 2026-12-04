@@ -1,0 +1,10 @@
+.geo-scroll{direction:rtl}
+.geo-table{border-collapse:collapse;min-width:640px;width:100%;font-size:16px}
+.geo-table th,.geo-table td{border:1px solid var(--line,#243044);padding:6px;text-align:center;vertical-align:middle}
+.geo-table thead th{font-size:15px;color:var(--muted,#a4b0c4);font-weight:500}
+.geo-table tbody th{font-weight:600;min-width:84px}
+.geo-mini{width:96px;height:88px;display:block;margin:0 auto}
+.geo-name{font-weight:600;margin-top:2px}
+.geo-type{color:var(--muted,#a4b0c4);font-size:14px}
+.geo-empty{background:rgba(255,255,255,.05)}
+.ref-group{margin-block:22px}.ref-group-title{font-size:20px;margin:0 0 10px}

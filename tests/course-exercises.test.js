@@ -1,0 +1,39 @@
+import catalogue from '#catalogue';
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {build,SHEETS,REASONS,refLabel} from '../scripts/build-course-exercises.mjs';
+const data=JSON.parse(fs.readFileSync(new URL('../src/course-exercises-84101.json',import.meta.url),'utf8'));
+const course=catalogue.courses.find(c=>c.id==='84101');
+const topic=id=>course.topics.find(t=>t.id===id);
+
+test('the exercise index is generated from the coverage maps and is up to date',()=>{
+ assert.deepEqual(data,JSON.parse(JSON.stringify(build())));
+ assert.equal(data.sheets.length,SHEETS.length);
+});
+test('every link resolves to a real theory block, worked example or quiz question',()=>{
+ let n=0;
+ const check=l=>{const t=topic(l.topic);assert.ok(t,'topic '+l.topic);const c=t.content||t;n++;
+  if(l.kind==='worked')assert.ok(/^\d+$/.test(l.id)&&Number(l.id)>=1&&Number(l.id)<=(c.worked||t.worked).length,'worked '+l.topic+'/'+l.id);
+  else if(l.kind==='quiz')assert.ok((c.quiz||t.quiz).some(q=>String(q.id)===l.id),'quiz '+l.topic+'/'+l.id);
+  else assert.ok((c.theory||t.theory).some(b=>b.id===l.id),'theory '+l.topic+'/'+l.id)};
+ for(const s of data.sheets){for(const r of s.rows)r.links.forEach(check);for(const l of s.lessons||[]){assert.ok(topic(l.topic));l.links.forEach(check)}}
+ assert.ok(n>300,'links checked: '+n);
+});
+test('every question has a covering item or a stated reason',()=>{
+ for(const s of data.sheets)for(const r of s.rows){
+  if(r.use==='not-covered'){assert.ok(r.reason&&r.reason.length>20,s.id+r.ref);assert.equal(r.links.length,0)}
+  else{assert.ok(r.links.length>0,s.id+' '+r.ref+' has no link');assert.ok(!r.reason)}
+ }
+ assert.deepEqual(Object.keys(REASONS).length,data.sheets.flatMap(s=>s.rows).filter(r=>r.use==='not-covered').length);
+});
+test('display text carries no topic codes, page or slide locators',()=>{
+ const text=[];for(const s of data.sheets){text.push(s.title);for(const r of s.rows){text.push(r.label);if(r.reason)text.push(r.reason)}}
+ for(const t of text){assert.doesNotMatch(t,/\b(?:G|P|E|SS)\d{1,2}\b/,t);assert.doesNotMatch(t,/שקף|עמוד|\bp\d/,t)}
+ assert.equal(refLabel('Q3ג'),'שאלה 3 סעיף ג');assert.equal(refLabel('Q1יא-יב'),'שאלה 1 סעיפים יא-יב');assert.equal(refLabel('p5-14'),null);
+});
+test('known homework 3 mapping: questions 1-5 and 7 in the solutions lesson, 6, 8 and 9 in the reactions lesson',()=>{
+ const hw=data.sheets.find(s=>s.id==='hw3');assert.equal(hw.rows.length,9);
+ const topics=q=>[...new Set(hw.rows.find(r=>r.ref===q).links.map(l=>l.topic))];
+ for(const q of ['Q1','Q2','Q3','Q4','Q5','Q7'])assert.ok(topics(q).includes('G6'),q);
+ for(const q of ['Q6','Q8','Q9'])assert.ok(topics(q).includes('G7'),q);
+});

@@ -1,0 +1,56 @@
+import {launchChrome} from './launch-chrome.mjs';
+import {createServer} from 'node:http';
+import {readFile,mkdtemp,rm,writeFile,mkdir} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+const root=path.resolve(process.env.DIST_DIR||'dist'),out=process.env.EXERCISE_SCREENSHOTS;
+if(out)await mkdir(out,{recursive:true});
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/manifest+json'};
+const server=createServer(async(req,res)=>{try{const file=decodeURIComponent(req.url.split('?')[0]).replace(/^\/chemistry\//,'')||'index.html';const body=await readFile(path.join(root,file));res.setHeader('Cache-Control','no-store');res.setHeader('Content-Type',types[path.extname(file)]||'application/octet-stream');res.end(body)}catch{res.statusCode=404;res.end('Not found')}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin=`http://127.0.0.1:${server.address().port}`;
+const profile=await mkdtemp(path.join(tmpdir(),'chem-cx-'));
+const {chrome,endpoint}=await launchChrome(profile);
+let ws,id=0;const pending=new Map();
+try{
+ const tabs=await(await fetch(`http://127.0.0.1:${new URL(endpoint).port}/json/list`)).json();
+ ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);await new Promise(r=>ws.addEventListener('open',r,{once:true}));
+ ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id){const [resolve,reject]=pending.get(m.id)||[];pending.delete(m.id);m.error?reject?.(Error(JSON.stringify(m.error))):resolve?.(m.result)}});
+ const call=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,[resolve,reject]);ws.send(JSON.stringify({id:n,method,params}))});
+ const js=async expression=>{if(!expression.includes(';'))expression='return ('+expression+')';const r=await call('Runtime.evaluate',{expression:'(async()=>{'+expression+'})()',returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value};
+ const wait=async condition=>{for(let i=0;i<200;i++){if(await js(condition))return;await new Promise(r=>setTimeout(r,50))}throw Error('Not ready: '+condition+' '+await js('location.href+" "+document.body.innerText.slice(0,300)'))};
+ const navigate=async hash=>{await call('Page.navigate',{url:origin+'/chemistry/'+hash});await wait(`document.readyState==='complete'&&!!document.querySelector('.header')`)};
+ const shot=async name=>{if(out)await writeFile(path.join(out,name+'.png'),Buffer.from((await call('Page.captureScreenshot',{format:'png'})).data,'base64'))};
+ await call('Runtime.enable');await call('Page.enable');
+ const errors=[];ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.method==='Runtime.exceptionThrown')errors.push(m.params)});
+ const noOverflow=async()=>{const g=await js(`({w:innerWidth,s:document.documentElement.scrollWidth})`);assert.ok(g.s<=g.w+1,JSON.stringify(g))};
+ for(const width of [320,390,1280]){
+  await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
+  // Course home links to the index.
+  await navigate('#course/84101');await wait(`!!document.querySelector('a[href="#course/84101/exercises"]')`);
+  await navigate('#course/84101/exercises');await wait(`document.querySelectorAll('.cx-sheet').length===15`);await noOverflow();await shot('index-'+width);
+  // Open homework 3: nine questions, each with at least one link.
+  await js(`document.querySelector('#cx-hw3').open=true;true`);
+  assert.equal(await js(`document.querySelectorAll('#cx-hw3 .cx-row').length`),9);
+  assert.ok(await js(`[...document.querySelectorAll('#cx-hw3 .cx-row')].every(r=>r.querySelector('a'))`));
+  await js(`document.querySelector('#cx-hw3').scrollIntoView();true`);await noOverflow();await shot('hw3-'+width);
+  // Not-covered questions state their reason.
+  await js(`document.querySelector('#cx-hw6').open=true;true`);
+  assert.equal(await js(`document.querySelectorAll('#cx-hw6 .cx-row-not-covered .cx-reason').length`),3);
+  // A worked-example link opens that example.
+  const href=await js(`document.querySelector('#cx-hw3 a[href*="/worked/"]').getAttribute('href')`);
+  await navigate(href);await wait(`!!document.querySelector('.worked')`);
+  const n=href.split('/').pop();
+  assert.equal(await js(`document.querySelectorAll('.worked')[${Number(n)-1}].id`),'worked-'+n);
+  assert.ok(await js(`document.querySelectorAll('.tabs button')[1].getAttribute('aria-current')==='step'||document.querySelector('.tabs .active, .tabs [aria-current]')!==null`));
+  await noOverflow();await shot('worked-'+width);
+  // A quiz link opens that question.
+  await navigate('#course/84101/exercises');await wait(`document.querySelectorAll('.cx-sheet').length===15`);
+  await js(`document.querySelector('#cx-hw3').open=true;true`);
+  const qhref=await js(`[...document.querySelectorAll('#cx-hw3 a[href*="/quiz/"]')].pop().getAttribute('href')`);
+  await navigate(qhref);await wait(`document.body.innerText.includes('בוחן עצמי')`);
+  assert.equal(await js(`[...document.querySelectorAll('.question-steps button')].findIndex(b=>b.getAttribute('aria-current')==='step')`),Number(qhref.split('/').pop())-1,'the quiz opens on the linked question');await noOverflow();await shot('quiz-'+width);
+ }
+ assert.deepEqual(errors,[],'No runtime exceptions on the exercises journey');
+ console.log('EXERCISES PASSED: course-home link, 15 sheets, homework 3 rows and links, stated reasons for uncovered questions, worked and quiz deep links, 320/390/1280 without overflow');
+}finally{ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}

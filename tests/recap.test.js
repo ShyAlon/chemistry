@@ -19,7 +19,7 @@ test('recap edition integrates all ten topics plus affinity and mixed review, wi
  assert.equal(course.topics.length,16);assert.equal(course.topics.flatMap(t=>t.content.quiz).length,158);
  assert.equal(course.topics.flatMap(t=>t.content.worked.filter(w=>w.recap)).length,23);
  for(const t of course.topics.slice(0,10)){
-  assert.ok(t.source.includes('Recap lesson 1'));assert.ok(t.source.includes('שיעור הכנה לבוחן'));
+  assert.ok(/חומרי החזרה/.test(t.source));
   assert.ok(t.recapSources.recapSlides&&t.recapSources.examPrepSlides);
   assert.ok(t.content.theory.some(b=>b.recap));assert.ok(t.content.worked.some(w=>w.recap));
  }

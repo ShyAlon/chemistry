@@ -83,6 +83,20 @@ const block=`
       allow get,list,delete: if owned(uid);
       allow create,update: if owned(uid) && validStudyDay(id,request.resource.data);
     }
+    // Calibration log: one small document per item, owner only. Latest outcome wins: an update may not carry an older t.
+    function calStr(v,n) { return v is string && v.size()<=n; }
+    function validCalibration(id,d) {
+      return d.schema==1 && id.size()<=120 && d.keys().hasOnly(['schema','k','c','ok','t','q','a','x','g','updatedAt'])
+        && calStr(d.k,120) && d.k.size()>=1 && (d.c==0||d.c==1) && (d.ok==0||d.ok==1)
+        && d.t is int && d.t>0 && d.t<=request.time.toMillis()+86400000
+        && calStr(d.q,300) && calStr(d.a,160) && calStr(d.x,500) && calStr(d.g,40)
+        && d.updatedAt==request.time;
+    }
+    match /users/{uid}/calibration/{id} {
+      allow get,list,delete: if owned(uid);
+      allow create: if owned(uid) && validCalibration(id,request.resource.data);
+      allow update: if owned(uid) && validCalibration(id,request.resource.data) && request.resource.data.t>=resource.data.t;
+    }
     // Privacy/account closure only, never used for ordinary progress reset.
     match /users/{uid}/studyAccess/{id} { allow read,write: if false; }
 `;

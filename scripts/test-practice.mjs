@@ -97,6 +97,12 @@ try{
   await reloadDocument(call,js);await ready('.practice-session-grid');assert.equal(await js(`document.querySelectorAll('.practice-saved').length`),8);
   assert.equal(await js(`document.querySelector('.cal-list summary').textContent.includes('(1)')`),true,'Confident-but-wrong list survives a reload');
   const log=JSON.parse(await js(`localStorage.getItem('chem.calibration.v1.stub-learner')`));assert.equal(log.e.length,2);assert.deepEqual(log.e.map(e=>[e.c,e.ok]),[[1,0],[0,1]]);
+  // Sync: both outcomes reach the account store, and a device with an empty local log gets them back.
+  for(let n=0;n<50&&(await js(`JSON.parse(sessionStorage.getItem('stub-progress-cloud')||'[]').filter(([p])=>p.includes('/calibration/')).length`))<2;n++)await new Promise(r=>setTimeout(r,100));
+  assert.equal(await js(`JSON.parse(sessionStorage.getItem('stub-progress-cloud')||'[]').filter(([p])=>p.includes('/calibration/')).length`),2,'calibration outcomes stored per item in the account');
+  await js(`localStorage.removeItem('chem.calibration.v1.stub-learner');localStorage.removeItem('chem.calibration.v1.stub-learner.synced')`);await reloadDocument(call,js);await ready('.practice-session-grid');
+  for(let n=0;n<50&&!(await js(`!!document.querySelector('.cal-list summary')&&document.querySelector('.cal-list summary').textContent.includes('(1)')`));n++)await new Promise(r=>setTimeout(r,100));
+  assert.equal(await js(`document.querySelector('.cal-list summary').textContent.includes('(1)')`),true,'second device restores the list from the account');
   assert.equal(await js(`document.querySelector('.cal-list').open`),false);await js(`document.querySelector('.cal-list summary').click()`);assert.ok(await js(`document.querySelector('.cal-list li').textContent.includes('התשובה הנכונה')`));
   assert.ok(await js('document.documentElement.scrollWidth<=innerWidth+1'));await shot('practice-calibration-list-390');
   await shot('practice-saved-sessions-390');

@@ -1,6 +1,6 @@
 // Calibration log: the user marks sure / unsure before an answer is revealed, and the log keeps the latest outcome
-// per item so confident-but-wrong answers can be listed. Pure functions plus a guarded localStorage wrapper. This
-// data never leaves the device.
+// per item so confident-but-wrong answers can be listed. Pure functions plus a guarded localStorage wrapper. The
+// local copy is the offline cache; sync.js keeps it in step with the signed-in account.
 export const KEY='chem.calibration.v1';
 export const logKey=uid=>KEY+'.'+String(uid||'anon').slice(0,80);
 export const RETENTION_DAYS=90;

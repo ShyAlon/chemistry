@@ -61,7 +61,8 @@ test('the list shows question, right answer and explanation for confident-but-wr
  const m=html(React.createElement(ConfidentWrongList,{entries:e}));
  assert.match(m,/\(1\)/);assert.match(m,/שאלה ראשונה/);assert.match(m,/התשובה הנכונה/);assert.match(m,/כך פותרים/);
  assert.doesNotMatch(m,/שאלה שנייה/);assert.doesNotMatch(m,/שאלה שלישית/);
- assert.match(m,/רק במכשיר הזה/);
+ assert.match(m,/שמורה במכשיר הזה ותסונכרן/);
+ for(const [st,re] of [['synced',/מסונכרנת עם החשבון/],['syncing',/מסתנכרנת/],['attention',/הסנכרון עם החשבון נכשל/]])assert.match(html(React.createElement(ConfidentWrongList,{entries:e,status:st})),re,st);
  assert.equal(html(React.createElement(ConfidentWrongList,{entries:[]})),'');
  const none=html(React.createElement(ConfidentWrongList,{entries:recordOutcomes([],[item('c',true,true)],NOW)}));
  assert.match(none,/אין כרגע שאלות/);

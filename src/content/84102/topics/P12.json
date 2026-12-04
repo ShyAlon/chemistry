@@ -2,7 +2,7 @@
  "id": "P12",
  "name": "חזרה משולבת לבוחן: מהנתון לפתרון",
  "title": "חזרה משולבת לבוחן: מהנתון לפתרון",
- "source": "תרגילים מעובדים מ-Recap lesson 1 (51 שקופיות), בדיקות הבנה בשקופיות 14,19,33,43 ודוגמת PES בשקופית 47; ומ-שיעור הכנה לבוחן (35 שקופיות), שקופיות 8,10–13,23,27–28,30–33. ניסוח ופתרונות נגזרו עצמאית; לא בחינה או מפתח רשמי.",
+ "source": "תרגילים מעובדים מ-Recap lesson 1, בדיקות הבנה ודוגמת PES; ומ-שיעור הכנה לבוחן. ניסוח ופתרונות נגזרו עצמאית; לא בחינה או מפתח רשמי.",
  "spectrum": {
   "symbol": "Li",
   "name": "ליתיום",
@@ -380,7 +380,7 @@
  },
  "provenance": {
   "answerAuthority": "independently-computed-not-official",
-  "sourceReferences": "Recap lesson 1 (51 שקופיות); שיעור הכנה לבוחן (35 שקופיות). Supplied privately; source PDFs and slide artwork are not redistributed.",
+  "sourceReferences": "Recap lesson 1; שיעור הכנה לבוחן. Supplied privately; source PDFs and slide artwork are not redistributed.",
   "verificationSources": [
    "https://openstax.org/books/chemistry-2e/pages/6-summary",
    "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations",

@@ -2,7 +2,7 @@
  "id": "P11",
  "name": "זיקה אלקטרונית ואלקטרושליליות",
  "title": "זיקה אלקטרונית ואלקטרושליליות",
- "source": "נגזר מ-Recap lesson 1 (51 שקופיות), שקופיות 48–51. הגדרות וסימנים נבדקו מול OpenStax 6.5 ו-7.2. הפתרונות נגזרו עצמאית ואינם מפתח רשמי.",
+ "source": "נגזר מ-Recap lesson 1. הגדרות וסימנים נבדקו מול OpenStax 6.5 ו-7.2. הפתרונות נגזרו עצמאית ואינם מפתח רשמי.",
  "spectrum": {
   "symbol": "He",
   "name": "הליום",
@@ -40,7 +40,7 @@
    },
    {
     "style": "Normal",
-    "text": "תהליך הייחוס הוא X(g)+e⁻→X⁻(g). אם הוא פולט אנרגיה, שינוי האנרגיה ΔE של המערכת שלילי. בשקופיות החזרה מוגדר EA=−ΔE ולכן זיקה חיובית מבטאת אנרגיה שמשתחררת.",
+    "text": "תהליך הייחוס הוא X(g)+e⁻→X⁻(g). אם הוא פולט אנרגיה, שינוי האנרגיה ΔE של המערכת שלילי. בחומרי החזרה מוגדר EA=−ΔE ולכן זיקה חיובית מבטאת אנרגיה שמשתחררת.",
     "enrich": true,
     "recap": true
    },
@@ -89,7 +89,7 @@
    },
    {
     "style": "Normal",
-    "text": "בשקופיות מופיע קשר בסגנון Mulliken: χ∝(IE+EA)/2. כשמחשבים ממוצע אנרגיות כזה משתמשים ב-EA כחיובית עבור שחרור אנרגיה ובאותן יחידות לשני האיברים. התוצאה האנרגטית אינה מספר Pauling ישירות.",
+    "text": "בחומרי הקורס מופיע קשר בסגנון Mulliken: χ∝(IE+EA)/2. כשמחשבים ממוצע אנרגיות כזה משתמשים ב-EA כחיובית עבור שחרור אנרגיה ובאותן יחידות לשני האיברים. התוצאה האנרגטית אינה מספר Pauling ישירות.",
     "enrich": true,
     "recap": true
    },
@@ -234,7 +234,7 @@
  },
  "provenance": {
   "answerAuthority": "independently-computed-not-official",
-  "sourceReferences": "Recap lesson 1 (51 שקופיות); שיעור הכנה לבוחן (35 שקופיות). Supplied privately; source PDFs and slide artwork are not redistributed.",
+  "sourceReferences": "Recap lesson 1; שיעור הכנה לבוחן. Supplied privately; source PDFs and slide artwork are not redistributed.",
   "verificationSources": [
    "https://openstax.org/books/chemistry-2e/pages/6-summary",
    "https://openstax.org/books/chemistry-2e/pages/6-4-electronic-structure-of-atoms-electron-configurations",

@@ -128,3 +128,18 @@ export const STARTER_TASKS=[
  {course:'general',title:'מפגש קבוצה - להכין שאלות',minutes:30,deadline:'2026-12-08'},
  {course:'general',title:'לרשום מטלות חדשות מהשיעור',minutes:15,deadline:'2026-12-06'},
 ];
+
+// Task type, derived from the title so no stored field (and no rules change) is needed.
+export const TASK_TYPES=['תרגילים','הכנה למבחן','חזרה','לימוד','אחר'];
+export function taskType(t){
+ const x=(t&&t.title)||'';
+ if(/תרגול|שאלות|סט /.test(x))return 'תרגילים';
+ if(/מבחן/.test(x))return 'הכנה למבחן';
+ if(/חזרה|חזרת/.test(x))return 'חזרה';
+ if(/קריאה|נושא|לעבור/.test(x))return 'לימוד';
+ return 'אחר';
+}
+export function filterTasks(list,{q='',course='',type=''}={}){
+ const n=q.trim().toLowerCase();
+ return list.filter(t=>(!course||t.course===course)&&(!type||taskType(t)===type)&&(!n||t.title.toLowerCase().includes(n)));
+}

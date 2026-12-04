@@ -56,3 +56,18 @@
  .sd-block-main{order:3;flex-basis:100%}
  .sd-block-actions .quiet{padding:6px 0}
 }
+
+/* Confirm button: smaller, with room around it. Task actions as pills. Search and filters. */
+.sd-panel .sd-confirm{display:block;margin:18px auto 6px;padding:8px 22px;min-height:40px;font-size:.95rem;width:auto}
+.sd-task-actions{flex-wrap:wrap;gap:8px;margin-top:6px}
+.sd-task-actions .quiet{border:1px solid var(--line,#26344a);border-radius:999px;padding:6px 14px;min-height:36px;background:#0c1421;font-size:.9rem}
+.sd-task-actions .quiet.danger{border-color:#8a4a4a;color:#f09797}
+.sd-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.sd-filters .sd-search{grid-column:1/-1}
+.sd-filters select,.sd-filters input{min-height:40px;min-width:0;font-size:.9rem;text-overflow:ellipsis}
+.sd-filters select{padding-inline:8px}
+.sd-filters select,.sd-filters input{height:48px}
+@media(max-width:400px){
+ .sd-filters{grid-template-columns:1fr}
+ .sd-panel .sd-confirm{padding:8px 14px;font-size:.9rem;white-space:nowrap}
+}

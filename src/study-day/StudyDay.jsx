@@ -1,7 +1,7 @@
 // Required: the JSX transform in this repo emits bidiElement calls for text, so every JSX file imports it.
 import {bidiElement} from '../bidi-react.js';
 import React,{useEffect,useMemo,useRef,useState} from 'react';
-import {BLOCKS,STUDY_BLOCKS,TARGET_DATE,dayKey,isStudyDay,nextStudyDay,previousStudyDay,pickerPool,assignBlocks,classify,settle,accrue,startBlock,pauseBlock,summarize,daysTo,blockMinutes,atTime} from './model.js';
+import {BLOCKS,STUDY_BLOCKS,TARGET_DATE,dayKey,isStudyDay,nextStudyDay,previousStudyDay,pickerPool,assignBlocks,classify,settle,accrue,startBlock,pauseBlock,summarize,daysTo,blockMinutes,atTime,TASK_TYPES,taskType,filterTasks} from './model.js';
 import {launchTimer as launchBlockTimer,pauseTimer as pauseBlockTimer} from './timer-sync.js';
 import './study-day.css';
 
@@ -53,6 +53,8 @@ export function StudyDay({user,gateway,initialTasks=null,initialDays=null}){
  const toggle=id=>setChecked((checked??poolWithIds.pool.map(t=>t.id)).includes(id)?(checked??poolWithIds.pool.map(t=>t.id)).filter(x=>x!==id):[...(checked??poolWithIds.pool.map(t=>t.id)),id]);
  const confirmPlan=()=>{const sel=taskList.filter(t=>chosen.includes(t.id));saveDay(planKey,{blocks:assignBlocks(sel)});setChecked(null)};
 
+ // Task list filters
+ const [q,setQ]=useState(''),[fCourse,setFCourse]=useState(''),[fType,setFType]=useState('');
  // Task editor
  const emptyForm={course:'84102',title:'',minutes:50,deadline:todayKey};
  const [form,setForm]=useState(emptyForm),[editId,setEditId]=useState(null);
@@ -70,6 +72,7 @@ export function StudyDay({user,gateway,initialTasks=null,initialDays=null}){
  if(error)return <main className="sd"><p className="warning" role="alert">{error}</p></main>;
  if(!tasks||!days)return <main className="sd"><p className="muted">טוען את יום הלימוד…</p></main>;
 
+ const shownTasks=filterTasks(taskList,{q,course:fCourse,type:fType});
  const sum=summarize(dayDoc,STUDY_BLOCKS,planKey,now);
  const focusByCourse={};
  for(const b of STUDY_BLOCKS){const r=dayDoc.blocks[b.id];if(r?.taskId&&tasks[r.taskId])focusByCourse[tasks[r.taskId].course]=(focusByCourse[tasks[r.taskId].course]||0)+liveFocus(r,b)}
@@ -93,7 +96,7 @@ export function StudyDay({user,gateway,initialTasks=null,initialDays=null}){
      <label><input type="checkbox" checked={chosen.includes(t.id)} onChange={()=>toggle(t.id)}/>
       <span className="sd-pick-title">{t.title}</span><span className="muted">{COURSES[t.course]||t.course} · {t.minutes} דק׳ · דדליין {t.deadline}</span></label></li>)}
    </ul>
-   <button className="primary" onClick={confirmPlan} disabled={!chosen.length}>מאשרים ומסדרים את היום</button>
+   <button className="primary sd-confirm" onClick={confirmPlan} disabled={!chosen.length}>מאשרים ומסדרים את היום</button>
   </section>}
 
   {(studyToday||dayDoc.blocks?.B1)&&<section className="sd-day">
@@ -138,10 +141,16 @@ export function StudyDay({user,gateway,initialTasks=null,initialDays=null}){
 
   <section className="sd-panel">
    <h2>רשימת המטלות</h2>
+   <div className="sd-filters">
+    <input type="search" className="sd-search" value={q} onChange={e=>setQ(e.target.value)} placeholder="חיפוש מטלה" aria-label="חיפוש מטלה"/>
+    <select value={fCourse} onChange={e=>setFCourse(e.target.value)} aria-label="סינון לפי קורס"><option value="">כל הקורסים</option>{Object.entries(COURSES).map(([id,n])=><option key={id} value={id}>{n}</option>)}</select>
+    <select value={fType} onChange={e=>setFType(e.target.value)} aria-label="סינון לפי סוג מטלה"><option value="">כל הסוגים</option>{TASK_TYPES.map(x=><option key={x} value={x}>{x}</option>)}</select>
+   </div>
+   {!shownTasks.length&&<p className="muted">אין מטלות שמתאימות לחיפוש.</p>}
    <ul className="sd-tasks">
-    {taskList.sort((a,b)=>a.status.localeCompare(b.status)||a.deadline.localeCompare(b.deadline)).map(t=><li key={t.id} className={t.status==='done'?'done':''}>
+    {shownTasks.sort((a,b)=>a.status.localeCompare(b.status)||a.deadline.localeCompare(b.deadline)).map(t=><li key={t.id} className={t.status==='done'?'done':''}>
      <span className="sd-pick-title">{t.title}</span>
-     <span className="muted">{COURSES[t.course]||t.course} · {t.minutes} דק׳ · {t.deadline}</span>
+     <span className="muted">{COURSES[t.course]||t.course} · {taskType(t)} · {t.minutes} דק׳ · {t.deadline}</span>
      <span className="sd-task-actions">
       {t.status==='open'?<button className="quiet" onClick={()=>markTask(t.id,'done')}>סיימתי</button>:<button className="quiet" onClick={()=>markTask(t.id,'open')}>פתיחה מחדש</button>}
       <button className="quiet" onClick={()=>{setEditId(t.id);setForm({course:t.course,title:t.title,minutes:t.minutes,deadline:t.deadline})}}>עריכה</button>

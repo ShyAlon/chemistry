@@ -48,6 +48,10 @@ try{
   await call('Page.navigate',{url:origin+'/chemistry/index.html#/'});await ready('.course-picker');
   await js(`localStorage.removeItem(${JSON.stringify(KEY)})`);
   assert.equal(await js(`document.querySelector('.planner-entry a').getAttribute('href')`),'#planner','entry link on the course picker');
+  assert.equal(await js(`[...document.querySelectorAll('.header-tools>.quiet')].some(b=>b.textContent==='יום לימוד')`),true,'Study Day button in the top bar');
+  await js(`[...document.querySelectorAll('.header-tools>.quiet')].find(b=>b.textContent==='יום לימוד').click()`);await wait(100);
+  assert.match(await js(`location.hash`),/^#\/?study-day$/,'the top-bar button opens Study Day');
+  await call('Page.navigate',{url:origin+'/chemistry/index.html#/'});await ready('.course-picker');
   await call('Page.navigate',{url:origin+'/chemistry/index.html#/planner'});await ready('.planner-form');
   assert.match(await js(`document.querySelector('.planner-list+*,.planner .muted')?.textContent||''`),/אין מועדים/,'empty state');
   // Invalid: no title.
@@ -83,5 +87,5 @@ try{
   await reload('.planner-item');await js(`document.querySelector('.planner-remove').click()`);await wait(150);
   assert.equal(await js(`document.querySelectorAll('.planner-item').length`),1,'delete removes one');
  }
- console.log('Planner browser PASSED: entry link, validation, add/sort/countdown, persistence per account, delete, tap sizes and no overflow at 320/390/1280.');
+ console.log('Planner browser PASSED: entry link, Study Day top-bar button, validation, add/sort/countdown, persistence per account, delete, tap sizes and no overflow at 320/390/1280.');
 }finally{ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}

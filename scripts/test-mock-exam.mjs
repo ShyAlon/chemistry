@@ -69,12 +69,19 @@ window.__setField=(el,v)=>{const proto=el.tagName==='TEXTAREA'?HTMLTextAreaEleme
   let wrongSet=false,numericTotal=0,conceptTotal=0;
   for(const [qi,q] of attempt.questions.entries()){
    for(const [pi,p] of q.parts.entries()){
-    if(p.kind==='numeric'){numericTotal++;const v=!wrongSet?p.answer*1.5:p.answer*1.02;wrongSet=true;await fill(qi,pi,v.toPrecision(6));}
+    if(p.kind==='numeric'){numericTotal++;const first=!wrongSet;const v=first?p.answer*1.5:p.answer*1.02;wrongSet=true;await fill(qi,pi,v.toPrecision(6));
+     // Calibration: the wrong part is marked "sure", the next numeric part "unsure", the rest stay unmarked.
+     if(first||numericTotal===2)await js(`document.querySelectorAll('.practice-question')[${qi}].querySelectorAll('.mock-part')[${pi}].querySelectorAll('.cal-tap button')[${first?0:1}].click()`);}
     else{conceptTotal++;await fill(qi,pi,'הסבר בדיקה לסעיף ההבנה');}
    }
   }
   await ready('.practice-submit .primary');
+  assert.equal(await js(`document.querySelectorAll('.cal-tap').length`),numericTotal,'one confidence tap per numeric part, none on concept parts');
+  assert.equal(await js(`document.querySelectorAll('.cal-tap button[aria-pressed=true]').length`),2);
   await js(`document.querySelector('.practice-submit .primary').click()`);await ready('.feedback');
+  assert.equal(await js(`document.querySelectorAll('.cal-tap').length`),0,'taps are gone after reveal');
+  assert.equal(await js(`document.querySelectorAll('.cal-badge').length`),1,'badge on the sure-and-wrong part only');
+  {const log=JSON.parse(await js(`localStorage.getItem('chem.calibration.v1.stub-learner')`));assert.deepEqual(log.e.map(e=>[e.c,e.ok]),[[1,0],[0,1]],'two outcomes logged');assert.ok(log.e[0].k.startsWith('mock:'));}
   assert.equal(await js(`document.querySelectorAll('.practice-question .feedback').length`),attempt.questions.reduce((n,q)=>n+q.parts.length,0),'feedback on every part');
   // Scientific readability: worked algebra renders as explicit LTR math
   // blocks containing no Hebrew; Hebrew explanation stays in RTL paragraphs.
@@ -120,6 +127,10 @@ window.__setField=(el,v)=>{const proto=el.tagName==='TEXTAREA'?HTMLTextAreaEleme
   await js(`[...document.querySelectorAll('.practice-session-card')].find(c=>c.textContent.includes('הוגש')).scrollIntoView({block:'center'})`);
   await new Promise(r=>setTimeout(r,150));
   await shot('mock-exam-history-390');
+  assert.ok(await js(`document.querySelector('.cal-list summary').textContent.includes('(1)')`),'confident-but-wrong list on the mock-exam list');
+  await js(`document.querySelector('.cal-list summary').click()`);assert.ok(await js(`document.querySelector('.cal-list li').textContent.includes('התשובה הנכונה')`));
+  assert.ok(await js('document.documentElement.scrollWidth<=innerWidth+1'),'no overflow with the list open');
+  await js(`document.querySelector('.cal-list summary').click()`);
   await js(`[...document.querySelectorAll('.practice-session-card button')].find(b=>b.textContent.includes('צפייה')||b.textContent.includes('השלמת')).click()`);
   await ready('.feedback');
   assert.ok((await js(`document.querySelector('.mock-exam-bar').textContent`)).includes(`${expectPercent}%`),'score persists after reload');

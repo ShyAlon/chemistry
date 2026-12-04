@@ -26,7 +26,7 @@ test('every unit and name has a Hebrew form, the English form and a how-to-say l
 // Spellings that differ from the glossary form and sit in reviewed, change-locked
 // course text. They can only go down: fixing one needs the topic's re-review,
 // then the number here drops. A new stray spelling fails at once.
-const lockedVariants={'unit-debye':1,'unit-joule':3,'unit-faraday':3};
+const lockedVariants={};
 
 test('course text spells each unit and name one way: the glossary form',()=>{
  for(const t of unitTerms){

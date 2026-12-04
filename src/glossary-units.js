@@ -5,7 +5,7 @@
 // explains the term (that entry gets the how-to-say line instead).
 
 export const unitTerms=[
- {slug:"unit-debye",he:"דבי",en:"Debye",say:"duh‑BYE",def:"יחידה למומנט דיפול של מולקולה. 1 D ≈ 3.34×10⁻³⁰ C·m.",aliases:["דביי"],detect:["דבי"],bad:["דביי"],topics:{"84102": "P14"},covered:{}},
+ {slug:"unit-debye",he:"דבי",en:"Debye",say:"duh‑BYE",def:"יחידה למומנט דיפול של מולקולה. 1 D ≈ 3.34×10⁻³⁰ C·m.",aliases:["דביי"],detect:["דבי"],bad:["דביי"],topics:{"84102": "P14", "84101": "G11"},covered:{}},
  {slug:"unit-angstrom",he:"אנגסטרם",en:"Ångström",say:"ANG‑strum",def:"יחידת אורך לגדלים אטומיים: 1 Å = 10⁻¹⁰ m = 100 pm.",aliases:["Å", "Angstrom"],detect:["אנגסטרם", "Å"],bad:["אנגסטרום"],topics:{"84102": "P1", "84101": "G1", "nuclear": "E5"},covered:{}},
  {slug:"unit-picometer",he:"פיקומטר",en:"Picometer",say:"PEE‑koh‑MEE‑ter",def:"1 pm = 10⁻¹² m. רדיוסים אטומיים נאמרים בדרך כלל בפיקומטרים. 100 pm = 1 Å.",aliases:["pm"],detect:["פיקומטר"],bad:[],topics:{"84102": "P13", "84101": "G12"},covered:{}},
  {slug:"unit-pascal",he:"פסקל",en:"Pascal",say:"pas‑KAL",def:"יחידת הלחץ הסטנדרטית: 1 Pa = 1 N/m². 1 atm = 101325 Pa.",aliases:["Pa"],detect:["פסקל"],bad:[],topics:{"84102": "P1", "84101": "G1"},covered:{}},
@@ -17,7 +17,7 @@ export const unitTerms=[
  {slug:"unit-ampere",he:"אמפר",en:"Ampere",say:"AM‑peer",def:"יחידת זרם חשמלי: 1 A = 1 C/s.",aliases:["Ampere"],detect:["אמפר"],bad:[],topics:{"84101": "G1"},covered:{}},
  {slug:"unit-coulomb",he:"קולון",en:"Coulomb",say:"koo‑LOM",def:"יחידת מטען חשמלי: 1 C = 1 A·s. בעברית כותבים קולון גם לחוק קולון (Coulomb's law).",aliases:["Coulomb"],detect:["קולון"],bad:[],topics:{"nano": "N2", "solid-state": "SS1", "84102": "P15", "84101": "G12", "general-chemistry-2": "E13", "nuclear": "E2"},covered:{}},
  {slug:"unit-newton",he:"ניוטון",en:"Newton",say:"NOO‑tun",def:"יחידת כוח: 1 N = 1 kg·m/s². לכן 1 Pa = 1 N/m².",aliases:["Newton"],detect:["ניוטון"],bad:[],topics:{"84101": "G1"},covered:{}},
- {slug:"unit-faraday",he:"פרדיי",en:"Faraday",say:"FAIR‑uh‑day",def:"קבוע פרדיי הוא המטען של מול אלקטרונים: F ≈ 96485 C/mol. שם נוסף למדען מייקל פרדיי.",aliases:["פאראדיי", "פארדיי"],detect:["פרדיי"],bad:["פאראדיי", "פארדיי"],topics:{"nano": "N6", "general-chemistry-2": "E13"},covered:{}},
+ {slug:"unit-faraday",he:"פרדיי",en:"Faraday",say:"FAIR‑uh‑day",def:"קבוע פרדיי הוא המטען של מול אלקטרונים: F ≈ 96485 C/mol. שם נוסף למדען מייקל פרדיי.",aliases:["פאראדיי", "פארדיי"],detect:["פרדיי"],bad:["פאראדיי", "פארדיי"],topics:{"nano": "N6", "general-chemistry-2": "E13", "nuclear": "E3"},covered:{}},
  {slug:"unit-watt",he:"וואט",en:"Watt",say:"WAHT",def:"יחידת הספק: 1 W = 1 J/s.",aliases:["Watt"],detect:["וואט"],bad:[],topics:{"nuclear": "E8"},covered:{}},
  {slug:"unit-hertz",he:"הרץ",en:"Hertz",say:"HURTS",def:"יחידת תדירות: 1 Hz = 1 s⁻¹, מחזור אחד בשנייה.",aliases:["Hz"],detect:["הרץ"],bad:[],topics:{"84102": "P2", "nuclear": "E1"},covered:{}},
  {slug:"unit-torr",he:"טור",en:"Torr",say:"TOR",def:"יחידת לחץ: 760 torr = 1 atm. כמעט שווה ל־mmHg.",aliases:["torr"],detect:["torr"],bad:[],topics:{"84101": "G9"},covered:{}},

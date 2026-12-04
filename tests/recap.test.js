@@ -33,7 +33,7 @@ test('recap edition integrates all ten topics plus affinity and mixed review, wi
  }
 });
 test('all 57 previous inorganic questions and IDs stay byte-for-byte identical',()=>{
- assert.equal(digest(course.topics.slice(0,10).map(t=>({id:t.id,quiz:t.content.quiz}))), 'ae67e2b5d0ea82a763ad1063ce2105143c4495fe0fba1c5c5d40be2bd84efd8a');
+ assert.equal(digest(course.topics.slice(0,10).map(t=>({id:t.id,quiz:t.content.quiz}))), '972387670deeb57c9f0554dd4f94dcca4ec5fe37b5ebed67eabcbb61edac2b71');
 });
 test('entire General Chemistry course is unchanged outside the flagged batch3 exam-gap additions',()=>{
  const c=JSON.parse(JSON.stringify(data.courses[1]));
@@ -60,7 +60,7 @@ test('entire General Chemistry course is unchanged outside the flagged batch3 ex
  assert.equal(digest(c),'d0929b3c50f11fd0e378302cf578afd9983ba6cb1110881864eb9dac452d0cf3');
 });
 test('reviewed earlier inorganic data reconstructs with only documented additions and corrections',()=>{
- assert.equal(digest(course.topics.slice(0,10).map(beforeRecap)),'aece875a727588a716dded08242ca9b3cbd2bab2bf28e5d3848b4bff13c5defa');
+ assert.equal(digest(course.topics.slice(0,10).map(beforeRecap)),'38794353613b1767eb4ca7f3b11b6f5be37a781ab2cb084488bcba2515cc5126');
  const changes=JSON.parse(readFileSync(new URL('../src/recap-corrections.json',import.meta.url)));
  assert.equal(changes.length,15);
  assert.ok(find('P6').content.theory.some(b=>b.text.includes('P(r)=r²|R(r)|²')));

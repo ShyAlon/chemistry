@@ -1,0 +1,97 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import React from 'react';
+import {renderToStaticMarkup as html} from 'react-dom/server';
+import {formulaPieces,formulaMolarMass,pillify} from '../src/element-pills.js';
+import {elements} from '../src/reference-data.js';
+
+const found=t=>formulaPieces(t).filter(x=>typeof x!=='string').map(x=>x.formula);
+const SYMBOLS=new Set(elements.map(e=>e.s));
+
+test('every occurrence of a formula in a string becomes its own piece, in order',()=>{
+ assert.deepEqual(found('CO₂ ו-H₂O ו-CO₂ ושוב CO₂'),['CO₂','H₂O','CO₂','CO₂']);
+ assert.deepEqual(found('N₂ N₂'),['N₂','N₂']);
+ const text='משוואה: CO₂ + H₂O';
+ assert.equal(formulaPieces(text).map(x=>typeof x==='string'?x:x.text).join(''),text,'the authored characters are unchanged');
+});
+
+test('rendered prose: each occurrence is one pill, none is dropped or merged',()=>{
+ const out=html(React.createElement('p',null,...pillify('CO₂ ו-CO₂ ו-H₂O')));
+ assert.equal((out.match(/el-pill-formula/g)||[]).length,3);
+});
+
+test('ions pill, with the charge superscript kept inside the pill',()=>{
+ assert.deepEqual(found('Fe²⁺ + SO₄²⁻'),['Fe²⁺','SO₄²⁻']);
+ assert.deepEqual(found('H₃O⁺ ו-OH⁻'),['H₃O⁺','OH⁻']);
+ assert.deepEqual(found('Cu²⁺ Na⁺ Cl⁻'),['Cu²⁺','Na⁺','Cl⁻']);
+});
+
+test('unit exponents are never charges: K⁻¹, m⁻², J·mol⁻¹·K⁻¹, Pa=N/m² produce no pill',()=>{
+ for(const t of ['K⁻¹','m⁻²','R·K⁻¹','J·mol⁻¹·K⁻¹','Pa=N/m²','s⁻¹'])assert.deepEqual(found(t),[],t);
+});
+
+test('abbreviation denylist: clear abbreviations never pill; CO NO OH HF HI KI still do',()=>{
+ for(const a of ['FC','PV','UV','CB','VB','SI','IC','IV','HS','SC','SP','SH','HO','CV','IO','PH','VI'])assert.deepEqual(found(a),[],a);
+ assert.deepEqual(found('CO NO OH HF HI KI'),['CO','NO','OH','HF','HI','KI']);
+});
+
+test('CN: the bare abbreviation (coordination number) is prose; a charged cyanide pills',()=>{
+ assert.deepEqual(found('CN'),[]);
+ assert.deepEqual(found('CN = 6'),[]);
+ assert.deepEqual(found('CN⁻'),['CN⁻']);
+});
+
+test('variables, products and dilution symbols never pill',()=>{
+ for(const t of ['PV=nRT','V·T','C₁V₁ = C₂V₂','N₁V₁ = N₂V₂','bare C and H and O'])assert.deepEqual(found(t),[],t);
+});
+
+test('hydrates and homonuclear molecules pill; molar mass is computed from atomic masses',()=>{
+ assert.deepEqual(found('CuSO₄·5H₂O'),['CuSO₄·5H₂O']);
+ assert.deepEqual(found('H₂ O₂ Cl₂'),['H₂','O₂','Cl₂']);
+ assert.equal(formulaMolarMass('CO₂'),44.01);
+ assert.equal(formulaMolarMass('H₂O'),18.02);
+ assert.equal(formulaMolarMass('CuSO₄·5H₂O'),249.68);
+ assert.equal(formulaMolarMass('SO₄²⁻'),96.06);
+});
+
+test('corpus: every formula piece in every content string is real elements, never followed by a unit exponent or a slash',()=>{
+ let strings=0,pieces=0;
+ const walk=v=>{
+  if(typeof v==='string'){strings++;const parts=formulaPieces(v);let at=0;
+   for(const p of parts){if(typeof p==='string'){at+=p.length;continue}
+    pieces++;const rest=v.slice(at+p.text.length);at+=p.text.length;
+    for(const sym of p.formula.match(/[A-Z][a-z]?/g))assert.ok(SYMBOLS.has(sym),p.formula+' has non-element '+sym);
+    assert.ok(!(/[⁺⁻]/.test(p.formula)&&/^[⁰¹²³⁴-⁹]/.test(rest)),'unit exponent leak: '+p.formula+rest.slice(0,3));
+    assert.ok(!rest.startsWith('/'),'unit definition leak: '+p.formula);
+   }
+   return}
+  if(Array.isArray(v))v.forEach(walk);else if(v&&typeof v==='object')Object.values(v).forEach(walk);
+ };
+ for(const f of fs.readdirSync(new URL('../src/content/',import.meta.url),{recursive:true}).filter(f=>f.endsWith('.json')))walk(JSON.parse(fs.readFileSync(new URL('../src/content/'+f,import.meta.url),'utf8')));
+ assert.ok(strings>1000&&pieces>1000,'corpus scanned: '+strings+' strings, '+pieces+' pieces');
+});
+
+test('acronym and notation leaks do not pill',()=>{
+ for(const t of ['BCC','FCC','HCP','ICP','VIS','ISO','FIB','PVP','CNTs','HPGe','KIn','HIn','In⁻','IN'])assert.deepEqual(found('ראה '+t+' כאן'),[],t);
+ assert.deepEqual(found('MoFₓ'),[]);
+ assert.deepEqual(found('UO₄·nH₂O'),[]);
+ assert.deepEqual(found('CO₂ ו-NaCl'),['CO₂','NaCl']);
+});
+
+// Reviewed snapshot of every distinct pill token in the content JSON. A new token fails this test until someone
+// reads it and confirms it is a real formula or ion, then regenerates the snapshot with UPDATE_PILL_SNAPSHOT=1.
+test('corpus: the set of distinct pill tokens equals the reviewed snapshot',()=>{
+ const seen=new Set();
+ const walk=v=>{
+  if(typeof v==='string'){for(const p of formulaPieces(v))if(typeof p!=='string')seen.add(p.formula);return}
+  if(Array.isArray(v))v.forEach(walk);else if(v&&typeof v==='object')Object.values(v).forEach(walk);
+ };
+ for(const f of fs.readdirSync(new URL('../src/content/',import.meta.url),{recursive:true}).filter(f=>f.endsWith('.json')))walk(JSON.parse(fs.readFileSync(new URL('../src/content/'+f,import.meta.url),'utf8')));
+ const now=[...seen].sort();
+ const file=new URL('./formula-pills.snapshot.json',import.meta.url);
+ if(process.env.UPDATE_PILL_SNAPSHOT){fs.writeFileSync(file,JSON.stringify(now,null,1)+'\n');return}
+ const ref=JSON.parse(fs.readFileSync(file,'utf8'));
+ assert.deepEqual(now.filter(x=>!ref.includes(x)),[],'new pill tokens need review');
+ assert.deepEqual(ref.filter(x=>!now.includes(x)),[],'snapshot tokens no longer pill');
+});

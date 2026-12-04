@@ -54,7 +54,7 @@ try{
  await call('Page.enable');
  await call('Page.addScriptToEvaluateOnNewDocument',{source:`navigator.serviceWorker.register=()=>Promise.reject(new Error('Workers tested by dedicated PWA suite'))`});
  
- const allViewports=[[320,800],[375,800],[380,800],[381,800],[390,800],[520,800],[667,375],[800,800],[1100,800],[1280,900],[1440,900],[1536,900]];
+ const allViewports=[[320,800],[375,800],[380,800],[381,800],[390,800],[520,800],[521,800],[540,800],[560,800],[561,800],[600,800],[601,800],[640,800],[667,375],[800,800],[1100,800],[1280,900],[1440,900],[1536,900]];
  const matrixHalf=process.env.BROWSER_MATRIX_HALF;assert.ok([undefined,'first','second'].includes(matrixHalf),'Unknown local matrix partition');
  const routeViewports=matrixHalf?allViewports.filter((_,i)=>matrixHalf==='first'?i<6:i>=6):allViewports;
  for(const [width,height] of routeViewports){
@@ -63,7 +63,8 @@ try{
    await call('Page.navigate',{url:origin+'/chemistry/index.html#/'+route});await ready('.header');
    const navigation=await js(`(()=>{const buttons=[...document.querySelectorAll('.header-tools>.quiet')];return buttons.map(e=>{const r=e.getBoundingClientRect();return {text:e.textContent,display:getComputedStyle(e).display,font:parseFloat(getComputedStyle(e).fontSize),width:r.width,height:r.height,disabled:e.disabled}})})()`);
    assert.deepEqual(navigation.map(n=>n.text),route.startsWith('course/')?['כל הקורסים','יום לימוד','מקראות','על המעבדה']:['יום לימוד','מקראות','על המעבדה'],'All route-appropriate navigation buttons must exist');
-   for(const n of navigation){assert.notEqual(n.display,'none',JSON.stringify({viewport:width,route,...n}));assert.ok(n.width>0&&n.height>=44&&!n.disabled,JSON.stringify({viewport:width,route,...n}));if(width<=520)assert.ok(n.font>=18,JSON.stringify({viewport:width,route,...n}))}
+   if(width<=600){const more=await js(`(()=>{const b=document.querySelector('.hd-more-btn');const r=b&&b.getBoundingClientRect();return b?{h:r.height,w:r.width,font:parseFloat(getComputedStyle(b).fontSize)}:null})()`);assert.ok(more&&more.w>0&&more.h>=44&&more.font>=18,'phone bar has the More button '+JSON.stringify({width,route,more}))}
+   for(const n of navigation){if(width<=600&&n.text!=='יום לימוד'){assert.equal(n.display,'none','entries other than Study Day live in the More menu on phones');continue}assert.notEqual(n.display,'none',JSON.stringify({viewport:width,route,...n}));assert.ok(n.width>0&&n.height>=44&&!n.disabled,JSON.stringify({viewport:width,route,...n}));if(width<=520)assert.ok(n.font>=18,JSON.stringify({viewport:width,route,...n}))}
    const geometry=await js(`(()=>{const visible=e=>getComputedStyle(e).display!=='none';const nodes=[document.querySelector('.brand'),document.querySelector('.avatar-wrap'),...document.querySelectorAll('.header-tools>.quiet')].filter(visible);return {width:innerWidth,scroll:document.documentElement.scrollWidth,rects:nodes.map(e=>{const r=e.getBoundingClientRect();return {label:e.textContent,left:r.left,right:r.right,top:r.top,bottom:r.bottom,font:parseFloat(getComputedStyle(e).fontSize)}}),header:document.querySelector('.header').getBoundingClientRect().bottom,footer:document.querySelector('.site-footer').getBoundingClientRect().bottom}})()`);
    for(const r of geometry.rects){assert.ok(r.left>=-1&&r.right<=width+1,JSON.stringify({width,route,...r}));assert.ok(r.bottom<=geometry.header+1)}
    assert.ok(geometry.scroll<=width+1,JSON.stringify({width,route,scroll:geometry.scroll}));
@@ -113,7 +114,7 @@ try{
     }
    }
   }
-  await js(`document.querySelector('.header-tools>.quiet:last-child').click()`);await ready('.about');
+  await js(`[...document.querySelectorAll('.header-tools>.quiet')].pop().click()`);await ready('.about');
   await call('Page.navigate',{url:origin+'/chemistry/__fixture'});await ready('#exact');
   const runs=await js(`[...document.querySelectorAll('#exact>bdi')].map(e=>e.textContent)`);
   assert.ok(runs.includes('4s²3d⁴'));assert.ok(runs.includes('Cu'));assert.ok(!runs.includes('4s²3d⁴; Cu'));
@@ -131,7 +132,7 @@ try{
   await js(`window.scrollTo(0,0);new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))`);
   const full=await js(`document.querySelector('.header').getBoundingClientRect().height`);
   await js(`window.scrollTo(0,200);new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))`);
-  const compact=await js(`(()=>{const h=document.querySelector('.header').getBoundingClientRect();return {height:h.height,top:h.top,actions:[...document.querySelectorAll('.header-tools>.quiet,.avatar-trigger')].map(e=>{const r=e.getBoundingClientRect();return {top:r.top,bottom:r.bottom,height:r.height,left:r.left,right:r.right}})}})()`);
+  const compact=await js(`(()=>{const h=document.querySelector('.header').getBoundingClientRect();return {height:h.height,top:h.top,actions:[...document.querySelectorAll('.header-tools>.quiet,.hd-more-btn,.avatar-trigger')].filter(e=>e.getClientRects().length>0&&!e.closest('.hd-more-panel')).map(e=>{const r=e.getBoundingClientRect();return {top:r.top,bottom:r.bottom,height:r.height,left:r.left,right:r.right}})}})()`);
   assert.equal(compact.top,0);if(height>520)assert.ok(compact.height<full);else assert.equal(compact.height,full);
   for(const r of compact.actions){assert.ok(r.height>=44);assert.ok(r.top>=-1&&r.bottom<=compact.height+1);assert.ok(r.left>=0&&r.right<=width)}
   await shot('header-compact-'+width);

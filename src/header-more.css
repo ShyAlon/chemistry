@@ -1,0 +1,19 @@
+/* Narrow top bar: Study Day stays on the bar, the other entries move into the "עוד" menu. */
+.hd-more{display:none;position:relative}
+@media(max-width:600px){
+ .header .header-tools>.hd-wide{display:none!important}
+ .header .hd-more{display:block}
+ .header .header-tools .hd-more-btn.quiet{min-width:96px;min-height:44px;font-size:18px;padding:6px 0;border:1px solid #334154;border-radius:22px;text-align:center}
+ .header .hd-more-panel{position:fixed;top:calc(var(--chrome-header) + 4px);left:12px;right:12px;padding:6px;background:#101c2c;border:1px solid #426071;border-radius:14px;box-shadow:0 22px 70px #000a;z-index:60;direction:rtl;text-align:right}
+ .header .hd-more-item{display:block;width:100%;min-height:48px;padding:6px 14px;font-size:19px;text-align:start;background:none;border:0;border-radius:10px;color:#e8edf6}
+ .header .hd-more-item+.hd-more-item{border-top:1px solid #243044;border-radius:0}
+ .header .hd-more-item:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+ .header .hd-more-status{margin:6px 14px 4px;font-size:14px;color:var(--muted);line-height:1.5}
+ .about{scroll-margin-top:calc(var(--chrome-header,84px) + 8px)}
+}
+@media(max-width:520px){
+ .header:has(.avatar-wrap){--header-base:104px}
+ .header:has(.avatar-wrap) .header-tools{flex-wrap:nowrap;gap:10px;justify-content:space-between;align-content:normal}
+ .header .header-tools>.quiet,.header .hd-more{flex:1 1 0;min-width:0}
+ .header .header-tools .hd-more-btn.quiet{width:100%}
+}

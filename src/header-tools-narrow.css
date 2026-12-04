@@ -1,6 +1,0 @@
-/* Four top-bar buttons on the narrowest phones: the button row wraps to two rows of two, so every label keeps its full 18px size. */
-@media(max-width:400px){
- .header:has(.header-tools>.course-switch){--header-base:148px;height:calc(var(--header-base) - var(--header-shrink)*var(--scroll-progress));min-height:0;grid-template-rows:calc(52px - 8px*var(--scroll-progress)) 88px}
- .header:has(.header-tools>.course-switch) .header-tools{flex-wrap:wrap;gap:0 12px;align-content:flex-start}
- .header:has(.header-tools>.course-switch) .header-tools>.quiet{flex:1 1 40%;text-align:center}
-}

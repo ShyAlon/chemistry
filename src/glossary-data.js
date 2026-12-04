@@ -13,8 +13,10 @@
 //   def     reviewed one-screen definition, consistent with course conventions
 //   topic   id of the topic that teaches the term
 //   aliases extra lookup strings (optional; used by filter and search)
+//   say     how an English speaker says the term, as a respelling (optional)
 
 import {formatConstant as C} from './constants.js';
+import {unitGlossary,saySlugs} from './glossary-units.js';
 
 export const glossary={
 
@@ -138,7 +140,7 @@ export const glossary={
  {slug:'condensation-vapor',he:'עיבוי',en:'Condensation',topic:'G14',aliases:['מתעבה','התעבות'],def:'מעבר מגז לנוזל כשלחץ האדים החלקי של רכיב עולה על לחץ האדים הרווי שלו באותה טמפרטורה. בדיקת עיבוי: מחשבים את הלחץ החלקי כאילו הכול גז ומשווים לרווי.'},
  {slug:'solubility',he:'מסיסות',en:'Solubility',topic:'G14',def:'הריכוז המרבי של מומס בתנאים נתונים, בשיווי משקל עם עודף המוצק (או הגז). נקראת מעקומת המסיסות.'},
  {slug:'henry',he:'חוק הנרי',en:'Henry\u2019s Law',topic:'G14',def:'מסיסות גז פרופורציונית ללחצו החלקי. קירוב טוב לגז מדולל שאינו מגיב עם הממס.',eq:'C_gas = k_H·P_gas',eqSymbols:['C_gas','k_H','P_gas']},
- {slug:'raoult',he:'חוק ראול',en:'Raoult\u2019s Law',topic:'G14',def:'בתמיסה אידיאלית לחץ האדים של רכיב נקבע לפי השבר המולי שלו. האדים עשירים ברכיב הנדיף יותר — הבסיס לזיקוק.',eq:'P_A = x_A·P°_A',eqSymbols:['x_A','P°_A','P_A']},
+ {slug:'raoult',he:'חוק ראול',en:'Raoult\u2019s Law',topic:'G14',aliases:['ideal solution','תמיסה אידיאלית'],def:'בתמיסה אידיאלית לחץ האדים של רכיב נקבע לפי השבר המולי שלו. האדים עשירים ברכיב הנדיף יותר — הבסיס לזיקוק.',eq:'P_A = x_A·P°_A',eqSymbols:['x_A','P°_A','P_A']},
  {slug:'ideal-solution',he:'תמיסה אידיאלית',en:'Ideal Solution',topic:'G14',def:'תמיסה שבה המשיכות בין כל הרכיבים שוות, ולכן אנתלפיית ההמסה אפס וחוק ראול מדויק. סטיות ממנה הן סימן ללא־אידיאליות.'},
  {slug:'azeotrope',he:'אזאוטרופ',en:'Azeotrope',topic:'G14',def:'הרכב שבו האדים והנוזל זהים, וזיקוק רגיל בלחץ קבוע אינו יכול לחצות אותו.',eq:'x_A = y_A',eqSymbols:['x_A','y_A']},
  {slug:'distillation',he:'זיקוק',en:'Distillation',topic:'G14',aliases:['זיקוק רב־שלבי','זיקוק פרקטי'],def:'הפרדה לפי נדיפות: אידוי ועיבוי חוזרים מעשירים את האדים ברכיב הנדיף. בזיקוק רב־שלבי חוזרים על התהליך לאורך עמודה ומדיירים את ההפרדה.'},
@@ -295,6 +297,11 @@ export const glossary={
 
 // Courses that ship a glossary page, in catalogue order (drives the course-map
 // entry panel and tests).
+// Units and person names live in glossary-units.js and join each course list here.
+for(const [course,list] of Object.entries(unitGlossary()))glossary[course].push(...list);
+// How-to-say lines for existing person-named entries.
+for(const list of Object.values(glossary))for(const e of list)if(saySlugs[e.slug])e.say=saySlugs[e.slug];
+
 export const glossaryCourseIds=courses=>courses.filter(c=>glossary[c.id]?.length).map(c=>c.id);
 
 // Stable routes: 'course/<id>/glossary' and deep links 'course/<id>/glossary/<slug>'.
@@ -308,8 +315,10 @@ export function parseGlossaryRoute(hash){
 // Search contract (consumed by src/search.js collectDocs after the search PR):
 // one document per term; term names carry heading weight, definitions are the
 // body. Kind chip: מונח. Course/topic ids are included for context display.
+// Unit and name entries are lookup aids on the glossary page; they stay out of site search so a
+// person's name never outranks the lesson that teaches the idea.
 export function glossaryDocs(){
- return Object.entries(glossary).flatMap(([courseId,entries])=>entries.map(e=>({
+ return Object.entries(glossary).flatMap(([courseId,entries])=>entries.filter(e=>!e.aid).map(e=>({
   route:'course/'+courseId+'/glossary/'+e.slug,
   kind:'מונח',
   title:e.he+(e.en?' ('+e.en+')':''),

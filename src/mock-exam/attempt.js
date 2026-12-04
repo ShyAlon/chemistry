@@ -3,7 +3,7 @@
 import {rng} from './rng.js';
 import {parseNumber} from '../logic.js';
 
-export const TOLERANCE=0.05;              // Shy's decision: 5% relative error
+export const TOLERANCE=0.05;              // 5% relative error
 export const PAPER_SIZE=5;                // one question per topic area
 export const MAX_COMPLETED=10;            // per course
 export const RETENTION_MONTHS=3;          // calendar months, not 90 days
@@ -36,7 +36,7 @@ export function markNumeric(input,answer,tol=TOLERANCE){
  return Math.abs(n-answer)<=Math.max(Math.abs(answer)*tol,1e-30);
 }
 
-// Equal weight for every part of every question, per Shy's decision.
+// Equal weight for every part of every question.
 // kind 'numeric' parts are auto-marked; kind 'concept' parts are self-marked.
 export function scoreAttempt(attempt){
  let total=0,autoCorrect=0,autoTotal=0,selfCorrect=0,selfTotal=0;

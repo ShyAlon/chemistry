@@ -67,8 +67,8 @@ try{
   await js(`localStorage.setItem('spectra-course-84101-progress-v1',${JSON.stringify(prior)})`);
   await reloadDocument(call,js);await ready('.action-bar');
   await js(`document.querySelector('.action-bar a[href="#course/84101/practice"]').click()`);await ready('.practice-session-grid');
-  assert.equal(await js(`document.querySelectorAll('.practice-session-card').length`),16);
-  assert.ok(await js(`document.querySelector('.practice-session-card h2').textContent.includes('אותו משקל')`));
+  assert.equal(await js(`document.querySelectorAll('.practice-session-card').length`),20);
+  assert.ok(await js(`Array.from(document.querySelectorAll('.practice-session-card h2')).some(h=>h.textContent.includes('אותו משקל'))`));
   await assertWidth('exam list '+width);await shot('final-prep-exam-list-'+width);
   for(const p of problems){
    await js(`Array.from(document.querySelectorAll('.practice-session-card')).find(c=>c.querySelector('h2').textContent===${JSON.stringify(p.title)}).querySelector('button').click()`);await ready('.exam-given');

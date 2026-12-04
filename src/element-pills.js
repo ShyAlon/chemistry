@@ -33,7 +33,11 @@ export function splitIsotopes(text){
 // followed by a superscript digit is a unit exponent, not a charge (K⁻¹, m⁻²), and rejects the match centrally.
 const FORMULA_HOMO=new Set(['H₂','He₂','Li₂','Be₂','B₂','C₂','N₂','O₂','F₂','Ne₂','Cl₂','Br₂','I₂','S₈','P₄','O₃']);
 const FORMULA_DENY=new Set(['BO','BP','BP−BP','LP−BP','FC','PV','UV','CB','VB','SI','IC','IV','HS','SC','SP','SH','HO','CV','IO','PH','VI','CN','BCC','FCC','HCP','ICP','VIS','ISO','FIB','PVP','CNTs','HPGe','KIn','HIn','In⁻','IN']);
-const FORMULA_CAND=/(?<![A-Za-z0-9₀-₉])[A-Z][a-z]?[₀-₉]*(?:[−=≡–]?[₀-₉]*[A-Z][a-z]?[₀-₉]*)*(?:·[₀-₉0-9]*[A-Z][a-z]?[₀-₉]*(?:[−=≡–]?[₀-₉]*[A-Z][a-z]?[₀-₉]*)*)*[·]?(?:[⁰¹²³⁴⁵⁶⁷⁸⁹]*[⁺⁻]+)?(?![a-zA-Z₀-₉ₐ-ₜ])/g;
+const EL='[A-Z][a-z]?';
+const UNIT=`(?:${EL}|\\((?:${EL}[₀-₉]*)+\\))[₀-₉]*`; // an element, or a parenthesised group: Ca(OH)₂, Fe(CN)₆, (NH₄)₂SO₄
+const FIRST=`(?:${EL}[₀-₉]*|\\((?:${EL}[₀-₉]*)+\\)[₀-₉]+)`; // a formula that opens with a group needs its subscript, so prose like (CF₃COOH) pills the inside
+const FORMULA_CAND=new RegExp(`(?<![A-Za-z0-9₀-₉])${FIRST}(?:[−=≡–]?[₀-₉]*${UNIT})*(?:·[₀-₉0-9]*${UNIT}(?:[−=≡–]?[₀-₉]*${UNIT})*)*[·]?(?:[⁰¹²³⁴⁵⁶⁷⁸⁹]*[⁺⁻]+)?(?![a-zA-Z₀-ₜ])`,'g');
+const ROMAN_GROUP=/\((?:I{1,3}|IV|VI{0,3}|IX|V|X)\)/; // oxidation states: Fe(III), Mn(VII), P(V)
 const SUBD='₀₁₂₃₄₅₆₇₈₉';
 // Split one string into text and formula pieces: [text|{formula,text}].
 export function formulaPieces(text){
@@ -46,6 +50,9 @@ export function formulaPieces(text){
   if(rest.startsWith('_'))continue; // authored subscript markup MoF_x: not a plain formula
   if(s.endsWith('·')&&/^[a-z0-9]/.test(rest))continue; // a variable hydrate coefficient follows: UO₄·nH₂O
   if(rest.startsWith('/'))continue; // a unit definition follows: Pa=N/m²
+  if(ROMAN_GROUP.test(s))continue; // an oxidation state, not a group
+  if(/^\][⁰¹²³⁴-⁹]*[⁺⁻]/.test(rest)||/[Δδ∆]$/.test(text.slice(0,m.index)))continue; // [complex]³⁻ keeps its bracket as prose; ΔH(…) is a quantity
+  if([...s.matchAll(/\(/g)].some(g=>!/^[₀-₉A-Z(]/.test(s[s.indexOf(')',g.index)+1]||'')))continue; // a group must carry a subscript or be followed by more formula: P(CO₂) and FC(N) are quantities
   const toks=s.match(/[A-Z][a-z]?/g)||[];
   if(!toks.every(x=>BY_SYMBOL.has(x)))continue;
   if(FORMULA_DENY.has(s))continue;
@@ -68,14 +75,17 @@ export function formulaPieces(text){
 // Molar mass (g/mol) from atomic masses: subscripts multiply, a hydrate digit multiplies its whole segment. Bonds,
 // charge and the radical dot are massless here. Returns null when an element has no standard atomic weight.
 export function formulaMolarMass(formula){
- let total=0;let mult=1;
- for(const m of formula.matchAll(/·([0-9]+)?|([A-Z][a-z]?)([₀-₉]*)/g)){
+ const stack=[0];let mult=1;
+ for(const m of formula.matchAll(/·([0-9]+)?|\(|\)([₀-₉]*)|([A-Z][a-z]?)([₀-₉]*)/g)){
   if(m[0].startsWith('·')){mult=m[1]?+m[1]:1;continue}
-  const e=BY_SYMBOL.get(m[2]);if(!e||e.m==null)return null;
-  const sub=m[3]?[...m[3]].reduce((a,c)=>a*10+SUBD.indexOf(c),0):1;
-  total+=e.m*sub*mult;
+  if(m[0]==='('){stack.push(0);continue}
+  const n=v=>v?[...v].reduce((a,c)=>a*10+SUBD.indexOf(c),0):1;
+  if(m[0].startsWith(')')){if(stack.length<2)return null;const g=stack.pop();stack[stack.length-1]+=g*n(m[2]);continue}
+  const e=BY_SYMBOL.get(m[3]);if(!e||e.m==null)return null;
+  stack[stack.length-1]+=e.m*n(m[4])*mult;
  }
- return Math.round(total*100)/100;
+ if(stack.length!==1)return null;
+ return Math.round(stack[0]*100)/100;
 }
 const h=React.createElement;
 const SUPD='⁰¹²³⁴⁵⁶⁷⁸⁹';const sup=n=>[...String(n)].map(d=>SUPD[+d]).join('');

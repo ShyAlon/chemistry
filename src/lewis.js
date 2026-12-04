@@ -21,7 +21,7 @@ export function parseFormula(f){
  if(used!==m[1])return null;
  return {counts,charge};
 }
-const val=s=>{const g=EL.get(s).g;return s==='He'?2:g<=2?g:g>=13?g-10:null};
+export const val=s=>{const g=EL.get(s).g;return s==='He'?2:g<=2?g:g>=13?g-10:null};
 const en=s=>EL.get(s).en??0;
 const period=s=>{const p=EL.get(s).p;return p>=9?6:p};
 function bondSum(st,i){return st.bonds.reduce((a,[x,y,o])=>a+(x===i||y===i?o:0),0)}
@@ -140,7 +140,7 @@ const CURATED={
  'C₂H₂':{atoms:[A('C',0),A('C',0),A('H',0),A('H',0)],bonds:[[0,1,3],[0,2,1],[1,3,1]]},
  'C₂H₆':{atoms:[A('C',0),A('C',0),...Array(6).fill(0).map(()=>A('H',0))],bonds:[[0,1,1],[0,2,1],[0,3,1],[0,4,1],[1,5,1],[1,6,1],[1,7,1]]},
 };
-const fixFc=st=>{st.atoms.forEach((t,i)=>{const v=val(t.sym);t.fc=v==null?0:v-t.lone-bondSum(st,i)});return st};
+export const fixFc=st=>{st.atoms.forEach((t,i)=>{const v=val(t.sym);t.fc=v==null?0:v-t.lone-bondSum(st,i)});return st};
 export function lewisFor(formula){
  const cur=CURATED[formula];
  if(cur){const st=fixFc({atoms:cur.atoms.map(a=>({...a})),bonds:cur.bonds.map(b=>[...b]),noResonance:cur.noResonance});st.allowSeparation=cur.allowSeparation;const r=finish(st,formula,'curated');return r}

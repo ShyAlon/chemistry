@@ -124,16 +124,40 @@ try{
   await js(`[...document.querySelectorAll('.tool-bar .tool-btn')].find(b=>b.textContent.includes('חזרה')).click()`);await wait(500);
   assert.ok((await js('location.hash')).includes('references/geometry'),'back returns to the geometry table');
   await call('Page.navigate',{url:origin+'/chemistry/index.html#/tools'});await ready('.tools-filter');await wait(300);
-  assert.equal(await js(`document.querySelectorAll('.tool-card').length`),1);
+  assert.equal(await js(`document.querySelectorAll('.tool-card').length`),2);
   await js(`(()=>{const i=document.querySelector('.tools-filter');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,'zzz');i.dispatchEvent(new Event('input',{bubbles:true}))})()`);await wait(200);
   assert.equal(await js(`document.querySelectorAll('.tool-card').length`),0,'filter hides non-matching tools');
   await js(`(()=>{const i=document.querySelector('.tools-filter');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,'צורה');i.dispatchEvent(new Event('input',{bubbles:true}))})()`);await wait(200);
   assert.equal(await js(`document.querySelectorAll('.tool-card').length`),1,'filter finds the VSEPR tool');
   assert.ok(!(await js(`document.documentElement.scrollWidth>innerWidth`)),'landing has no overflow at '+width);
  }
+
+ // Lewis tool: typed formula, resonance forms drawn, layout checks.
+ for(const width of [320,390,1280]){
+  await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
+  await call('Page.navigate',{url:origin+'/chemistry/index.html#/tools/lewis'});await ready('.tool-formula');await wait(300);
+  const setText=v=>js(`(()=>{const i=document.querySelector('.tool-formula');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,${JSON.stringify(v)});i.dispatchEvent(new Event('input',{bubbles:true}))})()`);
+  for(const [f,k] of [['CO3^2-',3],['NO3-',3],['SO4^2-',6],['O3',2],['H2O',1]]){
+   await setText(f);await wait(250);
+   assert.equal(await js(`document.querySelectorAll('.lewis-form svg').length`),k,f+' forms drawn');
+   assert.ok(!(await js(`document.documentElement.scrollWidth>innerWidth`)),'no overflow for '+f+' at '+width);
+  }
+  await setText('CO3^2-');await wait(250);
+  const t=await js(`(()=>({small:[...document.querySelectorAll('.tools-page *')].filter(e=>e.children.length===0&&e.textContent.trim()&&parseFloat(getComputedStyle(e).fontSize)<18&&!e.closest('svg')).map(e=>e.textContent.slice(0,20)),tap:[...document.querySelectorAll('.tools-page button,.tools-page a,.tools-page input')].filter(e=>e.getBoundingClientRect().height<44).map(e=>e.textContent)}))()`);
+  assert.deepEqual(t.small,[],'Lewis tool text is 18px or larger');assert.deepEqual(t.tap,[],'Lewis tool targets are 44px or taller');
+  await setText('NO3-');await wait(250);
+  const fcLine=await js(`(()=>{const l=[...document.querySelectorAll('.tool-step .line')].find(e=>e.textContent.includes('N +1'));const b=l&&l.querySelector('bdi[dir=ltr]');return b?b.textContent:null})()`);
+  assert.ok(fcLine&&fcLine.startsWith('N +1')&&fcLine.includes('O −1'),'formal-charge line is one left-to-right run at '+width+': '+fcLine);
+  await js(`[...document.querySelectorAll('.tool-chip')].find(b=>b.textContent==='NH₄⁺').click()`);await wait(250);
+  assert.equal(await js(`document.querySelector('.tool-formula').value`),'NH₄⁺');
+  await setText('NaCl');await wait(200);assert.ok((await js(`document.querySelector('.tools-empty').textContent`)).includes('יוני'),'ionic note');
+  await setText('xx');await wait(200);assert.ok((await js(`document.querySelector('.tools-empty').textContent`)).includes('לא הצלחתי'),'unreadable note');
+  await js(`[...document.querySelectorAll('.tool-bar .tool-btn')].find(b=>b.textContent.includes('איפוס')).click()`);await wait(150);
+  assert.equal(await js(`document.querySelector('.tool-formula').value`),'');assert.equal(await js(`document.querySelector('.tool-result')`),null,'reset clears the result');
+ }
  await call('Emulation.setDeviceMetricsOverride',{width:1280,height:700,deviceScaleFactor:1,mobile:false});
  await call('Page.navigate',{url:origin+'/chemistry/index.html#/course/84101/G1'});await ready('.header-tools');await wait(500);
  const wide=await js(`[...document.querySelectorAll('.header-tools button')].filter(e=>getComputedStyle(e).display!=='none'&&!e.closest('.hd-more')).map(e=>e.textContent.trim())`);
  assert.deepEqual(wide,['כל הקורסים','יום לימוד','כלים','מקראות','על המעבדה'],'wide screens keep every button on the bar');
- console.log('REFERENCES PASSED: no read-aloud trial entry, old route falls back to the landing, grouped landing, Tools landing with filter and VSEPR tool (prefill, chips, back, 18px text, no overflow at 320/390/1280), phone top bar with the עוד menu, Lewis section in the formula cards, geometry table with 15 drawings at 320/390/1280 without page overflow.');
+ console.log('REFERENCES PASSED: no read-aloud trial entry, old route falls back to the landing, grouped landing, Tools landing with filter, VSEPR and Lewis tools (prefill, chips, back, 18px text, no overflow at 320/390/1280), phone top bar with the עוד menu, Lewis section in the formula cards, geometry table with 15 drawings at 320/390/1280 without page overflow.');
 }finally{ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}

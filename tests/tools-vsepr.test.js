@@ -26,7 +26,7 @@ test('route parsing and prefill', () => {
  assert.equal(parseToolsRoute('/tools/nope').invalid,true);
 });
 test('landing filter', () => {
- assert.equal(filterTools('').length,1);assert.equal(filterTools('vsepr').length,1);assert.equal(filterTools('  צורה ').length,1);assert.equal(filterTools('qqq').length,0);
+ assert.equal(filterTools('').length,2);assert.equal(filterTools('vsepr').length,1);assert.equal(filterTools('  צורה ').length,1);assert.equal(filterTools('qqq').length,0);
 });
 test('angle wording is complete and the why line matches symmetry', () => {
  assert.match(vseprResult(4,1).angle,/180°/);assert.match(vseprResult(4,1).angle,/120°/);assert.match(vseprResult(4,1).angle,/90°/);

@@ -1,8 +1,9 @@
+import {revertContentText} from './content-text-revert.js';
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {createHash} from 'node:crypto';
 const J=f=>JSON.parse(readFileSync(new URL(f,import.meta.url),'utf8'));
 const strip=o=>typeof o==='string'?o.replace(/[\u2066\u2069]/g,''):Array.isArray(o)?o.map(strip):(o&&typeof o==='object')?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,strip(v)])):o;
 const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-const base=J('./g3-baseline-491a2fa.json'),m=J('./g3-rewrites.json'),cand=strip(J('../src/content/84101/topics/G3.json'));
+const base=J('./g3-baseline-491a2fa.json'),m=J('./g3-rewrites.json'),cand=strip(revertContentText(J('../src/content/84101/topics/G3.json')));
 test('G3 baseline is the pinned original main file',()=>{assert.equal(createHash('sha256').update(readFileSync(new URL('./g3-baseline-491a2fa.json',import.meta.url))).digest('hex'),'d9247dc965da35a799a9f0e2f019b6fb8cde249f6e5d3fe22431df4543811373');assert.equal(m.baselineSha256,'d9247dc965da35a799a9f0e2f019b6fb8cde249f6e5d3fe22431df4543811373')});
 test('G3 every rewrite is listed, its old side is the exact baseline and its new side is the exact candidate',()=>{
  const ids=new Set();

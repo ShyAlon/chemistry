@@ -1,7 +1,8 @@
+import {revertContentText} from './content-text-revert.js';
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {createHash} from 'node:crypto';
 const J=f=>JSON.parse(readFileSync(new URL(f,import.meta.url),'utf8'));
 const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-const m=J('./nuclear-E10-rewrites.json'),base=J('./fixtures/nuclear-E10-before-repair.json').content,cand=J('../src/content/nuclear/topics/E10.json').content;
+const m=J('./nuclear-E10-rewrites.json'),base=J('./fixtures/nuclear-E10-before-repair.json').content,cand=revertContentText(J('../src/content/nuclear/topics/E10.json')).content;
 test('Nuclear E10 baseline fixture is pinned',()=>{assert.equal(createHash('sha256').update(readFileSync(new URL('./fixtures/nuclear-E10-before-repair.json',import.meta.url))).digest('hex'),m.baselineSha256)});
 test('Nuclear E10 every changed baseline block is declared with its exact old content',()=>{
  const texts=new Set(cand.theory.map(x=>x.text));

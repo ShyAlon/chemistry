@@ -1,0 +1,205 @@
+{
+  "about": "Hebrew terminology for the study site. Each term has the preferred wording and banned variants (regular expressions, matched against every string in src). tests/hebrew-glossary.test.js fails with the file and place of any banned variant. Add a term here whenever a Hebrew error is found, then fix the text.",
+  "exemptFiles": {
+    "src/practice-corrections.json": "change log: keeps the old wording as the 'before' text",
+    "src/notation-corrections.json": "change log: keeps the old wording as the 'before' text",
+    "src/recap-corrections.json": "change log: keeps the old wording as the 'before' text",
+    "src/formula-content-corrections.json": "change log: keeps the old wording as the 'before' text",
+    "src/notation-blocks.json": "holds the 'before' text it replaces next to the new blocks",
+    "src/read-aloud/equation-readings.json": "read-aloud strings are spoken text and keep their own spelling of oxide names",
+    "src/read-aloud/speech.js": "read-aloud strings are spoken text and keep their own spelling of oxide names",
+    "src/paper-discussions.js": "page numbers and the link point into an external published paper, which is a real citation"
+  },
+  "terms": [
+    {
+      "id": "period",
+      "preferred": "מחזור",
+      "banned": [
+        {
+          "pattern": "עידן|עידנ",
+          "note": "mistranslation of 'period'"
+        },
+        {
+          "pattern": "שורה [2-7](?![0-9])",
+          "note": "a period of the periodic table is a מחזור, not a שורה"
+        },
+        {
+          "pattern": "(?:לאורך ה?|בתוך |באותה |מספר ה)שורה(?! ישרה)",
+          "note": "period meaning along the table"
+        }
+      ],
+      "note": "A row of numbers or a line of text stays שורה; a period of the periodic table is מחזור. A group is קבוצה or טור as already used on the site.",
+      "source": "Shy, 2026-12-04"
+    },
+    {
+      "id": "nitric-oxide",
+      "preferred": "חנקן חד-חמצני",
+      "banned": [
+        {
+          "pattern": "מונחמצן",
+          "note": "garbled"
+        },
+        {
+          "pattern": "חנקן חמצני"
+        }
+      ],
+      "note": "NO",
+      "source": "Shy, 2026-12-04"
+    },
+    {
+      "id": "oxide-names",
+      "preferred": "חד-חמצני, דו-חמצני, תלת-חמצני (hyphenated)",
+      "banned": [
+        {
+          "pattern": "(?:פחמן|גופרית|חנקן|סיליקון|חמצן) (?:דו|חד|תלת) חמצני",
+          "note": "missing hyphen"
+        },
+        {
+          "pattern": "(?:דו|חד|תלת)חמצני",
+          "note": "missing hyphen"
+        }
+      ],
+      "note": "The corpus writes oxide prefixes with a hyphen.",
+      "source": "Shy, 2026-12-04"
+    },
+    {
+      "id": "slide",
+      "preferred": "חומרי הקורס (no slide, page or recitation numbers in app text)",
+      "banned": [
+        {
+          "pattern": "שקופית|שקופיות",
+          "note": "slide reference"
+        },
+        {
+          "pattern": "(?<![א-ת])(?:ב|מ|ש|ו)?ה?שקף(?![א-ת])",
+          "note": "slide reference (שקף); the verb 'to reflect' appears as לשקף and is allowed"
+        },
+        {
+          "pattern": "(?<![א-ת])ע?מ׳ ?\\d|עמ׳ \\d",
+          "note": "page number"
+        },
+        {
+          "pattern": "עמוד(?:ים)? \\d+(?! עד)(?<!כרך \\d+, עמודים \\d+)",
+          "note": "page number (journal citations 'כרך N, עמודים X עד Y' are allowed)"
+        },
+        {
+          "pattern": "(?<!סט )(?<![א-ת])(?:מ|ב|ו|ל)?תרגולים? \\d",
+          "note": "recitation number"
+        },
+        {
+          "pattern": "מתרגולים? ",
+          "note": "recitation reference"
+        },
+        {
+          "pattern": "תרגילי? בית \\d+(?!\\d*%)",
+          "note": "homework number"
+        },
+        {
+          "pattern": "(?<![א-ת])(?:כ|ב|מ|ש|ל)?ה?(?:הרצאה|הרצאות|הרצאת)(?![א-ת])",
+          "note": "lecture reference"
+        },
+        {
+          "pattern": "(?<![א-ת])(?:ב|מ|ש)?ה?שיעורים? \\d+(?!\\d*[.%])",
+          "note": "lesson number"
+        },
+        {
+          "pattern": "Recap lesson|שיעור הכנה",
+          "note": "lesson name"
+        },
+        {
+          "pattern": "(?<![א-ת])(?:ב|מ|ש|ו|כ)?ה?מצגת",
+          "note": "slide deck"
+        },
+        {
+          "pattern": "\\.(?:pdf|docx)(?![a-zA-Z/])",
+          "note": "file name of course material"
+        }
+      ],
+      "note": "Say what the course material says, not where.",
+      "source": "Shy, 2026-12-04"
+    },
+    {
+      "id": "arm",
+      "preferred": "זרוע is feminine: שלוש, ארבע, חמש, שש זרועות",
+      "banned": [
+        {
+          "pattern": "(?:שלושה|ארבעה|חמישה|שישה|שבעה|שמונה|תשעה|עשרה|שניים|שני) זרועות"
+        }
+      ],
+      "note": "number and adjective agreement",
+      "source": "Shy, 2026-12-04"
+    },
+    {
+      "id": "repel",
+      "preferred": "דוחות זו את זו (VSEPR)",
+      "banned": [
+        {
+          "pattern": "דוהות"
+        }
+      ],
+      "note": "letter swap ח/ה",
+      "source": "Shy, 2026-12-04"
+    },
+    {
+      "id": "course-phrasing",
+      "preferred": "כהפשטה נניח ש...",
+      "banned": [
+        {
+          "pattern": "הסיבה המקובלת בקורס"
+        }
+      ],
+      "note": "course-source phrasing",
+      "source": "Shy, 2026-12-04"
+    },
+    {
+      "id": "garbles",
+      "preferred": "the corrected word",
+      "banned": [
+        {
+          "pattern": "בתוךן"
+        },
+        {
+          "pattern": "ההפוךי"
+        },
+        {
+          "pattern": "הפניםי"
+        },
+        {
+          "pattern": "זההה"
+        },
+        {
+          "pattern": "מקטלז"
+        },
+        {
+          "pattern": "נדוך חזרה",
+          "note": "nano N3: מתפרק חזרה"
+        },
+        {
+          "pattern": "כמות הלוג",
+          "note": "E13 quiz 10: מנת התגובה שבתוך הלוג"
+        },
+        {
+          "pattern": "גם במם"
+        }
+      ],
+      "note": "typos found on 2026-12-04 and fixed",
+      "source": "Shy, 2026-12-04"
+    },
+    {"id": "topic-codes", "preferred": "name the topic in words", "banned": [{"pattern": "(?<=[א-ת]-|[א-ת] |[א-ת]\\()(?:P|G|E|SS)\\d{1,2}(?![A-Za-z0-9_\\-°⁰-₉⁺⁻])", "note": "internal topic code in student text; name the topic instead"}], "note": "Topic codes are internal ids. Student text names the topic.", "source": "Reviewer ruling, 2026-12-04"}
+  ],
+  "pillRules": {
+    "about": "How element symbols and formulas become pills (src/element-pills.js, tests/formula-pills.test.js). Recorded here so a text change does not break them.",
+    "rules": [
+      "Every occurrence of a formula pills, ions and hydrates included; text is never changed.",
+      "Denylist: abbreviations such as FC, PV, UV, CB, VB, SI, BCC, FCC, ICP and the coordination number CN stay prose.",
+      "Ion rule: the charge superscript stays inside the pill; unit exponents (K⁻¹, m⁻²) never count as charges.",
+      "Bare symbol lists: bracketed lists of two or more symbols (R1) and unbracketed lists of three or more with a two-letter symbol (R2) pill each symbol. The final ו-X or או X counts as part of the list.",
+      "Every list item must be a table symbol. A list never pills when a subscript, charge, slash, dot, equals or letter touches it, or when its last item carries a charge.",
+      "Parenthesised groups pill whole when they are part of a formula; quantities and oxidation states in parentheses never pill."
+    ]
+  },
+  "skipKeys": {
+  "title": "topic titles carry their own code ('נושא E7 - ...'); the code in titles is a separate open question for Shy",
+    "provenance": "internal bookkeeping for the maintainers, never rendered in the app; it names the original files"
+  }
+}

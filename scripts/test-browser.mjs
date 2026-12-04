@@ -212,7 +212,7 @@ try{
   assert.ok(await js(`document.querySelector('.source-popover').textContent.includes('terms.hebrew-academy.org.il')`));
   if(width===667)await shot('source-landscape-'+width);
   await call('Page.navigate',{url:origin+'/chemistry/index.html#/course/84102/P7'});await ready('.topic-hero');assert.equal(await js(`document.querySelectorAll('.source-popover').length`),0);
-  await tap('.topic-hero .source-trigger');await ready('.source-popover');await bounds();assert.ok(await js(`document.querySelector('.source-popover').textContent.includes('שיעורים 7-8')`));
+  await tap('.topic-hero .source-trigger');await ready('.source-popover');await bounds();assert.ok(await js(`document.querySelector('.source-popover').textContent.includes('זה נושא שחוזר הרבה בתרגילים')`));
   if(width===320)await shot('lesson-source-'+width);
   await tap('.source-close');
   // Credits and their original outgoing links remain in the disclosure.

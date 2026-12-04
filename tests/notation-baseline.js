@@ -1,11 +1,12 @@
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
+import {revertContentText} from './content-text-revert.js';
 export const notationCorrections=JSON.parse(readFileSync(new URL('../src/notation-corrections.json',import.meta.url)));
 // Reconstruct the reviewed pre-notation topic: each group of blocks created by
 // the formula-readability pass (marked notationOf=<original index>) is replaced
 // by the original paragraph it came from. Anything unmarked is untouched.
 export function undoNotation(topic){
- const t=structuredClone(topic);
+ const t=revertContentText(topic);
  undoFormulaReview(t);
  const list=notationCorrections.filter(c=>c.topic===t.id);
  const theory=t.content.theory;const out=[];

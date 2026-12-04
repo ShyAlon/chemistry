@@ -1,3 +1,4 @@
+import {revertCourseText} from './content-text-revert.js';
 import {revertG11,revertG1} from './g11-revert.js';
 import {fixT40} from './g15-t40.js';
 import catalogueSource from '#catalogue';
@@ -19,7 +20,7 @@ const w=(id,i)=>blocksText(layer[id].worked[i]);
 const e=id=>exam.find(e=>e.id===id).parts.map(blocksText).join(' ');
 
 test('final preparation is append-only on exact reviewed main; every other byte of the parsed catalogue is retained',()=>{
- const original=structuredClone(catalogue);
+ const original=structuredClone(catalogue);original.courses=original.courses.map(revertCourseText); // the content-text sweep is pinned in fixtures/content-text-before.json
  // Nuclear E5 was intentionally repaired (source coverage). Its pre-repair topic is kept verbatim as a fixture so the
  // original hash still proves every OTHER topic is byte-identical; E5 itself is pinned by the nuclear snapshot test.
  {const n=original.courses.find(c=>c.id==='nuclear'),i=n.topics.findIndex(t=>t.id==='E5');n.topics[i]=JSON.parse(readFileSync(new URL('./fixtures/nuclear-E5-before-repair.json',import.meta.url)))}

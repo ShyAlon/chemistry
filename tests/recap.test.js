@@ -1,3 +1,4 @@
+import {revertCourseText} from './content-text-revert.js';
 import {revertG11,revertG1} from './g11-revert.js';
 import {fixT40} from './g15-t40.js';
 import catalogueSource from '#catalogue';
@@ -9,7 +10,7 @@ import {beforeRecap} from './practice-baseline.js';
 import {undoNotation} from './notation-baseline.js';
 import {numericCorrect,parseRoute} from '../src/logic.js';
 import {courses as formulas} from '../src/reference-formulas.js';
-const data=structuredClone(catalogueSource);
+const data=structuredClone(catalogueSource);data.courses=data.courses.map(revertCourseText); // reviewed pre-sweep wording; the sweep is pinned in fixtures/content-text-before.json
 const course=data.courses[0],added=course.topics.slice(10,12),find=id=>course.topics.find(t=>t.id===id);
 const digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 const q=(t,n)=>find(t).content.quiz.find(q=>q.id===n);

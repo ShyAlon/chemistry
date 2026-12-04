@@ -1,9 +1,10 @@
+import {revertContentText} from './content-text-revert.js';
 import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {createHash} from 'node:crypto';
 const J=f=>JSON.parse(readFileSync(new URL(f,import.meta.url),'utf8'));
 const strip=o=>typeof o==='string'?o.replace(/[\u2066\u2069]/g,''):Array.isArray(o)?o.map(strip):(o&&typeof o==='object')?Object.fromEntries(Object.entries(o).map(([k,v])=>[k,strip(v)])):o;
 const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const noId=o=>{const {id,...r}=o;return r};
-const base=J('./g8-baseline-0e71ee4.json'),m=J('./g8-rewrites.json'),cand=strip(J('../src/content/84101/topics/G8.json'));
+const base=J('./g8-baseline-0e71ee4.json'),m=J('./g8-rewrites.json'),cand=strip(revertContentText(J('../src/content/84101/topics/G8.json')));
 test('G8 baseline is the pinned original main file',()=>{assert.equal(createHash('sha256').update(readFileSync(new URL('./g8-baseline-0e71ee4.json',import.meta.url))).digest('hex'),m.baselineSha256)});
 test('G8 every rewrite of a baseline block is listed, old is the exact baseline and new the exact candidate',()=>{
  const ids=cand.content.theory.filter(x=>x.id&&!x.batch5),body=base.content.theory.filter(b=>b.style!=='Heading');

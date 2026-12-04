@@ -1,0 +1,5 @@
+.lewis-box{margin-top:10px;padding-top:8px;border-top:1px solid var(--line,#243044)}
+.lewis-box h3{font-size:15px;margin:0 0 6px}
+.lewis-svg{display:block;width:100%;height:auto;margin:4px auto;color:var(--text,#e8edf6)}
+.lewis-box ul{margin:6px 0 0;padding-inline-start:18px;font-size:15px}
+.lewis-note{font-size:15px;color:var(--muted,#a4b0c4);margin:6px 0 0}

@@ -1,6 +1,8 @@
 import React from 'react';
 import {createPortal} from 'react-dom';
 import {elements} from './reference-data.js';
+import {lewisFor} from './lewis.js';
+import {LewisSvg,plan as lewisPlan} from './lewis-svg.js';
 // Element pills: an isotope written in prose (²³⁸U, U-235) becomes one small left-to-right pill, so Hebrew text around it
 // cannot reorder it. Tap, click, hover or keyboard focus opens a card with the element's data (reference-data.js: NIST, CIAAW,
 // PubChem). The authored text is never changed: the pill shows the same characters, search and read-aloud read the source.
@@ -168,6 +170,27 @@ export function ElementPill({sym,a,cardContent,ariaLabel,cls,children}){
    h('button',{type:'button',className:'el-card-close','aria-label':'סגירה',onClick:()=>{close();ref.current&&ref.current.focus()}},'✕'),
    cardContent||h(IsotopeCard,{sym,a})),document.body));
 }
+// Lewis section: structure from the engine in lewis.js, shown only when the structure passed its checks.
+function LewisPanel({formula}){
+ const r=lewisFor(formula);
+ const lab='מבנה לואיס';
+ if(r.status==='ion')return null;
+ if(r.status==='metalion')return h('div',{className:'lewis-box'},h('h3',null,lab),h('p',{className:'lewis-note'},'יון של מתכת: מבנה לואיס מתאים לאטומים לא־מתכתיים, ולכן לא מוצג כאן.'));
+ if(r.status==='none'&&r.reason==='metal-compound')return h('div',{className:'lewis-box'},h('h3',null,lab),h('p',{className:'lewis-note'},'לא בטוח: בתרכובת עם מתכת אין כאן הכרעה בין מבנה יוני למולקולרי, ולכן מבנה לואיס לא מוצג.'));
+ if(r.status==='ionic')return h('div',{className:'lewis-box'},h('h3',null,lab),h('p',{className:'lewis-note'},'חומר יוני: אין מבנה לואיס של מולקולה. הנוסחה מתארת יחס בין יונים.'));
+ if(r.status==='none')return /[A-Z].*[A-Z]|[₂-₉]/.test(formula)&&!/[−=≡–·]/.test(formula)?h('div',{className:'lewis-box'},h('h3',null,lab),h('p',{className:'lewis-note'},'לא בטוח: המבנה הזה מחוץ למודל שהקורס מלמד, ולכן לא מוצג כאן.')):null;
+ const st=r.structure,ion=r.charge!==0;
+ const notes=[];
+ const omitted=lewisPlan(st,r.charge).omitted;
+ if(r.radical)notes.push('רדיקל: יש אלקטרון לא מזווג (נקודה בודדת).');
+ if(r.resonance)notes.push('יש מבני תהודה: הקשר הכפול יכול לעבור בין אטומים שווים, והמבנה האמיתי הוא ממוצע שלהם.');
+ if(r.expanded)notes.push('אוקטט מורחב: האטום המרכזי (מחזור 3 ומעלה) עם יותר מ־8 אלקטרונים, כדי להקטין מטען פורמלי.');
+ if(r.deficient)notes.push('חסר אלקטרונים: פחות מ־8 סביב האטום המרכזי.');
+ if(ion)notes.push(h('span',{key:'ion'},'יון: המטען הכולל ',h('bdi',{dir:'ltr'},(r.charge>0?'+':'−')+Math.abs(r.charge)),' כתוב ליד הסוגריים.'));
+ if(st.atoms.some(a=>a.fc)&&omitted.length<st.atoms.filter(a=>a.fc).length)notes.push('מטענים פורמליים מסומנים בעיגול ליד האטום.');
+ if(omitted.length)notes.push(h('span',{key:'fc'},'מטענים פורמליים'+(omitted.length<st.atoms.filter(a=>a.fc).length?' נוספים':'')+': ',omitted.map((o,k)=>h(React.Fragment,{key:k},k?', ':'',h('bdi',{dir:'ltr'},o.sym+' '+(o.fc>0?'+':'−')+Math.abs(o.fc))))));
+ return h('div',{className:'lewis-box'},h('h3',null,lab),h(LewisSvg,{st,total:r.charge,label:'מבנה לואיס של '+formula}),notes.length?h('ul',null,notes.map((t,i)=>h('li',{key:i},t))):null);
+}
 // The formula card: computed molar mass as the headline, the constituent elements with their atomic masses below.
 export function FormulaCard({formula}){
  const toks=formula.match(/[A-Z][a-z]?/g)||[];const seen=new Set(toks);
@@ -179,7 +202,8 @@ export function FormulaCard({formula}){
   h('dl',null,
    row('מסה מולרית מחושבת',h('bdi',{dir:'ltr'},mass!=null?mass+' g/mol':'לא זמינה (ללא ערך תקני)')),
    [...seen].map(sym=>{const e=BY_SYMBOL.get(sym);return row(sym,e?h(React.Fragment,null,e.he,' · ',h('bdi',{dir:'ltr'},e.m!=null?e.m+' u':'')):sym)}),
-   note?row('הערה',note):null));
+   note?row('הערה',note):null),
+  h(LewisPanel,{formula}));
 }
 export function FormulaPill({formula,children}){
  return h(ElementPill,{ariaLabel:'כרטיס נוסחה '+formula,cls:'el-pill-formula',cardContent:h(FormulaCard,{formula})},children);

@@ -60,5 +60,20 @@ try{
   assert.ok(await js(`[...document.querySelectorAll('.geo-table svg')].every(e=>{const r=e.getBoundingClientRect();return r.width>=80&&r.height>=70})`),'drawings stay readable');
   await shot('geometry-'+width);
  }
- console.log('REFERENCES PASSED: no read-aloud trial entry, old route falls back to the landing, grouped landing, geometry table with 15 drawings at 320/390/1280 without page overflow.');
+ for(const width of [320,390]){
+  await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
+  await call('Page.navigate',{url:origin+'/chemistry/index.html#/course/84102/P15'});await wait(1500);
+  for(const [f,expect] of [['SO₄²⁻','תהודה'],['SO₂','אוקטט מורחב'],['NO','רדיקל'],['BF₃','חסר אלקטרונים'],['BF₄⁻','יון'],['AlCl₄⁻','יון'],['ICl₄⁻','אוקטט מורחב'],['PCl₅','אוקטט מורחב']]){
+   assert.ok(await js(`(()=>{const e=[...document.querySelectorAll('.el-pill-formula')].find(x=>x.textContent===${JSON.stringify(f)});if(!e)return false;e.scrollIntoView({block:'center'});e.click();return true})()`),'pill '+f);await wait(400);
+   assert.ok(await js(`!!document.querySelector('.el-card .lewis-svg')`),'Lewis drawing for '+f);
+   assert.ok((await js(`document.querySelector('.el-card .lewis-box').innerText`)).includes(expect),f+' note');
+   assert.ok(await js(`(()=>{const c=document.querySelector('.el-card').getBoundingClientRect(),v=document.querySelector('.el-card .lewis-svg').getBoundingClientRect();return v.width>=120&&v.left>=c.left&&v.right<=c.right+1})()`),'drawing fits the card at '+width);
+   assert.ok(await js(`(()=>{const sv=document.querySelector('.el-card .lewis-svg');const num=(e,k)=>+e.getAttribute(k);const dots=[...sv.querySelectorAll(':scope > circle')].map(c=>[num(c,'cx'),num(c,'cy')]);const labels=[...sv.querySelectorAll(':scope > text:not(.lewis-total)')].map(t=>[num(t,'x'),num(t,'y')]);const segs=[...sv.querySelectorAll(':scope > line')].map(l=>[[num(l,'x1'),num(l,'y1')],[num(l,'x2'),num(l,'y2')]]);const dseg=(p,[u,v])=>{const dx=v[0]-u[0],dy=v[1]-u[1],L2=dx*dx+dy*dy||1;let t=((p[0]-u[0])*dx+(p[1]-u[1])*dy)/L2;t=Math.max(0,Math.min(1,t));return Math.hypot(p[0]-u[0]-t*dx,p[1]-u[1]-t*dy)};return [...sv.querySelectorAll(':scope > g')].every(g=>{const c=g.querySelector('circle');const q=[num(c,'cx'),num(c,'cy')],r=num(c,'r');const dd=labels.map(l=>Math.hypot(l[0]-q[0],l[1]-q[1]));if(dd.indexOf(Math.min(...dd))!==+g.getAttribute('data-atom'))return false;return dots.every(d=>Math.hypot(d[0]-q[0],d[1]-q[1])-r-1.9>=2.99)&&dd.every((x,k)=>x-r-9.5>=(k===+g.getAttribute('data-atom')?0.99:2.99))&&segs.every(sg=>dseg(q,sg)-r-1>=2.99)})})()`),'charge badges keep 3 units clear and sit nearest their atom: '+f+' at '+width);
+   const isIon=/[⁺⁻]/.test(f);
+   assert.equal(await js(`!!document.querySelector('.el-card .lewis-svg .lewis-bracket')&&!!document.querySelector('.el-card .lewis-svg .lewis-total')`),isIon,'bracket and total charge exactly for ions: '+f);
+   if(f==='BF₄⁻'||f==='AlCl₄⁻')assert.ok((await js(`document.querySelector('.el-card .lewis-box').innerText`)).includes('מטענים פורמליים'),'omitted formal charge is listed: '+f);
+   await js(`document.querySelector('.el-card-close').click()`);await wait(200);
+  }
+ }
+ console.log('REFERENCES PASSED: no read-aloud trial entry, old route falls back to the landing, grouped landing, Lewis section in the formula cards, geometry table with 15 drawings at 320/390/1280 without page overflow.');
 }finally{ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}

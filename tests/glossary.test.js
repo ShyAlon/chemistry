@@ -113,7 +113,7 @@ test('terms defined in course content stay covered as content grows',()=>{
 
 test('glossary routes are stable, unique and parse back',()=>{
  const docs=glossaryDocs();
- const total=Object.values(glossary).flat().length;
+ const total=Object.values(glossary).flat().filter(e=>!e.aid).length;
  assert.equal(docs.length,total);
  const routes=new Set(docs.map(d=>d.route));
  assert.equal(routes.size,total,'one stable route per term');

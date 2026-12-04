@@ -41,6 +41,7 @@ export function Glossary({course,route}){
      {g.items.map(e=><div key={e.slug} id={'g-'+e.slug} className="g-term">
       <dt>{bidiElement('span',{},e.he)}{e.en&&<bdi dir="ltr" className="g-en">{e.en}</bdi>}</dt>
       <dd>
+       {e.say&&<p className="g-say">איך אומרים: <bdi dir="ltr">{e.say}</bdi></p>}
        {bidiElement('p',{},e.def)}
        {e.eq&&<Formula expr={e.eq} symbols={e.eqSymbols}/>}
        {e.note&&bidiElement('p',{className:'ref-note'},'הערה על חומר הקורס: '+e.note)}

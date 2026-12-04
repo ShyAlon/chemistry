@@ -1,0 +1,25 @@
+.cx-page{max-width:880px;margin:0 auto;padding:16px 14px 80px}
+.cx-head h1{margin:6px 0 8px;font-size:clamp(24px,6vw,36px)}
+.cx-sheet{margin:12px 0;padding:0}
+.cx-sheet>summary{cursor:pointer;list-style:none;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.cx-sheet>summary::-webkit-details-marker{display:none}
+.cx-sheet>summary h2{margin:0;font-size:20px}
+.cx-counts{display:flex;flex-wrap:wrap;gap:6px}
+.cx-chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:13px;border:1px solid rgba(113,228,244,.35)}
+.cx-chip.cx-method-only{border-color:rgba(255,211,105,.5)}
+.cx-chip.cx-not-covered{border-color:rgba(255,140,140,.5)}
+.cx-rows{list-style:none;margin:0;padding:0 16px 8px}
+.cx-row{padding:10px 0;border-top:1px solid rgba(255,255,255,.09)}
+.cx-q{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.cx-links{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
+.cx-links a{display:inline-block;padding:6px 0;min-height:32px;color:var(--accent,#71e4f4)}
+.cx-reason{margin:6px 0 0}
+.cx-lessons{padding:0 16px 14px}
+.cx-lessons h3{margin:8px 0}
+.cx-lesson{padding:6px 0;border-top:1px solid rgba(255,255,255,.09)}
+.cx-lesson>a{font-weight:600}
+.cx-sheet>summary{position:relative;padding-inline-end:44px}
+.cx-sheet>summary::after{content:'+';position:absolute;inset-inline-end:16px;top:12px;font-size:22px;color:var(--accent,#71e4f4)}
+.cx-sheet[open]>summary::after{content:'−'}
+.cx-topic{display:block;font-size:14px;opacity:.8}
+.cx-item{white-space:nowrap;font-weight:600}

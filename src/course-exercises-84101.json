@@ -1,0 +1,2702 @@
+{
+ "course": "84101",
+ "sheets": [
+  {
+   "id": "review",
+   "title": "תרגיל חזרה: חומר תחילת הקורס",
+   "rows": [
+    {
+     "ref": "Q1א-ה",
+     "label": "שאלה 1 סעיפים א-ה",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G1",
+       "kind": "worked",
+       "id": "20"
+      },
+      {
+       "topic": "G1",
+       "kind": "theory",
+       "id": "G1-t41"
+      }
+     ]
+    },
+    {
+     "ref": "Q1ו-ז",
+     "label": "שאלה 1 סעיפים ו-ז",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G1",
+       "kind": "worked",
+       "id": "5"
+      }
+     ]
+    },
+    {
+     "ref": "Q1ח-ט",
+     "label": "שאלה 1 סעיפים ח-ט",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G1",
+       "kind": "worked",
+       "id": "21"
+      },
+      {
+       "topic": "G1",
+       "kind": "theory",
+       "id": "G1-t37"
+      }
+     ]
+    },
+    {
+     "ref": "Q1י",
+     "label": "שאלה 1 סעיף י",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G1",
+       "kind": "quiz",
+       "id": "6"
+      }
+     ]
+    },
+    {
+     "ref": "Q1יא-יב",
+     "label": "שאלה 1 סעיפים יא-יב",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G1",
+       "kind": "worked",
+       "id": "21"
+      },
+      {
+       "topic": "G1",
+       "kind": "theory",
+       "id": "G1-t06"
+      }
+     ]
+    },
+    {
+     "ref": "Q1יג-יד",
+     "label": "שאלה 1 סעיפים יג-יד",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G1",
+       "kind": "quiz",
+       "id": "3"
+      },
+      {
+       "topic": "G1",
+       "kind": "quiz",
+       "id": "8"
+      },
+      {
+       "topic": "G1",
+       "kind": "theory",
+       "id": "G1-t07"
+      }
+     ]
+    },
+    {
+     "ref": "Q2א",
+     "label": "שאלה 2 סעיף א",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G1",
+       "kind": "worked",
+       "id": "16"
+      }
+     ]
+    },
+    {
+     "ref": "Q2ב",
+     "label": "שאלה 2 סעיף ב",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G1",
+       "kind": "worked",
+       "id": "6"
+      }
+     ]
+    },
+    {
+     "ref": "Q2ג",
+     "label": "שאלה 2 סעיף ג",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G1",
+       "kind": "worked",
+       "id": "17"
+      }
+     ]
+    },
+    {
+     "ref": "Q2ד",
+     "label": "שאלה 2 סעיף ד",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G1",
+       "kind": "worked",
+       "id": "7"
+      }
+     ]
+    },
+    {
+     "ref": "Q2ה",
+     "label": "שאלה 2 סעיף ה",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G1",
+       "kind": "worked",
+       "id": "18"
+      }
+     ]
+    },
+    {
+     "ref": "Q2ו",
+     "label": "שאלה 2 סעיף ו",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G1",
+       "kind": "worked",
+       "id": "8"
+      }
+     ]
+    },
+    {
+     "ref": "Q2ז",
+     "label": "שאלה 2 סעיף ז",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G1",
+       "kind": "worked",
+       "id": "19"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ex2",
+   "title": "תרגיל 2",
+   "rows": [
+    {
+     "ref": "Q1",
+     "label": "שאלה 1",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G2",
+       "kind": "worked",
+       "id": "1"
+      },
+      {
+       "topic": "G2",
+       "kind": "theory",
+       "id": "G2-t02"
+      },
+      {
+       "topic": "G2",
+       "kind": "quiz",
+       "id": "20"
+      },
+      {
+       "topic": "G3",
+       "kind": "quiz",
+       "id": "14"
+      },
+      {
+       "topic": "G3",
+       "kind": "theory",
+       "id": "G3-t30"
+      }
+     ]
+    },
+    {
+     "ref": "Q2",
+     "label": "שאלה 2",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G2",
+       "kind": "worked",
+       "id": "2"
+      },
+      {
+       "topic": "G2",
+       "kind": "quiz",
+       "id": "4"
+      },
+      {
+       "topic": "G2",
+       "kind": "worked",
+       "id": "15"
+      },
+      {
+       "topic": "G2",
+       "kind": "quiz",
+       "id": "19"
+      },
+      {
+       "topic": "G3",
+       "kind": "worked",
+       "id": "8"
+      },
+      {
+       "topic": "G3",
+       "kind": "quiz",
+       "id": "15"
+      },
+      {
+       "topic": "G3",
+       "kind": "theory",
+       "id": "G3-t31"
+      }
+     ]
+    },
+    {
+     "ref": "Q3",
+     "label": "שאלה 3",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G2",
+       "kind": "worked",
+       "id": "18"
+      },
+      {
+       "topic": "G2",
+       "kind": "worked",
+       "id": "6"
+      },
+      {
+       "topic": "G2",
+       "kind": "quiz",
+       "id": "8"
+      },
+      {
+       "topic": "G2",
+       "kind": "quiz",
+       "id": "9"
+      },
+      {
+       "topic": "G3",
+       "kind": "worked",
+       "id": "9"
+      },
+      {
+       "topic": "G3",
+       "kind": "quiz",
+       "id": "16"
+      },
+      {
+       "topic": "G3",
+       "kind": "theory",
+       "id": "G3-t31"
+      }
+     ]
+    },
+    {
+     "ref": "Q4",
+     "label": "שאלה 4",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G2",
+       "kind": "worked",
+       "id": "17"
+      },
+      {
+       "topic": "G2",
+       "kind": "worked",
+       "id": "7"
+      },
+      {
+       "topic": "G3",
+       "kind": "worked",
+       "id": "10"
+      }
+     ]
+    },
+    {
+     "ref": "Q5",
+     "label": "שאלה 5",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G2",
+       "kind": "quiz",
+       "id": "2"
+      },
+      {
+       "topic": "G2",
+       "kind": "quiz",
+       "id": "3"
+      },
+      {
+       "topic": "G2",
+       "kind": "worked",
+       "id": "14"
+      },
+      {
+       "topic": "G2",
+       "kind": "quiz",
+       "id": "18"
+      },
+      {
+       "topic": "G3",
+       "kind": "theory",
+       "id": "G3-t16"
+      },
+      {
+       "topic": "G3",
+       "kind": "theory",
+       "id": "G3-t18"
+      },
+      {
+       "topic": "G3",
+       "kind": "worked",
+       "id": "6"
+      }
+     ]
+    },
+    {
+     "ref": "Q6",
+     "label": "שאלה 6",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G2",
+       "kind": "worked",
+       "id": "16"
+      },
+      {
+       "topic": "G2",
+       "kind": "worked",
+       "id": "8"
+      },
+      {
+       "topic": "G2",
+       "kind": "quiz",
+       "id": "13"
+      },
+      {
+       "topic": "G3",
+       "kind": "theory",
+       "id": "G3-t23"
+      },
+      {
+       "topic": "G3",
+       "kind": "worked",
+       "id": "6"
+      },
+      {
+       "topic": "G3",
+       "kind": "quiz",
+       "id": "10"
+      }
+     ]
+    },
+    {
+     "ref": "Q7",
+     "label": "שאלה 7",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G2",
+       "kind": "worked",
+       "id": "19"
+      },
+      {
+       "topic": "G2",
+       "kind": "worked",
+       "id": "9"
+      },
+      {
+       "topic": "G2",
+       "kind": "quiz",
+       "id": "14"
+      },
+      {
+       "topic": "G3",
+       "kind": "worked",
+       "id": "11"
+      },
+      {
+       "topic": "G3",
+       "kind": "quiz",
+       "id": "17"
+      }
+     ]
+    },
+    {
+     "ref": "Q8",
+     "label": "שאלה 8",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G2",
+       "kind": "worked",
+       "id": "13"
+      },
+      {
+       "topic": "G2",
+       "kind": "quiz",
+       "id": "5"
+      },
+      {
+       "topic": "G2",
+       "kind": "theory",
+       "id": "G2-t06"
+      },
+      {
+       "topic": "G3",
+       "kind": "theory",
+       "id": "G3-t23"
+      },
+      {
+       "topic": "G3",
+       "kind": "worked",
+       "id": "6"
+      },
+      {
+       "topic": "G3",
+       "kind": "quiz",
+       "id": "10"
+      }
+     ]
+    },
+    {
+     "ref": "Q9",
+     "label": "שאלה 9",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G2",
+       "kind": "worked",
+       "id": "20"
+      },
+      {
+       "topic": "G2",
+       "kind": "worked",
+       "id": "10"
+      },
+      {
+       "topic": "G2",
+       "kind": "quiz",
+       "id": "12"
+      },
+      {
+       "topic": "G3",
+       "kind": "theory",
+       "id": "G3-t23"
+      },
+      {
+       "topic": "G3",
+       "kind": "worked",
+       "id": "6"
+      },
+      {
+       "topic": "G3",
+       "kind": "quiz",
+       "id": "10"
+      }
+     ]
+    },
+    {
+     "ref": "Q10",
+     "label": "שאלה 10",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G3",
+       "kind": "worked",
+       "id": "2"
+      },
+      {
+       "topic": "G3",
+       "kind": "quiz",
+       "id": "1"
+      },
+      {
+       "topic": "G3",
+       "kind": "quiz",
+       "id": "2"
+      }
+     ]
+    },
+    {
+     "ref": "Q11",
+     "label": "שאלה 11",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "G3",
+       "kind": "worked",
+       "id": "4"
+      }
+     ]
+    },
+    {
+     "ref": "Q12",
+     "label": "שאלה 12",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "G3",
+       "kind": "quiz",
+       "id": "4"
+      }
+     ]
+    },
+    {
+     "ref": "Q13",
+     "label": "שאלה 13",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "G3",
+       "kind": "theory",
+       "id": "G3-t23"
+      },
+      {
+       "topic": "G3",
+       "kind": "worked",
+       "id": "6"
+      },
+      {
+       "topic": "G3",
+       "kind": "quiz",
+       "id": "10"
+      }
+     ]
+    },
+    {
+     "ref": "Q14",
+     "label": "שאלה 14",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G3",
+       "kind": "worked",
+       "id": "13"
+      },
+      {
+       "topic": "G3",
+       "kind": "quiz",
+       "id": "18"
+      }
+     ]
+    },
+    {
+     "ref": "Q15",
+     "label": "שאלה 15",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G3",
+       "kind": "worked",
+       "id": "12"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rec2",
+   "title": "תרגול 2",
+   "rows": [],
+   "lessons": [
+    {
+     "topic": "G1",
+     "links": [
+      {
+       "topic": "G1",
+       "kind": "worked",
+       "id": "22"
+      },
+      {
+       "topic": "G1",
+       "kind": "theory",
+       "id": "G1-t25"
+      }
+     ]
+    },
+    {
+     "topic": "G2",
+     "links": [
+      {
+       "topic": "G2",
+       "kind": "theory",
+       "id": "G2-t27"
+      },
+      {
+       "topic": "G2",
+       "kind": "theory",
+       "id": "G2-t02"
+      },
+      {
+       "topic": "G2",
+       "kind": "theory",
+       "id": "G2-t11"
+      },
+      {
+       "topic": "G2",
+       "kind": "theory",
+       "id": "G2-t21"
+      },
+      {
+       "topic": "G2",
+       "kind": "theory",
+       "id": "G2-t12"
+      },
+      {
+       "topic": "G2",
+       "kind": "worked",
+       "id": "3"
+      },
+      {
+       "topic": "G2",
+       "kind": "theory",
+       "id": "G2-t29"
+      },
+      {
+       "topic": "G2",
+       "kind": "theory",
+       "id": "G2-t30"
+      },
+      {
+       "topic": "G2",
+       "kind": "theory",
+       "id": "G2-t16"
+      },
+      {
+       "topic": "G2",
+       "kind": "quiz",
+       "id": "21"
+      },
+      {
+       "topic": "G2",
+       "kind": "quiz",
+       "id": "22"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rec3",
+   "title": "תרגול 3",
+   "rows": [],
+   "lessons": [
+    {
+     "topic": "G3",
+     "links": [
+      {
+       "topic": "G3",
+       "kind": "theory",
+       "id": "G3-t07"
+      },
+      {
+       "topic": "G3",
+       "kind": "worked",
+       "id": "14"
+      },
+      {
+       "topic": "G3",
+       "kind": "quiz",
+       "id": "19"
+      },
+      {
+       "topic": "G3",
+       "kind": "worked",
+       "id": "17"
+      },
+      {
+       "topic": "G3",
+       "kind": "quiz",
+       "id": "22"
+      },
+      {
+       "topic": "G3",
+       "kind": "worked",
+       "id": "15"
+      },
+      {
+       "topic": "G3",
+       "kind": "quiz",
+       "id": "20"
+      },
+      {
+       "topic": "G3",
+       "kind": "theory",
+       "id": "G3-t27"
+      },
+      {
+       "topic": "G3",
+       "kind": "theory",
+       "id": "G3-t35"
+      },
+      {
+       "topic": "G3",
+       "kind": "worked",
+       "id": "16"
+      },
+      {
+       "topic": "G3",
+       "kind": "quiz",
+       "id": "21"
+      }
+     ]
+    },
+    {
+     "topic": "G4",
+     "links": [
+      {
+       "topic": "G4",
+       "kind": "worked",
+       "id": "8"
+      },
+      {
+       "topic": "G4",
+       "kind": "quiz",
+       "id": "14"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hw3",
+   "title": "תרגיל בית 3",
+   "rows": [
+    {
+     "ref": "Q1",
+     "label": "שאלה 1",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G6",
+       "kind": "worked",
+       "id": "10"
+      }
+     ]
+    },
+    {
+     "ref": "Q2",
+     "label": "שאלה 2",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G6",
+       "kind": "worked",
+       "id": "1"
+      },
+      {
+       "topic": "G6",
+       "kind": "quiz",
+       "id": "1"
+      }
+     ]
+    },
+    {
+     "ref": "Q3",
+     "label": "שאלה 3",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G6",
+       "kind": "worked",
+       "id": "2"
+      },
+      {
+       "topic": "G6",
+       "kind": "quiz",
+       "id": "2"
+      }
+     ]
+    },
+    {
+     "ref": "Q4",
+     "label": "שאלה 4",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G6",
+       "kind": "worked",
+       "id": "11"
+      }
+     ]
+    },
+    {
+     "ref": "Q5",
+     "label": "שאלה 5",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G6",
+       "kind": "worked",
+       "id": "12"
+      },
+      {
+       "topic": "G6",
+       "kind": "quiz",
+       "id": "5"
+      },
+      {
+       "topic": "G6",
+       "kind": "quiz",
+       "id": "13"
+      }
+     ]
+    },
+    {
+     "ref": "Q6",
+     "label": "שאלה 6",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G7",
+       "kind": "worked",
+       "id": "12"
+      },
+      {
+       "topic": "G7",
+       "kind": "quiz",
+       "id": "13"
+      }
+     ]
+    },
+    {
+     "ref": "Q7",
+     "label": "שאלה 7",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G6",
+       "kind": "worked",
+       "id": "13"
+      },
+      {
+       "topic": "G6",
+       "kind": "quiz",
+       "id": "14"
+      }
+     ]
+    },
+    {
+     "ref": "Q8",
+     "label": "שאלה 8",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G7",
+       "kind": "worked",
+       "id": "2"
+      },
+      {
+       "topic": "G7",
+       "kind": "quiz",
+       "id": "2"
+      }
+     ]
+    },
+    {
+     "ref": "Q9",
+     "label": "שאלה 9",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G7",
+       "kind": "worked",
+       "id": "13"
+      },
+      {
+       "topic": "G7",
+       "kind": "quiz",
+       "id": "3"
+      },
+      {
+       "topic": "G7",
+       "kind": "quiz",
+       "id": "14"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rec4",
+   "title": "תרגול 4",
+   "rows": [
+    {
+     "ref": "Q1",
+     "label": "שאלה 1",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G6",
+       "kind": "worked",
+       "id": "14"
+      }
+     ]
+    },
+    {
+     "ref": "Q2",
+     "label": "שאלה 2",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G6",
+       "kind": "worked",
+       "id": "2"
+      },
+      {
+       "topic": "G6",
+       "kind": "quiz",
+       "id": "12"
+      }
+     ]
+    },
+    {
+     "ref": "Q3",
+     "label": "שאלה 3",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G6",
+       "kind": "worked",
+       "id": "8"
+      },
+      {
+       "topic": "G6",
+       "kind": "quiz",
+       "id": "8"
+      }
+     ]
+    },
+    {
+     "ref": "Q4",
+     "label": "שאלה 4",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G6",
+       "kind": "worked",
+       "id": "7"
+      },
+      {
+       "topic": "G6",
+       "kind": "quiz",
+       "id": "11"
+      }
+     ]
+    },
+    {
+     "ref": "Q5",
+     "label": "שאלה 5",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G6",
+       "kind": "worked",
+       "id": "9"
+      },
+      {
+       "topic": "G6",
+       "kind": "quiz",
+       "id": "10"
+      }
+     ]
+    }
+   ],
+   "lessons": [
+    {
+     "topic": "G5",
+     "links": [
+      {
+       "topic": "G5",
+       "kind": "theory",
+       "id": "G5-t13"
+      },
+      {
+       "topic": "G5",
+       "kind": "theory",
+       "id": "G5-t14"
+      },
+      {
+       "topic": "G5",
+       "kind": "theory",
+       "id": "G5-t15"
+      },
+      {
+       "topic": "G5",
+       "kind": "worked",
+       "id": "5"
+      },
+      {
+       "topic": "G5",
+       "kind": "quiz",
+       "id": "7"
+      },
+      {
+       "topic": "G5",
+       "kind": "worked",
+       "id": "6"
+      },
+      {
+       "topic": "G5",
+       "kind": "quiz",
+       "id": "8"
+      },
+      {
+       "topic": "G5",
+       "kind": "theory",
+       "id": "G5-t16"
+      },
+      {
+       "topic": "G5",
+       "kind": "worked",
+       "id": "2"
+      },
+      {
+       "topic": "G5",
+       "kind": "quiz",
+       "id": "5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hw4",
+   "title": "תרגיל בית 4",
+   "rows": [
+    {
+     "ref": "Q1",
+     "label": "שאלה 1",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G9",
+       "kind": "quiz",
+       "id": "4"
+      }
+     ]
+    },
+    {
+     "ref": "Q2",
+     "label": "שאלה 2",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G9",
+       "kind": "worked",
+       "id": "1"
+      }
+     ]
+    },
+    {
+     "ref": "Q3",
+     "label": "שאלה 3",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G9",
+       "kind": "worked",
+       "id": "11"
+      },
+      {
+       "topic": "G9",
+       "kind": "theory",
+       "id": "G9-t50"
+      }
+     ]
+    },
+    {
+     "ref": "Q4",
+     "label": "שאלה 4",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G9",
+       "kind": "quiz",
+       "id": "17"
+      }
+     ]
+    },
+    {
+     "ref": "Q5",
+     "label": "שאלה 5",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G9",
+       "kind": "quiz",
+       "id": "3"
+      },
+      {
+       "topic": "G9",
+       "kind": "theory",
+       "id": "G9-t49"
+      }
+     ]
+    },
+    {
+     "ref": "Q6",
+     "label": "שאלה 6",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "G9",
+       "kind": "theory",
+       "id": "G9-t17"
+      },
+      {
+       "topic": "G9",
+       "kind": "theory",
+       "id": "G9-t18"
+      }
+     ]
+    },
+    {
+     "ref": "Q7",
+     "label": "שאלה 7",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G9",
+       "kind": "quiz",
+       "id": "5"
+      }
+     ]
+    },
+    {
+     "ref": "Q8",
+     "label": "שאלה 8",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G9",
+       "kind": "worked",
+       "id": "9"
+      }
+     ]
+    },
+    {
+     "ref": "Q9",
+     "label": "שאלה 9",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G9",
+       "kind": "quiz",
+       "id": "18"
+      }
+     ]
+    },
+    {
+     "ref": "Q10",
+     "label": "שאלה 10",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G9",
+       "kind": "worked",
+       "id": "10"
+      }
+     ]
+    },
+    {
+     "ref": "Q11",
+     "label": "שאלה 11",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G9",
+       "kind": "worked",
+       "id": "6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hw4s",
+   "title": "פתרונות תרגיל בית 4 (מתוקן)",
+   "rows": [
+    {
+     "ref": "Q3",
+     "label": "שאלה 3",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G9",
+       "kind": "worked",
+       "id": "11"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hw5",
+   "title": "תרגיל בית 5 א",
+   "rows": [
+    {
+     "ref": "Q8א",
+     "label": "שאלה 8 סעיף א",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G9",
+       "kind": "worked",
+       "id": "5"
+      },
+      {
+       "topic": "G9",
+       "kind": "quiz",
+       "id": "6"
+      },
+      {
+       "topic": "G9",
+       "kind": "quiz",
+       "id": "8"
+      }
+     ]
+    },
+    {
+     "ref": "Q8ב",
+     "label": "שאלה 8 סעיף ב",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G9",
+       "kind": "quiz",
+       "id": "7"
+      },
+      {
+       "topic": "G9",
+       "kind": "quiz",
+       "id": "9"
+      }
+     ]
+    },
+    {
+     "ref": "Q8ג",
+     "label": "שאלה 8 סעיף ג",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "G10",
+       "kind": "theory",
+       "id": "G10-t35"
+      },
+      {
+       "topic": "G10",
+       "kind": "worked",
+       "id": "11"
+      }
+     ]
+    },
+    {
+     "ref": "Q8ד",
+     "label": "שאלה 8 סעיף ד",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "G10",
+       "kind": "theory",
+       "id": "G10-t46"
+      },
+      {
+       "topic": "G10",
+       "kind": "quiz",
+       "id": "10"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rec6",
+   "title": "תרגול 6 א",
+   "rows": [
+    {
+     "ref": "Q1",
+     "label": "שאלה 1",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G11",
+       "kind": "worked",
+       "id": "8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hw6",
+   "title": "תרגיל בית 6 א+ב",
+   "rows": [
+    {
+     "ref": "Q2",
+     "label": "שאלה 2",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G11",
+       "kind": "worked",
+       "id": "11"
+      }
+     ]
+    },
+    {
+     "ref": "Q3",
+     "label": "שאלה 3",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G13",
+       "kind": "worked",
+       "id": "6"
+      },
+      {
+       "topic": "G13",
+       "kind": "quiz",
+       "id": "9"
+      }
+     ]
+    },
+    {
+     "ref": "Q4",
+     "label": "שאלה 4",
+     "use": "not-covered",
+     "links": [],
+     "reason": "נתוני השאלה אינם עקביים (הם גוררים נקודת רתיחה נורמלית של כ־29.7− מעלות), ולכן לא נבנה ממנה פריט."
+    },
+    {
+     "ref": "Q5",
+     "label": "שאלה 5",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "G13",
+       "kind": "worked",
+       "id": "9"
+      },
+      {
+       "topic": "G13",
+       "kind": "quiz",
+       "id": "13"
+      },
+      {
+       "topic": "G13",
+       "kind": "quiz",
+       "id": "14"
+      },
+      {
+       "topic": "G13",
+       "kind": "quiz",
+       "id": "15"
+      }
+     ]
+    },
+    {
+     "ref": "Q6",
+     "label": "שאלה 6",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "G13",
+       "kind": "worked",
+       "id": "5"
+      },
+      {
+       "topic": "G13",
+       "kind": "worked",
+       "id": "8"
+      },
+      {
+       "topic": "G13",
+       "kind": "quiz",
+       "id": "7"
+      },
+      {
+       "topic": "G13",
+       "kind": "quiz",
+       "id": "11"
+      }
+     ]
+    },
+    {
+     "ref": "Q7",
+     "label": "שאלה 7",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G12",
+       "kind": "worked",
+       "id": "13"
+      }
+     ]
+    },
+    {
+     "ref": "Q8",
+     "label": "שאלה 8",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "G12",
+       "kind": "worked",
+       "id": "21"
+      }
+     ]
+    },
+    {
+     "ref": "Q9",
+     "label": "שאלה 9",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "G12",
+       "kind": "worked",
+       "id": "22"
+      }
+     ]
+    },
+    {
+     "ref": "Q10",
+     "label": "שאלה 10",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G15",
+       "kind": "worked",
+       "id": "14"
+      },
+      {
+       "topic": "G15",
+       "kind": "quiz",
+       "id": "16"
+      },
+      {
+       "topic": "G15",
+       "kind": "quiz",
+       "id": "17"
+      }
+     ]
+    },
+    {
+     "ref": "Q11",
+     "label": "שאלה 11",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "G15",
+       "kind": "worked",
+       "id": "8"
+      },
+      {
+       "topic": "G15",
+       "kind": "quiz",
+       "id": "11"
+      }
+     ]
+    },
+    {
+     "ref": "Q12",
+     "label": "שאלה 12",
+     "use": "not-covered",
+     "links": [],
+     "reason": "השיטה נלמדת (השוואת נקודות רתיחה של תמיסות). אין פריט ייעודי עם נתוני התרגיל."
+    },
+    {
+     "ref": "Q13ג",
+     "label": "שאלה 13 סעיף ג",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "G15",
+       "kind": "theory",
+       "id": "G15-t41"
+      },
+      {
+       "topic": "G15",
+       "kind": "theory",
+       "id": "G15-t42"
+      },
+      {
+       "topic": "G15",
+       "kind": "theory",
+       "id": "G15-t43"
+      },
+      {
+       "topic": "G15",
+       "kind": "theory",
+       "id": "G15-t44"
+      },
+      {
+       "topic": "G15",
+       "kind": "quiz",
+       "id": "7"
+      }
+     ]
+    },
+    {
+     "ref": "Q14",
+     "label": "שאלה 14",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "G15",
+       "kind": "worked",
+       "id": "11"
+      },
+      {
+       "topic": "G15",
+       "kind": "quiz",
+       "id": "14"
+      }
+     ]
+    },
+    {
+     "ref": "Q15",
+     "label": "שאלה 15",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "G15",
+       "kind": "worked",
+       "id": "10"
+      },
+      {
+       "topic": "G15",
+       "kind": "quiz",
+       "id": "13"
+      }
+     ]
+    },
+    {
+     "ref": "Q16",
+     "label": "שאלה 16",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G14",
+       "kind": "worked",
+       "id": "6"
+      },
+      {
+       "topic": "G14",
+       "kind": "quiz",
+       "id": "8"
+      },
+      {
+       "topic": "G14",
+       "kind": "quiz",
+       "id": "9"
+      }
+     ]
+    },
+    {
+     "ref": "Q17",
+     "label": "שאלה 17",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G14",
+       "kind": "worked",
+       "id": "6"
+      }
+     ]
+    },
+    {
+     "ref": "Q18",
+     "label": "שאלה 18",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G15",
+       "kind": "worked",
+       "id": "13"
+      },
+      {
+       "topic": "G15",
+       "kind": "quiz",
+       "id": "10"
+      },
+      {
+       "topic": "G15",
+       "kind": "quiz",
+       "id": "15"
+      },
+      {
+       "topic": "G15",
+       "kind": "theory",
+       "id": "G15-t51"
+      }
+     ]
+    },
+    {
+     "ref": "Q19",
+     "label": "שאלה 19",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G14",
+       "kind": "worked",
+       "id": "7"
+      }
+     ]
+    },
+    {
+     "ref": "Q20",
+     "label": "שאלה 20",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G14",
+       "kind": "worked",
+       "id": "8"
+      },
+      {
+       "topic": "G14",
+       "kind": "quiz",
+       "id": "11"
+      }
+     ]
+    },
+    {
+     "ref": "Q21",
+     "label": "שאלה 21",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G15",
+       "kind": "worked",
+       "id": "12"
+      },
+      {
+       "topic": "G15",
+       "kind": "quiz",
+       "id": "8"
+      },
+      {
+       "topic": "G15",
+       "kind": "theory",
+       "id": "G15-t47"
+      },
+      {
+       "topic": "G15",
+       "kind": "theory",
+       "id": "G15-t48"
+      },
+      {
+       "topic": "G15",
+       "kind": "theory",
+       "id": "G15-t49"
+      },
+      {
+       "topic": "G15",
+       "kind": "theory",
+       "id": "G15-t50"
+      }
+     ]
+    },
+    {
+     "ref": "Q22",
+     "label": "שאלה 22",
+     "use": "not-covered",
+     "links": [],
+     "reason": "השיטה נלמדת (תערובת אידיאלית: שברי מול, לחצים חלקיים והרכב האדים). אין פריט ייעודי עם נתוני התרגיל."
+    }
+   ]
+  },
+  {
+   "id": "mid",
+   "title": "בוחן אמצע",
+   "rows": [
+    {
+     "ref": "Q1",
+     "label": "שאלה 1",
+     "use": "not-covered",
+     "links": [],
+     "reason": "הסעיף שייך לנושא אחר, והמשוואה בו אינה מאוזנת. הוא אינו פריט נפרד כאן."
+    },
+    {
+     "ref": "Q1א",
+     "label": "שאלה 1 סעיף א",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G5",
+       "kind": "theory",
+       "id": "G5-t21"
+      },
+      {
+       "topic": "G5",
+       "kind": "worked",
+       "id": "11"
+      },
+      {
+       "topic": "G5",
+       "kind": "quiz",
+       "id": "15"
+      }
+     ]
+    },
+    {
+     "ref": "Q1ב",
+     "label": "שאלה 1 סעיף ב",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G5",
+       "kind": "worked",
+       "id": "11"
+      },
+      {
+       "topic": "G5",
+       "kind": "quiz",
+       "id": "16"
+      }
+     ]
+    },
+    {
+     "ref": "Q1ג",
+     "label": "שאלה 1 סעיף ג",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G5",
+       "kind": "worked",
+       "id": "11"
+      },
+      {
+       "topic": "G10",
+       "kind": "theory",
+       "id": "G10-t07"
+      }
+     ]
+    },
+    {
+     "ref": "Q2",
+     "label": "שאלה 2",
+     "use": "not-covered",
+     "links": [],
+     "reason": "שאלה רב־נושאית (סטויכיומטריה וגזים). השלבים שבה, המרת טמפרטורה לקלווין והמרות יחידות לחץ, נלמדים בנושאים שלהם. השאלה עצמה אינה פריט נפרד."
+    },
+    {
+     "ref": "Q2א",
+     "label": "שאלה 2 סעיף א",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G4",
+       "kind": "worked",
+       "id": "7"
+      },
+      {
+       "topic": "G4",
+       "kind": "quiz",
+       "id": "10"
+      }
+     ]
+    },
+    {
+     "ref": "Q2ב",
+     "label": "שאלה 2 סעיף ב",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G4",
+       "kind": "worked",
+       "id": "7"
+      },
+      {
+       "topic": "G4",
+       "kind": "quiz",
+       "id": "11"
+      }
+     ]
+    },
+    {
+     "ref": "Q2ג",
+     "label": "שאלה 2 סעיף ג",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G4",
+       "kind": "worked",
+       "id": "7"
+      },
+      {
+       "topic": "G4",
+       "kind": "quiz",
+       "id": "12"
+      },
+      {
+       "topic": "G4",
+       "kind": "quiz",
+       "id": "13"
+      }
+     ]
+    },
+    {
+     "ref": "Q3",
+     "label": "שאלה 3",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G8",
+       "kind": "worked",
+       "id": "2"
+      },
+      {
+       "topic": "G8",
+       "kind": "quiz",
+       "id": "3"
+      },
+      {
+       "topic": "G8",
+       "kind": "quiz",
+       "id": "4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sample",
+   "title": "שאלות לדוגמה",
+   "rows": [
+    {
+     "ref": "Q1",
+     "label": "שאלה 1",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G9",
+       "kind": "worked",
+       "id": "12"
+      },
+      {
+       "topic": "G9",
+       "kind": "quiz",
+       "id": "19"
+      },
+      {
+       "topic": "G9",
+       "kind": "theory",
+       "id": "G9-t25"
+      },
+      {
+       "topic": "G9",
+       "kind": "theory",
+       "id": "G9-t38"
+      },
+      {
+       "topic": "G9",
+       "kind": "worked",
+       "id": "5"
+      }
+     ]
+    },
+    {
+     "ref": "Q2",
+     "label": "שאלה 2",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G9",
+       "kind": "worked",
+       "id": "2"
+      },
+      {
+       "topic": "G9",
+       "kind": "quiz",
+       "id": "2"
+      }
+     ]
+    },
+    {
+     "ref": "Q3",
+     "label": "שאלה 3",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "G10",
+       "kind": "worked",
+       "id": "24"
+      },
+      {
+       "topic": "G10",
+       "kind": "theory",
+       "id": "G10-t11"
+      }
+     ]
+    },
+    {
+     "ref": "Q4",
+     "label": "שאלה 4",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G8",
+       "kind": "worked",
+       "id": "13"
+      },
+      {
+       "topic": "G8",
+       "kind": "quiz",
+       "id": "14"
+      },
+      {
+       "topic": "G8",
+       "kind": "quiz",
+       "id": "16"
+      }
+     ]
+    },
+    {
+     "ref": "Q5",
+     "label": "שאלה 5",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G3",
+       "kind": "quiz",
+       "id": "5"
+      }
+     ]
+    },
+    {
+     "ref": "Q6",
+     "label": "שאלה 6",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G5",
+       "kind": "theory",
+       "id": "G5-t20"
+      },
+      {
+       "topic": "G5",
+       "kind": "worked",
+       "id": "8"
+      },
+      {
+       "topic": "G5",
+       "kind": "quiz",
+       "id": "11"
+      }
+     ]
+    },
+    {
+     "ref": "Q7",
+     "label": "שאלה 7",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G4",
+       "kind": "worked",
+       "id": "9"
+      },
+      {
+       "topic": "G4",
+       "kind": "quiz",
+       "id": "15"
+      },
+      {
+       "topic": "G4",
+       "kind": "quiz",
+       "id": "16"
+      }
+     ]
+    },
+    {
+     "ref": "Q8",
+     "label": "שאלה 8",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G8",
+       "kind": "worked",
+       "id": "14"
+      },
+      {
+       "topic": "G8",
+       "kind": "quiz",
+       "id": "5"
+      },
+      {
+       "topic": "G8",
+       "kind": "quiz",
+       "id": "17"
+      }
+     ]
+    },
+    {
+     "ref": "Q9א",
+     "label": "שאלה 9 סעיף א",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G5",
+       "kind": "worked",
+       "id": "9"
+      }
+     ]
+    },
+    {
+     "ref": "Q9ב",
+     "label": "שאלה 9 סעיף ב",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G5",
+       "kind": "worked",
+       "id": "9"
+      },
+      {
+       "topic": "G5",
+       "kind": "quiz",
+       "id": "12"
+      }
+     ]
+    },
+    {
+     "ref": "Q9ג",
+     "label": "שאלה 9 סעיף ג",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G5",
+       "kind": "worked",
+       "id": "9"
+      }
+     ]
+    },
+    {
+     "ref": "Q9ד",
+     "label": "שאלה 9 סעיף ד",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G5",
+       "kind": "worked",
+       "id": "9"
+      },
+      {
+       "topic": "G5",
+       "kind": "quiz",
+       "id": "13"
+      }
+     ]
+    },
+    {
+     "ref": "Q10א",
+     "label": "שאלה 10 סעיף א",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "G9",
+       "kind": "theory",
+       "id": "G9-t17"
+      },
+      {
+       "topic": "G9",
+       "kind": "theory",
+       "id": "G9-t18"
+      },
+      {
+       "topic": "G9",
+       "kind": "theory",
+       "id": "G9-t13"
+      }
+     ]
+    },
+    {
+     "ref": "Q10ד",
+     "label": "שאלה 10 סעיף ד",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "G10",
+       "kind": "theory",
+       "id": "G10-t38"
+      },
+      {
+       "topic": "G10",
+       "kind": "quiz",
+       "id": "6"
+      }
+     ]
+    },
+    {
+     "ref": "Q11",
+     "label": "שאלה 11",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "G9",
+       "kind": "theory",
+       "id": "G9-t22"
+      },
+      {
+       "topic": "G3",
+       "kind": "theory",
+       "id": "G3-t05"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "extra",
+   "title": "שאלות נוספות לתרגול לבחינה",
+   "rows": [
+    {
+     "ref": "Q1ג-ה",
+     "label": "שאלה 1 סעיפים ג-ה",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G12",
+       "kind": "worked",
+       "id": "19"
+      }
+     ]
+    },
+    {
+     "ref": "Q1ד",
+     "label": "שאלה 1 סעיף ד",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "G12",
+       "kind": "worked",
+       "id": "1"
+      }
+     ]
+    },
+    {
+     "ref": "Q2",
+     "label": "שאלה 2",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "G9",
+       "kind": "worked",
+       "id": "7"
+      }
+     ]
+    },
+    {
+     "ref": "Q2ד",
+     "label": "שאלה 2 סעיף ד",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G12",
+       "kind": "worked",
+       "id": "20"
+      }
+     ]
+    },
+    {
+     "ref": "Q3ד",
+     "label": "שאלה 3 סעיף ד",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G4",
+       "kind": "worked",
+       "id": "10"
+      },
+      {
+       "topic": "G4",
+       "kind": "quiz",
+       "id": "17"
+      },
+      {
+       "topic": "G5",
+       "kind": "worked",
+       "id": "10"
+      }
+     ]
+    },
+    {
+     "ref": "Q3ה",
+     "label": "שאלה 3 סעיף ה",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G5",
+       "kind": "theory",
+       "id": "G5-t20"
+      },
+      {
+       "topic": "G5",
+       "kind": "worked",
+       "id": "10"
+      },
+      {
+       "topic": "G5",
+       "kind": "quiz",
+       "id": "14"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "final",
+   "title": "שאלות לדוגמה לבחינה סופית",
+   "rows": [
+    {
+     "ref": "Q1א",
+     "label": "שאלה 1 סעיף א",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G3",
+       "kind": "quiz",
+       "id": "9"
+      }
+     ]
+    },
+    {
+     "ref": "Q1ב",
+     "label": "שאלה 1 סעיף ב",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G3",
+       "kind": "quiz",
+       "id": "9"
+      }
+     ]
+    },
+    {
+     "ref": "Q3א",
+     "label": "שאלה 3 סעיף א",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G15",
+       "kind": "worked",
+       "id": "9"
+      },
+      {
+       "topic": "G15",
+       "kind": "quiz",
+       "id": "12"
+      }
+     ]
+    },
+    {
+     "ref": "Q3ב",
+     "label": "שאלה 3 סעיף ב",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G15",
+       "kind": "worked",
+       "id": "9"
+      }
+     ]
+    },
+    {
+     "ref": "Q3ג",
+     "label": "שאלה 3 סעיף ג",
+     "use": "not-covered",
+     "links": [],
+     "reason": "הנוסחה נלמדת (עליית נקודת הרתיחה עם i=2). לא נבנה פריט מהנתונים: תמיסה של 50% משקלי רחוקה ממודל התמיסה המדוללת וחורגת ממסיסות NaCl במים."
+    },
+    {
+     "ref": "Q3ד",
+     "label": "שאלה 3 סעיף ד",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "G14",
+       "kind": "worked",
+       "id": "5"
+      }
+     ]
+    },
+    {
+     "ref": "Q4",
+     "label": "שאלה 4",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G9",
+       "kind": "quiz",
+       "id": "11"
+      }
+     ]
+    },
+    {
+     "ref": "Q4ג",
+     "label": "שאלה 4 סעיף ג",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "G3",
+       "kind": "quiz",
+       "id": "8"
+      }
+     ]
+    },
+    {
+     "ref": "Q6א",
+     "label": "שאלה 6 סעיף א",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G15",
+       "kind": "worked",
+       "id": "11"
+      }
+     ]
+    },
+    {
+     "ref": "Q8א",
+     "label": "שאלה 8 סעיף א",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "G14",
+       "kind": "worked",
+       "id": "5"
+      }
+     ]
+    },
+    {
+     "ref": "Q8ב",
+     "label": "שאלה 8 סעיף ב",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "G14",
+       "kind": "worked",
+       "id": "5"
+      },
+      {
+       "topic": "G14",
+       "kind": "worked",
+       "id": "6"
+      }
+     ]
+    },
+    {
+     "ref": "Q8ג",
+     "label": "שאלה 8 סעיף ג",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G14",
+       "kind": "worked",
+       "id": "9"
+      },
+      {
+       "topic": "G14",
+       "kind": "quiz",
+       "id": "12"
+      },
+      {
+       "topic": "G14",
+       "kind": "quiz",
+       "id": "13"
+      }
+     ]
+    },
+    {
+     "ref": "Q8ד",
+     "label": "שאלה 8 סעיף ד",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G15",
+       "kind": "worked",
+       "id": "10"
+      }
+     ]
+    },
+    {
+     "ref": "Q9",
+     "label": "שאלה 9",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G9",
+       "kind": "worked",
+       "id": "13"
+      },
+      {
+       "topic": "G9",
+       "kind": "quiz",
+       "id": "20"
+      },
+      {
+       "topic": "G9",
+       "kind": "theory",
+       "id": "G9-t38"
+      },
+      {
+       "topic": "G9",
+       "kind": "worked",
+       "id": "7"
+      }
+     ]
+    },
+    {
+     "ref": "Q9ג",
+     "label": "שאלה 9 סעיף ג",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "G10",
+       "kind": "theory",
+       "id": "G10-t35"
+      },
+      {
+       "topic": "G10",
+       "kind": "worked",
+       "id": "11"
+      }
+     ]
+    },
+    {
+     "ref": "Q9ד",
+     "label": "שאלה 9 סעיף ד",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "G10",
+       "kind": "theory",
+       "id": "G10-t57"
+      },
+      {
+       "topic": "G10",
+       "kind": "theory",
+       "id": "G10-t58"
+      },
+      {
+       "topic": "G10",
+       "kind": "worked",
+       "id": "11"
+      }
+     ]
+    },
+    {
+     "ref": "Q10א",
+     "label": "שאלה 10 סעיף א",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G3",
+       "kind": "worked",
+       "id": "5"
+      },
+      {
+       "topic": "G3",
+       "kind": "quiz",
+       "id": "6"
+      },
+      {
+       "topic": "G3",
+       "kind": "theory",
+       "id": "G3-t12"
+      }
+     ]
+    },
+    {
+     "ref": "Q10ב",
+     "label": "שאלה 10 סעיף ב",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "G3",
+       "kind": "theory",
+       "id": "G3-t13"
+      }
+     ]
+    },
+    {
+     "ref": "Q10ג",
+     "label": "שאלה 10 סעיף ג",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G3",
+       "kind": "quiz",
+       "id": "7"
+      },
+      {
+       "topic": "G3",
+       "kind": "theory",
+       "id": "G3-t14"
+      }
+     ]
+    },
+    {
+     "ref": "Q11א",
+     "label": "שאלה 11 סעיף א",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G13",
+       "kind": "worked",
+       "id": "7"
+      },
+      {
+       "topic": "G13",
+       "kind": "quiz",
+       "id": "10"
+      }
+     ]
+    },
+    {
+     "ref": "Q11ב",
+     "label": "שאלה 11 סעיף ב",
+     "use": "not-covered",
+     "links": [],
+     "reason": "השיטה נלמדת (השוואת נקודות רתיחה של תמיסות). אין פריט ייעודי עם נתוני התרגיל."
+    },
+    {
+     "ref": "Q11ג",
+     "label": "שאלה 11 סעיף ג",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "G15",
+       "kind": "quiz",
+       "id": "9"
+      },
+      {
+       "topic": "G15",
+       "kind": "worked",
+       "id": "12"
+      }
+     ]
+    },
+    {
+     "ref": "Q11ד",
+     "label": "שאלה 11 סעיף ד",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G14",
+       "kind": "worked",
+       "id": "10"
+      },
+      {
+       "topic": "G14",
+       "kind": "worked",
+       "id": "4"
+      }
+     ]
+    },
+    {
+     "ref": "Q12ג",
+     "label": "שאלה 12 סעיף ג",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "G9",
+       "kind": "worked",
+       "id": "7"
+      },
+      {
+       "topic": "G9",
+       "kind": "quiz",
+       "id": "10"
+      }
+     ]
+    },
+    {
+     "ref": "Q12ד",
+     "label": "שאלה 12 סעיף ד",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G9",
+       "kind": "quiz",
+       "id": "12"
+      }
+     ]
+    },
+    {
+     "ref": "Q13ב",
+     "label": "שאלה 13 סעיף ב",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "G15",
+       "kind": "worked",
+       "id": "8"
+      },
+      {
+       "topic": "G15",
+       "kind": "quiz",
+       "id": "11"
+      }
+     ]
+    },
+    {
+     "ref": "Q13ג",
+     "label": "שאלה 13 סעיף ג",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "G15",
+       "kind": "worked",
+       "id": "4"
+      },
+      {
+       "topic": "G15",
+       "kind": "quiz",
+       "id": "9"
+      }
+     ]
+    },
+    {
+     "ref": "Q13ד",
+     "label": "שאלה 13 סעיף ד",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "G14",
+       "kind": "quiz",
+       "id": "10"
+      }
+     ]
+    },
+    {
+     "ref": "Q13ה",
+     "label": "שאלה 13 סעיף ה",
+     "use": "not-covered",
+     "links": [],
+     "reason": "השיטה נלמדת (לחץ כולל והרכב אדים של תערובת). אין פריט ייעודי עם נתוני התרגיל."
+    }
+   ]
+  }
+ ]
+}

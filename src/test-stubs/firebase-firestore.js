@@ -8,6 +8,7 @@ const pathOf=args=>args.flatMap(x=>typeof x==='string'?[x]:x?.path?[x.path]:[]).
 export function doc(...args){return {stub:true,path:pathOf(args)}}
 export function collection(...args){return {stub:true,path:pathOf(args)}}
 export function query(ref,...constraints){return {...ref,constraints}}
+export function orderBy(field,dir){return {orderBy:[field,dir]}}
 export function limit(n){return {limit:n}}
 export function serverTimestamp(){return {stub:'serverTimestamp'}}
 const snap=ref=>({id:ref.path.split('/').at(-1),exists:()=>cloud.has(ref.path),data:()=>structuredClone(cloud.get(ref.path))});

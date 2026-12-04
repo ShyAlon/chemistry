@@ -18,6 +18,9 @@ function plain(text){
  return parts.map((part,index)=>{if(hebrew.test(part)||!ltr.test(part))return part;
    // A numbered label ("שלב 1 - ...") stays in the Hebrew flow, outside the formula run.
    const label=(parts[index-1]==='שלב'&&!/[\u0590-\u05ff]$/.test(parts[index-2]||''))?(part.match(/^\s*\d{1,2}\s*[-\u2013](?:\s+(?=\S)|\s*$)/u)||[''])[0]:'';
+   // "N:" or "N)" after a Hebrew word is a list or step number: it stays in the Hebrew flow, not in the Latin run that follows. A ratio such as "1 : 5" has a space before the colon and a number after it, so it is not a label.
+   const numbered=!label&&hebrew.test(parts[index-1]||'')?(part.match(/^\s*\d{1,3}[:)]\s+(?=\S)/u)||[''])[0]:'';
+   if(numbered&&!/^\d+(?:[.,]\d+)?(?:\s|$)/u.test(part.slice(numbered.length))){const rest=part.slice(numbered.length);return numbered+(ltr.test(rest)?plain(rest):rest)}
    if(label){const rest=part.slice(label.length);return label+(ltr.test(rest)?plain(rest):rest)}
    let start=part.search(/[A-Za-z0-9\u00b2\u00b3\u00b5\u00b9\u00bc-\u00be\u00c0-\u02ff\u0370-\u03ff\u2070-\u209e]/u);
    // Keep opening formula delimiters with the run, e.g. (SI), [Pa=kg/(m·s²)].
@@ -26,7 +29,10 @@ function plain(text){
    let end=part.length;
    while(end>start&&/[\s.,;:!?،]/u.test(part[end-1]))end--;
    // A connecting Hebrew hyphen is punctuation, not a minus sign in the formula.
-   const prefix=part.slice(0,start),body=part.slice(start,end),suffix=part.slice(end);
+   // A closing bracket in the run whose opener sits just before it, as in "(=n²)", pulls the whole pair into the run so both mirror together.
+   {const opens=[];for(let k=start;k<end;k++){if(closeFor[part[k]])opens.push(closeFor[part[k]]);else if(Object.values(closeFor).includes(part[k])){if(opens[opens.length-1]===part[k])opens.pop();else{const opener=Object.keys(closeFor).find(o=>closeFor[o]===part[k]);const at=part.lastIndexOf(opener,start-1);if(at>=0&&at<start)start=at}}}}
+   // Direction marks inside a Latin run only reorder its numbers and signs ("0.34" would show as "0.34+"); the run is already isolated.
+   const prefix=part.slice(0,start),body=part.slice(start,end).replace(/[\u200e\u200f]/g,''),suffix=part.slice(end);
    return prefix+LRI+body+PDI+suffix;
  }).join('');
 }

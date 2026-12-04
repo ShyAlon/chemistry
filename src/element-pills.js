@@ -23,6 +23,60 @@ export function splitIsotopes(text){
  if(at<text.length)out.push(text.slice(at));
  return out;
 }
+// Formula pills: a chemical formula in prose (CO₂, H₃O⁺, CuSO₄·5H₂O) becomes the same kind of pill, with a card that
+// shows a molar mass computed from the atomic masses in reference-data.js. Detection stays conservative so units and
+// variables never pill: every segment must be real elements, homonuclear molecules come from an allowlist, dot segments
+// must carry a digit or subscript (so V·T, H·P and P·V multiplication is out), a trailing slash or a unit exponent
+// (Pa=..., K⁻¹) rejects the match, and a denylist covers orbital and prose abbreviations (BO, BP, LP−BP,
+// FC, PV, UV, CB, VB, SI, CN the coordination number, BCC, FCC, ICP, ...). Ions pill too:
+// the charge is a trailing sign, optionally with superscript digits before it (Fe²⁺, SO₄²⁻, H₃O⁺, OH⁻). A sign
+// followed by a superscript digit is a unit exponent, not a charge (K⁻¹, m⁻²), and rejects the match centrally.
+const FORMULA_HOMO=new Set(['H₂','He₂','Li₂','Be₂','B₂','C₂','N₂','O₂','F₂','Ne₂','Cl₂','Br₂','I₂','S₈','P₄','O₃']);
+const FORMULA_DENY=new Set(['BO','BP','BP−BP','LP−BP','FC','PV','UV','CB','VB','SI','IC','IV','HS','SC','SP','SH','HO','CV','IO','PH','VI','CN','BCC','FCC','HCP','ICP','VIS','ISO','FIB','PVP','CNTs','HPGe','KIn','HIn','In⁻','IN']);
+const FORMULA_CAND=/(?<![A-Za-z0-9₀-₉])[A-Z][a-z]?[₀-₉]*(?:[−=≡–]?[₀-₉]*[A-Z][a-z]?[₀-₉]*)*(?:·[₀-₉0-9]*[A-Z][a-z]?[₀-₉]*(?:[−=≡–]?[₀-₉]*[A-Z][a-z]?[₀-₉]*)*)*[·]?(?:[⁰¹²³⁴⁵⁶⁷⁸⁹]*[⁺⁻]+)?(?![a-zA-Z₀-₉ₐ-ₜ])/g;
+const SUBD='₀₁₂₃₄₅₆₇₈₉';
+// Split one string into text and formula pieces: [text|{formula,text}].
+export function formulaPieces(text){
+ if(typeof text!=='string'||!/[A-Z]/.test(text))return [text];
+ const out=[];let at=0;
+ for(const m of text.matchAll(FORMULA_CAND)){
+  const s=m[0];const rest=text.slice(m.index+s.length);
+  if(/[⁺⁻]/.test(s)&&/^[⁰¹²³⁴-⁹]/.test(rest))continue; // a unit exponent follows: K⁻¹
+  if(/^·?[a-z]/.test(rest)&&(s.endsWith('·')||rest[0]==='·'))continue;
+  if(rest.startsWith('_'))continue; // authored subscript markup MoF_x: not a plain formula
+  if(s.endsWith('·')&&/^[a-z0-9]/.test(rest))continue; // a variable hydrate coefficient follows: UO₄·nH₂O
+  if(rest.startsWith('/'))continue; // a unit definition follows: Pa=N/m²
+  const toks=s.match(/[A-Z][a-z]?/g)||[];
+  if(!toks.every(x=>BY_SYMBOL.has(x)))continue;
+  if(FORMULA_DENY.has(s))continue;
+  if(/[A-Z][a-z]?[₁₂]V[₁₂]$/.test(s))continue; // dilution variables: C₁V₁ = C₂V₂, N₁V₁ = N₂V₂
+  if(s.includes('·')){ // dot segments must carry a digit or subscript: CuSO₄·5H₂O, ·OH; a trailing dot marks a radical
+   const segs=s.split('·');const internal=s.endsWith('·')?segs.slice(1,-1):segs.slice(1);
+   if(internal.some(seg=>!/^[0-9₀-₉]/.test(seg)&&!/[₀-₉]/.test(seg)))continue;
+  }
+  const hasSub=/[₀-₉]/.test(s),mark=/[·⁺⁻]/.test(s),distinct=new Set(toks).size;
+  if(distinct===1){ // a homonuclear molecule (allowlist) or a single-element ion; bare symbols stay prose
+   if(!FORMULA_HOMO.has(s)&&!(mark&&!/·/.test(s)))continue;
+  }
+  if(m.index>at)out.push(text.slice(at,m.index));
+  out.push({formula:s,text:s});at=m.index+s.length;
+ }
+ if(!out.length)return [text];
+ if(at<text.length)out.push(text.slice(at));
+ return out;
+}
+// Molar mass (g/mol) from atomic masses: subscripts multiply, a hydrate digit multiplies its whole segment. Bonds,
+// charge and the radical dot are massless here. Returns null when an element has no standard atomic weight.
+export function formulaMolarMass(formula){
+ let total=0;let mult=1;
+ for(const m of formula.matchAll(/·([0-9]+)?|([A-Z][a-z]?)([₀-₉]*)/g)){
+  if(m[0].startsWith('·')){mult=m[1]?+m[1]:1;continue}
+  const e=BY_SYMBOL.get(m[2]);if(!e||e.m==null)return null;
+  const sub=m[3]?[...m[3]].reduce((a,c)=>a*10+SUBD.indexOf(c),0):1;
+  total+=e.m*sub*mult;
+ }
+ return Math.round(total*100)/100;
+}
 const h=React.createElement;
 const SUPD='⁰¹²³⁴⁵⁶⁷⁸⁹';const sup=n=>[...String(n)].map(d=>SUPD[+d]).join('');
 const period=z=>[2,10,18,36,54,86,118].findIndex(n=>z<=n)+1;
@@ -44,7 +98,7 @@ export function IsotopeCard({sym,a}){
    row('מבנה אלקטרוני',h('bdi',{dir:'ltr'},configText(e))),
    e.en?row('אלקטרושליליות (פאולינג)',h('bdi',{dir:'ltr'},String(e.en))):null));
 }
-export function ElementPill({sym,a,children}){
+export function ElementPill({sym,a,cardContent,ariaLabel,cls,children}){
  const [open,setOpen]=React.useState(false);const [inert,setInert]=React.useState(false);const [pos,setPos]=React.useState(null);
  const ref=React.useRef(null);const card=React.useRef(null);const id=React.useId();const timer=React.useRef(0);
  React.useEffect(()=>{if(ref.current&&ref.current.parentElement&&ref.current.parentElement.closest('button,a,summary,label,select'))setInert(true)},[]);
@@ -65,16 +119,32 @@ export function ElementPill({sym,a,children}){
  const close=()=>{cancel();setOpen(false)};
  if(inert)return h('span',{ref,className:'el-pill el-pill-inert',dir:'ltr'},children);
  return h(React.Fragment,null,
-  h('span',{ref,className:'el-pill'+(open?' open':''),dir:'ltr',role:'button',tabIndex:0,'aria-haspopup':'dialog','aria-expanded':open,'aria-controls':open?id:undefined,
+  h('span',{ref,className:'el-pill'+(open?' open':'')+(cls?' '+cls:''),dir:'ltr',role:'button',tabIndex:0,'aria-haspopup':'dialog','aria-expanded':open,'aria-controls':open?id:undefined,
    onClick:()=>{cancel();setOpen(o=>!o)},
    onKeyDown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setOpen(o=>!o)}else if(e.key==='Escape'){close()}},
    onPointerEnter:e=>{if(e.pointerType==='mouse'){cancel();timer.current=setTimeout(()=>setOpen(true),450)}},
    onPointerLeave:e=>{if(e.pointerType==='mouse'){cancel();timer.current=setTimeout(()=>setOpen(false),220)}}},children),
-  open&&typeof document!=='undefined'&&createPortal(h('div',{ref:card,id,role:'dialog','aria-label':'פרטי היסוד '+sym,className:'el-card'+(pos?' floating':''),style:pos||undefined,
+  open&&typeof document!=='undefined'&&createPortal(h('div',{ref:card,id,role:'dialog','aria-label':ariaLabel||('פרטי היסוד '+sym),className:'el-card'+(pos?' floating':''),style:pos||undefined,
    onKeyDown:e=>{if(e.key==='Escape'){close();ref.current&&ref.current.focus()}},
    onPointerEnter:e=>{if(e.pointerType==='mouse')cancel()},onPointerLeave:e=>{if(e.pointerType==='mouse'){cancel();timer.current=setTimeout(()=>setOpen(false),220)}}},
    h('button',{type:'button',className:'el-card-close','aria-label':'סגירה',onClick:()=>{close();ref.current&&ref.current.focus()}},'✕'),
-   h(IsotopeCard,{sym,a})),document.body));
+   cardContent||h(IsotopeCard,{sym,a})),document.body));
+}
+// The formula card: computed molar mass as the headline, the constituent elements with their atomic masses below.
+export function FormulaCard({formula}){
+ const toks=formula.match(/[A-Z][a-z]?/g)||[];const seen=new Set(toks);
+ const mass=formulaMolarMass(formula);
+ const note=/^·|·$/.test(formula)?'רדיקל: המסה מחושבת ללא מסת האלקטרון הלא מזווג.':/[⁺⁻]/.test(formula)?'יון: המסה מחושבת ללא מסת האלקטרונים.':null;
+ const row=(k,v)=>h('div',{key:k},h('dt',null,k),h('dd',null,v));
+ return h('div',{className:'el-card-body'},
+  h('div',{className:'el-card-title'},h('bdi',{dir:'ltr',className:'el-card-iso'},formula),' נוסחה כימית'),
+  h('dl',null,
+   row('מסה מולרית מחושבת',h('bdi',{dir:'ltr'},mass!=null?mass+' g/mol':'לא זמינה (ללא ערך תקני)')),
+   [...seen].map(sym=>{const e=BY_SYMBOL.get(sym);return row(sym,e?h(React.Fragment,null,e.he,' · ',h('bdi',{dir:'ltr'},e.m!=null?e.m+' u':'')):sym)}),
+   note?row('הערה',note):null));
+}
+export function FormulaPill({formula,children}){
+ return h(ElementPill,{ariaLabel:'כרטיס נוסחה '+formula,cls:'el-pill-formula',cardContent:h(FormulaCard,{formula})},children);
 }
 // Replace isotope text in rendered prose children with pills. Only the strings of this element and of its own bidi runs are
 // touched: nested elements were already processed when they were created.
@@ -90,7 +160,12 @@ const rekey=list=>{const seen=new Set();return list.map((x,i)=>{
 })};
 export function pillify(children){
  return rekey([].concat(children??[]).flat(Infinity).flatMap(c=>{
-  if(typeof c==='string')return splitIsotopes(c).map(p=>typeof p==='string'?p:pill(p));
+  if(typeof c==='string')return splitIsotopes(c).flatMap(p=>{
+   if(typeof p!=='string')return [pill(p)];
+   // Every occurrence of a formula pills; density on phones is handled by the card being
+   // tap-to-open. Isotope pieces were carved out above and never reach the formula tokenizer.
+   return formulaPieces(p).map(f=>typeof f==='string'?f:h(FormulaPill,{formula:f.formula},f.text));
+  });
   if(React.isValidElement(c)&&typeof c.props?.className==='string'&&c.props.className.includes('bidi-run')){
    const inner=pillify(c.props.children);
    // An equation block (arrows, =) is one left-to-right unit: its pills stay inside it. Any other run is split around its pills,

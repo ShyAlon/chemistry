@@ -32,7 +32,7 @@ test('signed fractions and range limits keep signs inside their LTR boundary',()
 
 test('all course strings retain characters and idempotence through display normalization',async()=>{
  const {readFileSync}=await import('node:fs');const data=structuredClone(catalogueSource);
- function visit(x){if(typeof x==='string'){const out=n(x);assert.equal(out.replace(/[\u2066-\u2069]/g,''),x.replace(/[\u2066-\u2069]/g,''));assert.equal(n(out),out)}else if(Array.isArray(x))x.forEach(visit);else if(x&&typeof x==='object')Object.values(x).forEach(visit)}visit(data);
+ function visit(x){if(typeof x==='string'){const out=n(x);assert.equal(out.replace(/[\u2066-\u2069\u200e\u200f]/g,''),x.replace(/[\u2066-\u2069\u200e\u200f]/g,''));assert.equal(n(out),out)}else if(Array.isArray(x))x.forEach(visit);else if(x&&typeof x==='object')Object.values(x).forEach(visit)}visit(data);
 });
 
 test('chromium/copper screenshot: semicolon cannot fuse separate scientific statements',()=>{

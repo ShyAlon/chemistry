@@ -5,10 +5,10 @@ import {GEOMETRY_ROWS} from './geometry-table-data.js';
 import './geometry-table.css';
 // One small ball-and-stick drawing per cell: bonds are lines to atoms, lone pairs are shaded lobes (light oblique projection).
 const proj=([x,y,z],s,cx,cy)=>[cx+s*(x+0.62*z),cy-s*(y+0.46*z)];
-function Mini({bonds,lps,label}){
+export function Mini({bonds,lps,label,className='geo-mini'}){
  const cx=50,cy=46,s=30;
  const items=[...bonds.map(v=>({v,k:'b'})),...lps.map(v=>({v,k:'l'}))].sort((a,b)=>a.v[2]-b.v[2]);
- return <svg viewBox="0 0 100 92" role="img" aria-label={label} className="geo-mini">
+ return <svg viewBox="0 0 100 92" role="img" aria-label={label} className={className}>
   {items.map((it,i)=>{
    if(it.k==='l'){
     const [lx,ly]=proj(it.v.map(c=>c*0.62),s,cx,cy);const ang=Math.atan2(ly-cy,lx-cx)*180/Math.PI;
@@ -30,7 +30,7 @@ export function GeometryTable(){
     <tbody>{GEOMETRY_ROWS.map(r=><tr key={r.domains}>
      <th scope="row"><bdi dir="ltr">{r.domains}</bdi></th>
      <th scope="row">{r.electron}</th>
-     {[0,1,2,3,4].map(lp=>{const c=r.cells.find(x=>x.lp===lp);return c?<td key={lp}><Mini bonds={c.bonds} lps={c.lps} label={'צורה '+c.name+', '+c.type}/><div className="geo-name">{c.name}</div><div className="geo-type" dir="ltr">{c.type}{c.example?' · '+c.example:''}</div></td>:<td key={lp} className="geo-empty" aria-hidden="true"></td>})}
+     {[0,1,2,3,4].map(lp=>{const c=r.cells.find(x=>x.lp===lp);return c?<td key={lp}><Mini bonds={c.bonds} lps={c.lps} label={'צורה '+c.name+', '+c.type}/><div className="geo-name">{c.name}</div><div className="geo-type" dir="ltr">{c.type}{c.example?' · '+c.example:''}</div><a className="geo-open" href={'#/tools/vsepr/'+c.bonds.length+'-'+c.lp} aria-label={'פתח בכלי: '+c.name+', '+c.type}>פתח בכלי</a></td>:<td key={lp} className="geo-empty" aria-hidden="true"></td>})}
     </tr>)}</tbody>
    </table>
   </div>

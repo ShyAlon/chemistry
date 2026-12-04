@@ -1,6 +1,6 @@
 /* Narrow top bar: Study Day stays on the bar, the other entries move into the "עוד" menu. */
 .hd-more{display:none;position:relative}
-@media(max-width:600px){
+@media(max-width:700px){
  .header .header-tools>.hd-wide{display:none!important}
  .header .hd-more{display:block}
  .header .header-tools .hd-more-btn.quiet{min-width:96px;min-height:44px;font-size:18px;padding:6px 0;border:1px solid #334154;border-radius:22px;text-align:center}

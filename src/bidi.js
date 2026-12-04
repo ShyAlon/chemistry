@@ -28,6 +28,8 @@ function plain(text){
    while(start>0&&'([{+−-±√∑∫'.includes(part[start-1])&&!(start===1&&connectedHyphen))start--;
    let end=part.length;
    while(end>start&&/[\s.,;:!?،]/u.test(part[end-1]))end--;
+   // A spaced dash or slash after a Latin or numeric label, as in "P15 - לעבור", is punctuation between the label and the Hebrew: it stays out of the run so it is drawn between them.
+   {const m=part.slice(start,end).match(/\s[-\u2013\u2014\/|]+$/u);if(m){end-=m[0].length;while(end>start&&/[\s.,;:!?\u060c]/u.test(part[end-1]))end--}}
    // A connecting Hebrew hyphen is punctuation, not a minus sign in the formula.
    // A closing bracket in the run whose opener sits just before it, as in "(=n²)", pulls the whole pair into the run so both mirror together.
    {const opens=[];for(let k=start;k<end;k++){if(closeFor[part[k]])opens.push(closeFor[part[k]]);else if(Object.values(closeFor).includes(part[k])){if(opens[opens.length-1]===part[k])opens.pop();else{const opener=Object.keys(closeFor).find(o=>closeFor[o]===part[k]);const at=part.lastIndexOf(opener,start-1);if(at>=0&&at<start)start=at}}}}

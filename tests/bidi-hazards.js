@@ -11,6 +11,7 @@ export const HAZARD_CLASSES={
  'run-edge':'A Latin run starts or ends with a space, a sentence mark or Hebrew, so the mark is drawn on the wrong side of the formula.',
  'run-brackets':'A Latin run carries an unmatched bracket, which the browser draws facing the wrong way next to Hebrew.',
  'run-order':'The characters of one Latin run are not drawn left to right, in one block.',
+ 'label-separator':'A spaced dash, colon or slash between a Latin or numeric label and Hebrew text is not drawn between the two, as in "P15 - ..." shown as "- P15 ...".',
  'run-no-latin':'An isolate holds no Latin letter or digit, so it protects nothing and may move punctuation.',
 };
 export function hazards(text,normalize=normalizeBidiText){
@@ -26,6 +27,12 @@ export function hazards(text,normalize=normalizeBidiText){
  // A bracket pair whose two ends sit in different containers (inside a run and outside it, or in two runs) is drawn with mismatched mirroring.
  {const owner=new Array(v.chars.length).fill(-1);for(const [f,t] of v.match)for(let q=f+1;q<t;q++)owner[q]=f;
   const st=[];for(let q=0;q<v.chars.length;q++){const c=v.chars[q];if(OPEN[c])st.push([c,q]);else if(c===')'||c===']'||c==='}'){const top=st[st.length-1];if(top&&OPEN[top[0]]===c){st.pop();if(owner[top[1]]!==owner[q])out.push({cls:'run-brackets',span:v.chars.slice(top[1],q+1).join('').replace(CTRL,'').slice(0,30)})}}}}
+ // "label SEP hebrew": the separator must be drawn between the label and the Hebrew word.
+ for(const m of s.matchAll(/([A-Za-z0-9][^\s\u2066-\u2069]*)[\u2066-\u2069]*\s+([-\u2013\u2014:\/|])[\u2066-\u2069]*\s+[\u2066-\u2069]*([\u0590-\u05ff])/gdu)){
+  const lab=m.indices[1][1]-1,sep=m.indices[2][0],he=m.indices[3][0];
+  const a=pos[lab],b=pos[sep],c=pos[he];
+  if(!((a<b&&b<c)||(c<b&&b<a)))out.push({cls:'label-separator',span:m[0].replace(CTRL,'').slice(0,30)});
+ }
  for(const [from,to] of v.match){
   if(v.chars[from]!=='\u2066')continue;
   const inner=v.chars.slice(from+1,to).join('');

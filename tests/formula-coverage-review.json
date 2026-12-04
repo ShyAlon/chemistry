@@ -7850,6 +7850,288 @@
     }
    ],
    "note": "PR2 retake prep (multi-experiment combustion); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 13: רדיוס מצפיפות ב-FCC — ובדיקה מה היה ב-BCC/0": {
+   "expression": "a = [4·178.49/(6.022 × 10²³·13.28)]^(1/3)",
+   "contextDigest": "cd558988d968e8a106b855d23a65d47f730c2ef6c450e624ec23c30f7657569d",
+   "bindings": {
+    "a": "a@crystal-context"
+   },
+   "literals": [],
+   "allowedSymbols": [
+    "r#6",
+    "a@crystal-context",
+    "ρ@crystal-context",
+    "z#2",
+    "M",
+    "Nₐ",
+    "BCC",
+    "FCC"
+   ],
+   "note": "PR3 retake prep (phase diagram from table + Q4-style mock); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 13: רדיוס מצפיפות ב-FCC — ובדיקה מה היה ב-BCC/1": {
+   "expression": "a = 446.94 pm",
+   "contextDigest": "cd558988d968e8a106b855d23a65d47f730c2ef6c450e624ec23c30f7657569d",
+   "bindings": {
+    "a": "a@crystal-context"
+   },
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "pm"
+    }
+   ],
+   "allowedSymbols": [
+    "r#6",
+    "a@crystal-context",
+    "ρ@crystal-context",
+    "z#2",
+    "M",
+    "Nₐ",
+    "BCC",
+    "FCC"
+   ],
+   "note": "PR3 retake prep (phase diagram from table + Q4-style mock); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 13: רדיוס מצפיפות ב-FCC — ובדיקה מה היה ב-BCC/2": {
+   "expression": "r = a/(2√2) = 158.02 pm",
+   "contextDigest": "cd558988d968e8a106b855d23a65d47f730c2ef6c450e624ec23c30f7657569d",
+   "bindings": {
+    "r": "r#6",
+    "a": "a@crystal-context"
+   },
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "pm"
+    }
+   ],
+   "allowedSymbols": [
+    "r#6",
+    "a@crystal-context",
+    "ρ@crystal-context",
+    "z#2",
+    "M",
+    "Nₐ",
+    "BCC",
+    "FCC"
+   ],
+   "note": "PR3 retake prep (phase diagram from table + Q4-style mock); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 13: רדיוס מצפיפות ב-FCC — ובדיקה מה היה ב-BCC/3": {
+   "expression": "a = 4·158.02/√3 = 364.93 pm",
+   "contextDigest": "cd558988d968e8a106b855d23a65d47f730c2ef6c450e624ec23c30f7657569d",
+   "bindings": {
+    "a": "a@crystal-context"
+   },
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "pm"
+    }
+   ],
+   "allowedSymbols": [
+    "r#6",
+    "a@crystal-context",
+    "ρ@crystal-context",
+    "z#2",
+    "M",
+    "Nₐ",
+    "BCC",
+    "FCC"
+   ],
+   "note": "PR3 retake prep (phase diagram from table + Q4-style mock); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 13: רדיוס מצפיפות ב-FCC — ובדיקה מה היה ב-BCC/4": {
+   "expression": "ρ = 13.28×(2/4)×(446.94/364.93)^3 = 12.20 g/cm³",
+   "contextDigest": "cd558988d968e8a106b855d23a65d47f730c2ef6c450e624ec23c30f7657569d",
+   "bindings": {
+    "ρ": "ρ@crystal-context"
+   },
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "g/cm³"
+    }
+   ],
+   "allowedSymbols": [
+    "r#6",
+    "a@crystal-context",
+    "ρ@crystal-context",
+    "z#2",
+    "M",
+    "Nₐ",
+    "BCC",
+    "FCC"
+   ],
+   "note": "PR3 retake prep (phase diagram from table + Q4-style mock); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 14: שאלת דיאגרמה מלאה — מטבלה, פאזות, חום אידוי ורדיוס FCC/0": {
+   "expression": "ΔH_vap = 8.314·ln(1.000/0.721)/(1/115.762 − 1/119.812)",
+   "contextDigest": "635061130879078bfffa057dd95ce4c9193d34147d0dc8ec26f43fcd1b7c4db4",
+   "bindings": {
+    "ΔH_vap": "ΔH_vap"
+   },
+   "literals": [
+    {
+     "kind": "function",
+     "text": "ln"
+    }
+   ],
+   "allowedSymbols": [
+    "ΔH_vap",
+    "R",
+    "T",
+    "P",
+    "r#6",
+    "a@crystal-context",
+    "ρ@crystal-context",
+    "z#2",
+    "M",
+    "Nₐ"
+   ],
+   "note": "PR3 retake prep (phase diagram from table + Q4-style mock); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 14: שאלת דיאגרמה מלאה — מטבלה, פאזות, חום אידוי ורדיוס FCC/1": {
+   "expression": "ΔH_vap = 9313.7 J/mol",
+   "contextDigest": "635061130879078bfffa057dd95ce4c9193d34147d0dc8ec26f43fcd1b7c4db4",
+   "bindings": {
+    "ΔH_vap": "ΔH_vap"
+   },
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "J/mol"
+    }
+   ],
+   "allowedSymbols": [
+    "ΔH_vap",
+    "R",
+    "T",
+    "P",
+    "r#6",
+    "a@crystal-context",
+    "ρ@crystal-context",
+    "z#2",
+    "M",
+    "Nₐ"
+   ],
+   "note": "PR3 retake prep (phase diagram from table + Q4-style mock); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 14: שאלת דיאגרמה מלאה — מטבלה, פאזות, חום אידוי ורדיוס FCC/2": {
+   "expression": "a = [4·83.798/(6.022 × 10²³·3.091)]^(1/3)",
+   "contextDigest": "635061130879078bfffa057dd95ce4c9193d34147d0dc8ec26f43fcd1b7c4db4",
+   "bindings": {
+    "a": "a@crystal-context"
+   },
+   "literals": [],
+   "allowedSymbols": [
+    "ΔH_vap",
+    "R",
+    "T",
+    "P",
+    "r#6",
+    "a@crystal-context",
+    "ρ@crystal-context",
+    "z#2",
+    "M",
+    "Nₐ"
+   ],
+   "note": "PR3 retake prep (phase diagram from table + Q4-style mock); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 14: שאלת דיאגרמה מלאה — מטבלה, פאזות, חום אידוי ורדיוס FCC/3": {
+   "expression": "a = 564.70 pm",
+   "contextDigest": "635061130879078bfffa057dd95ce4c9193d34147d0dc8ec26f43fcd1b7c4db4",
+   "bindings": {
+    "a": "a@crystal-context"
+   },
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "pm"
+    }
+   ],
+   "allowedSymbols": [
+    "ΔH_vap",
+    "R",
+    "T",
+    "P",
+    "r#6",
+    "a@crystal-context",
+    "ρ@crystal-context",
+    "z#2",
+    "M",
+    "Nₐ"
+   ],
+   "note": "PR3 retake prep (phase diagram from table + Q4-style mock); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 14: שאלת דיאגרמה מלאה — מטבלה, פאזות, חום אידוי ורדיוס FCC/4": {
+   "expression": "r = a/(2√2) = 199.65 pm",
+   "contextDigest": "635061130879078bfffa057dd95ce4c9193d34147d0dc8ec26f43fcd1b7c4db4",
+   "bindings": {
+    "r": "r#6",
+    "a": "a@crystal-context"
+   },
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "pm"
+    }
+   ],
+   "allowedSymbols": [
+    "ΔH_vap",
+    "R",
+    "T",
+    "P",
+    "r#6",
+    "a@crystal-context",
+    "ρ@crystal-context",
+    "z#2",
+    "M",
+    "Nₐ"
+   ],
+   "note": "PR3 retake prep (phase diagram from table + Q4-style mock); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 15: אותה דיאגרמה עם שיפוע שלילי/0": {
+   "expression": "ΔH_vap = 8.314·ln(1.000/0.488)/(1/91.683 − 1/96.114)",
+   "contextDigest": "2d05e15ac0f4175137dcd78b4ac1a00611ff1e5d90d8df5a59a8c9a4d3a37c63",
+   "bindings": {
+    "ΔH_vap": "ΔH_vap"
+   },
+   "literals": [
+    {
+     "kind": "function",
+     "text": "ln"
+    }
+   ],
+   "allowedSymbols": [
+    "ΔH_vap",
+    "R",
+    "T",
+    "P"
+   ],
+   "note": "PR3 retake prep (phase diagram from table + Q4-style mock); every expression numerically verified, bindings reviewed."
+  },
+  "ממשיים 15: אותה דיאגרמה עם שיפוע שלילי/1": {
+   "expression": "ΔH_vap = 11862.3 J/mol",
+   "contextDigest": "2d05e15ac0f4175137dcd78b4ac1a00611ff1e5d90d8df5a59a8c9a4d3a37c63",
+   "bindings": {
+    "ΔH_vap": "ΔH_vap"
+   },
+   "literals": [
+    {
+     "kind": "unit",
+     "text": "J/mol"
+    }
+   ],
+   "allowedSymbols": [
+    "ΔH_vap",
+    "R",
+    "T",
+    "P"
+   ],
+   "note": "PR3 retake prep (phase diagram from table + Q4-style mock); every expression numerically verified, bindings reviewed."
   }
  },
  "legacyUnreviewed": {

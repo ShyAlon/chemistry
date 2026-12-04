@@ -94,8 +94,8 @@ test('final preparation is append-only on exact reviewed main; every other byte 
   const priorIds=topic(id).content.quiz.filter(q=>!q.finalPrep).map(q=>q.id);
   assert.equal(add.quiz[0].id,Math.max(...(id==='G3'?priorIds:origIds))+1);
  }
- assert.equal(Object.values(layer).flatMap(x=>x.worked).length,19);
- assert.equal(Object.values(layer).flatMap(x=>x.quiz).length,25);
+ assert.equal(Object.values(layer).flatMap(x=>x.worked).length,22);
+ assert.equal(Object.values(layer).flatMap(x=>x.quiz).length,30);
  // The original eight exam objects are pinned down to their source serialization.
  // The eight givens were intentionally restructured for phone readability (one item per line, pure-LTR value lines,
  // explicit units; facts and numbers unchanged); the fixture digest was re-pinned, same pattern as the repairs above.
@@ -108,7 +108,7 @@ test('final preparation is append-only on exact reviewed main; every other byte 
 test('all new numeric quiz answers are independently recalculated and accepted with their units',()=>{
  const pressure=R*320/(.75-.04)-3.6/.75**2;
  const radius=Math.sqrt(3)/4*(200/(NA*12))**(1/3)*1e10;
- const expected={G3:[1.433/143.32*35.45/1.466*100,.512*R*428.15/(.706*.2)],G10:[3.6/(R*.04),pressure*.75/(R*320),R*300/.5*(1/.98-.95),1/.96-.04,(()=>{const nr=1*4*6*2.8*1000/(R*299.15);return .0731/(nr+.0731)*1e6})(),R*297.15*1.3243/(8.5-1.3243*.03707)-4.17*1.3243**2/8.5**2],G12:[radius,2000/12],G13:[20*Math.exp(30000/8.314*(1/300-1/330)),.035*1.505*18/(R*300.15)],G15:[1.86*(3*.01+.02)/.1,.4,.05*R*298.15/.105,.7]};
+ const expected={G3:[1.433/143.32*35.45/1.466*100,.512*R*428.15/(.706*.2)],G10:[3.6/(R*.04),pressure*.75/(R*320),R*300/.5*(1/.98-.95),1/.96-.04,(()=>{const nr=1*4*6*2.8*1000/(R*299.15);return .0731/(nr+.0731)*1e6})(),R*297.15*1.3243/(8.5-1.3243*.03707)-4.17*1.3243**2/8.5**2],G12:[radius,2000/12,Math.sqrt(2)/4*(4*63.546/(NA*8.933))**(1/3)*1e10],G13:[20*Math.exp(30000/8.314*(1/300-1/330)),.035*1.505*18/(R*300.15),8.314*Math.log(1/.655)/(1/88.451-1/92.338),1/(1/92.338-8.314*Math.log(1.4)/7392)],G15:[1.86*(3*.01+.02)/.1,.4,.05*R*298.15/.105,.7]};
  for(const [id,values] of Object.entries(expected)){
   const qs=layer[id].quiz.filter(q=>q.type==='numeric');assert.equal(qs.length,values.length);
   qs.forEach((q,i)=>{close(q.fields[0].value,values[i]);assert.ok(numericCorrect([String(values[i])],[q.fields[0].unit],q.fields));});
@@ -147,6 +147,11 @@ test('all new worked crystal, phase and solution calculations independently reco
  close(1.4625/58.5*2,.05);assert.ok(w('G15',2).includes('180.00'));
  const M=5.12*2.4/(1.2*.1),i=2.0925/(1.86*(4.8/M)/.1);close(M,102.4);close(i,2.4);close((i-1)/2,.7);
  includesValues(w('G15',3),[[M,5],[i,6]]);
+ const a13c=(4*178.49/(NA*13.28))**(1/3);
+ includesValues(w('G12',2),[[a13c*1e10,2],[a13c/(2*Math.sqrt(2))*1e10,2],[4*158.02/Math.sqrt(3),2],[13.28*(2/4)*(446.94/364.93)**3,2]]);
+ const dH14=8.314*Math.log(1/.721)/(1/115.762-1/119.812),a14c=(4*83.798/(NA*3.091))**(1/3);
+ includesValues(w('G13',2),[[dH14,1],[a14c*1e10,2],[a14c/(2*Math.sqrt(2))*1e10,2]]);
+ includesValues(w('G13',3),[[8.314*Math.log(1/.488)/(1/91.683-1/96.114),1]]);
 });
 
 test('all eight new three-part exam scenarios independently recompute',()=>{
@@ -183,8 +188,8 @@ test('Boyle curve values and model warnings are explicit',()=>{
 });
 
 
-test('all 43 new solutions use explicit prose/math blocks with no RTL text inside calculations',()=>{
+test('all 46 new solutions use explicit prose/math blocks with no RTL text inside calculations',()=>{
  const solutions=[...Object.values(layer).flatMap(t=>t.worked),...exam.flatMap(p=>p.parts)];
- assert.equal(solutions.length,43);
+ assert.equal(solutions.length,46);
  for(const s of solutions){assert.ok(s.solutionBlocks.length>0);for(const b of s.solutionBlocks){assert.ok(b.math||b.text);if(b.math)assert.ok(!/[\u0590-\u05ff]/u.test(b.math));}}
 });

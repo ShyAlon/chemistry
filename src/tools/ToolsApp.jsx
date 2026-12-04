@@ -4,6 +4,8 @@ import React,{useEffect,useState} from 'react';
 import {PageTitle} from '../PageTitle.jsx';
 import {Mini} from '../GeometryTable.jsx';
 import {TOOLS,filterTools,parseToolsRoute,vseprResult,isValid,EXAMPLES,X_RANGE,E_RANGE,DEFAULT_INPUT} from './vsepr-logic.js';
+import {LewisSvg} from '../lewis-svg.js';
+import {lewisResult,EXAMPLES as LEWIS_EXAMPLES} from './lewis-logic.js';
 import './tools.css';
 
 const SEEN_KEY='spectra-tools-seen';
@@ -11,7 +13,10 @@ const seenTools=()=>{try{return JSON.parse(localStorage.getItem(SEEN_KEY)||'[]')
 const markSeen=id=>{try{const s=seenTools();if(!s.includes(id))localStorage.setItem(SEEN_KEY,JSON.stringify([...s,id]))}catch{}};
 
 // Latin formulas, numbers and degree signs stay left-to-right inside Hebrew text.
-const Ltr=({text})=>text.split(/([A-Za-z][A-Za-z0-9₀-₉]*|\d[\d.]*°|\d+ \+ \d+ = \d+)/g).map((p,i)=>i%2?<bdi key={i} dir="ltr">{p}</bdi>:p);
+const Ltr=({text})=>text.split(/(\d[\d\s+×−=]*\d|[A-Za-z][A-Za-z0-9₀-₉]*|\d[\d.]*°)/g).map((p,i)=>i%2?<bdi key={i} dir="ltr">{p}</bdi>:p);
+
+// A step line with no Hebrew (numbers, signs, element symbols) is one left-to-right run, so signs stay attached to their numbers.
+const Line=({text})=>/[א-ת]/.test(text)?<Ltr text={text}/>:<bdi dir="ltr">{text}</bdi>;
 
 function Landing(){
  const [q,setQ]=useState('');
@@ -62,14 +67,60 @@ function VseprTool({initial}){
     </div>
    </div>
    <div className="tool-steps">{r.steps.map((s,i)=><details className="tool-step" key={i+s.title} open><summary><span className="n" dir="ltr">{i+1}</span>{s.title}</summary>
-    <p className="line"><Ltr text={s.line}/></p><p className="why">{s.why}</p></details>)}</div>
+    <p className="line"><Line text={s.line}/></p><p className="why">{s.why}</p></details>)}</div>
   </section>}
   <nav className="tool-links" aria-label="תרגול קשור"><a href="#/references/geometry">טבלת הגאומטריות</a><a href="#/course/84102/P14">הנושא: מבנה לואיס, רזוננס, VSEPR וקוטביות</a><a href="#/tools">כל הכלים</a></nav>
  </main>;
 }
 
+
+const LEWIS_NOTES={
+ metalion:'יון של מתכת: מבנה לואיס מתאים לאטומים לא־מתכתיים, ולכן לא מוצג כאן.',
+ ionic:'חומר יוני: אין מבנה לואיס של מולקולה. הנוסחה מתארת יחס בין יונים.',
+ ion:'יון מימן: אין מבנה לואיס.',
+ unreadable:<>לא הצלחתי לקרוא את הנוסחה. דוגמאות: <bdi dir="ltr">H2O</bdi>, <bdi dir="ltr">NH4+</bdi>, <bdi dir="ltr">CO3^2-</bdi>.</>,
+ none:'לא בטוח: המבנה הזה מחוץ למודל שהקורס מלמד, ולכן לא מוצג כאן.'
+};
+function LewisTool({initial}){
+ const [text,setText]=useState(initial.formula||'');
+ useEffect(()=>{markSeen('lewis')},[]);
+ useEffect(()=>{setText(initial.formula||'')},[initial.formula]);
+ const r=lewisResult(text);
+ const back=()=>{if(history.length>1)history.back();else location.hash='tools'};
+ const notes=[];
+ if(r.status==='ok'){
+  if(r.radical)notes.push('רדיקל: יש אלקטרון לא מזווג (נקודה בודדת).');
+  if(r.resonance)notes.push('יש מבני תהודה: הקשר הכפול יכול לעבור בין אטומים שווים, והמבנה האמיתי הוא ממוצע שלהם.');
+  if(r.expanded)notes.push('אוקטט מורחב: האטום המרכזי (מחזור 3 ומעלה) עם יותר מ־8 אלקטרונים, כדי להקטין מטען פורמלי.');
+  if(r.deficient)notes.push('חסר אלקטרונים: פחות מ־8 סביב האטום המרכזי.');
+ }
+ return <main className="topic-page ref-page tools-page">
+  <PageTitle className="ref-title">מבנה לואיס</PageTitle>
+  <div className="tool-bar">
+   <button className="tool-btn" onClick={back}>→ חזרה</button>
+   <button className="tool-btn" onClick={()=>setText('')}>איפוס</button>
+  </div>
+  <section className="tool-inputs panel" aria-label="קלט">
+   <label className="tool-field"><span className="lbl">נוסחה</span>
+    <input className="tools-filter tool-formula" dir="ltr" type="text" value={text} onChange={e=>setText(e.target.value)} placeholder="CO3^2-" autoComplete="off" autoCapitalize="off" spellCheck={false} aria-describedby="lw-hint"/></label>
+   <p className="tool-hint" id="lw-hint">מספרים אחרי אות הופכים לתחתיים. מטען: <bdi dir="ltr">NH4+</bdi> או <bdi dir="ltr">CO3^2-</bdi> (עם ^ או רווח לפני המטען).</p>
+   <div className="tool-chips" role="group" aria-label="דוגמאות">{LEWIS_EXAMPLES.map(f=><button key={f} className="tool-chip" aria-pressed={r.formula===f} onClick={()=>setText(f)}><bdi dir="ltr">{f}</bdi></button>)}</div>
+  </section>
+  {r.status!=='empty'&&<section className="tool-result panel" aria-live="polite" aria-label="תוצאה">
+   {r.status==='ok'?<>
+    <h2 className="tool-formula-title"><bdi dir="ltr">{r.formula}</bdi>{r.resonance?<span className="tool-count"> · {r.forms.length} מבני תהודה</span>:null}</h2>
+    <div className="lewis-forms">{r.forms.map((f,i)=><div className="lewis-form" key={i}>{i>0&&<span className="lewis-arrow" aria-hidden="true">↔</span>}<LewisSvg st={f} total={r.charge} label={'מבנה לואיס של '+r.formula+(r.forms.length>1?', מבנה '+(i+1)+' מתוך '+r.forms.length:'')}/></div>)}</div>
+    {notes.length>0&&<ul className="tool-notes">{notes.map((n,i)=><li key={i}>{n}</li>)}</ul>}
+    <div className="tool-steps">{r.steps.map((s,i)=><details className="tool-step" key={i+s.title} open><summary><span className="n" dir="ltr">{i+1}</span>{s.title}</summary>
+     <p className="line"><Line text={s.line}/></p><p className="why">{s.why}</p></details>)}</div>
+   </>:<p className="tools-empty">{LEWIS_NOTES[r.status]||LEWIS_NOTES.none}</p>}
+  </section>}
+  <nav className="tool-links" aria-label="תרגול קשור"><a href="#/tools/vsepr">צורת מולקולה (VSEPR)</a><a href="#/course/84102/P14">הנושא: מבנה לואיס, רזוננס, VSEPR וקוטביות</a><a href="#/tools">כל הכלים</a></nav>
+ </main>;
+}
+
 export function ToolsApp({route}){
  const r=parseToolsRoute(route)||{tool:''};
- return r.tool==='vsepr'?<VseprTool initial={r}/>:<Landing/>;
+ return r.tool==='vsepr'?<VseprTool initial={r}/>:r.tool==='lewis'?<LewisTool initial={r}/>:<Landing/>;
 }
 export const isToolsRoute=route=>!!parseToolsRoute(route);

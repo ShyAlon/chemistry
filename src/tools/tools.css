@@ -34,3 +34,11 @@
 .tool-step .line{margin:0 0 4px;font-weight:700}.tool-step .why{margin:0 0 10px;color:var(--muted);line-height:1.6}
 .tool-links{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
 .tool-links a{display:inline-flex;align-items:center;min-height:48px;padding:6px 16px;border:1px solid #3c4d66;border-radius:24px;color:#e8edf6;text-decoration:none}
+.tool-field{display:grid;gap:6px}.tool-formula{margin:0;font-size:24px;text-align:left}
+.tool-hint{margin:0;color:var(--muted);line-height:1.6}
+.tool-formula-title{margin:0 0 10px;font-size:26px}.tool-count{font-size:18px;color:var(--muted);font-weight:400}
+.lewis-forms{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.lewis-form{display:flex;align-items:center;gap:8px;flex:0 1 auto}
+.lewis-form .lewis-svg{width:min(100%,260px);height:auto}
+.lewis-arrow{font-size:28px;color:var(--muted)}
+.tool-notes{margin:12px 0 0;padding-inline-start:22px;line-height:1.6}

@@ -40,7 +40,7 @@ const FORMULA_CAND=new RegExp(`(?<![A-Za-z0-9₀-₉])${FIRST}(?:[−=≡–]?[�
 const ROMAN_GROUP=/\((?:I{1,3}|IV|VI{0,3}|IX|V|X)\)/; // oxidation states: Fe(III), Mn(VII), P(V)
 const SUBD='₀₁₂₃₄₅₆₇₈₉';
 // Split one string into text and formula pieces: [text|{formula,text}].
-export function formulaPieces(text){
+function scanFormulas(text){
  if(typeof text!=='string'||!/[A-Z]/.test(text))return [text];
  const out=[];let at=0;
  for(const m of text.matchAll(FORMULA_CAND)){
@@ -71,6 +71,34 @@ export function formulaPieces(text){
  if(!out.length)return [text];
  if(at<text.length)out.push(text.slice(at));
  return out;
+}
+// Symbol lists: a list of element symbols pills one symbol at a time, so (B, Al) and Na, Mg, Al, Si read left to right.
+// Bracketed (R1): two or more symbols separated by comma, ו- or או inside one pair of round brackets.
+// Unbracketed (R2): three or more symbols, comma-separated with an optional final ו-X, and at least one two-letter symbol.
+// Both need EVERY item to be a table symbol (so P, V, T and (Cx, Cy) stay prose), and neither fires when the list is
+// part of a formula or a quantity: a subscript, charge, bracket-subscript, slash, dot, equals or letter touches it.
+const SYM='[A-Z][a-z]?';
+const CONJ='\\s+(?:ו[-־]?|או\\s+)'; // Hebrew "and" attaches to the last item: Cl ו-O. "or" stands apart: Au או Pt
+const LIST_R1=new RegExp(`\\(\\s*(${SYM}(?:\\s*,\\s*${SYM}|${CONJ}${SYM})+)\\s*\\)(?![₀-₉¹²³⁰-⁹⁺⁻(\\[])`,'g');
+const LIST_R2=new RegExp(`(?<![A-Za-z0-9₀-₉_/·.=(\\[]|[A-Za-z]\\s*,\\s*)(${SYM}(?:\\s*,\\s*${SYM})+(?:\\s+ו[-־]?${SYM})?)(?![A-Za-z0-9₀-₉¹²³⁰-⁹⁺⁻_/·=)\\]])`,'g');
+function symbolItems(list){return [...list.matchAll(/[A-Z][a-z]?/g)].map(m=>({sym:m[0],i:m.index}))}
+function listOk(list,two){const it=symbolItems(list);return it.every(x=>BY_SYMBOL.has(x.sym))&&(!two||(it.length>=3&&it.some(x=>x.sym.length===2)))}
+export function formulaPieces(text){
+ if(typeof text!=='string'||!/[A-Z]/.test(text))return [text];
+ const hits=[];
+ for(const m of text.matchAll(LIST_R1)){if(listOk(m[1],false)){const base=m.index+m[0].indexOf(m[1]);hits.push({base,list:m[1],end:m.index+m[0].length})}}
+ for(const m of text.matchAll(LIST_R2)){if(listOk(m[1],true)&&!hits.some(h=>m.index<h.end&&m.index+m[0].length>h.base))hits.push({base:m.index,list:m[1],end:m.index+m[0].length})}
+ if(!hits.length)return scanFormulas(text);
+ hits.sort((a,b)=>a.base-b.base);
+ const out=[];let at=0;
+ const push=x=>{if(typeof x==='string'){if(typeof out.at(-1)==='string')out[out.length-1]+=x;else out.push(x)}else out.push(x)};
+ for(const h of hits){
+  for(const x of scanFormulas(text.slice(at,h.base)))push(x);
+  let cur=0;for(const it of symbolItems(h.list)){if(it.i>cur)push(h.list.slice(cur,it.i));push({formula:it.sym,text:it.sym});cur=it.i+it.sym.length}
+  at=h.base+h.list.length;
+ }
+ for(const x of scanFormulas(text.slice(at)))push(x);
+ return out.filter(x=>x!=='');
 }
 // Molar mass (g/mol) from atomic masses: subscripts multiply, a hydrate digit multiplies its whole segment. Bonds,
 // charge and the radical dot are massless here. Returns null when an element has no standard atomic weight.
@@ -168,16 +196,54 @@ const rekey=list=>{const seen=new Set();return list.map((x,i)=>{
  if(seen.has(x.key))return React.cloneElement(x,{key:'pk'+i});
  seen.add(x.key);return x;
 })};
+// ScientificText hands pillify the text already cut into bidi runs: "C, H, Cl ו-O" arrives as a run "C, H, Cl", the string
+// " ו-" and a run "O". A list that ends in a Hebrew conjunction would never be seen whole, so the list pass is run once on the
+// joined text (run + connector + next run) and each run takes its own share of the result.
+const CONNECTOR=/^\s*(?:ו[-־]?|או)\s*$/;
+const kids=x=>[].concat(x.props.children??[]).flat(Infinity);
+const isRun=x=>React.isValidElement(x)&&typeof x.props?.className==='string'&&x.props.className.includes('bidi-run')&&!x.props.className.includes('bidi-eq')&&x.props.dir==='ltr'&&kids(x).length>0&&kids(x).every(k=>typeof k==='string');
+const runText=x=>kids(x).join('');
+const plain=t=>splitIsotopes(t).every(p=>typeof p==='string');
+const slicePieces=(pieces,from,to)=>{
+ const out=[];let pos=0;
+ for(const p of pieces){const t=typeof p==='string'?p:p.text;const s=Math.max(from,pos),e=Math.min(to,pos+t.length);pos+=t.length;
+  if(e<=s)continue;
+  const item=typeof p==='string'?t.slice(s-(pos-t.length),e-(pos-t.length)):p;
+  if(typeof item==='string'&&typeof out.at(-1)==='string')out[out.length-1]+=item;else out.push(item)}
+ return out;
+};
+function joinedLists(flat){
+ const forced=new Map();
+ for(let i=0;i+2<flat.length;i++){
+  const a=flat[i],mid=flat[i+1],b=flat[i+2];
+  if(!isRun(a)||typeof mid!=='string'||!CONNECTOR.test(mid)||!isRun(b))continue;
+  const ta=runText(a),tb=runText(b);if(!plain(ta)||!plain(tb))continue;
+  // the neighbouring characters decide the bracket and quantity guards ((Cr ו־Sn) keeps its brackets in the Hebrew strings)
+  const before=typeof flat[i-1]==='string'?flat[i-1].slice(-3):'',after=typeof flat[i+3]==='string'?flat[i+3].slice(0,3):'';
+  const pieces=formulaPieces(before+ta+mid+tb+after);if(!pieces.some(p=>typeof p!=='string'))continue;
+  const a0=before.length,b0=a0+ta.length+mid.length;
+  forced.set(i,slicePieces(pieces,a0,a0+ta.length));
+  forced.set(i+2,slicePieces(pieces,b0,b0+tb.length));
+ }
+ return forced;
+}
+const asNodes=pieces=>pieces.map(f=>typeof f==='string'?f:h(FormulaPill,{formula:f.formula},f.text));
 export function pillify(children){
- return rekey([].concat(children??[]).flat(Infinity).flatMap(c=>{
-  if(typeof c==='string')return splitIsotopes(c).flatMap(p=>{
+ const flat=[].concat(children??[]).flat(Infinity);const forced=joinedLists(flat);
+ return rekey(flat.flatMap((c,idx)=>{
+  // mathNotation turns a charge into a <sup> element after the text, so the string itself ends right before it: a list whose
+  // last item carries that charge (Na, Mg, Al³⁺) must be ruled out the way the plain-text guard rules it out.
+  const supNext=React.isValidElement(flat[idx+1])&&flat[idx+1].type==='sup';
+  if(typeof c==='string')return splitIsotopes(c).flatMap((p,pi,all)=>{
    if(typeof p!=='string')return [pill(p)];
+   if(supNext&&pi===all.length-1){const ps=formulaPieces(p+'\u00B3');const last=ps.at(-1);
+    if(typeof last==='string'&&last.endsWith('\u00B3')){ps[ps.length-1]=last.slice(0,-1);return asNodes(ps.filter(x=>x!==''))}}
    // Every occurrence of a formula pills; density on phones is handled by the card being
    // tap-to-open. Isotope pieces were carved out above and never reach the formula tokenizer.
-   return formulaPieces(p).map(f=>typeof f==='string'?f:h(FormulaPill,{formula:f.formula},f.text));
+   return asNodes(formulaPieces(p));
   });
   if(React.isValidElement(c)&&typeof c.props?.className==='string'&&c.props.className.includes('bidi-run')){
-   const inner=pillify(c.props.children);
+   const inner=forced.has(idx)?asNodes(forced.get(idx)):pillify(c.props.children);
    // An equation block (arrows, =) is one left-to-right unit: its pills stay inside it. Any other run is split around its pills,
    // so a pill sits in the surrounding right-to-left flow and the text next to it cannot be reordered against it.
    if(!inner.some(isPill)||c.props.className.includes('bidi-eq')||c.props.dir!=='ltr')return [React.cloneElement(c,undefined,...inner)];

@@ -4,8 +4,11 @@ import fs from 'node:fs';
 import React from 'react';
 import {renderToStaticMarkup as html} from 'react-dom/server';
 import {formulaPieces,formulaMolarMass,pillify} from '../src/element-pills.js';
+import {ScientificText} from '../src/scientific-text.js';
 import {elements} from '../src/reference-data.js';
 
+// What the page shows: ScientificText cuts the text into bidi runs first, then pillify sees the runs.
+const rendered=t=>[...html(React.createElement(ScientificText,{runs:[t]})).matchAll(/class="el-pill el-pill-formula"[^>]*>([^<]*)</g)].map(m=>m[1]);
 const found=t=>formulaPieces(t).filter(x=>typeof x!=='string').map(x=>x.formula);
 const SYMBOLS=new Set(elements.map(e=>e.s));
 
@@ -84,7 +87,7 @@ test('acronym and notation leaks do not pill',()=>{
 test('corpus: the set of distinct pill tokens equals the reviewed snapshot',()=>{
  const seen=new Set();
  const walk=v=>{
-  if(typeof v==='string'){for(const p of formulaPieces(v))if(typeof p!=='string')seen.add(p.formula);return}
+  if(typeof v==='string'){if(/[A-Z]/.test(v))for(const t of rendered(v))seen.add(t);return}
   if(Array.isArray(v))v.forEach(walk);else if(v&&typeof v==='object')Object.values(v).forEach(walk);
  };
  for(const f of fs.readdirSync(new URL('../src/content/',import.meta.url),{recursive:true}).filter(f=>f.endsWith('.json')))walk(JSON.parse(fs.readFileSync(new URL('../src/content/'+f,import.meta.url),'utf8')));
@@ -113,4 +116,60 @@ test('quantities and oxidation states in parentheses never pill',()=>{
 });
 test('a formula with a variable or non-subscript tail does not pill part of itself',()=>{
  assert.deepEqual(found('U(SiO₄)₁₋ₓ(OH)₄ₓ').includes('U(SiO₄)₁'),false);
+});
+
+test('bracketed symbol lists pill one symbol at a time (R1)',()=>{
+ assert.deepEqual(found('אטום מרכזי מקבוצה 13 (B, Al) עם'),['B','Al']);
+ assert.deepEqual(found('משורה 2 (C, N, O, F) לא'),['C','N','O','F']);
+ assert.deepEqual(found('(Be, N) חריגות'),['Be','N']);
+ assert.deepEqual(found('(Na, Mg, O ו-Cl)'),['Na','Mg','O','Cl']);
+ assert.deepEqual(found('(Cr ו־Sn)'),['Cr','Sn']);
+ assert.deepEqual(found('מתכות (Au או Pt) יציבות'),['Au','Pt']);
+ assert.equal(formulaPieces('(B, Al)').map(x=>typeof x==='string'?x:x.text).join(''),'(B, Al)','text is unchanged');
+});
+test('symbol lists stay prose when any item is not an element or the list is part of a formula or quantity',()=>{
+ for(const t of ['(Cx, Cy)','(Q/K)','(A או C)','(Ka/C)','(U,Ca,Fe,Th,Y)₃Ti₅O₁₆','P, V, T','U, H, S, G, T, P, V','Kc, Kp, Kx ו-Q','K, L, M, N, O','(B, Al)₂','Fe, Cu/Zn','(B, C)(D, E)','M,V,T,P','(B)','B, Al'])assert.deepEqual(found(t),[],t);
+});
+test('unbracketed lists need three items, every item an element, and a two-letter symbol (R2)',()=>{
+ assert.deepEqual(found('דרגו מהקטן לגדול: Na, Mg, Al, Si (ערכי'),['Na','Mg','Al','Si']);
+ assert.deepEqual(found('מתכות כמו Pb, In, Hg, Sn, Cd עם'),['Pb','In','Hg','Sn','Cd']);
+ assert.deepEqual(found('נשרפים C, H, S עם'),[],'single letters only');
+ assert.deepEqual(found('ל-N,O,F ונמשך'),[],'single letters only');
+ assert.deepEqual(found('Cu, Ag'),[],'two items');
+ assert.deepEqual(found('תרכובת מכילה C, H, Cl ו-O בלבד'),['C','H','Cl','O']);
+ assert.deepEqual(found('Na, Mg ו-Al'),['Na','Mg','Al']);
+ assert.deepEqual(found('Na ו-Mg'),[],'two items without a comma');
+ assert.deepEqual(found('C, H, S ו-O'),[],'single letters only');
+ assert.equal(formulaPieces('C, H, Cl ו-O').map(x=>typeof x==='string'?x:x.text).join(''),'C, H, Cl ו-O');
+ assert.deepEqual(found('Ar, N, Li, C, P, V, Cr, Au, Sm, No'),['Ar','N','Li','C','P','V','Cr','Au','Sm','No']);
+});
+
+test('rendered through ScientificText, lists that end in a Hebrew conjunction pill every item',()=>{
+ const cases={
+  'תרכובת מכילה C, H, Cl ו-O בלבד.':['C','H','Cl','O'],
+  'תרכובת מכילה C, H, Br ו-O בלבד':['C','H','Br','O'],
+  'מה המטען השכיח של יוני Na, Mg, O ו-Cl, ולמה?':['Na','Mg','O','Cl'],
+  'הידרוקסידים של Zn, Al ו-Sn הם אמפוטריים':['Zn','Al','Sn'],
+  'שכבות Si, Cu, Zr ו־Ag':['Si','Cu','Zr','Ag'],
+  'תמונות של Te, Bi ו־Si':['Te','Bi','Si'],
+  'המכיל C, H, O ו-Cl בלבד':['C','H','O','Cl'],
+  'לאטומים משורה 3 ומטה (P, S, Cl, Br, I, Xe), וגם F, O ו־Cl':['P','S','Cl','Br','I','Xe','F','O','Cl'],
+  '(Na, Mg, O ו-Cl)':['Na','Mg','O','Cl'],
+  'מתכות (Cr ו־Sn) כאן':['Cr','Sn'],
+  'מתכות (Au או Pt) יציבות':['Au','Pt'],
+  'Na, Mg ו-Al':['Na','Mg','Al'],
+  'ל-Cu, Ag, Au או Pt':['Cu','Ag','Au'],
+ };
+ for(const [t,want] of Object.entries(cases))assert.deepEqual(rendered(t),want,t);
+});
+test('rendered lists keep their guards: single letters, pairs, quantities and charges stay as before',()=>{
+ for(const t of ['C, H ו-O','Na ו-Mg יחד','נשרפים C, H, S עם','(Cx, Cy)','P, V, T','Kc, Kp, Kx ו-Q'])assert.deepEqual(rendered(t),[],t);
+ // a charge or exponent right after the last item belongs to that item (an ion pill) or rules the list out; it is never split off
+ assert.deepEqual(rendered('ל-Na, Mg, Al³⁺ ו'),[]);
+ assert.deepEqual(rendered('Ca, Mg, Al ו-Fe²⁺ כאן'),['Ca','Mg','Al']);
+ assert.deepEqual(formulaPieces('Na, Mg, Al¹ x').filter(x=>typeof x!=='string'),[]);
+});
+test('rendered text equals the authored text with the tags removed',()=>{
+ for(const t of ['תרכובת מכילה C, H, Cl ו-O בלבד.','מתכות (Cr ו־Sn) כאן','ל-Cu, Ag, Au או Pt'])
+  assert.equal(html(React.createElement(ScientificText,{runs:[t]})).replace(/<[^>]*>/g,'').replace(/[\u2066-\u2069]/g,''),t);
 });

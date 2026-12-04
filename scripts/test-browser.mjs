@@ -59,7 +59,7 @@ try{
  const routeViewports=matrixHalf?allViewports.filter((_,i)=>matrixHalf==='first'?i<6:i>=6):allViewports;
  for(const [width,height] of routeViewports){
   await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
-  for(const route of ['','course/84102/P7','references/formulas','references/periodic','references/diagrams','references/aufbau','references/chemistry1-sheet','references/read-aloud','planner']){
+  for(const route of ['','course/84102/P7','references/formulas','references/periodic','references/diagrams','references/aufbau','references/chemistry1-sheet','planner']){
    await call('Page.navigate',{url:origin+'/chemistry/index.html#/'+route});await ready('.header');
    const navigation=await js(`(()=>{const buttons=[...document.querySelectorAll('.header-tools>.quiet')];return buttons.map(e=>{const r=e.getBoundingClientRect();return {text:e.textContent,display:getComputedStyle(e).display,font:parseFloat(getComputedStyle(e).fontSize),width:r.width,height:r.height,disabled:e.disabled}})})()`);
    assert.deepEqual(navigation.map(n=>n.text),route.startsWith('course/')?['כל הקורסים','יום לימוד','מקראות','על המעבדה']:['יום לימוד','מקראות','על המעבדה'],'All route-appropriate navigation buttons must exist');

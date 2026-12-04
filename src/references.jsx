@@ -1,4 +1,4 @@
-import {ReadAloudTrial} from './ReadAloudTrial.jsx';
+import {GeometryTable} from './GeometryTable.jsx';
 import {ProfessorFormulaSheet} from './ProfessorFormulaSheet.jsx';
 import {FormulaPrint} from './FormulaPrint.jsx';
 import {PageTitle} from './PageTitle.jsx';
@@ -14,7 +14,7 @@ import {ScientificText} from './scientific-text.js';
 import {Formula} from './Formula.js';
 import {enrichment84101} from './enrichment-84101.js';
 import {enrichment84102} from './enrichment-84102.js';
-import {pages} from './reference-pages.js';
+import {pages,groups} from './reference-pages.js';
 // References: static study aids. Nothing here reads or writes saved progress.
 
 export {pages};
@@ -23,7 +23,7 @@ export function parseReferenceRoute(hash){const p=hash.replace(/^#/,'').split('/
 
 function Shell({title,children}){return <main className="topic-page ref-page"><PageTitle className="ref-title">{title}</PageTitle>{children}</main>}
 
-function Landing(){return <main className="topic-page ref-page"><button className="back quiet" onClick={()=>{location.hash=''}}>→ לקורסים</button><div className="eyebrow">עזרים ללימוד ולמבחן</div><PageTitle className="ref-title">מקראות</PageTitle><p className="ref-lead">דפי עזר קבועים ליד הקורסים. הם לא משנים התקדמות, בחנים או תשובות שמורות.</p><section className="ref-cards">{pages.map(p=><button key={p.id} className="panel ref-card" onClick={()=>{location.hash='references/'+p.id}}><span className="ref-icon" aria-hidden="true">{p.icon}</span><h2>{p.title}</h2><p>{p.desc}</p><strong>לפתיחה ←</strong></button>)}</section></main>}
+function Landing(){return <main className="topic-page ref-page"><button className="back quiet" onClick={()=>{location.hash=''}}>→ לקורסים</button><div className="eyebrow">עזרים ללימוד ולמבחן</div><PageTitle className="ref-title">מקראות</PageTitle><p className="ref-lead">דפי עזר קבועים ליד הקורסים. הם לא משנים התקדמות, בחנים או תשובות שמורות.</p>{groups.map(g=><section key={g.id} className="ref-group"><h2 className="ref-group-title">{g.title}</h2><div className="ref-cards">{pages.filter(p=>p.group===g.id).map(p=><button key={p.id} className="panel ref-card" onClick={()=>{location.hash='references/'+p.id}}><span className="ref-icon" aria-hidden="true">{p.icon}</span><h2>{p.title}</h2><p>{p.desc}</p><strong>לפתיחה ←</strong></button>)}</div></section>)}</main>}
 
 function Formulas({initialCourseId}){
  const [cid,setCid]=useState(formulaCourses.some(c=>c.id===initialCourseId)?initialCourseId:formulaCourses[0].id);
@@ -149,4 +149,4 @@ function Diagrams(){const [cid,setCid]=useState('84102');const groups=galleryGro
 
 export function References({route}){const r=parseReferenceRoute(route)||{page:'',valid:true};
  if(!r.valid)return <Landing/>;
- return r.page==='read-aloud'?<ReadAloudTrial/>:r.page==='chemistry1-sheet'?<ProfessorFormulaSheet/>:r.page==='formulas'?<Formulas initialCourseId={r.courseId}/>:r.page==='periodic'?<Periodic/>:r.page==='aufbau'?<Aufbau/>:r.page==='diagrams'?<Diagrams/>:<Landing/>}
+ return r.page==='geometry'?<Shell title="גאומטריה מולקולרית"><GeometryTable/></Shell>:r.page==='chemistry1-sheet'?<ProfessorFormulaSheet/>:r.page==='formulas'?<Formulas initialCourseId={r.courseId}/>:r.page==='periodic'?<Periodic/>:r.page==='aufbau'?<Aufbau/>:r.page==='diagrams'?<Diagrams/>:<Landing/>}

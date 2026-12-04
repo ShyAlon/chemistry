@@ -1,38 +1,64 @@
-import {createServer} from 'node:http';
-import {readFile,mkdir,mkdtemp,writeFile,rm} from 'node:fs/promises';
-import path from 'node:path';import {tmpdir} from 'node:os';import assert from 'node:assert/strict';
+// References browser gates (file name kept for the existing test:browser list): real Chromium against the local stub build.
+// No external network, models, databases or accounts.
+import {reloadDocument} from './browser-page.mjs';
 import {launchChrome} from './launch-chrome.mjs';
-const root=path.resolve(process.env.DIST_DIR||'dist-test'),out=path.resolve(process.env.READ_ALOUD_SCREENSHOTS||'../integrated-screens');await mkdir(out,{recursive:true});
-const server=createServer(async(req,res)=>{try{const p=path.join(root,new URL(req.url,'http://local').pathname.replace(/^\/chemistry\//,''));res.setHeader('Content-Type',({'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css'})[path.extname(p)]||'application/octet-stream');res.end(await readFile(p));}catch{res.statusCode=404;res.end('Not found');}});await new Promise(r=>server.listen(0,'127.0.0.1',r));
-const origin=`http://127.0.0.1:${server.address().port}`;const profile=await mkdtemp(path.join(tmpdir(),'chem-speech-'));const {chrome,endpoint}=await launchChrome(profile);let ws;const errors=[],external=[];
+import {createServer} from 'node:http';
+import {readFile,mkdir,mkdtemp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+
+const root=path.resolve(new URL('..',import.meta.url).pathname);
+const screenshots=process.env.SCREENSHOTS;
+if(screenshots)await mkdir(screenshots,{recursive:true});
+const server=createServer(async(req,res)=>{
+ try{const file=path.join(root,process.env.DIST_DIR||'dist',decodeURIComponent(req.url.split('?')[0]).replace(/^\/chemistry\//,'')||'index.html');
+ res.setHeader('Content-Type',({'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png'})[path.extname(file)]||'application/octet-stream');res.end(await readFile(file));
+ }catch{res.statusCode=404;res.end('Not found')}
+});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const origin=`http://127.0.0.1:${server.address().port}`;
+const profile=await mkdtemp(path.join(tmpdir(),'chem-planner-'));
+const {chrome,endpoint}=await launchChrome(profile);
+let ws;
 try{
- const tabs=await(await fetch(`http://127.0.0.1:${new URL(endpoint).port}/json/list`)).json();ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);await new Promise(r=>ws.addEventListener('open',r,{once:true}));let id=0;const pending=new Map();
- ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text);if(m.method==='Fetch.requestPaused'){const p=m.params,local=p.request.url.startsWith(origin+'/');if(!local)external.push(p.request.url);ws.send(JSON.stringify({id:++id,method:local?'Fetch.continueRequest':'Fetch.failRequest',params:local?{requestId:p.requestId}:{requestId:p.requestId,errorReason:'BlockedByClient'}}));}if(m.id){const pair=pending.get(m.id);pending.delete(m.id);if(pair)m.error?pair[1](Error(JSON.stringify(m.error))):pair[0](m.result);}});
- const call=(method,params={})=>new Promise((a,b)=>{const n=++id;pending.set(n,[a,b]);ws.send(JSON.stringify({id:n,method,params}));});
- const js=async expression=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value;};
- const wait=async expression=>{for(let i=0;i<120;i++){if(await js(expression)){await js('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');return;}await new Promise(r=>setTimeout(r,25));}throw Error('Not ready: '+expression+' '+JSON.stringify({errors,body:await js('document.body.innerText')}));};
- const shot=async name=>{await js('Promise.all([...document.querySelectorAll(".formula-pop")].flatMap(e=>e.getAnimations()).map(a=>a.finished.catch(()=>{})))');await js(`(()=>{if(!window.__mock)return;const d=document.createElement('div');d.id='mock-image-label';d.textContent='בדיקת ממשק מדומה, ללא שמע';d.style.cssText='position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:10000;max-width:calc(100% - 20px);width:max-content;padding:7px 12px;background:#fff6df;color:#684b10;border:1px solid #cbb77c;border-radius:8px;font:18px Arial;direction:rtl;pointer-events:none';document.body.append(d);})()`);const r=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await writeFile(path.join(out,name+'.png'),Buffer.from(r.data,'base64'));await js('document.querySelector("#mock-image-label")?.remove()');};
- await call('Page.enable');await call('Runtime.enable');await call('Fetch.enable',{patterns:[{urlPattern:'*'}]});
- await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false});await call('Page.navigate',{url:origin+'/chemistry/index.html#/references/read-aloud'});await wait('!!document.querySelector("#play")');
- const nativeInventory=await js('({userAgent:navigator.userAgent,voices:speechSynthesis.getVoices().map(v=>({name:v.name,lang:v.lang,localService:v.localService}))})');
- if(!nativeInventory.voices.some(v=>v.localService&&/^(he|iw)(?:[-_]|$)/i.test(v.lang))){assert.ok(await js('document.querySelector("#play").disabled'));await shot('chrome-native-missing-hebrew-390');}
- const mock=`(()=>{class U{constructor(text){this.text=text}};const e=new EventTarget();Object.assign(e,{voices:[{name:'קול בדיקה מדומה, ללא שמע',voiceURI:'mock-he',lang:'he-IL',localService:true}],queue:[],getVoices(){return this.voices},speak(u){this.queue.push(u)},cancel(){},last(){return this.queue.at(-1)}});Object.defineProperty(window,'speechSynthesis',{value:e});Object.defineProperty(window,'SpeechSynthesisUtterance',{value:U});window.__mock=e;})();`;
- await call('Page.addScriptToEvaluateOnNewDocument',{source:mock});
- for(const [width,height] of [[320,844],[390,844],[667,375],[1280,960]]){
-  await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});await call('Page.navigate',{url:origin+'/chemistry/index.html?mock='+width+'#/references/read-aloud'});await wait('!!document.querySelector("#play")&&!document.querySelector("#play").disabled');
-  assert.ok(await js('document.documentElement.scrollWidth<=innerWidth+1'),'Page overflow '+width);
-  assert.ok(await js('(()=>{const d=document.querySelector(".pilot-dock").getBoundingClientRect(),f=document.querySelector(".site-footer").getBoundingClientRect(),h=document.querySelector(".header").getBoundingClientRect();return d.bottom<=f.top-4&&d.top>=h.bottom+4&&d.bottom<=document.querySelector(\".chat-fab\").getBoundingClientRect().top-4;})()'),'Transport must not cover shared header/footer '+width);
-  await js('document.querySelector("#play").click()');assert.equal(await js('document.querySelectorAll(".pilot-chunks li.active").length'),0);await js('__mock.last().onstart()');await wait('document.querySelectorAll(".pilot-chunks li.active").length===1');
-  await shot('mock-controls-'+width);
-  await js('document.querySelector("#pause").click()');await wait('document.querySelectorAll(".pilot-chunks li.active").length===0');assert.ok(await js('document.querySelector("#play").textContent.includes("מתחילת")'));
-  await js('document.querySelector(".pilot-tabs button:nth-child(2)").click()');await wait('document.querySelectorAll(".pilot-chunks li").length===9');
-  assert.ok(await js('document.documentElement.scrollWidth<=innerWidth+1'),'Math page overflow '+width);
-  await js('document.querySelectorAll(".pilot-chunk-head button")[1].click()');await wait('document.querySelector("#playback-status").textContent.includes("משפט 2")');await js('document.querySelector("#play").click();__mock.last().onstart()');await wait('!!document.querySelector(".pilot-chunks li.active")');
-  await shot('mock-density-'+width);
-  if(width===320){await js('(()=>{const e=document.querySelector(".pilot-chunks li.active .display-math");e.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true,pointerType:"touch"}));e.click();})()');await wait('!!document.querySelector(".formula-tip.open")');assert.ok(await js('document.querySelector(".formula-tip.open .formula-pop").textContent.includes("נפח")'));await shot('mock-symbol-popup-320');await js('document.querySelector(".formula-tip.open .formula-pop-close").click()');}
-  await js('window.dispatchEvent(new Event("blur"))');await wait('document.querySelectorAll(".pilot-chunks li.active").length===0');assert.ok(await js('document.querySelector("#playback-status").textContent.includes("מהחזית")'));
-  assert.ok(await js('[...document.querySelectorAll(".pilot-shell p,.pilot-shell button,.pilot-shell select,.pilot-shell summary")].filter(e=>e.getClientRects().length).every(e=>parseFloat(getComputedStyle(e).fontSize)>=18)'),'Small text '+width);
+ const port=new URL(endpoint).port;
+ const tabs=await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
+ ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);
+ await new Promise(r=>ws.addEventListener('open',r,{once:true}));
+ let id=0;const pending=new Map();
+ ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.method==='Fetch.requestPaused'){const p=m.params;ws.send(JSON.stringify({id:++id,method:p.request.url.startsWith(origin+'/')?'Fetch.continueRequest':'Fetch.failRequest',params:p.request.url.startsWith(origin+'/')?{requestId:p.requestId}:{requestId:p.requestId,errorReason:'BlockedByClient'}}))}if(m.method==='Runtime.exceptionThrown')console.error('PAGE EXCEPTION',m.params.exceptionDetails?.exception?.description||JSON.stringify(m.params).slice(0,1500));if(m.id){const [resolve,reject]=pending.get(m.id)||[];pending.delete(m.id);m.error?reject?.(Error(JSON.stringify(m.error))):resolve?.(m.result)}});
+ const call=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,[resolve,reject]);ws.send(JSON.stringify({id:n,method,params}))});
+ const js=async expression=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value};
+ const ready=async selector=>{for(let i=0;i<100;i++){if(await poll(`document.readyState==='complete' && !!document.querySelector(${JSON.stringify(selector)})`)){await poll('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');return;}await new Promise(r=>setTimeout(r,50))}throw Error('Missing '+selector+' :: '+(await js('document.body.innerText.slice(0,1200)')))};
+ const shot=async name=>{if(screenshots){const r=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await (await import('node:fs/promises')).writeFile(path.join(screenshots,name+'.png'),Buffer.from(r.data,'base64'))}};
+ await call('Fetch.enable',{patterns:[{urlPattern:'*'}]});
+ await call('Network.enable');await call('Runtime.enable');await call('Page.enable');
+ await call('Page.addScriptToEvaluateOnNewDocument',{source:`navigator.serviceWorker.register=()=>Promise.reject(new Error('Workers tested by dedicated PWA suite'))`});
+ const poll=async expr=>{try{return await js(expr)}catch(e){if(/-32000|navigated or closed|Execution context/.test(String(e.message)))return false;throw e}};
+ const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ // Deterministic waits: reload is confirmed by a marker that only the old document carries, and an account switch by the avatar label.
+ const reload=async sel=>{await js('window.__old=1');await call('Page.reload');for(let i=0;i<200;i++){if(await poll(`!window.__old&&document.readyState==='complete'&&!!document.querySelector(${JSON.stringify(sel)})`)){await poll('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');return}await wait(50)}throw Error('reload: missing '+sel)};
+ const asUser=async(uid,label)=>{await js(`window.__setStubUser(${uid?JSON.stringify(uid):'null'})`);for(let i=0;i<200;i++){if(await poll(`(document.querySelector('.avatar-trigger')?.getAttribute('aria-label')||'').includes(${JSON.stringify(label)})`))return;await wait(50)}throw Error('account switch not shown: '+label)};
+ const KEY='spectra-planner-v1:'+encodeURIComponent('stub-learner');
+ const setVal=(sel,v)=>js(`(()=>{const el=document.querySelector(${JSON.stringify(sel)});const proto=el.tagName==='SELECT'?HTMLSelectElement.prototype:HTMLInputElement.prototype;Object.getOwnPropertyDescriptor(proto,'value').set.call(el,${JSON.stringify(v)});el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}))})()`);
+ const iso=n=>js(`(()=>{const d=new Date();d.setDate(d.getDate()+${n});const p=x=>String(x).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())})()`);
+ for(const width of [320,390,1280]){
+  await call('Emulation.setDeviceMetricsOverride',{width,height:1400,deviceScaleFactor:1,mobile:false});
+  await call('Page.navigate',{url:origin+'/chemistry/index.html#/references'});await wait(1200);
+  const landing=await js(`document.body.innerText`);
+  assert.ok(!landing.includes('ניסוי הקראה בעברית'),'the read-aloud trial entry is gone');
+  assert.ok(landing.includes('גאומטריה מולקולרית'),'geometry entry on the references landing');
+  assert.deepEqual(await js(`[...document.querySelectorAll('.ref-group-title')].map(e=>e.textContent)`),['נוסחאות','טבלאות ויסודות','מבנה וצורה'],'landing groups');
+  await call('Page.navigate',{url:origin+'/chemistry/index.html#/references/read-aloud'});await wait(800);
+  assert.ok(!(await js(`document.body.innerText`)).includes('ניסוי הקראה'),'the old route shows the landing');
+  await call('Page.navigate',{url:origin+'/chemistry/index.html#/references/geometry'});await ready('.geo-table');
+  assert.equal(await js(`document.querySelectorAll('.geo-table td:not(.geo-empty)').length`),15,'15 shapes');
+  assert.equal(await js(`document.querySelectorAll('.geo-table td.geo-empty').length`),10,'10 empty cells');
+  assert.equal(await js(`document.querySelectorAll('.geo-table svg').length`),15);
+  assert.ok(await js(`document.documentElement.scrollWidth<=innerWidth+1`),'no page overflow at '+width);
+  assert.ok(await js(`[...document.querySelectorAll('.geo-table svg')].every(e=>{const r=e.getBoundingClientRect();return r.width>=80&&r.height>=70})`),'drawings stay readable');
+  await shot('geometry-'+width);
  }
- await js('window.__oldUtterance=__mock.last();location.hash="/references"');await wait('!document.querySelector(".read-aloud-trial")');await js('__oldUtterance?.onend?.()');assert.equal(await js('document.querySelectorAll(".pilot-chunks li.active").length'),0);
- assert.deepEqual(errors,[]);assert.deepEqual(external,[]);await writeFile(path.join(out,'browser-evidence.json'),JSON.stringify({nativeInventory,widths:[320,390,667,1280],mockOnly:true,pronunciationVerified:false,errors,external,assertions:'missing Hebrew state; start-only highlighting; pause/restart text; section reset; formulas/context; foreground stop; no page overflow; minimum 18px text'},null,2));console.log(JSON.stringify({passed:true,nativeInventory,screenshots:out,mockDoesNotValidateSpeech:true},null,2));
-}finally{ws?.close();chrome.kill('SIGKILL');await new Promise(resolve=>{if(chrome.exitCode!==null||chrome.signalCode!==null)return resolve();chrome.once('exit',resolve);setTimeout(resolve,3000).unref();});server.close();await rm(profile,{recursive:true,force:true,maxRetries:5,retryDelay:150});}
+ console.log('REFERENCES PASSED: no read-aloud trial entry, old route falls back to the landing, grouped landing, geometry table with 15 drawings at 320/390/1280 without page overflow.');
+}finally{ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}

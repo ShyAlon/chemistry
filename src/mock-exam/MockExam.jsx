@@ -10,6 +10,10 @@ import {createMockExamStore} from './store.js';
 import {firebaseMockExamGateway} from './firebase.js';
 import {auth,db} from '../firebase-init.js';
 import {examNote} from '../exam-84101.js';
+import {ConfidenceTap,ConfidentWrongBadge,ConfidentWrongList} from '../calibration/Calibration.js';
+import {loadLog,saveLog,recordOutcomes,loadPending,savePending} from '../calibration/log.js';
+import '../calibration/calibration.css';
+const calStorage=()=>{try{return localStorage}catch{return {getItem(){throw Error('storage')},setItem(){throw Error('storage')}}}};
 
 const empty={phase:'loading',storageFailed:false,error:'',pending:0,attempts:{}};
 function useMockExam(uid){
@@ -83,6 +87,8 @@ const fmtTime=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=Math.floo
 export function MockExam({user}){
  const {state,store}=useMockExam(user.uid);
  const [activeId,setActiveId]=useState(null);
+ const [cal,setCal]=useState(()=>loadLog(calStorage(),user.uid)),[pend,setPend]=useState(()=>loadPending(calStorage(),user.uid));
+ const mark=(attemptId,part,v)=>setPend(all=>{const cur={...(all[attemptId]||{})};if(v===undefined)delete cur[part];else cur[part]=v;const next={...all,[attemptId]:cur};savePending(calStorage(),user.uid,next);return next});
  const attempts=Object.values(state.attempts).sort((a,b)=>(b.submittedAt||b.createdAt).localeCompare(a.submittedAt||a.createdAt));
  const active=activeId?state.attempts[activeId]:null;
  const open=attempts.find(a=>a.status==='open');
@@ -109,7 +115,11 @@ export function MockExam({user}){
   const answered=Object.values(cur.drafts).reduce((n,d)=>n+Object.values(d).filter(v=>String(v).trim()).length,0);
   const total=cur.questions.reduce((n,q)=>n+q.parts.length,0);
   if(answered<total&&!confirm(`עניתם על ${answered} מתוך ${total} סעיפים. להגיש בכל זאת? סעיפים ריקים נספרים כשגויים בחלק המספרי.`))return;
+  const marks=pend[id]||{};
+  const items=cur.questions.flatMap(q=>q.parts.filter(p=>p.kind==='numeric'&&typeof marks[q.templateId+'|'+p.label]==='boolean').map(p=>({key:'mock:'+id+':'+q.templateId+':'+p.label,confident:marks[q.templateId+'|'+p.label],correct:markNumeric(cur.drafts?.[q.templateId]?.[p.label]??'',p.answer),prompt:q.title+'. סעיף '+p.label+'. '+p.question,answer:fmtHe(p.answer)+(p.unit?' '+p.unit:''),explanation:(p.solution||[]).join('; '),group:q.area})));
   patch(id,a=>submitAttempt(a));
+  if(items.length){const next=recordOutcomes(cal,items);setCal(next);saveLog(calStorage(),user.uid,next)}
+  setPend(all=>{const n={...all};delete n[id];savePending(calStorage(),user.uid,n);return n});
  };
  const score=active?scoreAttempt(active):null;
  if(!active){
@@ -121,6 +131,7 @@ export function MockExam({user}){
     <p>{examNote}</p>
    </details>
    {state.error&&<p role="alert" className="warning">הסנכרון עם החשבון נכשל ({state.error}). העבודה נשמרת במכשיר ותיסנכרן בחיבור פעיל.</p>}
+   <ConfidentWrongList entries={cal}/>
    <section className="practice-session-grid" aria-label="מבחנים">
     <article className="panel practice-session-card"><h2>מבחן חדש</h2><p>{PAPER_SIZE} שאלות מתחומים שונים, עם שעון עצר ופתרונות אחרי הגשה.</p><button className="primary" onClick={startNew}>יוצרים מבחן ←</button></article>
     {open&&<article className="panel practice-session-card"><h2>מבחן פתוח</h2><p>נפתח ב-{new Date(open.createdAt).toLocaleDateString('he-IL')} · שעון: <bdi dir="ltr">{fmtTime(open.elapsedSec)}</bdi></p><button className="primary" onClick={()=>{setActiveId(open.id);window.scrollTo(0,0)}}>ממשיכים מהמקום שעצרנו ←</button></article>}
@@ -150,6 +161,8 @@ export function MockExam({user}){
      {bidiElement('h4',null,`סעיף ${p.label}. ${p.question}`)}
      {p.kind==='numeric'?<label className="mock-answer">תשובה{p.unit?` (${p.unit})`:''}: <input dir="ltr" inputMode="decimal" disabled={submitted} value={draft} onChange={e=>patch(active.id,a=>({...a,drafts:{...a.drafts,[q.templateId]:{...(a.drafts?.[q.templateId]||{}),[p.label]:e.target.value}}}))}/></label>
       :<label className="mock-answer">ההסבר שלכם: <textarea rows={3} disabled={submitted} value={draft} onChange={e=>patch(active.id,a=>({...a,drafts:{...a.drafts,[q.templateId]:{...(a.drafts?.[q.templateId]||{}),[p.label]:e.target.value}}}))}/></label>}
+     {p.kind==='numeric'&&!submitted&&<ConfidenceTap value={pend[active.id]?.[q.templateId+'|'+p.label]} onChange={v=>mark(active.id,q.templateId+'|'+p.label,v)} label={`ביטחון בתשובה לסעיף ${p.label}`}/>}
+     {submitted&&p.kind==='numeric'&&cal.some(e=>e.k==='mock:'+active.id+':'+q.templateId+':'+p.label&&e.c===1&&e.ok===0)&&<ConfidentWrongBadge/>}
      {submitted&&p.kind==='numeric'&&<div className={'feedback '+(correct?'correct':'incorrect')}><h4>{correct?'נכון (בתוך 5%)':'לא נכון'}. התשובה: <bdi dir="ltr">{mathNotation(fmtHe(p.answer)+(p.unit?' '+p.unit:''))}</bdi></h4>{p.solution?.flatMap((s,i)=>mixedBlocks(s,'q'+qi+p.label+i))}</div>}
      {submitted&&p.kind==='concept'&&<div className="feedback"><h4>תשובת מודל — השוו להסבר שלכם וסמנו:</h4>{mixedBlocks(p.modelAnswer,'q'+qi+p.label+'ma')}
       <div className="choices" role="group" aria-label={`סימון עצמי לסעיף ${p.label}`}>

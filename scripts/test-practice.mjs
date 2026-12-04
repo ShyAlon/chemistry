@@ -70,16 +70,22 @@ try{
    assert.equal(await js(`document.querySelectorAll('.practice-question').length`),10);
    assert.equal(await js(`document.querySelector('.practice-submit .primary').disabled`),true);
    assert.equal(await js(`document.querySelectorAll('.practice-question .feedback').length`),0,'No key before submit');
+   assert.equal(await js(`document.querySelectorAll('.cal-tap').length`),0,'Confidence tap only appears once an answer is chosen');
    for(let i=0;i<10;i++){
     // First session deliberately includes one wrong answer; others all correct.
     const pick=si===0&&i===0?(s.questions[i].correct+1)%4:s.questions[i].correct;
     await js(`document.querySelectorAll('.practice-question')[${i}].querySelectorAll('.choices button')[${pick}].click()`);
+    // Calibration: session 1 marks the wrong answer "sure" and question 2 "unsure"; every other question stays unmarked.
+    if(si===0&&(i===0||i===1))await js(`document.querySelectorAll('.practice-question')[${i}].querySelectorAll('.cal-tap button')[${i===0?0:1}].click()`);
    }
+   if(si===0){assert.equal(await js(`document.querySelectorAll('.cal-tap').length`),10);assert.equal(await js(`document.querySelectorAll('.cal-tap button[aria-pressed=true]').length`),2);assert.ok(await js(`[...document.querySelectorAll('.cal-tap button')].every(b=>b.getBoundingClientRect().height>=44)`),'tap targets are at least 44px');}
    assert.equal(await js(`document.querySelector('.practice-submit .primary').disabled`),false);
    if(si===0){await js(`document.querySelector('.practice-question').scrollIntoView({block:'start'})`);await shot('practice-question-390');}
    await js(`document.querySelector('.practice-submit .primary').click()`);await ready('.practice-question .feedback');
    assert.ok(await js(`document.querySelector('.practice-counter').textContent.includes('${si===0?'9':'10'}/10')`));
    assert.equal(await js(`document.querySelectorAll('.practice-question .feedback a').length`),10);
+   assert.equal(await js(`document.querySelectorAll('.cal-badge').length`),si===0?1:0,'Badge only on the sure-and-wrong question');
+   assert.equal(await js(`document.querySelectorAll('.cal-tap').length`),0,'Taps are gone after reveal');
    assert.ok(await js('document.documentElement.scrollWidth<=innerWidth+1'));
    await ready('.progress-state[data-state="saved"]');
    const cache=JSON.parse(await js(`localStorage.getItem('spectra-account-progress-v1:stub-learner:cache')`));
@@ -89,6 +95,10 @@ try{
    await js(`document.querySelector('.practice-session-heading button').click()`);await ready('.practice-session-grid');
   }
   await reloadDocument(call,js);await ready('.practice-session-grid');assert.equal(await js(`document.querySelectorAll('.practice-saved').length`),8);
+  assert.equal(await js(`document.querySelector('.cal-list summary').textContent.includes('(1)')`),true,'Confident-but-wrong list survives a reload');
+  const log=JSON.parse(await js(`localStorage.getItem('chem.calibration.v1.stub-learner')`));assert.equal(log.e.length,2);assert.deepEqual(log.e.map(e=>[e.c,e.ok]),[[1,0],[0,1]]);
+  assert.equal(await js(`document.querySelector('.cal-list').open`),false);await js(`document.querySelector('.cal-list summary').click()`);assert.ok(await js(`document.querySelector('.cal-list li').textContent.includes('התשובה הנכונה')`));
+  assert.ok(await js('document.documentElement.scrollWidth<=innerWidth+1'));await shot('practice-calibration-list-390');
   await shot('practice-saved-sessions-390');
   await call('Page.navigate',{url:origin+'/chemistry/index.html#course/84102'});await ready('.action-bar');
   await js(`document.querySelector('.action-bar a[href="#course/84102/practice"]').click()`);await ready('.practice-session-grid');

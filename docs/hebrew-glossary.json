@@ -184,7 +184,8 @@
       ],
       "note": "typos found on 2026-12-04 and fixed",
       "source": "Shy, 2026-12-04"
-    }
+    },
+    {"id": "topic-codes", "preferred": "name the topic in words", "banned": [{"pattern": "(?<=[א-ת]-|[א-ת] |[א-ת]\\()(?:P|G|E|SS)\\d{1,2}(?![A-Za-z0-9_\\-°⁰-₉⁺⁻])", "note": "internal topic code in student text; name the topic instead"}], "note": "Topic codes are internal ids. Student text names the topic.", "source": "Reviewer ruling, 2026-12-04"}
   ],
   "pillRules": {
     "about": "How element symbols and formulas become pills (src/element-pills.js, tests/formula-pills.test.js). Recorded here so a text change does not break them.",
@@ -198,6 +199,7 @@
     ]
   },
   "skipKeys": {
+  "title": "topic titles carry their own code ('נושא E7 - ...'); the code in titles is a separate open question for Shy",
     "provenance": "internal bookkeeping for the maintainers, never rendered in the app; it names the original files"
   }
 }

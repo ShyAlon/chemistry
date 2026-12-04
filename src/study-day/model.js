@@ -116,7 +116,7 @@ export const STARTER_TASKS=[
  {course:'84102',title:'P15 - שאלות תרגול',minutes:60,deadline:'2026-12-06'},
  {course:'84102',title:'P16 - קריאה ראשונה',minutes:90,deadline:'2026-12-07'},
  {course:'84102',title:'P16 - שאלות תרגול',minutes:60,deadline:'2026-12-08'},
- {course:'84102',title:'חזרה על P14',minutes:45,deadline:'2026-12-06'},
+ {course:'84102',title:'חזרה על מבנה לואיס, רזוננס, VSEPR וקוטביות',minutes:45,deadline:'2026-12-06'},
  {course:'84101',title:'מבחן 2024 א - ניפח ו-d',minutes:60,deadline:'2026-12-08'},
  {course:'84101',title:'מבחן 2024 א - שאלה 2',minutes:60,deadline:'2026-12-09'},
  {course:'84101',title:'סט תרגול 1 למבחן החוזר',minutes:75,deadline:'2026-12-10'},

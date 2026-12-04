@@ -60,7 +60,7 @@ try{
   assert.ok(await js(`[...document.querySelectorAll('.geo-table svg')].every(e=>{const r=e.getBoundingClientRect();return r.width>=80&&r.height>=70})`),'drawings stay readable');
   await shot('geometry-'+width);
  }
- for(const width of [320,390]){
+ for(const width of [320,390,521,560,600]){
   await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
   await call('Page.navigate',{url:origin+'/chemistry/index.html#/course/84102/P15'});await wait(1500);
   for(const [f,expect] of [['SO₄²⁻','תהודה'],['SO₂','אוקטט מורחב'],['NO','רדיקל'],['BF₃','חסר אלקטרונים'],['BF₄⁻','יון'],['AlCl₄⁻','יון'],['ICl₄⁻','אוקטט מורחב'],['PCl₅','אוקטט מורחב']]){
@@ -75,5 +75,41 @@ try{
    await js(`document.querySelector('.el-card-close').click()`);await wait(200);
   }
  }
- console.log('REFERENCES PASSED: no read-aloud trial entry, old route falls back to the landing, grouped landing, Lewis section in the formula cards, geometry table with 15 drawings at 320/390/1280 without page overflow.');
+ // Top bar on phones: Study Day stays, the other entries live in the "עוד" menu; wide screens keep every button.
+ for(const width of [320,390]){
+  await call('Emulation.setDeviceMetricsOverride',{width,height:700,deviceScaleFactor:1,mobile:false});
+  await call('Page.navigate',{url:origin+'/chemistry/index.html#/course/84101/G1'});await ready('.header-tools');await wait(500);
+  const bar=await js(`(()=>({h:document.querySelector('.header').getBoundingClientRect().height,over:document.documentElement.scrollWidth>innerWidth,shown:[...document.querySelectorAll('.header-tools button')].filter(e=>getComputedStyle(e).display!=='none'&&!e.closest('.hd-more-panel')).map(e=>e.textContent.trim())}))()`);
+  if(width<=520)assert.equal(bar.h,104,'phone bar at '+width);assert.ok(!bar.over,'no horizontal overflow at '+width);
+  assert.deepEqual(bar.shown.map(t=>t.replace(/\s*▾/,'')),['יום לימוד','עוד'],'two buttons on the phone bar at '+width);
+  await js(`document.querySelector('.hd-more-btn').click()`);await wait(200);
+  const menu=await js(`(()=>({exp:document.querySelector('.hd-more-btn').getAttribute('aria-expanded'),items:[...document.querySelectorAll('.hd-more-item')].map(e=>[e.textContent,Math.round(e.getBoundingClientRect().height)])}))()`);
+  assert.equal(menu.exp,'true');assert.deepEqual(menu.items.map(i=>i[0]),['כל הקורסים','מקראות','על המעבדה']);assert.ok(menu.items.every(i=>i[1]>=44),'44px menu items at '+width);
+  await js(`document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}))`);await wait(150);
+  assert.equal(await js(`document.querySelector('.hd-more-panel')`),null,'Escape closes the menu');
+  await js(`document.querySelector('.hd-more-btn').click()`);await wait(150);
+  await js(`document.body.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))`);await wait(150);
+  assert.equal(await js(`document.querySelector('.hd-more-panel')`),null,'outside tap closes the menu');
+  await js(`document.querySelector('.hd-more-btn').click()`);await wait(150);
+  await js(`[...document.querySelectorAll('.hd-more-item')].find(e=>e.textContent==='מקראות').click()`);await wait(500);
+  assert.ok((await js('location.hash')).includes('references'),'menu item navigates');assert.equal(await js(`document.querySelector('.hd-more-panel')`),null,'menu closes after a choice');
+ }
+ // Menu behaviour: plain disclosure, Tab past the last item closes it, focus returns to the button, About scrolls into view.
+ await call('Emulation.setDeviceMetricsOverride',{width:390,height:700,deviceScaleFactor:1,mobile:false});
+ await call('Page.navigate',{url:origin+'/chemistry/index.html#/course/84101/G1'});await ready('.header-tools');await wait(500);
+ await js(`document.querySelector('.hd-more-btn').click()`);await wait(150);
+ assert.equal(await js(`document.querySelectorAll('[role=menu],[role=menuitem]').length`),0,'plain disclosure, no menu roles');
+ await js(`const l=[...document.querySelectorAll('.hd-more-item')].pop();l.focus();l.dispatchEvent(new KeyboardEvent('keydown',{key:'Tab',bubbles:true}))`);await wait(150);
+ assert.equal(await js(`document.querySelector('.hd-more-panel')`),null,'Tab past the last item closes the menu');
+ await js(`window.scrollTo(0,900);new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))`);
+ await js(`document.querySelector('.hd-more-btn').click()`);await wait(150);
+ await js(`[...document.querySelectorAll('.hd-more-item')].find(e=>e.textContent==='על המעבדה').click()`);await wait(600);
+ assert.equal(await js(`document.activeElement.classList.contains('hd-more-btn')`),true,'focus returns to the more button');
+ const about=await js(`(()=>{const r=document.querySelector('.about')?.getBoundingClientRect();return r?{top:r.top,h:r.height}:null})()`);
+ assert.ok(about&&about.top>=0&&about.top<400,'About section scrolled into view: '+JSON.stringify(about));
+ await call('Emulation.setDeviceMetricsOverride',{width:1280,height:700,deviceScaleFactor:1,mobile:false});
+ await call('Page.navigate',{url:origin+'/chemistry/index.html#/course/84101/G1'});await ready('.header-tools');await wait(500);
+ const wide=await js(`[...document.querySelectorAll('.header-tools button')].filter(e=>getComputedStyle(e).display!=='none'&&!e.closest('.hd-more')).map(e=>e.textContent.trim())`);
+ assert.deepEqual(wide,['כל הקורסים','יום לימוד','מקראות','על המעבדה'],'wide screens keep every button on the bar');
+ console.log('REFERENCES PASSED: no read-aloud trial entry, old route falls back to the landing, grouped landing, phone top bar with the עוד menu, Lewis section in the formula cards, geometry table with 15 drawings at 320/390/1280 without page overflow.');
 }finally{ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}

@@ -67,4 +67,4 @@ export const sessions=Array.from({length:8},(_,s)=>{
  const order=[0,5,1,6,2,7,3,8,4,9];
  return {id:'quiz19-session-'+n,title:'תרגול מעורב '+n,questions:order.map(i=>questions[i])};
 });
-export const practiceSourceNote='נגזר מדגשי המתרגל, מצגת ההכנה ושיעור החזרה ששלחת. זה תרגול, לא תחזית לשאלות הבוחן. קבועים: hc≈1240 eV·nm, RH≈13.6 eV, h≈6.626×10⁻³⁴ J·s, me≈9.109×10⁻³¹ kg. תשובות מספריות מעוגלות לשלוש ספרות משמעותיות.';
+export const practiceSourceNote='נגזר מדגשי המתרגל, חומרי ההכנה והחזרה ששלחת. זה תרגול, לא תחזית לשאלות הבוחן. קבועים: hc≈1240 eV·nm, RH≈13.6 eV, h≈6.626×10⁻³⁴ J·s, me≈9.109×10⁻³¹ kg. תשובות מספריות מעוגלות לשלוש ספרות משמעותיות.';

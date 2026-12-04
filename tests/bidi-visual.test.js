@@ -37,7 +37,25 @@ test('the detector flags each hazard class on a naive display boundary',()=>{
  assert.ok(hazards('אבג 5 g 6 דהו',t=>t).some(h=>h.cls==='toplevel-ltr-split'));
  assert.ok(hazards('אבג x דהו',t=>t.replace('x',L+'x '+P)).some(h=>h.cls==='run-edge'));
  assert.ok(hazards('אבג (-) דהו',t=>t.replace('(-)',L+'(-)'+P)).some(h=>h.cls==='run-no-latin'));
- assert.deepEqual(Object.keys(HAZARD_CLASSES).sort(),['label-in-run','run-brackets','run-edge','run-no-latin','run-order','toplevel-ltr-split']);
+ assert.deepEqual(Object.keys(HAZARD_CLASSES).sort(),['label-in-run','label-separator','run-brackets','run-edge','run-no-latin','run-order','toplevel-ltr-split']);
+});
+test('a spaced separator after a Latin or numeric label is drawn between the label and the Hebrew, same as raw text',()=>{
+ const labels=['P15','E3','Na','3','A1','x','Cl2','K','H2O','12','p','G3','NH3','SS4','2024'],seps=['-','\u2013','\u2014',':','/','|'],words=['לעבור','שאלות','הכנה','קריאה ראשונה'];
+ const raw=t=>{const v=visualOrder(t);return v.order.map(i=>v.chars[i]).join('')};
+ let count=0;
+ for(const l of labels)for(const sp of seps)for(const w of words){for(const text of [`${l} ${sp} ${w}`,`${w} ${l} ${sp} ${w}`,`${l} ${sp} ${w} ${l} ${sp} ${w}`]){count++;
+  assert.equal(shown(text),raw(text),text);assert.deepEqual(hazards(text).filter(h=>h.cls==='label-separator'),[],text)}}
+ assert.ok(count>500);
+ // the old boundary (separator inside the run) is flagged
+ assert.ok(hazards('P15 - לעבור',t=>t.replace('P15 -',L+'P15 -'+P)).some(h=>h.cls==='label-separator'));
+ // a charge sign attached to the symbol stays in the run
+ assert.equal(n('Cl- הוא'),`${L}Cl-${P} הוא`);
+});
+test('a spaced separator between Hebrew and a Latin or numeric label is drawn between them, same as raw text',()=>{
+ const raw=t=>{const v=visualOrder(t);return v.order.map(i=>v.chars[i]).join('')};
+ const bad=[];
+ for(const l of ['P15','E3','Na','3','x','Cl2','4s','2024'])for(const sp of ['-','\u2013',':','/','|'])for(const w of ['לעבור','הכנה'])for(const text of [`${w} ${sp} ${l}`,`${w} ${sp} ${l} ${w}`])if(shown(text)!==raw(text))bad.push(text);
+ assert.deepEqual(bad,[]);
 });
 test('no Hebrew string the app can display has a render-order hazard',()=>{
  const all=collectHebrewStrings(new URL('../src',import.meta.url).pathname,structuredClone(catalogueSource));

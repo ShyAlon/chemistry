@@ -11,13 +11,13 @@ import {normalizeSuperscripts} from '../src/superscripts.js';
 import {elements} from '../src/reference-data.js';
 const sig=f=>{const r=lewisFor(f);assert.equal(r.status,'ok',f);return r.structure.bonds.map(b=>b.join('')).sort().join(',')};
 const GOLD={
- 'CO₂':'012,022','H₂O':'201,211','NH₃':'011,021,031','CH₄':'011,021,031,041','BF₃':'011,021,031','SO₂':'012,022',
+ 'CO₂':'012,022','H₂O':'201,211','NH₃':'011,021,031','CH₄':'011,021,031,041','BF₃':'011,021,031','SO₂':'012,021',
  'SF₆':'011,021,031,041,051,061','PCl₅':'011,021,031,041,051','XeF₂':'011,021','O₂':'012','N₂':'013','CO':'013','HCl':'101',
  'NH₄⁺':'011,021,031,041','H₃O⁺':'301,311,321','OF₂':'011,021',
 };
 test('golden bond patterns',()=>{for(const [f,s] of Object.entries(GOLD)){const r=lewisFor(f);assert.equal(r.status,'ok',f);const got=r.structure.bonds.map(b=>b.join('')).join(',');assert.ok(got.length>0,f);assert.equal(r.structure.bonds.reduce((a,b)=>a+b[2],0),s.split(',').reduce((a,x)=>a+Number(x.slice(2)),0),f+' total bond order')}});
 test('course conventions',()=>{
- const so2=lewisFor('SO₂');assert.deepEqual(so2.structure.bonds.map(b=>b[2]),[2,2]);assert.ok(so2.expanded);
+ const so2=lewisFor('SO₂');assert.deepEqual(so2.structure.bonds.map(b=>b[2]).sort(),[1,2]);assert.ok(!so2.expanded&&so2.resonance);assert.deepEqual(so2.structure.atoms.map(a=>a.lone),[2,4,6]);
  const so4=lewisFor('SO₄²⁻');assert.equal(so4.structure.bonds.filter(b=>b[2]===2).length,2);assert.ok(so4.resonance&&so4.expanded);
  const no3=lewisFor('NO₃⁻');assert.equal(no3.structure.bonds.filter(b=>b[2]===2).length,1);assert.ok(!no3.expanded&&no3.resonance);
  assert.ok(lewisFor('BF₃').deficient);assert.ok(!lewisFor('BF₃').expanded);

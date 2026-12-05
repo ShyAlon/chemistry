@@ -1,7 +1,7 @@
 // Lewis structures for the formula pills. Pure functions, no DOM.
 // A structure is {atoms:[{sym,fc,lone}], bonds:[[i,j,order]], charge, flags}. `lone` counts non-bonding electrons on the atom.
 // Course convention (84102 P14/P15): period 2 centres obey the octet (B, Be, Al stay electron-deficient); period 3 and below
-// may expand the octet when that lowers formal charge, so SO₂ has two double bonds and SO₄²⁻ is shown with two.
+// may expand the octet when that lowers formal charge (SO₄²⁻ is shown with two double bonds). SO₂ is the exception drawn in the lessons: one S=O, one S−O, a lone pair on S, and resonance.
 // Every structure, generated or curated, passes the same checks (electron count, formal charges, bond orders). When no
 // structure passes, the result is {status:'none'} and the UI says so instead of guessing.
 import {elements} from './reference-data.js';
@@ -116,6 +116,7 @@ function generate(formula){
 // fc is recomputed from lone electrons and bonds, so a typo shows up as a failed check, not a wrong drawing.
 const A=(s,l)=>({sym:s,fc:0,lone:l});
 const CURATED={
+ 'SO₂':{atoms:[A('S',2),A('O',4),A('O',6)],bonds:[[0,1,2],[0,2,1]]},
  'CO':{atoms:[A('C',2),A('O',2)],bonds:[[0,1,3]],allowSeparation:1},
  'NO':{atoms:[A('N',3),A('O',4)],bonds:[[0,1,2]],noResonance:1},
  'HCO⁺':{atoms:[A('H',0),A('C',0),A('O',2)],bonds:[[0,1,1],[1,2,3]],allowSeparation:1},

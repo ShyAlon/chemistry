@@ -6607,7 +6607,7 @@
   },
   "SO₂: רזוננס וזווית נמדדת/0": {
    "expression": "Ve = 6 + 2×6 = 18",
-   "contextDigest": "fe42147b1f14bc831a1c98a93c4878a54883089cec317825a1460f45a834f30e",
+   "contextDigest": "3b31c631c44a947b954a4105f5b029b35c794a76a94b5a24b27339222e73d69d",
    "bindings": {},
    "literals": [
     {
@@ -6619,12 +6619,12 @@
    "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
   },
   "SO₂: רזוננס וזווית נמדדת/1": {
-   "expression": "2 קשרים כפולים (8) + LP על S (2) + 2×LP על כל O (8) = 18",
-   "contextDigest": "fe42147b1f14bc831a1c98a93c4878a54883089cec317825a1460f45a834f30e",
+   "expression": "קשר כפול (4) + קשר יחיד (2) + LP על S (2) + LP על החמצנים (10) = 18",
+   "contextDigest": "3b31c631c44a947b954a4105f5b029b35c794a76a94b5a24b27339222e73d69d",
    "bindings": {},
    "literals": [
     {
-     "text": "2 קשרים כפולים (8) + LP על S (2) + 2×LP על כל O (8) = 18",
+     "text": "קשר כפול (4) + קשר יחיד (2) + LP על S (2) + LP על החמצנים (10) = 18",
      "kind": "label"
     }
    ],
@@ -6632,12 +6632,12 @@
    "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
   },
   "SO₂: רזוננס וזווית נמדדת/2": {
-   "expression": "2 קשרים כפולים + 1 LP = 3 קבוצות",
-   "contextDigest": "fe42147b1f14bc831a1c98a93c4878a54883089cec317825a1460f45a834f30e",
+   "expression": "2 אטומים קשורים + 1 LP = 3 קבוצות",
+   "contextDigest": "3b31c631c44a947b954a4105f5b029b35c794a76a94b5a24b27339222e73d69d",
    "bindings": {},
    "literals": [
     {
-     "text": "2 קשרים כפולים + 1 LP = 3 קבוצות",
+     "text": "2 אטומים קשורים + 1 LP = 3 קבוצות",
      "kind": "label"
     }
    ],

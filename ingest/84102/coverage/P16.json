@@ -129,10 +129,14 @@
    "units": [
     {
      "id": "p07.u1",
-     "kind": "divider",
-     "disposition": "admin",
-     "label": "מחיצה: פאראמגנטי מול דיאמגנטי",
-     "rationale": "שקופית מחיצה בלבד."
+     "kind": "concept",
+     "disposition": "adapted",
+     "label": "פאראמגנטי מול דיאמגנטי: אלקטרונים בודדים נמשכים לשדה, מזווגים נדחים",
+     "targets": [
+      "theory:P16-t61",
+      "theory:P16-t45"
+     ],
+     "rationale": "ההגדרה מובאת בבלוק קצר; ההמשך מומחש בדוגמאות NO ו־CO שבשיעור."
     }
    ]
   },
@@ -203,13 +207,24 @@
    "units": [
     {
      "id": "p12.u1",
-     "kind": "figure",
-     "disposition": "covered",
-     "label": "חזרה: LCAO — דיאגרמת אנרגיה סכמטית",
+     "kind": "equation",
+     "disposition": "adapted",
+     "label": "חזרה: LCAO, ריבוע הסכום (1sA+1sB)² ואיבר החפיפה 2·1sA·1sB",
      "targets": [
       "theory:P16-t02",
       "theory:P16-t59"
-     ]
+     ],
+     "rationale": "ריבוע הסכום והאיבר 2·1sA·1sB מוסברים בבלוק הציור P16-t59; השקופית כותבת בטעות את הסכום המרובע כ־σ1s ולא הועתקה. בלוקים t17 ו־t18 הם תוספת פדגוגית (lessonAdditions a1) ולכן אינם מקור לשקופית."
+    },
+    {
+     "id": "p12.u2",
+     "kind": "concept",
+     "disposition": "adapted",
+     "label": "אורביטל σ: סימטרי סביב ציר הקשר, בלי מישור צומת שמכיל את הציר",
+     "targets": [
+      "theory:P16-t59"
+     ],
+     "rationale": "שתי העובדות נוספו כמשפט אחד בבלוק הציור."
     }
    ]
   },

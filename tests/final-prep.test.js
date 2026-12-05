@@ -21,9 +21,9 @@ const e=id=>exam.find(e=>e.id===id).parts.map(blocksText).join(' ');
 
 test('final preparation is append-only on exact reviewed main; every other byte of the parsed catalogue is retained',()=>{
  const original=structuredClone(catalogue);
- // 84102/P16 gained two stepped MO figure blocks (P16-t59, P16-t60) after this snapshot. They are additive and sit mid-lesson, and the
+ // 84102/P16 gained three additive blocks (P16-t59, P16-t60 stepped MO figures, P16-t61 paramagnetic/diamagnetic definition) after this snapshot. They are additive and sit mid-lesson, and the
  // content-text revert below is index-based, so they are dropped first; every other P16 byte is still pinned.
- {const p=original.courses.find(c=>c.id==='84102').topics.find(t=>t.id==='P16');p.content.theory=p.content.theory.filter(b=>!['P16-t59','P16-t60'].includes(b.id));}
+ {const p=original.courses.find(c=>c.id==='84102').topics.find(t=>t.id==='P16');p.content.theory=p.content.theory.filter(b=>!['P16-t59','P16-t60','P16-t61'].includes(b.id));}
  original.courses=original.courses.map(revertCourseText); // the content-text sweep is pinned in fixtures/content-text-before.json
  // Nuclear E5 was intentionally repaired (source coverage). Its pre-repair topic is kept verbatim as a fixture so the
  // original hash still proves every OTHER topic is byte-identical; E5 itself is pinned by the nuclear snapshot test.

@@ -32,9 +32,9 @@ function waveFrame(t,{accent,params}){
   {showDiff&&<L x1={190} y1={y2-54} x2={190} y2={y2+54} stroke={accent} dash="4 3" w={2}/>}
   {[y1,y2].map(y=><g key={y}><Dot cx={cA} cy={y} r={3.5} fill={C.ink}/><Dot cx={cB} cy={y} r={3.5} fill={C.ink}/></g>)}
   <T x={190} y={20} size={13} fill={showSum?POS:C.mut}>{showSum?'חיבור: הגלים מתחזקים בין הגרעינים':'שני אורביטלים אטומיים'}</T>
-  {showSum&&<T x={344} y={y1+22} size={13} fill={C.mut} anchor="end" ltr>1sA + 1sB</T>}
+  {showSum&&<T x={36} y={y1+24} size={13} fill={C.mut} anchor="start" ltr>1sA + 1sB</T>}
   {showDiff&&<T x={190} y={140} size={13} fill={NEG}>חיסור: צומת באמצע, הגלים מבטלים זה את זה</T>}
-  {showDiff&&<T x={344} y={y2+44} size={13} fill={C.mut} anchor="end" ltr>1sA − 1sB</T>}
+  {showDiff&&<T x={36} y={y2+44} size={13} fill={C.mut} anchor="start" ltr>1sA − 1sB</T>}
   
   {showDiff&&<><T x={cA-16} y={y2-AMP+6} size={14} fill={C.ink} ltr>+</T><T x={cB+16} y={y2+AMP-2} size={14} fill={C.ink} ltr>−</T></>}
   {/* energy schematic */}
@@ -71,7 +71,7 @@ function tiltFrame(t,{accent,params}){
   <T x={16} y={128} size={14} fill={C.mut} ltr>E</T>
   <L x1={70} y1={xy} x2={130} y2={xy} stroke={XC} w={2.4}/><T x={100} y={xy-8} size={14} fill={XC} ltr>X</T>
   <L x1={430} y1={yy} x2={490} y2={yy} stroke={YC} w={2.4}/><T x={460} y={yy-8} size={14} fill={YC} ltr>Y</T>
-  {k>0&&<T x={482} y={yy+24} size={13} fill={C.mut}>אלקטרושלילי יותר, נמוך יותר</T>}
+  {k>0&&<T x={495} y={yy+24} size={13} fill={C.mut}>אלקטרושלילי יותר</T>}
   {k===0&&<T x={280} y={xy+40} size={13} fill={C.mut}>שני האטומים זהים: אותה רמה</T>}
   {showMo&&<>
    <L x1={130} y1={xy} x2={250} y2={bY} stroke={C.soft} dash="4 3"/><L x1={430} y1={yy} x2={310} y2={bY} stroke={C.soft} dash="4 3"/>
@@ -83,8 +83,8 @@ function tiltFrame(t,{accent,params}){
    {bar(bY+12,fb)}{bar(aY+12,fa)}
    <T x={280} y={bY+36} size={13} fill={C.ink} ltr>{k===0?'Cx = Cy':'Cx < Cy'}</T>
    <T x={280} y={aY+36} size={13} fill={C.ink} ltr>{k===0?'C*x = C*y':'C*x > C*y'}</T>
-   <T x={470} y={bY+10} size={13} fill={accent}>{k===0?'חלוקה שווה':'הקושר קרוב יותר ל־Y'}</T>
-   {k>0&&<T x={470} y={aY+60} size={13} fill={accent}>האנטי־קושר קרוב יותר ל־X</T>}
+   {k===0?<T x={470} y={bY+10} size={13} fill={accent}>חלוקה שווה</T>:<><T x={470} y={bY+10} size={13} fill={accent}>הקושר קרוב לאטום</T><T x={470} y={bY+27} size={13} fill={accent}>האלקטרושלילי</T></>}
+   {k>0&&<><T x={470} y={aY+66} size={13} fill={accent}>האנטי־קושר קרוב לאטום</T><T x={470} y={aY+82} size={13} fill={accent}>הפחות אלקטרושלילי</T></>}
   </>}
  </>;
 }

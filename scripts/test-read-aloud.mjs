@@ -280,5 +280,30 @@ try{
  await call('Page.navigate',{url:origin+'/chemistry/index.html#/course/84101/G1'});await ready('.header-tools');await wait(500);
  const wide=await js(`[...document.querySelectorAll('.header-tools button')].filter(e=>getComputedStyle(e).display!=='none'&&!e.closest('.hd-more')).map(e=>e.textContent.trim())`);
  assert.deepEqual(wide,['כל הקורסים','יום לימוד','כלים','מקראות','על המעבדה'],'wide screens keep every button on the bar');
+ // Equation lines cut out of Hebrew paragraphs (Inorganic P15/P16 and GC1): boxed, inside the screen, 18px or larger, text intact.
+ for(const width of [320,390,1280]){
+  await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<500});
+  const looks=async(route,prep)=>{
+   await call('Page.navigate',{url:'about:blank'});await wait(150);
+   await call('Page.navigate',{url:origin+'/chemistry/index.html#/'+route});await ready('.header-tools');await wait(500);
+   for(const step of prep||[]){await js(step);await wait(450)}
+   return js(`(()=>{const eq=[...document.querySelectorAll('.split-eq')];return {n:eq.length,out:eq.filter(e=>{const r=e.getBoundingClientRect();return r.left<-1||r.right>innerWidth+1}).length,small:eq.filter(e=>parseFloat(getComputedStyle(e).fontSize)<18).length,empty:eq.filter(e=>!e.textContent.trim()).length,hebrew:eq.filter(e=>/[\u0590-\u05FF]/.test(e.textContent)).length,over:document.documentElement.scrollWidth>innerWidth+1,brace:/\{[A-Za-z]+\}/.test(document.body.innerText),scroll:eq.filter(e=>e.scrollWidth>e.clientWidth+1).length}})()`)
+  };
+  const tab=name=>`(()=>{[...document.querySelectorAll('.topic-page nav button')].filter(b=>b.textContent.includes(${JSON.stringify(name)})).forEach(b=>b.click());return 1})()`;
+  const asks=[['course/84102/P15',null],['course/84102/P16',null],['course/84101/G10',[tab('בודקים'),'document.querySelector(\'[aria-label="שאלה 11"]\').click()']],['course/84101/G5',[tab('בודקים'),'document.querySelector(\'[aria-label="שאלה 7"]\').click()']],['course/84101/G5',[tab('בודקים'),'document.querySelector(\'[aria-label="שאלה 14"]\').click()']],['course/84101/G4',[tab('בודקים'),'document.querySelector(\'[aria-label="שאלה 5"]\').click()']]];
+  for(const [route,prep] of asks){
+   const r=await looks(route,prep);
+   assert.ok(r.n>0,'equation lines appear on '+route+' at '+width);
+   assert.equal(r.out,0,'equation lines stay inside the screen on '+route+' at '+width);
+   assert.equal(r.small,0,'equation lines are 18px or larger on '+route+' at '+width);
+   assert.equal(r.empty+r.hebrew,0,'equation lines hold no Hebrew and are not empty on '+route+' at '+width);
+   assert.ok(!r.over,'no horizontal overflow on '+route+' at '+width);
+   assert.equal(r.scroll,0,'equation lines wrap instead of scrolling sideways on '+route+' at '+width);
+   assert.ok(!r.brace,'no {constant} placeholder shows on '+route+' at '+width);
+  }
+  await call('Page.navigate',{url:'about:blank'});await wait(150);
+  await call('Page.navigate',{url:origin+'/chemistry/index.html#/course/84102/P1'});await ready('.header-tools');await wait(500);
+  assert.equal(await js(`document.querySelectorAll('.split-eq').length`),0,'topics outside the first rollout are not split at '+width);
+ }
  console.log('REFERENCES PASSED: no read-aloud trial entry, old route falls back to the landing, grouped landing, Tools landing with filter, VSEPR and Lewis tools (prefill, chips, back, 18px text, no overflow at 320/390/1280), phone top bar with the עוד menu, Lewis section in the formula cards, geometry table with 15 drawings at 320/390/1280 without page overflow.');
 }finally{ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}

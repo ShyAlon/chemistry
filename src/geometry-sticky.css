@@ -1,0 +1,10 @@
+/* The first label column of the geometry table (number of electron regions) stays in view while the cells scroll sideways.
+   The table is right to left, so "start" is the right edge. On wide screens the second label column sticks too. On phones
+   only the first one sticks, so at least two cells stay visible next to it. */
+.geo-table th:nth-child(1),.geo-table th:nth-child(2){position:sticky;background:var(--panel,#0b1624);z-index:2}
+.geo-table th:nth-child(1){right:0}
+.geo-table th:nth-child(2){right:var(--geo-first,84px);box-shadow:-6px 0 8px -6px rgba(0,0,0,.6)}
+@media(max-width:600px){
+ .geo-table th:nth-child(1){min-width:64px;width:64px;padding-inline:4px;box-shadow:-6px 0 8px -6px rgba(0,0,0,.6)}
+ .geo-table th:nth-child(2){position:static;box-shadow:none;z-index:auto}
+}

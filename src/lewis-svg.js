@@ -82,7 +82,7 @@ export function LewisSvg({st,label,total=0}){
  st.atoms.forEach((t,i)=>{els.push(h('text',{key:'t'+i,x:pos[i][0],y:pos[i][1]+1,textAnchor:'middle',dominantBaseline:'central',fontSize:17,fontWeight:700,fill:'currentColor'},t.sym))});
  P.dotPts.forEach((d,k)=>els.push(h('circle',{key:'d'+k,cx:d.p[0],cy:d.p[1],r:DOT_R,fill:'var(--accent,#f2b86b)'})));
  badges.forEach(b=>{const [fx,fy]=b.q;
-  els.push(h('g',{key:'f'+b.i,'data-atom':b.i},h('circle',{cx:fx,cy:fy,r:BADGE_R,fill:'var(--panel,#0b1624)',stroke:'currentColor',strokeWidth:1}),h('text',{x:fx,y:fy+0.5,textAnchor:'middle',dominantBaseline:'central',fontSize:10,fill:'currentColor',style:{direction:'ltr',unicodeBidi:'isolate'}},sgn(st.atoms[b.i].fc))))});
+  els.push(h('g',{key:'f'+b.i,'data-atom':b.i},h('circle',{cx:fx,cy:fy,r:BADGE_R,fill:'var(--panel,#0b1624)',stroke:'currentColor',strokeWidth:1}),h('text',{x:fx,y:fy+0.5,textAnchor:'middle',dominantBaseline:'central',fontSize:10,fontWeight:700,fill:'currentColor',style:{direction:'ltr',unicodeBidi:'isolate'}},sgn(st.atoms[b.i].fc))))});
  let vx0=box.x0-10,vx1=box.x1+10,vy0=box.y0-10,vy1=box.y1+10;
  if(bracket){
   const {x0,x1,y0,y1,tick}=bracket;

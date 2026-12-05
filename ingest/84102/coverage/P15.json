@@ -23,9 +23,9 @@
   "status": "done",
   "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "fba4aa9cb117c1f82408fa44877879527f80356690266ff30db4cf94b929a6f4",
-  "contentSha256": "846b0ab76d9f3510cbe55b7ad82a00d2dae8545af591a35413e14728816fea81",
-  "unitMapSha256": "08d6ce738eeec26d1d1b4ebc69b6fe07869ed32c7c9e39c4fcb87fc695126a5d",
-  "figuresSha256": "d6c1c418f92f9212dee3aa6b017e64f59b0a16e22a0f9f6f0decd9f55b18d58c",
+  "contentSha256": "d0582767aec449862e1b211cb53a2a3c5acb61e521ba8ee6af398d2aec078600",
+  "unitMapSha256": "e6fae5375c795f12089f1b2c3ad351637d4d794690e34072c5a83e79f766b807",
+  "figuresSha256": "fc8750c82d38f5c1934f3a35181e7229aa86d9cb89d76f1509b782c84530463b",
   "adminPagesAttested": [
    1,
    49
@@ -1030,7 +1030,8 @@
      "disposition": "covered",
      "label": "דיאגרמת H2 עם BO=1",
      "targets": [
-      "theory:P15-t89"
+      "theory:P15-t89",
+      "theory:P15-t107"
      ]
     }
    ]
@@ -1061,7 +1062,8 @@
      "label": "He2+ עם BO=1/2 ו-He2 עם BO=0",
      "targets": [
       "theory:P15-t90",
-      "quiz:3"
+      "quiz:3",
+      "theory:P15-t107"
      ]
     }
    ]
@@ -1091,7 +1093,8 @@
      "disposition": "covered",
      "label": "דיאגרמת Li2, BO=1",
      "targets": [
-      "theory:P15-t93"
+      "theory:P15-t93",
+      "theory:P15-t107"
      ]
     }
    ]
@@ -1107,7 +1110,8 @@
      "label": "דיאגרמת Be2, BO=0",
      "targets": [
       "theory:P15-t94",
-      "quiz:4"
+      "quiz:4",
+      "theory:P15-t107"
      ]
     }
    ]
@@ -1169,7 +1173,8 @@
      "disposition": "covered",
      "label": "חפיפה צידית בפאזה: π2p קושר",
      "targets": [
-      "theory:P15-t100"
+      "theory:P15-t100",
+      "theory:P15-t108"
      ]
     }
    ]
@@ -1184,7 +1189,8 @@
      "disposition": "covered",
      "label": "חפיפה צידית: שתי אפשרויות פאזה",
      "targets": [
-      "theory:P15-t100"
+      "theory:P15-t100",
+      "theory:P15-t108"
      ]
     }
    ]
@@ -1200,7 +1206,8 @@
      "label": "π2p ו-π*2p",
      "targets": [
       "theory:P15-t100",
-      "quiz:19"
+      "quiz:19",
+      "theory:P15-t108"
      ]
     }
    ]
@@ -1248,7 +1255,8 @@
      "disposition": "covered",
      "label": "pz בפאזה: σ2p קושר",
      "targets": [
-      "theory:P15-t98"
+      "theory:P15-t98",
+      "theory:P15-t108"
      ]
     }
    ]
@@ -1263,7 +1271,8 @@
      "disposition": "covered",
      "label": "pz: שתי אפשרויות פאזה",
      "targets": [
-      "theory:P15-t98"
+      "theory:P15-t98",
+      "theory:P15-t108"
      ]
     }
    ]
@@ -1278,7 +1287,8 @@
      "disposition": "covered",
      "label": "pz מחוץ לפאזה: σ*2p",
      "targets": [
-      "theory:P15-t98"
+      "theory:P15-t98",
+      "theory:P15-t108"
      ]
     }
    ]
@@ -1326,7 +1336,8 @@
      "disposition": "covered",
      "label": "מילוי σ2s",
      "targets": [
-      "theory:P15-t104"
+      "theory:P15-t104",
+      "theory:P15-t109"
      ]
     }
    ]
@@ -1341,7 +1352,8 @@
      "disposition": "covered",
      "label": "מילוי σ*2s",
      "targets": [
-      "theory:P15-t104"
+      "theory:P15-t104",
+      "theory:P15-t109"
      ]
     }
    ]
@@ -1356,7 +1368,8 @@
      "disposition": "covered",
      "label": "מילוי σ2p",
      "targets": [
-      "theory:P15-t104"
+      "theory:P15-t104",
+      "theory:P15-t109"
      ]
     }
    ]
@@ -1371,7 +1384,8 @@
      "disposition": "covered",
      "label": "מילוי π2p",
      "targets": [
-      "theory:P15-t104"
+      "theory:P15-t104",
+      "theory:P15-t109"
      ]
     }
    ]
@@ -1390,7 +1404,8 @@
       "theory:P15-t105",
       "theory:P15-t106",
       "quiz:7",
-      "worked:7"
+      "worked:7",
+      "theory:P15-t109"
      ]
     }
    ]

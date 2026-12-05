@@ -1,6 +1,7 @@
 import {bidiElement} from './bidi-react.js';
 import React from 'react';
 import {C,T,L,Arrow} from './figures-core.jsx';
+import {moSeriesFigures} from './figures-mo-series.jsx';
 // Inorganic MO figure kept in its own file. Molecular-orbital energy diagram for O2
 // (O2/F2/Ne2 ordering: sigma2p below pi2p), filled with the 12 valence electrons;
 // the two electrons in the degenerate pi*2p sit unpaired with parallel spins (original artwork).
@@ -29,4 +30,4 @@ export function MoO2({accent}){
   <T x={390} y={148} size={15} fill={accent} ltr>2 unpaired e−</T>
  </svg>;
 }
-export const moFigures={'mo-o2':MoO2};
+export const moFigures={'mo-o2':MoO2,...moSeriesFigures};

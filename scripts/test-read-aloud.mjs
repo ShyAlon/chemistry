@@ -58,6 +58,8 @@ try{
   assert.equal(await js(`document.querySelectorAll('.geo-table svg').length`),15);
   assert.ok(await js(`document.documentElement.scrollWidth<=innerWidth+1`),'no page overflow at '+width);
   assert.ok(await js(`[...document.querySelectorAll('.geo-table svg')].every(e=>{const r=e.getBoundingClientRect();return r.width>=80&&r.height>=70})`),'drawings stay readable');
+  await js(`(()=>{const s=document.querySelector('.geo-scroll');s.scrollLeft=-(s.scrollWidth-s.clientWidth);return 1})()`);await wait(200);
+  assert.ok(await js(`(()=>{const s=document.querySelector('.geo-scroll').getBoundingClientRect();const ths=[...document.querySelectorAll('.geo-table tbody tr:last-child th')].slice(0,${width<=600?1:2});return ths.length>=1&&ths.every(t=>{const r=t.getBoundingClientRect();return r.right<=s.right+1&&r.right>=s.right-200&&r.left>=s.left-1})})()`),'row labels stay in view after scrolling the table to its far end at '+width);
   await shot('geometry-'+width);
  }
  for(const width of [320,390,521,600,700]){

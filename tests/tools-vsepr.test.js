@@ -32,4 +32,6 @@ test('angle wording is complete and the why line matches symmetry', () => {
  assert.match(vseprResult(4,1).angle,/180°/);assert.match(vseprResult(4,1).angle,/120°/);assert.match(vseprResult(4,1).angle,/90°/);
  assert.match(vseprResult(4,2).steps[3].why,/נשארות אידאליות/);assert.match(vseprResult(3,1).steps[3].why,/דוחס/);assert.match(vseprResult(4,0).steps[3].why,/אידאליות/);
  assert.doesNotMatch(vseprResult(4,2).steps[3].why,/דוחס/);
+ assert.doesNotMatch(vseprResult(3,1).steps[3].why,/יותר זוגות/,'one lone pair does not talk about more lone pairs');
+ assert.match(vseprResult(3,2).steps[3].why,/יותר זוגות/);
 });

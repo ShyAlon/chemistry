@@ -3,6 +3,7 @@ import {bidiElement} from './bidi-react.js';
 import React from 'react';
 import {GEOMETRY_ROWS} from './geometry-table-data.js';
 import './geometry-table.css';
+import './geometry-sticky.css';
 // One small ball-and-stick drawing per cell: bonds are lines to atoms, lone pairs are shaded lobes (light oblique projection).
 const proj=([x,y,z],s,cx,cy)=>[cx+s*(x+0.62*z),cy-s*(y+0.46*z)];
 export function Mini({bonds,lps,label,className='geo-mini'}){

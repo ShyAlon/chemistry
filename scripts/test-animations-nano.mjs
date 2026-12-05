@@ -76,3 +76,4 @@ assert.ok(n1.includes('600 m²')&&n1.includes('10¹⁸'),'N1 surface-area illust
 console.log('NANO ANIMATIONS PASSED: lamer-burst (poster purity, slow/classic/fast regimes, threshold respect, reset, sweep) and N1 surface-area illustration');
 s.close();ch.kill();
 await import('./test-animations-mo.mjs');
+await import('./test-animations-mo-hetero.mjs');

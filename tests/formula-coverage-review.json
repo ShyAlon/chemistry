@@ -3970,7 +3970,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/32": {
+  "84102/P14/theory/91": {
    "expression": "Ve = 5 + 3×7 = 26",
    "contextDigest": "027ec8916813206973b52395c2a751cf21ebdb1361b903f2511894e2417e0bb7",
    "bindings": {},
@@ -3983,7 +3983,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/33": {
+  "84102/P14/theory/92": {
    "expression": "Oe = 8 + 3×8 = 32",
    "contextDigest": "8ee753ad946af947268dac3f80ef2e45a491d9b11b4975ca40ae1cb0ca3c2632",
    "bindings": {},
@@ -3996,7 +3996,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/34": {
+  "84102/P14/theory/93": {
    "expression": "Oe − Ve = 32 − 26 = 6",
    "contextDigest": "600849940b4832ac9acfcaa5b24d75af2d8b9cdf833130ad4aa44c0efa5a4189",
    "bindings": {},
@@ -4009,7 +4009,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/36": {
+  "84102/P14/theory/95": {
    "expression": "Ve − (Oe − Ve) = 26 − 6 ; Ve − (Oe − Ve) = 20",
    "contextDigest": "600849940b4832ac9acfcaa5b24d75af2d8b9cdf833130ad4aa44c0efa5a4189",
    "bindings": {},
@@ -4022,7 +4022,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/40": {
+  "84102/P14/theory/99": {
    "expression": "H: be = 1, LP = 0 ; B: be = 3, LP = 0 ; C: be = 4, LP = 0",
    "contextDigest": "af31176be412d71c45df622ed0ae228dedc0a0f99439102d89e32c8dd73eb6e5",
    "bindings": {},
@@ -4035,7 +4035,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/41": {
+  "84102/P14/theory/100": {
    "expression": "N: be = 3, LP = 1 ; O: be = 2, LP = 2 ; F: be = 1, LP = 3",
    "contextDigest": "af31176be412d71c45df622ed0ae228dedc0a0f99439102d89e32c8dd73eb6e5",
    "bindings": {},
@@ -4048,7 +4048,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/44": {
+  "84102/P14/theory/103": {
    "expression": "O⁻: be = 1 ; N⁺: be = 4",
    "contextDigest": "af31176be412d71c45df622ed0ae228dedc0a0f99439102d89e32c8dd73eb6e5",
    "bindings": {},
@@ -4061,7 +4061,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/49": {
+  "84102/P14/theory/108": {
    "expression": "FC = V − 2·LP − B",
    "contextDigest": "2c11821cc7cee8075180cd38b98628a380880c082a0627c596dfb2b879bcb769",
    "bindings": {},
@@ -4074,7 +4074,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/51": {
+  "84102/P14/theory/110": {
    "expression": "ΣFC = q",
    "contextDigest": "2c11821cc7cee8075180cd38b98628a380880c082a0627c596dfb2b879bcb769",
    "bindings": {},
@@ -4087,7 +4087,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/54": {
+  "84102/P14/theory/113": {
    "expression": "Cl−N=O",
    "contextDigest": "72da8544754b9673af70a9a2925a465df05c9f4fbfbab77c95ac73b198d257c5",
    "bindings": {},
@@ -4100,7 +4100,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/56": {
+  "84102/P14/theory/115": {
    "expression": "FC(N) = 5 − 2·1 − 3 ; FC(N) = 0 ; FC(O) = 6 − 2·2 − 2 ; FC(O) = 0 ; FC(Cl) = 7 − 2·3 − 1 ; FC(Cl) = 0",
    "contextDigest": "2c11821cc7cee8075180cd38b98628a380880c082a0627c596dfb2b879bcb769",
    "bindings": {},
@@ -4113,7 +4113,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/61": {
+  "84102/P14/theory/125": {
    "expression": "Ve = 5 + 2×6 − 1 = 16",
    "contextDigest": "027ec8916813206973b52395c2a751cf21ebdb1361b903f2511894e2417e0bb7",
    "bindings": {},
@@ -4126,7 +4126,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/62": {
+  "84102/P14/theory/126": {
    "expression": "Oe = 3×8 = 24",
    "contextDigest": "8ee753ad946af947268dac3f80ef2e45a491d9b11b4975ca40ae1cb0ca3c2632",
    "bindings": {},
@@ -4139,7 +4139,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/63": {
+  "84102/P14/theory/127": {
    "expression": "Oe − Ve = 24 − 16 = 8",
    "contextDigest": "600849940b4832ac9acfcaa5b24d75af2d8b9cdf833130ad4aa44c0efa5a4189",
    "bindings": {},
@@ -4152,7 +4152,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/65": {
+  "84102/P14/theory/129": {
    "expression": "O=N=O",
    "contextDigest": "72da8544754b9673af70a9a2925a465df05c9f4fbfbab77c95ac73b198d257c5",
    "bindings": {},
@@ -4165,7 +4165,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/67": {
+  "84102/P14/theory/131": {
    "expression": "FC(N) = 5 − 2·0 − 4 ; FC(N) = +1 ; FC(O) = 6 − 2·2 − 2 ; FC(O) = 0",
    "contextDigest": "2c11821cc7cee8075180cd38b98628a380880c082a0627c596dfb2b879bcb769",
    "bindings": {},
@@ -4178,7 +4178,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/70": {
+  "84102/P14/theory/134": {
    "expression": "Ve = 2×4 + 2×5 = 18",
    "contextDigest": "027ec8916813206973b52395c2a751cf21ebdb1361b903f2511894e2417e0bb7",
    "bindings": {},
@@ -4191,7 +4191,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/71": {
+  "84102/P14/theory/135": {
    "expression": "Oe = 4×8 = 32",
    "contextDigest": "8ee753ad946af947268dac3f80ef2e45a491d9b11b4975ca40ae1cb0ca3c2632",
    "bindings": {},
@@ -4204,7 +4204,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/72": {
+  "84102/P14/theory/136": {
    "expression": "Oe − Ve = 32 − 18 = 14",
    "contextDigest": "600849940b4832ac9acfcaa5b24d75af2d8b9cdf833130ad4aa44c0efa5a4189",
    "bindings": {},
@@ -4217,7 +4217,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/74": {
+  "84102/P14/theory/138": {
    "expression": "N≡C−C≡N",
    "contextDigest": "72da8544754b9673af70a9a2925a465df05c9f4fbfbab77c95ac73b198d257c5",
    "bindings": {},
@@ -4230,7 +4230,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/84": {
+  "84102/P14/theory/148": {
    "expression": "Ve = 3×1 + 2×4 + 2×6 + 1 ; Ve = 24",
    "contextDigest": "027ec8916813206973b52395c2a751cf21ebdb1361b903f2511894e2417e0bb7",
    "bindings": {},
@@ -4243,7 +4243,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/87": {
+  "84102/P14/theory/151": {
    "expression": "(2 + 1 + 1)/3 = 4/3 ≈ 1.33",
    "contextDigest": "72da8544754b9673af70a9a2925a465df05c9f4fbfbab77c95ac73b198d257c5",
    "bindings": {},
@@ -4256,7 +4256,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/95": {
+  "84102/P14/theory/159": {
    "expression": "NO: 5 + 6 = 11 ; NO₂: 5 + 2×6 = 17 ; CH₃: 4 + 3×1 = 7 ; OH: 6 + 1 = 7",
    "contextDigest": "72da8544754b9673af70a9a2925a465df05c9f4fbfbab77c95ac73b198d257c5",
    "bindings": {},
@@ -4269,7 +4269,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/101": {
+  "84102/P14/theory/165": {
    "expression": "AlCl₃ + Cl⁻ → AlCl₄⁻",
    "contextDigest": "2e621d351ea109e7e67b83c06545fdb688cc29a7fc8f1423595c54993f138672",
    "bindings": {},
@@ -4282,7 +4282,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/103": {
+  "84102/P14/theory/167": {
    "expression": "BH₃ + H⁻ → BH₄⁻",
    "contextDigest": "2e621d351ea109e7e67b83c06545fdb688cc29a7fc8f1423595c54993f138672",
    "bindings": {},
@@ -4295,7 +4295,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/118": {
+  "84102/P14/theory/182": {
    "expression": "Ve = 24 ; Oe = 32 ; (Oe − Ve)/2 = (32 − 24)/2 ; (Oe − Ve)/2 = 4",
    "contextDigest": "027ec8916813206973b52395c2a751cf21ebdb1361b903f2511894e2417e0bb7",
    "bindings": {},
@@ -4308,7 +4308,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/120": {
+  "84102/P14/theory/184": {
    "expression": "FC(B) = −1 ; FC(F) = +1",
    "contextDigest": "2c11821cc7cee8075180cd38b98628a380880c082a0627c596dfb2b879bcb769",
    "bindings": {},
@@ -4321,7 +4321,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/123": {
+  "84102/P14/theory/187": {
    "expression": "Ve = 8 + 2×7 = 22",
    "contextDigest": "027ec8916813206973b52395c2a751cf21ebdb1361b903f2511894e2417e0bb7",
    "bindings": {},
@@ -4334,7 +4334,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/125": {
+  "84102/P14/theory/189": {
    "expression": "22 − 4 − 12 = 6",
    "contextDigest": "72da8544754b9673af70a9a2925a465df05c9f4fbfbab77c95ac73b198d257c5",
    "bindings": {},
@@ -4347,7 +4347,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/128": {
+  "84102/P14/theory/192": {
    "expression": "Ve = 6 + 4×7 = 34",
    "contextDigest": "027ec8916813206973b52395c2a751cf21ebdb1361b903f2511894e2417e0bb7",
    "bindings": {},
@@ -4360,7 +4360,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/130": {
+  "84102/P14/theory/194": {
    "expression": "34 − 8 − 24 = 2",
    "contextDigest": "72da8544754b9673af70a9a2925a465df05c9f4fbfbab77c95ac73b198d257c5",
    "bindings": {},
@@ -4373,7 +4373,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/133": {
+  "84102/P14/theory/197": {
    "expression": "Ve = 5 + 2×6 = 17",
    "contextDigest": "027ec8916813206973b52395c2a751cf21ebdb1361b903f2511894e2417e0bb7",
    "bindings": {},
@@ -4386,7 +4386,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/144": {
+  "84102/P14/theory/208": {
    "expression": "X + E = 2",
    "contextDigest": "e3cd4ed3aef978011ba880f56430e057de8de1a1392b4d31d2e65dfed3eba498",
    "bindings": {},
@@ -4399,7 +4399,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/146": {
+  "84102/P14/theory/210": {
    "expression": "X + E = 3",
    "contextDigest": "e3cd4ed3aef978011ba880f56430e057de8de1a1392b4d31d2e65dfed3eba498",
    "bindings": {},
@@ -4412,7 +4412,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/150": {
+  "84102/P14/theory/214": {
    "expression": "X + E = 4",
    "contextDigest": "e3cd4ed3aef978011ba880f56430e057de8de1a1392b4d31d2e65dfed3eba498",
    "bindings": {},
@@ -4425,7 +4425,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/155": {
+  "84102/P14/theory/219": {
    "expression": "X + E = 5",
    "contextDigest": "e3cd4ed3aef978011ba880f56430e057de8de1a1392b4d31d2e65dfed3eba498",
    "bindings": {},
@@ -4438,7 +4438,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/162": {
+  "84102/P14/theory/226": {
    "expression": "X + E = 6",
    "contextDigest": "e3cd4ed3aef978011ba880f56430e057de8de1a1392b4d31d2e65dfed3eba498",
    "bindings": {},
@@ -4451,7 +4451,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/169": {
+  "84102/P14/theory/233": {
    "expression": "Ve = 5 + 3×7 = 26",
    "contextDigest": "027ec8916813206973b52395c2a751cf21ebdb1361b903f2511894e2417e0bb7",
    "bindings": {},
@@ -4464,7 +4464,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/171": {
+  "84102/P14/theory/235": {
    "expression": "X = 3 ; E = 1",
    "contextDigest": "72da8544754b9673af70a9a2925a465df05c9f4fbfbab77c95ac73b198d257c5",
    "bindings": {},
@@ -4477,7 +4477,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/174": {
+  "84102/P14/theory/238": {
    "expression": "Ve = 7 + 4×7 + 1 = 36",
    "contextDigest": "027ec8916813206973b52395c2a751cf21ebdb1361b903f2511894e2417e0bb7",
    "bindings": {},
@@ -4490,7 +4490,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/177": {
+  "84102/P14/theory/241": {
    "expression": "Ve = 6 + 2×6 = 18",
    "contextDigest": "027ec8916813206973b52395c2a751cf21ebdb1361b903f2511894e2417e0bb7",
    "bindings": {},
@@ -4503,7 +4503,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/180": {
+  "84102/P14/theory/244": {
    "expression": "Ve = 5 + 6 + 2×4 + 3 ; Ve = 22",
    "contextDigest": "027ec8916813206973b52395c2a751cf21ebdb1361b903f2511894e2417e0bb7",
    "bindings": {},
@@ -4516,7 +4516,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/182": {
+  "84102/P14/theory/246": {
    "expression": "C₁: X = 4 ; C₂: X = 2 ; N: X = 2, E = 1",
    "contextDigest": "72da8544754b9673af70a9a2925a465df05c9f4fbfbab77c95ac73b198d257c5",
    "bindings": {},
@@ -4529,7 +4529,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/187": {
+  "84102/P14/theory/251": {
    "expression": "1 D = 3.34×10⁻³⁰ C·m",
    "contextDigest": "4064bd01e9f1ad8684a3be501c5ef008b7957ba4d70714a151173dcebb043d9c",
    "bindings": {},
@@ -4542,7 +4542,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/189": {
+  "84102/P14/theory/253": {
    "expression": "μ = δ·d",
    "contextDigest": "4064bd01e9f1ad8684a3be501c5ef008b7957ba4d70714a151173dcebb043d9c",
    "bindings": {},
@@ -4555,7 +4555,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/191": {
+  "84102/P14/theory/255": {
    "expression": "μ = 1.03 D ; d = 127.4 pm",
    "contextDigest": "4064bd01e9f1ad8684a3be501c5ef008b7957ba4d70714a151173dcebb043d9c",
    "bindings": {},
@@ -4568,7 +4568,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/192": {
+  "84102/P14/theory/256": {
    "expression": "δ = μ/d",
    "contextDigest": "4064bd01e9f1ad8684a3be501c5ef008b7957ba4d70714a151173dcebb043d9c",
    "bindings": {},
@@ -4581,7 +4581,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/193": {
+  "84102/P14/theory/257": {
    "expression": "δ = (1.03 × 3.34×10⁻³⁰ C·m)/(127.4×10⁻¹² m)",
    "contextDigest": "4064bd01e9f1ad8684a3be501c5ef008b7957ba4d70714a151173dcebb043d9c",
    "bindings": {},
@@ -4594,7 +4594,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/194": {
+  "84102/P14/theory/258": {
    "expression": "δ = 2.70×10⁻²⁰ C",
    "contextDigest": "4064bd01e9f1ad8684a3be501c5ef008b7957ba4d70714a151173dcebb043d9c",
    "bindings": {},
@@ -4607,7 +4607,7 @@
    "allowedSymbols": [],
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
-  "84102/P14/theory/196": {
+  "84102/P14/theory/260": {
    "expression": "δ/e = 2.70×10⁻²⁰ / 1.602×10⁻¹⁹ ; δ/e = 0.17",
    "contextDigest": "4064bd01e9f1ad8684a3be501c5ef008b7957ba4d70714a151173dcebb043d9c",
    "bindings": {},
@@ -9282,7 +9282,7 @@
    ],
    "note": "PR4 retake prep (real-format mock M1-M4); every expression numerically verified, bindings reviewed."
   },
-  "84102/P14/theory/15": {
+  "84102/P14/theory/63": {
    "expression": "d = 74 pm ; E = −432 kJ/mol",
    "contextDigest": "51d7761a44020bdf85d975070eb6b5897cc0d4ec43f6ec53c1e1d4c4b77ce148",
    "bindings": {},
@@ -9295,7 +9295,7 @@
    "allowedSymbols": [],
    "note": "Worked values in words and numbers; no algebraic quantity. Added with the P14 audit; not yet independently reviewed."
   },
-  "84102/P14/theory/77": {
+  "84102/P14/theory/141": {
    "expression": "Ve = 2×4 + 6×1 + 6 ; Ve = 20",
    "contextDigest": "fa709d29f1093c01d0889b1ed19992e7d94939813e8391c00f4d48df092e07d2",
    "bindings": {},
@@ -9308,7 +9308,7 @@
    "allowedSymbols": [],
    "note": "Worked values in words and numbers; no algebraic quantity. Added with the P14 audit; not yet independently reviewed."
   },
-  "84102/P14/theory/90": {
+  "84102/P14/theory/154": {
    "expression": "H₂O₂ : O−O 1.48 Å ; O₃ : 1.28 Å ; O₂ : O=O 1.21 Å",
    "contextDigest": "eeea7483f86a5e701ee80d21a3661170a91bf7bb8ab308a9d221dd97f15b925d",
    "bindings": {},
@@ -9321,7 +9321,7 @@
    "allowedSymbols": [],
    "note": "Worked values in words and numbers; no algebraic quantity. Added with the P14 audit; not yet independently reviewed."
   },
-  "84102/P14/theory/98": {
+  "84102/P14/theory/162": {
    "expression": "•OH + CO → CO₂ + •H",
    "contextDigest": "5f295f1416dcd168f40c08ef99f81d3886e1e3681567b8f3e1e63e58701885fe",
    "bindings": {},
@@ -9334,7 +9334,7 @@
    "allowedSymbols": [],
    "note": "Worked values in words and numbers; no algebraic quantity. Added with the P14 audit; not yet independently reviewed."
   },
-  "84102/P14/theory/110": {
+  "84102/P14/theory/174": {
    "expression": "ΣFC = +2 + 4×(−1) = −2 ; ΣFC = 0 + 0 + 2×(−1) = −2",
    "contextDigest": "aa3c762c9516c5b04c4efa4783a0e080e919d6d6f4d8672271274db9ae3591b0",
    "bindings": {},
@@ -9347,7 +9347,7 @@
    "allowedSymbols": [],
    "note": "Worked values in words and numbers; no algebraic quantity. Added with the P14 audit; not yet independently reviewed."
   },
-  "84102/P14/theory/202": {
+  "84102/P14/theory/266": {
    "expression": "2cos52° = 1.23",
    "contextDigest": "8437927523a862daf5f0d15b048fe9950fab28f816b4800c1c85ef51ef4d5668",
    "bindings": {},
@@ -9360,7 +9360,7 @@
    "allowedSymbols": [],
    "note": "Worked values in words and numbers; no algebraic quantity. Added with the P14 audit; not yet independently reviewed."
   },
-  "84102/P14/theory/203": {
+  "84102/P14/theory/267": {
    "expression": "1.85 D × 3.34×10⁻³⁰ C·m/D = 1.23 × (97×10⁻¹² m) × δ",
    "contextDigest": "fcf5424253a5cc08ae4a7b9750234aee83bfa8f29a183c69999a5ee676519888",
    "bindings": {},
@@ -9373,7 +9373,7 @@
    "allowedSymbols": [],
    "note": "Worked values in words and numbers; no algebraic quantity. Added with the P14 audit; not yet independently reviewed."
   },
-  "84102/P14/theory/204": {
+  "84102/P14/theory/268": {
    "expression": "δ = 6.18×10⁻³⁰ / (1.23 × 97×10⁻¹²) = 5.18×10⁻²⁰ C",
    "contextDigest": "b18ef774ace40fba7f9a727a2bdeeac6c91d603a1251469078eb5eba2d14d0b0",
    "bindings": {},
@@ -9386,7 +9386,7 @@
    "allowedSymbols": [],
    "note": "Worked values in words and numbers; no algebraic quantity. Added with the P14 audit; not yet independently reviewed."
   },
-  "84102/P14/theory/206": {
+  "84102/P14/theory/270": {
    "expression": "δ/e = 5.18×10⁻²⁰ / 1.602×10⁻¹⁹ = 0.32",
    "contextDigest": "0a8f5546d77f32be6ee05b806e01746e4fedef2c49c2f17330e5e8a23d911299",
    "bindings": {},
@@ -9398,6 +9398,279 @@
    ],
    "allowedSymbols": [],
    "note": "Worked values in words and numbers; no algebraic quantity. Added with the P14 audit; not yet independently reviewed."
+  },
+  "84102/P14/theory/24": {
+   "expression": "Na⁺ + Cl⁻ → NaCl",
+   "contextDigest": "189d842c99029c9f0fc1d6f682235a9a0fb01f79f5502f3b14f16dd1fd986e29",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "Na⁺ + Cl⁻ → NaCl",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Verbal rule or reaction in words; no algebraic quantity outside the explanation. Added with the lesson 10 coverage of P14; not independently reviewed."
+  },
+  "84102/P14/theory/25": {
+   "expression": "Mg²⁺ + 2Cl⁻ → MgCl₂",
+   "contextDigest": "189d842c99029c9f0fc1d6f682235a9a0fb01f79f5502f3b14f16dd1fd986e29",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "Mg²⁺ + 2Cl⁻ → MgCl₂",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Verbal rule or reaction in words; no algebraic quantity outside the explanation. Added with the lesson 10 coverage of P14; not independently reviewed."
+  },
+  "84102/P14/theory/26": {
+   "expression": "Ba²⁺ + O²⁻ → BaO",
+   "contextDigest": "189d842c99029c9f0fc1d6f682235a9a0fb01f79f5502f3b14f16dd1fd986e29",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "Ba²⁺ + O²⁻ → BaO",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Verbal rule or reaction in words; no algebraic quantity outside the explanation. Added with the lesson 10 coverage of P14; not independently reviewed."
+  },
+  "84102/P14/theory/27": {
+   "expression": "2Al³⁺ + 3O²⁻ → Al₂O₃",
+   "contextDigest": "189d842c99029c9f0fc1d6f682235a9a0fb01f79f5502f3b14f16dd1fd986e29",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "2Al³⁺ + 3O²⁻ → Al₂O₃",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Verbal rule or reaction in words; no algebraic quantity outside the explanation. Added with the lesson 10 coverage of P14; not independently reviewed."
+  },
+  "84102/P14/theory/42": {
+   "expression": "Na₂O + H₂O → 2NaOH",
+   "contextDigest": "c44df99aac36b08fe58f7acd0146b9640455070cdea320dbbbf51cbb4174fcd2",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "Na₂O + H₂O → 2NaOH",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Verbal rule or reaction in words; no algebraic quantity outside the explanation. Added with the lesson 10 coverage of P14; not independently reviewed."
+  },
+  "84102/P14/theory/43": {
+   "expression": "P₄O₁₀ + 6H₂O → 4H₃PO₄",
+   "contextDigest": "c44df99aac36b08fe58f7acd0146b9640455070cdea320dbbbf51cbb4174fcd2",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "P₄O₁₀ + 6H₂O → 4H₃PO₄",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Verbal rule or reaction in words; no algebraic quantity outside the explanation. Added with the lesson 10 coverage of P14; not independently reviewed."
+  },
+  "84102/P14/theory/44": {
+   "expression": "SO₃ + H₂O → H₂SO₄",
+   "contextDigest": "c44df99aac36b08fe58f7acd0146b9640455070cdea320dbbbf51cbb4174fcd2",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "SO₃ + H₂O → H₂SO₄",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Verbal rule or reaction in words; no algebraic quantity outside the explanation. Added with the lesson 10 coverage of P14; not independently reviewed."
+  },
+  "84102/P14/theory/45": {
+   "expression": "Cl₂O₇ + H₂O → 2HClO₄",
+   "contextDigest": "c44df99aac36b08fe58f7acd0146b9640455070cdea320dbbbf51cbb4174fcd2",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "Cl₂O₇ + H₂O → 2HClO₄",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Verbal rule or reaction in words; no algebraic quantity outside the explanation. Added with the lesson 10 coverage of P14; not independently reviewed."
+  },
+  "84102/P14/theory/48": {
+   "expression": "Na(g) → Na⁺(g) + e⁻ ; ΔE = +494 kJ/mol",
+   "contextDigest": "7cef06cf31e24716dd7d99ffc50e07d97faeb41df8aedc4437746f39086de0f6",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "Na(g) → Na⁺(g) + e⁻ ; ΔE = +494 kJ/mol",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Verbal rule or reaction in words; no algebraic quantity outside the explanation. Added with the lesson 10 coverage of P14; not independently reviewed."
+  },
+  "84102/P14/theory/49": {
+   "expression": "Cl(g) + e⁻ → Cl⁻(g) ; ΔE = −349 kJ/mol",
+   "contextDigest": "7cef06cf31e24716dd7d99ffc50e07d97faeb41df8aedc4437746f39086de0f6",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "Cl(g) + e⁻ → Cl⁻(g) ; ΔE = −349 kJ/mol",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Verbal rule or reaction in words; no algebraic quantity outside the explanation. Added with the lesson 10 coverage of P14; not independently reviewed."
+  },
+  "84102/P14/theory/50": {
+   "expression": "Na(g) + Cl(g) → Na⁺(g) + Cl⁻(g) ; ΔE = 494 − 349 = +145 kJ/mol",
+   "contextDigest": "7cef06cf31e24716dd7d99ffc50e07d97faeb41df8aedc4437746f39086de0f6",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "Na(g) + Cl(g) → Na⁺(g) + Cl⁻(g) ; ΔE = 494 − 349 = +145 kJ/mol",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Verbal rule or reaction in words; no algebraic quantity outside the explanation. Added with the lesson 10 coverage of P14; not independently reviewed."
+  },
+  "84102/P14/theory/52": {
+   "expression": "Na⁺(g) + Cl⁻(g) → NaCl(g) ; ΔE = −589 kJ/mol",
+   "contextDigest": "7cef06cf31e24716dd7d99ffc50e07d97faeb41df8aedc4437746f39086de0f6",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "Na⁺(g) + Cl⁻(g) → NaCl(g) ; ΔE = −589 kJ/mol",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Verbal rule or reaction in words; no algebraic quantity outside the explanation. Added with the lesson 10 coverage of P14; not independently reviewed."
+  },
+  "84102/P14/theory/53": {
+   "expression": "Na(g) + Cl(g) → NaCl(g) ; ΔE = 145 − 589 = −444 kJ/mol",
+   "contextDigest": "7cef06cf31e24716dd7d99ffc50e07d97faeb41df8aedc4437746f39086de0f6",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "Na(g) + Cl(g) → NaCl(g) ; ΔE = 145 − 589 = −444 kJ/mol",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Verbal rule or reaction in words; no algebraic quantity outside the explanation. Added with the lesson 10 coverage of P14; not independently reviewed."
+  },
+  "84102/P14/theory/56": {
+   "expression": "U = z₁z₂e²/(4πε₀r)",
+   "contextDigest": "815901c43eed17700757f95de4d8c723bb726adaa19bfde722255e971e0222a2",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "U = z₁z₂e²/(4πε₀r)",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Verbal rule or reaction in words; no algebraic quantity outside the explanation. Added with the lesson 10 coverage of P14; not independently reviewed."
+  },
+  "84102/P14/theory/58": {
+   "expression": "U = (+1)(−1)e²/(4πε₀r) = −9.78×10⁻¹⁹ J",
+   "contextDigest": "43ef110cb4deabfab7e58064ecd51548f0876b36750386ba66bf783c2eaf2352",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "U = (+1)(−1)e²/(4πε₀r) = −9.78×10⁻¹⁹ J",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Verbal rule or reaction in words; no algebraic quantity outside the explanation. Added with the lesson 10 coverage of P14; not independently reviewed."
+  },
+  "84102/P14/theory/59": {
+   "expression": "−9.78×10⁻¹⁹ J × 6.022×10²³ mol⁻¹ ≈ −589 kJ/mol",
+   "contextDigest": "38502982afddd52600c972076fc84db9fb4ca5170fd82817af7fb5efede7799c",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "−9.78×10⁻¹⁹ J × 6.022×10²³ mol⁻¹ ≈ −589 kJ/mol",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Verbal rule or reaction in words; no algebraic quantity outside the explanation. Added with the lesson 10 coverage of P14; not independently reviewed."
+  },
+  "84102/P14/theory/72": {
+   "expression": "NH₃ + HCl → NH₄⁺Cl⁻",
+   "contextDigest": "fcc639456650cc53ebe1d858dfa97dc4dc79a051b5b5223708ee3348413f290e",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "NH₃ + HCl → NH₄⁺Cl⁻",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Verbal rule or reaction in words; no algebraic quantity outside the explanation. Added with the lesson 10 coverage of P14; not independently reviewed."
+  },
+  "84102/P14/theory/74": {
+   "expression": "BF₃ + :NH₃ → F₃B:NH₃",
+   "contextDigest": "f39b0558366b0c38f1ea9f0c11bb13ec4dfd5287ba1587b5642ebae3c1280444",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "BF₃ + :NH₃ → F₃B:NH₃",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Verbal rule or reaction in words; no algebraic quantity outside the explanation. Added with the lesson 10 coverage of P14; not independently reviewed."
+  },
+  "84102/P14/theory/120": {
+   "expression": "Ve = 1 + 7 = 8",
+   "contextDigest": "027ec8916813206973b52395c2a751cf21ebdb1361b903f2511894e2417e0bb7",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "Ve = 1 + 7 = 8",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Verbal rule or reaction in words; no algebraic quantity outside the explanation. Added with the lesson 10 coverage of P14; not independently reviewed."
+  },
+  "84102/P14/theory/121": {
+   "expression": "Oe = 2 + 8 = 10",
+   "contextDigest": "8ee753ad946af947268dac3f80ef2e45a491d9b11b4975ca40ae1cb0ca3c2632",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "Oe = 2 + 8 = 10",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Verbal rule or reaction in words; no algebraic quantity outside the explanation. Added with the lesson 10 coverage of P14; not independently reviewed."
+  },
+  "84102/P14/theory/122": {
+   "expression": "Oe − Ve = 10 − 8 = 2",
+   "contextDigest": "528c5c46d9d62257c089d1caadf7d20e5479170eeed2cbf1f2b8221a74faabe4",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "Oe − Ve = 10 − 8 = 2",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Verbal rule or reaction in words; no algebraic quantity outside the explanation. Added with the lesson 10 coverage of P14; not independently reviewed."
   }
  },
  "legacyUnreviewed": {

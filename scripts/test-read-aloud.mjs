@@ -65,7 +65,7 @@ try{
  for(const width of [320,390,521,600,700]){
   await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
   await call('Page.navigate',{url:origin+'/chemistry/index.html#/course/84102/P15'});await wait(1500);
-  for(const [f,expect] of [['SO₄²⁻','תהודה'],['SO₂','אוקטט מורחב'],['NO','רדיקל'],['BF₃','חסר אלקטרונים'],['BF₄⁻','יון'],['AlCl₄⁻','יון'],['ICl₄⁻','אוקטט מורחב'],['PCl₅','אוקטט מורחב']]){
+  for(const [f,expect] of [['SO₄²⁻','תהודה'],['SO₂','תהודה'],['NO','רדיקל'],['BF₃','חסר אלקטרונים'],['BF₄⁻','יון'],['AlCl₄⁻','יון'],['ICl₄⁻','אוקטט מורחב'],['PCl₅','אוקטט מורחב']]){
    assert.ok(await js(`(()=>{const e=[...document.querySelectorAll('.el-pill-formula')].find(x=>x.textContent===${JSON.stringify(f)});if(!e)return false;e.scrollIntoView({block:'center'});e.click();return true})()`),'pill '+f);await wait(400);
    assert.ok(await js(`!!document.querySelector('.el-card .lewis-svg')`),'Lewis drawing for '+f);
    assert.ok((await js(`document.querySelector('.el-card .lewis-box').innerText`)).includes(expect),f+' note');

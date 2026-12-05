@@ -53,3 +53,33 @@ test('examples and course gases work',()=>{
  for(const g of KNOWN_GASES)assert.equal(pz({n:'1',v:'10',t:'300',a:g.a,b:g.b}).status,'ok',g.id);
 });
 test('the a-from-Z example matches the course exercise',()=>{const r=realGasResult(REAL_EXAMPLES.find(e=>e.id==='a'));assert.equal(r.answerText,'a = 3.467 L²·atm/mol²');});
+test('n from a measured pressure: NH3 exercise, root satisfies the equation',()=>{
+ const U2={v:'L',n:'mol',t:'K',p:'atm'};
+ const r=realGasResult({mode:'n',vals:{p:'3.72',v:'8.50',t:'297.15',a:'4.170',b:'0.03707'},units:U2});
+ assert.equal(r.status,'ok');assert.equal(r.answerText,'n = 1.324 mol');
+ const n=r.answer;assert.ok(Math.abs((3.72+4.170*n*n/72.25)*(8.5-n*0.03707)-n*R*297.15)<1e-9);
+ assert.ok(r.iterations);assert.ok(r.Z>0.97&&r.Z<0.99);
+ // below the critical temperature the cubic has three roots; the gas root is the smallest
+ assert.equal(r.roots.length,3);assert.equal(r.roots[0],n);assert.equal(r.warn,'multi');
+});
+test('n solve: single root at high temperature, units, validation',()=>{
+ const U2={v:'L',n:'mol',t:'K',p:'atm'};
+ const hot=realGasResult({mode:'n',vals:{p:'30',v:'0.1',t:'600',a:'3.592',b:'0.04267'},units:U2});
+ assert.equal(hot.status,'ok');assert.equal(hot.roots.length,1);assert.equal(hot.warn,'');
+ const kpa=realGasResult({mode:'n',vals:{p:'376.9',v:'8.50',t:'24.00',a:'4.170',b:'0.03707'},units:{...U2,p:'kPa',t:'°C'}});
+ assert.equal(kpa.status,'ok');assert.ok(Math.abs(kpa.answer-1.324)<0.01);
+ assert.equal(realGasResult({mode:'n',vals:{p:'3.72',v:'8.5'},units:U2}).status,'need');
+ assert.equal(realGasResult({mode:'n',vals:{p:'-1',v:'8.5',t:'300',a:'4',b:'0.03'},units:U2}).status,'invalid');
+ assert.equal(realGasResult({mode:'n',vals:{p:'3,72',v:'8.5',t:'300',a:'4',b:'0.03'},units:U2}).status,'ok');
+});
+test('n solve at very low pressure finds the gas root, Z near 1',()=>{
+ const U2={v:'L',n:'mol',t:'K',p:'atm'};
+ const cases=[['3.592','0.04267','1','300'],['4.170','0.03707','8.5','300'],['4.170','0.03707','8.50','297.15'],['0.0341','0.0237','2','100']];
+ for(const [a,b,v,t] of cases)for(const p of ['0.0001','0.01','0.05','0.1']){
+  const r=realGasResult({mode:'n',vals:{p,v,t,a,b},units:U2});
+  assert.equal(r.status,'ok',`${a} ${p}`);
+  const ideal=+p*+v/(R*+t);assert.ok(Math.abs(r.answer-ideal)/ideal<0.02,`${a} P=${p} n=${r.answer} ideal=${ideal}`);
+  assert.ok(r.Z>0.98&&r.Z<1.02,`Z ${r.Z}`);assert.equal(r.roots[0],r.answer);
+  assert.ok(Math.abs((+p+ +a*r.answer**2/(+v)**2)*(+v-r.answer*+b)-r.answer*R*+t)<1e-9*Math.max(1,+p*+v));
+ }
+});

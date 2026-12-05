@@ -184,8 +184,8 @@ function GasTool(){
 }
 
 const fmtRange=x=>String(Number(x.toPrecision(6)));
-const REAL_FIELDS={pz:['n','v','t','a','b'],a:['n','v','t','b','z']};
-const REAL_LABEL={n:['כמות חומר','n'],v:['נפח כולל','V'],t:['טמפרטורה','T'],a:['קבוע המשיכה','a'],b:['נפח מולקולרי','b'],z:['מקדם דחיסות','Z']};
+const REAL_FIELDS={pz:['n','v','t','a','b'],a:['n','v','t','b','z'],n:['p','v','t','a','b']};
+const REAL_LABEL={p:['לחץ מדוד','P'],n:['כמות חומר','n'],v:['נפח כולל','V'],t:['טמפרטורה','T'],a:['קבוע המשיכה','a'],b:['נפח מולקולרי','b'],z:['מקדם דחיסות','Z']};
 const REAL_FIXED={a:'L²·atm/mol²',b:'L/mol'};
 function RealGasTool(){
  const [mode,setMode]=useState('pz');
@@ -200,7 +200,7 @@ function RealGasTool(){
  const load=e=>{setMode(e.mode);setVals({...empty,...e.vals});setUnits(e.units);setMolar(e.molar)};
  const fillGas=g=>setVals({...vals,a:g.a,b:g.b});
  const bad=k=>r.status==='invalid'?r.bad.find(b=>b.k===k):null;
- const msg=b=>b.why==='nb'?'הנפח חייב להיות גדול מ־nb, כלומר מ־n × b':b.why==='range'?'Z גבוה מדי: הוא חייב להיות קטן מ־V / (V − nb) = '+fmtRange(b.bound):GAS_BAD[b.why];
+ const msg=b=>b.why==='noroot'?'לא נמצא n שנותן את הלחץ הזה. בדקו את הנתונים':b.why==='nb'?'הנפח חייב להיות גדול מ־nb, כלומר מ־n × b':b.why==='range'?'Z גבוה מדי: הוא חייב להיות קטן מ־V / (V − nb) = '+fmtRange(b.bound):GAS_BAD[b.why];
  const fieldRow=k=>{
   const [name,sym]=REAL_LABEL[k];const un=REAL_UNITS[k];
   return <div className="gas-row" key={k}>
@@ -224,7 +224,7 @@ function RealGasTool(){
    {units.n==='g'&&<div className="gas-row"><label className="lbl" htmlFor="rg-molar">מסה מולרית (<bdi dir="ltr">M</bdi>)</label>
     <input id="rg-molar" className="tools-filter gas-in" dir="ltr" type="text" inputMode="decimal" value={molar} onChange={e=>setMolar(e.target.value)} autoComplete="off" aria-invalid={!!bad('molar')}/>
     <span className="gas-unit-fixed" dir="ltr">g/mol</span>{bad('molar')&&<p className="gas-err">{GAS_BAD[bad('molar').why]}</p>}</div>}
-   {mode==='pz'&&<div className="gas-pick"><span className="lbl"><LtrRuns text="a ו־b של גז מהתרגילים"/></span>
+   {(mode==='pz'||mode==='n')&&<div className="gas-pick"><span className="lbl"><LtrRuns text="a ו־b של גז מהתרגילים"/></span>
     <div className="tool-chips" role="group" aria-label="גזים">{KNOWN_GASES.map(g=><button key={g.id} className="tool-chip" onClick={()=>fillGas(g)}><bdi dir="ltr">{g.label}</bdi></button>)}</div></div>}
    <div className="tool-chips" role="group" aria-label="דוגמאות">{REAL_EXAMPLES.map(e=><button key={e.id} className="tool-chip" onClick={()=>load(e)}><LtrRuns text={e.label}/></button>)}</div>
    <p className="tool-hint"><LtrRuns text="V הוא הנפח הכולל של הכלי, לא נפח מולרי. כותבים מספר בלבד. נקודה או פסיק הם עשרוניים, ואין מפריד אלפים: כותבים 1000 ולא 1,000."/></p>

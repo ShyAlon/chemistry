@@ -6,21 +6,79 @@ export const KNOWN_GASES=[
  {id:'he',label:'He',a:'0.0341',b:'0.0237'},
  {id:'nh3',label:'NH₃',a:'4.170',b:'0.03707'}
 ];
-export const MODES=[{id:'pz',label:'לחץ ומקדם דחיסות'},{id:'a',label:'הקבוע a ממקדם דחיסות'}];
-export const REAL_UNITS={v:UNITS.v,n:UNITS.n,t:UNITS.t};
-export const DEFAULT_REAL_UNITS={v:'L',n:'mol',t:'K'};
+export const MODES=[{id:'pz',label:'לחץ ומקדם דחיסות'},{id:'a',label:'הקבוע a ממקדם דחיסות'},{id:'n',label:'n מלחץ מדוד'}];
+export const REAL_UNITS={v:UNITS.v,n:UNITS.n,t:UNITS.t,p:UNITS.p};
+export const DEFAULT_REAL_UNITS={v:'L',n:'mol',t:'K',p:'atm'};
 export const REAL_EXAMPLES=[
  {id:'co2',label:'P של CO₂ ב־300 K',mode:'pz',vals:{n:'1',v:'1',t:'300',a:'3.592',b:'0.04267'},units:{v:'L',n:'mol',t:'K'},molar:''},
+ {id:'nh3',label:'n של NH₃ מ־3.72 atm',mode:'n',vals:{p:'3.72',v:'8.50',t:'297.15',a:'4.170',b:'0.03707'},units:{v:'L',n:'mol',t:'K',p:'atm'},molar:''},
  {id:'a',label:'a מ־Z = 0.950',mode:'a',vals:{n:'0.500',v:'1',t:'300',b:'0.0400',z:'0.950'},units:{v:'L',n:'mol',t:'K'},molar:''}
 ];
-const SYMS={n:'n',v:'V',t:'T',a:'a',b:'b',z:'Z'};
-const BAD_NAMES={n:'כמות חומר',v:'נפח',t:'טמפרטורה',a:'a',b:'b',z:'מקדם דחיסות',molar:'מסה מולרית'};
+const SYMS={n:'n',v:'V',t:'T',a:'a',b:'b',z:'Z',p:'P'};
+const BAD_NAMES={p:'לחץ',n:'כמות חומר',v:'נפח',t:'טמפרטורה',a:'a',b:'b',z:'מקדם דחיסות',molar:'מסה מולרית'};
 export {BAD_NAMES};
-const needed=mode=>mode==='a'?['n','v','t','b','z']:['n','v','t','a','b'];
+const needed=mode=>mode==='a'?['n','v','t','b','z']:mode==='n'?['p','v','t','a','b']:['n','v','t','a','b'];
+
+// P(n) from the van der Waals equation, V total volume.
+const pOf=(n,V,T,a,b)=>n*R*T/(V-n*b)-a*n*n/(V*V);
+// All n in (0, V/b) with P(n) = Pm, found by scanning for sign changes and halving the interval.
+export function solveN(Pm,V,T,a,b){
+ const top=V/b,roots=[];
+ // P(0) = 0 < Pm, so the first sign change is always found: start near 0 with log-spaced points, then a linear scan.
+ const xs=[];
+ for(let i=0;i<=600;i++)xs.push(top*Math.pow(10,-12+9*i/600));
+ for(let i=1;i<4000;i++)xs.push(top*(0.001+0.999*i/4000));
+ let x0=xs[0],g0=pOf(x0,V,T,a,b)-Pm;
+ for(let i=1;i<xs.length;i++){
+  const x1=xs[i],g1=pOf(x1,V,T,a,b)-Pm;
+  if(g0*g1<0){let lo=x0,hi=x1,glo=g0;for(let k=0;k<300;k++){const mid=(lo+hi)/2,gm=pOf(mid,V,T,a,b)-Pm;if(gm*glo<=0)hi=mid;else{lo=mid;glo=gm}}roots.push((lo+hi)/2)}
+  x0=x1;g0=g1;
+ }
+ return roots.filter(r=>Math.abs(pOf(r,V,T,a,b)-Pm)<=1e-6*Pm);
+}
+function nResult(input){
+ const {vals={},units=DEFAULT_REAL_UNITS}=input,mode='n';
+ const keys=needed(mode);
+ const typed=keys.filter(k=>String(vals[k]??'').trim()!=='');
+ if(!typed.length)return {status:'empty',mode};
+ const missing=keys.filter(k=>!typed.includes(k));
+ if(missing.length)return {status:'need',mode,missing};
+ const bad=[],num={};
+ for(const k of keys){
+  const v=parseNum(vals[k]);
+  if(!Number.isFinite(v)||looksThousands(vals[k])){bad.push({k,why:looksThousands(vals[k])?'thousands':'num'});continue}
+  if(k==='t'){if(toBase('t',v,units.t)<=0)bad.push({k,why:'zero'})}
+  else if(v<=0)bad.push({k,why:'pos'});
+  num[k]=v;
+ }
+ if(bad.length)return {status:'invalid',mode,bad};
+ const pu=units.p||'atm';
+ const P=toBase('p',num.p,pu),V=toBase('v',num.v,units.v),T=toBase('t',num.t,units.t),a=num.a,b=num.b;
+ const roots=solveN(P,V,T,a,b);
+ if(!roots.length)return {status:'invalid',mode,bad:[{k:'p',why:'noroot'}]};
+ const n=roots[0],top=V/b,n0=P*V/(R*T),free=V-n*b;
+ const conv=[['p',P],['v',V],['t',T]].filter(([k])=>(k==='p'?pu:units[k])!==BASE[k]).map(([k,x])=>convLine(k,num[k],k==='p'?pu:units[k],x));
+ // successive substitution: the way to do it by hand
+ const it=[];let x=n0,conv_ok=false;
+ for(let i=0;i<60;i++){x=(P+a*x*x/(V*V))*(V-x*b)/(R*T);if(i<3)it.push(x);if(Math.abs(x-n)<1e-9*Math.max(1,n)){conv_ok=true;break}}
+ const c3=a*b/(V*V),c2=-a/V,c1=R*T+P*b,c0=-P*V;
+ const Pchk=pOf(n,V,T,a,b),Z=P*V/(n*R*T);
+ const steps=[
+  {title:'הנוסחה והנעלם',lines:['(P + an² / V²)(V − nb) = nRT','(ab / V²)n³ − (a / V)n² + (RT + Pb)n − PV = 0',`R = ${R} L·atm/(mol·K)`],why:'n מופיע בשני מקומות, ולכן המשוואה מעוקבת ב־n ואי אפשר לבודד אותו בצעד אחד. פותחים סוגריים ומעבירים הכול לצד אחד.'},
+  {title:'ממירים ליחידות של R',lines:conv.length?conv:['כל הערכים כבר ביחידות של R'],why:'לחץ באטמוספרות, נפח בליטרים וטמפרטורה בקלווין. a ו־b כבר ב־L²·atm/mol² וב־L/mol.'},
+  {title:'ניחוש התחלתי מגז אידיאלי',lines:[`n₀ = PV / (RT) = (${fmt(P)} atm × ${fmt(V)} L) / (${R} L·atm/(mol·K) × ${fmt(T)} K) = ${fmt(n0)} mol`],why:'מתחילים מכמות החומר שהייתה יוצאת אילו הגז היה אידיאלי. הגז האמיתי קרוב אליה.'},
+  {title:'מציבים במשוואה המעוקבת',lines:[`(ab / V²) = ${fmt(c3)}`,`−(a / V) = ${fmt(c2)}`,`RT + Pb = ${fmt(c1)}`,`−PV = ${fmt(c0)}`,`${fmt(c3)} n³ ${c2<0?'−':'+'} ${fmt(Math.abs(c2))} n² + ${fmt(c1)} n ${c0<0?'−':'+'} ${fmt(Math.abs(c0))} = 0`],why:'כל המקדמים הם מספרים אחרי ההצבה. נשאר למצוא את n.'},
+  ...(conv_ok?[{title:'פותרים בהצבות חוזרות',lines:['n = (P + an² / V²)(V − nb) / (RT)',...it.map((v,i)=>`n${'₁₂₃'[i]} = ${fmt(v)} mol`),'ממשיכים עד שהערך מפסיק להשתנות'],why:'מציבים את הניחוש באגף ימין ומקבלים ניחוש טוב יותר. אחרי כמה סיבובים הערך מתייצב. בחינה לא תבקש יותר משלושה סיבובים.'}]:[]),
+  {title:'התוצאה',lines:[`n = ${fmt(n,4)} mol`,`V − nb = ${fmt(V)} L − ${fmt(n)} mol × ${fmt(b)} L/mol = ${fmt(free)} L`,...(roots.length>1?[`פתרונות נוספים של המשוואה: ${roots.slice(1).map(r=>fmt(r,4)).join(', ')} mol`]:[])],why:'הכלי פותר את המשוואה המעוקבת במדויק, ולכן התוצאה לא תלויה במספר הסיבובים.'+(roots.length>1?' בטמפרטורה הזאת למשוואה יש כמה פתרונות מתמטיים. הפתרון הקטן הוא מצב של גז. הגדולים הם צפיפות של נוזל או מצב לא יציב, ולכן לא משתמשים בהם.':'')},
+  {title:'בדיקה',lines:[`P = nRT / (V − nb) − an² / V² = ${fmt(Pchk,6)} atm`,`הלחץ שנתנו: ${fmt(P)} atm`,`Z = PV / (nRT) = ${fmt(Z,4)}`],why:'מציבים את n בחזרה בנוסחת הלחץ. אם יוצא הלחץ שנתנו, n נכון.'}
+ ];
+ return {status:'ok',mode,answer:n,unit:'mol',roots,Z,n0,iterations:conv_ok,answerText:`n = ${fmt(n,4)} mol`,warn:roots.length>1?'multi':'',steps};
+}
 
 export function realGasResult(input){
  const {mode,vals={},units=DEFAULT_REAL_UNITS,molar:molarTxt=''}=input;
  if(!MODES.some(m=>m.id===mode))return {status:'empty'};
+ if(mode==='n')return nResult(input);
  const keys=needed(mode);
  const typed=keys.filter(k=>String(vals[k]??'').trim()!=='');
  if(!typed.length)return {status:'empty',mode};

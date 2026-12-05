@@ -204,6 +204,16 @@ try{
   assert.equal(await js(`document.querySelector('.tool-formula-title').textContent`),'a = 3.467 L²·atm/mol²','a from Z at '+width);
   await fill('rg-z','1.2');await wait(250);
   assert.ok((await js(`document.querySelector('.gas-err').textContent`)).includes('Z גבוה מדי')&&(await js(`document.querySelector('.gas-err').textContent`)).includes('1.0'),'high Z is explained with the bound at '+width);
+  await js(`[...document.querySelectorAll('.tool-chip')].find(b=>b.textContent.includes('n מלחץ'))?.click()`);await wait(250);
+  await js(`[...document.querySelectorAll('.tool-bar .tool-btn')].find(b=>b.textContent.includes('איפוס')).click()`);await wait(200);
+  await js(`[...document.querySelectorAll('.tool-chip')].find(b=>b.textContent.includes('n מלחץ')).click()`);await wait(250);
+  await js(`[...document.querySelectorAll('.tool-chip')].find(b=>b.textContent.includes('n של NH')).click()`);await wait(300);
+  assert.equal(await js(`document.querySelector('.tool-formula-title').textContent`),'n = 1.324 mol','n from measured pressure at '+width);
+  const nl=await js(`[...document.querySelectorAll('.tool-step .line')].map(e=>e.textContent.replace(/\u00A0/g,' '))`);
+  assert.ok(nl.some(t=>t.startsWith('n₀ = PV / (RT)')),'ideal starting guess at '+width);
+  assert.ok((await js(`document.querySelector('.tool-result').textContent`)).includes('פתרונות נוספים'),'extra roots are named at '+width);
+  await fill('rg-p','-3');await wait(250);
+  assert.ok((await js(`document.querySelector('.gas-err').textContent`)).includes('0'),'negative pressure is explained at '+width);
   const g=await js(`(()=>({small:[...document.querySelectorAll('.tools-page *')].filter(e=>e.children.length===0&&e.textContent.trim()&&parseFloat(getComputedStyle(e).fontSize)<18&&!e.closest('svg')).map(e=>e.textContent.slice(0,20)),tap:[...document.querySelectorAll('.tools-page button,.tools-page a,.tools-page input,.tools-page select')].filter(e=>e.getBoundingClientRect().height<44).map(e=>e.tagName),over:document.documentElement.scrollWidth>innerWidth}))()`);
   assert.deepEqual(g.small,[],'real gas text is 18px or larger');assert.deepEqual(g.tap,[],'real gas targets are 44px or taller');assert.ok(!g.over,'no overflow at '+width);
  }

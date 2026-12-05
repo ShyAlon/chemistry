@@ -57,11 +57,11 @@ function fillFrame(t,{accent,params}){
    </g>)}
   </g>)}
   <T x={440} y={72} size={14} fill={C.mut} ltr>{names[params.mol]} · {N} e−</T>
-  <T x={440} y={104} size={16} fill={C.ink} ltr>{'BO = ('+st.b+' − '+st.a+') / 2 = '+(Number.isInteger(bo)?bo:bo.toFixed(1))}</T>
+  {done?<T x={440} y={104} size={16} fill={C.ink} ltr>{'BO = ('+st.b+' − '+st.a+') / 2 = '+(Number.isInteger(bo)?bo:bo.toFixed(1))}</T>:<T x={440} y={104} size={13} fill={C.mut}>סדר הקשר מחושב בסוף המילוי</T>}
   <T x={440} y={134} size={15} fill={accent} ltr>{st.un+' unpaired e−'}</T>
   <T x={440} y={166} size={13} fill={C.mut}>{done?(st.un>0?'פאראמגנטית':'דיאמגנטית'):'המילוי בעיצומו'}</T>
-  <T x={440} y={196} size={12} fill={C.mut}>{'סדר אנרגיות של משפחת החמצן'}</T>
-  <T x={440} y={214} size={12} fill={C.mut}>{'(σ2p מתחת ל־π2p)'}</T>
+  <T x={440} y={196} size={13} fill={C.mut}>{'סדר אנרגיות של משפחת החמצן'}</T>
+  <T x={440} y={214} size={13} fill={C.mut}>{'(σ2p מתחת ל־π2p)'}</T>
  </>;
 }
 const fillStages=[0,1,2,3,4,5].map(i=>({at:i/6,label:'מילוי'}));
@@ -70,7 +70,7 @@ export const moFillSpec={
  label:o=>'הנפשה של מילוי אורביטלים מולקולריים במשפחת החמצן, אלקטרון אחרי אלקטרון לפי אאופבאו, פאולי והונד. '+['O₂ עם 12 אלקטרונים: סדר קשר 2 ושני אלקטרונים לא מזווגים ב־π*2p','F₂ עם 14 אלקטרונים: סדר קשר 1 וכל האלקטרונים מזווגים','Ne₂ עם 16 אלקטרונים: סדר קשר 0'][o.mol],
  stages:fillStages,
  stageLabel:(i,o)=>fillLabel(FILL_N[o.mol],(i+1)/6),
- params:[{id:'mol',label:'מולקולה (סדר האנרגיות של O₂, F₂, Ne₂)',min:0,max:2,step:1,value:0,options:['O₂','F₂','Ne₂']}],
+ params:[{id:'mol',label:'המולקולה (בסדר האנרגיות של משפחת החמצן)',min:0,max:2,step:1,value:0,options:['O₂','F₂','Ne₂']}],
  frame:fillFrame,
 };
 
@@ -100,16 +100,16 @@ function overlapFrame(t,{accent,params}){
   {show&&anti&&<><L x1={cx} y1={sy-34} x2={cx} y2={sy+34} stroke={accent} dash="4 3" w={2}/><L x1={cx} y1={py-66} x2={cx} y2={py+66} stroke={accent} dash="4 3" w={2}/></>}
   {show&&<L x1={cx-dx-30} y1={py} x2={cx+dx+30} y2={py} stroke={accent} dash="4 3" w={2}/>}
   {show&&<T x={515} y={sy+34} size={18} fill={C.ink} anchor="end" ltr>{anti?'σ*2p':'σ2p'}</T>}
-  {show&&<T x={290} y={112} size={13} fill={accent}>{anti?'צומת בין הגרעינים: אנטי-קושר':'צפיפות אלקטרונית בין הגרעינים: קושר'}</T>}
+  {show&&<T x={290} y={112} size={13} fill={accent}>{anti?'צומת בין הגרעינים: אנטי־קושר':'צפיפות אלקטרונית בין הגרעינים: קושר'}</T>}
   {show&&<T x={515} y={py+6} size={18} fill={C.ink} anchor="end" ltr>{anti?'π*2p':'π2p'}</T>}
-  {show&&<T x={290} y={292} size={13} fill={accent}>{anti?'צומת בין הגרעינים וצומת לאורך הציר: אנטי-קושר':'צפיפות מעל ומתחת לציר, צומת לאורכו: קושר'}</T>}
+  {show&&<T x={290} y={292} size={13} fill={accent}>{anti?'צומת בין הגרעינים וצומת לאורך הציר: אנטי־קושר':'צפיפות מעל ומתחת לציר, צומת לאורכו: קושר'}</T>}
  </>;
 }
 export const moOverlapSpec={
  id:'mo-sigma-pi-overlap',duration:8,viewBox:'0 0 560 300',
- label:o=>'חפיפה של אורביטלי p: למעלה pz חופפים ראש בראש ויוצרים σ, למטה px חופפים צידית ויוצרים π. '+(o.phase===1?'מחוץ לפאזה: סימנים הפוכים בין הגרעינים, צומת, אורביטל אנטי-קושר.':'בפאזה: אותו סימן בין הגרעינים, צפיפות אלקטרונית בין הגרעינים, אורביטל קושר.'),
+ label:o=>'חפיפה של אורביטלי p: למעלה pz חופפים ראש בראש ויוצרים σ, למטה px חופפים צידית ויוצרים π. '+(o.phase===1?'מחוץ לפאזה: סימנים הפוכים בין הגרעינים, צומת, אורביטל אנטי־קושר.':'בפאזה: אותו סימן בין הגרעינים, צפיפות אלקטרונית בין הגרעינים, אורביטל קושר.'),
  stages:[{at:0,label:'1. אורביטלים אטומיים רחוקים'},{at:0.3,label:'2. התקרבות וחפיפה'},{at:0.65,label:'3. האורביטל המולקולרי'}],
- stageLabel:(i,o)=>['1. אורביטלים אטומיים רחוקים','2. התקרבות וחפיפה',o.phase===1?'3. מחוץ לפאזה: אנטי-קושר':'3. בפאזה: קושר'][i],
+ stageLabel:(i,o)=>['1. אורביטלים אטומיים רחוקים','2. התקרבות וחפיפה',o.phase===1?'3. מחוץ לפאזה: אנטי־קושר':'3. בפאזה: קושר'][i],
  params:[{id:'phase',label:'הפאזה בין האורביטלים',min:0,max:1,step:1,value:0,options:['בפאזה','מחוץ לפאזה']}],
  frame:overlapFrame,
 };
@@ -144,15 +144,15 @@ function sFrame(t,{accent,params}){
    {arr(bondN,250,bY)}{arr(antiN,250,aY)}
   </>}
   <T x={300} y={26} size={18} fill={C.ink} ltr>{m.f}</T>
-  <T x={300} y={46} size={11} fill={C.mut}>{m.per===2?'אלקטרוני ערכיות בלבד, ליבת 1s לא מוצגת':'אלקטרוני ערכיות'}</T>
-  {t>=0.67&&<T x={300} y={218} size={15} fill={C.ink} ltr>{'BO = ('+bondN+' − '+antiN+') / 2 = '+(Number.isInteger(bo)?bo:bo.toFixed(1))}</T>}
-  {t>=1-1e-9&&<T x={300} y={240} size={12} fill={accent}>{bo>0?'יש קשר: אלקטרונים קושרים יותר מאנטי-קושרים':'אין קשר יציב בתורת MO הפשוטה: קושרים שווה לאנטי-קושרים'}</T>}
+  <T x={300} y={46} size={13} fill={C.mut}>{m.per===2?'אלקטרוני ערכיות בלבד, ליבת 1s לא מוצגת':'אלקטרוני ערכיות'}</T>
+  {t>=1-1e-9&&<T x={300} y={218} size={15} fill={C.ink} ltr>{'BO = ('+bondN+' − '+antiN+') / 2 = '+(Number.isInteger(bo)?bo:bo.toFixed(1))}</T>}
+  {t>=1-1e-9&&<T x={300} y={240} size={13} fill={accent}>{bo>0?'יש קשר: אלקטרונים קושרים יותר מאנטי־קושרים':'אין קשר יציב בתורת MO הפשוטה: קושרים שווה לאנטי־קושרים'}</T>}
  </>;
 }
 export const moSeriesSpec={
  id:'mo-s-series',duration:9,viewBox:'0 0 560 250',
- label:o=>'דיאגרמת אורביטלים מולקולריים של '+SMOLS[o.mol].f+': שני אורביטלים אטומיים נותנים אורביטל קושר ואנטי-קושר, ממלאים '+SMOLS[o.mol].e+' אלקטרוני ערכיות, סדר הקשר '+(SMOLS[o.mol].e===2?'1':'0')+'.',
- stages:[{at:0,label:'1. האורביטלים האטומיים'},{at:0.34,label:'2. נוצרים אורביטל קושר ואנטי-קושר'},{at:0.67,label:'3. מילוי האלקטרונים וסדר הקשר'}],
+ label:o=>'דיאגרמת אורביטלים מולקולריים של '+SMOLS[o.mol].f+': שני אורביטלים אטומיים נותנים אורביטל קושר ואנטי־קושר, ממלאים '+SMOLS[o.mol].e+' אלקטרוני ערכיות, סדר הקשר '+(SMOLS[o.mol].e===2?'1':'0')+'.',
+ stages:[{at:0,label:'1. האורביטלים האטומיים'},{at:0.34,label:'2. נוצרים אורביטל קושר ואנטי־קושר'},{at:0.67,label:'3. מילוי האלקטרונים וסדר הקשר'}],
  params:[{id:'mol',label:'מולקולה',min:0,max:3,step:1,value:0,options:['H₂','He₂','Li₂','Be₂']}],
  frame:sFrame,
 };

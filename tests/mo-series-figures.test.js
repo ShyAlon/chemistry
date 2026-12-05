@@ -28,11 +28,12 @@ test('O2 family finished frames match the lesson',()=>{
  assert.match(text(m.moFillSpec,1,{mol:0}),/BO = \(8 − 4\) \/ 2 = 2/);assert.match(text(m.moFillSpec,1,{mol:0}),/2 unpaired/);
  assert.match(text(m.moFillSpec,1,{mol:1}),/BO = \(8 − 6\) \/ 2 = 1/);assert.match(text(m.moFillSpec,1,{mol:1}),/0 unpaired/);
  assert.match(text(m.moFillSpec,1,{mol:2}),/BO = \(8 − 8\) \/ 2 = 0/);
- assert.match(text(m.moFillSpec,0.5,{mol:0}),/BO = \(4 − 2\) \/ 2 = 1/);
+ // a half-filled frame must not show a bond order as if it were final
+ for(const mol of [0,1,2])for(const t of [0.25,0.5,0.75,0.9])assert.doesNotMatch(text(m.moFillSpec,t,{mol}),/BO =/,'no running BO at t='+t);
+ for(const mol of [0,1,2,3])for(const t of [0,0.5,0.67,0.9])assert.doesNotMatch(text(m.moSeriesSpec,t,{mol}),/BO =/,'series: no BO before the finished frame');
 });
 test('Hund: the first pi* electrons stay unpaired before pairing',()=>{
  // O2 stage ends: 2,4,6,8,10,12 electrons; n=11 does not exist, so check n=8 and n=10 directly.
- assert.match(text(m.moFillSpec,8/12,{mol:0}),/BO = \(6 − 2\) \/ 2 = 2/);
  assert.match(text(m.moFillSpec,11/12,{mol:0}),/1 unpaired/);
  assert.match(m.moFillSpec.stageLabel(5,{mol:0}),/הונד|π\*2p/);
 });

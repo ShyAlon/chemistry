@@ -191,7 +191,8 @@
      "disposition": "covered",
      "label": "חזרה: LCAO — צירופים קושר ואנטי־קושר",
      "targets": [
-      "theory:P16-t02"
+      "theory:P16-t02",
+      "theory:P16-t59"
      ]
     }
    ]
@@ -206,7 +207,8 @@
      "disposition": "covered",
      "label": "חזרה: LCAO — דיאגרמת אנרגיה סכמטית",
      "targets": [
-      "theory:P16-t02"
+      "theory:P16-t02",
+      "theory:P16-t59"
      ]
     }
    ]
@@ -736,7 +738,8 @@
      "label": "דיאגרמה הטרו־גרעינית: הטיה לצד האלקטרושלילי",
      "targets": [
       "theory:P16-t08",
-      "theory:P16-t09"
+      "theory:P16-t09",
+      "theory:P16-t60"
      ]
     }
    ]

@@ -19,6 +19,11 @@ export const isEquationRun=run=>{
  if(EQ.test(core))return true;
  return EXPR.test(core)&&/[A-Za-z]/.test(core);
 };
+// Split at a separator only outside brackets, so "(E° ≈ 1.10 V, n = 2)" is never cut into two boxes with unbalanced brackets.
+const splitTop=(r,sepRe)=>{const out=[],seps=[];let depth=0,start=0;const g=new RegExp(sepRe.source,'g');let m;
+ const dAt=new Array(r.length+1).fill(0);for(let i=0;i<r.length;i++){dAt[i+1]=dAt[i]+('([{'.includes(r[i])?1:')]}'.includes(r[i])?-1:0)}
+ while((m=g.exec(r))){if(dAt[m.index]===0){out.push(r.slice(start,m.index));seps.push(m[0].trim());start=m.index+m[0].length}}
+ out.push(r.slice(start));out.seps=seps;return out};
 const startsWithOperator=r=>/^[=≈⇌→⟶←+−×·÷/^-]/.test(r);
 const endsWithOperator=r=>/[=≈⇌→⟶←+−×·÷/^-]$/.test(r.replace(/[.,;:!?]+$/,''));
 // segments: [{t:'text'|'eq',s}]. A run that cannot be shown alone (starts or ends with an operator, which means a Hebrew
@@ -42,7 +47,7 @@ export function splitEquations(text,skipped){
   const cut2=lead||tail||count(r,'(')!==count(r,')')||count(r,'[')!==count(r,']');
   if(cut2){pushText(lead+r+tail+' ');return}
   // two or more given values in a row (a = 3.60, b = 0.0400, R = 0.08206) share one boxed "given" line
-  const vals=r.split(/[;,]\s+/);
+  const vals=splitTop(r,/[;,]\s+/);
   const givenList=vals.length>1&&vals.every(isValueAssignment);
   if(givenList){pushText(lead);flushText();segs.push({t:'eq',s:r});pushText(tail?tail+' ':'');return}
   if(!isEquationRun(r)||startsWithOperator(r)||endsWithOperator(r)){
@@ -52,11 +57,11 @@ export function splitEquations(text,skipped){
   pushText(lead);flushText();
   const keep=(arr,d)=>arr.map((p,i)=>i<arr.length-1?p+d[i]:p);
   // "a = 1, b = 2" and "a = 1; b = 2": one line each, only when every piece is an equation (so "x = 1, 2, 3" stays whole)
-  const sep=r.match(/[;,](?=\s)/g)||[];
-  const cut=r.split(/[;,]\s+/);
+  const cut=splitTop(r,/[;,]\s+/);
+  const sep=cut.seps;
   let lines=[r];
   if(cut.length>1&&cut.every(p=>EQ.test(p)&&isEquationRun(p)))lines=keep(cut,sep);
-  else{const semi=r.split(/;\s+/);if(semi.filter(isEquationRun).length>1)lines=semi.map((p,i)=>i<semi.length-1?p+';':p)}
+  else{const semi=splitTop(r,/;\s+/);if(semi.filter(isEquationRun).length>1)lines=semi.map((p,i)=>i<semi.length-1?p+';':p)}
   lines.forEach(p=>segs.push({t:'eq',s:p}));
   pushText(tail?tail+' ':'');
   });
@@ -64,7 +69,8 @@ export function splitEquations(text,skipped){
  for(const p of parts){
   if(/^\s+$/.test(p)){if(run)run+=p;else pushText(p);continue}
   if(!p)continue;
-  if(HE.test(p)){flushRun();pushText(p)}else run+=p;
+  // A bare em or en dash is sentence punctuation (a minus is U+2212), so it ends the run and stays with the Hebrew text.
+  if(HE.test(p)||/^[—–]+$/.test(p)){flushRun();pushText(p)}else run+=p;
  }
  flushRun();flushText();
  return segs;

@@ -62,3 +62,23 @@ test('corpus: lossless, no Hebrew inside an equation, no empty pieces',()=>{
  assert.ok(paras>3000&&withEq>1000,`paras ${paras} withEq ${withEq} eqs ${eqs}`);
  console.log('split corpus',paras,'paragraphs',withEq,'with equations',eqs,'equation lines');
 });
+
+test('no boxed equation in any lesson carries sentence punctuation or an unbalanced bracket from the Hebrew around it',async()=>{
+ const {default:fsMod}=await import('node:fs');
+ const root=new URL('../src/content/',import.meta.url);
+ const bad=[];
+ const walk=(v,loc)=>{
+  if(typeof v==='string'){if(/[\u0590-\u05ff]/.test(v)&&v.length>20)for(const s of splitEquations(v)){if(s.t!=='eq')continue;
+   const t=s.s.replace(/[\u2066-\u2069\u200e\u200f]/g,'');const n=(c)=>t.split(c).length-1;
+   if(/(^|\s)[—–]($|\s)/.test(t)||/^[\s—–•]|[\s—–•]$/.test(t)||n('(')!==n(')')||n('[')!==n(']'))bad.push(loc+' | '+t)}return}
+  if(Array.isArray(v))v.forEach(x=>walk(x,loc));else if(v&&typeof v==='object')Object.values(v).forEach(x=>walk(x,loc));
+ };
+ for(const f of fsMod.readdirSync(root,{recursive:true}).filter(f=>f.endsWith('.json')))walk(JSON.parse(fsMod.readFileSync(new URL(f,root),'utf8')),f);
+ assert.deepEqual(bad,[]);
+ // The dash after an equation stays with the Hebrew text and is not boxed.
+ const segs=splitEquations('סדר הקשר BO = (6 − 2) ÷ 2 = 2 — קשר כפול, בלי σ2p.');
+ assert.deepEqual(segs.filter(s=>s.t==='eq').map(s=>s.s),['BO = (6 − 2) ÷ 2 = 2']);
+ assert.ok(segs.some(s=>s.t==='text'&&s.s.startsWith('— קשר כפול')));
+ // Commas inside brackets do not cut a box.
+ assert.deepEqual(splitEquations('בתא Zn–Cu (E° ≈ 1.10 V, n = 2): ΔG° ≈ −212 kJ ולכן').filter(s=>s.t==='eq').every(s=>(s.s.match(/\(/g)||[]).length===(s.s.match(/\)/g)||[]).length),true);
+});

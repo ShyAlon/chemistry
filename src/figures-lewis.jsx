@@ -1,6 +1,7 @@
 import {bidiElement} from './bidi-react.js';
 import React from 'react';
 import {C,T,L} from './figures-core.jsx';
+import {bondFigures} from './figures-bond.jsx';
 // Inorganic Lewis figure kept in its own file. Ozone resonance, drawn from the standard Lewis structure of O3 (original artwork).
 const Dots=({x,y,dx=0,dy=-1,fill})=>{const px=-dy,py=dx;return <g fill={fill}><circle cx={x+dx*22+px*5} cy={y+dy*22+py*5} r={2.6}/><circle cx={x+dx*22-px*5} cy={y+dy*22-py*5} r={2.6}/></g>};
 function Ozone({x,y,flip,accent}){
@@ -29,4 +30,4 @@ export function LewisResonance({accent}){
   <T x={260} y={165} size={18} fill={C.ink} ltr>{'bond order O–O = 1.5'}</T>
  </svg>;
 }
-export const lewisFigures={'lewis-resonance':LewisResonance};
+export const lewisFigures={'lewis-resonance':LewisResonance,...bondFigures};

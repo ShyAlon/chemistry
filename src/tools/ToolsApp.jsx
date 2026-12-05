@@ -7,6 +7,7 @@ import {TOOLS,filterTools,parseToolsRoute,vseprResult,isValid,EXAMPLES,X_RANGE,E
 import {LewisSvg} from '../lewis-svg.js';
 import {lewisResult,EXAMPLES as LEWIS_EXAMPLES} from './lewis-logic.js';
 import {gasResult,VARS,SYM,NAMES,UNITS,DEFAULT_UNITS,EXAMPLES as GAS_EXAMPLES} from './gas-logic.js';
+import {realGasResult,MODES,KNOWN_GASES,REAL_EXAMPLES,REAL_UNITS,DEFAULT_REAL_UNITS,BAD_NAMES} from './real-gas-logic.js';
 import './tools.css';
 import './gas.css';
 
@@ -175,12 +176,69 @@ function GasTool(){
    <div className="tool-steps">{r.steps.map((s,i)=><details className="tool-step" key={i+s.title} open><summary><span className="n" dir="ltr">{i+1}</span>{s.title}</summary>
     {s.lines.map((l,j)=><p className="line" key={j}><GasLine text={l}/></p>)}<p className="why"><LtrRuns text={s.why}/></p></details>)}</div>
   </section>}
-  <nav className="tool-links" aria-label="קישורים"><a href="#/tools">כל הכלים</a></nav>
+  <nav className="tool-links" aria-label="קישורים"><a href="#/tools/gas-real">גז אמיתי (ואן דר ואלס)</a><a href="#/tools">כל הכלים</a></nav>
+ </main>;
+}
+
+const fmtRange=x=>String(Number(x.toPrecision(6)));
+const REAL_FIELDS={pz:['n','v','t','a','b'],a:['n','v','t','b','z']};
+const REAL_LABEL={n:['כמות חומר','n'],v:['נפח כולל','V'],t:['טמפרטורה','T'],a:['קבוע המשיכה','a'],b:['נפח מולקולרי','b'],z:['מקדם דחיסות','Z']};
+const REAL_FIXED={a:'L²·atm/mol²',b:'L/mol'};
+function RealGasTool(){
+ const [mode,setMode]=useState('pz');
+ const [vals,setVals]=useState({n:'',v:'',t:'',a:'',b:'',z:''});
+ const [units,setUnits]=useState(DEFAULT_REAL_UNITS);
+ const [molar,setMolar]=useState('');
+ useEffect(()=>{markSeen('gas-real')},[]);
+ const r=realGasResult({mode,vals,units,molar});
+ const back=()=>{if(history.length>1)history.back();else location.hash='tools'};
+ const empty={n:'',v:'',t:'',a:'',b:'',z:''};
+ const reset=()=>{setVals(empty);setUnits(DEFAULT_REAL_UNITS);setMolar('');setMode('pz')};
+ const load=e=>{setMode(e.mode);setVals({...empty,...e.vals});setUnits(e.units);setMolar(e.molar)};
+ const fillGas=g=>setVals({...vals,a:g.a,b:g.b});
+ const bad=k=>r.status==='invalid'?r.bad.find(b=>b.k===k):null;
+ const msg=b=>b.why==='nb'?'הנפח חייב להיות גדול מ־nb, כלומר מ־n × b':b.why==='range'?'Z גבוה מדי: הוא חייב להיות קטן מ־V / (V − nb) = '+fmtRange(b.bound):GAS_BAD[b.why];
+ const fieldRow=k=>{
+  const [name,sym]=REAL_LABEL[k];const un=REAL_UNITS[k];
+  return <div className="gas-row" key={k}>
+   <label className="lbl" htmlFor={'rg-'+k}>{name} (<bdi dir="ltr">{sym}</bdi>)</label>
+   <input id={'rg-'+k} className="tools-filter gas-in" dir="ltr" type="text" inputMode="decimal" value={vals[k]} onChange={e=>setVals({...vals,[k]:e.target.value})} autoComplete="off" aria-invalid={!!bad(k)} aria-describedby={bad(k)?'rg-err-'+k:undefined}/>
+   {un?<select className="gas-unit" dir="ltr" value={units[k]} onChange={e=>setUnits({...units,[k]:e.target.value})} aria-label={'יחידה של '+name}>{un.map(u=><option key={u.u} value={u.u}>{u.u}</option>)}</select>
+    :<span className="gas-unit-fixed" dir="ltr">{REAL_FIXED[k]||''}</span>}
+   {bad(k)&&<p className="gas-err" id={'rg-err-'+k}>{msg(bad(k))}</p>}
+  </div>;
+ };
+ return <main className="topic-page ref-page tools-page">
+  <PageTitle className="ref-title">גז אמיתי (ואן דר ואלס)</PageTitle>
+  <div className="tool-bar">
+   <button className="tool-btn" onClick={back}>→ חזרה</button>
+   <button className="tool-btn" onClick={reset}>איפוס</button>
+  </div>
+  <section className="tool-inputs panel" aria-label="קלט">
+   <div className="gas-pick" role="group" aria-label="מה מחשבים"><span className="lbl">מה מחשבים?</span>
+    <div className="tool-chips">{MODES.map(m=><button key={m.id} className="tool-chip" aria-pressed={mode===m.id} onClick={()=>setMode(m.id)}><LtrRuns text={m.label}/></button>)}</div></div>
+   {REAL_FIELDS[mode].map(fieldRow)}
+   {units.n==='g'&&<div className="gas-row"><label className="lbl" htmlFor="rg-molar">מסה מולרית (<bdi dir="ltr">M</bdi>)</label>
+    <input id="rg-molar" className="tools-filter gas-in" dir="ltr" type="text" inputMode="decimal" value={molar} onChange={e=>setMolar(e.target.value)} autoComplete="off" aria-invalid={!!bad('molar')}/>
+    <span className="gas-unit-fixed" dir="ltr">g/mol</span>{bad('molar')&&<p className="gas-err">{GAS_BAD[bad('molar').why]}</p>}</div>}
+   {mode==='pz'&&<div className="gas-pick"><span className="lbl"><LtrRuns text="a ו־b של גז מהתרגילים"/></span>
+    <div className="tool-chips" role="group" aria-label="גזים">{KNOWN_GASES.map(g=><button key={g.id} className="tool-chip" onClick={()=>fillGas(g)}><bdi dir="ltr">{g.label}</bdi></button>)}</div></div>}
+   <div className="tool-chips" role="group" aria-label="דוגמאות">{REAL_EXAMPLES.map(e=><button key={e.id} className="tool-chip" onClick={()=>load(e)}><LtrRuns text={e.label}/></button>)}</div>
+   <p className="tool-hint"><LtrRuns text="V הוא הנפח הכולל של הכלי, לא נפח מולרי. כותבים מספר בלבד. נקודה או פסיק הם עשרוניים, ואין מפריד אלפים: כותבים 1000 ולא 1,000."/></p>
+  </section>
+  {r.status==='need'&&<p className="tools-empty" aria-live="polite">חסר עוד: {r.missing.map(k=>REAL_LABEL[k][0]).join(', ')}.</p>}
+  {r.status==='ok'&&<section className="tool-result panel" aria-live="polite" aria-label="תוצאה">
+   <h2 className="tool-formula-title">{r.answerText.split(', ').map((x,i,all)=><React.Fragment key={i}>{i>0&&' '}<bdi dir="ltr" className="nw">{x+(i<all.length-1?',':'')}</bdi></React.Fragment>)}</h2>
+   {r.warn==='negative'&&<p className="gas-err">הלחץ יצא שלילי. המודל לא מתאר את המצב הזה (למשל טמפרטורה נמוכה מדי), ולכן אין לו משמעות פיזיקלית.</p>}
+   <div className="tool-steps">{r.steps.map((s,i)=><details className="tool-step" key={i+s.title} open><summary><span className="n" dir="ltr">{i+1}</span>{s.title}</summary>
+    {s.lines.map((l,j)=><p className="line" key={j}><GasLine text={l}/></p>)}<p className="why"><LtrRuns text={s.why}/></p></details>)}</div>
+  </section>}
+  <nav className="tool-links" aria-label="קישורים"><a href="#/tools/gas">גז אידיאלי</a><a href="#/tools">כל הכלים</a></nav>
  </main>;
 }
 
 export function ToolsApp({route}){
  const r=parseToolsRoute(route)||{tool:''};
- return r.tool==='vsepr'?<VseprTool initial={r}/>:r.tool==='lewis'?<LewisTool initial={r}/>:r.tool==='gas'?<GasTool/>:<Landing/>;
+ return r.tool==='vsepr'?<VseprTool initial={r}/>:r.tool==='lewis'?<LewisTool initial={r}/>:r.tool==='gas'?<GasTool/>:r.tool==='gas-real'?<RealGasTool/>:<Landing/>;
 }
 export const isToolsRoute=route=>!!parseToolsRoute(route);

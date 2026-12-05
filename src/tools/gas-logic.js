@@ -36,11 +36,11 @@ export function parseNum(s){
 // A comma followed by exactly three digits after a non-zero integer part (a leading zero cannot be thousands), a dot-thousands-comma-decimal number, or a space between digit groups, looks like a thousands separator. It is rejected, not guessed.
 export const looksThousands=s=>{const t=String(s??'').trim();return /(?:^|[^\d.,])[1-9]\d*,\d{3}(?!\d)/.test(t)||/\d,\d{3},\d{3}/.test(t)||/\d\.\d{3},\d/.test(t)||/^[+-]?\d{1,3}( \d{3})+([.,]\d+)?$/.test(t)};
 const badWhy=s=>looksThousands(s)?'thousands':'num';
-const unitOf=(k,u)=>UNITS[k].find(x=>x.u===u)||UNITS[k][0];
-const toBase=(k,val,un,molar)=>{const d=unitOf(k,un);return d.add!==undefined?val+d.add:d.molar?val/molar:d.div?val/d.div:val*(d.mul??1)};
+export const unitOf=(k,u)=>UNITS[k].find(x=>x.u===u)||UNITS[k][0];
+export const toBase=(k,val,un,molar)=>{const d=unitOf(k,un);return d.add!==undefined?val+d.add:d.molar?val/molar:d.div?val/d.div:val*(d.mul??1)};
 const fromBase=(k,b,un,molar)=>{const d=unitOf(k,un);return d.add!==undefined?b-d.add:d.molar?b*molar:d.div?b*d.div:b/(d.mul??1)};
 // "V = 250 mL ÷ 1000 = 0.25 L"
-function convLine(k,val,un,base,molar){
+export function convLine(k,val,un,base,molar){
  const d=unitOf(k,un);
  const op=d.add!==undefined?` + ${d.add}`:d.molar?` ÷ ${fmt(molar)} g/mol`:d.div?` ÷ ${d.div}`:` × ${d.mul}`;
  return `${SYM[k]} = ${fmt(val)} ${un}${op} = ${fmt(base)} ${BASE[k]}`;

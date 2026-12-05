@@ -124,7 +124,7 @@ try{
   await js(`[...document.querySelectorAll('.tool-bar .tool-btn')].find(b=>b.textContent.includes('חזרה')).click()`);await wait(500);
   assert.ok((await js('location.hash')).includes('references/geometry'),'back returns to the geometry table');
   await call('Page.navigate',{url:origin+'/chemistry/index.html#/tools'});await ready('.tools-filter');await wait(300);
-  assert.equal(await js(`document.querySelectorAll('.tool-card').length`),3);
+  assert.equal(await js(`document.querySelectorAll('.tool-card').length`),4);
   await js(`(()=>{const i=document.querySelector('.tools-filter');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,'zzz');i.dispatchEvent(new Event('input',{bubbles:true}))})()`);await wait(200);
   assert.equal(await js(`document.querySelectorAll('.tool-card').length`),0,'filter hides non-matching tools');
   await js(`(()=>{const i=document.querySelector('.tools-filter');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,'צורה');i.dispatchEvent(new Event('input',{bubbles:true}))})()`);await wait(200);
@@ -181,6 +181,31 @@ try{
   await js(`[...document.querySelectorAll('.tool-chip')].find(b=>b.textContent.includes('O₂')).click()`);await wait(250);
   assert.ok(!!(await js(`!!document.getElementById('gas-molar')`)),'molar mass field appears for grams');
   assert.equal(await js(`document.querySelector('.tool-formula-title').textContent`),'V = 12.23 L','grams example');
+ }
+
+ // Real gas tool: van der Waals pressure and Z, a from Z, validation, layout checks.
+ for(const width of [320,390,1280]){
+  await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
+  await call('Page.navigate',{url:origin+'/chemistry/index.html#/tools/gas-real'});await ready('.gas-row');await wait(300);
+  const fill=(id,v)=>js(`(()=>{const i=document.getElementById(${JSON.stringify(id)});Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,${JSON.stringify(v)});i.dispatchEvent(new Event('input',{bubbles:true}))})()`);
+  await js(`[...document.querySelectorAll('.tool-bar .tool-btn')].find(b=>b.textContent.includes('איפוס')).click()`);await wait(200);
+  assert.equal(await js(`!!document.querySelector('.tool-result')`),false,'no real gas result before input');
+  await fill('rg-n','1');await fill('rg-v','1');await fill('rg-t','300');await wait(150);
+  await js(`[...document.querySelectorAll('.tool-chip')].find(b=>b.textContent==='CO₂').click()`);await wait(250);
+  assert.equal(await js(`document.querySelector('.tool-formula-title').textContent`),'P = 22.12 atm, Z = 0.8987','vdW answer at '+width);
+  const lines=await js(`[...document.querySelectorAll('.tool-step .line')].map(e=>({t:e.textContent.replace(/\u00A0/g,' '),ltr:!!e.querySelector('bdi[dir=ltr]')}))`);
+  assert.ok(lines.some(l=>l.t.startsWith('V − nb = 1 L − 1 mol × 0.04267 L/mol')&&l.ltr),'free volume line is one left-to-right run at '+width);
+  assert.ok(lines.some(l=>l.t==='P = 25.7153 atm − 3.592 atm = 22.12 atm'&&l.ltr),'pressure line at '+width);
+  await fill('rg-v','0.04');await wait(250);
+  assert.ok((await js(`document.querySelector('.gas-err').textContent`)).includes('nb'),'volume below nb is explained');
+  await fill('rg-v','1');await fill('rg-a','3,592');await wait(250);
+  assert.ok((await js(`document.querySelector('.gas-err').textContent`)).includes('מפריד אלפים'),'thousands separator rejected');
+  await js(`[...document.querySelectorAll('.tool-chip')].find(b=>b.textContent.includes('מ־Z')).click()`);await wait(300);
+  assert.equal(await js(`document.querySelector('.tool-formula-title').textContent`),'a = 3.467 L²·atm/mol²','a from Z at '+width);
+  await fill('rg-z','1.2');await wait(250);
+  assert.ok((await js(`document.querySelector('.gas-err').textContent`)).includes('Z גבוה מדי')&&(await js(`document.querySelector('.gas-err').textContent`)).includes('1.0'),'high Z is explained with the bound at '+width);
+  const g=await js(`(()=>({small:[...document.querySelectorAll('.tools-page *')].filter(e=>e.children.length===0&&e.textContent.trim()&&parseFloat(getComputedStyle(e).fontSize)<18&&!e.closest('svg')).map(e=>e.textContent.slice(0,20)),tap:[...document.querySelectorAll('.tools-page button,.tools-page a,.tools-page input,.tools-page select')].filter(e=>e.getBoundingClientRect().height<44).map(e=>e.tagName),over:document.documentElement.scrollWidth>innerWidth}))()`);
+  assert.deepEqual(g.small,[],'real gas text is 18px or larger');assert.deepEqual(g.tap,[],'real gas targets are 44px or taller');assert.ok(!g.over,'no overflow at '+width);
  }
  await call('Emulation.setDeviceMetricsOverride',{width:1280,height:700,deviceScaleFactor:1,mobile:false});
  await call('Page.navigate',{url:origin+'/chemistry/index.html#/course/84101/G1'});await ready('.header-tools');await wait(500);

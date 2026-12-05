@@ -10,3 +10,4 @@
 .gas-pick{display:grid;gap:6px}
 .gas-row.is-unknown .lbl{font-weight:700}
 @media(max-width:420px){.gas-row{grid-template-columns:minmax(0,1fr) 96px}.gas-row .lbl{grid-column:1/-1}}
+.nw{white-space:nowrap}

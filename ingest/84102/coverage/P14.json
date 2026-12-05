@@ -1,0 +1,4041 @@
+{
+ "schema": 2,
+ "course": "84102",
+ "topic": "P14",
+ "source": {
+  "sha256": "1a3ab35cedb9fca723d7679bb5d541d67a666d0ae3bfadb4b26eb65c73803a68",
+  "kind": "multi-file-deck",
+  "pageCount": 220,
+  "locatorScheme": "deck-page: pages 1-71 are lesson 10 slides 8-78, 72-139 are lesson 11 slides 1-68, 140-220 are lesson 12 slides 1-81. Per-page imageSha256 = sha256 of the 100-dpi PNG render (pdftoppm -r 100 -png) of the file local page. source.sha256 = sha256(JSON.stringify(source.files)).",
+  "files": [
+   {
+    "file": "Inorganic Chemistry lesson 10.pdf",
+    "sha256": "2f907c67d6ddf3e00927bb3797b46bf83c7a9c64f24a579c12c81bf16b950ff3",
+    "pages": "8-78",
+    "firstPage": 1
+   },
+   {
+    "file": "Inorganic Chemistry lesson 11.pdf",
+    "sha256": "e667c81e10ac1ee96b94289d3c227b98dd135d8d03afecb7f59d3cae0c69da8a",
+    "pages": "1-68",
+    "firstPage": 72
+   },
+   {
+    "file": "Inorganic Chemistry lesson 12.pdf",
+    "sha256": "be543e990529c26a39f12fa0358d4fd452d89b55a0dba4e05b3a128fbf1ee236",
+    "pages": "1-81",
+    "firstPage": 140
+   }
+  ]
+ },
+ "authoredBy": [
+  "chat-01M8PAM8C1VTAM6AY1CBMV50N1"
+ ],
+ "semanticReview": {
+  "status": "done",
+  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
+  "sourceSha256": "1a3ab35cedb9fca723d7679bb5d541d67a666d0ae3bfadb4b26eb65c73803a68",
+  "contentSha256": "b69f5b7c43bfd6a13f377d5ad023b8fad1fe709ddd299f0acaceddca5a09edce",
+  "unitMapSha256": "ebff6d4689da004d2c249b13c1e06940aeb6508bf8b886424d58bc9e036446f3",
+  "figuresSha256": "62c89759d8d9fbfa0c6e73c8aa1dacedd2b463fe44957434d38ac9ba56b409f3",
+  "adminPagesAttested": [
+   1,
+   21,
+   72,
+   140
+  ]
+ },
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "05cb610f1b5a33c2e3efdfae4e29ea1cbe8181fc3dbfa18cf09b1101c2efa7b4",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "divider",
+     "disposition": "admin",
+     "label": "פתיחת פרק הקשרים הכימיים",
+     "rationale": "שקופית מעבר בלבד."
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "79576d9cc3865f51bee85c340c2415bcdee9d5ae934ba8ec37276155a3b75477",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "הקשר היוני בין Na ל־Cl: האטומים לפני ההעברה (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t241"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "49e6427a8092c0c149d4e9cf56e287e9ec22d1d1aa74bf6b8b0dbb8eba8a6873",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "הקשר היוני בין Na ל־Cl: האטומים לפני ההעברה (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t241"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "imageSha256": "30523427c456f605ba9ee5e33e41acebd14c6ef224a72473adf047547c8fce9c",
+   "units": [
+    {
+     "id": "p04.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "יינון Na ואפיניות אלקטרון של Cl במספרים",
+     "targets": [
+      "theory:P14-t241",
+      "theory:P14-t242",
+      "theory:P14-t243",
+      "theory:P14-t244"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "imageSha256": "249194c19e0e68a7901ddfc0153af5b138e28311003a348a5f3b1422772787e1",
+   "units": [
+    {
+     "id": "p05.u1",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "ההעברה לבדה עולה אנרגיה, ובכל זאת NaCl נוצר (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t245",
+      "theory:P14-t246",
+      "theory:P14-t247",
+      "theory:P14-t248"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "imageSha256": "ecd4ad6f5bd3f48099c7a8a9374e595c2a9315686b102b4e2a134e7e00dece5a",
+   "units": [
+    {
+     "id": "p06.u1",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "ההעברה לבדה עולה אנרגיה, ובכל זאת NaCl נוצר (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t245",
+      "theory:P14-t246",
+      "theory:P14-t247",
+      "theory:P14-t248"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "imageSha256": "0b866d4b3908151b5343b32352b65bc2354bfd05a5e1b322a9090aa797344acf",
+   "units": [
+    {
+     "id": "p07.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "חישוב אנרגיית קולון לזוג יונים ברדיוס ידוע",
+     "targets": [
+      "theory:P14-t249",
+      "theory:P14-t250",
+      "theory:P14-t251",
+      "theory:P14-t252",
+      "theory:P14-t253"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "imageSha256": "bf1a283b640a4e6bf53e0264a028720bc513547b3eb8517d338fd6ddd36b53c1",
+   "units": [
+    {
+     "id": "p08.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "עקומת אנרגיה לפי מרחק בין גרעינים, בבנייה הדרגתית (שקופית 1 מתוך 3)",
+     "targets": [
+      "theory:P14-t181",
+      "theory:P14-t182",
+      "theory:P14-t183"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "imageSha256": "ecafc9d03c0dcb012c66b6067afa1504a6ed4826a42daa2ed7e93967fbb21b09",
+   "units": [
+    {
+     "id": "p09.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "עקומת אנרגיה לפי מרחק בין גרעינים, בבנייה הדרגתית (שקופית 2 מתוך 3)",
+     "targets": [
+      "theory:P14-t181",
+      "theory:P14-t182",
+      "theory:P14-t183"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "imageSha256": "fb5d55962b267ac787fc5ac7375a4151675fbf6ca62a7532e6b1eb06bcc4ecba",
+   "units": [
+    {
+     "id": "p10.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "עקומת אנרגיה לפי מרחק בין גרעינים, בבנייה הדרגתית (שקופית 3 מתוך 3)",
+     "targets": [
+      "theory:P14-t181",
+      "theory:P14-t182",
+      "theory:P14-t183"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 11,
+   "imageSha256": "f45bc22a6e6b939d4b0fdb727bc1bf26e0dbdf9e69003b02255513c1870cec6a",
+   "units": [
+    {
+     "id": "p11.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "השוואת חוזק קשרים: עקומות בור עמוק מול רדוד",
+     "targets": [
+      "theory:P14-t12",
+      "theory:P14-t254",
+      "theory:P14-t255"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 12,
+   "imageSha256": "58a25b5e44a03caf99e8018a29c6a2a0954a84e0b71570daaaf54226b618845b",
+   "units": [
+    {
+     "id": "p12.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "קשר יוני וקשר קוולנטי: העברה מול שיתוף (שקופית 1 מתוך 3)",
+     "targets": [
+      "theory:P14-t05",
+      "theory:P14-t10",
+      "theory:P14-t11"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "imageSha256": "d58040aa99e7c01f05b1739c2388cc04f0dd51944c5e46b688bd681e85d981c4",
+   "units": [
+    {
+     "id": "p13.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "קשר יוני וקשר קוולנטי: העברה מול שיתוף (שקופית 2 מתוך 3)",
+     "targets": [
+      "theory:P14-t05",
+      "theory:P14-t10",
+      "theory:P14-t11"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 14,
+   "imageSha256": "f9bc05aeb58c084811c6535bbccc54a1805b6a4eb58b5e47817aafb110cb56fa",
+   "units": [
+    {
+     "id": "p14.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "קשר יוני וקשר קוולנטי: העברה מול שיתוף (שקופית 3 מתוך 3)",
+     "targets": [
+      "theory:P14-t05",
+      "theory:P14-t10",
+      "theory:P14-t11"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 15,
+   "imageSha256": "ff82f634d38fa3417328786ef06e4d2898e95867224f792ba059571504a0086f",
+   "units": [
+    {
+     "id": "p15.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אופי הקשר לפי הפרש אלקטרושליליות וגבולות הקורס (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t06",
+      "theory:P14-t07",
+      "theory:P14-t08",
+      "theory:P14-t09"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 16,
+   "imageSha256": "6e7d37ce60488081a96753aee04f1db6b35878da5ccef50a9f03775ff88e7287",
+   "units": [
+    {
+     "id": "p16.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אופי הקשר לפי הפרש אלקטרושליליות וגבולות הקורס (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t06",
+      "theory:P14-t07",
+      "theory:P14-t08",
+      "theory:P14-t09"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 17,
+   "imageSha256": "9b8bbca145f05cec78ba9c7d0cd4320f1cc3784ea6e718642df1ac457b64a0ee",
+   "units": [
+    {
+     "id": "p17.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "אחוז אופי יוני מול ΔEN, עם HCl ו־H−O",
+     "targets": [
+      "theory:P14-t184",
+      "theory:P14-t185"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 18,
+   "imageSha256": "e5a6a53815c169c280ba13f66d8d2bfbb87b5dc461b3f350165189012c498ca4",
+   "units": [
+    {
+     "id": "p18.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "רצף אופי הקשר: קוולנטי לא קוטבי, קוטבי ויוני לפי ΔEN",
+     "targets": [
+      "theory:P14-t06",
+      "theory:P14-t07",
+      "theory:P14-t08",
+      "theory:P14-t215",
+      "theory:P14-t216"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 19,
+   "imageSha256": "9430c27180417b2cef16fd7ebabd6bd6cd3e59d28412e2bfff9c656d3c422458",
+   "units": [
+    {
+     "id": "p19.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "שאלה: איזו מולקולה בעלת יותר קשרים קוטביים, ויטמין A או B9 (שקופית 1 מתוך 2)",
+     "targets": [
+      "quiz:21"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 20,
+   "imageSha256": "53a7ebbbff109390d7ceb7ffe3609dfafe19c614fe9665b014da04b9abddd36a",
+   "units": [
+    {
+     "id": "p20.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "שאלה: איזו מולקולה בעלת יותר קשרים קוטביים, ויטמין A או B9 (שקופית 2 מתוך 2)",
+     "targets": [
+      "quiz:21"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 21,
+   "imageSha256": "191cd93517f09820dc6926b89181d39a889b0db828d6d1b82b680d038cd3d50e",
+   "units": [
+    {
+     "id": "p21.u1",
+     "kind": "marker",
+     "disposition": "admin",
+     "label": "תמונת סיכום של אניון וקטיון",
+     "rationale": "תמונה מעבר בלבד; התוכן כבר הופיע בשקופיות הקודמות."
+    }
+   ]
+  },
+  {
+   "page": 22,
+   "imageSha256": "c73337aa6e0be5eea7dd93e6ac57ee8b818a8013cdf8b78c4027e2bb47b88da4",
+   "units": [
+    {
+     "id": "p22.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "תורת לואיס: פתיח והמחבר",
+     "targets": [
+      "theory:P14-t210"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 23,
+   "imageSha256": "249ecb08f8f4c7564234e222b795d1463a3b27707055d43760d2213cc2cd7cf3",
+   "units": [
+    {
+     "id": "p23.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "הנחת היסוד: יציבות תצורת גז אציל (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t211"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 24,
+   "imageSha256": "a2aa15280b69edad6e18dd5acbab98e7674b7f65d075caeb8298fe4bdd91543a",
+   "units": [
+    {
+     "id": "p24.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "הנחת היסוד: יציבות תצורת גז אציל (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t211"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 25,
+   "imageSha256": "2c1ddf8a02f519d1eadcf0d4e011e15cb41318c8effa10dcceb7d7264f989f0b",
+   "units": [
+    {
+     "id": "p25.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "הגדרות: אלקטרוני ערכיות וסמל לואיס (שקופית 1 מתוך 3)",
+     "targets": [
+      "theory:P14-t210"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 26,
+   "imageSha256": "5233da323d0a99195653021e0b5c46f37307992ca148ab24fee4c5d33323d446",
+   "units": [
+    {
+     "id": "p26.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "הגדרות: אלקטרוני ערכיות וסמל לואיס (שקופית 2 מתוך 3)",
+     "targets": [
+      "theory:P14-t210"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 27,
+   "imageSha256": "58fe0d91fb05328d8daaafaf60b2995c2d9ace250c6116f0c15c384b98ae6c12",
+   "units": [
+    {
+     "id": "p27.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "הגדרות: אלקטרוני ערכיות וסמל לואיס (שקופית 3 מתוך 3)",
+     "targets": [
+      "theory:P14-t210"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 28,
+   "imageSha256": "b2c59c543bbcb3b335b0293c711f2668ff4fa2a3571c6755934ae440e30677ef",
+   "units": [
+    {
+     "id": "p28.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "סמלי לואיס מתצורה אלקטרונית (N ו־B) (שקופית 1 מתוך 3)",
+     "targets": [
+      "theory:P14-t210",
+      "theory:P14-t212"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 29,
+   "imageSha256": "5b7a592a73e8a71719cd7994b0a460f0c052778fdde5cf927d854cd7ed3e1b9e",
+   "units": [
+    {
+     "id": "p29.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "סמלי לואיס מתצורה אלקטרונית (N ו־B) (שקופית 2 מתוך 3)",
+     "targets": [
+      "theory:P14-t210",
+      "theory:P14-t212"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 30,
+   "imageSha256": "03755ba78f2ebeef04cfebe8d4df3e3c0bce67ad001d808dd809e7b436e46d8b",
+   "units": [
+    {
+     "id": "p30.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "סמלי לואיס מתצורה אלקטרונית (N ו־B) (שקופית 3 מתוך 3)",
+     "targets": [
+      "theory:P14-t210",
+      "theory:P14-t212"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 31,
+   "imageSha256": "19b2ee6804dc6c2bb99953eedc884fbe0c3193ac67b6ccfa368afd9f4e9808de",
+   "units": [
+    {
+     "id": "p31.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "סמלי לואיס בטבלה המחזורית: אותה קבוצה, אותו סמל (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t212",
+      "theory:P14-t213"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 32,
+   "imageSha256": "0ba9d26b202b3d42816c48d35460f00dfa9689c785cf4a9d9793b62fa786317b",
+   "units": [
+    {
+     "id": "p32.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "סמלי לואיס בטבלה המחזורית: אותה קבוצה, אותו סמל (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t212",
+      "theory:P14-t213"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 33,
+   "imageSha256": "5d2cb98f1835df5d68171b640b4d54d5ec5e728bb9aef8f9b2e89adba158eb75",
+   "units": [
+    {
+     "id": "p33.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מבנה לואיס כצירוף של סמלי לואיס",
+     "targets": [
+      "theory:P14-t02",
+      "theory:P14-t214"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 34,
+   "imageSha256": "4d47e71165db41e6ee5d2f4ef78450440ac58cf692c10a0c5c3892ed1991943e",
+   "units": [
+    {
+     "id": "p34.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אוקטט, דואט, זוג קושר וזוג לא קושר (שקופית 1 מתוך 4)",
+     "targets": [
+      "theory:P14-t214",
+      "theory:P14-t16"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 35,
+   "imageSha256": "8527013d69945114294158b04ccc5acc611fba8cd94af5e9e3c33ac443f8b7b3",
+   "units": [
+    {
+     "id": "p35.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אוקטט, דואט, זוג קושר וזוג לא קושר (שקופית 2 מתוך 4)",
+     "targets": [
+      "theory:P14-t214",
+      "theory:P14-t16"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 36,
+   "imageSha256": "4d3839a4c6d014cc8fa3bfdf45005e3f671b68cace9cea6f7f8289d1328b3726",
+   "units": [
+    {
+     "id": "p36.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אוקטט, דואט, זוג קושר וזוג לא קושר (שקופית 3 מתוך 4)",
+     "targets": [
+      "theory:P14-t214",
+      "theory:P14-t16"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 37,
+   "imageSha256": "618ca558dcf602513b95fa02c2e4b01ff2cac554ffb3a5e08790364d8016ecca",
+   "units": [
+    {
+     "id": "p37.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אוקטט, דואט, זוג קושר וזוג לא קושר (שקופית 4 מתוך 4)",
+     "targets": [
+      "theory:P14-t214",
+      "theory:P14-t16"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 38,
+   "imageSha256": "31bf7db5627dbccbeb40106aa9c7d6924c409409901e1349d2bb89987cd3882c",
+   "units": [
+    {
+     "id": "p38.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "סיווג סוגי קשר לפי העברה או שיתוף",
+     "targets": [
+      "theory:P14-t05",
+      "theory:P14-t10"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 39,
+   "imageSha256": "ed484b563575a7fc0f9b364991aa0f4342576500ee7f5706d0cb8281439a93c2",
+   "units": [
+    {
+     "id": "p39.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "קשר יוני עם סמלי לואיס ויחס יונים: NaCl, MgCl₂, BaO, Al₂O₃ (שקופית 1 מתוך 3)",
+     "targets": [
+      "theory:P14-t218",
+      "theory:P14-t219",
+      "theory:P14-t220",
+      "theory:P14-t221",
+      "theory:P14-t222",
+      "theory:P14-t223",
+      "theory:P14-t224",
+      "theory:P14-t225"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 40,
+   "imageSha256": "4820b5f2323f77bc870ecaa497f7ee3efa526162999a4ce46f984cb7ce6018bf",
+   "units": [
+    {
+     "id": "p40.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "קשר יוני עם סמלי לואיס ויחס יונים: NaCl, MgCl₂, BaO, Al₂O₃ (שקופית 2 מתוך 3)",
+     "targets": [
+      "theory:P14-t218",
+      "theory:P14-t219",
+      "theory:P14-t220",
+      "theory:P14-t221",
+      "theory:P14-t222",
+      "theory:P14-t223",
+      "theory:P14-t224",
+      "theory:P14-t225"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 41,
+   "imageSha256": "fb7bbf28e4906ccf2815da63602182aafbbcefd972c39b408c3ba871a6025782",
+   "units": [
+    {
+     "id": "p41.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "קשר יוני עם סמלי לואיס ויחס יונים: NaCl, MgCl₂, BaO, Al₂O₃ (שקופית 3 מתוך 3)",
+     "targets": [
+      "theory:P14-t218",
+      "theory:P14-t219",
+      "theory:P14-t220",
+      "theory:P14-t221",
+      "theory:P14-t222",
+      "theory:P14-t223",
+      "theory:P14-t224",
+      "theory:P14-t225"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 42,
+   "imageSha256": "d08b7bd93034fed2d3c9820ea5cd042facd9f30f05f10b6077f278743768aafc",
+   "units": [
+    {
+     "id": "p42.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "תחמוצות ממחזור 3: מבנה, תגובה עם מים וחומציות",
+     "targets": [
+      "theory:P14-t227",
+      "theory:P14-t228",
+      "theory:P14-t229",
+      "theory:P14-t230",
+      "theory:P14-t231",
+      "theory:P14-t232",
+      "theory:P14-t270",
+      "theory:P14-t271",
+      "theory:P14-t233",
+      "theory:P14-t234",
+      "theory:P14-t235",
+      "theory:P14-t236",
+      "theory:P14-t237",
+      "theory:P14-t238",
+      "theory:P14-t239"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 43,
+   "imageSha256": "99b06a3c8bc7525ab5d1e0d65599cfe7bd200dab949e622e5a3b3bf0f121a5e1",
+   "units": [
+    {
+     "id": "p43.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "קשרים קוולנטיים בנקודות: יחיד, כפול ומשולש (שקופית 1 מתוך 3)",
+     "targets": [
+      "theory:P14-t257",
+      "theory:P14-t258"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 44,
+   "imageSha256": "fe0436e3681677bbe288a46ca92f178fc1506a532af7be1adbb7e6e4ab490958",
+   "units": [
+    {
+     "id": "p44.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "קשרים קוולנטיים בנקודות: יחיד, כפול ומשולש (שקופית 2 מתוך 3)",
+     "targets": [
+      "theory:P14-t257",
+      "theory:P14-t258"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 45,
+   "imageSha256": "16880e6840ff745b9a1abf4fddef83c6d440d499fb5f825e49996c97dfdb23af",
+   "units": [
+    {
+     "id": "p45.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "קשרים קוולנטיים בנקודות: יחיד, כפול ומשולש (שקופית 3 מתוך 3)",
+     "targets": [
+      "theory:P14-t257",
+      "theory:P14-t258"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 46,
+   "imageSha256": "18b156dd584f962368d3001eea82579aefa183023bf2bf4c55331816fc52361b",
+   "units": [
+    {
+     "id": "p46.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "שאלת פתיחה: מבנה לואיס של C₂H₆O",
+     "targets": [
+      "theory:P14-t186",
+      "theory:P14-t187",
+      "theory:P14-t188"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 47,
+   "imageSha256": "aa3faf869820c8c02bf4b50014d1176b580da174b4e06640f8213f62618b3560",
+   "units": [
+    {
+     "id": "p47.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "כללי כתיבת מבנה לואיס, כלל אחר כלל (שקופית 1 מתוך 5)",
+     "targets": [
+      "theory:P14-t14",
+      "theory:P14-t15",
+      "theory:P14-t16",
+      "theory:P14-t17",
+      "theory:P14-t18",
+      "theory:P14-t19",
+      "theory:P14-t20"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 48,
+   "imageSha256": "4b386ab4a482be82dfd4ab5d5c2e56a2a610477ea56ef21a1b51df6ae4ff2b7f",
+   "units": [
+    {
+     "id": "p48.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "כללי כתיבת מבנה לואיס, כלל אחר כלל (שקופית 2 מתוך 5)",
+     "targets": [
+      "theory:P14-t14",
+      "theory:P14-t15",
+      "theory:P14-t16",
+      "theory:P14-t17",
+      "theory:P14-t18",
+      "theory:P14-t19",
+      "theory:P14-t20"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 49,
+   "imageSha256": "3a15682e41b3eab295ffbd17c2d956bf1ca01cf0b1b67367a483ef14c24d8a42",
+   "units": [
+    {
+     "id": "p49.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "כללי כתיבת מבנה לואיס, כלל אחר כלל (שקופית 3 מתוך 5)",
+     "targets": [
+      "theory:P14-t14",
+      "theory:P14-t15",
+      "theory:P14-t16",
+      "theory:P14-t17",
+      "theory:P14-t18",
+      "theory:P14-t19",
+      "theory:P14-t20"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 50,
+   "imageSha256": "a919afff7fda50374f0fb5976d15e5092d8c8c59028d331831580b76f36b1421",
+   "units": [
+    {
+     "id": "p50.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "כללי כתיבת מבנה לואיס, כלל אחר כלל (שקופית 4 מתוך 5)",
+     "targets": [
+      "theory:P14-t14",
+      "theory:P14-t15",
+      "theory:P14-t16",
+      "theory:P14-t17",
+      "theory:P14-t18",
+      "theory:P14-t19",
+      "theory:P14-t20"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 51,
+   "imageSha256": "9358ab8ab5d959d3d8e606924a87c1823df2d6d1d61bc937f7e639db029f4fb5",
+   "units": [
+    {
+     "id": "p51.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "כללי כתיבת מבנה לואיס, כלל אחר כלל (שקופית 5 מתוך 5)",
+     "targets": [
+      "theory:P14-t14",
+      "theory:P14-t15",
+      "theory:P14-t16",
+      "theory:P14-t17",
+      "theory:P14-t18",
+      "theory:P14-t19",
+      "theory:P14-t20"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 52,
+   "imageSha256": "a29b1e9aecd0121ad11fd941c06775bea78c5264e3c3c9d6424b85ac01b885c7",
+   "units": [
+    {
+     "id": "p52.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "סוגי קשר בינוניים: העברה חלקית בין שיתוף להעברה",
+     "targets": [
+      "theory:P14-t215",
+      "theory:P14-t216"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 53,
+   "imageSha256": "c594f135ae2b59b598fbdf3e17b6d016a509b1585b684cc732a9649abf0becbf",
+   "units": [
+    {
+     "id": "p53.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "קשר קוולנטי קואורדינטיבי: NH₃ עם HCl ו־BF₃ עם NH₃ (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t260",
+      "theory:P14-t261",
+      "theory:P14-t262",
+      "theory:P14-t263",
+      "theory:P14-t264"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 54,
+   "imageSha256": "5e87acc5fcf9a0eebf07a0e650e1fa68d0d081c2fd7a4840f450a394d7eeb876",
+   "units": [
+    {
+     "id": "p54.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "קשר קוולנטי קואורדינטיבי: NH₃ עם HCl ו־BF₃ עם NH₃ (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t260",
+      "theory:P14-t261",
+      "theory:P14-t262",
+      "theory:P14-t263",
+      "theory:P14-t264"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 55,
+   "imageSha256": "242194b6db0b239f5b15b74c2012a4b2c7f62a730bf367a5dac354ae67762c00",
+   "units": [
+    {
+     "id": "p55.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "לואיס לשני אטומים: HF (שקופית 1 מתוך 4)",
+     "targets": [
+      "theory:P14-t265",
+      "theory:P14-t266",
+      "theory:P14-t267",
+      "theory:P14-t268",
+      "theory:P14-t269"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 56,
+   "imageSha256": "2d5bac2cf9d4ee93fb107eeb9975857cc7ba43b8f7c5b5dc9cef2ade98a9427c",
+   "units": [
+    {
+     "id": "p56.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "לואיס לשני אטומים: HF (שקופית 2 מתוך 4)",
+     "targets": [
+      "theory:P14-t265",
+      "theory:P14-t266",
+      "theory:P14-t267",
+      "theory:P14-t268",
+      "theory:P14-t269"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 57,
+   "imageSha256": "24262b243be2660c80a1633fdf04297aa04bb3d08372f0e20a97350737061665",
+   "units": [
+    {
+     "id": "p57.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "לואיס לשני אטומים: HF (שקופית 3 מתוך 4)",
+     "targets": [
+      "theory:P14-t265",
+      "theory:P14-t266",
+      "theory:P14-t267",
+      "theory:P14-t268",
+      "theory:P14-t269"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 58,
+   "imageSha256": "21d45f2bdfcae85b8e1d4a5e152a47a0d9a40bb8b5e99dd9962a6957af373461",
+   "units": [
+    {
+     "id": "p58.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "לואיס לשני אטומים: HF (שקופית 4 מתוך 4)",
+     "targets": [
+      "theory:P14-t265",
+      "theory:P14-t266",
+      "theory:P14-t267",
+      "theory:P14-t268",
+      "theory:P14-t269"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 59,
+   "imageSha256": "57bf8955202087dc38c289eb7a2d2c18ea4e577fc5e75b6713d4507fbda47663",
+   "units": [
+    {
+     "id": "p59.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "לואיס למולקולה עם יותר משני אטומים: NF₃",
+     "targets": [
+      "theory:P14-t27",
+      "worked:1"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 60,
+   "imageSha256": "f876379af3d853073f06c41b1cdb432e12d6c0f13708195f8770fe4041e6347d",
+   "units": [
+    {
+     "id": "p60.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "NF₃ שלב 1: ספירת אלקטרוני ערכיות (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t22",
+      "theory:P14-t23",
+      "theory:P14-t28"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 61,
+   "imageSha256": "fd6a18c56971c3d5a864796793092bcb7c80a35cca9e1d5f2004fa93fc3a54a4",
+   "units": [
+    {
+     "id": "p61.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "NF₃ שלב 1: ספירת אלקטרוני ערכיות (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t22",
+      "theory:P14-t23",
+      "theory:P14-t28"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 62,
+   "imageSha256": "950b99c02344ffef0c7b154da5007c6a48422c49af709a2248a1193c9ee62d10",
+   "units": [
+    {
+     "id": "p62.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "NF₃ שלב 2: אלקטרונים לאוקטט (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t24",
+      "theory:P14-t29"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 63,
+   "imageSha256": "f5103e1b50ab3cdb9263469c5273dbef0ff983f3466d69aade7ed404f2d32ff7",
+   "units": [
+    {
+     "id": "p63.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "NF₃ שלב 2: אלקטרונים לאוקטט (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t24",
+      "theory:P14-t29"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 64,
+   "imageSha256": "754229d147e300c8f7a80d0bc94f2afeff077ecfc657f0cc63784ae74acb162b",
+   "units": [
+    {
+     "id": "p64.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "NF₃ שלב 3: ההפרש הוא האלקטרונים שמשותפים (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t25",
+      "theory:P14-t26",
+      "theory:P14-t30",
+      "theory:P14-t31"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 65,
+   "imageSha256": "38d9a7aefec08cbd19fe194b88947bf2f851435983391fc60c3697d86602879b",
+   "units": [
+    {
+     "id": "p65.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "NF₃ שלב 3: ההפרש הוא האלקטרונים שמשותפים (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t25",
+      "theory:P14-t26",
+      "theory:P14-t30",
+      "theory:P14-t31"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 66,
+   "imageSha256": "5d845f78d88beb510a60aefe1f5067eba8e03ab6fb503cc1f3241a26f5213040",
+   "units": [
+    {
+     "id": "p66.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "NF₃ שלב 4: סידור סימטרי של האטומים (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t31"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 67,
+   "imageSha256": "fd5473c6edb209d8fa657b7e140b599148f0d1a3e9c0dea4dd188ba498c33534",
+   "units": [
+    {
+     "id": "p67.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "NF₃ שלב 4: סידור סימטרי של האטומים (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t31"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 68,
+   "imageSha256": "760cb60e5b8817c8d88d75983d16443ef4562efbdc13fdf979d276df8b893387",
+   "units": [
+    {
+     "id": "p68.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "NF₃ שלב 5: זוג משותף אחד בכל פעם (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t31"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 69,
+   "imageSha256": "d2edbca4f3a270d864faf73b316a4bc69325426feec7c72076bbb73fdbaf2e41",
+   "units": [
+    {
+     "id": "p69.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "NF₃ שלב 5: זוג משותף אחד בכל פעם (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t31"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 70,
+   "imageSha256": "78ae5675f48cafd095376aecf1bfaf5dbcd664409a9177520388e33bd20c7b1e",
+   "units": [
+    {
+     "id": "p70.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "NF₃ שלב 6: הוספת שאר האלקטרונים כזוגות לא קושרים (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t32",
+      "theory:P14-t33"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 71,
+   "imageSha256": "894091076845a4a1b15ecf205c3bb9dff03ace94f0f428ba5c1305b1020d000c",
+   "units": [
+    {
+     "id": "p71.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "NF₃ שלב 6: הוספת שאר האלקטרונים כזוגות לא קושרים (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t32",
+      "theory:P14-t33"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 72,
+   "imageSha256": "49ff2d2400d82a78e14e597cf7613cb3c3fab2fc85103f8d6e363ad4f2f8f906",
+   "units": [
+    {
+     "id": "p72.u1",
+     "kind": "title",
+     "disposition": "admin",
+     "label": "שער השיעור",
+     "rationale": "שקופית שער בלבד."
+    }
+   ]
+  },
+  {
+   "page": 73,
+   "imageSha256": "5eb12693110627cf82d3b208b672108c7f54b02ae7096cf67bde0391ea279500",
+   "units": [
+    {
+     "id": "p73.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "עקומת האנרגיה הפוטנציאלית של H₂: 74 pm ו־432− kJ/mol",
+     "targets": [
+      "theory:P14-t181",
+      "theory:P14-t182",
+      "theory:P14-t183"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 74,
+   "imageSha256": "27885958c6057a4e9af78e6018ab9ce01af1e9f8c8d6b13789bf92132a26bbcb",
+   "units": [
+    {
+     "id": "p74.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "קשר יוני וקשר קוולנטי: סיכום קצר",
+     "targets": [
+      "theory:P14-t05",
+      "theory:P14-t10",
+      "theory:P14-t11"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 75,
+   "imageSha256": "add5eeeead03e65515e85c82a2b847f04be585478da1a4612666506c317593f0",
+   "units": [
+    {
+     "id": "p75.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אופי הקשר והפרש אלקטרושליליות (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t06",
+      "theory:P14-t07",
+      "theory:P14-t08",
+      "theory:P14-t09",
+      "theory:P14-t184",
+      "theory:P14-t185"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 76,
+   "imageSha256": "e5a6a53815c169c280ba13f66d8d2bfbb87b5dc461b3f350165189012c498ca4",
+   "units": [
+    {
+     "id": "p76.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אופי הקשר והפרש אלקטרושליליות (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t06",
+      "theory:P14-t07",
+      "theory:P14-t08",
+      "theory:P14-t09",
+      "theory:P14-t184",
+      "theory:P14-t185"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 77,
+   "imageSha256": "d018e4a06299a584acc23d7d9a9e2c4279d7fc483b176c95c79121da08bdc8c2",
+   "units": [
+    {
+     "id": "p77.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "הגדרות לואיס: סמל וערכיות",
+     "targets": [
+      "theory:P14-t210",
+      "theory:P14-t212"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 78,
+   "imageSha256": "6eadf696c8f93bbdb5678882c1dca2fb79b2d62e57377c7eff49e9155838ce0d",
+   "units": [
+    {
+     "id": "p78.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "סיווג סוגי קשר",
+     "targets": [
+      "theory:P14-t05",
+      "theory:P14-t10"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 79,
+   "imageSha256": "115bf775d8d58c761c0f56845cb502cea3d1a0ba81ab30018271eece9b7b26f7",
+   "units": [
+    {
+     "id": "p79.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "קשרים קוולנטיים יחיד, כפול ומשולש",
+     "targets": [
+      "theory:P14-t257",
+      "theory:P14-t258"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 80,
+   "imageSha256": "4592034dbb7bc2b0ea706cb4224971f79d8acfa95a6030112c82a931f83e3edb",
+   "units": [
+    {
+     "id": "p80.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "כללי כתיבת מבנה לואיס ושאלת C₂H₆O",
+     "targets": [
+      "theory:P14-t14",
+      "theory:P14-t15",
+      "theory:P14-t16",
+      "theory:P14-t17",
+      "theory:P14-t18",
+      "theory:P14-t19",
+      "theory:P14-t20",
+      "theory:P14-t186",
+      "theory:P14-t187",
+      "theory:P14-t188"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 81,
+   "imageSha256": "aa1390ebde29cac8181aea464d14403b6b77117f45ef0829c70f9816e25404fc",
+   "units": [
+    {
+     "id": "p81.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "לואיס לשני אטומים: HF, שלבי הבנייה (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t265",
+      "theory:P14-t266"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 82,
+   "imageSha256": "4773f27a725bff74bf5285cb2500b91d0aa8da106357c7b084b8dfd54c581291",
+   "units": [
+    {
+     "id": "p82.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "לואיס לשני אטומים: HF, שלבי הבנייה (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t265",
+      "theory:P14-t266"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 83,
+   "imageSha256": "63ce76d9eba359013752e01ce9249a17630b24b60077232a5be77bd54a190040",
+   "units": [
+    {
+     "id": "p83.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "HF: מספר הקשרים והזוגות הלא קושרים (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t267",
+      "theory:P14-t268",
+      "theory:P14-t269"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 84,
+   "imageSha256": "60da48a07d6001fbd34ecd7d912dc6e7c1449caf869eb0edbf6c1e8c360e2cdb",
+   "units": [
+    {
+     "id": "p84.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "HF: מספר הקשרים והזוגות הלא קושרים (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t267",
+      "theory:P14-t268",
+      "theory:P14-t269"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 85,
+   "imageSha256": "57bf8955202087dc38c289eb7a2d2c18ea4e577fc5e75b6713d4507fbda47663",
+   "units": [
+    {
+     "id": "p85.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "לואיס ל־NF₃",
+     "targets": [
+      "theory:P14-t27",
+      "worked:1"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 86,
+   "imageSha256": "f3d213564f7f5fa15e72ce756c8e6f45c7d63700a5bf385afbbb356c1407dc49",
+   "units": [
+    {
+     "id": "p86.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "NF₃ שלב 1: ספירת אלקטרוני ערכיות (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t22",
+      "theory:P14-t23",
+      "theory:P14-t28"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 87,
+   "imageSha256": "6a149ff200163b38df1815d6e0de6da84fdbbcef563fa1641362900ef72327fb",
+   "units": [
+    {
+     "id": "p87.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "NF₃ שלב 1: ספירת אלקטרוני ערכיות (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t22",
+      "theory:P14-t23",
+      "theory:P14-t28"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 88,
+   "imageSha256": "ca9658ae2f17c69e671c3a762eec600afec15a730bd2ff48cadbbf68514e0921",
+   "units": [
+    {
+     "id": "p88.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "NF₃ שלב 2: אלקטרונים לאוקטט (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t24",
+      "theory:P14-t29"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 89,
+   "imageSha256": "13641c5948704c978207aad1110b71ae9a4af5c0bed6f6838bc7cda47c8ad7ab",
+   "units": [
+    {
+     "id": "p89.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "NF₃ שלב 2: אלקטרונים לאוקטט (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t24",
+      "theory:P14-t29"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 90,
+   "imageSha256": "a133894bcf78988915862f3a69f2a6c50c896f0e16d00addfc117fac16622e63",
+   "units": [
+    {
+     "id": "p90.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "NF₃ שלב 3: האלקטרונים המשותפים (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t25",
+      "theory:P14-t26",
+      "theory:P14-t30",
+      "theory:P14-t31"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 91,
+   "imageSha256": "cbfd98c1ef5905ff234898987a70bd47518ab7a905e3b690521bca2088ede309",
+   "units": [
+    {
+     "id": "p91.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "NF₃ שלב 3: האלקטרונים המשותפים (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t25",
+      "theory:P14-t26",
+      "theory:P14-t30",
+      "theory:P14-t31"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 92,
+   "imageSha256": "5d845f78d88beb510a60aefe1f5067eba8e03ab6fb503cc1f3241a26f5213040",
+   "units": [
+    {
+     "id": "p92.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "NF₃ שלב 4: סידור סימטרי (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t31"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 93,
+   "imageSha256": "fd5473c6edb209d8fa657b7e140b599148f0d1a3e9c0dea4dd188ba498c33534",
+   "units": [
+    {
+     "id": "p93.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "NF₃ שלב 4: סידור סימטרי (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t31"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 94,
+   "imageSha256": "7a2ffe9dc404fe00e9c002351077761f75c9c7446749a67a54fca6d5c83fabb0",
+   "units": [
+    {
+     "id": "p94.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "NF₃ שלב 5: זוג משותף אחד בכל פעם (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t31"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 95,
+   "imageSha256": "ded8e823b1037ad08abda70002d648a0118e9b405b2d9d7409e7cfc5b6aba937",
+   "units": [
+    {
+     "id": "p95.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "NF₃ שלב 5: זוג משותף אחד בכל פעם (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t31"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 96,
+   "imageSha256": "26288449732d8310155adfec412969cb2dabd5613e0731b5f471db4ac6e26339",
+   "units": [
+    {
+     "id": "p96.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "NF₃ שלב 6: שאר האלקטרונים כזוגות לא קושרים (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t32",
+      "theory:P14-t33"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 97,
+   "imageSha256": "355c5e7c98dc6f9f69dd9a726f2f0cb0c3bd77f5c7ac98a927fea1d9e905f713",
+   "units": [
+    {
+     "id": "p97.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "NF₃ שלב 6: שאר האלקטרונים כזוגות לא קושרים (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t32",
+      "theory:P14-t33"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 98,
+   "imageSha256": "5f961e39e21a51be634d7a6b49e4117db4a2059dd3b9952c530a387840f81b7d",
+   "units": [
+    {
+     "id": "p98.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מבנה לואיס ל־C₂N₂: פתיח וספירה",
+     "targets": [
+      "theory:P14-t65",
+      "theory:P14-t66"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 99,
+   "imageSha256": "ebdfad5e4935ab8de1f9158748893fc11ced169820aaabc7a6e108269e962113",
+   "units": [
+    {
+     "id": "p99.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "C₂N₂: Ve ו־Oe (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t66",
+      "theory:P14-t67"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 100,
+   "imageSha256": "3eebd03171de54e9852574e879072756c536034eb4265bc969fc52853b8d43f6",
+   "units": [
+    {
+     "id": "p100.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "C₂N₂: Ve ו־Oe (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t66",
+      "theory:P14-t67"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 101,
+   "imageSha256": "a907b37f20bd42463c8af6700456ea39554cf89b35937e87a839677912b29901",
+   "units": [
+    {
+     "id": "p101.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "C₂N₂: האלקטרונים הקושרים וסידור השלד (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t68",
+      "theory:P14-t69"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 102,
+   "imageSha256": "60099b40dd48a1167dd8780abf2f503b5bef811ce708ece64fac26d830b2b0aa",
+   "units": [
+    {
+     "id": "p102.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "C₂N₂: האלקטרונים הקושרים וסידור השלד (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t68",
+      "theory:P14-t69"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 103,
+   "imageSha256": "3eeff7e4fa7ffa5505f899f894e303c67e41d34020d31670b338ec0ccd686cd7",
+   "units": [
+    {
+     "id": "p103.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "C₂N₂: קשרים משולשים בצדדים וקשר יחיד במרכז",
+     "targets": [
+      "theory:P14-t69",
+      "theory:P14-t70"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 104,
+   "imageSha256": "30e3bd0765aff9d8cfcacb5ebe0da63b1d88928eb45fea82290c5bac7ca940a0",
+   "units": [
+    {
+     "id": "p104.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "C₂N₂: מצב סופי וזוגות לא קושרים",
+     "targets": [
+      "theory:P14-t70",
+      "theory:P14-t71"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 105,
+   "imageSha256": "fb994d1695f5b098dde48775405a43c6f96c1a1517a49c41f0f3373551ef8782",
+   "units": [
+    {
+     "id": "p105.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מבנה לואיס ל־NO₂⁺: פתיח",
+     "targets": [
+      "theory:P14-t56"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 106,
+   "imageSha256": "fe305560d37c031c6cfd4f9b23bd8b23b7bf02e1afac5195a5308dc289f313ba",
+   "units": [
+    {
+     "id": "p106.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "NO₂⁺: ספירת ערכיות עם מטען היון",
+     "targets": [
+      "theory:P14-t57"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 107,
+   "imageSha256": "ddecbcb1d975b5a3b1de350df0b7ef806678d02b9c547e84bd4d43563e7f2e6d",
+   "units": [
+    {
+     "id": "p107.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "NO₂⁺: Oe וההפרש",
+     "targets": [
+      "theory:P14-t58",
+      "theory:P14-t59"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 108,
+   "imageSha256": "445095520663ec88d56559bc613f9f0a18d94a2189fba7870c9781ebe3ddb5b7",
+   "units": [
+    {
+     "id": "p108.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "NO₂⁺: ארבעה קשרים וקשרים כפולים (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t60",
+      "theory:P14-t61"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 109,
+   "imageSha256": "ea8b29f279048aa5f657b6d1ca15375356f2faa2a25b0b74a4048f7d7b55580c",
+   "units": [
+    {
+     "id": "p109.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "NO₂⁺: ארבעה קשרים וקשרים כפולים (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t60",
+      "theory:P14-t61"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 110,
+   "imageSha256": "21face3d199f1c62d9c45879a8adae1dbf9a352253ed632335604006e4f99167",
+   "units": [
+    {
+     "id": "p110.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "NO₂⁺: זוגות לא קושרים על החמצנים",
+     "targets": [
+      "theory:P14-t62"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 111,
+   "imageSha256": "5bfe53085ce569b68625e44107af41940b8de0ff7113b7d69ce6561b98ad51cc",
+   "units": [
+    {
+     "id": "p111.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "NO₂⁺: מטענים פורמליים וסכומם",
+     "targets": [
+      "theory:P14-t63",
+      "theory:P14-t64"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 112,
+   "imageSha256": "c82cbbc0d8b458859bf472cc1717d276b1b0ca7dcb4fb7c7e6c884da9a34c19e",
+   "units": [
+    {
+     "id": "p112.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מטען פורמלי: הגדרה ונוסחה (שקופית 1 מתוך 4)",
+     "targets": [
+      "theory:P14-t44",
+      "theory:P14-t45",
+      "theory:P14-t46",
+      "theory:P14-t47",
+      "theory:P14-t48",
+      "theory:P14-t49"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 113,
+   "imageSha256": "45761d1275a0fc046982ebdc25481c70f9d1640aac6cfe773bec8528118b8e55",
+   "units": [
+    {
+     "id": "p113.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מטען פורמלי: הגדרה ונוסחה (שקופית 2 מתוך 4)",
+     "targets": [
+      "theory:P14-t44",
+      "theory:P14-t45",
+      "theory:P14-t46",
+      "theory:P14-t47",
+      "theory:P14-t48",
+      "theory:P14-t49"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 114,
+   "imageSha256": "cd624c6f27cd400a94d7368c6558e1c05565256686cc09ab87b34b5a5ffd6365",
+   "units": [
+    {
+     "id": "p114.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מטען פורמלי: הגדרה ונוסחה (שקופית 3 מתוך 4)",
+     "targets": [
+      "theory:P14-t44",
+      "theory:P14-t45",
+      "theory:P14-t46",
+      "theory:P14-t47",
+      "theory:P14-t48",
+      "theory:P14-t49"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 115,
+   "imageSha256": "7847b9ddcc37dc211ca96f13881257b8acb2f2fcd6298b33b2ed1d58baa9fc6e",
+   "units": [
+    {
+     "id": "p115.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מטען פורמלי: הגדרה ונוסחה (שקופית 4 מתוך 4)",
+     "targets": [
+      "theory:P14-t44",
+      "theory:P14-t45",
+      "theory:P14-t46",
+      "theory:P14-t47",
+      "theory:P14-t48",
+      "theory:P14-t49"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 116,
+   "imageSha256": "4d43efa91aaa8a465bc6117e047c062456bb66ceb2e248f44ac9650def4e7ad2",
+   "units": [
+    {
+     "id": "p116.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "כללים לבחירת מבנה לפי מטענים פורמליים (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t42",
+      "theory:P14-t48",
+      "theory:P14-t54"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 117,
+   "imageSha256": "9fb0215c38e817e978d39f5fbd750bafb1b4f78f58b3d10e450b4b6a2245eb83",
+   "units": [
+    {
+     "id": "p117.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "כללים לבחירת מבנה לפי מטענים פורמליים (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t42",
+      "theory:P14-t48",
+      "theory:P14-t54"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 118,
+   "imageSha256": "a0bc2f773710a9cb9326fb86941959054eec0c9a45b3cc564d53715e36b20b09",
+   "units": [
+    {
+     "id": "p118.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "NOCl: פתיח ומבנה השלד",
+     "targets": [
+      "theory:P14-t50"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 119,
+   "imageSha256": "dbc6f25864386c3826b1e8346b5f9914d61a8b1f6cad9a1afc7fca0ce312808d",
+   "units": [
+    {
+     "id": "p119.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "NOCl: מטען פורמלי לכל אטום (שקופית 1 מתוך 5)",
+     "targets": [
+      "theory:P14-t51"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 120,
+   "imageSha256": "e46f93bf563a874b1d10dbff598b0db69c1f6b6c9756609deb3058fdcaddaf9f",
+   "units": [
+    {
+     "id": "p120.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "NOCl: מטען פורמלי לכל אטום (שקופית 2 מתוך 5)",
+     "targets": [
+      "theory:P14-t51"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 121,
+   "imageSha256": "f8b515adfb13b01016ea302e89099cd321c77ec10dd47edf268fb9905d6ab9ac",
+   "units": [
+    {
+     "id": "p121.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "NOCl: מטען פורמלי לכל אטום (שקופית 3 מתוך 5)",
+     "targets": [
+      "theory:P14-t51"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 122,
+   "imageSha256": "2e7a73b7be32c7420de55f2c237f596f76e08b939f8c287e4c14a76bb9e52e09",
+   "units": [
+    {
+     "id": "p122.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "NOCl: מטען פורמלי לכל אטום (שקופית 4 מתוך 5)",
+     "targets": [
+      "theory:P14-t51"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 123,
+   "imageSha256": "5f9881b761923e10e7678686b5c4ee4811fca8dfadba1656a20a18bed2a26b22",
+   "units": [
+    {
+     "id": "p123.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "NOCl: מטען פורמלי לכל אטום (שקופית 5 מתוך 5)",
+     "targets": [
+      "theory:P14-t51"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 124,
+   "imageSha256": "c689752e874029d81d03c24de6d6779fc1336b0dccbbdd6fdeb35db144494867",
+   "units": [
+    {
+     "id": "p124.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "NOCl: חישוב FC לכל אטום (שקופית 1 מתוך 4)",
+     "targets": [
+      "theory:P14-t52"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 125,
+   "imageSha256": "735890d38730f12135df7ca788bd7799370cccefa2c712d15b76edbc5c40ba63",
+   "units": [
+    {
+     "id": "p125.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "NOCl: חישוב FC לכל אטום (שקופית 2 מתוך 4)",
+     "targets": [
+      "theory:P14-t52"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 126,
+   "imageSha256": "833f7ddbd18209878afb05152529bfa34ead14ae79205b031aabfbb57a4cfd2a",
+   "units": [
+    {
+     "id": "p126.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "NOCl: חישוב FC לכל אטום (שקופית 3 מתוך 4)",
+     "targets": [
+      "theory:P14-t52"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 127,
+   "imageSha256": "5166ce05005edc8227c24c5b61d0fa4bc787beaf0e36281c7d2bebe9afcc9cfa",
+   "units": [
+    {
+     "id": "p127.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "NOCl: חישוב FC לכל אטום (שקופית 4 מתוך 4)",
+     "targets": [
+      "theory:P14-t52"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 128,
+   "imageSha256": "b692aabdddfca51db874e5531a65303df2f1342f91392f367bbabc7aacf7bb31",
+   "units": [
+    {
+     "id": "p128.u1",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "NOCl: כולם במצבם הטבעי וסכום המטענים (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t53",
+      "theory:P14-t54"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 129,
+   "imageSha256": "7359ba725875aa3da7bf09b8f72a68a8e36f6a3d9e84946bf7b58cf485b663b9",
+   "units": [
+    {
+     "id": "p129.u1",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "NOCl: כולם במצבם הטבעי וסכום המטענים (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t53",
+      "theory:P14-t54"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 130,
+   "imageSha256": "8743c1207dd5e3f11d306927f053798d85580c12ae758426c138501a024e8379",
+   "units": [
+    {
+     "id": "p130.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "חריגות מכלל האוקטט",
+     "targets": [
+      "theory:P14-t73"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 131,
+   "imageSha256": "6e2569823d76df84c7f946772e8c6ba829c40eb863469c3952d6d9f58a3df58e",
+   "units": [
+    {
+     "id": "p131.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אורכי קשר O−O ב־H₂O₂, O₃, O₂ (שקופית 1 מתוך 3)",
+     "targets": [
+      "theory:P14-t189",
+      "theory:P14-t190",
+      "theory:P14-t191"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 132,
+   "imageSha256": "6862fe2a6deb949bfc8b587af0c1333b0a12f5de08fdefe71100cc7f5d8a0d24",
+   "units": [
+    {
+     "id": "p132.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אורכי קשר O−O ב־H₂O₂, O₃, O₂ (שקופית 2 מתוך 3)",
+     "targets": [
+      "theory:P14-t189",
+      "theory:P14-t190",
+      "theory:P14-t191"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 133,
+   "imageSha256": "f44c5488545f5d183031d651060a7a26560d51d503431ad646b4b172366e3ebf",
+   "units": [
+    {
+     "id": "p133.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אורכי קשר O−O ב־H₂O₂, O₃, O₂ (שקופית 3 מתוך 3)",
+     "targets": [
+      "theory:P14-t189",
+      "theory:P14-t190",
+      "theory:P14-t191"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 134,
+   "imageSha256": "3daf240fef56a2504a5120e027f23398f2854de4b93bcd771516ba753cf57452",
+   "units": [
+    {
+     "id": "p134.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "אורך קשר ממוצע באוזון: שני קשרים שווים",
+     "targets": [
+      "theory:P14-t191",
+      "theory:P14-t192"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 135,
+   "imageSha256": "cb16ad0464f8d02c19f9b14e7de7ec1cbf342e9f4d9193899ebf128f12caeb63",
+   "units": [
+    {
+     "id": "p135.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "רזוננס: כתיבת מבנה לאצטט",
+     "targets": [
+      "theory:P14-t75",
+      "theory:P14-t76"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 136,
+   "imageSha256": "0f6e28a357b664cd80adc542bbcf87c18146bf6ae293d507b8128a64be5c1e71",
+   "units": [
+    {
+     "id": "p136.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "אצטט: ספירת ערכיות וסידור (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t77"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 137,
+   "imageSha256": "5ee8fb4f157ad741cea3f6cfa798dfc1fdedbbd609118f7cb539d43f1679f48c",
+   "units": [
+    {
+     "id": "p137.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "אצטט: ספירת ערכיות וסידור (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t77"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 138,
+   "imageSha256": "3192e36dd8266bc4401a729e92efb130121e182040eea6d12ac1b8f49d6670b0",
+   "units": [
+    {
+     "id": "p138.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אצטט: שני מבנים שקולים וקשרי C−O שווים",
+     "targets": [
+      "theory:P14-t78",
+      "theory:P14-t79"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 139,
+   "imageSha256": "b862a92c9f3369afb3c54eadf633f481ac84053ea3657e4b834daaab06ea3bed",
+   "units": [
+    {
+     "id": "p139.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "אצטט: סדר קשר ממוצע",
+     "targets": [
+      "theory:P14-t80",
+      "theory:P14-t81"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 140,
+   "imageSha256": "30c64993394bb07650f1b03e7fe97d391d6364b59d6ae8014b3718a43e5d82a1",
+   "units": [
+    {
+     "id": "p140.u1",
+     "kind": "title",
+     "disposition": "admin",
+     "label": "שער השיעור",
+     "rationale": "שקופית שער בלבד."
+    }
+   ]
+  },
+  {
+   "page": 141,
+   "imageSha256": "c497a8f64ba2f939a92ac78ac280d478bbfed1e3dfa92a3d4d35e840d624a84c",
+   "units": [
+    {
+     "id": "p141.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "סיכום כללי הכתיבה של מבנה לואיס",
+     "targets": [
+      "theory:P14-t14",
+      "theory:P14-t15",
+      "theory:P14-t16",
+      "theory:P14-t17",
+      "theory:P14-t18",
+      "theory:P14-t19"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 142,
+   "imageSha256": "7847b9ddcc37dc211ca96f13881257b8acb2f2fcd6298b33b2ed1d58baa9fc6e",
+   "units": [
+    {
+     "id": "p142.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מטען פורמלי: הגדרה",
+     "targets": [
+      "theory:P14-t44",
+      "theory:P14-t45",
+      "theory:P14-t46",
+      "theory:P14-t47",
+      "theory:P14-t48",
+      "theory:P14-t49"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 143,
+   "imageSha256": "4d43efa91aaa8a465bc6117e047c062456bb66ceb2e248f44ac9650def4e7ad2",
+   "units": [
+    {
+     "id": "p143.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "כללים למטען פורמלי תקין",
+     "targets": [
+      "theory:P14-t42",
+      "theory:P14-t48",
+      "theory:P14-t54"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 144,
+   "imageSha256": "8743c1207dd5e3f11d306927f053798d85580c12ae758426c138501a024e8379",
+   "units": [
+    {
+     "id": "p144.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "חריגות מכלל האוקטט",
+     "targets": [
+      "theory:P14-t73"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 145,
+   "imageSha256": "3daf240fef56a2504a5120e027f23398f2854de4b93bcd771516ba753cf57452",
+   "units": [
+    {
+     "id": "p145.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "רזוננס: אורכי קשר ומבנה ממוצע",
+     "targets": [
+      "theory:P14-t189",
+      "theory:P14-t190",
+      "theory:P14-t191",
+      "theory:P14-t192"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 146,
+   "imageSha256": "cb16ad0464f8d02c19f9b14e7de7ec1cbf342e9f4d9193899ebf128f12caeb63",
+   "units": [
+    {
+     "id": "p146.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "רזוננס באצטט, שלב אחר שלב (שקופית 1 מתוך 5)",
+     "targets": [
+      "theory:P14-t75",
+      "theory:P14-t76",
+      "theory:P14-t77",
+      "theory:P14-t78",
+      "theory:P14-t79",
+      "theory:P14-t80",
+      "theory:P14-t81"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 147,
+   "imageSha256": "0f6e28a357b664cd80adc542bbcf87c18146bf6ae293d507b8128a64be5c1e71",
+   "units": [
+    {
+     "id": "p147.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "רזוננס באצטט, שלב אחר שלב (שקופית 2 מתוך 5)",
+     "targets": [
+      "theory:P14-t75",
+      "theory:P14-t76",
+      "theory:P14-t77",
+      "theory:P14-t78",
+      "theory:P14-t79",
+      "theory:P14-t80",
+      "theory:P14-t81"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 148,
+   "imageSha256": "5ee8fb4f157ad741cea3f6cfa798dfc1fdedbbd609118f7cb539d43f1679f48c",
+   "units": [
+    {
+     "id": "p148.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "רזוננס באצטט, שלב אחר שלב (שקופית 3 מתוך 5)",
+     "targets": [
+      "theory:P14-t75",
+      "theory:P14-t76",
+      "theory:P14-t77",
+      "theory:P14-t78",
+      "theory:P14-t79",
+      "theory:P14-t80",
+      "theory:P14-t81"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 149,
+   "imageSha256": "3192e36dd8266bc4401a729e92efb130121e182040eea6d12ac1b8f49d6670b0",
+   "units": [
+    {
+     "id": "p149.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "רזוננס באצטט, שלב אחר שלב (שקופית 4 מתוך 5)",
+     "targets": [
+      "theory:P14-t75",
+      "theory:P14-t76",
+      "theory:P14-t77",
+      "theory:P14-t78",
+      "theory:P14-t79",
+      "theory:P14-t80",
+      "theory:P14-t81"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 150,
+   "imageSha256": "b862a92c9f3369afb3c54eadf633f481ac84053ea3657e4b834daaab06ea3bed",
+   "units": [
+    {
+     "id": "p150.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "רזוננס באצטט, שלב אחר שלב (שקופית 5 מתוך 5)",
+     "targets": [
+      "theory:P14-t75",
+      "theory:P14-t76",
+      "theory:P14-t77",
+      "theory:P14-t78",
+      "theory:P14-t79",
+      "theory:P14-t80",
+      "theory:P14-t81"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 151,
+   "imageSha256": "20fd49e5c968391ab471b4accbb6472cdfcee6979f9a30bc28aabf6f72d95e08",
+   "units": [
+    {
+     "id": "p151.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "רדיקלים: מספר אי־זוגי של אלקטרונים, NO (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t83",
+      "theory:P14-t84",
+      "theory:P14-t85"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 152,
+   "imageSha256": "b2bec67d14e217725ddeaf65ce995e803d3a07311aa7c5c8bba606afc271cb94",
+   "units": [
+    {
+     "id": "p152.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "רדיקלים: מספר אי־זוגי של אלקטרונים, NO (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t83",
+      "theory:P14-t84",
+      "theory:P14-t85"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 153,
+   "imageSha256": "0b15465b000bc94d2ac8cbbd917224a366a91e5c9d9bfdb5df6c1cff430ec6f6",
+   "units": [
+    {
+     "id": "p153.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "רדיקלים: ריאקטיביות ודוגמאות (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t85",
+      "theory:P14-t193",
+      "theory:P14-t194"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 154,
+   "imageSha256": "929573bca759f3486a54e190d00645165eef2529f99b08293bec17b2abb10946",
+   "units": [
+    {
+     "id": "p154.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "רדיקלים: ריאקטיביות ודוגמאות (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t85",
+      "theory:P14-t193",
+      "theory:P14-t194"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 155,
+   "imageSha256": "28cdcd0374d0dedd5ac5df9710914156ea4e2d32c8168494b7aa3e40d3352446",
+   "units": [
+    {
+     "id": "p155.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "אוקטט חסר בקבוצה 13: BF₃ (שקופית 1 מתוך 3)",
+     "targets": [
+      "theory:P14-t87",
+      "theory:P14-t100",
+      "theory:P14-t101",
+      "theory:P14-t102",
+      "theory:P14-t103",
+      "theory:P14-t104"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 156,
+   "imageSha256": "0d3671d22aaeb6f23adb9649147bcf70d587f47d55f99db03768c5f9dc54cae2",
+   "units": [
+    {
+     "id": "p156.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "אוקטט חסר בקבוצה 13: BF₃ (שקופית 2 מתוך 3)",
+     "targets": [
+      "theory:P14-t87",
+      "theory:P14-t100",
+      "theory:P14-t101",
+      "theory:P14-t102",
+      "theory:P14-t103",
+      "theory:P14-t104"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 157,
+   "imageSha256": "7f8609524e1bd7c2df9df91509d7a4fdbd4995dd0815669813aedec1230addaa",
+   "units": [
+    {
+     "id": "p157.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "אוקטט חסר בקבוצה 13: BF₃ (שקופית 3 מתוך 3)",
+     "targets": [
+      "theory:P14-t87",
+      "theory:P14-t100",
+      "theory:P14-t101",
+      "theory:P14-t102",
+      "theory:P14-t103",
+      "theory:P14-t104"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 158,
+   "imageSha256": "f819fa14c1fc75f48f92a3ff9ba0cc961f989e898c79ce6ef673975e53eaaf0e",
+   "units": [
+    {
+     "id": "p158.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אוקטט חסר: AlCl₃ וחומרי חיזור מסוג הידריד",
+     "targets": [
+      "theory:P14-t88",
+      "theory:P14-t89",
+      "theory:P14-t90",
+      "theory:P14-t195"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 159,
+   "imageSha256": "52813a85d2b25fc0bc310375c9bd8d73406390492a87c34a56d4fd3ce2a13a38",
+   "units": [
+    {
+     "id": "p159.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אוקטט מורחב: CrO₄²⁻ ומבני רזוננס (שקופית 1 מתוך 6)",
+     "targets": [
+      "theory:P14-t93",
+      "theory:P14-t94",
+      "theory:P14-t196",
+      "theory:P14-t197",
+      "theory:P14-t198"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 160,
+   "imageSha256": "e00687ee07d5ea8c36faa281cae50c564ffbb0533a8b92c17f0efaf468511da7",
+   "units": [
+    {
+     "id": "p160.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אוקטט מורחב: CrO₄²⁻ ומבני רזוננס (שקופית 2 מתוך 6)",
+     "targets": [
+      "theory:P14-t93",
+      "theory:P14-t94",
+      "theory:P14-t196",
+      "theory:P14-t197",
+      "theory:P14-t198"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 161,
+   "imageSha256": "fd8712464cbe5b3a53d5d3010c731883506223052388197c0252c841aa1d77bb",
+   "units": [
+    {
+     "id": "p161.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אוקטט מורחב: CrO₄²⁻ ומבני רזוננס (שקופית 3 מתוך 6)",
+     "targets": [
+      "theory:P14-t93",
+      "theory:P14-t94",
+      "theory:P14-t196",
+      "theory:P14-t197",
+      "theory:P14-t198"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 162,
+   "imageSha256": "9a28ca87f821f9301e7debe04509e34c3af901cba079bf5783ab0a5e3b08dcd7",
+   "units": [
+    {
+     "id": "p162.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אוקטט מורחב: CrO₄²⁻ ומבני רזוננס (שקופית 4 מתוך 6)",
+     "targets": [
+      "theory:P14-t93",
+      "theory:P14-t94",
+      "theory:P14-t196",
+      "theory:P14-t197",
+      "theory:P14-t198"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 163,
+   "imageSha256": "4082ee213ee8e637509c132ace9a177b4efb4cf4c1c35a64afcfe1e50b992d27",
+   "units": [
+    {
+     "id": "p163.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אוקטט מורחב: CrO₄²⁻ ומבני רזוננס (שקופית 5 מתוך 6)",
+     "targets": [
+      "theory:P14-t93",
+      "theory:P14-t94",
+      "theory:P14-t196",
+      "theory:P14-t197",
+      "theory:P14-t198"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 164,
+   "imageSha256": "ec624dc10faf2f56646270d72fbf8735d63e70696e09363a97e4926a0553eaa4",
+   "units": [
+    {
+     "id": "p164.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אוקטט מורחב: CrO₄²⁻ ומבני רזוננס (שקופית 6 מתוך 6)",
+     "targets": [
+      "theory:P14-t93",
+      "theory:P14-t94",
+      "theory:P14-t196",
+      "theory:P14-t197",
+      "theory:P14-t198"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 165,
+   "imageSha256": "19a817fb02b3d67461e547382b6a252db3aa999c87e42e068ae416ba828df259",
+   "units": [
+    {
+     "id": "p165.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "שאלה: כמה מבני רזוננס ל־CrO₄²⁻",
+     "targets": [
+      "theory:P14-t196",
+      "theory:P14-t197",
+      "theory:P14-t198"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 166,
+   "imageSha256": "746ffe01a0e9d10ab004ea43f989d03ac92f78ac16235f940481af0ee8ab7e72",
+   "units": [
+    {
+     "id": "p166.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אוקטט מורחב: PCl₅, SF₆ ו־SO₄²⁻ (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t93",
+      "theory:P14-t94",
+      "theory:P14-t98",
+      "theory:P14-t99"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 167,
+   "imageSha256": "8c2e0cdfa1c2b2a1a052a60d01a7e4be396cff3b55362028eb8b72f08ecfb9e2",
+   "units": [
+    {
+     "id": "p167.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אוקטט מורחב: PCl₅, SF₆ ו־SO₄²⁻ (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t93",
+      "theory:P14-t94",
+      "theory:P14-t98",
+      "theory:P14-t99"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 168,
+   "imageSha256": "0f204ba57bb4d5767df3bf5dc53ce943851526235263da6de2ea3a08acaef40c",
+   "units": [
+    {
+     "id": "p168.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "צורת מולקולה: מבנה לואיס אינו מראה צורה (שקופית 1 מתוך 3)",
+     "targets": [
+      "theory:P14-t03",
+      "theory:P14-t120"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 169,
+   "imageSha256": "5fca0b45c8d4515b705d3363bd8dc7d1e55d6b129ba2099623ab83031f31e4e8",
+   "units": [
+    {
+     "id": "p169.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "צורת מולקולה: מבנה לואיס אינו מראה צורה (שקופית 2 מתוך 3)",
+     "targets": [
+      "theory:P14-t03",
+      "theory:P14-t120"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 170,
+   "imageSha256": "64f86425dc6673c9960476677b6a14afe4177be88ffe5195a26620a7c6bcca99",
+   "units": [
+    {
+     "id": "p170.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "צורת מולקולה: מבנה לואיס אינו מראה צורה (שקופית 3 מתוך 3)",
+     "targets": [
+      "theory:P14-t03",
+      "theory:P14-t120"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 171,
+   "imageSha256": "a0b58cd2c8ca915825837179a5f7f955e1d07ed9401eacc8c600e8e0c7fb7e5b",
+   "units": [
+    {
+     "id": "p171.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "צורות מולקולה נוספות: משולשת, טטראדרית, דו־פירמידה ואוקטהדרלית (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t120",
+      "theory:P14-t177",
+      "theory:P14-t131",
+      "theory:P14-t132",
+      "theory:P14-t133",
+      "theory:P14-t134",
+      "theory:P14-t178",
+      "theory:P14-t135",
+      "theory:P14-t136",
+      "theory:P14-t137",
+      "theory:P14-t138",
+      "theory:P14-t139",
+      "theory:P14-t140",
+      "theory:P14-t179",
+      "theory:P14-t141",
+      "theory:P14-t142",
+      "theory:P14-t143",
+      "theory:P14-t144",
+      "theory:P14-t180"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 172,
+   "imageSha256": "1b0790f39ced40946c861945a5c2fdc01c396ff146965b9815053575d089e8a9",
+   "units": [
+    {
+     "id": "p172.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "צורות מולקולה נוספות: משולשת, טטראדרית, דו־פירמידה ואוקטהדרלית (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t120",
+      "theory:P14-t177",
+      "theory:P14-t131",
+      "theory:P14-t132",
+      "theory:P14-t133",
+      "theory:P14-t134",
+      "theory:P14-t178",
+      "theory:P14-t135",
+      "theory:P14-t136",
+      "theory:P14-t137",
+      "theory:P14-t138",
+      "theory:P14-t139",
+      "theory:P14-t140",
+      "theory:P14-t179",
+      "theory:P14-t141",
+      "theory:P14-t142",
+      "theory:P14-t143",
+      "theory:P14-t144",
+      "theory:P14-t180"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 173,
+   "imageSha256": "024c7205aedb8776fa64009957197197a7f61f5879d4a54e8d28ae065e128d62",
+   "units": [
+    {
+     "id": "p173.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "תורת VSEPR: דחיית זוגות אלקטרונים (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t120",
+      "theory:P14-t208"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 174,
+   "imageSha256": "63afb0a93f26d55ccb39ba78afd470ffa6862f99f7326613b1e9ff05509b29bf",
+   "units": [
+    {
+     "id": "p174.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "תורת VSEPR: דחיית זוגות אלקטרונים (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t120",
+      "theory:P14-t208"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 175,
+   "imageSha256": "9e96d1a54cb7221e8ebdb18ccd5058d30b1ea2b39aafda0793871f257a08d24f",
+   "units": [
+    {
+     "id": "p175.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "VSEPR: צעדי העבודה (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t121",
+      "theory:P14-t122",
+      "theory:P14-t123",
+      "theory:P14-t124"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 176,
+   "imageSha256": "02461bfeed39785baca94c343982222f353a0935d8d7fffd682ae1b3c150e08d",
+   "units": [
+    {
+     "id": "p176.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "VSEPR: צעדי העבודה (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t121",
+      "theory:P14-t122",
+      "theory:P14-t123",
+      "theory:P14-t124"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 177,
+   "imageSha256": "ccfcbe3726044bb2ade013d96b52164621faffdc4dd81eac0991a27a263e2a95",
+   "units": [
+    {
+     "id": "p177.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "סימוני VSEPR: A, X ו־E (שקופית 1 מתוך 3)",
+     "targets": [
+      "theory:P14-t122",
+      "theory:P14-t123"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 178,
+   "imageSha256": "f7ad822f38eb4e6e29f0101d12dc1de0ca01b5b7ff1adfd1a205582281afa8d3",
+   "units": [
+    {
+     "id": "p178.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "סימוני VSEPR: A, X ו־E (שקופית 2 מתוך 3)",
+     "targets": [
+      "theory:P14-t122",
+      "theory:P14-t123"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 179,
+   "imageSha256": "a6c8cebf01e811521b58b30da267012515449e2b70e09e8c0e85b47e333ca3b8",
+   "units": [
+    {
+     "id": "p179.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "סימוני VSEPR: A, X ו־E (שקופית 3 מתוך 3)",
+     "targets": [
+      "theory:P14-t122",
+      "theory:P14-t123"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 180,
+   "imageSha256": "30c9151d32e04001b24cc8195c9e635985691632282aec0251009ba0a1b21322",
+   "units": [
+    {
+     "id": "p180.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "טבלת הגיאומטריות לפי X+E (שקופית 1 מתוך 3)",
+     "targets": [
+      "theory:P14-t126",
+      "theory:P14-t127",
+      "theory:P14-t128",
+      "theory:P14-t129",
+      "theory:P14-t130",
+      "theory:P14-t177",
+      "theory:P14-t131",
+      "theory:P14-t132",
+      "theory:P14-t133",
+      "theory:P14-t134",
+      "theory:P14-t178",
+      "theory:P14-t135",
+      "theory:P14-t136",
+      "theory:P14-t137",
+      "theory:P14-t138",
+      "theory:P14-t139",
+      "theory:P14-t140",
+      "theory:P14-t179",
+      "theory:P14-t141",
+      "theory:P14-t142",
+      "theory:P14-t143",
+      "theory:P14-t144",
+      "theory:P14-t177",
+      "theory:P14-t131",
+      "theory:P14-t132",
+      "theory:P14-t133",
+      "theory:P14-t134",
+      "theory:P14-t178",
+      "theory:P14-t135",
+      "theory:P14-t136",
+      "theory:P14-t137",
+      "theory:P14-t138",
+      "theory:P14-t139",
+      "theory:P14-t140",
+      "theory:P14-t179",
+      "theory:P14-t141",
+      "theory:P14-t142",
+      "theory:P14-t143",
+      "theory:P14-t144",
+      "theory:P14-t180"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 181,
+   "imageSha256": "44ca1d8f83fafbfd3fb14206084f5b8ff93b3a0a62425b22997d638785ea8f27",
+   "units": [
+    {
+     "id": "p181.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "טבלת הגיאומטריות לפי X+E (שקופית 2 מתוך 3)",
+     "targets": [
+      "theory:P14-t126",
+      "theory:P14-t127",
+      "theory:P14-t128",
+      "theory:P14-t129",
+      "theory:P14-t130",
+      "theory:P14-t177",
+      "theory:P14-t131",
+      "theory:P14-t132",
+      "theory:P14-t133",
+      "theory:P14-t134",
+      "theory:P14-t178",
+      "theory:P14-t135",
+      "theory:P14-t136",
+      "theory:P14-t137",
+      "theory:P14-t138",
+      "theory:P14-t139",
+      "theory:P14-t140",
+      "theory:P14-t179",
+      "theory:P14-t141",
+      "theory:P14-t142",
+      "theory:P14-t143",
+      "theory:P14-t144",
+      "theory:P14-t177",
+      "theory:P14-t131",
+      "theory:P14-t132",
+      "theory:P14-t133",
+      "theory:P14-t134",
+      "theory:P14-t178",
+      "theory:P14-t135",
+      "theory:P14-t136",
+      "theory:P14-t137",
+      "theory:P14-t138",
+      "theory:P14-t139",
+      "theory:P14-t140",
+      "theory:P14-t179",
+      "theory:P14-t141",
+      "theory:P14-t142",
+      "theory:P14-t143",
+      "theory:P14-t144",
+      "theory:P14-t180"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 182,
+   "imageSha256": "f50c529b46b54aa99e6eefccb0ee4aac423fb6fce7effbf9d83541489d8cf26c",
+   "units": [
+    {
+     "id": "p182.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "טבלת הגיאומטריות לפי X+E (שקופית 3 מתוך 3)",
+     "targets": [
+      "theory:P14-t126",
+      "theory:P14-t127",
+      "theory:P14-t128",
+      "theory:P14-t129",
+      "theory:P14-t130",
+      "theory:P14-t177",
+      "theory:P14-t131",
+      "theory:P14-t132",
+      "theory:P14-t133",
+      "theory:P14-t134",
+      "theory:P14-t178",
+      "theory:P14-t135",
+      "theory:P14-t136",
+      "theory:P14-t137",
+      "theory:P14-t138",
+      "theory:P14-t139",
+      "theory:P14-t140",
+      "theory:P14-t179",
+      "theory:P14-t141",
+      "theory:P14-t142",
+      "theory:P14-t143",
+      "theory:P14-t144",
+      "theory:P14-t177",
+      "theory:P14-t131",
+      "theory:P14-t132",
+      "theory:P14-t133",
+      "theory:P14-t134",
+      "theory:P14-t178",
+      "theory:P14-t135",
+      "theory:P14-t136",
+      "theory:P14-t137",
+      "theory:P14-t138",
+      "theory:P14-t139",
+      "theory:P14-t140",
+      "theory:P14-t179",
+      "theory:P14-t141",
+      "theory:P14-t142",
+      "theory:P14-t143",
+      "theory:P14-t144",
+      "theory:P14-t180"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 183,
+   "imageSha256": "ea86322d092926d336c4287dde1cfd590a3aa59a5db5c2e7097f216fba238f89",
+   "units": [
+    {
+     "id": "p183.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "צורת PCl₃ (שקופית 1 מתוך 5)",
+     "targets": [
+      "theory:P14-t146",
+      "theory:P14-t147",
+      "theory:P14-t148",
+      "theory:P14-t149",
+      "theory:P14-t150"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 184,
+   "imageSha256": "c5bda2dca1513bafe3d9ab285f34d70f13036bf584dfdd631728d0bb2dca7ab7",
+   "units": [
+    {
+     "id": "p184.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "צורת PCl₃ (שקופית 2 מתוך 5)",
+     "targets": [
+      "theory:P14-t146",
+      "theory:P14-t147",
+      "theory:P14-t148",
+      "theory:P14-t149",
+      "theory:P14-t150"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 185,
+   "imageSha256": "23e209e3792eff4609a4b452bc20f3b9811606506009b8336e50d9eb1c87ba8d",
+   "units": [
+    {
+     "id": "p185.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "צורת PCl₃ (שקופית 3 מתוך 5)",
+     "targets": [
+      "theory:P14-t146",
+      "theory:P14-t147",
+      "theory:P14-t148",
+      "theory:P14-t149",
+      "theory:P14-t150"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 186,
+   "imageSha256": "f9c0f668ee7097e7964bc00792b43991b53272607e3c86aa6dc8bf53e62f6b9d",
+   "units": [
+    {
+     "id": "p186.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "צורת PCl₃ (שקופית 4 מתוך 5)",
+     "targets": [
+      "theory:P14-t146",
+      "theory:P14-t147",
+      "theory:P14-t148",
+      "theory:P14-t149",
+      "theory:P14-t150"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 187,
+   "imageSha256": "f7117fdea06303394b194d4216484de2b47236a72f44ecd62e6f01b4e182c400",
+   "units": [
+    {
+     "id": "p187.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "צורת PCl₃ (שקופית 5 מתוך 5)",
+     "targets": [
+      "theory:P14-t146",
+      "theory:P14-t147",
+      "theory:P14-t148",
+      "theory:P14-t149",
+      "theory:P14-t150"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 188,
+   "imageSha256": "b73f19dc9c5454dcadbf4864e804c60e415a875546eafef8d3e9192f0c37196a",
+   "units": [
+    {
+     "id": "p188.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "צורת ICl₄⁻ עם אוקטט מורחב (שקופית 1 מתוך 4)",
+     "targets": [
+      "theory:P14-t151",
+      "theory:P14-t152",
+      "theory:P14-t153"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 189,
+   "imageSha256": "578637b8e5254449e72bbed0c6b34c1d6e05e8538288d355202ca2078c962156",
+   "units": [
+    {
+     "id": "p189.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "צורת ICl₄⁻ עם אוקטט מורחב (שקופית 2 מתוך 4)",
+     "targets": [
+      "theory:P14-t151",
+      "theory:P14-t152",
+      "theory:P14-t153"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 190,
+   "imageSha256": "0941f537837368984e11fb67af7728cc550fe5be398dff6d302e5136a87a3dba",
+   "units": [
+    {
+     "id": "p190.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "צורת ICl₄⁻ עם אוקטט מורחב (שקופית 3 מתוך 4)",
+     "targets": [
+      "theory:P14-t151",
+      "theory:P14-t152",
+      "theory:P14-t153"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 191,
+   "imageSha256": "b3c5c1d53e07d0e2055b061fceff9d96dee442bb1bce83ef4404a0a31b66972b",
+   "units": [
+    {
+     "id": "p191.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "צורת ICl₄⁻ עם אוקטט מורחב (שקופית 4 מתוך 4)",
+     "targets": [
+      "theory:P14-t151",
+      "theory:P14-t152",
+      "theory:P14-t153"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 192,
+   "imageSha256": "f9508019e276fb7934b3a820a2c023d8162cb0520f8a5de5e8365df1f1b4bb91",
+   "units": [
+    {
+     "id": "p192.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "צורת SO₂ עם רזוננס (שקופית 1 מתוך 3)",
+     "targets": [
+      "theory:P14-t154",
+      "theory:P14-t155",
+      "theory:P14-t156"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 193,
+   "imageSha256": "9543a6fb3c614a3fd712b39dbdb2a56d3e512a9cad749c33f08c923e5d35c40e",
+   "units": [
+    {
+     "id": "p193.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "צורת SO₂ עם רזוננס (שקופית 2 מתוך 3)",
+     "targets": [
+      "theory:P14-t154",
+      "theory:P14-t155",
+      "theory:P14-t156"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 194,
+   "imageSha256": "b2d4a6512bd8e8d8d8b3ab6b39b562336cf9cbe19f7504d1628452a316d1942c",
+   "units": [
+    {
+     "id": "p194.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "צורת SO₂ עם רזוננס (שקופית 3 מתוך 3)",
+     "targets": [
+      "theory:P14-t154",
+      "theory:P14-t155",
+      "theory:P14-t156"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 195,
+   "imageSha256": "f1ff99d28ea316bdd81965932f2c91ebeac1fe9571d3a0924edd64aa43cf8614",
+   "units": [
+    {
+     "id": "p195.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "כמה אטומים מרכזיים: CH₃NCO (שקופית 1 מתוך 5)",
+     "targets": [
+      "theory:P14-t157",
+      "theory:P14-t158",
+      "theory:P14-t159",
+      "theory:P14-t160",
+      "theory:P14-t161"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 196,
+   "imageSha256": "7df8cc42f3971f6e2480f0f1afc716858b904b86aec986f5e0b048cb85807286",
+   "units": [
+    {
+     "id": "p196.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "כמה אטומים מרכזיים: CH₃NCO (שקופית 2 מתוך 5)",
+     "targets": [
+      "theory:P14-t157",
+      "theory:P14-t158",
+      "theory:P14-t159",
+      "theory:P14-t160",
+      "theory:P14-t161"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 197,
+   "imageSha256": "980a36143be8e4c4d5b78dab904f279015c861c138686ae95a1fff5983e316ce",
+   "units": [
+    {
+     "id": "p197.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "כמה אטומים מרכזיים: CH₃NCO (שקופית 3 מתוך 5)",
+     "targets": [
+      "theory:P14-t157",
+      "theory:P14-t158",
+      "theory:P14-t159",
+      "theory:P14-t160",
+      "theory:P14-t161"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 198,
+   "imageSha256": "7eb5de37838168940683fbf0205fde20c52ce33e76df27400e6df27b352b44d6",
+   "units": [
+    {
+     "id": "p198.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "כמה אטומים מרכזיים: CH₃NCO (שקופית 4 מתוך 5)",
+     "targets": [
+      "theory:P14-t157",
+      "theory:P14-t158",
+      "theory:P14-t159",
+      "theory:P14-t160",
+      "theory:P14-t161"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 199,
+   "imageSha256": "a64309081864d8399109dc52ed13da3c0a54ae6a14557b37d3770d6ba8e86079",
+   "units": [
+    {
+     "id": "p199.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "כמה אטומים מרכזיים: CH₃NCO (שקופית 5 מתוך 5)",
+     "targets": [
+      "theory:P14-t157",
+      "theory:P14-t158",
+      "theory:P14-t159",
+      "theory:P14-t160",
+      "theory:P14-t161"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 200,
+   "imageSha256": "841b4638338945c479ee103a2617a444125db328f7061392453c2cb488dd8788",
+   "units": [
+    {
+     "id": "p200.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מומנט דיפול: הפרדת מטען ויחידת דבי (שקופית 1 מתוך 3)",
+     "targets": [
+      "theory:P14-t164",
+      "theory:P14-t165"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 201,
+   "imageSha256": "7ce41f740a950bfe1e747ac359b93e9b61950e5a7bf2a4b1bcedae105c099b45",
+   "units": [
+    {
+     "id": "p201.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מומנט דיפול: הפרדת מטען ויחידת דבי (שקופית 2 מתוך 3)",
+     "targets": [
+      "theory:P14-t164",
+      "theory:P14-t165"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 202,
+   "imageSha256": "e7e067cef389a39768da5bc77a3f1ce55f2a44c0e941e6016c302880ee2b5696",
+   "units": [
+    {
+     "id": "p202.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מומנט דיפול: הפרדת מטען ויחידת דבי (שקופית 3 מתוך 3)",
+     "targets": [
+      "theory:P14-t164",
+      "theory:P14-t165"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 203,
+   "imageSha256": "29b13ddf6948621b726c3f41e3fe0ee0c87317872601edcb13daf5e5b14cbe48",
+   "units": [
+    {
+     "id": "p203.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "מומנט דיפול של HCl ומטען חלקי (שקופית 1 מתוך 3)",
+     "targets": [
+      "theory:P14-t166",
+      "theory:P14-t167",
+      "theory:P14-t168",
+      "theory:P14-t169",
+      "theory:P14-t170",
+      "theory:P14-t171",
+      "theory:P14-t172",
+      "theory:P14-t173",
+      "theory:P14-t174"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 204,
+   "imageSha256": "7ce7283f489d5873b05412cd77468318cd29f50c46d5e626d854f64d4cc2480a",
+   "units": [
+    {
+     "id": "p204.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "מומנט דיפול של HCl ומטען חלקי (שקופית 2 מתוך 3)",
+     "targets": [
+      "theory:P14-t166",
+      "theory:P14-t167",
+      "theory:P14-t168",
+      "theory:P14-t169",
+      "theory:P14-t170",
+      "theory:P14-t171",
+      "theory:P14-t172",
+      "theory:P14-t173",
+      "theory:P14-t174"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 205,
+   "imageSha256": "4e71a2dc46cda1f68e21f9a14b3d85f5aa90ef2c756fececba9ed136a7649593",
+   "units": [
+    {
+     "id": "p205.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "מומנט דיפול של HCl ומטען חלקי (שקופית 3 מתוך 3)",
+     "targets": [
+      "theory:P14-t166",
+      "theory:P14-t167",
+      "theory:P14-t168",
+      "theory:P14-t169",
+      "theory:P14-t170",
+      "theory:P14-t171",
+      "theory:P14-t172",
+      "theory:P14-t173",
+      "theory:P14-t174"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 206,
+   "imageSha256": "ff0afed69ea5d49c8b833486b0eafbb78ad532b9dcedb8bfc53755c10aa10ddd",
+   "units": [
+    {
+     "id": "p206.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "איך מודדים דיפול: חומר בין לוחות קבל (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t199"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 207,
+   "imageSha256": "c8f889606a7d244f084bcbed7a4c19f09ffc351a3e85be0019ea62cb1fcc8781",
+   "units": [
+    {
+     "id": "p207.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "איך מודדים דיפול: חומר בין לוחות קבל (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t199"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 208,
+   "imageSha256": "5cc493fb01113615dfc2a73a46289c944b3c2869046b536aa0f0b3e85463843f",
+   "units": [
+    {
+     "id": "p208.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מומנט דיפול הוא וקטור (שקופית 1 מתוך 2)",
+     "targets": [
+      "theory:P14-t175",
+      "theory:P14-t176",
+      "theory:P14-t200"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 209,
+   "imageSha256": "2a7dbea2161b416189d23b2e979db2d11467bca914e94116203f6dcab132466c",
+   "units": [
+    {
+     "id": "p209.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מומנט דיפול הוא וקטור (שקופית 2 מתוך 2)",
+     "targets": [
+      "theory:P14-t175",
+      "theory:P14-t176",
+      "theory:P14-t200"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 210,
+   "imageSha256": "05737ee6c0085edb1bb09cd2b77347757d639b1af2babe83a854bfb96e73243f",
+   "units": [
+    {
+     "id": "p210.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "בדקו את עצמכם: קוטביות של CO₂, H₂O, CCl₄ ועוד (שקופית 1 מתוך 5)",
+     "targets": [
+      "theory:P14-t175",
+      "theory:P14-t176",
+      "theory:P14-t200"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 211,
+   "imageSha256": "31aff51dd5dd5821bea6d72c937b419ff36c75943d42cc1200e4ca8b4db77328",
+   "units": [
+    {
+     "id": "p211.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "בדקו את עצמכם: קוטביות של CO₂, H₂O, CCl₄ ועוד (שקופית 2 מתוך 5)",
+     "targets": [
+      "theory:P14-t175",
+      "theory:P14-t176",
+      "theory:P14-t200"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 212,
+   "imageSha256": "81eb411cc177ac3f4dad415f33cc6c7485a878d512952a35d13af5c0f81db8f6",
+   "units": [
+    {
+     "id": "p212.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "בדקו את עצמכם: קוטביות של CO₂, H₂O, CCl₄ ועוד (שקופית 3 מתוך 5)",
+     "targets": [
+      "theory:P14-t175",
+      "theory:P14-t176",
+      "theory:P14-t200"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 213,
+   "imageSha256": "d73ae8a2f7b5ea0c5b0c60f09f1b10a5eca041d616cbd260e741b6a082186120",
+   "units": [
+    {
+     "id": "p213.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "בדקו את עצמכם: קוטביות של CO₂, H₂O, CCl₄ ועוד (שקופית 4 מתוך 5)",
+     "targets": [
+      "theory:P14-t175",
+      "theory:P14-t176",
+      "theory:P14-t200"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 214,
+   "imageSha256": "8b930f89ab993aaf6ab485ae0475c9a66ba6edb3a0fefc3220266f930a03e2ba",
+   "units": [
+    {
+     "id": "p214.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "בדקו את עצמכם: קוטביות של CO₂, H₂O, CCl₄ ועוד (שקופית 5 מתוך 5)",
+     "targets": [
+      "theory:P14-t175",
+      "theory:P14-t176",
+      "theory:P14-t200"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 215,
+   "imageSha256": "eaf7ad82f6fb22b7a1e7205bfd543c3a50443e33164aeb0dae9903e6a3ca2000",
+   "units": [
+    {
+     "id": "p215.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "תרגיל: אופי יוני של קשר H−O ממומנט הדיפול של מים (שקופית 1 מתוך 5)",
+     "targets": [
+      "theory:P14-t201",
+      "theory:P14-t202",
+      "theory:P14-t203",
+      "theory:P14-t204",
+      "theory:P14-t205",
+      "theory:P14-t206",
+      "theory:P14-t207"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 216,
+   "imageSha256": "9e67df3a4cfed9bb6eec9fab74814b2d6b3d80434815b75907b1584f1488a38a",
+   "units": [
+    {
+     "id": "p216.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "תרגיל: אופי יוני של קשר H−O ממומנט הדיפול של מים (שקופית 2 מתוך 5)",
+     "targets": [
+      "theory:P14-t201",
+      "theory:P14-t202",
+      "theory:P14-t203",
+      "theory:P14-t204",
+      "theory:P14-t205",
+      "theory:P14-t206",
+      "theory:P14-t207"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 217,
+   "imageSha256": "5fb16a3b145c6d026e46c50318e024d7c5d525624da2f24f34209c61bd1cae64",
+   "units": [
+    {
+     "id": "p217.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "תרגיל: אופי יוני של קשר H−O ממומנט הדיפול של מים (שקופית 3 מתוך 5)",
+     "targets": [
+      "theory:P14-t201",
+      "theory:P14-t202",
+      "theory:P14-t203",
+      "theory:P14-t204",
+      "theory:P14-t205",
+      "theory:P14-t206",
+      "theory:P14-t207"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 218,
+   "imageSha256": "3f3090be8d95f9de75b7b209411d5edc67f3dbdd97e8142f68ca451cc13cd762",
+   "units": [
+    {
+     "id": "p218.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "תרגיל: אופי יוני של קשר H−O ממומנט הדיפול של מים (שקופית 4 מתוך 5)",
+     "targets": [
+      "theory:P14-t201",
+      "theory:P14-t202",
+      "theory:P14-t203",
+      "theory:P14-t204",
+      "theory:P14-t205",
+      "theory:P14-t206",
+      "theory:P14-t207"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 219,
+   "imageSha256": "a7fb1cd6593c6cc2268b6b38575f91147a7d8e0ac0bc30e8f18af6963ba73b34",
+   "units": [
+    {
+     "id": "p219.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "תרגיל: אופי יוני של קשר H−O ממומנט הדיפול של מים (שקופית 5 מתוך 5)",
+     "targets": [
+      "theory:P14-t201",
+      "theory:P14-t202",
+      "theory:P14-t203",
+      "theory:P14-t204",
+      "theory:P14-t205",
+      "theory:P14-t206",
+      "theory:P14-t207"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 220,
+   "imageSha256": "c2c42879f1649a8b98ec2f6561a43d68444133ad9611a0bdb2dd3f5888ab944f",
+   "units": [
+    {
+     "id": "p220.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "פרמגנטי מול דיאמגנטי: אלקטרונים לא מזווגים מול מזווגים",
+     "targets": [
+      "theory:P14-t85"
+     ]
+    }
+   ]
+  }
+ ],
+ "lessonAdditions": [
+  {
+   "id": "a1",
+   "targets": [
+    "theory:P14-t35",
+    "theory:P14-t36",
+    "theory:P14-t37",
+    "theory:P14-t38",
+    "theory:P14-t39",
+    "theory:P14-t40",
+    "theory:P14-t41"
+   ],
+   "rationale": "שיטה ב׳, חיבור נקודות: קיצור של המחבר לשיטת הספירה. אינה שקופית בשיעורים."
+  },
+  {
+   "id": "a2",
+   "targets": [
+    "theory:P14-t91",
+    "theory:P14-t96",
+    "theory:P14-t97"
+   ],
+   "rationale": "מלכודת וסיכום סוגי החריגות: הסבר של המחבר שמרכז את שקופיות האוקטט. אינו שקופית."
+  },
+  {
+   "id": "a3",
+   "targets": [
+    "theory:P14-t105",
+    "theory:P14-t106",
+    "theory:P14-t107",
+    "theory:P14-t108",
+    "theory:P14-t109",
+    "theory:P14-t110",
+    "theory:P14-t111",
+    "theory:P14-t112",
+    "theory:P14-t113",
+    "theory:P14-t114",
+    "theory:P14-t115",
+    "theory:P14-t116",
+    "theory:P14-t117",
+    "theory:P14-t118"
+   ],
+   "rationale": "דוגמאות נוספות של המחבר (XeF₂, SF₄, NO₂) לאוקטט מורחב ורדיקל. אינן בשקופיות."
+  },
+  {
+   "id": "a4",
+   "targets": [
+    "theory:P14-t162"
+   ],
+   "rationale": "הערה של המחבר על זוויות אמיתיות; הערכים מקובלים ואינם מחומרי הקורס."
+  }
+ ]
+}

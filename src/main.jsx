@@ -56,7 +56,8 @@ import {glossary,parseGlossaryRoute} from './glossary-data.js';
 import {SourceTooltip} from './SourceTooltip.jsx';
 import {SearchBox} from './SearchBox.jsx';
 const courses=catalogue.courses.filter(c=>c.topics?.length).map(c=>({...c,topics:c.topics.map(t=>({...t,...t.content,color:t.spectrum?`color-mix(in srgb, ${wavelengthColor(t.spectrum.accentWave)} 65%, white)`:c.accent,wave:t.spectrum?.accentWave}))}));
-const readRoute=()=>decodeURIComponent(location.hash.slice(1));
+// A shared link can carry a broken escape; fall back to the raw text instead of crashing the app.
+const readRoute=()=>{const h=location.hash.slice(1);try{return decodeURIComponent(h)}catch{return h}};
 // Worked answers with several calculations (a compound, its fraction and its percent) set each calculation on its
 // own full LTR line via optional answerLines; the plain answer string stays as the fallback and for search.
 function AnswerBody({q}){return Array.isArray(q.answerLines)&&q.answerLines.length?<><div className="answer-lines">{q.answerLines.map((l,i)=>/[\u0590-\u05FF]/.test(l)?<p key={i} className="answer-text" dir="rtl">{l}</p>:<div key={i} className="answer-line" dir="ltr">{l}</div>)}</div>{q.answerNote?<p className="answer-note">{q.answerNote}</p>:null}</>:<SolutionText text={q.answer} Rich={Rich}/>}

@@ -1,0 +1,7 @@
+/* Share button and panel. Text is 18px or larger, targets 44px or taller. */
+.tool-share{margin:14px 0}
+.share-panel{margin-top:10px;display:grid;gap:10px}
+.share-url{width:100%;min-height:48px;font-size:18px}
+.share-link{display:inline-flex;align-items:center;text-decoration:none}
+.tool-share .tool-chip,.tool-share .tool-btn{min-width:44px}
+.share-link{justify-content:center}

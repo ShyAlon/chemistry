@@ -12,6 +12,9 @@ import {moResult,compareResult,parseSpecies,formulaOf,EXAMPLES as MO_EXAMPLES} f
 import {MoDiagram} from './MoDiagram.jsx';
 import './tools.css';
 import './mo.css';
+import './share.css';
+import {ShareBar} from './ShareBar.jsx';
+import {toolPath,setLiveLink} from './share.js';
 import './gas.css';
 
 const SEEN_KEY='spectra-tools-seen';
@@ -51,6 +54,7 @@ function VseprTool({initial}){
  useEffect(()=>{markSeen('vsepr')},[]);
  useEffect(()=>{setX(initial.x);setE(initial.e)},[initial.x,initial.e]);
  const r=vseprResult(x,e);
+ useEffect(()=>{setLiveLink(toolPath.vsepr(x,e))},[x,e]);
  const back=()=>{if(history.length>1)history.back();else location.hash='tools'};
  return <main className="topic-page ref-page tools-page">
   <PageTitle className="ref-title">צורת מולקולה (VSEPR)</PageTitle>
@@ -58,6 +62,7 @@ function VseprTool({initial}){
    <button className="tool-btn" onClick={back}>→ חזרה</button>
    <button className="tool-btn" onClick={()=>{setX(DEFAULT_INPUT.x);setE(DEFAULT_INPUT.e)}}>איפוס</button>
   </div>
+  {r&&<ShareBar path={toolPath.vsepr(x,e)} text={`צורת מולקולה (VSEPR): ${r.type}, ${r.shape}`}/>}
   <section className="tool-inputs panel" aria-label="קלט">
    <Stepper id="vs-x" label="אטומים קשורים" value={x} min={X_RANGE[0]} max={X_RANGE[1]} canDown={isValid(x-1,e)} canUp={isValid(x+1,e)} onChange={setX}/>
    <Stepper id="vs-e" label="זוגות לא קושרים" value={e} min={E_RANGE[0]} max={E_RANGE[1]} canDown={isValid(x,e-1)} canUp={isValid(x,e+1)} onChange={setE}/>
@@ -92,6 +97,8 @@ function LewisTool({initial}){
  useEffect(()=>{markSeen('lewis')},[]);
  useEffect(()=>{setText(initial.formula||'')},[initial.formula]);
  const r=lewisResult(text);
+ const lpath=toolPath.lewis(r.status==='ok'?r.formula:'');
+ useEffect(()=>{setLiveLink(lpath)},[lpath]);
  const back=()=>{if(history.length>1)history.back();else location.hash='tools'};
  const notes=[];
  if(r.status==='ok'){
@@ -106,6 +113,7 @@ function LewisTool({initial}){
    <button className="tool-btn" onClick={back}>→ חזרה</button>
    <button className="tool-btn" onClick={()=>setText('')}>איפוס</button>
   </div>
+  {r.status==='ok'&&<ShareBar path={lpath} text={`מבנה לואיס של ${r.formula}`}/>}
   <section className="tool-inputs panel" aria-label="קלט">
    <label className="tool-field"><span className="lbl">נוסחה</span>
     <input className="tools-filter tool-formula" dir="ltr" type="text" value={text} onChange={e=>setText(e.target.value)} placeholder="CO3^2-" autoComplete="off" autoCapitalize="off" spellCheck={false} aria-describedby="lw-hint"/></label>
@@ -264,6 +272,8 @@ function MoTool({initial}){
  useEffect(()=>{setText(initial.formula||'');setCmp(initial.compare||'')},[initial.formula,initial.compare]);
  const r=moResult(text);
  const c=cmp.trim()?compareResult(text,cmp):null;
+ const mpath=toolPath.mo(r.status==='ok'?r.formula:'',r.status==='ok'&&c&&c.status==='ok'?c.second.formula:'');
+ useEffect(()=>{setLiveLink(mpath)},[mpath]);
  const back=()=>{if(history.length>1)history.back();else location.hash='tools'};
  return <main className="topic-page ref-page tools-page">
   <PageTitle className="ref-title">אורביטלים מולקולריים (MO)</PageTitle>
@@ -271,6 +281,7 @@ function MoTool({initial}){
    <button className="tool-btn" onClick={back}>→ חזרה</button>
    <button className="tool-btn" onClick={()=>{setText('');setCmp('')}}>איפוס</button>
   </div>
+  {r.status==='ok'&&<ShareBar path={mpath} text={`אורביטלים מולקולריים (MO): ${r.formula}${c&&c.status==='ok'?' ו'+c.second.formula:''}`}/>}
   <section className="tool-inputs panel" aria-label="קלט">
    <label className="tool-field"><span className="lbl">מולקולה דו־אטומית או יון</span>
     <input className="tools-filter tool-formula" dir="ltr" type="text" value={text} onChange={e=>setText(e.target.value)} placeholder="NO+" autoComplete="off" autoCapitalize="off" spellCheck={false} aria-describedby="mo-hint"/></label>

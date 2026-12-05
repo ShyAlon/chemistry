@@ -237,6 +237,45 @@ try{
   const g=await js(`(()=>({small:[...document.querySelectorAll('.tools-page *')].filter(e=>e.children.length===0&&e.textContent.trim()&&parseFloat(getComputedStyle(e).fontSize)<18&&!e.closest('svg')).map(e=>e.textContent.slice(0,20)),tap:[...document.querySelectorAll('.tools-page button,.tools-page a,.tools-page input,.tools-page select')].filter(e=>e.getBoundingClientRect().height<44).map(e=>e.tagName),over:document.documentElement.scrollWidth>innerWidth}))()`);
   assert.deepEqual(g.small,[],'MO text is 18px or larger');assert.deepEqual(g.tap,[],'MO targets are 44px or taller');assert.ok(!g.over,'no overflow at '+width);
  }
+
+ // Share links: live address, share panel, hostile and broken links.
+ for(const width of [320,1280]){
+  await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
+  const fillN=(n,v)=>js(`(()=>{const i=document.querySelectorAll('.tool-formula')[${n}];Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,${JSON.stringify(v)});i.dispatchEvent(new Event('input',{bubbles:true}));return true})()`);
+  await call('Page.navigate',{url:'about:blank'});await wait(200);
+  await call('Page.navigate',{url:origin+'/chemistry/index.html#tools/lewis/NH4%2B'});await ready('.tool-formula');await wait(400);
+  assert.equal(await js(`document.querySelector('.tool-formula').value`),'NH4+','shared Lewis link prefills at '+width);
+  assert.ok((await js(`document.querySelector('.tool-formula-title').textContent`)).includes('NH₄⁺'),'shared Lewis link shows the ion at '+width);
+  await fillN(0,'NO3-');await wait(300);
+  assert.equal(await js(`location.hash`),'#tools/lewis/NO3-','live link follows typing at '+width);
+  await fillN(0,'NO+');await wait(300);
+  assert.equal(await js(`location.hash`),'#tools/lewis/NO%2B','plus sign is escaped in the live link at '+width);
+  assert.equal(await js(`document.querySelectorAll('.tool-share button').length`),1,'one share button at '+width);
+  await js(`document.querySelector('.tool-share button').click()`);await wait(250);
+  const sh=await js(`(()=>({url:document.querySelector('.share-url').value,links:[...document.querySelectorAll('.share-link')].map(a=>a.getAttribute('href')),copy:!![...document.querySelectorAll('.share-panel .tool-chip')].find(b=>b.textContent.includes('העתקת')),rel:[...document.querySelectorAll('.share-link')].every(a=>a.rel.includes('noopener')&&a.target==='_blank'),small:[...document.querySelectorAll('.tool-share *')].filter(e=>e.children.length===0&&e.textContent.trim()&&parseFloat(getComputedStyle(e).fontSize)<18).map(e=>e.textContent),tap:[...document.querySelectorAll('.tool-share button,.tool-share a,.tool-share input')].filter(e=>e.getBoundingClientRect().height<44||e.getBoundingClientRect().width<44).map(e=>e.tagName),over:document.documentElement.scrollWidth>innerWidth}))()`);
+  assert.equal(sh.url,origin+'/chemistry/index.html#tools/lewis/NO%2B','share url at '+width);
+  assert.equal(sh.links.length,3);assert.ok(sh.links[0].startsWith('https://wa.me/?text='));assert.ok(sh.links[1].startsWith('https://t.me/share/url?'));assert.ok(sh.links[2].startsWith('https://twitter.com/intent/tweet?'));
+  assert.ok(sh.copy&&sh.rel,'copy button and safe link attributes at '+width);
+  assert.deepEqual(sh.small,[],'share text is 18px or larger');assert.deepEqual(sh.tap,[],'share targets are 44px or taller');assert.ok(!sh.over,'no overflow with the share panel at '+width);
+  // MO with compare
+  await call('Page.navigate',{url:'about:blank'});await wait(200);
+  await call('Page.navigate',{url:origin+'/chemistry/index.html#tools/mo/O2/O2-'});await ready('.tool-formula');await wait(400);
+  assert.ok((await js(`document.querySelector('[aria-label="השוואה"]').textContent`)).includes('π*2p'),'shared MO compare link at '+width);
+  await fillN(1,'O2^2-');await wait(300);
+  assert.equal(await js(`location.hash`),'#tools/mo/O2/O2%5E2-','MO live link keeps the compare species at '+width);
+  // VSEPR
+  await call('Page.navigate',{url:'about:blank'});await wait(200);
+  await call('Page.navigate',{url:origin+'/chemistry/index.html#tools/vsepr/3-1'});await ready('.tool-result');await wait(300);
+  assert.equal(await js(`document.querySelectorAll('.tool-share button').length`),1,'VSEPR share button at '+width);
+  // broken and hostile links do not crash or prefill
+  await call('Page.navigate',{url:'about:blank'});await wait(200);
+  await call('Page.navigate',{url:origin+'/chemistry/index.html#tools/lewis/%E0%A4%A'});await wait(900);
+  assert.equal(await js(`!!document.querySelector('.header-tools')`),true,'broken escape does not crash the app at '+width);
+  await call('Page.navigate',{url:'about:blank'});await wait(200);
+  await call('Page.navigate',{url:origin+'/chemistry/index.html#tools/lewis/%3Cimg%20src%3Dx%20onerror%3D1%3E'});await ready('.tool-formula');await wait(300);
+  assert.equal(await js(`document.querySelector('.tool-formula').value`),'','hostile formula is not prefilled at '+width);
+  assert.equal(await js(`!!document.querySelector('.tool-result svg, .tool-result .tool-steps')`),false,'hostile formula gives no result at '+width);
+ }
  await call('Emulation.setDeviceMetricsOverride',{width:1280,height:700,deviceScaleFactor:1,mobile:false});
  await call('Page.navigate',{url:origin+'/chemistry/index.html#/course/84101/G1'});await ready('.header-tools');await wait(500);
  const wide=await js(`[...document.querySelectorAll('.header-tools button')].filter(e=>getComputedStyle(e).display!=='none'&&!e.closest('.hd-more')).map(e=>e.textContent.trim())`);

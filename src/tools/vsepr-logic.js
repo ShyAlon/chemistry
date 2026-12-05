@@ -1,3 +1,4 @@
+import {cleanFormula} from './share.js';
 // VSEPR tool logic: the shape for X bonded atoms and E lone pairs on the central atom.
 // Shapes and names come from the course geometry table; angles are the accepted textbook values.
 import {GEOMETRY_ROWS} from '../geometry-table-data.js';
@@ -47,8 +48,8 @@ export function parseToolsRoute(route){
  const p=route.replace(/^\/?/,'').split('/').filter(Boolean);
  if(p[0]!=='tools')return null;
  if(!p[1])return {tool:''};
- if(p[1]==='lewis')return {tool:'lewis',formula:p.slice(2).join('/')};
- if(p[1]==='mo')return {tool:'mo',formula:p[2]||'',compare:p[3]||''};
+ if(p[1]==='lewis')return {tool:'lewis',formula:cleanFormula(p.slice(2).join('/'))};
+ if(p[1]==='mo')return {tool:'mo',formula:cleanFormula(p[2]),compare:cleanFormula(p[3])};
  if(p[1]==='gas')return {tool:'gas'};
  if(p[1]==='gas-real')return {tool:'gas-real'};
  if(p[1]!=='vsepr')return {tool:'',invalid:true};

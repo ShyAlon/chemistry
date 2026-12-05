@@ -101,3 +101,26 @@ test('long equations render as inline-block equation runs; text, words and short
  const rule=css.match(/(?:^|[}\n])\.bidi-run\.bidi-eq\{[^}]*\}/)[0];assert.match(css,/@media\(max-width:800px\)\{[^@]*\.solution \.bidi-run\.bidi-eq\{display:block\}/);
  assert.match(rule,/display:inline-block/);assert.match(rule,/max-width:100%/);assert.match(rule,/text-align:left/);assert.match(rule,/vertical-align:baseline/);assert.ok(!/nowrap/.test(rule));assert.match(css,/\.bidi-eq \.math-root\{white-space:normal\}/);
 });
+
+test('a formula label with a numeric value keeps label, colon and value in reading order',async()=>{
+ const {bidiElement:display}=await import('../src/bidi-display.js');
+ const html=text=>renderToStaticMarkup(display('p',null,text));
+ for(const [text,label,value] of [['PCl₃: 26 אלקטרוני ערכיות','PCl₃','26'],['ICl₄⁻: 36 אלקטרוני ערכיות','ICl₄⁻','36'],['כתוב SO₂: 18 אלקטרוני','SO₂','18']]){
+  const out=html(text);
+  assert.ok(out.includes('</span></bdi>: <bdi dir="ltr" class="bidi-run bidi-short">'+value+'</bdi> ')||out.includes('</bdi>: <bdi dir="ltr" class="bidi-run bidi-short">'+value+'</bdi> '),text+' -> '+out);
+  assert.ok(!new RegExp('<bdi[^>]*>[^<]*'+label.slice(0,2)+'[^<]*: '+value).test(out),'label and value are never one run: '+out);
+ }
+ assert.ok(html('יחס 1 : 5 הוא').includes('1 : 5'));
+ assert.ok(!html('כתוב PCl₃: חומר').includes('</bdi>: <bdi'));
+
+ // Only a short plain value splits off. A label before a whole equation keeps its colon with the formula, and a left-to-right box is left alone.
+ assert.ok(!html('H₂O: 2×1.008 + 15.999 = 18.015 u').includes('</bdi>: <bdi'));
+ assert.ok(!html('אטומי Li: 0.07205×6.022×10²³ = 4.339×10²². אטומי').includes('</bdi>: <bdi'));
+ assert.ok(!renderToStaticMarkup(display('div',{dir:'ltr',className:'display-math split-eq'},'H₂O: 26 אלקטרוני')).includes('</bdi>: <bdi'));
+});
+test('Hebrew display equations isolate each operand so counts read in order',async()=>{
+ const {Formula}=await import('../src/Formula.js');
+ const html=renderToStaticMarkup(React.createElement(Formula,{text:'3 קשרים + 1 LP = 4 קבוצות'}));
+ assert.equal((html.match(/<bdi dir="rtl">/g)||[]).length,3);assert.match(html,/<bdi dir="rtl">[^<]*<span[^>]*>1<\/span> LP<\/bdi> = /);
+ const par=renderToStaticMarkup(React.createElement(Formula,{text:'(2 + 1)/3 ממוצע'}));assert.ok(!par.includes('<bdi'));
+});

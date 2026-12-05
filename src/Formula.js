@@ -59,7 +59,17 @@ const displayTokens=nodes=>{
  }
  return out.map((x,i)=>typeof x==='string'?x:React.cloneElement(x,{key:'d'+i}));
 };
-const displayLine=line=>displayTokens(mathLine(line));
+// A Hebrew display line is one right-to-left sequence of operands. Each operand between top-level signs is its own isolate, so
+// "3 קשרים + 1 LP = 4 קבוצות" reads in order instead of merging "1 LP = 4" into a single left-to-right run.
+const OPERAND_SIGN=/ (=|\+|−|→|⇒|≈|←) /g;
+const splitOperands=line=>{const parts=[];let last=0,depth=0,m;const marks=[];for(let i=0;i<line.length;i++){const c=line[i];if('([{'.includes(c))depth++;else if(')]}'.includes(c))depth=Math.max(0,depth-1);marks[i]=depth}
+ OPERAND_SIGN.lastIndex=0;while((m=OPERAND_SIGN.exec(line))){if(marks[m.index]>0)continue;parts.push(line.slice(last,m.index),m[1]);last=m.index+m[0].length}
+ parts.push(line.slice(last));return parts};
+const displayLine=line=>{
+ if(!/[\u0590-\u05ff]/.test(line))return displayTokens(mathLine(line));
+ const parts=splitOperands(line);if(parts.length<3)return displayTokens(mathLine(line));
+ const out=[];parts.forEach((p,i)=>{if(i%2){out.push(' ',p,' ')}else out.push(React.createElement('bdi',{key:'o'+i,dir:'rtl'},...displayTokens(mathLine(p))))});
+ return out};
 function PlainDisplay({text,typeset,variant,card}){if(variant==='compact'||variant==='print')return React.createElement(CompactFace,{text:typeset||text,raw:variant==='print'});return React.createElement('div',{className:card?'display-math eq-card':'display-math',dir:mathDir(text),tabIndex:0,'aria-label':'נוסחה'},...resolveConstants(typeset||text).split(/ {3,}/).map((line,i)=>React.createElement('div',{key:i},...displayLine(line))));}
 
 // A formula with a symbol popup. The trigger is the formula itself: hovering it

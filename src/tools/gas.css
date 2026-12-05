@@ -1,0 +1,12 @@
+/* Gas calculator: input rows. Text is 18px or larger, targets 44px or taller. */
+.gas-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 104px;gap:8px;align-items:center}
+.gas-row .lbl{line-height:1.4}
+.gas-row .gas-in{margin:0;min-height:52px;text-align:left}
+.gas-q{display:grid;place-items:center;min-height:52px;border:1px dashed var(--accent);border-radius:26px;font-size:26px;font-weight:700}
+.gas-unit{direction:ltr;text-align:left;text-align-last:left;min-height:52px;padding:4px 8px;border:1px solid #3c4d66;border-radius:26px;background:#0c1422;color:#e8edf6;font:inherit}
+.gas-unit:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gas-unit-fixed{padding-inline-start:12px}
+.gas-err{grid-column:1/-1;margin:0;color:#ff9b9b;line-height:1.5}
+.gas-pick{display:grid;gap:6px}
+.gas-row.is-unknown .lbl{font-weight:700}
+@media(max-width:420px){.gas-row{grid-template-columns:minmax(0,1fr) 96px}.gas-row .lbl{grid-column:1/-1}}

@@ -124,7 +124,7 @@ try{
   await js(`[...document.querySelectorAll('.tool-bar .tool-btn')].find(b=>b.textContent.includes('חזרה')).click()`);await wait(500);
   assert.ok((await js('location.hash')).includes('references/geometry'),'back returns to the geometry table');
   await call('Page.navigate',{url:origin+'/chemistry/index.html#/tools'});await ready('.tools-filter');await wait(300);
-  assert.equal(await js(`document.querySelectorAll('.tool-card').length`),2);
+  assert.equal(await js(`document.querySelectorAll('.tool-card').length`),3);
   await js(`(()=>{const i=document.querySelector('.tools-filter');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,'zzz');i.dispatchEvent(new Event('input',{bubbles:true}))})()`);await wait(200);
   assert.equal(await js(`document.querySelectorAll('.tool-card').length`),0,'filter hides non-matching tools');
   await js(`(()=>{const i=document.querySelector('.tools-filter');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,'צורה');i.dispatchEvent(new Event('input',{bubbles:true}))})()`);await wait(200);
@@ -154,6 +154,33 @@ try{
   await setText('xx');await wait(200);assert.ok((await js(`document.querySelector('.tools-empty').textContent`)).includes('לא הצלחתי'),'unreadable note');
   await js(`[...document.querySelectorAll('.tool-bar .tool-btn')].find(b=>b.textContent.includes('איפוס')).click()`);await wait(150);
   assert.equal(await js(`document.querySelector('.tool-formula').value`),'');assert.equal(await js(`document.querySelector('.tool-result')`),null,'reset clears the result');
+ }
+
+ // Ideal gas tool: unknown picker, unit selects, substituted steps, layout checks.
+ for(const width of [320,390,1280]){
+  await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
+  await call('Page.navigate',{url:origin+'/chemistry/index.html#/tools/gas'});await ready('.gas-row');await wait(300);
+  const fill=(id,v)=>js(`(()=>{const i=document.getElementById(${JSON.stringify(id)});Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,${JSON.stringify(v)});i.dispatchEvent(new Event('input',{bubbles:true}))})()`);
+  const pick=(sel,v)=>js(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value').set.call(e,${JSON.stringify(v)});e.dispatchEvent(new Event('change',{bubbles:true}))})()`);
+  await js(`[...document.querySelectorAll('.tool-bar .tool-btn')].find(b=>b.textContent.includes('איפוס')).click()`);await wait(200);
+  assert.equal(await js(`!!document.querySelector('.tool-result')`),false,'no result before input');
+  await js(`[...document.querySelectorAll('.gas-pick .tool-chip')].find(b=>b.textContent.includes('(P)')||b.textContent.includes('P')&&b.textContent.includes('לחץ')).click()`);await wait(150);
+  await fill('gas-v','5');await fill('gas-n','2');await fill('gas-t','300');await wait(250);
+  assert.equal(await js(`document.querySelector('.tool-formula-title').textContent`),'P = 9.847 atm','ideal gas answer at '+width);
+  const lines=await js(`[...document.querySelectorAll('.tool-step .line')].map(e=>({t:e.textContent,ltr:!!e.querySelector('bdi[dir=ltr]')}))`);
+  assert.ok(lines.some(l=>l.t.replace(/\u00A0/g,' ')==='P = (2 mol × 0.08206 L·atm/(mol·K) × 300 K) / 5 L'&&l.ltr),'substitution line is one left-to-right run at '+width);
+  await pick('select[aria-label="יחידה של טמפרטורה"]','°C');await wait(200);
+  await fill('gas-t','25');await wait(250);
+  assert.ok((await js(`document.querySelector('.tool-formula-title').textContent`)).startsWith('P = 9.786'),'Celsius converted');
+  await fill('gas-t','1,000');await wait(250);
+  assert.ok((await js(`document.querySelector('.gas-err').textContent`)).includes('מפריד אלפים'),'thousands separator is rejected');
+  await fill('gas-t','-300');await wait(250);
+  assert.ok((await js(`document.querySelector('.gas-err').textContent`)).includes('0 K'),'below absolute zero is explained');
+  const g=await js(`(()=>({small:[...document.querySelectorAll('.tools-page *')].filter(e=>e.children.length===0&&e.textContent.trim()&&parseFloat(getComputedStyle(e).fontSize)<18&&!e.closest('svg')).map(e=>e.textContent.slice(0,20)),tap:[...document.querySelectorAll('.tools-page button,.tools-page a,.tools-page input,.tools-page select')].filter(e=>e.getBoundingClientRect().height<44).map(e=>e.tagName),over:document.documentElement.scrollWidth>innerWidth}))()`);
+  assert.deepEqual(g.small,[],'gas tool text is 18px or larger');assert.deepEqual(g.tap,[],'gas tool targets are 44px or taller');assert.ok(!g.over,'no overflow at '+width);
+  await js(`[...document.querySelectorAll('.tool-chip')].find(b=>b.textContent.includes('O₂')).click()`);await wait(250);
+  assert.ok(!!(await js(`!!document.getElementById('gas-molar')`)),'molar mass field appears for grams');
+  assert.equal(await js(`document.querySelector('.tool-formula-title').textContent`),'V = 12.23 L','grams example');
  }
  await call('Emulation.setDeviceMetricsOverride',{width:1280,height:700,deviceScaleFactor:1,mobile:false});
  await call('Page.navigate',{url:origin+'/chemistry/index.html#/course/84101/G1'});await ready('.header-tools');await wait(500);

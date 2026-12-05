@@ -48,6 +48,7 @@ export function parseToolsRoute(route){
  if(p[0]!=='tools')return null;
  if(!p[1])return {tool:''};
  if(p[1]==='lewis')return {tool:'lewis',formula:p.slice(2).join('/')};
+ if(p[1]==='gas')return {tool:'gas'};
  if(p[1]!=='vsepr')return {tool:'',invalid:true};
  const m=/^(\d)-(\d)$/.exec(p[2]||'');
  const x=m?+m[1]:DEFAULT_INPUT.x,e=m?+m[2]:DEFAULT_INPUT.e;
@@ -57,6 +58,7 @@ export const TOOLS=[
  {id:'vsepr',title:'צורת מולקולה (VSEPR)',blurb:'מהי הצורה והזווית של מולקולה, לפי מספר הקשרים והזוגות הלא קושרים.',input:'בוחרים מספר אטומים קשורים וזוגות לא קושרים',keywords:'vsepr גאומטריה צורה זווית קשר זוג לא קושר טטראדר מכופפת פירמידה אוקטהדר'}
 
  ,{id:'lewis',title:'מבנה לואיס',blurb:'מבנה לואיס של מולקולה או יון, כולל כל מבני התהודה, עם מטענים פורמליים.',input:'כותבים נוסחה של מולקולה או יון',keywords:'lewis לואיס תהודה רזוננס מטען פורמלי אלקטרוני ערכיות אוקטט'}
+ ,{id:'gas',title:'גז אידיאלי',blurb:'חישוב לחץ, נפח, כמות חומר או טמפרטורה לפי PV = nRT, עם הצבה ויחידות.',input:'בוחרים את הנעלם וממלאים את שלושת הנתונים',keywords:'gas גז אידיאלי pv nrt לחץ נפח טמפרטורה מולים קלווין אטמוספרה r'}
 ];
 export function filterTools(q){
  const s=q.trim().toLowerCase();

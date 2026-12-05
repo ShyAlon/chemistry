@@ -29,7 +29,7 @@ test('every example works and the steps add up', () => {
 });
 test('route and filter know the Lewis tool', () => {
  assert.deepEqual(parseToolsRoute('/tools/lewis/CO₃²⁻'),{tool:'lewis',formula:'CO₃²⁻'});assert.deepEqual(parseToolsRoute('tools/lewis'),{tool:'lewis',formula:''});
- assert.equal(filterTools('לואיס').length,1);assert.equal(filterTools('תהודה').length,1);assert.equal(filterTools('').length,2);
+ assert.equal(filterTools('לואיס').length,1);assert.equal(filterTools('תהודה').length,1);assert.equal(filterTools('').length,3);
 });
 test('step wording is right for chains, radicals and single electrons', () => {
  const h2o2=lewisResult('H₂O₂');assert.equal(h2o2.status,'ok');assert.match(h2o2.steps[1].title,/השלד/);assert.match(h2o2.steps[1].line,/^4 אטומים, 3 קשרים, בלי אטום מרכזי יחיד$/);

@@ -1,0 +1,9 @@
+/* Equation lines cut out of Hebrew paragraphs: centered, one idea per block, and never wider than the column. */
+.split-eq{margin:10px auto;font-size:1.05em}
+.split-text{margin:.4em 0}
+.question-prompt{font-size:24px;line-height:1.7;font-weight:500;overflow-wrap:anywhere}@media(max-width:520px){.question-prompt{font-size:23px}}.question-prompt .split-eq{font-size:20px}
+@media(max-width:480px){.split-eq{font-size:18px;padding:12px 14px}}
+/* A boxed equation wraps instead of scrolling sideways: formula chips stay whole, the runs between them may break. */
+.split-eq{white-space:normal;overflow-x:visible;overflow-wrap:break-word}
+.split-eq .bidi-run{white-space:normal}
+.split-eq .el-pill{white-space:nowrap}

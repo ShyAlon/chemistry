@@ -48,6 +48,7 @@ export function parseToolsRoute(route){
  if(p[0]!=='tools')return null;
  if(!p[1])return {tool:''};
  if(p[1]==='lewis')return {tool:'lewis',formula:p.slice(2).join('/')};
+ if(p[1]==='mo')return {tool:'mo',formula:p[2]||'',compare:p[3]||''};
  if(p[1]==='gas')return {tool:'gas'};
  if(p[1]==='gas-real')return {tool:'gas-real'};
  if(p[1]!=='vsepr')return {tool:'',invalid:true};
@@ -59,6 +60,7 @@ export const TOOLS=[
  {id:'vsepr',title:'צורת מולקולה (VSEPR)',blurb:'מהי הצורה והזווית של מולקולה, לפי מספר הקשרים והזוגות הלא קושרים.',input:'בוחרים מספר אטומים קשורים וזוגות לא קושרים',keywords:'vsepr גאומטריה צורה זווית קשר זוג לא קושר טטראדר מכופפת פירמידה אוקטהדר'}
 
  ,{id:'lewis',title:'מבנה לואיס',blurb:'מבנה לואיס של מולקולה או יון, כולל כל מבני התהודה, עם מטענים פורמליים.',input:'כותבים נוסחה של מולקולה או יון',keywords:'lewis לואיס תהודה רזוננס מטען פורמלי אלקטרוני ערכיות אוקטט'}
+ ,{id:'mo',title:'אורביטלים מולקולריים (MO)',blurb:'דיאגרמת MO של מולקולה דו־אטומית או יון: מילוי, סדר קשר ומגנטיות, עם השוואה בין חלקיקים.',input:'כותבים מולקולה דו־אטומית או יון',keywords:'mo מסלולים אורביטלים מולקולריים סדר קשר פאראמגנטי דיאמגנטי σ π אנטי קושר n2 o2 co no'}
  ,{id:'gas',title:'גז אידיאלי',blurb:'חישוב לחץ, נפח, כמות חומר או טמפרטורה לפי PV = nRT, עם הצבה ויחידות.',input:'בוחרים את הנעלם וממלאים את שלושת הנתונים',keywords:'gas גז אידיאלי pv nrt לחץ נפח טמפרטורה מולים קלווין אטמוספרה r'}
  ,{id:'gas-real',title:'גז אמיתי (ואן דר ואלס)',blurb:'לחץ ומקדם דחיסות לפי משוואת ואן דר ואלס, או a ממקדם דחיסות, עם הצבה ויחידות.',input:'כותבים n, V, T, a ו־b',keywords:'gas real גז אמיתי ואן דר ואלס van der waals מקדם דחיסות z a b לחץ'}
 ];

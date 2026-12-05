@@ -8,7 +8,10 @@ import {LewisSvg} from '../lewis-svg.js';
 import {lewisResult,EXAMPLES as LEWIS_EXAMPLES} from './lewis-logic.js';
 import {gasResult,VARS,SYM,NAMES,UNITS,DEFAULT_UNITS,EXAMPLES as GAS_EXAMPLES} from './gas-logic.js';
 import {realGasResult,MODES,KNOWN_GASES,REAL_EXAMPLES,REAL_UNITS,DEFAULT_REAL_UNITS,BAD_NAMES} from './real-gas-logic.js';
+import {moResult,compareResult,parseSpecies,formulaOf,EXAMPLES as MO_EXAMPLES} from './mo-logic.js';
+import {MoDiagram} from './MoDiagram.jsx';
 import './tools.css';
+import './mo.css';
 import './gas.css';
 
 const SEEN_KEY='spectra-tools-seen';
@@ -69,7 +72,7 @@ function VseprTool({initial}){
       <dt>זווית קשר</dt><dd><Ltr text={r.angle}/></dd></dl>
     </div>
    </div>
-   <div className="tool-steps">{r.steps.map((s,i)=><details className="tool-step" key={i+s.title} open><summary><span className="n" dir="ltr">{i+1}</span>{s.title}</summary>
+   <div className="tool-steps mo-steps">{r.steps.map((s,i)=><details className="tool-step" key={i+s.title} open><summary><span className="n" dir="ltr">{i+1}</span>{s.title}</summary>
     <p className="line"><Line text={s.line}/></p><p className="why">{s.why}</p></details>)}</div>
   </section>}
   <nav className="tool-links" aria-label="תרגול קשור"><a href="#/references/geometry">טבלת הגאומטריות</a><a href="#/course/84102/P14">הנושא: מבנה לואיס, רזוננס, VSEPR וקוטביות</a><a href="#/tools">כל הכלים</a></nav>
@@ -114,7 +117,7 @@ function LewisTool({initial}){
     <h2 className="tool-formula-title"><bdi dir="ltr">{r.formula}</bdi>{r.resonance?<span className="tool-count"> · {r.forms.length} מבני תהודה</span>:null}</h2>
     <div className="lewis-forms">{r.forms.map((f,i)=><div className="lewis-form" key={i}>{i>0&&<span className="lewis-arrow" aria-hidden="true">↔</span>}<LewisSvg st={f} total={r.charge} label={'מבנה לואיס של '+r.formula+(r.forms.length>1?', מבנה '+(i+1)+' מתוך '+r.forms.length:'')}/></div>)}</div>
     {notes.length>0&&<ul className="tool-notes">{notes.map((n,i)=><li key={i}>{n}</li>)}</ul>}
-    <div className="tool-steps">{r.steps.map((s,i)=><details className="tool-step" key={i+s.title} open><summary><span className="n" dir="ltr">{i+1}</span>{s.title}</summary>
+    <div className="tool-steps mo-steps">{r.steps.map((s,i)=><details className="tool-step" key={i+s.title} open><summary><span className="n" dir="ltr">{i+1}</span>{s.title}</summary>
      <p className="line"><Line text={s.line}/></p><p className="why">{s.why}</p></details>)}</div>
    </>:<p className="tools-empty">{LEWIS_NOTES[r.status]||LEWIS_NOTES.none}</p>}
   </section>}
@@ -173,7 +176,7 @@ function GasTool(){
   {r.status==='need'&&<p className="tools-empty" aria-live="polite">חסר עוד: {r.missing.map(k=>NAMES[k]).join(', ')}.</p>}
   {r.status==='ok'&&<section className="tool-result panel" aria-live="polite" aria-label="תוצאה">
    <h2 className="tool-formula-title"><bdi dir="ltr">{r.answerText}</bdi></h2>
-   <div className="tool-steps">{r.steps.map((s,i)=><details className="tool-step" key={i+s.title} open><summary><span className="n" dir="ltr">{i+1}</span>{s.title}</summary>
+   <div className="tool-steps mo-steps">{r.steps.map((s,i)=><details className="tool-step" key={i+s.title} open><summary><span className="n" dir="ltr">{i+1}</span>{s.title}</summary>
     {s.lines.map((l,j)=><p className="line" key={j}><GasLine text={l}/></p>)}<p className="why"><LtrRuns text={s.why}/></p></details>)}</div>
   </section>}
   <nav className="tool-links" aria-label="קישורים"><a href="#/tools/gas-real">גז אמיתי (ואן דר ואלס)</a><a href="#/tools">כל הכלים</a></nav>
@@ -230,15 +233,74 @@ function RealGasTool(){
   {r.status==='ok'&&<section className="tool-result panel" aria-live="polite" aria-label="תוצאה">
    <h2 className="tool-formula-title">{r.answerText.split(', ').map((x,i,all)=><React.Fragment key={i}>{i>0&&' '}<bdi dir="ltr" className="nw">{x+(i<all.length-1?',':'')}</bdi></React.Fragment>)}</h2>
    {r.warn==='negative'&&<p className="gas-err">הלחץ יצא שלילי. המודל לא מתאר את המצב הזה (למשל טמפרטורה נמוכה מדי), ולכן אין לו משמעות פיזיקלית.</p>}
-   <div className="tool-steps">{r.steps.map((s,i)=><details className="tool-step" key={i+s.title} open><summary><span className="n" dir="ltr">{i+1}</span>{s.title}</summary>
+   <div className="tool-steps mo-steps">{r.steps.map((s,i)=><details className="tool-step" key={i+s.title} open><summary><span className="n" dir="ltr">{i+1}</span>{s.title}</summary>
     {s.lines.map((l,j)=><p className="line" key={j}><GasLine text={l}/></p>)}<p className="why"><LtrRuns text={s.why}/></p></details>)}</div>
   </section>}
   <nav className="tool-links" aria-label="קישורים"><a href="#/tools/gas">גז אידיאלי</a><a href="#/tools">כל הכלים</a></nav>
  </main>;
 }
 
+// Mixed Hebrew and Latin text: every non-Hebrew run (symbols, numbers, units) is one left-to-right run.
+const MoRuns=({text})=>text.split(/([א-ת]+(?:[־'"][א-ת]+)*)/g).map((p,i)=>{
+ if(i%2||!/[A-Za-z0-9*σπ]/.test(p))return p;
+ const m=/^([\s־,.:;()]*)([\s\S]*?)([\s,.:;()]*)$/.exec(p);
+ return <React.Fragment key={i}>{m[1]}<bdi dir="ltr">{m[2]}</bdi>{m[3]}</React.Fragment>;
+});
+const MO_BAD={format:'לא הצלחתי לקרוא את הנוסחה. כותבים שני אטומים, למשל N2, O2- או CO+. מולקולה עם שלושה אטומים, כמו CO2, מחוץ לכלי.',atoms:'הכלי מכיר רק את האטומים H, He, Li, Be, B, C, N, O, F ו־Ne.',periods:'בקורס יש רק דו־אטומיות של אטומים מאותו מחזור (מחזור 1 או 2). H עם אטום ממחזור 2 מחוץ לקורס.',noble:'ל־He ול־Ne אין אלקטרושליליות בקורס, ולכן אפשר רק He₂ ו־Ne₂ (או יונים שלהם).',lowz:'זוג של אטומים שונים עם H, Li או Be מחוץ לקורס. בקורס רק אורביטלים קרובים באנרגיה משלבים, והזוגות בנושא הם מסוג CO ו־NO. אפשר H₂, Li₂ ו־Be₂.',none:'אין אלקטרונים בערכיות, ולכן אין מה למלא.',many:'יותר מדי אלקטרונים לאורביטלים של הערכיות.'};
+const moMessage=r=>r.status==='bad'?MO_BAD.format:MO_BAD[r.reason]||MO_BAD.format;
+const variants=raw=>{const p=parseSpecies(raw);if(!p.a)return [];return [-1,0,1].map(c=>p.charge+c).filter(c=>c!==p.charge||false).map(c=>formulaOf(p.a,p.b,c));};
+function MoView({r,title}){
+ return <>
+  <h2 className="tool-formula-title"><bdi dir="ltr">{r.formula}</bdi>{title&&<span className="tool-count"> · {title}</span>}</h2>
+  <div className="mo-fig"><MoDiagram r={r}/></div>
+  <p className="mo-config"><bdi dir="ltr">{r.config.split(/(?=\()/).map((g,i)=><span className="mo-orb" key={i}>{g}</span>)}</bdi></p>
+  <p className="mo-facts"><MoRuns text={`BO = ${r.bo}, ${r.magnetic}`}/></p>
+ </>;
+}
+function MoTool({initial}){
+ const [text,setText]=useState(initial.formula||'');
+ const [cmp,setCmp]=useState(initial.compare||'');
+ useEffect(()=>{markSeen('mo')},[]);
+ useEffect(()=>{setText(initial.formula||'');setCmp(initial.compare||'')},[initial.formula,initial.compare]);
+ const r=moResult(text);
+ const c=cmp.trim()?compareResult(text,cmp):null;
+ const back=()=>{if(history.length>1)history.back();else location.hash='tools'};
+ return <main className="topic-page ref-page tools-page">
+  <PageTitle className="ref-title">אורביטלים מולקולריים (MO)</PageTitle>
+  <div className="tool-bar">
+   <button className="tool-btn" onClick={back}>→ חזרה</button>
+   <button className="tool-btn" onClick={()=>{setText('');setCmp('')}}>איפוס</button>
+  </div>
+  <section className="tool-inputs panel" aria-label="קלט">
+   <label className="tool-field"><span className="lbl">מולקולה דו־אטומית או יון</span>
+    <input className="tools-filter tool-formula" dir="ltr" type="text" value={text} onChange={e=>setText(e.target.value)} placeholder="NO+" autoComplete="off" autoCapitalize="off" spellCheck={false} aria-describedby="mo-hint"/></label>
+   <p className="tool-hint" id="mo-hint">שני אטומים ממחזור 1 או 2. מספרים אחרי אות הופכים לתחתיים. מטען: <bdi dir="ltr">NO+</bdi> או <bdi dir="ltr">O2^2-</bdi>.</p>
+   <div className="tool-chips" role="group" aria-label="דוגמאות">{MO_EXAMPLES.map(f=><button key={f} className="tool-chip" aria-pressed={r.formula===f} onClick={()=>{setText(f);setCmp('')}}><bdi dir="ltr">{f}</bdi></button>)}</div>
+   {r.status==='ok'&&<>
+    <label className="tool-field"><span className="lbl">השוואה לחלקיק אחר (לא חובה)</span>
+     <input className="tools-filter tool-formula" dir="ltr" type="text" value={cmp} onChange={e=>setCmp(e.target.value)} placeholder={variants(text)[0]||''} autoComplete="off" autoCapitalize="off" spellCheck={false} id="mo-cmp"/></label>
+    <div className="tool-chips" role="group" aria-label="השוואה מהירה">{variants(text).map(f=><button key={f} className="tool-chip" aria-pressed={c&&c.second&&c.second.formula===f} onClick={()=>setCmp(f)}><bdi dir="ltr">{f}</bdi></button>)}</div>
+   </>}
+  </section>
+  {r.status==='empty'?null:r.status!=='ok'?<section className="tool-result panel" aria-live="polite" aria-label="תוצאה"><p className="tools-empty">{moMessage(r)}</p></section>
+  :<section className="tool-result panel" aria-live="polite" aria-label="תוצאה">
+   <MoView r={r}/>
+   {r.bo<=0&&<p className="gas-err">BO אפס: אין קשר יציב, והמולקולה לא מתקיימת.</p>}
+   <div className="tool-steps mo-steps">{r.steps.map((s,i)=><details className="tool-step" key={i+s.title} open><summary><span className="n" dir="ltr">{i+1}</span>{s.title}</summary>
+    {s.lines.map((l,j)=><p className="line" key={j}><MoRuns text={l}/></p>)}<p className="why"><MoRuns text={s.why}/></p></details>)}</div>
+  </section>}
+  {c&&c.status!=='ok'&&<section className="tool-result panel" aria-live="polite" aria-label="השוואה"><p className="tools-empty">{c.status==='second'?moMessage(c.second):moMessage(c.first)}</p></section>}
+  {c&&c.status==='ok'&&<section className="tool-result panel" aria-live="polite" aria-label="השוואה">
+   <h2 className="tool-formula-title">השוואה: <bdi dir="ltr">{c.first.formula}</bdi> ו־<bdi dir="ltr">{c.second.formula}</bdi></h2>
+   <div className="mo-pair">{[c.first,c.second].map(x=><div className="mo-col" key={x.formula}><MoView r={x}/></div>)}</div>
+   <ul className="tool-notes">{c.lines.map((l,i)=><li key={i}><MoRuns text={l}/></li>)}{c.change&&<li><MoRuns text={c.change}/></li>}</ul>
+  </section>}
+  <nav className="tool-links" aria-label="קישורים"><a href="#/course/84102/P15">הנושא: תורת MO</a><a href="#/course/84102/P16">תורת MO להטרו־גרעיניות</a><a href="#/tools">כל הכלים</a></nav>
+ </main>;
+}
+
 export function ToolsApp({route}){
  const r=parseToolsRoute(route)||{tool:''};
- return r.tool==='vsepr'?<VseprTool initial={r}/>:r.tool==='lewis'?<LewisTool initial={r}/>:r.tool==='gas'?<GasTool/>:r.tool==='gas-real'?<RealGasTool/>:<Landing/>;
+ return r.tool==='vsepr'?<VseprTool initial={r}/>:r.tool==='lewis'?<LewisTool initial={r}/>:r.tool==='mo'?<MoTool initial={r}/>:r.tool==='gas'?<GasTool/>:r.tool==='gas-real'?<RealGasTool/>:<Landing/>;
 }
 export const isToolsRoute=route=>!!parseToolsRoute(route);

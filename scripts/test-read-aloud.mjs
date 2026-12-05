@@ -124,7 +124,7 @@ try{
   await js(`[...document.querySelectorAll('.tool-bar .tool-btn')].find(b=>b.textContent.includes('חזרה')).click()`);await wait(500);
   assert.ok((await js('location.hash')).includes('references/geometry'),'back returns to the geometry table');
   await call('Page.navigate',{url:origin+'/chemistry/index.html#/tools'});await ready('.tools-filter');await wait(300);
-  assert.equal(await js(`document.querySelectorAll('.tool-card').length`),4);
+  assert.equal(await js(`document.querySelectorAll('.tool-card').length`),5);
   await js(`(()=>{const i=document.querySelector('.tools-filter');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,'zzz');i.dispatchEvent(new Event('input',{bubbles:true}))})()`);await wait(200);
   assert.equal(await js(`document.querySelectorAll('.tool-card').length`),0,'filter hides non-matching tools');
   await js(`(()=>{const i=document.querySelector('.tools-filter');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,'צורה');i.dispatchEvent(new Event('input',{bubbles:true}))})()`);await wait(200);
@@ -206,6 +206,26 @@ try{
   assert.ok((await js(`document.querySelector('.gas-err').textContent`)).includes('Z גבוה מדי')&&(await js(`document.querySelector('.gas-err').textContent`)).includes('1.0'),'high Z is explained with the bound at '+width);
   const g=await js(`(()=>({small:[...document.querySelectorAll('.tools-page *')].filter(e=>e.children.length===0&&e.textContent.trim()&&parseFloat(getComputedStyle(e).fontSize)<18&&!e.closest('svg')).map(e=>e.textContent.slice(0,20)),tap:[...document.querySelectorAll('.tools-page button,.tools-page a,.tools-page input,.tools-page select')].filter(e=>e.getBoundingClientRect().height<44).map(e=>e.tagName),over:document.documentElement.scrollWidth>innerWidth}))()`);
   assert.deepEqual(g.small,[],'real gas text is 18px or larger');assert.deepEqual(g.tap,[],'real gas targets are 44px or taller');assert.ok(!g.over,'no overflow at '+width);
+ }
+
+ // MO tool: diagram, configuration, bond order, compare mode, layout checks.
+ for(const width of [320,390,1280]){
+  await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
+  await call('Page.navigate',{url:origin+'/chemistry/index.html#/tools/mo'});await ready('.tool-formula');await wait(300);
+  const fillN=(n,v)=>js(`(()=>{const i=document.querySelectorAll('.tool-formula')[${n}];Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,${JSON.stringify(v)});i.dispatchEvent(new Event('input',{bubbles:true}));return true})()`);
+  await js(`[...document.querySelectorAll('.tool-bar .tool-btn')].find(b=>b.textContent.includes('איפוס')).click()`);await wait(200);
+  assert.equal(await js(`!!document.querySelector('.tool-result')`),false,'no MO result before input');
+  await fillN(0,'NO+');await wait(300);
+  assert.ok(!!(await js(`!!document.querySelector('.tool-result svg')`)),'MO drawing at '+width);
+  const t1=await js(`document.querySelector('.tool-result').textContent`);
+  assert.ok(t1.includes('3')&&t1.includes('דיאמגנטי'),'NO+ bond order 3 and diamagnetic at '+width);
+  await fillN(0,'O2');await wait(250);await fillN(1,'O2-');await wait(300);
+  assert.ok((await js(`document.querySelector('[aria-label="השוואה"]').textContent`)).includes('π*2p'),'compare names the orbital at '+width);
+  await fillN(1,'');await fillN(0,'HF');await wait(250);
+  assert.ok(!!(await js(`!!document.querySelector('.tools-empty')`)),'unsupported pair is explained at '+width);
+  await fillN(0,'N2');await wait(300);
+  const g=await js(`(()=>({small:[...document.querySelectorAll('.tools-page *')].filter(e=>e.children.length===0&&e.textContent.trim()&&parseFloat(getComputedStyle(e).fontSize)<18&&!e.closest('svg')).map(e=>e.textContent.slice(0,20)),tap:[...document.querySelectorAll('.tools-page button,.tools-page a,.tools-page input,.tools-page select')].filter(e=>e.getBoundingClientRect().height<44).map(e=>e.tagName),over:document.documentElement.scrollWidth>innerWidth}))()`);
+  assert.deepEqual(g.small,[],'MO text is 18px or larger');assert.deepEqual(g.tap,[],'MO targets are 44px or taller');assert.ok(!g.over,'no overflow at '+width);
  }
  await call('Emulation.setDeviceMetricsOverride',{width:1280,height:700,deviceScaleFactor:1,mobile:false});
  await call('Page.navigate',{url:origin+'/chemistry/index.html#/course/84101/G1'});await ready('.header-tools');await wait(500);

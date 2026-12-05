@@ -1,6 +1,7 @@
 import {bidiElement} from './bidi-react.js';
 import React from 'react';
 import {C,T,L,Arrow} from './figures-core.jsx';
+import {heteroAnimFigures} from './figures-mo-hetero-anim.jsx';
 // Inorganic heteronuclear MO figures kept in their own file. Molecular-orbital energy
 // diagrams for CO and NO (course rule: with an O/F partner use the O2-family ordering,
 // sigma2p below pi2p). The heteronuclear tilt is shown with side columns: the more
@@ -52,4 +53,4 @@ export function MoNO({accent}){
  return <Hetero partner="N" lastFill="up" bo="BO = (8 − 3) / 2 = 2.5" unpaired="1 unpaired e−" accent={accent}
   ariaLabel="דיאגרמת אורביטלים מולקולריים של NO: אחד עשר אלקטרוני ערכיות, אלקטרון אחד לא מזווג ב־π*2p, סדר הקשר 2.5 והמולקולה פאראמגנטית"/>;
 }
-export const heteroMoFigures={'mo-co':MoCO,'mo-no':MoNO};
+export const heteroMoFigures={'mo-co':MoCO,'mo-no':MoNO,...heteroAnimFigures};

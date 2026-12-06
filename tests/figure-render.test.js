@@ -15,7 +15,7 @@ for(const d of fs.readdirSync(process.cwd()))if(d.startsWith('.figrender-'))fs.r
 const tmp=fs.mkdtempSync(path.join(process.cwd(),'.figrender-'));
 const esbuild=await import('esbuild');
 await esbuild.build({
- entryPoints:['figures-gc1.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx','figures-gc2-visual-e45.jsx','figures-gc2-visual-e6.jsx','figures-gc2-visual-e7.jsx'].map(f=>'src/'+f),
+ entryPoints:['figures-gc1.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx','figures-gc2-visual-e45.jsx','figures-gc2-visual-e6.jsx','figures-gc2-visual-e7.jsx','figures-gc2-visual-e8.jsx'].map(f=>'src/'+f),
  outdir:tmp,bundle:true,format:'esm',platform:'node',logLevel:'silent',
  jsxFactory:'bidiElement',jsxFragment:'React.Fragment',external:['react'],
 });
@@ -29,6 +29,7 @@ const {gc2VisualFigures,qLeft,lcSolve,eqExtent,abDirectionK,abDirectionGap,fmtK,
 const {gc2E45Figures,weakAcidExact,weakAcidExactW,weakAcidApprox,hhPh,bufferRatioAfter,fmtSci,phCalcSpec,bufferSpec}=await import(path.join(tmp,'figures-gc2-visual-e45.js'));
 const {gc2E6Figures,titStrongStrong,titWeakStrong,titWeakBaseAcid,titPolyProtic,exactTitPh}=await import(path.join(tmp,'figures-gc2-visual-e6.js'));
 const {gc2E7Figures,kspS,kspSCommonAB,kspToolSpec}=await import(path.join(tmp,'figures-gc2-visual-e7.js'));
+const {gc2E8Figures,heatQ,pvWorkConst,pvWorkIso,calToolSpec}=await import(path.join(tmp,'figures-gc2-visual-e8.js'));
 fs.rmSync(tmp,{recursive:true,force:true});
 
 const mainSrc=fs.readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8');
@@ -36,7 +37,7 @@ test('the test resolver mirrors the production chain in main.jsx',()=>{
  assert.ok(mainSrc.includes('radiiFigures[props.id]||gc2VisualFigures[props.id]||lewisFigures[props.id]||vseprFigures[props.id]||moFigures[props.id]||heteroMoFigures[props.id]'),
   'main.jsx resolver chain changed; update figure-render.test.js to match');
 });
-const resolve=id=>radiiFigures[id]||gc2VisualFigures[id]||gc2E45Figures[id]||gc2E6Figures[id]||gc2E7Figures[id]||lewisFigures[id]||vseprFigures[id]||moFigures[id]||heteroMoFigures[id];
+const resolve=id=>radiiFigures[id]||gc2VisualFigures[id]||gc2E45Figures[id]||gc2E6Figures[id]||gc2E7Figures[id]||gc2E8Figures[id]||lewisFigures[id]||vseprFigures[id]||moFigures[id]||heteroMoFigures[id];
 
 test('every topic-inline figure resolves and renders to an svg',()=>{
  const ids=[];
@@ -212,4 +213,17 @@ test('GC2 Ksp tool reproduces the lesson solubilities',()=>{
  assert.ok(Math.abs(kspS(1,3.9e-11)/2.1e-4-1)<0.02,'CaF2 solubility from the lesson');
  assert.ok(Math.abs(kspSCommonAB(1.82e-10,0.1)/1.82e-9-1)<0.01,'common ion at 0.1 M');
  assert.ok(Math.abs(kspSCommonAB(1.82e-10,1e-8)/Math.sqrt(1.82e-10)-1)<0.01,'no common ion falls back to sqrt');
+});
+
+test('GC2 thermo tools reproduce the lesson numbers',()=>{
+ assert.ok(Math.abs(heatQ(50.0,4.184,6.8)-1422)<5,'metal-in-water example from the lesson');
+ assert.ok(Math.abs(pvWorkConst(1,1)+1)<1e-12,'constant-pressure work is minus P dV');
+ assert.ok(Math.abs(pvWorkIso(2,1,2)+2*Math.log(2))<1e-12,'isothermal work is minus nRT ln ratio');
+ assert.ok(Math.abs(pvWorkIso(2,1,2))>Math.abs(pvWorkConst(1,1)),'reversible path gives the maximum work');
+});
+
+test('GC2 heat tool sliders reach the lesson values exactly',()=>{
+  const on=(p,v)=>{const k=Math.round((v-p.min)/p.step);return Math.abs(p.min+k*p.step-v)<1e-9&&v>=p.min&&v<=p.max;};
+  const P=Object.fromEntries(calToolSpec.params.map(p=>[p.id,p]));
+  for(const [id,v] of [['m',50],['m',100],['c',4.184],['c',0.133],['c',0.385],['dt',6.8],['dt',22],['dt',28.8]])assert.ok(on(P[id],v),id+' '+v+' is on the slider grid');
 });

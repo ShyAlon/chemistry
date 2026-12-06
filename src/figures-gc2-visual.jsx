@@ -440,7 +440,308 @@ export const lcSpec={
 };
 export const LeChatelierSim=({accent})=><AnimatedFigure spec={lcSpec} accent={accent}/>;
 
-export const gc2VisualFigures={
-  'eq-rates':EqRates,'eq-ice-bars':EqIceBars,'eq-k-scale':EqKScale,'eq-same-k':EqSameK,'eq-delta-n':EqDeltaN,'eq-explorer':EqExplorer,'eq-ab-plane':EqAbPlane,'eq-so3-flask':EqSo3Flask,'eq-compress':EqCompress,'eq-inert':EqInert,'eq-vanthoff':EqVanthoff,'eq-catalyst':EqCatalyst,'eq-extract-n':EqExtractN,'eq-extract-tool':EqExtractExplorer,'eq-logp':EqLogP,'eq-psa-logp':EqPsaLogP,'le-chatelier-sim':LeChatelierSim
+
+// ===== E3: acids and bases, definitions and strength =====
+
+// Bronsted-Lowry proton transfer: HCl donates a proton to water. Original drawing, schematic molecules.
+export function AbProtonTransfer({accent}){
+  return <Fig viewBox="0 -26 560 262" label="העברת פרוטון מ-HCl אל מולקולת מים: החץ המעוקל מראה את מסלול הפרוטון, ובסוף נוצרים H3O+ ו-Cl-">
+    <T x={280} y={8} ltr size={14} fill={C.ink}>HCl + H₂O → H₃O⁺ + Cl⁻</T>
+    <L x1={98} y1={90} x2={130} y2={90} stroke={C.mut} w={2.5}/>
+    <Dot cx={90} cy={90} r={10} fill={GREEN}/>
+    <Dot cx={140} cy={90} r={17} fill={C.warn}/>
+    <T x={90} y={94} ltr size={11} fill="#0b1322">H</T>
+    <T x={140} y={95} ltr size={12} fill="#0b1322">Cl</T>
+    <L x1={228} y1={126} x2={218} y2={142} stroke={C.mut} w={2}/>
+    <L x1={252} y1={126} x2={262} y2={142} stroke={C.mut} w={2}/>
+    <Dot cx={240} cy={118} r={14} fill={BLUE}/>
+    <Dot cx={215} cy={146} r={8} fill={GREEN}/>
+    <Dot cx={265} cy={146} r={8} fill={GREEN}/>
+    <Dot cx={232} cy={100} r={2.6} fill={C.warn}/>
+    <Dot cx={248} cy={100} r={2.6} fill={C.warn}/>
+    <T x={240} y={172} size={11}>מים</T>
+    <Curve d="M96,76 C150,26 202,42 230,88" stroke={C.warn} w={2.2}/>
+    <Arrow x1={222} y1={73} x2={231} y2={89} stroke={C.warn} w={2.2}/>
+    <Arrow x1={300} y1={100} x2={356} y2={100} stroke={C.mut} w={2}/>
+    <Dot cx={420} cy={100} r={14} fill={BLUE}/>
+    <Dot cx={395} cy={128} r={8} fill={GREEN}/>
+    <Dot cx={445} cy={128} r={8} fill={GREEN}/>
+    <Dot cx={420} cy={68} r={8} fill={GREEN}/>
+    <L x1={403} y1={121} x2={410} y2={110} stroke={C.mut} w={2}/>
+    <L x1={437} y1={121} x2={430} y2={110} stroke={C.mut} w={2}/>
+    <L x1={420} y1={80} x2={420} y2={88} stroke={C.mut} w={2}/>
+    <T x={436} y={84} ltr size={14} fill={C.warn}>+</T>
+    <Dot cx={505} cy={110} r={17} fill={C.warn}/>
+    <T x={505} y={115} ltr size={11} fill="#0b1322">Cl⁻</T>
+    <T x={280} y={212} size={12}>המים קיבלו פרוטון: החומצה מסרה והבסיס קיבל</T>
+    <T x={280} y={230} size={11} fill={C.mut}>החץ האדום מראה את מסלול הפרוטון</T>
+  </Fig>;
+}
+
+// Conjugate pairs in NH3 + H2O: arcs link each acid to its conjugate base.
+export function AbConjugatePairs({accent}){
+  return <Fig viewBox="0 -26 560 260" label="זוגות צמודים בתגובה של אמוניה עם מים: קשת אחת מחברת את האמוניה ליון האמוניום, וקשת שנייה מחברת את המים ליון ההידרוקסיד">
+    <T x={70} y={100} ltr size={16} fill={C.ink}>NH₃</T>
+    <T x={120} y={100} ltr size={14} fill={C.mut}>+</T>
+    <T x={185} y={100} ltr size={16} fill={C.ink}>H₂O</T>
+    <T x={275} y={100} ltr size={16} fill={C.mut}>⇌</T>
+    <T x={370} y={100} ltr size={16} fill={C.ink}>NH₄⁺</T>
+    <T x={425} y={100} ltr size={14} fill={C.mut}>+</T>
+    <T x={480} y={100} ltr size={16} fill={C.ink}>OH⁻</T>
+    <T x={70} y={130} size={12} fill={BLUE}>בסיס</T>
+    <T x={185} y={130} size={12} fill={GREEN}>חומצה</T>
+    <T x={370} y={130} size={12} fill={GREEN}>חומצה צמודה</T>
+    <T x={480} y={130} size={12} fill={BLUE}>בסיס צמוד</T>
+    <Curve d="M70,146 C150,196 290,196 370,146" stroke={BLUE} w={2.2}/>
+    <Curve d="M185,70 C265,22 395,22 480,70" stroke={GREEN} w={2.2}/>
+    <T x={220} y={196} size={11} fill={BLUE}>זוג צמוד אחד</T>
+    <T x={330} y={22} size={11} fill={GREEN}>זוג צמוד שני</T>
+    <T x={280} y={228} size={12}>בכל זוג צמוד ההבדל הוא פרוטון אחד בלבד</T>
+  </Fig>;
+}
+
+// Neutralization energy: strong acid + strong base releases 55.90 kJ per mole of water (course value).
+export function AbNeutralEnergy({accent}){
+  return <Fig viewBox="0 -26 560 272" label="דיאגרמת אנרגיה לתגובת ניטרול: המגיבים H+ ו-OH- גבוהים באנרגיה, והתוצר, מולקולת מים, נמוכה ב-55.90 קילוג'ול למול">
+    <Axis x1={60} y1={26} x2={520} y2={200} yLabel="אנרגיה"/>
+    <L x1={90} y1={80} x2={210} y2={80} stroke={C.ink} w={2.5}/>
+    <T x={150} y={68} ltr size={13} fill={C.ink}>H⁺ + OH⁻</T>
+    <L x1={350} y1={170} x2={470} y2={170} stroke={GREEN} w={2.5}/>
+    <T x={410} y={158} ltr size={13} fill={GREEN}>H₂O</T>
+    <Curve d="M210,80 C250,30 310,40 350,170" stroke={C.mut} w={2} dash="5 4"/>
+    <L x1={350} y1={80} x2={495} y2={80} stroke={C.mut} dash="3 4"/>
+    <Arrow x1={497} y1={82} x2={497} y2={168} stroke={C.warn} w={2}/>
+    <T x={430} y={130} ltr size={13} fill={C.warn}>ΔH = −55.90 kJ/mol</T>
+    <T x={280} y={224} size={12}>הניטרול משחרר חום: התוצרים נמוכים באנרגיה מהמגיבים</T>
+    <T x={280} y={242} size={11} fill={C.mut}>הערך לכל מול מים שנוצרים, מחומרי הקורס</T>
+  </Fig>;
+}
+
+// Ka ladder on a log axis, values stated in the topic (25 C, approximate).
+export function AbKaLadder({accent}){
+  const x0=70,per=23,x=e=>x0+(e+17)*per,AX=200;
+  const rows=[
+    ['C₂H₅OH',-16,'Ka ≈ 10⁻¹⁶',60],
+    ['HOBr',-8.68,'Ka = 2.1·10⁻⁹',100],
+    ['HOCl',-7.54,'Ka = 2.9·10⁻⁸',140],
+    ['CH₃COOH',-4.74,'Ka = 1.8·10⁻⁵',80]
+  ];
+  return <Fig viewBox="0 -26 560 302" label="סולם Ka בקנה מידה לוגריתמי: אתנול החלש ביותר, אחריו HOBr ו-HOCl, חומצה אצטית חזקה מהם, והחומצות החזקות בקצה הימני מתפרקות לגמרי">
+    <T x={215} y={8} size={13} fill={C.ink}>עוצמת חומצות על סולם לוגריתמי</T>
+    <L x1={x0} y1={AX} x2={510} y2={AX} stroke={C.line} w={1.5}/>
+    <Arrow x1={509} y1={AX} x2={517} y2={AX} stroke={C.line}/>
+    {[-16,-12,-8,-4,0].map(e=><g key={e}>
+      <L x1={x(e)} y1={AX-5} x2={x(e)} y2={AX+5} stroke={C.mut}/>
+      <T x={x(e)} y={AX+20} ltr size={11} fill={C.mut}>10{String(e).split('').map(c=>({'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'})[c]).join('')}</T>
+    </g>)}
+    {rows.map(([n,e,v,y],i)=><g key={i}>
+      <L x1={x(e)} y1={AX-6} x2={x(e)} y2={y+8} stroke={C.dim} dash="3 3"/>
+      <Dot cx={x(e)} cy={AX} r={6} fill={accent||BLUE}/>
+      <T x={x(e)} y={y} ltr size={13} fill={C.ink}>{n}</T>
+      <T x={x(e)} y={y+16} ltr size={10} fill={C.mut}>{v}</T>
+    </g>)}
+    <rect x={472} y={AX-90} width={44} height={90} fill={C.warn} opacity={0.12} rx={6}/>
+    <L x1={494} y1={AX-6} x2={494} y2={AX-88} stroke={C.dim} dash="3 3"/>
+    <T x={466} y={124} anchor="end" size={12} fill={C.warn}>חומצות חזקות</T>
+    <T x={466} y={142} anchor="end" size={11} fill={C.mut}>פירוק מלא במים</T>
+    <T x={80} y={252} anchor="start" size={12}>חלשה יותר</T>
+    <T x={508} y={252} anchor="end" size={12}>חזקה יותר</T>
+    <T x={280} y={272} size={11} fill={C.mut}>הערכים מחומרי הנושא, ב-25 °C בקירוב</T>
+  </Fig>;
+}
+
+// Leveling effect (schematic): outside water the strong acids differ; in water they all appear as H3O+.
+export function AbLeveling({accent}){
+  const bars=[['HClO₄',120],['HCl',100],['HNO₃',80]];
+  return <Fig viewBox="0 -26 560 278" label="אפקט ההשוואה, תרשים סכמטי: מחוץ למים החומצות החזקות שונות בגובה העמודות, ובמים כל העמודות שוות כי כולן יוצרות H3O+">
+    <T x={150} y={20} size={13} fill={C.ink}>מחוץ למים</T>
+    <T x={430} y={72} size={13} fill={C.ink}>במים</T>
+    {bars.map(([n,h],i)=>{const bx=92+i*58;return <g key={n}>
+      <rect x={bx} y={200-h} width={36} height={h} fill={BLUE} opacity={0.85} rx={4}/>
+      <T x={bx+18} y={216} ltr size={12} fill={C.mut}>{n}</T>
+    </g>})}
+    {bars.map(([n],i)=>{const bx=372+i*58;return <g key={n}>
+      <rect x={bx} y={80} width={36} height={120} fill={GREEN} opacity={0.9} rx={4}/>
+    </g>})}
+    <T x={448} y={148} ltr size={14} fill="#0b1322">H₃O⁺</T>
+    <L x1={60} y1={200} x2={240} y2={200} stroke={C.line}/>
+    <L x1={340} y1={200} x2={520} y2={200} stroke={C.line}/>
+    <Arrow x1={265} y1={130} x2={315} y2={130} stroke={C.mut} w={2}/>
+    <T x={280} y={240} size={12}>במים כולן מתפרקות לגמרי ונמדדות שוות בכוחן</T>
+  </Fig>;
+}
+
+// HX bond lengths from the course data: longer bond, stronger acid.
+export function AbHxBonds({accent}){
+  const rows=[['H–F',91.7],['H–Cl',127.4],['H–Br',141.4],['H–I',160.9]];
+  const x0=140,sc=1.9;
+  return <Fig viewBox="0 -26 560 302" label="אורך הקשר בין מימן להלוגן בפיקומטר: HF הקצר ביותר ו-HI הארוך ביותר, וככל שהקשר ארוך יותר החומצה חזקה יותר">
+    <T x={280} y={14} size={13} fill={C.ink}>אורך קשר ועוצמת חומצה</T>
+    {rows.map(([n,v],i)=>{const y=48+i*42,w=v*sc;return <g key={n}>
+      <T x={x0-14} y={y+17} ltr anchor="end" size={13} fill={C.ink}>{n}</T>
+      <rect x={x0} y={y} width={w} height={26} fill={BLUE} opacity={0.85} rx={4}/>
+      <T x={x0+w+10} y={y+17} ltr anchor="start" size={12} fill={C.mut}>{v} pm</T>
+    </g>})}
+    <T x={280} y={232} size={12}>קשר ארוך יותר נשבר בקלות, והחומצה חזקה יותר</T>
+    <T x={280} y={254} ltr size={13} fill={C.warn}>HF &lt; HCl &lt; HBr &lt; HI</T>
+    <T x={280} y={272} size={11} fill={C.mut}>אורכי הקשר מחומרי הקורס</T>
+  </Fig>;
+}
+
+// Amine basicity: pKb values from the course, sorted from strongest base to weakest.
+export function AbAminePkb({accent}){
+  const rows=[
+    ['מתילאמין',3.3,'~3.3'],['ציקלוהקסילאמין',3.36],['פרופילאמין',3.37],['אתילאמין',3.38],
+    ['אמוניה',4.74],['ברומואמין',7.61],
+    ['אנילין',9.13],['פרא-כלורואנילין',10.01],['אורתו-כלורואנילין',11.36]
+  ];
+  const x0=195,sc=28;
+  return <Fig viewBox="0 -26 560 414" label="ערכי pKb של אמינים מהחזק לחלש: מתילאמין עם pKb בערך 3.3 הוא הבסיס החזק ביותר, ואורתו-כלורואנילין עם 11.36 החלש ביותר">
+    <T x={280} y={8} size={13} fill={C.ink}>בסיסיות של אמינים לפי pKb</T>
+    {rows.map(([n,v,l],i)=>{const y=36+i*33,w=v*sc;return <g key={n}>
+      <T x={x0-12} y={y+15} anchor="end" size={12} fill={C.ink}>{n}</T>
+      <rect x={x0} y={y} width={w} height={22} fill={BLUE} opacity={0.85} rx={4}/>
+      <T x={x0+w+8} y={y+15} ltr anchor="start" size={11} fill={C.mut}>{l||v}</T>
+    </g>})}
+    <L x1={x0} y1={340} x2={x0+12*sc} y2={340} stroke={C.line}/>
+    {[0,2,4,6,8,10,12].map(v=><g key={v}>
+      <L x1={x0+v*sc} y1={335} x2={x0+v*sc} y2={345} stroke={C.mut}/>
+      <T x={x0+v*sc} y={360} ltr size={11} fill={C.mut}>{v}</T>
+    </g>)}
+    <T x={280} y={384} size={12}>pKb קטן יותר אומר בסיס חזק יותר</T>
+  </Fig>;
+}
+
+export function AbLewisAdduct({accent}){
+  return <Fig viewBox="0 -26 560 262" label="תגובת לואיס בין אמוניה ל-BF3: זוג האלקטרונים של החנקן נתרם לבורון, ונוצר קשר קואורדינטיבי והתוצר אדוקט">
+    <Dot cx={100} cy={110} r={13} fill={BLUE}/>
+    <Dot cx={70} cy={140} r={8} fill={GREEN}/>
+    <Dot cx={130} cy={140} r={8} fill={GREEN}/>
+    <Dot cx={100} cy={72} r={8} fill={GREEN}/>
+    <L x1={78} y1={134} x2={91} y2={120} stroke={C.mut} w={2}/>
+    <L x1={122} y1={134} x2={109} y2={120} stroke={C.mut} w={2}/>
+    <L x1={100} y1={82} x2={100} y2={97} stroke={C.mut} w={2}/>
+    <T x={100} y={114} ltr size={11} fill={C.ink}>N</T>
+    <Dot cx={120} cy={98} r={2.6} fill={C.warn}/>
+    <Dot cx={128} cy={104} r={2.6} fill={C.warn}/>
+    <T x={165} y={115} ltr size={15} fill={C.mut}>+</T>
+    <Dot cx={230} cy={110} r={13} fill={C.warn}/>
+    <Dot cx={200} cy={140} r={9} fill={C.mut}/>
+    <Dot cx={260} cy={140} r={9} fill={C.mut}/>
+    <Dot cx={230} cy={72} r={9} fill={C.mut}/>
+    <L x1={208} y1={134} x2={221} y2={120} stroke={C.mut} w={2}/>
+    <L x1={252} y1={134} x2={239} y2={120} stroke={C.mut} w={2}/>
+    <L x1={230} y1={82} x2={230} y2={97} stroke={C.mut} w={2}/>
+    <T x={230} y={114} ltr size={11} fill={C.ink}>B</T>
+    <Curve d="M128,94 C160,46 196,50 218,92" stroke={C.warn} w={2.2}/>
+    <Arrow x1={212} y1={80} x2={219} y2={93} stroke={C.warn} w={2.2}/>
+    <Arrow x1={285} y1={110} x2={330} y2={110} stroke={C.mut} w={2}/>
+    <Dot cx={390} cy={110} r={13} fill={BLUE}/>
+    <Dot cx={362} cy={140} r={8} fill={GREEN}/>
+    <Dot cx={418} cy={140} r={8} fill={GREEN}/>
+    <Dot cx={390} cy={72} r={8} fill={GREEN}/>
+    <L x1={370} y1={134} x2={382} y2={121} stroke={C.mut} w={2}/>
+    <L x1={410} y1={134} x2={398} y2={121} stroke={C.mut} w={2}/>
+    <L x1={390} y1={82} x2={390} y2={96} stroke={C.mut} w={2}/>
+    <T x={390} y={114} ltr size={11} fill={C.ink}>N</T>
+    <Dot cx={478} cy={110} r={13} fill={C.warn}/>
+    <Dot cx={448} cy={140} r={9} fill={C.mut}/>
+    <Dot cx={508} cy={140} r={9} fill={C.mut}/>
+    <Dot cx={478} cy={72} r={9} fill={C.mut}/>
+    <L x1={456} y1={134} x2={470} y2={120} stroke={C.mut} w={2}/>
+    <L x1={500} y1={134} x2={487} y2={120} stroke={C.mut} w={2}/>
+    <L x1={478} y1={82} x2={478} y2={96} stroke={C.mut} w={2}/>
+    <T x={478} y={114} ltr size={11} fill={C.ink}>B</T>
+    <Arrow x1={405} y1={110} x2={462} y2={110} stroke={C.warn} w={2.4}/>
+    <T x={100} y={180} size={12} fill={BLUE}>בסיס לואיס</T>
+    <T x={230} y={180} size={12} fill={C.warn}>חומצת לואיס</T>
+    <T x={435} y={180} size={12} fill={C.ink}>אדוקט</T>
+    <T x={280} y={215} size={12}>זוג האלקטרונים עובר מהבסיס אל החומצה, והקשר קואורדינטיבי</T>
+    <T x={280} y={233} size={11} fill={C.mut}>התרשים סכמטי</T>
+  </Fig>;
+}
+
+// Water is amphoteric: base toward HCl, acid toward ammonia.
+export function AbWaterAmphoteric({accent}){
+  return <Fig viewBox="0 -26 560 254" label="מים אמפוטריים: מול HCl המים מקבלים פרוטון ופועלים כבסיס, ומול אמוניה המים מוסרים פרוטון ופועלים כחומצה">
+    <T x={280} y={68} ltr size={16} fill={C.ink}>HCl + H₂O → H₃O⁺ + Cl⁻</T>
+    <T x={280} y={96} size={12} fill={BLUE}>מול חומצה חזקה המים מקבלים פרוטון: הם בסיס</T>
+    <L x1={60} y1={120} x2={500} y2={120} stroke={C.faint} w={2}/>
+    <T x={280} y={162} ltr size={16} fill={C.ink}>NH₃ + H₂O ⇌ NH₄⁺ + OH⁻</T>
+    <T x={280} y={190} size={12} fill={GREEN}>מול אמוניה המים מוסרים פרוטון: הם חומצה</T>
+    <T x={280} y={222} size={12}>אותו חומר יכול לתרום או לקבל פרוטון, תלוי בבן הזוג</T>
+  </Fig>;
+}
+
+// Oxides across the acidity axis (course examples): metal oxide basic, nonmetal oxide acidic, some hydroxides amphoteric.
+export function AbOxideAcidity({accent}){
+  return <Fig viewBox="0 -26 560 246" label="ציר תחמוצות: תחמוצת מתכת כמו CaO נותנת במים בסיס, תחמוצת לא-מתכת כמו SO3 נותנת חומצה, וההידרוקסידים של אלומיניום אבץ ופח אמפוטריים">
+    <Box x={370} y={36} w={160} h={140} stroke={C.line} fill={C.faint}/>
+    <T x={450} y={62} size={13} fill={C.ink}>תחמוצת מתכת</T>
+    <T x={450} y={100} ltr size={13} fill={C.mut}>CaO + H₂O → Ca(OH)₂</T>
+    <T x={450} y={140} size={13} fill={GREEN}>בסיסית</T>
+    <Box x={200} y={36} w={160} h={140} stroke={C.line} fill={C.faint}/>
+    <T x={280} y={62} size={13} fill={C.ink}>אמפוטריים</T>
+    <T x={280} y={92} ltr size={11} fill={C.mut}>Al(OH)₃, Zn(OH)₂</T>
+    <T x={280} y={112} ltr size={11} fill={C.mut}>Sn(OH)₂</T>
+    <T x={280} y={140} size={12} fill={C.warn}>מגיבים עם חומצה ועם בסיס</T>
+    <Box x={30} y={36} w={160} h={140} stroke={C.line} fill={C.faint}/>
+    <T x={110} y={62} size={13} fill={C.ink}>תחמוצת לא-מתכת</T>
+    <T x={110} y={100} ltr size={13} fill={C.mut}>SO₃ + H₂O → H₂SO₄</T>
+    <T x={110} y={140} size={13} fill={BLUE}>חומצתית</T>
+    <T x={280} y={212} size={12}>סוג התחמוצת קובע אם התמיסה תהיה חומצתית או בסיסית</T>
+  </Fig>;
+}
+
+// Acid-base direction tool: K for HA1 + A2- <-> A1- + HA2 is 10^(pKa2 - pKa1); equilibrium favors the weaker acid.
+export const abDirectionK=(pKa1,pKa2)=>Math.pow(10,pKa2-pKa1);
+export const abDirectionGap=(pKa1,pKa2)=>Math.round((pKa2-pKa1)*10)/10;
+const supE=e=>String(e).split('').map(c=>({'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'})[c]||c).join('');
+export const fmtK=K=>{if(K>=0.01&&K<1000)return K.toPrecision(3);let e=Math.floor(Math.log10(K)),m=Math.round(K/Math.pow(10,e)*10)/10;if(m>=10){m=1;e+=1}return m.toFixed(1)+'·10'+supE(e)};
+function directionFrame(t,{accent,params}){
+  const p1=params.pka1,p2=params.pka2,d=abDirectionGap(p1,p2),K=Math.pow(10,d),fwd=K>1.001,back=K<0.999;
+  const p=seg(t,0.15,0.85);
+  const px=fwd?lerp(150,410,p):back?lerp(410,150,p):280;
+  const barH=k=>Math.min(Math.max((16-k)*7,7),120);
+  let msg;
+  if(fwd)msg='השיווי נוטה לצד התוצרים: HA₂ היא החומצה החלשה';
+  else if(back)msg='השיווי נוטה לצד המגיבים: HA₁ היא החומצה החלשה';
+  else msg='החומצות כמעט שוות בעוצמתן: אין צד מועדף';
+  return <>
+    <T x={280} y={16} ltr size={14} fill={C.ink}>HA₁ + A₂⁻ ⇌ A₁⁻ + HA₂</T>
+    <rect x={80} y={190-barH(p1)} width={44} height={barH(p1)} fill={BLUE} opacity={0.85} rx={4}/>
+    <T x={102} y={176-barH(p1)} ltr size={12} fill={C.ink}>pKa {p1.toFixed(1)}</T>
+    <T x={102} y={208} ltr size={13} fill={C.mut}>HA₁</T>
+    <rect x={436} y={190-barH(p2)} width={44} height={barH(p2)} fill={GREEN} opacity={0.9} rx={4}/>
+    <T x={458} y={176-barH(p2)} ltr size={12} fill={C.ink}>pKa {p2.toFixed(1)}</T>
+    <T x={458} y={208} ltr size={13} fill={C.mut}>HA₂</T>
+    <L x1={60} y1={190} x2={500} y2={190} stroke={C.line}/>
+    <Arrow x1={180} y1={120} x2={380} y2={120} stroke={fwd?accent||C.warn:C.dim} w={fwd?3.5:1.5}/>
+    <Arrow x1={380} y1={142} x2={180} y2={142} stroke={back?accent||C.warn:C.dim} w={back?3.5:1.5}/>
+    {(fwd||back)&&<Dot cx={px} cy={fwd?120:142} r={7} fill={accent||C.warn}/>}
+    <T x={280} y={104} size={11} fill={C.mut}>העברת פרוטון</T>
+    <T x={280} y={232} ltr size={14} fill={C.warn}>K = 10^({d.toFixed(1)}) = {fmtK(K)}</T>
+    <T x={280} y={258} size={13} fill={C.ink}>{msg}</T>
+    <T x={280} y={278} size={11} fill={C.mut}>עמודה גבוהה יותר: חומצה חזקה יותר, כלומר pKa נמוך יותר</T>
+  </>;
+}
+export const abDirectionSpec={
+  id:'ab-direction-tool',duration:7,viewBox:'0 -26 560 312',
+  label:o=>`כלי חיזוי כיוון לתגובת חומצה בסיס. pKa של HA1 הוא ${o.pka1} ושל HA2 הוא ${o.pka2}. שיווי המשקל נוטה לצד החומצה החלשה`,
+  stages:[{at:0,label:'1. בחירת שתי חומצות'},{at:0.15,label:'2. העברת הפרוטון'},{at:0.86,label:'3. צד שיווי המשקל'}],
+  params:[
+    {id:'pka1',label:'pKa של HA₁',min:-2,max:16,step:0.1,value:4.7},
+    {id:'pka2',label:'pKa של HA₂',min:-2,max:16,step:0.1,value:9.3}
+  ],
+  frame:(t,o)=>directionFrame(t,o)
 };
-export const gc2VisualSchematic=new Set(['eq-rates','eq-delta-n','eq-same-k','eq-ab-plane','eq-compress','eq-inert','eq-vanthoff','eq-catalyst','eq-psa-logp','eq-logp']);
+export const AbDirectionTool=({accent})=><AnimatedFigure spec={abDirectionSpec} accent={accent}/>;
+
+export const gc2VisualFigures={
+  'eq-rates':EqRates,'eq-ice-bars':EqIceBars,'eq-k-scale':EqKScale,'eq-same-k':EqSameK,'eq-delta-n':EqDeltaN,'eq-explorer':EqExplorer,'eq-ab-plane':EqAbPlane,'eq-so3-flask':EqSo3Flask,'eq-compress':EqCompress,'eq-inert':EqInert,'eq-vanthoff':EqVanthoff,'eq-catalyst':EqCatalyst,'eq-extract-n':EqExtractN,'eq-extract-tool':EqExtractExplorer,'eq-logp':EqLogP,'eq-psa-logp':EqPsaLogP,'le-chatelier-sim':LeChatelierSim,
+  'ab-proton-transfer':AbProtonTransfer,'ab-conjugate-pairs':AbConjugatePairs,'ab-neutral-energy':AbNeutralEnergy,
+  'ab-ka-ladder':AbKaLadder,'ab-leveling':AbLeveling,'ab-hx-bonds':AbHxBonds,'ab-amine-pkb':AbAminePkb,
+  'ab-lewis-adduct':AbLewisAdduct,'ab-water-amphoteric':AbWaterAmphoteric,'ab-oxide-acidity':AbOxideAcidity,
+  'ab-direction-tool':AbDirectionTool
+};
+export const gc2VisualSchematic=new Set(['eq-rates','eq-delta-n','eq-same-k','eq-ab-plane','eq-compress','eq-inert','eq-vanthoff','eq-catalyst','eq-psa-logp','eq-logp','ab-leveling','ab-lewis-adduct','ab-proton-transfer']);

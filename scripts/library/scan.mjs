@@ -1,0 +1,158 @@
+// Read-only scan of a course-materials tree: which file belongs to which
+// course, what kind of material it is, which files repeat, and which sources
+// the repo lists but the tree lacks. Nothing is moved, renamed or written.
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+
+export const SCANNED = new Set(['.pdf', '.docx']);
+export const NOT_SCANNED = new Set(['.doc', '.ppt', '.pptx', '.xls', '.xlsx', '.odt', '.odp']);
+const norm = s => String(s).normalize('NFC').toLowerCase().replace(/[\s_\-]+/g, ' ').trim();
+
+export function loadAliases(file) {
+  const j = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const folderMap = new Map(), prefixMap = new Map(), errors = [];
+  for (const [id, c] of Object.entries(j.courses)) {
+    for (const [list, map] of [[c.folders, folderMap], [c.prefixes || [], prefixMap]]) {
+      for (const a of list) {
+        const k = norm(a);
+        if (map.has(k) && map.get(k) !== id) errors.push(`alias "${a}" is used for both ${map.get(k)} and ${id}`);
+        map.set(k, id);
+      }
+    }
+  }
+  const ignored = new Set((j.ignored || []).map(norm));
+  for (const k of ignored) if (folderMap.has(k)) errors.push(`"${k}" is both a course alias and ignored`);
+  return {courses: j.courses, folderMap, prefixMap, ignored, errors};
+}
+
+const KINDS = [
+  ['reference', /formula sheet|formulas|דף נוסחאות|נוסחאות/i],
+  ['exam', /exam|בחינה|בוחן|שאלות דוגמ|שאלות לדוגמ|שאלות נוספות/i],
+  ['recitation', /recitation|תרגול|\brec\b/i],
+  ['homework', /homework|\bhw\b|תרגיל בית|שיעורי בית|פתרון|פתרונות|ex ?\d|תרגיל/i],
+  ['lecture', /lecture|lesson|lec\b|הרצאה|general chemistry \d|מצגת/i],
+  ['paper', /paper|article/i]
+];
+export function kindOf(relParts) {
+  const base = relParts[relParts.length - 1];
+  for (const text of [base, ...relParts.slice(0, -1).reverse()])
+    for (const [k, re] of KINDS) if (re.test(text)) return k;
+  return 'other';
+}
+
+function* walk(dir) {
+  for (const e of fs.readdirSync(dir, {withFileTypes: true}).sort((a, b) => a.name.localeCompare(b.name))) {
+    if (e.name.startsWith('.')) continue;
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) yield* walk(p);
+    else if (e.isFile()) yield p;
+  }
+}
+const sha = f => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+
+// Course of one file: nearest parent folder alias (any depth), else a short
+// file-name prefix ("gc2 - x.pdf"). A bare file name never overrides a folder.
+export function courseOf(rel, al) {
+  const parts = rel.split(path.sep);
+  const dirs = parts.slice(0, -1);
+  for (let i = dirs.length - 1; i >= 0; i--) {
+    const k = norm(dirs[i]);
+    if (al.ignored.has(k)) return {ignored: dirs[i]};
+    if (al.folderMap.has(k)) return {course: al.folderMap.get(k), how: 'folder'};
+  }
+  const m = norm(path.parse(parts[parts.length - 1]).name).match(/^(\S+) /);
+  const first = norm(path.parse(parts[parts.length - 1]).name).split(' ')[0];
+  if (first && al.prefixMap.has(first) && m) return {course: al.prefixMap.get(first), how: 'prefix'};
+  return {};
+}
+
+// manifests: {courseId: [{file, sha256}]} from ingest/*/sources.manifest.json
+export function scan(root, al, manifests = {}, opts = {}) {
+  const errors = [...al.errors], warnings = [];
+  if (!fs.existsSync(root) || !fs.statSync(root).isDirectory()) {
+    return {errors: [`folder not found: ${root}`], warnings, files: [], courses: {}};
+  }
+  const byHash = new Map();
+  for (const [cid, list] of Object.entries(manifests)) for (const s of list) {
+    if (!byHash.has(s.sha256)) byHash.set(s.sha256, []);
+    byHash.get(s.sha256).push({course: cid, file: s.file});
+  }
+  const files = [], seen = new Map(), ignored = new Set(), all = [...walk(root)];
+  for (const abs of all) {
+    const rel = path.relative(root, abs), ext = path.extname(abs).toLowerCase();
+    if (!SCANNED.has(ext) && !NOT_SCANNED.has(ext)) continue;
+    const c = courseOf(rel, al);
+    if (c.ignored) { ignored.add(c.ignored); continue; }
+    const f = {rel, ext, kind: kindOf(rel.split(path.sep)), course: c.course || null, how: c.how || null, scanned: SCANNED.has(ext)};
+    f.sha256 = sha(abs);
+    const hits = byHash.get(f.sha256) || [];
+    if (!f.course && hits.length) { f.course = hits[0].course; f.how = 'hash'; }
+    if (f.course && hits.length && !hits.some(h => h.course === f.course)) {
+      errors.push(`${rel}: sits under ${f.course} but its content is listed for ${hits.map(h => h.course).join(', ')}`);
+    }
+    f.listed = hits.some(h => h.course === f.course);
+    f.listedAs = f.listed ? hits.find(h => h.course === f.course).file : null;
+    files.push(f);
+  }
+  // duplicates by hash within a course, and companion files (same stem, doc/ppt/docx beside a pdf)
+  for (const f of files) {
+    const k = f.course + ':' + f.sha256;
+    if (seen.has(k)) { f.duplicateOf = seen.get(k); } else seen.set(k, f.rel);
+  }
+  const stems = new Map();
+  for (const f of files) {
+    if (f.ext === '.pdf') stems.set(path.join(path.dirname(f.rel), path.parse(f.rel).name).toLowerCase(), f.rel);
+  }
+  for (const f of files) {
+    if (f.ext === '.pdf') continue;
+    const s = stems.get(path.join(path.dirname(f.rel), path.parse(f.rel).name).toLowerCase());
+    if (s) f.companionOf = s;
+  }
+  const unassigned = files.filter(f => !f.course);
+  if (unassigned.length && !opts.allowUnassigned)
+    errors.push(`${unassigned.length} file(s) match no course (add a folder alias or use --allow-unassigned): ` + unassigned.map(f => f.rel).join('; '));
+  const courses = {};
+  for (const [id, c] of Object.entries(al.courses)) {
+    const own = files.filter(f => f.course === id);
+    const listed = manifests[id] || [];
+    const foundHashes = new Set(own.map(f => f.sha256));
+    const missing = listed.filter(s => !foundHashes.has(s.sha256)).map(s => s.file);
+    courses[id] = {title: c.title, found: own.length, scanned: own.filter(f => f.scanned && !f.duplicateOf && !f.companionOf).length,
+      unlisted: listed.length ? own.filter(f => !f.listed && !f.duplicateOf).length : null,
+      duplicates: own.filter(f => f.duplicateOf).length, notScanned: own.filter(f => !f.scanned && !f.companionOf).length,
+      companions: own.filter(f => f.companionOf).length, missing, hasList: listed.length > 0};
+  }
+  return {errors, warnings, files, courses, ignored: [...ignored], root};
+}
+
+export function readManifests(repoRoot) {
+  const out = {}, dir = path.join(repoRoot, 'ingest');
+  if (!fs.existsSync(dir)) return out;
+  for (const d of fs.readdirSync(dir)) {
+    const f = path.join(dir, d, 'sources.manifest.json');
+    if (fs.existsSync(f)) out[d] = JSON.parse(fs.readFileSync(f, 'utf8')).sources || [];
+  }
+  return out;
+}
+
+export function planText(r) {
+  const L = [];
+  if (r.ignored?.length) L.push('Ignored folders: ' + r.ignored.join(', '));
+  for (const [id, c] of Object.entries(r.courses)) {
+    if (!c.found) { L.push(`${c.title}: no files found` + (c.missing.length ? ` (the repo lists ${c.missing.length} sources for it)` : '')); continue; }
+    L.push(`${c.title} (${id}): ${c.found} files, ${c.scanned} to scan, ${c.duplicates} duplicates, ${c.companions} companions, ${c.notScanned} not scanned (needs conversion)` +
+      (c.hasList ? `, ${c.unlisted} not in the repo source list, ${c.missing.length} listed but not found` : ', no source list in the repo yet'));
+    for (const m of c.missing) L.push(`  missing: ${m}`);
+    for (const f of r.files.filter(x => x.course === id)) {
+      const note = [f.how, f.kind, f.duplicateOf ? 'duplicate of ' + f.duplicateOf : '', f.companionOf ? 'companion of ' + f.companionOf : '',
+        !f.scanned && !f.companionOf ? 'not scanned' : '', c.hasList && !f.listed && !f.duplicateOf ? 'unlisted' : ''].filter(Boolean).join(', ');
+      L.push(`  ${f.rel}  [${note}]`);
+    }
+  }
+  const un = r.files.filter(f => !f.course);
+  if (un.length) { L.push('Unassigned:'); for (const f of un) L.push('  ' + f.rel); }
+  for (const w of r.warnings) L.push('warning: ' + w);
+  for (const e of r.errors) L.push('ERROR: ' + e);
+  return L.join('\n');
+}

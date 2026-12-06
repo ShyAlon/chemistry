@@ -1,0 +1,11 @@
+{
+ "courses": {
+  "84101": {"title": "General Chemistry 1", "folders": ["General Chemistry 1", "General Chemistry I", "gc1", "gchem1", "84101"], "prefixes": ["gc1", "gchem1"]},
+  "general-chemistry-2": {"title": "General Chemistry 2", "folders": ["General Chemistry 2", "General Chemistry II", "gc2", "gchem2"], "prefixes": ["gc2", "gchem2"]},
+  "84102": {"title": "Inorganic Chemistry", "folders": ["Inorganic Chemistry", "Inorganic", "inorg", "84102"], "prefixes": ["inorg"]},
+  "solid-state": {"title": "Solid State", "folders": ["Solid State", "ss"], "prefixes": ["ss"]},
+  "nuclear": {"title": "Nuclear Energy", "folders": ["Nuclear Energy", "Nuclear", "nuc"], "prefixes": ["nuc"]},
+  "nano": {"title": "Nano", "folders": ["Nano", "Nanomaterials"], "prefixes": []}
+ },
+ "ignored": ["Materials Lab"]
+}

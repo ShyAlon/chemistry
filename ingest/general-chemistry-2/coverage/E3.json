@@ -15,8 +15,8 @@
   "status": "done",
   "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "e5102e707d9467facce4aefa25aacc1ddbdf75ee3a5e593c492a44d75b848b73",
-  "contentSha256": "09f6fc9f8d4d519bb19db05b836aa02b410fe7e173d2bc016b69233ccd5b1f6b",
-  "unitMapSha256": "ff60c411d74b741e6b8564ce593e4a9337736cedcca520cde284ad43f4623460",
+  "contentSha256": "979a12eb4ade07f649c266aa024118ed615e08a68814f3bc2b19d79114322f02",
+  "unitMapSha256": "fee432f1e27c6c1c7f7340695147047fc7e2e85dfe301f90c9bd28ad4eaa61a8",
   "figuresSha256": "e9563eda0dd2f39b1ebabbd9f8fd3bec4c787ef9ff360c86da46ff2cec62d41d",
   "adminPagesAttested": [
    1
@@ -839,6 +839,53 @@
     "quiz:15"
    ],
    "rationale": "Own quiz questions; the course gave no quiz for this topic."
+  },
+  {
+   "id": "a04",
+   "targets": [
+    "theory:E3-t48",
+    "theory:E3-t49"
+   ],
+   "rationale": "ציורי מחבר להעברת פרוטון ולזוגות צמודים, לפי ההגדרות בשקופיות. אינם שקופיות."
+  },
+  {
+   "id": "a05",
+   "targets": [
+    "theory:E3-t50"
+   ],
+   "rationale": "כלי מחבר לחיזוי כיוון תגובת חומצה-בסיס משני ערכי pKa, עם K = 10^(ΔpKa). אינו שקופית."
+  },
+  {
+   "id": "a06",
+   "targets": [
+    "theory:E3-t51",
+    "theory:E3-t52"
+   ],
+   "rationale": "ציורי מחבר: סולם Ka מהערכים בנושא, ואפקט ההשוואה הסכמטי. אינם שקופיות."
+  },
+  {
+   "id": "a07",
+   "targets": [
+    "theory:E3-t53"
+   ],
+   "rationale": "דיאגרמת אנרגיה של מחבר לניטרול, והערך 55.90- kJ/mol מחומרי הקורס. אינה שקופית."
+  },
+  {
+   "id": "a08",
+   "targets": [
+    "theory:E3-t54",
+    "theory:E3-t55"
+   ],
+   "rationale": "ציורי מחבר: אורכי קשר HX וערכי pKb של אמינים, כל המספרים מחומרי הקורס. אינם שקופיות."
+  },
+  {
+   "id": "a09",
+   "targets": [
+    "theory:E3-t56",
+    "theory:E3-t57",
+    "theory:E3-t58"
+   ],
+   "rationale": "ציורי מחבר: אדוקט לואיס, ציר תחמוצות ומים אמפוטריים. סכמטיים, אינם שקופיות."
   }
  ]
 }

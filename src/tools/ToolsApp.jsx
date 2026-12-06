@@ -14,6 +14,7 @@ import './tools.css';
 import './mo.css';
 import './share.css';
 import {ShareBar} from './ShareBar.jsx';
+import {TopicChips} from '../ToolChips.jsx';
 import {toolPath,setLiveLink} from './share.js';
 import './gas.css';
 
@@ -57,7 +58,7 @@ function VseprTool({initial}){
  useEffect(()=>{setLiveLink(toolPath.vsepr(x,e))},[x,e]);
  const back=()=>{if(history.length>1)history.back();else location.hash='tools'};
  return <main className="topic-page ref-page tools-page">
-  <PageTitle className="ref-title">צורת מולקולה (VSEPR)</PageTitle>
+  <PageTitle className="ref-title">צורת מולקולה (VSEPR)</PageTitle><TopicChips toolId="vsepr"/>
   <div className="tool-bar">
    <button className="tool-btn" onClick={back}>→ חזרה</button>
    <button className="tool-btn" onClick={()=>{setX(DEFAULT_INPUT.x);setE(DEFAULT_INPUT.e)}}>איפוס</button>
@@ -108,7 +109,7 @@ function LewisTool({initial}){
   if(r.deficient)notes.push('חסר אלקטרונים: פחות מ־8 סביב האטום המרכזי.');
  }
  return <main className="topic-page ref-page tools-page">
-  <PageTitle className="ref-title">מבנה לואיס</PageTitle>
+  <PageTitle className="ref-title">מבנה לואיס</PageTitle><TopicChips toolId="lewis"/>
   <div className="tool-bar">
    <button className="tool-btn" onClick={back}>→ חזרה</button>
    <button className="tool-btn" onClick={()=>setText('')}>איפוס</button>
@@ -166,7 +167,7 @@ function GasTool(){
   </div>;
  };
  return <main className="topic-page ref-page tools-page">
-  <PageTitle className="ref-title">גז אידיאלי</PageTitle>
+  <PageTitle className="ref-title">גז אידיאלי</PageTitle><TopicChips toolId="gas"/>
   <div className="tool-bar">
    <button className="tool-btn" onClick={back}>→ חזרה</button>
    <button className="tool-btn" onClick={reset}>איפוס</button>
@@ -220,7 +221,7 @@ function RealGasTool(){
   </div>;
  };
  return <main className="topic-page ref-page tools-page">
-  <PageTitle className="ref-title">גז אמיתי (ואן דר ואלס)</PageTitle>
+  <PageTitle className="ref-title">גז אמיתי (ואן דר ואלס)</PageTitle><TopicChips toolId="gas-real"/>
   <div className="tool-bar">
    <button className="tool-btn" onClick={back}>→ חזרה</button>
    <button className="tool-btn" onClick={reset}>איפוס</button>
@@ -276,7 +277,7 @@ function MoTool({initial}){
  useEffect(()=>{setLiveLink(mpath)},[mpath]);
  const back=()=>{if(history.length>1)history.back();else location.hash='tools'};
  return <main className="topic-page ref-page tools-page">
-  <PageTitle className="ref-title">אורביטלים מולקולריים (MO)</PageTitle>
+  <PageTitle className="ref-title">אורביטלים מולקולריים (MO)</PageTitle><TopicChips toolId="mo"/>
   <div className="tool-bar">
    <button className="tool-btn" onClick={back}>→ חזרה</button>
    <button className="tool-btn" onClick={()=>{setText('');setCmp('')}}>איפוס</button>

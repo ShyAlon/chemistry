@@ -38,7 +38,7 @@ const FORMULA_DENY=new Set(['BO','BP','BP−BP','LP−BP','FC','PV','UV','CB','V
 const EL='[A-Z][a-z]?';
 const UNIT=`(?:${EL}|\\((?:${EL}[₀-₉]*)+\\))[₀-₉]*`; // an element, or a parenthesised group: Ca(OH)₂, Fe(CN)₆, (NH₄)₂SO₄
 const FIRST=`(?:${EL}[₀-₉]*|\\((?:${EL}[₀-₉]*)+\\)[₀-₉]+)`; // a formula that opens with a group needs its subscript, so prose like (CF₃COOH) pills the inside
-const FORMULA_CAND=new RegExp(`(?<![A-Za-z0-9₀-₉])${FIRST}(?:[−=≡–]?[₀-₉]*${UNIT})*(?:·[₀-₉0-9]*${UNIT}(?:[−=≡–]?[₀-₉]*${UNIT})*)*[·]?(?:[⁰¹²³⁴⁵⁶⁷⁸⁹]*[⁺⁻]+)?(?![a-zA-Z₀-ₜ])`,'g');
+const FORMULA_CAND=new RegExp(`(?<![A-Za-z₀-₉])${FIRST}(?:[−=≡–]?[₀-₉]*${UNIT})*(?:·[₀-₉0-9]*${UNIT}(?:[−=≡–]?[₀-₉]*${UNIT})*)*[·]?(?:[⁰¹²³⁴⁵⁶⁷⁸⁹]*[⁺⁻]+)?(?![a-zA-Z₀-ₜ])`,'g');
 const ROMAN_GROUP=/\((?:I{1,3}|IV|VI{0,3}|IX|V|X)\)/; // oxidation states: Fe(III), Mn(VII), P(V)
 const SUBD='₀₁₂₃₄₅₆₇₈₉';
 // Split one string into text and formula pieces: [text|{formula,text}].
@@ -55,6 +55,9 @@ function scanFormulas(text){
   if(ROMAN_GROUP.test(s))continue; // an oxidation state, not a group
   if(/^\][⁰¹²³⁴-⁹]*[⁺⁻]/.test(rest)||/[Δδ∆]$/.test(text.slice(0,m.index)))continue; // [complex]³⁻ keeps its bracket as prose; ΔH(…) is a quantity
   if([...s.matchAll(/\(/g)].some(g=>!/^[₀-₉A-Z(]/.test(s[s.indexOf(')',g.index)+1]||'')))continue; // a group must carry a subscript or be followed by more formula: P(CO₂) and FC(N) are quantities
+  // A formula right after an ASCII digit is pilled only as a leading coefficient (2NO₂, 3H₂O): the digits must start a
+  // token, and the formula must carry real subscripts. All-ASCII (2NO, H2O) and mid-number matches stay prose.
+  if(/[0-9]/.test(text[m.index-1]||'')){const lead=text.slice(0,m.index).match(/(?:^|[^A-Za-z0-9.,])(\d{1,2})$/);if(!lead||!/[₀-₉]/.test(s))continue}
   const toks=s.match(/[A-Z][a-z]?/g)||[];
   if(!toks.every(x=>BY_SYMBOL.has(x)))continue;
   if(FORMULA_DENY.has(s))continue;

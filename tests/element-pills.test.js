@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import React from 'react';
 import {renderToStaticMarkup as html} from 'react-dom/server';
 import {bidiElement} from '../src/bidi-display.js';
-import {splitIsotopes,IsotopeCard} from '../src/element-pills.js';
+import {splitIsotopes,IsotopeCard,formulaPieces} from '../src/element-pills.js';
 import {elements} from '../src/reference-data.js';
 const pills=s=>[...html(bidiElement('p',{},s)).matchAll(/<span class="el-pill"[^>]*>([^<]*)<\/span>/g)].map(m=>m[1]);
 const URANIUM='אורניום טבעי הוא תערובת של שלושה איזוטופים: ²³⁸U כ-99.27%, ²³⁵U כ-0.72% ו-²³⁴U עקבות (כ-0.005%).';
@@ -73,4 +73,17 @@ test('pillify keeps authored keys: React needs them for component identity and r
  const out=bidiElement('div',{},'טקסט עם ²³⁵U ועוד',keyed,'עוד ²³⁵U');
  const kids=[].concat(out.props.children);
  assert.ok(kids.some(k=>React.isValidElement(k)&&k.key==='g-84102'),'authored key preserved: '+kids.map(k=>React.isValidElement(k)?k.key:k).join('|'));
+});
+
+test('a leading coefficient does not hide the formula: 2NO₂ pills, ASCII and mid-number forms stay prose',()=>{
+ const f=t=>formulaPieces(t).filter(p=>p.formula).map(p=>p.formula);
+ assert.deepEqual(f('N₂O₄ ⇌ 2NO₂'),['N₂O₄','NO₂']);
+ assert.deepEqual(f('2H₂ + O₂ → 2H₂O'),['H₂','O₂','H₂O']);
+ assert.deepEqual(f('3H₂O'),['H₂O']);
+ assert.deepEqual(f('2NO ⇌ N₂'),['N₂']);
+ assert.deepEqual(f('2NO2 and H2O'),[]);
+ assert.deepEqual(f('x = 0.5NO₂'),[]);
+ assert.deepEqual(f('K3NO₂'),[]);
+ const t='N₂O₄ ⇌ 2NO₂';
+ assert.equal(formulaPieces(t).map(p=>p.text??p).join(''),t);
 });

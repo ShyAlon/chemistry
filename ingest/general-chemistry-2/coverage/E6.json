@@ -15,8 +15,8 @@
   "status": "done",
   "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "b97d2ec77fdbd93a9fc9486f7a00e3377c3d158a63f55554cd6ddd2dbfc1107c",
-  "contentSha256": "84505ef79be3e03c3d053727926be47a83211b428dce00f0ef3e96f2a0a89bbb",
-  "unitMapSha256": "8a429fd1568f482f34694ebedefbc37f3663ed9c17c326fdadb593aaaa969f5b",
+  "contentSha256": "78d7d968f7ec8a719af0980b58515a68fcb26297fe7ac72adef9908ea146cb91",
+  "unitMapSha256": "0558ecf01ddafc5b1f699e75ffd287fa9947e5fa56ed83af2249fa3bfc8b5c53",
   "figuresSha256": "e9563eda0dd2f39b1ebabbd9f8fd3bec4c787ef9ff360c86da46ff2cec62d41d",
   "adminPagesAttested": [
    7,
@@ -728,6 +728,55 @@
     "theory:E6-t36"
    ],
    "rationale": "Own ammonia titration example and solution steps; the slides show these only as graphs or not at all."
+  },
+  {
+   "id": "a04",
+   "targets": [
+    "theory:E6-t41"
+   ],
+   "rationale": "Own computed strong-strong titration curve on the lesson example points; not from the slides."
+  },
+  {
+   "id": "a05",
+   "targets": [
+    "theory:E6-t42"
+   ],
+   "rationale": "Own computed concentration-effect curves; jump bounds from the lesson; not from the slides."
+  },
+  {
+   "id": "a06",
+   "targets": [
+    "theory:E6-t43"
+   ],
+   "rationale": "Own interactive draggable titration curve built on the site animation framework; not from the slides."
+  },
+  {
+   "id": "a07",
+   "targets": [
+    "theory:E6-t44"
+   ],
+   "rationale": "Own computed weak-acid titration curve (Ka from the lesson, rounding note included); not from the slides."
+  },
+  {
+   "id": "a08",
+   "targets": [
+    "theory:E6-t45"
+   ],
+   "rationale": "Own computed weak-base titration curve; not from the slides."
+  },
+  {
+   "id": "a09",
+   "targets": [
+    "theory:E6-t46"
+   ],
+   "rationale": "Own computed polyprotic titration curve from the lesson pKa values; not from the slides."
+  },
+  {
+   "id": "a10",
+   "targets": [
+    "theory:E6-t47"
+   ],
+   "rationale": "Own indicator range chart from the lesson table (colours marked approximate); not from the slides."
   }
  ]
 }

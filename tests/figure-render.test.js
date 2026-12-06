@@ -15,7 +15,7 @@ for(const d of fs.readdirSync(process.cwd()))if(d.startsWith('.figrender-'))fs.r
 const tmp=fs.mkdtempSync(path.join(process.cwd(),'.figrender-'));
 const esbuild=await import('esbuild');
 await esbuild.build({
- entryPoints:['figures-gc1.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx','figures-gc2-visual-e45.jsx','figures-gc2-visual-e6.jsx'].map(f=>'src/'+f),
+ entryPoints:['figures-gc1.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx','figures-gc2-visual-e45.jsx','figures-gc2-visual-e6.jsx','figures-gc2-visual-e7.jsx'].map(f=>'src/'+f),
  outdir:tmp,bundle:true,format:'esm',platform:'node',logLevel:'silent',
  jsxFactory:'bidiElement',jsxFragment:'React.Fragment',external:['react'],
 });
@@ -28,6 +28,7 @@ const {heteroMoFigures}=await import(path.join(tmp,'figures-mo-hetero.js'));
 const {gc2VisualFigures,qLeft,lcSolve,eqExtent,abDirectionK,abDirectionGap,fmtK,eqExplorerSpec,eqExtractSpec,lcSpec,abDirectionSpec}=await import(path.join(tmp,'figures-gc2-visual.js'));
 const {gc2E45Figures,weakAcidExact,weakAcidExactW,weakAcidApprox,hhPh,bufferRatioAfter,fmtSci,phCalcSpec,bufferSpec}=await import(path.join(tmp,'figures-gc2-visual-e45.js'));
 const {gc2E6Figures,titStrongStrong,titWeakStrong,titWeakBaseAcid,titPolyProtic}=await import(path.join(tmp,'figures-gc2-visual-e6.js'));
+const {gc2E7Figures,kspS,kspSCommonAB}=await import(path.join(tmp,'figures-gc2-visual-e7.js'));
 fs.rmSync(tmp,{recursive:true,force:true});
 
 const mainSrc=fs.readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8');
@@ -35,7 +36,7 @@ test('the test resolver mirrors the production chain in main.jsx',()=>{
  assert.ok(mainSrc.includes('radiiFigures[props.id]||gc2VisualFigures[props.id]||lewisFigures[props.id]||vseprFigures[props.id]||moFigures[props.id]||heteroMoFigures[props.id]'),
   'main.jsx resolver chain changed; update figure-render.test.js to match');
 });
-const resolve=id=>radiiFigures[id]||gc2VisualFigures[id]||gc2E45Figures[id]||gc2E6Figures[id]||lewisFigures[id]||vseprFigures[id]||moFigures[id]||heteroMoFigures[id];
+const resolve=id=>radiiFigures[id]||gc2VisualFigures[id]||gc2E45Figures[id]||gc2E6Figures[id]||gc2E7Figures[id]||lewisFigures[id]||vseprFigures[id]||moFigures[id]||heteroMoFigures[id];
 
 test('every topic-inline figure resolves and renders to an svg',()=>{
  const ids=[];
@@ -140,4 +141,12 @@ test('GC2 titration curves reproduce the lesson tables',()=>{
  assert.ok(Math.abs(titWeakBaseAcid(1.8e-5,0.1,100,0.1,100)-5.28)<0.01,'ammonia equivalence');
  assert.ok(Math.abs(titPolyProtic([2.15,7.20,12.38],0.1,25,0.1,25)-4.68)<0.01,'first midpoint');
  assert.ok(Math.abs(titPolyProtic([2.15,7.20,12.38],0.1,25,0.1,50)-9.79)<0.01,'second midpoint');
+});
+
+test('GC2 Ksp tool reproduces the lesson solubilities',()=>{
+ assert.ok(Math.abs(kspS(0,1.82e-10)/1.35e-5-1)<0.01,'AgCl solubility');
+ assert.ok(Math.abs(kspS(1,1.1e-12)/6.5e-5-1)<0.01,'Ag2CrO4 solubility beats AgCl');
+ assert.ok(Math.abs(kspS(1,3.9e-11)/2.1e-4-1)<0.02,'CaF2 solubility from the lesson');
+ assert.ok(Math.abs(kspSCommonAB(1.82e-10,0.1)/1.82e-9-1)<0.01,'common ion at 0.1 M');
+ assert.ok(Math.abs(kspSCommonAB(1.82e-10,1e-8)/Math.sqrt(1.82e-10)-1)<0.01,'no common ion falls back to sqrt');
 });

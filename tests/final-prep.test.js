@@ -104,6 +104,7 @@ test('final preparation is append-only on exact reviewed main; every other byte 
  // The original eight exam objects are pinned down to their source serialization.
  // The eight givens were intentionally restructured for phone readability (one item per line, pure-LTR value lines,
  // explicit units; facts and numbers unchanged); the fixture digest was re-pinned, same pattern as the repairs above.
+ // It was re-pinned again when the fission example's note about a source error was reworded as a plain explanation (no call-out of the source).
  let source=readFileSync(new URL('../src/exam-84101.js',import.meta.url),'utf8');
  source=source.replace("import {finalPrepExam} from './final-prep-84101.js';\n",'').replace(' ...finalPrepExam,\n','');
  const fixture=JSON.parse(readFileSync(new URL('./fixtures/final-prep-exam-baseline.json',import.meta.url)));

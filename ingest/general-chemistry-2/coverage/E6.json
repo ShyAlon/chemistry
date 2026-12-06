@@ -728,6 +728,55 @@
     "theory:E6-t36"
    ],
    "rationale": "Own ammonia titration example and solution steps; the slides show these only as graphs or not at all."
+  },
+  {
+   "id": "a04",
+   "targets": [
+    "theory:E6-t41"
+   ],
+   "rationale": "Own computed strong-strong titration curve on the lesson example points; not from the slides."
+  },
+  {
+   "id": "a05",
+   "targets": [
+    "theory:E6-t42"
+   ],
+   "rationale": "Own computed concentration-effect curves; jump bounds from the lesson; not from the slides."
+  },
+  {
+   "id": "a06",
+   "targets": [
+    "theory:E6-t43"
+   ],
+   "rationale": "Own interactive draggable titration curve built on the site animation framework; not from the slides."
+  },
+  {
+   "id": "a07",
+   "targets": [
+    "theory:E6-t44"
+   ],
+   "rationale": "Own computed weak-acid titration curve (Ka from the lesson, rounding note included); not from the slides."
+  },
+  {
+   "id": "a08",
+   "targets": [
+    "theory:E6-t45"
+   ],
+   "rationale": "Own computed weak-base titration curve; not from the slides."
+  },
+  {
+   "id": "a09",
+   "targets": [
+    "theory:E6-t46"
+   ],
+   "rationale": "Own computed polyprotic titration curve from the lesson pKa values; not from the slides."
+  },
+  {
+   "id": "a10",
+   "targets": [
+    "theory:E6-t47"
+   ],
+   "rationale": "Own indicator range chart from the lesson table (colours marked approximate); not from the slides."
   }
  ]
 }

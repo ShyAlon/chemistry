@@ -1,0 +1,207 @@
+import {bidiElement} from './bidi-react.js';
+import React from 'react';
+import {C,T,L,Arrow,Dot,Fig,Curve} from './figures-core.jsx';
+import {AnimatedFigure,seg,lerp} from './anim-core.jsx';
+// Titration curves and indicators. All curves are computed piecewise from Ka/Kb and the stated amounts;
+// the lesson's own tables use the same formulas, so differences beyond a hundredth are rounding.
+
+const KW=1e-14,GREEN='#4ed97a',BLUE='#8fb5ff';
+const fmtSci=v=>{if(v>=0.01&&v<1000)return v.toPrecision(3);const e=Math.floor(Math.log10(v)),m=v/Math.pow(10,e);const S={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};return m.toFixed(2)+'·10'+String(e).split('').map(c=>S[c]||c).join('')};
+
+// Strong acid (ca M, va mL) titrated with strong base (cb M), vb mL added.
+export const titStrongStrong=(ca,va,cb,vb)=>{
+  const na=ca*va,nb=cb*vb,V=va+vb;
+  if(nb<na)return -Math.log10((na-nb)/V);
+  if(nb>na)return 14+Math.log10((nb-na)/V);
+  return 7;
+};
+// Weak acid (Ka) titrated with strong base: start, buffer, equivalence hydrolysis, excess.
+export const titWeakStrong=(Ka,ca,va,cb,vb)=>{
+  const na=ca*va,nb=cb*vb,V=va+vb;
+  if(nb<=0){const c=ca*va/V;return -Math.log10((-Ka+Math.sqrt(Ka*Ka+4*Ka*c))/2);}
+  if(nb<na)return -Math.log10(Ka)+Math.log10(nb/(na-nb));
+  if(nb===na){const cs=na/V;return 14+Math.log10(Math.sqrt(KW/Ka*cs));}
+  return 14+Math.log10((nb-na)/V);
+};
+// Weak base (Kb, cb0, vb0) titrated with strong acid (ca, va): the mirror image in pOH.
+export const titWeakBaseAcid=(Kb,cb0,vb0,ca,va)=>14-titWeakStrong(Kb,cb0,vb0,ca,va);
+// Polyprotic acid with well-separated pKa values: successive monoprotic steps, equal equivalence volumes.
+export const titPolyProtic=(pkas,ca,va,cb,vb)=>{
+  const na=ca*va,veq=na/cb,V=va+vb,n=pkas.length;
+  if(vb<=0){const Ka=Math.pow(10,-pkas[0]);return -Math.log10((-Ka+Math.sqrt(Ka*Ka+4*Ka*ca*va/V))/2);}
+  if(vb>=n*veq)return 14+Math.log10((cb*vb-n*na)/V);
+  const k=Math.floor(vb/veq),frac=vb/veq-k;
+  if(frac<1e-9)return (pkas[k-1]+pkas[k])/2;
+  if(frac>1-1e-9)return (pkas[k]+pkas[k+1])/2;
+  return pkas[k]+Math.log10(frac/(1-frac));
+};
+
+const pathOf=(f,x0,x1,X,Y,step=0.25)=>{let d='';for(let v=x0;v<=x1+1e-9;v+=step){let p=f(v);p=Math.max(0.3,Math.min(13.7,p));d+=(d?'L':'M')+X(v).toFixed(1)+','+Y(p).toFixed(1)}return d};
+
+// 20.0 mL of 0.100 M HCl vs 0.100 M NaOH; the five points are the lesson's example.
+export function TitStrongStrong({accent}){
+  const X=v=>70+v/40*400,Y=p=>250-p/14*200;
+  const pts=[[0,1.00],[10,1.48],[19.9,3.60],[20,7.00],[20.1,10.40]];
+  return <Fig viewBox="0 -26 560 324" label="עקומת טיטרציה של חומצה חזקה בבסיס חזק: 20 מיליליטר של HCl 0.1 מולר מול NaOH 0.1 מולר. הקפיצה בין 19.9 ל-20.1 מיליליטר היא מ-pH 3.6 ל-10.4 ונקודת השקילות ב-pH 7">
+    <T x={280} y={8} size={13} fill={C.ink}>חומצה חזקה עם בסיס חזק</T>
+    <L x1={70} y1={250} x2={470} y2={250} stroke={C.line}/><L x1={70} y1={50} x2={70} y2={250} stroke={C.line}/>
+    {[0,7,14].map(p=><g key={p}><T x={60} y={Y(p)+4} anchor="end" ltr size={10} fill={C.mut}>{p}</T></g>)}
+    {[0,10,20,30,40].map(v=><g key={v}><T x={X(v)} y={264} ltr size={10} fill={C.mut}>{v}</T></g>)}
+    <T x={270} y={280} ltr size={11} fill={C.mut}>mL NaOH</T>
+    <T x={44} y={44} ltr size={11} fill={C.mut}>pH</T>
+    <L x1={X(20)} y1={250} x2={X(20)} y2={50} stroke={C.dim} dash="4 4"/>
+    <Curve d={pathOf(v=>titStrongStrong(0.1,20,0.1,v),0,40,X,Y)} stroke={accent||BLUE} w={2.5}/>
+    {pts.map(([v,p],i)=><Dot key={i} cx={X(v)} cy={Y(p)} r={3.5} fill={C.ink}/>)}
+    <T x={X(20)+8} y={Y(7)-8} anchor="start" ltr size={10} fill={C.mut}>7.00</T>
+    <T x={X(20)} y={Y(10.9)} size={11} fill={C.ink}>נקודת השקילות</T>
+    <T x={280} y={294} size={11} fill={C.mut}>הנקודות הן הערכים מהדוגמה בנושא, והעקומה מחושבת</T>
+  </Fig>;
+}
+
+// Same titration at three equal concentrations: the jump shrinks as the solutions get dilute (lesson numbers).
+export function TitConcentration({accent}){
+  const X=v=>70+v/40*400,Y=p=>250-p/14*200;
+  const rows=[[1.0,accent||BLUE,'c = 1.0 M'],[0.1,GREEN,'c = 0.10 M'],[0.01,C.warn,'c = 0.010 M']];
+  return <Fig viewBox="0 -26 560 324" label="השפעת הריכוז על הקפיצה: בריכוז 1 מולר הקפיצה מ-3.3 ל-10.7, ב-0.1 מולר מ-4.3 ל-9.7, וב-0.01 מולר מ-5.3 ל-8.7. ככל שמדללים הקפיצה קצרה יותר">
+    <T x={280} y={8} size={13} fill={C.ink}>הריכוז קובע את גובה הקפיצה</T>
+    <L x1={70} y1={250} x2={470} y2={250} stroke={C.line}/><L x1={70} y1={50} x2={70} y2={250} stroke={C.line}/>
+    {[0,7,14].map(p=><g key={p}><T x={60} y={Y(p)+4} anchor="end" ltr size={10} fill={C.mut}>{p}</T></g>)}
+    {[0,10,20,30,40].map(v=><g key={v}><T x={X(v)} y={264} ltr size={10} fill={C.mut}>{v}</T></g>)}
+    <T x={270} y={280} ltr size={11} fill={C.mut}>mL NaOH</T>
+    <T x={44} y={44} ltr size={11} fill={C.mut}>pH</T>
+    <L x1={X(20)} y1={250} x2={X(20)} y2={50} stroke={C.dim} dash="4 4"/>
+    {rows.map(([c,col],i)=><Curve key={i} d={pathOf(v=>titStrongStrong(c,20,c,v),0,40,X,Y)} stroke={col} w={2.5}/>)}
+    {rows.map(([c,col,s],i)=><T key={i} x={X(34)} y={Y(2.2+i*1.1)} ltr size={11} fill={col}>{s}</T>)}
+    <T x={280} y={294} size={11} fill={C.mut}>שלוש העקומות מחושבות, וגבולות הקפיצה כמו בנושא</T>
+  </Fig>;
+}
+
+// 25.00 mL of 0.100 M acetic acid (Ka = 1.8e-5) vs 0.100 M NaOH, with the four regions and the strong-acid curve faint.
+export function TitWeakStrongFig({accent}){
+  const Ka=1.8e-5,X=v=>70+v/50*400,Y=p=>250-p/14*200;
+  return <Fig viewBox="0 -26 560 324" label="עקומת טיטרציה של חומצה אצטית 0.1 מולר ב-NaOH: התחלה pH 2.9, חצי שקילות ב-12.5 מיליליטר עם pH שווה pKa, שקילות ב-25 מיליליטר עם pH 8.72, ואז עודף בסיס">
+    <T x={280} y={8} size={13} fill={C.ink}>חומצה חלשה עם בסיס חזק: ארבעה אזורים</T>
+    <L x1={70} y1={250} x2={470} y2={250} stroke={C.line}/><L x1={70} y1={50} x2={70} y2={250} stroke={C.line}/>
+    {[0,7,14].map(p=><g key={p}><T x={60} y={Y(p)+4} anchor="end" ltr size={10} fill={C.mut}>{p}</T></g>)}
+    {[0,12.5,25,37.5,50].map(v=><g key={v}><T x={X(v)} y={264} ltr size={10} fill={C.mut}>{v}</T></g>)}
+    <T x={270} y={280} ltr size={11} fill={C.mut}>mL NaOH</T>
+    <T x={44} y={44} ltr size={11} fill={C.mut}>pH</T>
+    <Curve d={pathOf(v=>titStrongStrong(0.1,25,0.1,v),0,50,X,Y)} stroke={C.dim} w={1.5} dash="4 4"/>
+    <L x1={X(12.5)} y1={250} x2={X(12.5)} y2={50} stroke={C.dim} dash="4 4"/>
+    <L x1={X(25)} y1={250} x2={X(25)} y2={50} stroke={C.dim} dash="4 4"/>
+    <Curve d={pathOf(v=>titWeakStrong(Ka,0.1,25,0.1,v),0,50,X,Y)} stroke={accent||BLUE} w={2.5}/>
+    <Dot cx={X(12.5)} cy={Y(4.74)} r={4} fill={C.ink}/>
+    <Dot cx={X(25)} cy={Y(8.72)} r={4} fill={C.ink}/>
+    <T x={X(12.5)} y={Y(3.6)} ltr size={10} fill={C.mut}>pH = pKa</T>
+    <T x={X(25)+6} y={Y(8.72)-8} anchor="start" ltr size={10} fill={C.mut}>8.72</T>
+    <T x={X(5)} y={Y(5.4)} size={11} fill={C.ink}>תחום הבופר</T>
+    <T x={X(31)} y={Y(6.4)} size={11} fill={C.ink}>השקילות</T>
+    <T x={280} y={294} size={11} fill={C.mut}>העקומה מחושבת מהקבוע, והקו המקווקו הוא חומצה חזקה להשוואה</T>
+  </Fig>;
+}
+
+// 100 mL of 0.100 M ammonia vs 0.100 M HCl: mirror image, equivalence at pH 5.28.
+export function TitWeakBaseAcid({accent}){
+  const Kb=1.8e-5,X=v=>70+v/200*400,Y=p=>250-p/14*200;
+  return <Fig viewBox="0 -26 560 324" label="עקומת טיטרציה של אמוניה 0.1 מולר ב-HCl: התחלה pH 11.1, חצי שקילות ב-50 מיליליטר עם pH 9.26, שקילות ב-100 מיליליטר עם pH 5.28, ואז עודף חומצה">
+    <T x={280} y={8} size={13} fill={C.ink}>בסיס חלש עם חומצה חזקה: תמונת ראי</T>
+    <L x1={70} y1={250} x2={470} y2={250} stroke={C.line}/><L x1={70} y1={50} x2={70} y2={250} stroke={C.line}/>
+    {[0,7,14].map(p=><g key={p}><T x={60} y={Y(p)+4} anchor="end" ltr size={10} fill={C.mut}>{p}</T></g>)}
+    {[0,50,100,150,200].map(v=><g key={v}><T x={X(v)} y={264} ltr size={10} fill={C.mut}>{v}</T></g>)}
+    <T x={270} y={280} ltr size={11} fill={C.mut}>mL HCl</T>
+    <T x={44} y={44} ltr size={11} fill={C.mut}>pH</T>
+    <L x1={X(50)} y1={250} x2={X(50)} y2={50} stroke={C.dim} dash="4 4"/>
+    <L x1={X(100)} y1={250} x2={X(100)} y2={50} stroke={C.dim} dash="4 4"/>
+    <Curve d={pathOf(v=>titWeakBaseAcid(Kb,0.1,100,0.1,v),0,200,X,Y,1)} stroke={accent||BLUE} w={2.5}/>
+    <Dot cx={X(50)} cy={Y(9.26)} r={4} fill={C.ink}/>
+    <Dot cx={X(100)} cy={Y(5.28)} r={4} fill={C.ink}/>
+    <T x={X(50)} y={Y(10.3)} ltr size={10} fill={C.mut}>9.26</T>
+    <T x={X(100)+6} y={Y(5.28)+14} anchor="start" ltr size={10} fill={C.mut}>5.28</T>
+    <T x={X(150)} y={Y(3.2)} size={11} fill={C.ink}>עודף חומצה</T>
+    <T x={280} y={294} size={11} fill={C.mut}>העקומה מחושבת מ-Kb של אמוניה, והשקילות חומצית</T>
+  </Fig>;
+}
+
+// H3PO4 with NaOH: two visible equivalence points, midpoints 4.68 and 9.79 from the lesson's pKa values.
+export function TitPolyProtic({accent}){
+  const pkas=[2.15,7.20,12.38],X=v=>70+v/75*400,Y=p=>250-p/14*200;
+  return <Fig viewBox="0 -26 560 324" label="עקומת טיטרציה של חומצה זרחתית ב-NaOH: שתי קפיצות נראות. השקילות הראשונה ב-25 מיליליטר עם pH 4.68 והשנייה ב-50 מיליליטר עם pH 9.79. השלישית אינה נראית במים">
+    <T x={280} y={8} size={13} fill={C.ink}>חומצה פוליפרוטית: שתי קפיצות נראות</T>
+    <L x1={70} y1={250} x2={470} y2={250} stroke={C.line}/><L x1={70} y1={50} x2={70} y2={250} stroke={C.line}/>
+    {[0,7,14].map(p=><g key={p}><T x={60} y={Y(p)+4} anchor="end" ltr size={10} fill={C.mut}>{p}</T></g>)}
+    {[0,25,50,75].map(v=><g key={v}><T x={X(v)} y={264} ltr size={10} fill={C.mut}>{v}</T></g>)}
+    <T x={270} y={280} ltr size={11} fill={C.mut}>mL NaOH</T>
+    <T x={44} y={44} ltr size={11} fill={C.mut}>pH</T>
+    <L x1={X(25)} y1={250} x2={X(25)} y2={50} stroke={C.dim} dash="4 4"/>
+    <L x1={X(50)} y1={250} x2={X(50)} y2={50} stroke={C.dim} dash="4 4"/>
+    <Curve d={pathOf(v=>titPolyProtic(pkas,0.1,25,0.1,v),0,72,X,Y,0.5)} stroke={accent||BLUE} w={2.5}/>
+    <Dot cx={X(25)} cy={Y(4.68)} r={4} fill={C.ink}/>
+    <Dot cx={X(50)} cy={Y(9.79)} r={4} fill={C.ink}/>
+    <T x={X(25)+6} y={Y(4.68)+16} anchor="start" ltr size={10} fill={C.mut}>4.68</T>
+    <T x={X(50)+6} y={Y(9.79)-8} anchor="start" ltr size={10} fill={C.mut}>9.79</T>
+    {[12.5,37.5,62.5].map((v,i)=><T key={i} x={X(v)} y={Y(pkas[i])-10} ltr size={10} fill={C.mut}>{'pKa'+(i+1)}</T>)}
+    <T x={280} y={294} size={11} fill={C.mut}>העקומה מחושבת בקירוב מערכי ה-pKa של הנושא</T>
+  </Fig>;
+}
+
+// Typical indicator transition ranges from the lesson table; colours are rough as the lesson states.
+export function TitIndicatorLadder({accent}){
+  const rows=[['תימול כחול (חומצי)',1.2,2.8,'#e06a6a'],['מתיל כתום',3.1,4.4,'#e08a4e'],['ברומופנול כחול',3.0,4.6,'#d9c94e'],['ברומוקרזול ירוק',3.8,5.4,'#4ed97a'],['מתיל אדום',4.4,6.2,'#e06a6a'],['כלורופנול אדום',4.8,6.4,'#e0a04e'],['ברומותימול כחול',6.0,7.6,'#4ec9d9'],['פנול אדום',6.4,8.0,'#e0784e'],['תימול כחול (בסיסי)',8.0,9.6,'#8fb5ff'],['פנולפתלאין',8.2,10.0,'#e08fc0'],['תימולפתלאין',9.3,10.5,'#b98fe0'],['אליזרין צהוב R',10.1,12.0,'#d9c94e']];
+  const X=p=>90+p/14*400;
+  return <Fig viewBox="0 -26 560 430" label="טווחי המעבר של שני עשר אינדיקטורים על סולם pH. לדוגמה: מתיל כתום 3.1 עד 4.4, ברומותימול כחול 6 עד 7.6, ופנולפתלאין 8.2 עד 10">
+    <T x={245} y={8} size={13} fill={C.ink}>טווחי מעבר של אינדיקטורים נפוצים</T>
+    <L x1={90} y1={368} x2={490} y2={368} stroke={C.line}/>
+    {[0,2,4,6,8,10,12,14].map(p=><g key={p}>
+      <L x1={X(p)} y1={368} x2={X(p)} y2={373} stroke={C.line}/>
+      <T x={X(p)} y={386} ltr size={10} fill={C.mut}>{p}</T>
+    </g>)}
+    <T x={290} y={402} ltr size={11} fill={C.mut}>pH</T>
+    <L x1={X(7)} y1={60} x2={X(7)} y2={368} stroke={C.dim} dash="4 4"/>
+    {rows.map(([n,a,b,col],i)=>{const y=64+i*25;return <g key={i}>
+      <T x={520} y={y+10} anchor="end" size={11} fill={C.ink}>{n}</T>
+      <rect x={X(a)} y={y} width={X(b)-X(a)} height={14} fill={col} opacity={0.75} rx={4}/>
+      <T x={X(a)-5} y={y+11} anchor="end" ltr size={9} fill={C.mut}>{a.toFixed(1)}</T>
+    </g>})}
+  </Fig>;
+}
+
+function titToolFrame(t,{accent,params}){
+  const strong=params.strong>=0.5,Ka=Math.pow(10,-params.pka),vb=params.vol;
+  const f=v=>strong?titStrongStrong(0.1,25,0.1,v):titWeakStrong(Ka,0.1,25,0.1,v);
+  const X=v=>70+v/50*400,Y=p=>236-p/14*180;
+  const p=seg(t,0.1,0.85),vt=lerp(0,vb,p),ph=f(Math.max(vt,0.001));
+  const eq=25;
+  const region=vt>=eq-0.25&&vt<=eq+0.25?'נקודת השקילות':vt>eq?'אחרי השקילות':strong?'לפני השקילות':vt>=eq/2-0.5&&vt<=eq/2+0.5?'חצי שקילות':'תחום הבופר';
+  return <>
+    <T x={235} y={16} size={14} fill={C.ink}>{strong?'חומצה חזקה עם בסיס חזק':'חומצה חלשה עם בסיס חזק'}</T>
+    {!strong&&<T x={80} y={16} ltr size={12} fill={C.mut}>{'pKa = '+params.pka.toFixed(2)}</T>}
+    <L x1={70} y1={236} x2={470} y2={236} stroke={C.line}/><L x1={70} y1={56} x2={70} y2={236} stroke={C.line}/>
+    {[0,7,14].map(q=><T key={q} x={60} y={Y(q)+4} anchor="end" ltr size={10} fill={C.mut}>{q}</T>)}
+    {[0,12.5,25,37.5,50].map(v=><T key={v} x={X(v)} y={250} ltr size={10} fill={C.mut}>{v}</T>)}
+    <T x={270} y={266} ltr size={11} fill={C.mut}>mL NaOH</T>
+    <L x1={X(eq)} y1={236} x2={X(eq)} y2={56} stroke={C.dim} dash="4 4"/>
+    <Curve d={pathOf(f,0,50,X,Y)} stroke={accent||BLUE} w={2.5}/>
+    <Dot cx={X(vt)} cy={Y(Math.max(0.3,Math.min(13.7,ph)))} r={6} fill={C.warn} stroke={C.ink} w={1.5}/>
+    <T x={280} y={288} ltr size={15} fill={accent||C.warn}>V = {vt.toFixed(1)} mL ,  pH = {ph.toFixed(2)}</T>
+    <T x={280} y={310} size={13} fill={C.ink}>{region}</T>
+  </>;
+}
+export const titCurveSpec={
+  id:'tit-curve-tool',duration:6,viewBox:'0 -26 560 342',
+  label:o=>`עקומת טיטרציה נגררת. ${o.strong>=0.5?'חומצה חזקה':'חומצה חלשה עם pKa '+o.pka}. מזיזים את נפח הבסיס ורואים את ה-pH ואת האזור בעקומה`,
+  stages:[{at:0,label:'1. העקומה המלאה'},{at:0.1,label:'2. הזזת הנפח'},{at:0.85,label:'3. ה-pH והאזור'}],
+  params:[
+    {id:'strong',label:'0 חומצה חלשה, 1 חומצה חזקה',min:0,max:1,step:1,value:0},
+    {id:'pka',label:'pKa של החומצה החלשה',min:2,max:12,step:0.05,value:4.74},
+    {id:'vol',label:'נפח הבסיס שנוסף במיליליטר',min:0,max:50,step:0.5,value:12.5}
+  ],
+  frame:(t,o)=>titToolFrame(t,o)
+};
+export const TitCurveTool=({accent})=><AnimatedFigure spec={titCurveSpec} accent={accent}/>;
+
+export const gc2E6Figures={
+  'tit-strong-strong':TitStrongStrong,'tit-concentration':TitConcentration,'tit-weak-strong':TitWeakStrongFig,
+  'tit-weakbase-acid':TitWeakBaseAcid,'tit-polyprotic':TitPolyProtic,'tit-indicator-ladder':TitIndicatorLadder,
+  'tit-curve-tool':TitCurveTool
+};
+export const gc2E6Schematic=new Set(['tit-indicator-ladder']);

@@ -15,7 +15,7 @@ for(const d of fs.readdirSync(process.cwd()))if(d.startsWith('.figrender-'))fs.r
 const tmp=fs.mkdtempSync(path.join(process.cwd(),'.figrender-'));
 const esbuild=await import('esbuild');
 await esbuild.build({
- entryPoints:['figures-gc1.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx','figures-gc2-visual-e45.jsx'].map(f=>'src/'+f),
+ entryPoints:['figures-gc1.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx','figures-gc2-visual-e45.jsx','figures-gc2-visual-e6.jsx'].map(f=>'src/'+f),
  outdir:tmp,bundle:true,format:'esm',platform:'node',logLevel:'silent',
  jsxFactory:'bidiElement',jsxFragment:'React.Fragment',external:['react'],
 });
@@ -27,6 +27,7 @@ const {moFigures}=await import(path.join(tmp,'figures-mo.js'));
 const {heteroMoFigures}=await import(path.join(tmp,'figures-mo-hetero.js'));
 const {gc2VisualFigures,qLeft,lcSolve,eqExtent,abDirectionK,abDirectionGap,fmtK,eqExplorerSpec,eqExtractSpec,lcSpec,abDirectionSpec}=await import(path.join(tmp,'figures-gc2-visual.js'));
 const {gc2E45Figures,weakAcidExact,weakAcidExactW,weakAcidApprox,hhPh,bufferRatioAfter,fmtSci,phCalcSpec,bufferSpec}=await import(path.join(tmp,'figures-gc2-visual-e45.js'));
+const {gc2E6Figures,titStrongStrong,titWeakStrong,titWeakBaseAcid,titPolyProtic}=await import(path.join(tmp,'figures-gc2-visual-e6.js'));
 fs.rmSync(tmp,{recursive:true,force:true});
 
 const mainSrc=fs.readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8');
@@ -34,7 +35,7 @@ test('the test resolver mirrors the production chain in main.jsx',()=>{
  assert.ok(mainSrc.includes('radiiFigures[props.id]||gc2VisualFigures[props.id]||lewisFigures[props.id]||vseprFigures[props.id]||moFigures[props.id]||heteroMoFigures[props.id]'),
   'main.jsx resolver chain changed; update figure-render.test.js to match');
 });
-const resolve=id=>radiiFigures[id]||gc2VisualFigures[id]||gc2E45Figures[id]||lewisFigures[id]||vseprFigures[id]||moFigures[id]||heteroMoFigures[id];
+const resolve=id=>radiiFigures[id]||gc2VisualFigures[id]||gc2E45Figures[id]||gc2E6Figures[id]||lewisFigures[id]||vseprFigures[id]||moFigures[id]||heteroMoFigures[id];
 
 test('every topic-inline figure resolves and renders to an svg',()=>{
  const ids=[];
@@ -125,4 +126,18 @@ test('GC2 buffer tool reproduces the Henderson-Hasselbalch numbers',()=>{
  assert.ok(Math.abs(bufferRatioAfter(1,50)-3)<1e-9,'base at 50% of HA triples the ratio');
  assert.ok(Math.abs(bufferRatioAfter(1,-50)-1/3)<1e-9,'acid at 50% of A- thirds the ratio');
  assert.ok(Math.abs(hhPh(6.36,11.13)-7.41)<0.005,'blood buffer numbers from the lesson');
+});
+
+test('GC2 titration curves reproduce the lesson tables',()=>{
+ assert.ok(Math.abs(titStrongStrong(0.1,20,0.1,10)-1.48)<0.01,'10 mL point');
+ assert.ok(Math.abs(titStrongStrong(0.1,20,0.1,20)-7)<1e-9,'strong equivalence is 7');
+ assert.ok(Math.abs(titStrongStrong(0.1,20,0.1,20.1)-10.40)<0.01,'20.1 mL point');
+ assert.ok(Math.abs(titWeakStrong(1.8e-5,0.1,25,0.1,5)-4.14)<0.01,'buffer point');
+ assert.ok(Math.abs(titWeakStrong(1.8e-5,0.1,25,0.1,12.5)-4.74)<0.01,'half equivalence is pKa');
+ assert.ok(Math.abs(titWeakStrong(1.8e-5,0.1,25,0.1,25)-8.72)<0.01,'weak equivalence');
+ assert.ok(Math.abs(titWeakStrong(1.8e-5,0.1,25,0.1,50)-12.52)<0.01,'excess base');
+ assert.ok(Math.abs(titWeakBaseAcid(1.8e-5,0.1,100,0.1,50)-9.26)<0.01,'ammonia half');
+ assert.ok(Math.abs(titWeakBaseAcid(1.8e-5,0.1,100,0.1,100)-5.28)<0.01,'ammonia equivalence');
+ assert.ok(Math.abs(titPolyProtic([2.15,7.20,12.38],0.1,25,0.1,25)-4.68)<0.01,'first midpoint');
+ assert.ok(Math.abs(titPolyProtic([2.15,7.20,12.38],0.1,25,0.1,50)-9.79)<0.01,'second midpoint');
 });

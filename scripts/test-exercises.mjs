@@ -51,6 +51,21 @@ try{
   await navigate(qhref);await wait(`document.body.innerText.includes('בוחן עצמי')`);
   assert.equal(await js(`[...document.querySelectorAll('.question-steps button')].findIndex(b=>b.getAttribute('aria-current')==='step')`),Number(qhref.split('/').pop())-1,'the quiz opens on the linked question');await noOverflow();await shot('quiz-'+width);
  }
+ // General Chemistry II: link on the course page, five sheets, every row linked, worked link opens that example.
+ for(const width of [320,390,1280]){
+  await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
+  await navigate('#course/general-chemistry-2');await wait(`!!document.querySelector('a[href="#course/general-chemistry-2/exercises"]')`);
+  await navigate('#course/general-chemistry-2/exercises');await wait(`document.querySelectorAll('.cx-sheet').length===5`);await noOverflow();await shot('gc2-index-'+width);
+  await js(`document.querySelector('#cx-ex3').open=true;true`);
+  assert.equal(await js(`document.querySelectorAll('#cx-ex3 .cx-row').length`),6);
+  assert.ok(await js(`[...document.querySelectorAll('#cx-ex3 .cx-row')].every(r=>r.querySelector('a'))`));
+  assert.ok(await js(`[...document.querySelectorAll('.cx-sheet a')].every(a=>a.getAttribute('href').startsWith('#course/general-chemistry-2/'))`));
+  await js(`document.querySelector('#cx-ex3').scrollIntoView();true`);await noOverflow();await shot('gc2-ex3-'+width);
+  const href=await js(`document.querySelector('#cx-ex3 a[href*="/worked/"]').getAttribute('href')`);
+  await navigate(href);await wait(`!!document.querySelector('.worked')`);
+  const n=href.split('/').pop();
+  assert.equal(await js(`document.querySelectorAll('.worked')[${Number(n)-1}].id`),'worked-'+n);await noOverflow();await shot('gc2-worked-'+width);
+ }
  assert.deepEqual(errors,[],'No runtime exceptions on the exercises journey');
- console.log('EXERCISES PASSED: course-home link, 15 sheets, homework 3 rows and links, stated reasons for uncovered questions, worked and quiz deep links, 320/390/1280 without overflow');
+ console.log('EXERCISES PASSED: course-home link, 15 sheets, GC2 five sheets and links, homework 3 rows and links, stated reasons for uncovered questions, worked and quiz deep links, 320/390/1280 without overflow');
 }finally{ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}

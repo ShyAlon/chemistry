@@ -18,7 +18,7 @@ import {PwaControls} from './PwaControls.jsx';
 import {PracticeSessions} from './PracticeSessions.jsx';
 import {ExamPractice} from './ExamPractice.jsx';
 import {MockExam} from './mock-exam/MockExam.jsx';
-import {CourseExercises,topicFocus} from './CourseExercises.jsx';
+import {CourseExercises,topicFocus,hasExercises} from './CourseExercises.jsx';
 import {ChemistryBackdrop} from './ChemistryBackdrop.jsx';
 import {PageTitle} from './PageTitle.jsx';
 import {ScientificText,Definition} from './scientific-text.js';
@@ -87,7 +87,7 @@ function App({user}){const [route,setRoute]=useState(readRoute),[saveError,setSa
   addEventListener('scroll',scroll,{passive:true});update();measure();
   return()=>{removeEventListener('scroll',scroll);cancelAnimationFrame(frame);observer.disconnect()};
  },[]);
- const activePaper=paperFromRoute(route);const isPractice=route.replace(/^\//,'')==='course/84102/practice';const isExam=route.replace(/^\//,'')==='course/84101/practice';const isMock=route.replace(/^\//,'')==='course/84101/mock-exam';const isExercises=route.replace(/^\//,'')==='course/84101/exercises';const isPlanner=route.replace(/^\//,'')==='planner';const isStudyDayRoute=route.replace(/^\//,'')==='study-day';const isRef=!!parseReferenceRoute(route);const isTools=isToolsRoute(route);const studyGateway=useMemo(()=>studyDayGateway(user.uid,{db:firebaseDb,account:()=>firebaseAuth.currentUser}),[user.uid]);const gloss=parseGlossaryRoute(route);const glossCourse=gloss?courses.find(c=>c.id===gloss.courseId):null;const resolved=parseRoute(route,courses);const course=resolved.course;const topics=course?.topics||[];const progress=allProgress[course?.id]||{};const byId=Object.fromEntries(topics.map(t=>[t.id,t]));
+ const activePaper=paperFromRoute(route);const isPractice=route.replace(/^\//,'')==='course/84102/practice';const isExam=route.replace(/^\//,'')==='course/84101/practice';const isMock=route.replace(/^\//,'')==='course/84101/mock-exam';const isExercises=(()=>{const m=/^course\/([^/]+)\/exercises$/.exec(route.replace(/^\//,''));return !!m&&hasExercises(m[1])})();const isPlanner=route.replace(/^\//,'')==='planner';const isStudyDayRoute=route.replace(/^\//,'')==='study-day';const isRef=!!parseReferenceRoute(route);const isTools=isToolsRoute(route);const studyGateway=useMemo(()=>studyDayGateway(user.uid,{db:firebaseDb,account:()=>firebaseAuth.currentUser}),[user.uid]);const gloss=parseGlossaryRoute(route);const glossCourse=gloss?courses.find(c=>c.id===gloss.courseId):null;const resolved=parseRoute(route,courses);const course=resolved.course;const topics=course?.topics||[];const progress=allProgress[course?.id]||{};const byId=Object.fromEntries(topics.map(t=>[t.id,t]));
  const navigate=id=>{location.hash=course?'course/'+course.id+(id?'/'+id:''):''};const pickCourse=id=>{location.hash='course/'+id};
  const record=(id,question,value)=>{try{saveAnswer(course.id,id,question,value);setSaveError('')}catch{setSaveError('לא ניתן להוסיף תוצאה כרגע. פתרו שינויים ממתינים ונסו שוב; התשובה נשארת בעמוד.')}};
  const resetAll=()=>progressStore.reset('all');

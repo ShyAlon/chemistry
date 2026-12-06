@@ -15,8 +15,8 @@
   "status": "done",
   "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "dc3bb08a6e7186cd4825676c0d4397e1f3beb40fbc1192fb12b808965d0c48c2",
-  "contentSha256": "4082b958b713ab03f8bb2fb9d9ee927c63f955c06b35f0227c7131b9c245e126",
-  "unitMapSha256": "6d8e8f688a52b5bb463c2da52b43389315165851f792a877b547820417f2b3c0",
+  "contentSha256": "bcbdef229628b386f01e980eb252c6714a2f5b33e1955bf4f9159ecfcbd1b5be",
+  "unitMapSha256": "c84d13b1137517507ef08343f0effa521a6f2763b664c87032bb82b84073d163",
   "figuresSha256": "e9563eda0dd2f39b1ebabbd9f8fd3bec4c787ef9ff360c86da46ff2cec62d41d",
   "adminPagesAttested": [
    1
@@ -1294,6 +1294,48 @@
     "theory:E7-t47"
    ],
    "rationale": "Own comparison, common-error and solution-step text; not slide content."
+  },
+  {
+   "id": "a04",
+   "targets": [
+    "theory:E7-t48"
+   ],
+   "rationale": "Own computed solubility comparison from the lesson Ksp values; not from the slides."
+  },
+  {
+   "id": "a05",
+   "targets": [
+    "theory:E7-t49"
+   ],
+   "rationale": "Own schematic Q vs Ksp gauge; not from the slides."
+  },
+  {
+   "id": "a06",
+   "targets": [
+    "theory:E7-t50"
+   ],
+   "rationale": "Own computed common-ion curve from the lesson AgCl Ksp; not from the slides."
+  },
+  {
+   "id": "a07",
+   "targets": [
+    "theory:E7-t51"
+   ],
+   "rationale": "Own solubility-rules grid from the lesson rules; not from the slides."
+  },
+  {
+   "id": "a08",
+   "targets": [
+    "theory:E7-t52"
+   ],
+   "rationale": "Own computed selective-precipitation thresholds from the lesson Ksp values; not from the slides."
+  },
+  {
+   "id": "a09",
+   "targets": [
+    "theory:E7-t53"
+   ],
+   "rationale": "Own interactive Ksp calculator built on the site animation framework; not from the slides."
   }
  ]
 }

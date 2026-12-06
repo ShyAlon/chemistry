@@ -15,8 +15,8 @@
   "status": "done",
   "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "24ba17e5bd73b421732be855e67f20bd2da115400cee94086ebaaf2e762ad680",
-  "contentSha256": "26079da8e3adaae9dfd7d94d36532b315d51b2689d3b868dd12a2a980a3aa75f",
-  "unitMapSha256": "187155e7869b9e0ef2506834b188c5355749801294ff539203df4b05fc97bf5d",
+  "contentSha256": "b52fee6481aa29e063c3794d8c023672fe4c70dcec9d57205b16ee25d1eefe74",
+  "unitMapSha256": "a365aad393759609d74884bcbc483d4be5188ed89e926b090c3cb152ab77502a",
   "figuresSha256": "e9563eda0dd2f39b1ebabbd9f8fd3bec4c787ef9ff360c86da46ff2cec62d41d",
   "adminPagesAttested": [
    24,
@@ -841,6 +841,49 @@
      "rationale": "Q = 0.24^2 x 0.17/0.25^3 = 0.627."
     }
    ]
+  }
+ ],
+ "lessonAdditions": [
+  {
+   "id": "a1",
+   "targets": [
+    "theory:E2-t42",
+    "theory:E2-t43",
+    "theory:E2-t44",
+    "theory:E2-t45"
+   ],
+   "rationale": "ציורים של המחבר להסטה בריכוז, בנפח ובגז אציל. הנתונים מהדוגמאות בקורס, והציור אינו שקופית."
+  },
+  {
+   "id": "a2",
+   "targets": [
+    "theory:E2-t46"
+   ],
+   "rationale": "סימולטור אינטראקטיבי של המחבר לעקרון לה שטלייה בתגובת האמוניה. אינו שקופית."
+  },
+  {
+   "id": "a3",
+   "targets": [
+    "theory:E2-t47",
+    "theory:E2-t48"
+   ],
+   "rationale": "ציורים של המחבר: K ו-ln K מול טמפרטורה, ופרופיל אנרגיה עם קטליזטור. הצורות סכמטיות."
+  },
+  {
+   "id": "a4",
+   "targets": [
+    "theory:E2-t49",
+    "theory:E2-t50"
+   ],
+   "rationale": "עמודות מיצוי ומחשבון מיצוי של המחבר, מחושבים מהנוסחה q בחזקת n. אינם שקופיות."
+  },
+  {
+   "id": "a5",
+   "targets": [
+    "theory:E2-t51",
+    "theory:E2-t52"
+   ],
+   "rationale": "ציורים של המחבר ל-logP ול-PSA. האזורים סכמטיים ואינם נתונים מדודים."
   }
  ]
 }

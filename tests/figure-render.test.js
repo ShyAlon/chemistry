@@ -15,7 +15,7 @@ for(const d of fs.readdirSync(process.cwd()))if(d.startsWith('.figrender-'))fs.r
 const tmp=fs.mkdtempSync(path.join(process.cwd(),'.figrender-'));
 const esbuild=await import('esbuild');
 await esbuild.build({
- entryPoints:['figures-gc1.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx','figures-gc2-visual-e45.jsx','figures-gc2-visual-e6.jsx'].map(f=>'src/'+f),
+ entryPoints:['figures-gc1.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx','figures-gc2-visual-e45.jsx','figures-gc2-visual-e6.jsx','figures-gc2-visual-e7.jsx'].map(f=>'src/'+f),
  outdir:tmp,bundle:true,format:'esm',platform:'node',logLevel:'silent',
  jsxFactory:'bidiElement',jsxFragment:'React.Fragment',external:['react'],
 });
@@ -28,6 +28,7 @@ const {heteroMoFigures}=await import(path.join(tmp,'figures-mo-hetero.js'));
 const {gc2VisualFigures,qLeft,lcSolve,eqExtent,abDirectionK,abDirectionGap,fmtK,eqExplorerSpec,eqExtractSpec,lcSpec,abDirectionSpec}=await import(path.join(tmp,'figures-gc2-visual.js'));
 const {gc2E45Figures,weakAcidExact,weakAcidExactW,weakAcidApprox,hhPh,bufferRatioAfter,fmtSci,phCalcSpec,bufferSpec}=await import(path.join(tmp,'figures-gc2-visual-e45.js'));
 const {gc2E6Figures,titStrongStrong,titWeakStrong,titWeakBaseAcid,titPolyProtic,exactTitPh}=await import(path.join(tmp,'figures-gc2-visual-e6.js'));
+const {gc2E7Figures,kspS,kspSCommonAB,kspToolSpec}=await import(path.join(tmp,'figures-gc2-visual-e7.js'));
 fs.rmSync(tmp,{recursive:true,force:true});
 
 const mainSrc=fs.readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8');
@@ -35,7 +36,7 @@ test('the test resolver mirrors the production chain in main.jsx',()=>{
  assert.ok(mainSrc.includes('radiiFigures[props.id]||gc2VisualFigures[props.id]||lewisFigures[props.id]||vseprFigures[props.id]||moFigures[props.id]||heteroMoFigures[props.id]'),
   'main.jsx resolver chain changed; update figure-render.test.js to match');
 });
-const resolve=id=>radiiFigures[id]||gc2VisualFigures[id]||gc2E45Figures[id]||gc2E6Figures[id]||lewisFigures[id]||vseprFigures[id]||moFigures[id]||heteroMoFigures[id];
+const resolve=id=>radiiFigures[id]||gc2VisualFigures[id]||gc2E45Figures[id]||gc2E6Figures[id]||gc2E7Figures[id]||lewisFigures[id]||vseprFigures[id]||moFigures[id]||heteroMoFigures[id];
 
 test('every topic-inline figure resolves and renders to an svg',()=>{
  const ids=[];
@@ -120,6 +121,23 @@ test('GC2 scientific formatters stay normalised over every tool slider grid',()=
  }
 });
 
+test('GC2 Ksp tool slider grid: defaults on grid, no rollover strings, exact common-ion solve',()=>{
+ const bad=s=>/·10/.test(s)&&!/^[1-9](\.\d+)?·10/.test(s)||/e[+-]/.test(s);
+ const pr=Object.fromEntries(kspToolSpec.params.map(q=>[q.id,q]));
+ const onGrid=q=>Math.abs((q.value-q.min)/q.step-Math.round((q.value-q.min)/q.step))<1e-6;
+ for(const q of kspToolSpec.params)assert.ok(onGrid(q),'default on grid: '+q.id);
+ assert.equal(pr.logk.step,0.01);
+ assert.ok(Math.abs(kspS(0,Math.pow(10,-9.74))/1.35e-5-1)<0.01,'default gives the lesson value');
+ const grid=q=>{const n=Math.round((q.max-q.min)/q.step),v=[];for(let k=0;k<=n;k++)v.push(q.min+k*q.step);return v};
+ let count=0;
+ for(const form of [0,1,2])for(const lk of grid(pr.logk))for(const lc of (form===0?grid(pr.logc):[-8])){
+  const K=Math.pow(10,lk),c=Math.pow(10,lc),S=form===0?kspSCommonAB(K,c):kspS(form,K);
+  if(form===0)assert.ok(Math.abs(S*(S+c)/K-1)<1e-9,'S(S+c)=Ksp at '+lk+','+lc);
+  for(const x of [K,c,S,kspS(form,K)]){count++;assert.ok(!bad(fmtSci(x)),'Ksp tool fmtSci '+form+','+lk+','+lc+': '+fmtSci(x))}
+ }
+ assert.ok(count>1000);
+});
+
 test('GC2 buffer tool reproduces the Henderson-Hasselbalch numbers',()=>{
  assert.ok(Math.abs(hhPh(4.74,1)-4.74)<1e-9,'ratio 1 gives pH = pKa');
  assert.ok(Math.abs(hhPh(4.74,10)-5.74)<1e-9,'ratio 10 gives pKa + 1');
@@ -165,4 +183,12 @@ test('titration solver satisfies the charge balance on the whole tool grid and h
  let prev=-Infinity;for(let v=0;v<=72.0001;v+=0.5){const pH=titPolyProtic([2.15,7.20,12.38],0.1,25,0.1,v);assert.ok(pH>=prev-1e-9&&pH<=14,'polyprotic at '+v);prev=pH}
  assert.ok(titPolyProtic([2.15,7.20,12.38],0.1,25,0.1,0.1)>1.5,'polyprotic start is not below 1.5');
  assert.equal(typeof exactTitPh,'function');
+});
+
+test('GC2 Ksp tool reproduces the lesson solubilities',()=>{
+ assert.ok(Math.abs(kspS(0,1.82e-10)/1.35e-5-1)<0.01,'AgCl solubility');
+ assert.ok(Math.abs(kspS(1,1.1e-12)/6.5e-5-1)<0.01,'Ag2CrO4 solubility beats AgCl');
+ assert.ok(Math.abs(kspS(1,3.9e-11)/2.1e-4-1)<0.02,'CaF2 solubility from the lesson');
+ assert.ok(Math.abs(kspSCommonAB(1.82e-10,0.1)/1.82e-9-1)<0.01,'common ion at 0.1 M');
+ assert.ok(Math.abs(kspSCommonAB(1.82e-10,1e-8)/Math.sqrt(1.82e-10)-1)<0.01,'no common ion falls back to sqrt');
 });

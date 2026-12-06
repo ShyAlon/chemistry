@@ -70,6 +70,27 @@ test('GC2 acid-base direction tool: K follows the pKa gap',()=>{
  assert.equal(fmtK(Math.pow(10,4.6)),'4.0·10⁴');
 });
 
+// RTL figure text rule (GC2), render level: in a <text> that mixes Hebrew with Latin letters or digits, every left-to-right run
+// (formula, number, symbol) is its own isolated run, so the browser cannot reorder it against the Hebrew words around it.
+// Whole-element left-to-right labels (direction ltr) are fine as they are.
+test('GC2 figure text: every Latin or numeric run inside a Hebrew line is isolated',()=>{
+ const bad=[];let texts=0,mixed=0;
+ for(const c of catalogue.courses.filter(c=>c.id==='general-chemistry-2'))for(const t of c.topics)for(const b of t.content.theory)if(b.style==='Figure'){
+  const R=resolve(b.figure);if(!R)continue;
+  const out=render(React.createElement(R,{accent:'#71e4f4'}));
+  for(const m of out.matchAll(/<text\b([^>]*)>(.*?)<\/text>/gs)){
+   const txt=m[2].replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').trim();texts++;
+   if(!/[\u0590-\u05ff]/.test(txt)||!/[A-Za-z0-9\u0370-\u03ff]/.test(txt))continue;
+   if(/direction:\s*ltr|direction="ltr"/.test(m[1]))continue;
+   mixed++;
+   const outside=txt.replace(/\u2066[^\u2066\u2069]*\u2069/g,'');
+   if(/[A-Za-z0-9\u0370-\u03ff]/.test(outside))bad.push(c.id+'/'+t.id+' '+b.figure+': '+txt);
+  }
+ }
+ assert.ok(texts>200&&mixed>10,'lint covered '+texts+' text elements, '+mixed+' mixed');
+ assert.deepEqual(bad,[],'a Latin or numeric run sits bare inside Hebrew text');
+});
+
 test('figure colour keys all exist in the shared palette C',()=>{
  const core=fs.readFileSync(new URL('../src/figures-core.jsx',import.meta.url),'utf8');
  const m=core.match(/export const C=\{([^}]*)\}/);

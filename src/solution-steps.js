@@ -1,3 +1,4 @@
+import {normalizeBidiText} from './bidi.js';
 // Solutions are authored as one paragraph per answer. Lessons show one idea per block, so a
 // run-on chain of calculations is split into the same kind of blocks at display time.
 // Text is never changed: only sentence ends, and the comma before a concluding "ולכן", become line breaks.
@@ -47,6 +48,40 @@ export function splitEquationRuns(text){
     out.push({text:core.length<=28?glueCalculation(core).replace(/\u200b/g,''):glueCalculation(core),equation:true});last=start+core.length;
   }
   if(last<text.length)out.push({text:text.slice(last)});
+  return out;
+}
+
+// One display pipeline: island boundaries come from the same normalizer the lessons use (src/bidi.js), so a step
+// label ("שלב 2 -"), a Hebrew prefix and closing punctuation stay in the Hebrew flow and only the formula run is
+// left-to-right. A run is shown as an inline equation when it holds a relation and a digit; any other run stays text
+// (so formulas keep their pills).
+const ISL=/\u2066([^\u2066\u2069]*)\u2069/g;
+const isEquationRun=r=>/[=≈≠→⇌]/.test(r)&&/[A-Za-z\d⁰-⁹₀-₉]/.test(r);
+const unmatchedAt=(s,fromStart=false)=>{
+  if(!fromStart){const st=[];for(let i=0;i<s.length;i++){if('(['.includes(s[i]))st.push(i);else if(')]'.includes(s[i]))st.pop()}
+    if(!st.length)return null;let cut=st[0];while(cut>0&&/\s/.test(s[cut-1]))cut--;return {cut,open:st[0]}}
+  const st=[];let last=-1;for(let i=0;i<s.length;i++){if('(['.includes(s[i]))st.push(i);else if(')]'.includes(s[i])){if(st.length)st.pop();else last=i}}
+  return last<0?null:{cut:last+1};
+};
+export function splitIslands(text){
+  const norm=normalizeBidiText(String(text));const out=[];let last=0,m;
+  const push=(t,eq)=>{if(!t)return;const prev=out[out.length-1];if(prev&&!prev.equation&&!eq)prev.text+=t;else out.push(eq?{text:t,equation:true}:{text:t})};
+  while((m=ISL.exec(norm))){
+    push(norm.slice(last,m.index).replace(/[\u2066-\u2069]/g,''),false);
+    let core=m[1].replace(/\s+$/,'');let trail=m[1].slice(core.length);
+    // A bracket opened in the run and closed in the Hebrew after it (or the reverse) is not part of the run.
+    const u=unmatchedAt(core);
+    if(u){const before=core.slice(0,u.cut).replace(/\s+$/,'');
+      if(isEquationRun(before)){trail=core.slice(u.cut)+trail;core=before}
+      else if(isEquationRun(core.slice(u.open+1))){push(core.slice(0,u.open+1),false);core=core.slice(u.open+1)}}
+    const v=unmatchedAt(core,true);
+    if(v){const c=v.cut-1,before=core.slice(0,c).replace(/\s+$/,''),after=core.slice(c+1);
+      if(isEquationRun(after)&&!isEquationRun(before)){push(core.slice(0,v.cut),false);core=after.replace(/^\s+/,'')}
+      else if(isEquationRun(before)){trail=core.slice(before.length)+trail;core=before}}
+    if(isEquationRun(core)){push(glueCalculation(core).replace(/\u200b /g,'\u200b\u00a0'),true);push(trail,false)}else push(m[1],false);
+    last=m.index+m[0].length;
+  }
+  push(norm.slice(last).replace(/[\u2066-\u2069]/g,''),false);
   return out;
 }
 

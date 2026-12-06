@@ -15,11 +15,10 @@
   "status": "done",
   "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "db242da4c0fe35fc9d0d1e3356a86373402c520d7626d66e3610f7a82f1751e1",
-  "contentSha256": "b820060d133e355d1accae398ecff25d96ddec9e6dfe7ea0e0f7d8a2302768e2",
-  "unitMapSha256": "6bd41a1dbde4f0a5345f94bc215578500c234a7c8a3483f1c25d7ac07e7fe3e4",
+  "contentSha256": "dbcd0067bf572c1af7fb45e969e57782828cb06dd2cb905718ba92469509d0b9",
+  "unitMapSha256": "b9feb7e3cde558f9b9db5904f1f9582a42efd1b4f50594b04e37e86314fc9be2",
   "figuresSha256": "e9563eda0dd2f39b1ebabbd9f8fd3bec4c787ef9ff360c86da46ff2cec62d41d",
   "adminPagesAttested": [
-   1,
    16
   ]
  },
@@ -30,10 +29,13 @@
    "units": [
     {
      "id": "p01.u1",
-     "kind": "title",
-     "disposition": "admin",
-     "label": "section title: self-ionization of water and the pH scale",
-     "rationale": "No teachable content; reviewer attests this page."
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "water autoionization: curved electron-pair arrows, H3O+ and OH- orbital pictures",
+     "rationale": "Adapted as the Kw seesaw figure beside E4-t02; the curved-arrow orbital diagram is not reproduced.",
+     "targets": [
+      "theory:E4-t02"
+     ]
     }
    ]
   },
@@ -874,6 +876,69 @@
     "quiz:17"
    ],
    "rationale": "Own quiz questions; the course gave no quiz for this topic."
+  },
+  {
+   "id": "a04",
+   "targets": [
+    "theory:E4-t37"
+   ],
+   "rationale": "Own diagram computed from Kw at 25 C; illustrates lesson text t05, not a slide figure."
+  },
+  {
+   "id": "a05",
+   "targets": [
+    "theory:E4-t38"
+   ],
+   "rationale": "Own pH/pOH scale with examples from the lesson text; redrawn, not the slide chart."
+  },
+  {
+   "id": "a06",
+   "targets": [
+    "theory:E4-t39"
+   ],
+   "rationale": "Own ICE bar diagram for the lesson's butyric acid example; values computed from pH 2.72."
+  },
+  {
+   "id": "a07",
+   "targets": [
+    "theory:E4-t40"
+   ],
+   "rationale": "Own interactive weak-acid pH calculator; exact quadratic vs sqrt approximation; no slide source."
+  },
+  {
+   "id": "a08",
+   "targets": [
+    "theory:E4-t41"
+   ],
+   "rationale": "Own percent-ionization curve computed exactly from Ka = 1.8e-5 (Ostwald law in lesson text t14-t15)."
+  },
+  {
+   "id": "a09",
+   "targets": [
+    "theory:E4-t42"
+   ],
+   "rationale": "Own dominant-species ladder; boundaries computed from the pKa values stated in t25/t36."
+  },
+  {
+   "id": "a10",
+   "targets": [
+    "theory:E4-t43"
+   ],
+   "rationale": "Own two-step diagram using the lesson's 0.01 M H2SO4 exercise numbers (t24/t26)."
+  },
+  {
+   "id": "a11",
+   "targets": [
+    "theory:E4-t44"
+   ],
+   "rationale": "Own four-cell salt grid summarizing lesson text t28-t31."
+  },
+  {
+   "id": "a12",
+   "targets": [
+    "theory:E4-t45"
+   ],
+   "rationale": "Own acid-rain scale diagram using values stated in t33-t34."
   }
  ]
 }

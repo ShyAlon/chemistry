@@ -46,10 +46,11 @@ import {orbitalFor} from './orbitals.js';
 import {Figure as Gc1Figure,schematicFigures} from './figures-gc1.jsx';
 import {radiiFigures} from './figures-radii.jsx';
 import {lewisFigures} from './figures-lewis.jsx';
+import {gc2VisualFigures,gc2VisualSchematic} from './figures-gc2-visual.jsx';
 import {vseprFigures} from './figures-vsepr.jsx';
 import {moFigures} from './figures-mo.jsx';
 import {heteroMoFigures} from './figures-mo-hetero.jsx';
-const Figure=props=>{const R=radiiFigures[props.id]||lewisFigures[props.id]||vseprFigures[props.id]||moFigures[props.id]||heteroMoFigures[props.id];return R?<R accent={props.accent||'#71e4f4'}/>:<Gc1Figure {...props}/>};
+const Figure=props=>{const R=radiiFigures[props.id]||gc2VisualFigures[props.id]||lewisFigures[props.id]||vseprFigures[props.id]||moFigures[props.id]||heteroMoFigures[props.id];return R?<R accent={props.accent||'#71e4f4'}/>:<Gc1Figure {...props}/>};
 import {References,parseReferenceRoute} from './references.jsx';
 import {ToolsApp,isToolsRoute} from './tools/ToolsApp.jsx';
 import {Glossary} from './Glossary.jsx';
@@ -95,7 +96,7 @@ function CoursePicker({courses,allProgress,onSelect,invalid}){return <main class
 const animFigureNotes={'nuclear-half-life':' הדגימה האקראית היא הרצה אחת מזרע קבוע: כל הרצה אחרת שונה מעט, ורק בדגימה גדולה הדגימה קרובה לעקומה. חוק הדעיכה N = N₀·2^(−t/t½) זהה לכל איזוטופ. בשינוי זמן המחצית הציר עובר לחלון פיזי קבוע של 20 שניות: זמן מחצית קצר יותר פירושו שיותר גרעינים דעכו באותו זמן פיזי, כלומר דעיכה מהירה יותר.','chain-reaction':' מקדם ההכפלה k הוא הממוצע הצפוי של ההכפלה מדור אחד לדור העוקב (לא מספר הנייטרונים לביקוע); ההנפשה מציגה הכפלת שרשרת בין דורות ואינה מתארת את מנגנון הביקוע המיקרוסקופי של גרעין בודד.','lamer-burst':' הציור מציג את מודל LaMer - מודל איכותני בלי ערכים מספריים, לא מנגנון מבוסס לכל סינתזה; הבחירה היא בין שלושה משטרי ייצור מונומרים. איטי: הרוויה נשארת מתחת לרמה הקריטית בזמן המוצג, ולכן אין פרץ גרעינות ואין אוכלוסייה אחידה של גרעינים; אם נוצרים חלקיקים, ההיווצרות הדרגתית ולא אחידה - כך גם בשיטת הדילול של LaMer ו-Dinegar מתחת לתוספת הקריטית: לא נצפתה נקודת סוף חדה, רק עכירות הגדלה לאט. מבוקר (ברירת המחדל, ציור השיעור): במודל, פרץ גרעינות קצר אחד ואחריו גדילה בלבד, ולכן הגדלים כמעט אחידים. מהיר: הרוויה נבנית מחדש וגרעינות חוזרת - ציור סכמטי למצב שבו הגדלים אינם אחידים, והתוצאה האמיתית תלויה במערכת (LaMer ו-Dinegar, 1950).','carrier-creation':' הקריאה הכמותית מתחת לתרשים: ni ∝ T^(3/2)·e^(−Eg/2kBT) - הצפיפות רציפה וגדלה בכל טמפרטורה, וספירת הזוגות בתרשים להמחשה בלבד. היחס מנורמל ל-300 K עם פער אנרגיה קבוע Eg = 1.7 eV וצפיפויות מצבים אפקטיביות ∝ T^(3/2): מודל מנורמל להמחשה, לא תחזית כמותית לחומר מסוים.'};
 function FigureBlock({p,accent}){
   const [zoom,setZoom]=useState(false);
-  const note=(schematicFigures.has(p.figure)?' התרשים סכמטי ואינו בקנה מידה.':'')+(animFigureNotes[p.figure]||'');
+  const note=((schematicFigures.has(p.figure)||gc2VisualSchematic.has(p.figure))?' התרשים סכמטי ואינו בקנה מידה.':'')+(animFigureNotes[p.figure]||'');
   return <figure className={zoom?'figure-block zoomed':'figure-block'}>
     <button type="button" className="fig-zoom" onClick={()=>setZoom(z=>!z)} aria-expanded={zoom} aria-label={zoom?'הקטנת התרשים':'הגדלת התרשים'}>{zoom?'הקטנה ←':'הגדלה +'}</button>
     <div className="fig-scroll"><Figure id={p.figure} accent={accent}/></div>

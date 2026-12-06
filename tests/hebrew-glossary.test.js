@@ -25,3 +25,13 @@ test('every glossary term has a preferred wording, a source and valid patterns',
  for(const t of glossary.terms){assert.ok(t.preferred&&t.source&&t.banned.length,t.id);for(const b of t.banned)assert.doesNotThrow(()=>new RegExp(b.pattern,'u'),t.id)}
  assert.ok(glossary.pillRules.rules.length>=5);
 });
+
+// Source mistakes are corrected quietly: no lesson, exam, enrichment or course string may point out that the course material is wrong.
+const callOut=[/בטעות/u,/שגיאת הקלדה/u,/הערת תיקון/u,/הערה על המקור/u,/אבל מוצגים שם/u,/אינו מתאים למסות/u,/אינו עקבי|לא עקבי בחומרי/u,/בחומרי הקורס[^.]{0,60}(כתוב|נכתב|נכתבה|כותבים|מופיע|נקרא)[^.]{0,80}(שגיאה|טעות|לא עקבי|לא מדויק|לא מתיישב|אך בפועל|ובפועל|אבל)/u,/(הכיתוב|המספר|הערך|הטבלה) בחומרי הקורס[^.]{0,80}(אינו|אינה|לא )/u];
+test('no lesson string calls out a mistake in the source material',()=>{
+ const found=[];
+ const scan=(text,where)=>{if(!/[\u0590-\u05ff]/.test(text))return;for(const re of callOut){const m=re.exec(text);if(m)found.push(`${where}: ${text.slice(Math.max(0,m.index-20),m.index+m[0].length+20).replace(/\n/g,' ')}`)}};
+ const w=(v,where)=>{if(typeof v==='string')return scan(v,where);if(Array.isArray(v))v.forEach((x,i)=>w(x,where+'/'+i));else if(v&&typeof v==='object')for(const [k,x]of Object.entries(v)){if(skipKeys.has(k))continue;w(x,where+'/'+k)}};
+ for(const f of files){const t=fs.readFileSync(root+f,'utf8');if(f.endsWith('.json'))w(JSON.parse(t),f);else t.split('\n').forEach((l,i)=>scan(l,f+':'+(i+1)))}
+ assert.deepEqual(found,[],'source-mistake call-outs found:\n'+found.join('\n'));
+});

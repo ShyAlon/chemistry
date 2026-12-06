@@ -37,3 +37,28 @@ test('known homework 3 mapping: questions 1-5 and 7 in the solutions lesson, 6, 
  for(const q of ['Q1','Q2','Q3','Q4','Q5','Q7'])assert.ok(topics(q).includes('G6'),q);
  for(const q of ['Q6','Q8','Q9'])assert.ok(topics(q).includes('G7'),q);
 });
+
+// General Chemistry II exercise index: written by hand from the TA sheets, so the test pins the question list of each sheet.
+const gc2=JSON.parse(fs.readFileSync(new URL('../src/course-exercises-general-chemistry-2.json',import.meta.url),'utf8'));
+const gc2course=catalogue.courses.find(c=>c.id==='general-chemistry-2');
+const gc2topic=id=>gc2course.topics.find(t=>t.id===id);
+test('GC2 index: each sheet lists exactly the questions of the source sheet',()=>{
+ const expected={ex1:5,ex2:5,ex3:6,rec1:5,rec2:6};
+ assert.deepEqual(gc2.sheets.map(s=>s.id),Object.keys(expected));
+ for(const s of gc2.sheets)assert.deepEqual(s.rows.map(r=>r.ref),Array.from({length:expected[s.id]},(_,i)=>'Q'+(i+1)),s.id);
+});
+test('GC2 index: every link resolves, every row has a link or a stated reason, no locators in display text',()=>{
+ const check=l=>{const t=gc2topic(l.topic);assert.ok(t,'topic '+l.topic);const c=t.content||t;
+  if(l.kind==='worked')assert.ok(/^\d+$/.test(l.id)&&Number(l.id)>=1&&Number(l.id)<=c.worked.length,'worked '+l.topic+'/'+l.id);
+  else if(l.kind==='quiz')assert.ok(c.quiz.some(q=>String(q.id)===l.id),'quiz '+l.topic+'/'+l.id);
+  else assert.ok(c.theory.some(b=>b.id===l.id),'theory '+l.topic+'/'+l.id)};
+ for(const s of gc2.sheets){
+  for(const r of s.rows){
+   if(r.use==='not-covered'){assert.ok(r.reason&&r.reason.length>20,s.id+r.ref);assert.equal(r.links.length,0)}
+   else{assert.ok(r.links.length>0,s.id+r.ref);assert.ok(!r.reason);r.links.forEach(check)}
+   assert.doesNotMatch(r.label+(r.reason||''),/\b(?:G|P|E|SS)\d{1,2}\b|שקף|עמוד/);
+  }
+  for(const l of s.lessons||[]){assert.ok(gc2topic(l.topic));l.links.forEach(check)}
+  assert.doesNotMatch(s.title,/\b(?:G|P|E|SS)\d{1,2}\b|שקף|עמוד/);
+ }
+});

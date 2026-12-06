@@ -29,6 +29,43 @@
    },
    {
     "style": "Heading",
+    "text": "סמלי לואיס",
+    "emphasis": true,
+    "id": "P14-t209"
+   },
+   {
+    "style": "Normal",
+    "text": "סמל לואיס הוא סמל היסוד מוקף בנקודות, נקודה לכל אלקטרון ערכיות. מציירים רק את אלקטרוני הערכיות, כי רק אותם מעבירים או חולקים בקשר.",
+    "emphasis": false,
+    "id": "P14-t210"
+   },
+   {
+    "style": "Normal",
+    "text": "ההנחה שמאחורי הכתיבה היא שתצורה של גז אציל יציבה: שמונה אלקטרוני ערכיות (אוקטט), ובמימן שניים (דואט). אטומים יוצרים קשרים כדי להגיע אליה.",
+    "emphasis": false,
+    "id": "P14-t211"
+   },
+   {
+    "style": "Normal",
+    "text": "יסודות מאותה קבוצה הם בעלי אותו מספר אלקטרוני ערכיות, ולכן סמל הלואיס שלהם נראה אותו דבר. למשל Li ו־Na עם נקודה אחת, ו־F ו־Cl עם שבע.",
+    "emphasis": false,
+    "id": "P14-t212"
+   },
+   {
+    "style": "Figure",
+    "text": "סמלי לואיס של יסודות ממחזור 2 וממחזור 3. מספר הנקודות שווה למספר הערכיות, ואותה קבוצה נראית אותו דבר. מתחת לכל טור יסוד מאותה קבוצה.",
+    "enrich": true,
+    "figure": "lewis-symbols",
+    "id": "P14-t213"
+   },
+   {
+    "style": "Normal",
+    "text": "מבנה לואיס של מולקולה הוא צירוף של סמלי הלואיס של האטומים, שבו הם חולקים נקודות. זוג נקודות בין שני אטומים הוא זוג קושר ומסומן בקו. זוג נקודות על אטום אחד הוא זוג לא קושר (LP). כל אטום נספר עם הזוגות הקושרים והלא קושרים שלו, ויש לו אוקטט כשהם מסתכמים בשמונה אלקטרונים.",
+    "emphasis": false,
+    "id": "P14-t214"
+   },
+   {
+    "style": "Heading",
     "text": "קשר יוני וקשר קוולנטי",
     "emphasis": true,
     "id": "P14-t04"
@@ -76,6 +113,19 @@
     "id": "P14-t185"
    },
    {
+    "style": "Normal",
+    "text": "לכן סוגי הקשר הם רצף ולא שתי קטגוריות נפרדות. בקצה אחד שיתוף מלא של האלקטרונים (Cl−Cl), בקצה השני העברה מלאה (Na⁺Cl⁻), ובאמצע קשר קוולנטי קוטבי כמו H−Cl, שבו צפיפות האלקטרונים עוברת חלקית. מידת הקוטביות נקבעת לפי ΔEN בין האטומים.",
+    "emphasis": false,
+    "id": "P14-t215"
+   },
+   {
+    "style": "Figure",
+    "text": "רצף סוגי הקשר. שיתוף מלא (Cl−Cl), העברה חלקית (H−Cl עם δ+ ו־δ−) והעברה מלאה (Na⁺ Cl⁻). חץ אחד מחבר את שלושת המצבים.",
+    "enrich": true,
+    "figure": "bond-continuum",
+    "id": "P14-t216"
+   },
+   {
     "style": "List Bullet",
     "text": "קשר יוני נוצר בדרך כלל בין מתכת ללא־מתכת. קשר קוולנטי נוצר בדרך כלל בין שני אטומים של לא־מתכות.",
     "emphasis": false,
@@ -88,6 +138,263 @@
     "emphasis": false,
     "enrich": true,
     "id": "P14-t11"
+   },
+   {
+    "style": "Heading",
+    "text": "קשר יוני עם סמלי לואיס",
+    "emphasis": true,
+    "id": "P14-t217"
+   },
+   {
+    "style": "Normal",
+    "text": "בקשר יוני המתכת מוסרת את אלקטרוני הערכיות שלה והלא־מתכת קולטת אותם עד אוקטט. נוצרים קטיון ואניון, ולשניהם תצורה של גז אציל. כל מטען מסומן ליד היון.",
+    "emphasis": false,
+    "id": "P14-t218"
+   },
+   {
+    "style": "Normal",
+    "text": "היחס בין היונים בחומר נקבע כך שסך המטענים יהיה אפס:",
+    "emphasis": false,
+    "id": "P14-t219"
+   },
+   {
+    "style": "Normal",
+    "emphasis": false,
+    "layout": "equation",
+    "text": "Na⁺ + Cl⁻ → NaCl",
+    "id": "P14-t220"
+   },
+   {
+    "style": "Normal",
+    "emphasis": false,
+    "layout": "equation",
+    "text": "Mg²⁺ + 2Cl⁻ → MgCl₂",
+    "id": "P14-t221"
+   },
+   {
+    "style": "Normal",
+    "emphasis": false,
+    "layout": "equation",
+    "text": "Ba²⁺ + O²⁻ → BaO",
+    "id": "P14-t222"
+   },
+   {
+    "style": "Normal",
+    "emphasis": false,
+    "layout": "equation",
+    "text": "2Al³⁺ + 3O²⁻ → Al₂O₃",
+    "id": "P14-t223"
+   },
+   {
+    "style": "Normal",
+    "text": "ב־MgCl₂ כל Mg מוסר שני אלקטרונים וכל Cl קולט אחד, ולכן שני Cl לכל Mg. ב־Al₂O₃ שני Al מוסרים שישה אלקטרונים ושלושה O קולטים שישה, כלומר 2·(+3) = 3·(−2) בערך מוחלט.",
+    "emphasis": false,
+    "id": "P14-t224"
+   },
+   {
+    "style": "Figure",
+    "text": "יצירת NaCl, MgCl₂, BaO ו־Al₂O₃ בסמלי לואיס. הנקודות מראות איך כל יון מגיע לאוקטט. מימין היחס בין הקטיון לאניון: 1:1, 1:2, 1:1 ו־2:3.",
+    "enrich": true,
+    "figure": "ionic-lewis-symbols",
+    "id": "P14-t225"
+   },
+   {
+    "style": "Heading",
+    "text": "תחמוצות ממחזור 3",
+    "emphasis": true,
+    "id": "P14-t226"
+   },
+   {
+    "style": "Normal",
+    "text": "סוג הקשר בתחמוצת משתנה לאורך המחזור, והאופי הכימי משתנה איתו: ממתכות אל לא־מתכות עובר מבסיסי לחומצי.",
+    "emphasis": false,
+    "id": "P14-t227"
+   },
+   {
+    "style": "List Bullet",
+    "text": "Na₂O: סריג יוני ענק, בסיסי חזק.",
+    "emphasis": false,
+    "id": "P14-t228"
+   },
+   {
+    "style": "List Bullet",
+    "text": "MgO: סריג יוני ענק, בסיסי חלש.",
+    "emphasis": false,
+    "id": "P14-t229"
+   },
+   {
+    "style": "List Bullet",
+    "text": "Al₂O₃: סריג יוני ענק, אמפוטרי.",
+    "emphasis": false,
+    "id": "P14-t230"
+   },
+   {
+    "style": "List Bullet",
+    "text": "SiO₂: סריג קוולנטי ענק (מטלואיד), חומצי חלש מאוד.",
+    "emphasis": false,
+    "id": "P14-t231"
+   },
+   {
+    "style": "List Bullet",
+    "text": "P₄O₁₀: מולקולרי קוולנטי, חומצי חזק.",
+    "emphasis": false,
+    "id": "P14-t232"
+   },
+   {
+    "style": "List Bullet",
+    "text": "SO₂: מולקולרי קוולנטי, חומצי. עם מים נותן H₂SO₃, חומצה חלשה.",
+    "emphasis": false,
+    "id": "P14-t270"
+   },
+   {
+    "style": "List Bullet",
+    "text": "SO₃: מולקולרי קוולנטי, חומצי חזק. עם מים נותן H₂SO₄.",
+    "emphasis": false,
+    "id": "P14-t271"
+   },
+   {
+    "style": "List Bullet",
+    "text": "Cl₂O₇: מולקולרי קוולנטי, חומצי חזק. כלור אינו מגיב ישירות עם חמצן, אבל Cl₂O₇ קיים.",
+    "emphasis": false,
+    "id": "P14-t233"
+   },
+   {
+    "style": "List Bullet",
+    "text": "Ar: אין תחמוצות.",
+    "emphasis": false,
+    "id": "P14-t234"
+   },
+   {
+    "style": "Normal",
+    "text": "התגובות עם מים שהקורס מציג:",
+    "emphasis": false,
+    "id": "P14-t235"
+   },
+   {
+    "style": "Normal",
+    "emphasis": false,
+    "layout": "equation",
+    "text": "Na₂O + H₂O → 2NaOH",
+    "id": "P14-t236"
+   },
+   {
+    "style": "Normal",
+    "emphasis": false,
+    "layout": "equation",
+    "text": "P₄O₁₀ + 6H₂O → 4H₃PO₄",
+    "id": "P14-t237"
+   },
+   {
+    "style": "Normal",
+    "emphasis": false,
+    "layout": "equation",
+    "text": "SO₃ + H₂O → H₂SO₄",
+    "id": "P14-t238"
+   },
+   {
+    "style": "Normal",
+    "emphasis": false,
+    "layout": "equation",
+    "text": "Cl₂O₇ + H₂O → 2HClO₄",
+    "id": "P14-t239"
+   },
+   {
+    "style": "Heading",
+    "text": "אנרגיה של יצירת NaCl",
+    "emphasis": true,
+    "id": "P14-t240"
+   },
+   {
+    "style": "Normal",
+    "text": "אפשר לפרק את היצירה של NaCl בגז לשלבים. קודם מעבירים אלקטרון מ־Na ל־Cl. יינון Na עולה 494 קילו־ג׳ול למול. קליטת האלקטרון ב־Cl משחררת את אנרגיית אפיניות האלקטרון, 349 קילו־ג׳ול למול, ולכן ΔE = −EA = −349:",
+    "emphasis": false,
+    "id": "P14-t241"
+   },
+   {
+    "style": "Normal",
+    "emphasis": false,
+    "layout": "equation",
+    "text": "Na(g) → Na⁺(g) + e⁻ ; ΔE = +494 kJ/mol",
+    "id": "P14-t242"
+   },
+   {
+    "style": "Normal",
+    "emphasis": false,
+    "layout": "equation",
+    "text": "Cl(g) + e⁻ → Cl⁻(g) ; ΔE = −349 kJ/mol",
+    "id": "P14-t243"
+   },
+   {
+    "style": "Normal",
+    "emphasis": false,
+    "layout": "equation",
+    "text": "Na(g) + Cl(g) → Na⁺(g) + Cl⁻(g) ; ΔE = 494 − 349 = +145 kJ/mol",
+    "id": "P14-t244"
+   },
+   {
+    "style": "Normal",
+    "text": "העברת האלקטרון לבדה עולה אנרגיה. מה שהופך את התהליך למשתלם הוא המשיכה בין שני היונים כשהם מתקרבים:",
+    "emphasis": false,
+    "id": "P14-t245"
+   },
+   {
+    "style": "Normal",
+    "emphasis": false,
+    "layout": "equation",
+    "text": "Na⁺(g) + Cl⁻(g) → NaCl(g) ; ΔE = −589 kJ/mol",
+    "id": "P14-t246"
+   },
+   {
+    "style": "Normal",
+    "emphasis": false,
+    "layout": "equation",
+    "text": "Na(g) + Cl(g) → NaCl(g) ; ΔE = 145 − 589 = −444 kJ/mol",
+    "id": "P14-t247"
+   },
+   {
+    "style": "Figure",
+    "text": "מדרגות האנרגיה של יצירת NaCl בגז, בקילו־ג׳ול למול: יינון Na (494+), קליטת אלקטרון (349−) והמשיכה בין היונים (589−). הסיכום הוא 444 מתחת לאטומים החופשיים.",
+    "enrich": true,
+    "figure": "nacl-energy-steps",
+    "id": "P14-t248"
+   },
+   {
+    "style": "Normal",
+    "text": "את המשיכה בין היונים אפשר לחשב בקירוב מחוק קולון, עם z₁ ו־z₂ מטעני היונים ביחידות של המטען היסודי e, r המרחק בין מרכזי היונים ו־ε₀ מתמיד הוואקום:",
+    "emphasis": false,
+    "id": "P14-t249"
+   },
+   {
+    "style": "Normal",
+    "emphasis": false,
+    "layout": "equation",
+    "text": "U = z₁z₂e²/(4πε₀r)",
+    "id": "P14-t250"
+   },
+   {
+    "style": "Normal",
+    "text": "ב־NaCl המרחק הוא 2.36 Å, והמטענים +1 ו־−1. התוצאה לזוג יונים אחד, ואחריה הכפלה במספר הזוגות שבמול כדי לקבל קילו־ג׳ול למול:",
+    "emphasis": false,
+    "id": "P14-t251"
+   },
+   {
+    "style": "Normal",
+    "emphasis": false,
+    "layout": "equation",
+    "text": "U = (+1)(−1)e²/(4πε₀r) = −9.78×10⁻¹⁹ J",
+    "id": "P14-t252"
+   },
+   {
+    "style": "Normal",
+    "emphasis": false,
+    "layout": "equation",
+    "text": "−9.78×10⁻¹⁹ J × 6.022×10²³ mol⁻¹ ≈ −589 kJ/mol",
+    "id": "P14-t253"
+   },
+   {
+    "style": "Heading",
+    "text": "חוזק הקשר הקוולנטי",
+    "emphasis": true
    },
    {
     "style": "Normal",
@@ -114,6 +421,77 @@
     "enrich": true,
     "figure": "bond-energy-curve",
     "id": "P14-t183"
+   },
+   {
+    "style": "Normal",
+    "text": "בעקומת אנרגיה פוטנציאלית בור עמוק וצר פירושו קשר חזק וקצר. בהשוואה בין N≡N ל־N−N ב־N₂H₄, הקשר המשולש יוצר בור עמוק וצר יותר, והקשר היחיד בור רדוד ורחב יותר. הציור איכותי ואינו בקנה מידה.",
+    "emphasis": false,
+    "id": "P14-t254"
+   },
+   {
+    "style": "Figure",
+    "text": "עקומות אנרגיה איכותיות. N≡N (כחול) בור עמוק וצר, ו־N−N ב־N₂H₄ (כתום) בור רדוד ורחב יותר.",
+    "enrich": true,
+    "figure": "bond-strength-curves",
+    "id": "P14-t255"
+   },
+   {
+    "style": "Heading",
+    "text": "קשר קוולנטי עם נקודות",
+    "emphasis": true,
+    "id": "P14-t256"
+   },
+   {
+    "style": "Normal",
+    "text": "בקשר קוולנטי האטומים חולקים זוגות אלקטרונים. במים כל H חולק זוג אחד עם O (קשר יחיד), ול־O נשארים שני זוגות לא קושרים. ב־CO₂ כל O חולק שני זוגות עם C (קשר כפול). ב־N₂ שני האטומים חולקים שלושה זוגות (קשר משולש), ולכל N נשאר זוג לא קושר אחד.",
+    "emphasis": false,
+    "id": "P14-t257"
+   },
+   {
+    "style": "Figure",
+    "text": "קשר יחיד (H₂O), קשר כפול (CO₂) וקשר משולש (N₂) בסימון נקודות וקווים. הציור מראה את הקישוריות בלבד ולא את הזווית: H₂O זוויתית.",
+    "enrich": true,
+    "figure": "covalent-bond-dots",
+    "id": "P14-t258"
+   },
+   {
+    "style": "Heading",
+    "text": "קשר קוולנטי קואורדינטיבי",
+    "emphasis": true,
+    "id": "P14-t259"
+   },
+   {
+    "style": "Normal",
+    "text": "לפעמים שני האלקטרונים של הזוג הקושר מגיעים מאטום אחד. זה קשר קואורדינטיבי. אחרי שנוצר הוא זהה לכל קשר קוולנטי אחר. ל־NH₃ יש זוג לא קושר על N, והוא נקשר ל־H⁺ של HCl:",
+    "emphasis": false,
+    "id": "P14-t260"
+   },
+   {
+    "style": "Normal",
+    "emphasis": false,
+    "layout": "equation",
+    "text": "NH₃ + HCl → NH₄⁺Cl⁻",
+    "id": "P14-t261"
+   },
+   {
+    "style": "Normal",
+    "text": "גם ל־BF₃ יש אוקטט חסר על B, והוא מקבל את הזוג הלא קושר של NH₃:",
+    "emphasis": false,
+    "id": "P14-t262"
+   },
+   {
+    "style": "Normal",
+    "emphasis": false,
+    "layout": "equation",
+    "text": "BF₃ + :NH₃ → F₃B:NH₃",
+    "id": "P14-t263"
+   },
+   {
+    "style": "Figure",
+    "text": "קשר קואורדינטיבי ב־NH₃ + HCl וב־BF₃ + NH₃. הזוג הקושר מגיע כולו מ־N.",
+    "enrich": true,
+    "figure": "coordinate-bonds",
+    "id": "P14-t264"
    },
    {
     "style": "Heading",
@@ -385,6 +763,39 @@
     "emphasis": true,
     "enrich": true,
     "id": "P14-t55"
+   },
+   {
+    "style": "Normal",
+    "text": "מולקולה של שני אטומים, HF. מציירים את סמל הלואיס של H (נקודה אחת) ושל F (שבע נקודות), ומחברים אותם. נשתמש בספירה:",
+    "emphasis": false,
+    "id": "P14-t265"
+   },
+   {
+    "style": "Normal",
+    "emphasis": false,
+    "layout": "equation",
+    "text": "Ve = 1 + 7 = 8",
+    "id": "P14-t266"
+   },
+   {
+    "style": "Normal",
+    "emphasis": false,
+    "layout": "equation",
+    "text": "Oe = 2 + 8 = 10",
+    "id": "P14-t267"
+   },
+   {
+    "style": "Normal",
+    "emphasis": false,
+    "layout": "equation",
+    "text": "Oe − Ve = 10 − 8 = 2",
+    "id": "P14-t268"
+   },
+   {
+    "style": "Normal",
+    "text": "שני אלקטרונים קושרים הם קשר אחד. נשארים 6 אלקטרונים, כלומר שלושה LP, וכולם על F כי ל־H כבר יש דואט. ב־H−F הקשר אחד ו־F נשאר עם אוקטט.",
+    "emphasis": false,
+    "id": "P14-t269"
    },
    {
     "style": "Normal",
@@ -1778,12 +2189,24 @@
     "type": "written",
     "prompt": "מדוע ב־SO₂ סופרים קשר כפול כקבוצת אלקטרונים אחת בשיטת VSEPR?",
     "answer": "קשר כפול ממקם את שני זוגות האלקטרונים באותו אזור בין שני אטומים, ולכן הם דוחים את שאר האלקטרונים יחד כמו קבוצה אחת. סביב S יש שתי קבוצות קשר ו־LP: AX₂E, מכופפת."
+   },
+   {
+    "id": 21,
+    "type": "mcq",
+    "prompt": "לאיזו מולקולה יש יותר קשרים קוטביים? ויטמין A הוא שרשרת פחמימנית עם קבוצת OH אחת בקצה. ויטמין B9 (חומצה פולית) הוא מבנה של טבעות עם אטומי N, קבוצות NH ו־NH₂, קבוצות C=O ושתי קבוצות CO₂H.",
+    "options": [
+     "ויטמין A",
+     "ויטמין B9 (חומצה פולית)",
+     "לשתיהן אותו מספר קשרים קוטביים"
+    ],
+    "correct": 1,
+    "answer": "ויטמין B9. קשר קוטבי נוצר בין אטומים עם הפרש אלקטרושליליות משמעותי, וקשרי C−H ו־C−C כמעט אינם קוטביים (ב־C−H ΔEN = 2.5 − 2.1 = 0.4, מתחת לסף 0.5). בוויטמין A הקוטביים היחידים הם הקשר C−O והקשר O−H של קבוצת OH אחת. ב־B9 יש הרבה קשרי N−H, C=O, C−N, C−O ו־O−H בקבוצות CO₂H."
    }
   ]
  },
  "provenance": {
   "answerAuthority": "independently-computed-not-official",
-  "sourceReferences": "Inorganic Chemistry lesson 11 and lesson 12 (Dr. Hannah-Noa Barad) and recitation 8 (Lewis structure, covalent bond, resonance). Supplied privately; source PDFs and slide artwork are not redistributed.",
+  "sourceReferences": "Inorganic Chemistry lessons 10, 11 and 12 (Dr. Hannah-Noa Barad) and recitation 8 (Lewis structure, covalent bond, resonance). Supplied privately; source PDFs and slide artwork are not redistributed.",
   "verificationSources": [
    "https://openstax.org/books/chemistry-2e/pages/7-3-lewis-symbols-and-structures",
    "https://openstax.org/books/chemistry-2e/pages/7-4-formal-charges-and-resonance",

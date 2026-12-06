@@ -45,6 +45,10 @@ export function classify(rec,def,day,now){
  return 'pending';
 }
 
+// Focus seconds recorded for a block. A block nobody planned has no record, and once its time has passed it is shown as missed,
+// so the record can be missing here.
+export const recordedFocus=rec=>rec?.focusSec||0;
+
 // Settle a block the user finishes or that expires: done only when the
 // recorded focus seconds cover DONE_RATIO of the block length.
 export function settle(focusSec,def){return focusSec>=DONE_RATIO*blockMinutes(def)*60?'done':'missed'}

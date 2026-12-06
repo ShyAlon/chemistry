@@ -1,7 +1,7 @@
 // Required: the JSX transform in this repo emits bidiElement calls for text, so every JSX file imports it.
 import {bidiElement} from '../bidi-react.js';
 import React,{useEffect,useMemo,useRef,useState} from 'react';
-import {BLOCKS,STUDY_BLOCKS,TARGET_DATE,dayKey,isStudyDay,nextStudyDay,previousStudyDay,pickerPool,assignBlocks,classify,settle,accrue,startBlock,pauseBlock,summarize,daysTo,blockMinutes,atTime,TASK_TYPES,taskType,filterTasks} from './model.js';
+import {recordedFocus,BLOCKS,STUDY_BLOCKS,TARGET_DATE,dayKey,isStudyDay,nextStudyDay,previousStudyDay,pickerPool,assignBlocks,classify,settle,accrue,startBlock,pauseBlock,summarize,daysTo,blockMinutes,atTime,TASK_TYPES,taskType,filterTasks} from './model.js';
 import {launchTimer as launchBlockTimer,pauseTimer as pauseBlockTimer} from './timer-sync.js';
 import './study-day.css';
 
@@ -113,7 +113,7 @@ export function StudyDay({user,gateway,initialTasks=null,initialDays=null}){
       </select></label>
       {def.standingOverlap&&<span className="muted sd-overlap">{def.standingOverlap}</span>}
       {st==='active'&&<span className="sd-focus" dir="ltr">⏱ {fmtSec(liveFocus(r,def))} / {blockMinutes(def)} דק׳</span>}
-      {(st==='done'||st==='missed')&&<span className="muted" dir="ltr">{fmtSec(r.focusSec||0)} מתוך {blockMinutes(def)} דק׳</span>}
+      {(st==='done'||st==='missed')&&<span className="muted" dir="ltr">{fmtSec(recordedFocus(r))} מתוך {blockMinutes(def)} דק׳</span>}
       {r&&(st==='done'||st==='missed'||st==='skipped')&&<input className="sd-note" placeholder="הערה בשורה אחת (רשות)" defaultValue={r.note||''} maxLength={200} onBlur={e=>e.target.value!==(r.note||'')&&onNote(def.id,e.target.value)}/>}
      </div>
      <div className="sd-block-actions">

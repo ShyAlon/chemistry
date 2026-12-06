@@ -128,3 +128,14 @@ test('starter list: 15 tasks, all open, unique deadlines shape, config-driven',(
  const n=newTask({course:'84102',title:'x',minutes:50,deadline:'2026-12-06'},3);
  assert.deepEqual([n.schema,n.status,n.order],[1,'open',3]);
 });
+
+test('a block with no record that has ended is missed and reads as zero focus, so the day page does not crash',async()=>{
+ const {recordedFocus}=await import('../src/study-day/model.js');
+ const def=STUDY_BLOCKS[0];
+ const noon=atTime(SUN,'23:00').getTime();
+ assert.equal(classify(undefined,def,SUN,noon),'missed');
+ assert.equal(recordedFocus(undefined),0);
+ assert.equal(recordedFocus({focusSec:120}),120);
+ const src=(await import('node:fs')).readFileSync(new URL('../src/study-day/StudyDay.jsx',import.meta.url),'utf8');
+ assert.ok(!/fmtSec\(r\.focusSec/.test(src),'the missed-block line must not read focusSec from a record that can be missing');
+});

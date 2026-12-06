@@ -1191,6 +1191,55 @@
     "theory:E8-t41"
    ],
    "rationale": "Own section headings and own worked illustration (t37); not slide content."
+  },
+  {
+   "id": "a04",
+   "targets": [
+    "theory:E8-t44"
+   ],
+   "rationale": "Own schematic PV-work path diagram; not from the slides."
+  },
+  {
+   "id": "a05",
+   "targets": [
+    "theory:E8-t45"
+   ],
+   "rationale": "Own interactive q = m c dT calculator built on the site animation framework; not from the slides."
+  },
+  {
+   "id": "a06",
+   "targets": [
+    "theory:E8-t46"
+   ],
+   "rationale": "Own schematic first-law sign diagram; not from the slides."
+  },
+  {
+   "id": "a07",
+   "targets": [
+    "theory:E8-t47"
+   ],
+   "rationale": "Own water heating curve with the lesson transition enthalpies; not from the slides."
+  },
+  {
+   "id": "a08",
+   "targets": [
+    "theory:E8-t48"
+   ],
+   "rationale": "Own formation-enthalpy level diagram with the lesson values; not from the slides."
+  },
+  {
+   "id": "a09",
+   "targets": [
+    "theory:E8-t49"
+   ],
+   "rationale": "Own Hess-law cycle diagram with the lesson values; not from the slides."
+  },
+  {
+   "id": "a10",
+   "targets": [
+    "theory:E8-t50"
+   ],
+   "rationale": "Own bond-energy bar chart from the lesson table; not from the slides."
   }
  ]
 }

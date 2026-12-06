@@ -10,6 +10,7 @@ export const TOOL_LINKS=[
  {id:'buffer-tool',kind:'figure',title:'מחשבון בופר',figure:'buffer-tool',block:'E5-t37',topics:[{course:'general-chemistry-2',topic:'E5'}]},
  {id:'tit-curve-tool',kind:'figure',title:'עקומת טיטרציה',figure:'tit-curve-tool',block:'E6-t43',topics:[{course:'general-chemistry-2',topic:'E6'}]},
  {id:'ksp-tool',kind:'figure',title:'מחשבון מסיסות',figure:'ksp-tool',block:'E7-t53',topics:[{course:'general-chemistry-2',topic:'E7'}]},
+ {id:'cal-tool',kind:'figure',title:'מחשבון חום (q = mcΔT)',figure:'thermo-cal-tool',block:'E8-t45',topics:[{course:'general-chemistry-2',topic:'E8'}]},
  {id:'vsepr',kind:'app',title:'צורת מולקולה (VSEPR)',topics:[{course:'84102',topic:'P14'},{course:'84102',topic:'P15'}]},
  {id:'lewis',kind:'app',title:'מבנה לואיס',topics:[{course:'84102',topic:'P14'},{course:'84102',topic:'P15'}]},
  {id:'mo',kind:'app',title:'אורביטלים מולקולריים (MO)',topics:[{course:'84102',topic:'P15'},{course:'84102',topic:'P16'}]},
@@ -33,5 +34,6 @@ export const TOPIC_LABELS={
  "general-chemistry-2/E5": "בופרים ואפקט היון המשותף",
  "general-chemistry-2/E6": "טיטרציות ועקומות טיטרציה",
  "general-chemistry-2/E7": "מסיסות ומכפלת מסיסות (Ksp)",
+ "general-chemistry-2/E8": "תרמודינמיקה א׳: חום, עבודה ואנתלפיה",
  "general-chemistry-2/E3": "חומצות ובסיסים: הגדרות ועוצמה"
 };

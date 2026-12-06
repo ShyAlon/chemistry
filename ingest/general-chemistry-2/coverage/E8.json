@@ -15,8 +15,8 @@
   "status": "done",
   "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "84d3858f62e730fe758c30cc44878a60fb730c99eb07a1808086c2c7bc2c5bcd",
-  "contentSha256": "38a2f355321908689a067914d7695f93d8a672afb370db912fe40081bb847947",
-  "unitMapSha256": "4cbc69c6db164e9fbc5d1e8edb79eafb2ab9584476d8bfcdb26a07f0e709cfcd",
+  "contentSha256": "a487556aafcb165cad37c7b339026c3568a92b9459138f86a12028ea2bb0dd19",
+  "unitMapSha256": "2fa82adb0c6c1f3cd8914ad9a68f3235bd1446980b1e8d11252cee6f03679f93",
   "figuresSha256": "e9563eda0dd2f39b1ebabbd9f8fd3bec4c787ef9ff360c86da46ff2cec62d41d",
   "adminPagesAttested": [
    1
@@ -1191,6 +1191,55 @@
     "theory:E8-t41"
    ],
    "rationale": "Own section headings and own worked illustration (t37); not slide content."
+  },
+  {
+   "id": "a04",
+   "targets": [
+    "theory:E8-t44"
+   ],
+   "rationale": "Own schematic PV-work path diagram; not from the slides."
+  },
+  {
+   "id": "a05",
+   "targets": [
+    "theory:E8-t45"
+   ],
+   "rationale": "Own interactive q = m c dT calculator built on the site animation framework; not from the slides."
+  },
+  {
+   "id": "a06",
+   "targets": [
+    "theory:E8-t46"
+   ],
+   "rationale": "Own schematic first-law sign diagram; not from the slides."
+  },
+  {
+   "id": "a07",
+   "targets": [
+    "theory:E8-t47"
+   ],
+   "rationale": "Own water heating curve with the lesson transition enthalpies; not from the slides."
+  },
+  {
+   "id": "a08",
+   "targets": [
+    "theory:E8-t48"
+   ],
+   "rationale": "Own formation-enthalpy level diagram with the lesson values; not from the slides."
+  },
+  {
+   "id": "a09",
+   "targets": [
+    "theory:E8-t49"
+   ],
+   "rationale": "Own Hess-law cycle diagram with the lesson values; not from the slides."
+  },
+  {
+   "id": "a10",
+   "targets": [
+    "theory:E8-t50"
+   ],
+   "rationale": "Own bond-energy bar chart from the lesson table; not from the slides."
   }
  ]
 }

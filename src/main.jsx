@@ -50,8 +50,9 @@ import {gc2VisualFigures as gc2VisualBase,gc2VisualSchematic as gc2SchemBase} fr
 import {gc2E45Figures,gc2E45Schematic} from './figures-gc2-visual-e45.jsx';
 import {gc2E6Figures,gc2E6Schematic} from './figures-gc2-visual-e6.jsx';
 import {gc2E7Figures,gc2E7Schematic} from './figures-gc2-visual-e7.jsx';
-const gc2VisualFigures={...gc2VisualBase,...gc2E45Figures,...gc2E6Figures,...gc2E7Figures};
-const gc2VisualSchematic=new Set([...gc2SchemBase,...gc2E45Schematic,...gc2E6Schematic,...gc2E7Schematic]);
+import {gc2E8Figures,gc2E8Schematic} from './figures-gc2-visual-e8.jsx';
+const gc2VisualFigures={...gc2VisualBase,...gc2E45Figures,...gc2E6Figures,...gc2E7Figures,...gc2E8Figures};
+const gc2VisualSchematic=new Set([...gc2SchemBase,...gc2E45Schematic,...gc2E6Schematic,...gc2E7Schematic,...gc2E8Schematic]);
 import {vseprFigures} from './figures-vsepr.jsx';
 import {moFigures} from './figures-mo.jsx';
 import {heteroMoFigures} from './figures-mo-hetero.jsx';

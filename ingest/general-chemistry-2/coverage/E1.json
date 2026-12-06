@@ -15,8 +15,8 @@
   "status": "done",
   "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "e4acd959fc561ee6bb0dc70acf409ebfb5c45aa70828c6190fedc4ba6539503d",
-  "contentSha256": "ad9163eefdc75add0bdf739184fe5b8893dd0acbcac52f553d5a47d9fde7b894",
-  "unitMapSha256": "3386ef39d281b7474b0a433fd271e4b913d1f36193c1ef7667054a005fb4e3d3",
+  "contentSha256": "adf4d0e1a556874434d3785fc614c678be63baccf6c1cecb30990f280170b4cf",
+  "unitMapSha256": "d7bf152b7e485a3aecc4ec6b095a3fd08079c116952603252c36232dcf48603b",
   "figuresSha256": "e9563eda0dd2f39b1ebabbd9f8fd3bec4c787ef9ff360c86da46ff2cec62d41d",
   "adminPagesAttested": []
  },
@@ -1243,6 +1243,38 @@
      "rationale": "Setup from the source (10.0 L, 0.500 mol, 721 K, Kc 50); values recomputed: 5.92 atm, 0.65 and 4.61 atm (slide shows 5.91, 0.656, 4.6 from rounding)."
     }
    ]
+  }
+ ],
+ "lessonAdditions": [
+  {
+   "id": "a1",
+   "targets": [
+    "theory:E1-t68",
+    "theory:E1-t72",
+    "theory:E1-t73"
+   ],
+   "rationale": "ציורים והסברים של המחבר: קצבים שווים, K על ציר לוגריתמי, טבלת ICE כעמודות. אינם שקופיות."
+  },
+  {
+   "id": "a2",
+   "targets": [
+    "theory:E1-t69"
+   ],
+   "rationale": "ציור מחדש של שלושת הניסויים כעקומות מול זמן, מנתוני הטבלה בשקופית. צורת העקומה סכמטית."
+  },
+  {
+   "id": "a3",
+   "targets": [
+    "theory:E1-t70"
+   ],
+   "rationale": "איור של המחבר לספירת מולקולות גז ב-Δn, כולל מוצק שאינו נספר."
+  },
+  {
+   "id": "a4",
+   "targets": [
+    "theory:E1-t71"
+   ],
+   "rationale": "סימולטור אינטראקטיבי של המחבר ל-Q מול K בתגובת H₂ ו-I₂. אינו שקופית."
   }
  ]
 }

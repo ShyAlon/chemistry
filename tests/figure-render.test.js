@@ -15,7 +15,7 @@ for(const d of fs.readdirSync(process.cwd()))if(d.startsWith('.figrender-'))fs.r
 const tmp=fs.mkdtempSync(path.join(process.cwd(),'.figrender-'));
 const esbuild=await import('esbuild');
 await esbuild.build({
- entryPoints:['figures-gc1.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx'].map(f=>'src/'+f),
+ entryPoints:['figures-gc1.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx','figures-gc2-visual-e45.jsx'].map(f=>'src/'+f),
  outdir:tmp,bundle:true,format:'esm',platform:'node',logLevel:'silent',
  jsxFactory:'bidiElement',jsxFragment:'React.Fragment',external:['react'],
 });
@@ -25,7 +25,8 @@ const {lewisFigures}=await import(path.join(tmp,'figures-lewis.js'));
 const {vseprFigures}=await import(path.join(tmp,'figures-vsepr.js'));
 const {moFigures}=await import(path.join(tmp,'figures-mo.js'));
 const {heteroMoFigures}=await import(path.join(tmp,'figures-mo-hetero.js'));
-const {gc2VisualFigures,qLeft,lcSolve,eqExtent,abDirectionK,abDirectionGap,fmtK}=await import(path.join(tmp,'figures-gc2-visual.js'));
+const {gc2VisualFigures,qLeft,lcSolve,eqExtent,abDirectionK,abDirectionGap,fmtK,eqExplorerSpec,eqExtractSpec,lcSpec,abDirectionSpec}=await import(path.join(tmp,'figures-gc2-visual.js'));
+const {gc2E45Figures,weakAcidExact,weakAcidExactW,weakAcidApprox,hhPh,bufferRatioAfter,fmtSci,phCalcSpec,bufferSpec}=await import(path.join(tmp,'figures-gc2-visual-e45.js'));
 fs.rmSync(tmp,{recursive:true,force:true});
 
 const mainSrc=fs.readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8');
@@ -33,7 +34,7 @@ test('the test resolver mirrors the production chain in main.jsx',()=>{
  assert.ok(mainSrc.includes('radiiFigures[props.id]||gc2VisualFigures[props.id]||lewisFigures[props.id]||vseprFigures[props.id]||moFigures[props.id]||heteroMoFigures[props.id]'),
   'main.jsx resolver chain changed; update figure-render.test.js to match');
 });
-const resolve=id=>radiiFigures[id]||gc2VisualFigures[id]||lewisFigures[id]||vseprFigures[id]||moFigures[id]||heteroMoFigures[id];
+const resolve=id=>radiiFigures[id]||gc2VisualFigures[id]||gc2E45Figures[id]||lewisFigures[id]||vseprFigures[id]||moFigures[id]||heteroMoFigures[id];
 
 test('every topic-inline figure resolves and renders to an svg',()=>{
  const ids=[];
@@ -78,4 +79,50 @@ test('figure colour keys all exist in the shared palette C',()=>{
   if(!src.includes('figures-core'))continue;
   for(const u of src.matchAll(/\bC\.([A-Za-z]+)/g))assert.ok(keys.has(u[1]),f+' uses undefined colour key C.'+u[1]);
  }
+});
+
+test('GC2 pH tool: exact solution matches the quadratic root and the approximation near the 5% rule',()=>{
+ const Ka=1.8e-5,c=0.1;
+ const x=weakAcidExact(Ka,c);
+ assert.ok(Math.abs(x*x/(c-x)-Ka)/Ka<1e-9,'exact root satisfies Ka = x^2/(c-x)');
+ assert.ok(Math.abs(weakAcidApprox(Ka,c)/x-1)<0.02,'sqrt approximation within 2% at 0.1 M');
+ const dilute=weakAcidExact(Ka,1e-4);
+ assert.ok(dilute/1e-4>0.3,'dilute acetic acid is far past the 5% rule');
+ const hc=weakAcidExactW(1.8e-5,0.1);
+ assert.ok(Math.abs(hc-weakAcidExact(1.8e-5,0.1))/hc<1e-6,'water term negligible at ordinary concentrations');
+ const hw=weakAcidExactW(Math.pow(10,-12),1e-5);
+ assert.ok(-Math.log10(hw)<=7+1e-9,'a very dilute weak acid never shows pH above 7');
+ assert.ok(-Math.log10(hw)>6.9,'water autoionization shows at pKa 12, c = 1e-5');
+ const h7=weakAcidExactW(Math.pow(10,-7),1e-5);
+ assert.ok(Math.abs(-Math.log10(h7)-6.0)<0.05,'pKa 7 at 1e-5 M lands near pH 6.0 with water included');
+ const resid=h=>Math.abs(((h+1e-7)*h-(1e-14+1e-7*1e-5))*h-1e-7*1e-14);
+ assert.ok(resid(h7)<1e-27,'the water-aware root satisfies the full cubic');
+});
+
+test('GC2 scientific formatters stay normalised over every tool slider grid',()=>{
+ const bad=s=>/·10/.test(s)&&!/^[1-9](\.\d+)?·10/.test(s)||/e[+-]/.test(s);
+ const grids=[];
+ for(const sp of [eqExplorerSpec,eqExtractSpec,lcSpec,abDirectionSpec,phCalcSpec,bufferSpec])
+  for(const prm of sp.params){
+   const n=Math.round((prm.max-prm.min)/prm.step),vs=[];
+   for(let k=0;k<=n;k++)vs.push(prm.min+k*prm.step);
+   grids.push([sp.id+'.'+prm.id,vs]);
+  }
+ for(const [name,vs] of grids)for(const v of vs)for(const x of [Math.pow(10,v),Math.pow(10,-v),Math.pow(10,v/2)]){
+   if(!isFinite(x)||x<=0)continue;
+  assert.ok(!bad(fmtSci(x)),'fmtSci at '+name+' = '+v+': '+fmtSci(x));
+  assert.ok(!bad(fmtK(x)),'fmtK at '+name+' = '+v+': '+fmtK(x));
+ }
+ for(let y=-14;y<=6;y+=0.0007){const x=Math.pow(10,y);
+  assert.ok(!bad(fmtSci(x)),'fmtSci boundary at 10^'+y.toFixed(4)+': '+fmtSci(x));
+  assert.ok(!bad(fmtK(x)),'fmtK boundary at 10^'+y.toFixed(4)+': '+fmtK(x));
+ }
+});
+
+test('GC2 buffer tool reproduces the Henderson-Hasselbalch numbers',()=>{
+ assert.ok(Math.abs(hhPh(4.74,1)-4.74)<1e-9,'ratio 1 gives pH = pKa');
+ assert.ok(Math.abs(hhPh(4.74,10)-5.74)<1e-9,'ratio 10 gives pKa + 1');
+ assert.ok(Math.abs(bufferRatioAfter(1,50)-3)<1e-9,'base at 50% of HA triples the ratio');
+ assert.ok(Math.abs(bufferRatioAfter(1,-50)-1/3)<1e-9,'acid at 50% of A- thirds the ratio');
+ assert.ok(Math.abs(hhPh(6.36,11.13)-7.41)<0.005,'blood buffer numbers from the lesson');
 });

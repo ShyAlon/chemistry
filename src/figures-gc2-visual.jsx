@@ -546,7 +546,7 @@ export function AbKaLadder({accent}){
     <T x={466} y={142} anchor="end" size={11} fill={C.mut}>פירוק מלא במים</T>
     <T x={80} y={252} anchor="start" size={12}>חלשה יותר</T>
     <T x={508} y={252} anchor="end" size={12}>חזקה יותר</T>
-    <T x={280} y={272} size={11} fill={C.mut}>הערכים מחומרי הנושא, ב-25 °C בקירוב</T>
+    <T x={280} y={272} size={11} fill={C.mut}>הערכים מחומרי הנושא, בקירוב של 25 מעלות</T>
   </Fig>;
 }
 
@@ -697,7 +697,7 @@ export function AbOxideAcidity({accent}){
 export const abDirectionK=(pKa1,pKa2)=>Math.pow(10,pKa2-pKa1);
 export const abDirectionGap=(pKa1,pKa2)=>Math.round((pKa2-pKa1)*10)/10;
 const supE=e=>String(e).split('').map(c=>({'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'})[c]||c).join('');
-export const fmtK=K=>{if(K>=0.01&&K<1000)return K.toPrecision(3);let e=Math.floor(Math.log10(K)),m=Math.round(K/Math.pow(10,e)*10)/10;if(m>=10){m=1;e+=1}return m.toFixed(1)+'·10'+supE(e)};
+export const fmtK=K=>{if(K>=0.01&&K<999.5)return K.toPrecision(3);let e=Math.floor(Math.log10(K)),m=Math.round(K/Math.pow(10,e)*10)/10;if(m>=10){m=1;e+=1}return m.toFixed(1)+'·10'+supE(e)};
 function directionFrame(t,{accent,params}){
   const p1=params.pka1,p2=params.pka2,d=abDirectionGap(p1,p2),K=Math.pow(10,d),fwd=K>1.001,back=K<0.999;
   const p=seg(t,0.15,0.85);

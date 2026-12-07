@@ -105,3 +105,31 @@ test('scanning never writes into the tree', () => {
   scan(root, al, {});
   assert.equal(JSON.stringify(fs.readdirSync(root, {recursive: true}).sort()), before);
 });
+
+test('Office lock files are ignored, kinds fit Nuclear/Nano/Solid State names', () => {
+  const root = tree({'Inorganic Chemistry/~$גיל בית 1.docx': 'lock', 'Inorganic Chemistry/Exercises/a.docx': 'a',
+    'Nuclear Energy/3 - שיטות אפיון.pdf': '3', 'Nuclear Energy/נושא 2 - היסטוריה.pdf': '2', 'Nuclear Energy/פוסטר סופי.pdf': 'p',
+    'Nano/Chapter1.pptx': 'c', 'Nano/Turkevich.pdf': 't', 'Solid State/Quiz 1 Prep/Quiz 1 - Pactice.pdf': 'q', 'Solid State/Recitations/TA 7 Devices.pdf': 'r'});
+  const r = scan(root, al, {});
+  assert.equal(r.files.some(f => f.rel.includes('~$')), false);
+  const k = n => r.files.find(f => f.rel.endsWith(n)).kind;
+  assert.equal(k('3 - שיטות אפיון.pdf'), 'lecture');
+  assert.equal(k('נושא 2 - היסטוריה.pdf'), 'lecture');
+  assert.equal(k('פוסטר סופי.pdf'), 'project');
+  assert.equal(k('Chapter1.pptx'), 'lecture');
+  assert.equal(k('Turkevich.pdf'), 'paper');
+  assert.equal(k('Quiz 1 - Pactice.pdf'), 'exam');
+  assert.equal(k('TA 7 Devices.pdf'), 'recitation');
+});
+
+test('a changed source is reported once; identical content under different names warns', () => {
+  const man = {'general-chemistry-2': [{file: 'Equilibrium.pdf', sha256: sha('OLD')}]};
+  const root = tree({'General Chemistry 2/Lectures/Equilibrium.pdf': 'NEW',
+    'General Chemistry 1/Recitations/תרגול 4 חלק ב.pdf': 'SAME', 'General Chemistry 1/Lessons/lecture 8 Mastai.pdf': 'SAME'});
+  const r = scan(root, al, man);
+  const text = planText(r);
+  assert.equal(r.courses['general-chemistry-2'].changed.length, 1);
+  assert.match(text, /changed since the site was built: Equilibrium\.pdf/);
+  assert.doesNotMatch(text, /missing: Equilibrium/);
+  assert.match(text, /warning: .*חלק ב.*lecture 8 Mastai.*mis-saved/s);
+});

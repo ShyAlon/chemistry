@@ -112,3 +112,65 @@ test('links, DOIs, figure/table references, equation labels and years are not sl
   assert.deepEqual([...numbersIn('Avogadro 1811, Ph.D. 1883, 2026')], []);
   assert.deepEqual([...numbersIn('איור 3.4 and 0.9741 atm')], ['0.9741']);
 });
+
+test('slide furniture is dropped from source text only', () => {
+  assert.deepEqual([...numbersIn('102\n  600  \nKa = 0.0821', {source: true})], ['0.0821']);
+  assert.deepEqual([...numbersIn('Materials 10, 123–128 (2011) and 4.56', {source: true})], ['4.56']);
+  assert.deepEqual([...numbersIn('3.99')], ['3.99']);                       // lesson text keeps a bare quiz option
+});
+
+test('exercise sheets are reported apart and do not count toward the status', () => {
+  const repo = fakeRepo();
+  const files = [{rel: 'deck.pdf', ext: '.pdf', sha256: 'h1', scanned: true, kind: 'recitation'}];
+  const r = checkCourse({repoRoot: repo, courseId: 'c', scanFiles: files, treeRoot: '/x', extract: () => pages});
+  const t1 = r.topics.find(x => x.topic === 'T1');
+  assert.equal(t1.numbers_missing, 0);
+  assert.equal(t1.exercise_numbers_missing, 2);
+  assert.equal(t1.status, 'PASS');
+  assert.ok(r.findings.some(f => f.kind === 'exercise number not in lesson'));
+});
+
+test('OCR fills image-only pages and says so; a failing OCR leaves the page flagged', () => {
+  const repo = fakeRepo();
+  const files = [{rel: 'deck.pdf', ext: '.pdf', sha256: 'h1', scanned: true, kind: 'lecture'}];
+  const blank = ['', 'admin', ''];
+  const ocr = (file, page) => page === 1 ? 'Ka = 1.8 x 10-5 at 298 K and also 7.77 mol of salt' : null;
+  const r = checkCourse({repoRoot: repo, courseId: 'c', scanFiles: files, treeRoot: '/x', extract: () => blank, ocr});
+  const inv = r.inventory.filter(i => i.topic === 'T1');
+  assert.equal(inv[0].text_layer, 'ocr');
+  assert.equal(inv[2].text_layer, 'no');
+  assert.ok(r.findings.some(f => f.kind === 'number not in lesson (from OCR)' && f.source_text.startsWith('7.77')));
+  assert.ok(r.findings.some(f => f.kind === 'page has no text layer (needs OCR)'));
+});
+
+test('makeOcr caches by file hash and page', async () => {
+  const {makeOcr} = await import('../scripts/library/check.mjs');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ocrc-'));
+  let calls = 0;
+  const run = (bin, args) => {
+    calls++;
+    if (bin === 'pdftoppm') { fs.writeFileSync(args[args.indexOf('-png') + 2] + '-1.png', 'png'); return Buffer.from(''); }
+    return Buffer.from('recognized 12.5 text');
+  };
+  const ocr = makeOcr({cacheDir: dir, run});
+  assert.equal(ocr('/x.pdf', 1, 'abc'), 'recognized 12.5 text');
+  const before = calls;
+  assert.equal(ocr('/x.pdf', 1, 'abc'), 'recognized 12.5 text');
+  assert.equal(calls, before);
+});
+
+test('recitation sheets get their own status from the exercises index', async () => {
+  const {recitationRows, sheetKey} = await import('../scripts/library/check.mjs');
+  assert.equal(sheetKey('תרגול 5א.pdf'), 'rec:5a');
+  assert.equal(sheetKey('תרגיל בית 3.pdf'), 'hw:3');
+  const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'rr-'));
+  fs.mkdirSync(path.join(repo, 'src'));
+  fs.writeFileSync(path.join(repo, 'src', 'course-exercises-c.json'), JSON.stringify({sheets: [
+    {id: 'rec2', title: 'תרגול 2', rows: [{ref: 'Q1', label: 'שאלה 1', use: 'data-and-method'}, {ref: 'Q2', label: 'שאלה 2', use: 'not-covered'}]},
+    {id: 'rec3', title: 'תרגול 3', rows: [{ref: 'Q1', label: 'שאלה 1', use: 'method-only'}]}]}));
+  const files = ['תרגול 2.pdf', 'תרגול 3.pdf', 'תרגול 9.pdf'].map((n, i) => ({rel: n, kind: 'recitation', sha256: 'h' + i}));
+  const r = recitationRows({repoRoot: repo, courseId: 'c', scanFiles: files});
+  assert.deepEqual(r.rows.map(x => x.status), ['WARN', 'PASS', 'WARN']);
+  assert.ok(r.findings.some(f => f.kind === 'uncovered exercise' && f.locator === 'שאלה 2'));
+  assert.ok(r.findings.some(f => f.kind === 'recitation sheet not indexed' && f.source_file === 'תרגול 9.pdf'));
+});

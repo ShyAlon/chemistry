@@ -31,6 +31,12 @@ export function numbersIn(text) {
   let t = String(text).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '')
     .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+/g, run => '^' + [...run].map(c => SUP[c]).join(''))
     .normalize('NFKC').replace(/[−–‐‑]/g, '-');
+  // Things that look like numbers but are not slide data: links and DOIs, figure/table/chapter
+  // references, equation labels such as (14.6).
+  t = t.replace(/https?:\/\/\S+|www\.\S+|\bdoi:?\s*\S+|\b10\.\d{4,}\/\S+/gi, ' ')
+    .replace(/\b(?:Fig(?:ure)?s?|Tables?|Eqs?|Equations?|Chapter)\.?\s*\(?\d+(?:[.,]\d+)*[a-z]?\)?/gi, ' ')
+    .replace(/(?:איור|טבלה|פרק|שקף|משוואה|עמוד)\s*\d+(?:[.,]\d+)*/g, ' ')
+    .replace(/\(\s*\d{1,2}[.,]\d{1,2}\s*\)/g, ' ');
   const out = new Set();
   const sci = (_, m, sign, e) => { out.add(`${trimNum(m)}e${sign === '-' ? '-' : ''}${parseInt(e, 10)}`); return ' '; };
   // 1.8×10^-5, 1.8 x 10 -5, and the "1.31  10 − 4" a PDF text layer gives when the times sign is lost (decimal mantissa only)
@@ -40,7 +46,7 @@ export function numbersIn(text) {
   for (const m of t.matchAll(/\d+(?:[.,]\d+)?/g)) {
     const n = trimNum(m[0]);
     if (!n.includes('.') && n.length < 3) continue;                 // bare 1-2 digit integers are noise
-    if (!n.includes('.') && /^(19|20)\d\d$/.test(n)) continue;       // years
+    if (!n.includes('.') && /^(1[5-9]|20)\d\d$/.test(n)) continue;       // years
     out.add(n);
   }
   return out;
@@ -195,7 +201,7 @@ function courseLevel({repoRoot, courseId, scanFiles, pagesOf, topics, findings, 
   const ex = path.join(repoRoot, 'src', `course-exercises-${courseId}.json`);
   if (fs.existsSync(ex)) add('exercises', allStrings(JSON.parse(fs.readFileSync(ex, 'utf8'))).join('\n'));
   const row = {course: courseId, topic: '(course)', name: 'all source files against all lessons', status: 'PASS', reason: '', pages_checked: 0, numbers_checked: 0, numbers_missing: 0, pages_without_text: 0, sources_missing: 0, sources_unreadable: 0};
-  const skip = new Set(['reference']);
+  const skip = new Set(['reference', 'paper']);   // papers and external books are not course slides
   const present = matcher(where.keys());
   for (const f of scanFiles) {
     if (!f.scanned || f.duplicateOf || f.companionOf || skip.has(f.kind)) continue;

@@ -11,7 +11,7 @@
   "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "ad37228b88e075f2422303c051057b3cbd9adf1004d311f258d4d4f8b9e2c04b",
   "contentSha256": "921319eafc2df68841d9e6fa80f160577479bd519dfa1773db9e455632927dfb",
-  "unitMapSha256": "78bb8f99287012f5c2829a0129557ec362b6690133fe63140c3c9aa714d9e0f9",
+  "unitMapSha256": "e668209e026af49fbcd22259cfd9b7c44c66d81435a850bb3559a6b3efcd0980",
   "figuresSha256": "012965fb81436540d45cce932f2b7a1e020cfd1ea35d80c3e5a6179c9d3d7835",
   "adminPagesAttested": [
    1
@@ -102,8 +102,11 @@
     },
     {
      "ref": "Q4",
-     "use": "not-covered",
-     "reason": "נתוני התרגיל לא בשימוש. נתוני השאלה אינם עקביים (גוררים נקודת רתיחה נורמלית של כ-29.7- מעלות), לכן לא נבנה פריט ממנה."
+     "use": "method-only",
+     "targets": [
+      "worked:8",
+      "quiz:11"
+     ]
     }
    ]
   },

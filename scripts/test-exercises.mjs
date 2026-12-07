@@ -34,7 +34,7 @@ try{
   assert.equal(await js(`document.querySelectorAll('#cx-hw3 .cx-row').length`),9);
   assert.ok(await js(`[...document.querySelectorAll('#cx-hw3 .cx-row')].every(r=>r.querySelector('a'))`));
   await js(`document.querySelector('#cx-hw3').scrollIntoView();true`);await noOverflow();await shot('hw3-'+width);
-  // Not-covered questions state their reason.
+  // Every homework 6 question is covered, so no row states a reason.
   await js(`document.querySelector('#cx-hw6').open=true;true`);
   assert.equal(await js(`document.querySelectorAll('#cx-hw6 .cx-row-not-covered .cx-reason').length`),3);
   // A worked-example link opens that example.

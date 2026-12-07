@@ -10,8 +10,8 @@
   "status": "done",
   "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "51bb6143126c49e25d7f7c3df2ca4f319326615a59016e16f25e3113c9f944fa",
-  "contentSha256": "b73eac565f7178d70ca9b5f4c1e0575d1c2f9756002404651855c153a1257c05",
-  "unitMapSha256": "3fb808d4f7691b99bde1c3ef1b7bf50cbf1ea6aa61121336a246c4f98a0fd786",
+  "contentSha256": "a3f9c51c1df95da7b2bcf87a59d51f5733976a03b887a78ae3d7e8198483c8fb",
+  "unitMapSha256": "d7808ea9637805a19eb4fda1cfb55d12e3dc06fae58ed168ed0c2f3a5fd6f9f8",
   "figuresSha256": "012965fb81436540d45cce932f2b7a1e020cfd1ea35d80c3e5a6179c9d3d7835",
   "adminPagesAttested": [
    1
@@ -87,8 +87,10 @@
     },
     {
      "ref": "Q22",
-     "use": "not-covered",
-     "reason": "שיטה נלמדת, נתוני התרגיל לא בשימוש. תערובת אתאנול-מתנאול אידיאלית (שברים, לחצים חלקיים, הרכב אדים): אין פריט ייעודי. השיטה זהה לדוגמה 1 ולשאלות 1-2, אך נתוני התרגיל לא שולבו."
+     "use": "data-and-method",
+     "targets": [
+      "worked:11"
+     ]
     }
    ]
   },
@@ -150,8 +152,10 @@
     },
     {
      "ref": "Q13ה",
-     "use": "not-covered",
-     "reason": "שיטה נלמדת, נתוני התרגיל לא בשימוש. הקסאן-ציקלוהקסאן (לחץ כולל והרכב אדים): אין פריט ייעודי."
+     "use": "data-and-method",
+     "targets": [
+      "worked:12"
+     ]
     }
    ]
   }

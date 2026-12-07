@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 // Course-materials library. Step 1: `plan` shows how a folder tree is read.
 // Usage: node scripts/library/run-all.mjs plan  ROOT [--aliases FILE] [--allow-unassigned]
+//        node scripts/library/run-all.mjs hashes ROOT --out DIR [--course ID]
 //        node scripts/library/run-all.mjs versions ROOT [--out DIR]
 //        node scripts/library/run-all.mjs check ROOT --out DIR [--course ID] [--topic ID] [--ocr] [--aliases FILE] [--allow-unassigned]
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {loadAliases, scan, readManifests, planText} from './scan.mjs';
+import {manifestsFromScan} from './hashes.mjs';
 import {compareVersions, versionsCsv, versionsText} from './versions.mjs';
 import {checkCourse, makeOcr, ocrAvailable, toCsv, TOPIC_COLS, RECITATION_COLS, FINDING_COLS, INVENTORY_COLS} from './check.mjs';
 
@@ -15,7 +17,7 @@ const repoRoot = path.resolve(here, '..', '..');
 const args = process.argv.slice(2);
 const val = n => { const i = args.indexOf('--' + n); return i < 0 ? undefined : args[i + 1]; };
 const [cmd, root] = args;
-if (!['plan', 'check', 'versions'].includes(cmd) || !root) { console.error('usage: run-all.mjs plan|check|versions ROOT [--out DIR] [--course ID] [--topic ID] [--ocr] [--aliases FILE] [--allow-unassigned]'); process.exit(2); }
+if (!['plan', 'check', 'versions', 'hashes'].includes(cmd) || !root) { console.error('usage: run-all.mjs plan|check|versions|hashes ROOT [--out DIR] [--course ID] [--topic ID] [--ocr] [--aliases FILE] [--allow-unassigned]'); process.exit(2); }
 const al = loadAliases(val('aliases') || path.join(here, 'aliases.json'));
 const r = scan(path.resolve(root), al, readManifests(repoRoot), {allowUnassigned: args.includes('--allow-unassigned')});
 if (cmd === 'plan' || r.errors.length) {
@@ -28,6 +30,20 @@ const real = p => { let q = path.resolve(p); while (!fs.existsSync(q)) q = path.
 if (out) {
   const rel = path.relative(fs.realpathSync(repoRoot), real(out));
   if (!rel.startsWith('..') && !path.isAbsolute(rel)) { console.error('refusing to write reports inside the repo: ' + out); process.exit(2); }
+}
+if (cmd === 'hashes') {
+  if (!out) { console.error('hashes needs --out DIR (a folder outside the repo)'); process.exit(2); }
+  const ids = val('course') ? [al.folderMap.get(val('course').toLowerCase().replace(/[\s_\-]+/g, ' ').trim()) || val('course')] : Object.keys(al.courses);
+  const m = manifestsFromScan(r.files, al.courses, ids);
+  fs.mkdirSync(out, {recursive: true});
+  for (const [id, x] of Object.entries(m)) {
+    const f = path.join(out, id + '.sources.manifest.json');
+    fs.writeFileSync(f, JSON.stringify(x.manifest, null, 1) + '\n');
+    console.log(`${al.courses[id].title}: ${x.manifest.sources.length} files -> ${f}`);
+    for (const w of x.warnings) console.log('  warning: ' + w);
+  }
+  if (!Object.keys(m).length) console.log('No course files found.');
+  process.exit(0);
 }
 if (cmd === 'versions') {
   const rows = compareVersions({files: r.files, root: path.resolve(root)});

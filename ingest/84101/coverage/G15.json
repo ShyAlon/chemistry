@@ -10,8 +10,8 @@
   "status": "done",
   "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "a867dcbcc8881e1498bf99309470d402dc8774b5b222f26ebdb693e8e84ca1d2",
-  "contentSha256": "bad2feca7dc32cde27bebf5151c92e08c9ee49e96e99167e9660ff5b62f1f6cd",
-  "unitMapSha256": "4988ef917643c2565e2756ae87e70f5f909b06b4f5c8d0168273f12d154e2e88",
+  "contentSha256": "e9d93885a06030d5c46a09faa8b3675d9f9fec52c242676d0b4770016872f0af",
+  "unitMapSha256": "fee7f81d0aef26e0600fdafdac5d50fdcd0457a19177e3410a2377e8426f743c",
   "figuresSha256": "012965fb81436540d45cce932f2b7a1e020cfd1ea35d80c3e5a6179c9d3d7835",
   "adminPagesAttested": []
  },
@@ -152,8 +152,10 @@
     },
     {
      "ref": "Q12",
-     "use": "not-covered",
-     "reason": "שיטה נלמדת, נתוני התרגיל לא בשימוש. נקודות רתיחה של תמיסות שאלה 11: אין פריט ייעודי."
+     "use": "data-and-method",
+     "targets": [
+      "worked:15"
+     ]
     }
    ]
   },
@@ -222,13 +224,19 @@
     },
     {
      "ref": "Q3ג",
-     "use": "not-covered",
-     "reason": "שיטה נלמדת, נתוני התרגיל לא בשימוש. נקודת רתיחה של NaCl ב-50% משקלי: הנוסחה ΔT_b = i·K_b·m עם i=2 נלמדת בבלוק G15-t13, בחידון 2 ובדוגמה 9 (סוכר ב-50% משקלי, עם הסתייגות). לא נבנה פריט מהנתונים האלה: תמיסה כה מרוכזת רחוקה ממודל התמיסה המדוללת, וגם חורגת ממסיסות NaCl במים."
+     "use": "method-only",
+     "targets": [
+      "theory:G15-t13",
+      "quiz:2",
+      "worked:9"
+     ]
     },
     {
      "ref": "Q11ב",
-     "use": "not-covered",
-     "reason": "שיטה נלמדת, נתוני התרגיל לא בשימוש. השוואת נקודות רתיחה של NaCl וגלוקוז: אין פריט ייעודי."
+     "use": "data-and-method",
+     "targets": [
+      "worked:16"
+     ]
     }
    ]
   }

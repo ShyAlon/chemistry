@@ -24,7 +24,7 @@
   "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "76effbe73fa25a3ef950d4ad21bcfc523009214ff39f5f2166e8d1423178d7b0",
   "contentSha256": "169fbb6e7a8ceacbd737a21a58dfa3d8c127bca547c2be13317ad4bb58617ddc",
-  "unitMapSha256": "fd30b22ec1c6a1e8c2f4780d829d74692a684ea56a51dd4b9acccf0550c50bf8",
+  "unitMapSha256": "0b5f4beeb207431bbe20e1fb92440e803300066459147cc6c14b86d2eae23652",
   "figuresSha256": "012965fb81436540d45cce932f2b7a1e020cfd1ea35d80c3e5a6179c9d3d7835",
   "adminPagesAttested": []
  },
@@ -430,11 +430,6 @@
       "quiz:12",
       "quiz:13"
      ]
-    },
-    {
-     "ref": "Q1",
-     "use": "not-covered",
-     "reason": "הסעיף עוסק בנושא אחר; המשוואה בו אינה מאוזנת ומטופלת בנושא שלה."
     },
     {
      "ref": "Q3",

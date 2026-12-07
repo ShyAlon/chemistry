@@ -10,8 +10,8 @@
   "status": "done",
   "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "51bb6143126c49e25d7f7c3df2ca4f319326615a59016e16f25e3113c9f944fa",
-  "contentSha256": "a3f9c51c1df95da7b2bcf87a59d51f5733976a03b887a78ae3d7e8198483c8fb",
-  "unitMapSha256": "d7808ea9637805a19eb4fda1cfb55d12e3dc06fae58ed168ed0c2f3a5fd6f9f8",
+  "contentSha256": "2f554247b42ba6e6dffbb69e0dbfca41af377e4a797ca32f85cb377a0bc0f027",
+  "unitMapSha256": "2982113ca98dbf84c43b0270a881bdd704970db01517704f72ddcab4c6998f7a",
   "figuresSha256": "012965fb81436540d45cce932f2b7a1e020cfd1ea35d80c3e5a6179c9d3d7835",
   "adminPagesAttested": [
    1
@@ -155,6 +155,26 @@
      "use": "data-and-method",
      "targets": [
       "worked:12"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "תרגול 6ב-גבישים.pdf",
+   "sha256": "00eaf45a23fb8a08f3baa157d1021f5296a28afbc227d0f95bd28839aa71da19",
+   "items": [
+    {
+     "ref": "Q1",
+     "use": "data-and-method",
+     "targets": [
+      "worked:13"
+     ]
+    },
+    {
+     "ref": "Q2",
+     "use": "method-only",
+     "targets": [
+      "worked:8"
      ]
     }
    ]

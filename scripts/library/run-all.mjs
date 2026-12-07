@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 // Course-materials library. Step 1: `plan` shows how a folder tree is read.
 // Usage: node scripts/library/run-all.mjs plan  ROOT [--aliases FILE] [--allow-unassigned]
+//        node scripts/library/run-all.mjs versions ROOT [--out DIR]
 //        node scripts/library/run-all.mjs check ROOT --out DIR [--course ID] [--topic ID] [--ocr] [--aliases FILE] [--allow-unassigned]
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {loadAliases, scan, readManifests, planText} from './scan.mjs';
+import {compareVersions, versionsCsv, versionsText} from './versions.mjs';
 import {checkCourse, makeOcr, ocrAvailable, toCsv, TOPIC_COLS, RECITATION_COLS, FINDING_COLS, INVENTORY_COLS} from './check.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -13,7 +15,7 @@ const repoRoot = path.resolve(here, '..', '..');
 const args = process.argv.slice(2);
 const val = n => { const i = args.indexOf('--' + n); return i < 0 ? undefined : args[i + 1]; };
 const [cmd, root] = args;
-if (!['plan', 'check'].includes(cmd) || !root) { console.error('usage: run-all.mjs plan|check ROOT [--out DIR] [--course ID] [--topic ID] [--ocr] [--aliases FILE] [--allow-unassigned]'); process.exit(2); }
+if (!['plan', 'check', 'versions'].includes(cmd) || !root) { console.error('usage: run-all.mjs plan|check|versions ROOT [--out DIR] [--course ID] [--topic ID] [--ocr] [--aliases FILE] [--allow-unassigned]'); process.exit(2); }
 const al = loadAliases(val('aliases') || path.join(here, 'aliases.json'));
 const r = scan(path.resolve(root), al, readManifests(repoRoot), {allowUnassigned: args.includes('--allow-unassigned')});
 if (cmd === 'plan' || r.errors.length) {
@@ -21,10 +23,18 @@ if (cmd === 'plan' || r.errors.length) {
   process.exit(r.errors.length ? 1 : 0);
 }
 const out = val('out');
-if (!out) { console.error('check needs --out DIR (a folder outside the repo for the CSV reports)'); process.exit(2); }
+if (!out && cmd === 'check') { console.error('check needs --out DIR (a folder outside the repo for the CSV reports)'); process.exit(2); }
 const real = p => { let q = path.resolve(p); while (!fs.existsSync(q)) q = path.dirname(q); return path.join(fs.realpathSync(q), path.relative(q, path.resolve(p))); };
-const rel = path.relative(fs.realpathSync(repoRoot), real(out));
-if (!rel.startsWith('..') && !path.isAbsolute(rel)) { console.error('refusing to write reports inside the repo: ' + out); process.exit(2); }
+if (out) {
+  const rel = path.relative(fs.realpathSync(repoRoot), real(out));
+  if (!rel.startsWith('..') && !path.isAbsolute(rel)) { console.error('refusing to write reports inside the repo: ' + out); process.exit(2); }
+}
+if (cmd === 'versions') {
+  const rows = compareVersions({files: r.files, root: path.resolve(root)});
+  console.log(versionsText(rows));
+  if (out) { fs.mkdirSync(out, {recursive: true}); fs.writeFileSync(path.join(out, 'versions.csv'), versionsCsv(rows)); console.log('Written: ' + path.join(path.resolve(out), 'versions.csv')); }
+  process.exit(0);
+}
 let wanted = Object.keys(al.courses);
 if (val('course')) {
   const id = al.folderMap.get(val('course').toLowerCase().replace(/[\s_\-]+/g, ' ').trim()) || (al.courses[val('course')] ? val('course') : null);
@@ -55,4 +65,7 @@ fs.writeFileSync(path.join(out, 'topics.csv'), toCsv(TOPIC_COLS, all.topics));
 fs.writeFileSync(path.join(out, 'findings.csv'), toCsv(FINDING_COLS, all.findings));
 fs.writeFileSync(path.join(out, 'recitations.csv'), toCsv(RECITATION_COLS, all.recitations));
 fs.writeFileSync(path.join(out, 'inventory.csv'), toCsv(INVENTORY_COLS, all.inventory));
-console.log('Reports written to ' + path.resolve(out) + ' (topics.csv, recitations.csv, findings.csv, inventory.csv)');
+const vrows = compareVersions({files: r.files.filter(f => wanted.includes(f.course)), root: path.resolve(root)});
+fs.writeFileSync(path.join(out, 'versions.csv'), versionsCsv(vrows));
+if (vrows.length) console.log(`${vrows.length} pair(s) of file versions compared (versions.csv). Versions changing is normal; the newer file is the one to check.`);
+console.log('Reports written to ' + path.resolve(out) + ' (topics.csv, recitations.csv, findings.csv, inventory.csv, versions.csv)');

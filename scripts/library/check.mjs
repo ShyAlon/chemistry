@@ -154,7 +154,7 @@ const HEB_LETTER = {'א': 'a', 'ב': 'b', 'ג': 'c'};
 export function sheetKey(text) {
   const t = String(text).replace(/\.[a-z0-9]+$/i, '').replace(/[_\-]+/g, ' ');
   const fam = (FAMILY.find(([, re]) => re.test(t)) || [])[0];
-  const m = t.match(/(\d+)\s*([אבג]|[a-c](?![a-z]))?/i);
+  const m = t.match(/(\d+)\s*([אבג](?![א-תa-z])|[a-c](?![א-תa-z]))?/i);
   if (!fam) return null;
   return fam + ':' + (m ? m[1] + (m[2] ? (HEB_LETTER[m[2]] || m[2].toLowerCase()) : '') : '');
 }

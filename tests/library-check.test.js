@@ -104,3 +104,11 @@ test('an unreadable source does not stop the run; the topic says what to do', ()
   assert.ok(r.findings.some(f => f.kind === 'file not checked' && f.topic === 'T1'));
   assert.ok(r.topics.some(x => x.topic === '(course)'));
 });
+
+test('links, DOIs, figure/table references, equation labels and years are not slide numbers', () => {
+  assert.deepEqual([...numbersIn('DOI: 10.1039/C5NR03395K https://doi.org/10.3390/catal7100304')], []);
+  assert.deepEqual([...numbersIn('Adapted from Fig. 2.6, Callister; Table 2.2; (b) Fig. 12.33')], []);
+  assert.deepEqual([...numbersIn('ΔTb = –Kb×m   (14.6)')], []);
+  assert.deepEqual([...numbersIn('Avogadro 1811, Ph.D. 1883, 2026')], []);
+  assert.deepEqual([...numbersIn('איור 3.4 and 0.9741 atm')], ['0.9741']);
+});

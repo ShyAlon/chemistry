@@ -1,0 +1,81 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {numbersIn, pageList, sourceParts, toCsv, checkCourse} from '../scripts/library/check.mjs';
+
+test('numbers: notation variants meet, noise is dropped', () => {
+  assert.deepEqual([...numbersIn('Ksp = 1.82 × 10⁻¹⁰')], ['1.82e-10']);
+  assert.deepEqual([...numbersIn('1,8·10^-5')], ['1.8e-5']);
+  assert.deepEqual([...numbersIn('= 1.31  10 − 4 mol/L')], ['1.31e-4']);
+  assert.deepEqual([...numbersIn('x = 4.50 and 12 and 2019 and 298')].sort(), ['298', '4.5']);
+  assert.deepEqual([...numbersIn('ΔH = −3267.4')], ['3267.4']);
+  assert.deepEqual([...numbersIn('\u202b3.50\u202c')], ['3.5']);
+});
+
+test('page lists and source parts', () => {
+  assert.deepEqual(pageList('1-3,7,9-10'), [1, 2, 3, 7, 9, 10]);
+  const deck = {source: {files: [{file: 'a.pdf', sha256: 'x', pages: '2-3', firstPage: 5}]}};
+  assert.deepEqual(sourceParts(deck), [{file: 'a.pdf', sha256: 'x', pages: [2, 3], first: 5}]);
+  assert.deepEqual(sourceParts({source: {sha256: 'y', pageCount: 2}}), [{file: null, sha256: 'y', pages: [1, 2], first: 1}]);
+});
+
+test('csv has a BOM and quotes cells', () => {
+  const c = toCsv(['a', 'b'], [{a: 'x,y', b: 'say "hi"'}]);
+  assert.equal(c.charCodeAt(0), 0xfeff);
+  assert.match(c, /"x,y","say ""hi"""/);
+});
+
+function fakeRepo() {
+  const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'chk-'));
+  const w = (rel, v) => { const p = path.join(repo, rel); fs.mkdirSync(path.dirname(p), {recursive: true}); fs.writeFileSync(p, JSON.stringify(v)); };
+  w('ingest/c/coverage/T1.json', {source: {kind: 'multi-file-deck', files: [{file: 'deck.pdf', sha256: 'h1', pages: '1-3', firstPage: 1}]},
+    pages: [{page: 1, units: [{disposition: 'covered', targets: ['theory:T1-t1']}]}, {page: 2, units: [{disposition: 'admin'}]}, {page: 3, units: [{disposition: 'covered', targets: ['theory:T1-t2']}]}]});
+  w('src/content/c/topics/T1.json', {name: 'Topic one', content: {theory: [{id: 'T1-t1', text: 'Ka = 1.8×10⁻⁵ and 298 K'}]}});
+  w('ingest/c/coverage/T2.json', {source: {kind: 'pdf', sha256: 'derived', pageCount: 5}, pages: []});
+  w('src/content/c/topics/T2.json', {name: 'Topic two', content: {}});
+  w('src/content/c/topics/T3.json', {name: 'No map', content: {}});
+  return repo;
+}
+const pages = ['Ka = 1.8 x 10-5 at 298 K', 'admin page 7777', 'slide 4.56 mol and 1.2 g and ' + 'x'.repeat(5)];
+
+test('topic with a file-listed source: missing numbers, admin pages skipped, derived and unmapped topics named', () => {
+  const repo = fakeRepo();
+  const files = [{rel: 'deck.pdf', ext: '.pdf', sha256: 'h1', scanned: true, kind: 'lecture'}];
+  const r = checkCourse({repoRoot: repo, courseId: 'c', scanFiles: files, treeRoot: '/x', extract: () => pages});
+  const t = Object.fromEntries(r.topics.map(x => [x.topic, x]));
+  assert.equal(t.T1.status, 'WARN');
+  assert.equal(t.T1.numbers_missing, 2);               // 4.56 and 1.2 on page 3; admin page 2 not counted
+  assert.equal(t.T1.pages_checked, 2);
+  assert.equal(t.T2.status, 'N/A');
+  assert.equal(t.T3.status, 'WARN');
+  assert.match(t.T3.reason, /no source map/);
+  assert.ok(r.findings.some(f => f.topic === 'T1' && f.source_text.startsWith('4.56') && f.lesson_blocks === 'theory:T1-t2'));
+  assert.equal(r.inventory.filter(i => i.topic === 'T1').length, 3);
+  const course = t['(course)'];
+  assert.equal(course.status, 'WARN');
+  assert.ok(r.findings.some(f => f.topic === '(course)' && f.kind === 'number not in any lesson' && f.source_text.startsWith('7777')));
+});
+
+test('a missing source file fails the topic and names a same-name file with other content', () => {
+  const repo = fakeRepo();
+  const files = [{rel: 'sub/deck.pdf', ext: '.pdf', sha256: 'other', scanned: true, kind: 'lecture'}];
+  const r = checkCourse({repoRoot: repo, courseId: 'c', scanFiles: files, treeRoot: '/x', extract: () => pages});
+  const t1 = r.topics.find(x => x.topic === 'T1');
+  assert.equal(t1.status, 'FAIL');
+  assert.match(t1.reason, /sub\/deck\.pdf.*differs/);
+});
+
+test('check refuses to write reports inside the repo and needs --out', () => {
+  const run = (...a) => spawnSync('node', ['scripts/library/run-all.mjs', ...a], {encoding: 'utf8'});
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'rt-'));
+  fs.mkdirSync(path.join(root, 'Nano'));
+  fs.writeFileSync(path.join(root, 'Nano', 'a.pdf'), 'x');
+  assert.equal(run('check', root).status, 2);
+  const r = run('check', root, '--out', path.join(process.cwd(), 'reports-x'));
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /inside the repo/);
+  assert.equal(fs.existsSync(path.join(process.cwd(), 'reports-x')), false);
+});

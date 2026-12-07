@@ -1,17 +1,48 @@
 #!/usr/bin/env node
 // Course-materials library. Step 1: `plan` shows how a folder tree is read.
-// Usage: node scripts/library/run-all.mjs plan ROOT [--aliases FILE] [--allow-unassigned]
+// Usage: node scripts/library/run-all.mjs plan  ROOT [--aliases FILE] [--allow-unassigned]
+//        node scripts/library/run-all.mjs check ROOT --out DIR [--course ID] [--topic ID] [--aliases FILE] [--allow-unassigned]
+import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {loadAliases, scan, readManifests, planText} from './scan.mjs';
+import {checkCourse, toCsv, TOPIC_COLS, FINDING_COLS, INVENTORY_COLS} from './check.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, '..', '..');
 const args = process.argv.slice(2);
 const val = n => { const i = args.indexOf('--' + n); return i < 0 ? undefined : args[i + 1]; };
 const [cmd, root] = args;
-if (cmd !== 'plan' || !root) { console.error('usage: run-all.mjs plan ROOT [--aliases FILE] [--allow-unassigned]'); process.exit(2); }
+if (!['plan', 'check'].includes(cmd) || !root) { console.error('usage: run-all.mjs plan|check ROOT [--out DIR] [--course ID] [--topic ID] [--aliases FILE] [--allow-unassigned]'); process.exit(2); }
 const al = loadAliases(val('aliases') || path.join(here, 'aliases.json'));
 const r = scan(path.resolve(root), al, readManifests(repoRoot), {allowUnassigned: args.includes('--allow-unassigned')});
-console.log(planText(r));
-process.exit(r.errors.length ? 1 : 0);
+if (cmd === 'plan' || r.errors.length) {
+  console.log(planText(r));
+  process.exit(r.errors.length ? 1 : 0);
+}
+const out = val('out');
+if (!out) { console.error('check needs --out DIR (a folder outside the repo for the CSV reports)'); process.exit(2); }
+const real = p => { let q = path.resolve(p); while (!fs.existsSync(q)) q = path.dirname(q); return path.join(fs.realpathSync(q), path.relative(q, path.resolve(p))); };
+const rel = path.relative(fs.realpathSync(repoRoot), real(out));
+if (!rel.startsWith('..') && !path.isAbsolute(rel)) { console.error('refusing to write reports inside the repo: ' + out); process.exit(2); }
+let wanted = Object.keys(al.courses);
+if (val('course')) {
+  const id = al.folderMap.get(val('course').toLowerCase().replace(/[\s_\-]+/g, ' ').trim()) || (al.courses[val('course')] ? val('course') : null);
+  if (!id) { console.error('unknown course: ' + val('course')); process.exit(2); }
+  wanted = [id];
+}
+const all = {topics: [], findings: [], inventory: []};
+try {
+  for (const id of wanted) {
+    if (!r.courses[id].found) { console.log(`${r.courses[id].title}: no files found, skipped`); continue; }
+    const c = checkCourse({repoRoot, courseId: id, scanFiles: r.files.filter(f => f.course === id), treeRoot: path.resolve(root), only: val('topic')});
+    for (const k of Object.keys(all)) all[k].push(...c[k]);
+    const n = s => c.topics.filter(t => t.status === s).length;
+    console.log(`${r.courses[id].title}: ${c.topics.length} topics, PASS ${n('PASS')}, WARN ${n('WARN')}, FAIL ${n('FAIL')}`);
+  }
+} catch (e) { console.error('ERROR: ' + e.message); process.exit(1); }
+fs.mkdirSync(out, {recursive: true});
+fs.writeFileSync(path.join(out, 'topics.csv'), toCsv(TOPIC_COLS, all.topics));
+fs.writeFileSync(path.join(out, 'findings.csv'), toCsv(FINDING_COLS, all.findings));
+fs.writeFileSync(path.join(out, 'inventory.csv'), toCsv(INVENTORY_COLS, all.inventory));
+console.log('Reports written to ' + path.resolve(out) + ' (topics.csv, findings.csv, inventory.csv)');

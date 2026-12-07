@@ -28,11 +28,12 @@ export function loadAliases(file) {
 
 const KINDS = [
   ['reference', /formula sheet|formulas|דף נוסחאות|נוסחאות/i],
-  ['exam', /exam|בחינה|בוחן|שאלות דוגמ|שאלות לדוגמ|שאלות נוספות/i],
-  ['recitation', /recitation|תרגול|\brec\b/i],
-  ['homework', /homework|\bhw\b|תרגיל בית|שיעורי בית|פתרון|פתרונות|ex ?\d|תרגיל/i],
-  ['lecture', /lecture|lesson|lec\b|הרצאה|general chemistry \d|מצגת/i],
-  ['paper', /paper|article/i]
+  ['project', /poster|פוסטר/i],
+  ['exam', /exam|בחינה|בוחן|שאלות דוגמ|שאלות לדוגמ|שאלות נוספות|quiz|practice|pactice|prep(?!\w)/i],
+  ['recitation', /recitation|תרגול|\brec\b|\bTA ?_?\d|\bTA\b|\bMMM?_TA|\bMM TA/i],
+  ['homework', /homework|\bhw\b|תרגיל בית|שיעורי בית|פתרון|פתרונות|ex ?\d|תרגיל|assignment/i],
+  ['lecture', /lecture|lesson|lec\b|הרצאה|general chemistry \d|מצגת|slides|chapter|נושא \d|^\d+ ?-/i],
+  ['paper', /paper|article|external|pbse|turkevich|ligands|plasmon/i]
 ];
 export function kindOf(relParts) {
   const base = relParts[relParts.length - 1];
@@ -81,6 +82,7 @@ export function scan(root, al, manifests = {}, opts = {}) {
   const files = [], seen = new Map(), ignored = new Set(), all = [...walk(root)];
   for (const abs of all) {
     const rel = path.relative(root, abs), ext = path.extname(abs).toLowerCase();
+    if (/^(~\$|\.~lock\.|thumbs\.db$|desktop\.ini$)/i.test(path.basename(abs))) continue;   // Office/OS temp files
     if (!SCANNED.has(ext) && !NOT_SCANNED.has(ext)) continue;
     const c = courseOf(rel, al);
     if (c.ignored) { ignored.add(c.ignored); continue; }
@@ -100,6 +102,11 @@ export function scan(root, al, manifests = {}, opts = {}) {
     const k = f.course + ':' + f.sha256;
     if (seen.has(k)) { f.duplicateOf = seen.get(k); } else seen.set(k, f.rel);
   }
+  for (const f of files.filter(x => x.duplicateOf)) {
+    const o = files.find(x => x.rel === f.duplicateOf);
+    if (o && path.parse(o.rel).name.toLowerCase() !== path.parse(f.rel).name.toLowerCase() && o.kind !== f.kind)
+      warnings.push(`${f.rel} has exactly the same content as ${o.rel} (${o.kind}); it may be a mis-saved copy`);
+  }
   const stems = new Map();
   for (const f of files) {
     if (f.ext === '.pdf') stems.set(path.join(path.dirname(f.rel), path.parse(f.rel).name).toLowerCase(), f.rel);
@@ -117,11 +124,13 @@ export function scan(root, al, manifests = {}, opts = {}) {
     const own = files.filter(f => f.course === id);
     const listed = manifests[id] || [];
     const foundHashes = new Set(own.map(f => f.sha256));
-    const missing = listed.filter(s => !foundHashes.has(s.sha256)).map(s => s.file);
+    const miss = listed.filter(s => !foundHashes.has(s.sha256));
+    const missing = miss.map(s => s.file);
+    const changed = miss.map(s => ({name: s.file, now: own.find(f => !f.listed && path.basename(f.rel) === s.file)?.rel || null})).filter(x => x.now);
     courses[id] = {title: c.title, found: own.length, scanned: own.filter(f => f.scanned && !f.duplicateOf && !f.companionOf).length,
-      unlisted: listed.length ? own.filter(f => !f.listed && !f.duplicateOf).length : null,
+      unlisted: listed.length ? own.filter(f => !f.listed && !f.duplicateOf && !f.companionOf).length : null,
       duplicates: own.filter(f => f.duplicateOf).length, notScanned: own.filter(f => !f.scanned && !f.companionOf).length,
-      companions: own.filter(f => f.companionOf).length, missing, hasList: listed.length > 0};
+      companions: own.filter(f => f.companionOf).length, missing, changed, hasList: listed.length > 0};
   }
   return {errors, warnings, files, courses, ignored: [...ignored], root};
 }
@@ -142,11 +151,13 @@ export function planText(r) {
   for (const [id, c] of Object.entries(r.courses)) {
     if (!c.found) { L.push(`${c.title}: no files found` + (c.missing.length ? ` (the repo lists ${c.missing.length} sources for it)` : '')); continue; }
     L.push(`${c.title} (${id}): ${c.found} files, ${c.scanned} to scan, ${c.duplicates} duplicates, ${c.companions} companions, ${c.notScanned} not scanned (needs conversion)` +
-      (c.hasList ? `, ${c.unlisted} not in the repo source list, ${c.missing.length} listed but not found` : ', no source list in the repo yet'));
-    for (const m of c.missing) L.push(`  missing: ${m}`);
+      (c.hasList ? `, ${c.unlisted} not in the repo source list, ${c.missing.length - c.changed.length} listed but not found, ${c.changed.length} changed` : ', no source list in the repo yet'));
+    const ch = new Set(c.changed.map(x => x.name));
+    for (const m of c.missing) if (!ch.has(m)) L.push(`  missing: ${m}`);
+    for (const x of c.changed) L.push(`  changed since the site was built: ${x.name} (the file in your folder has different content: ${x.now})`);
     for (const f of r.files.filter(x => x.course === id)) {
       const note = [f.how, f.kind, f.duplicateOf ? 'duplicate of ' + f.duplicateOf : '', f.companionOf ? 'companion of ' + f.companionOf : '',
-        !f.scanned && !f.companionOf ? 'not scanned' : '', c.hasList && !f.listed && !f.duplicateOf ? 'unlisted' : ''].filter(Boolean).join(', ');
+        !f.scanned && !f.companionOf ? 'not scanned' : '', c.hasList && !f.listed && !f.duplicateOf && !f.companionOf ? 'unlisted' : ''].filter(Boolean).join(', ');
       L.push(`  ${f.rel}  [${note}]`);
     }
   }

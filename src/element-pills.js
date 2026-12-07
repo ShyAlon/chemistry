@@ -270,6 +270,15 @@ export function pillify(children){
    return asNodes(formulaPieces(p));
   });
   if(React.isValidElement(c)&&typeof c.props?.className==='string'&&c.props.className.includes('bidi-run')){
+   // "2, Q" in a Hebrew sentence arrives as one left-to-right run, which a reader scanning right to left meets as "Q, 2".
+   // A run that is only short tokens joined by commas is cut into one isolate per token; the commas stay in the Hebrew flow.
+   if(c.props.dir==='ltr'&&!forced.has(idx)&&!/bidi-eq/.test(c.props.className)&&kids(c).length>0&&kids(c).every(k=>typeof k==='string')){
+    const text=runText(c);
+    if(/^[A-Za-z0-9.+\-\/=]+(?:, [A-Za-z0-9.+\-\/=]+)+$/u.test(text)&&formulaPieces(text).every(x=>typeof x==='string')){
+     const parts=text.split(', ');
+     return parts.flatMap((t,k)=>[...(k?[', ']:[]),React.cloneElement(c,{key:'tok'+idx+'_'+k,className:'bidi-run bidi-short'},t)]);
+    }
+   }
    const inner=forced.has(idx)?asNodes(forced.get(idx)):pillify(c.props.children);
    // An equation block (arrows, =) is one left-to-right unit: its pills stay inside it. Any other run is split around its pills,
    // so a pill sits in the surrounding right-to-left flow and the text next to it cannot be reordered against it.

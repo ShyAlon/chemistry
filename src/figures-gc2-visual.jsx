@@ -157,7 +157,7 @@ function explorerFrame(t,{accent,params}){
     <T x={280} y={252} ltr size={13} fill={C.warn}>Q = {qText}{qNow!==null&&p>0?'  →  '+qNow.toFixed(1):''}</T>
     <T x={280} y={276} size={13} fill={C.ink}>{msg}</T>
     <T x={280} y={298} size={11} fill={C.mut}>עמודה: הריכוז כעת. מסגרת בקו מקווקו: ההתחלה. קו מקווקו: שיווי המשקל</T>
-    <T x={280} y={316} size={11} fill={C.mut}>ריכוזים ב-mol/L. K = 50 ב-448 °C, כמו בדוגמה בקורס</T>
+    <T x={280} y={316} size={11} fill={C.mut}>ריכוזים ב-mol/L. בטמפרטורה 448 °C ערכו של K הוא 50 בקירוב</T>
   </>;
 }
 export const eqExplorerSpec={
@@ -225,7 +225,7 @@ export function EqSo3Flask({accent}){
       <T x={x0+75} y={Z+42} ltr size={13} fill={si===1?C.warn:GREEN}>{si===1?'Q ≈ '+sci(Q)+' > K':'Q ≈ '+sci(Q)+' ≈ K'}</T>
     </g>})}
     <Arrow x1={190} y1={120} x2={218} y2={120} stroke={C.mut}/><Arrow x1={378} y1={120} x2={406} y2={120} stroke={C.mut}/>
-    <T x={280} y={310} size={11} fill={C.mut}>מולים לפי הדוגמה בקורס, בנפח עשרה ליטר, וערכי Q מעוגלים</T>
+    <T x={280} y={310} size={11} fill={C.mut}>מולים, בנפח עשרה ליטר, וערכי Q מעוגלים</T>
   </Fig>;
 }
 

@@ -2548,7 +2548,7 @@
   "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "48472176052948cdd0a42f7cdaba7575ea6a6f6037f916a7d1fbe51f8f42e366",
   "contentSha256": "17531e28028437bfdd24b7d7685387edc0cd8722168a5fe3b90c4856e4afbf00",
-  "unitMapSha256": "aec263bc2b4f250863ae6fe653168f7c235a58bab02ba1f812923ab860d290d2",
+  "unitMapSha256": "febcaa396f4b7002a549c4f7344b162b2a3f380001852d457a1b146c0b257dd0",
   "figuresSha256": "012965fb81436540d45cce932f2b7a1e020cfd1ea35d80c3e5a6179c9d3d7835",
   "adminPagesAttested": [
    1,
@@ -2557,5 +2557,80 @@
    78,
    106
   ]
- }
+ },
+ "supportingSources": [
+  {
+   "file": "תרגול 5א- תאוריה קינטית של גזים .pdf",
+   "sha256": "1258b67e67bb663fd341efb496b055f47311cb7757ade8b6726c235af4a30c19",
+   "items": [
+    {
+     "ref": "Q1",
+     "use": "method-only",
+     "targets": [
+      "worked:3",
+      "quiz:2"
+     ]
+    },
+    {
+     "ref": "Q2",
+     "use": "method-only",
+     "targets": [
+      "worked:7"
+     ]
+    },
+    {
+     "ref": "Q3",
+     "use": "method-only",
+     "targets": [
+      "worked:4",
+      "worked:10"
+     ]
+    },
+    {
+     "ref": "Q4",
+     "use": "data-and-method",
+     "targets": [
+      "worked:21"
+     ]
+    },
+    {
+     "ref": "Q5",
+     "use": "data-and-method",
+     "targets": [
+      "worked:25"
+     ]
+    },
+    {
+     "ref": "Q6",
+     "use": "data-and-method",
+     "targets": [
+      "worked:20"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "תרגול 5ב - גזים ריאליים.pdf",
+   "sha256": "2cd6c20eb2c586df3a5040c9412e86d384bc1dc36169d2c25350cee43bfda9cb",
+   "items": [
+    {
+     "ref": "Q1",
+     "use": "method-only",
+     "targets": [
+      "worked:18",
+      "worked:1"
+     ]
+    },
+    {
+     "ref": "Q2",
+     "use": "method-only",
+     "targets": [
+      "worked:14",
+      "worked:15",
+      "worked:16"
+     ]
+    }
+   ]
+  }
+ ]
 }

@@ -28,7 +28,7 @@ try{
   await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
   // Course home links to the index.
   await navigate('#course/84101');await wait(`!!document.querySelector('a[href="#course/84101/exercises"]')`);
-  await navigate('#course/84101/exercises');await wait(`document.querySelectorAll('.cx-sheet').length===18`);await noOverflow();await shot('index-'+width);
+  await navigate('#course/84101/exercises');await wait(`document.querySelectorAll('.cx-sheet').length===20`);await noOverflow();await shot('index-'+width);
   // Open homework 3: nine questions, each with at least one link.
   await js(`document.querySelector('#cx-hw3').open=true;true`);
   assert.equal(await js(`document.querySelectorAll('#cx-hw3 .cx-row').length`),9);
@@ -45,7 +45,7 @@ try{
   assert.ok(await js(`document.querySelectorAll('.tabs button')[1].getAttribute('aria-current')==='step'||document.querySelector('.tabs .active, .tabs [aria-current]')!==null`));
   await noOverflow();await shot('worked-'+width);
   // A quiz link opens that question.
-  await navigate('#course/84101/exercises');await wait(`document.querySelectorAll('.cx-sheet').length===18`);
+  await navigate('#course/84101/exercises');await wait(`document.querySelectorAll('.cx-sheet').length===20`);
   await js(`document.querySelector('#cx-hw3').open=true;true`);
   const qhref=await js(`[...document.querySelectorAll('#cx-hw3 a[href*="/quiz/"]')].pop().getAttribute('href')`);
   await navigate(qhref);await wait(`document.body.innerText.includes('בוחן עצמי')`);
@@ -67,5 +67,5 @@ try{
   assert.equal(await js(`document.querySelectorAll('.worked')[${Number(n)-1}].id`),'worked-'+n);await noOverflow();await shot('gc2-worked-'+width);
  }
  assert.deepEqual(errors,[],'No runtime exceptions on the exercises journey');
- console.log('EXERCISES PASSED: course-home link, 18 sheets, GC2 five sheets and links, homework 3 rows and links, no uncovered questions in homework 6, worked and quiz deep links, 320/390/1280 without overflow');
+ console.log('EXERCISES PASSED: course-home link, 20 sheets, GC2 five sheets and links, homework 3 rows and links, no uncovered questions in homework 6, worked and quiz deep links, 320/390/1280 without overflow');
 }finally{ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}

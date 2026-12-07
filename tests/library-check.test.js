@@ -174,3 +174,12 @@ test('recitation sheets get their own status from the exercises index', async ()
   assert.ok(r.findings.some(f => f.kind === 'uncovered exercise' && f.locator === 'שאלה 2'));
   assert.ok(r.findings.some(f => f.kind === 'recitation sheet not indexed' && f.source_file === 'תרגול 9.pdf'));
 });
+
+test('a sheet number is not given a letter from the next word', async () => {
+  const {sheetKey} = await import('../scripts/library/check.mjs');
+  assert.equal(sheetKey('כימיה כללית תרגול 2 -בת-אל .pdf'), 'rec:2');
+  assert.equal(sheetKey('תרגול 3 - אטומים,מולקולות בת-אל-b.pdf'), 'rec:3');
+  assert.equal(sheetKey('תרגול 4 - גזים אידיאלים.pdf'), 'rec:4');
+  assert.equal(sheetKey('תרגול 5א- תאוריה קינטית.pdf'), 'rec:5a');
+  assert.equal(sheetKey('תרגיל בית 6 א+ב.pdf'), 'hw:6a');
+});

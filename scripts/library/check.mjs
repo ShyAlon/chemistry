@@ -34,7 +34,8 @@ export function numbersIn(text) {
   const out = new Set();
   const sci = (_, m, sign, e) => { out.add(`${trimNum(m)}e${sign === '-' ? '-' : ''}${parseInt(e, 10)}`); return ' '; };
   // 1.8×10^-5, 1.8 x 10 -5, and the "1.31  10 − 4" a PDF text layer gives when the times sign is lost (decimal mantissa only)
-  t = t.replace(/(\d+(?:[.,]\d+)?)\s*[×x·*]\s*10\s*\^?\s*\(?([-+]?)\s*(\d+)\)?/gi, sci);
+  t = t.replace(/(\d+(?:[.,]\d+)?)\s*[×x·*∙⋅]\s*10\s*\^?\s*\(?([-+]?)\s*(\d+)\)?/gi, sci);
+  t = t.replace(/(\d+[.,]\d+)\s*E\s*([-+]?)\s*(\d+)/g, sci);   // 9.109 E-31
   t = t.replace(/(\d+[.,]\d+)\s+10\s*\^?\s*([-+])\s*(\d+)/g, sci);
   for (const m of t.matchAll(/\d+(?:[.,]\d+)?/g)) {
     const n = trimNum(m[0]);
@@ -43,6 +44,33 @@ export function numbersIn(text) {
     out.add(n);
   }
   return out;
+}
+
+// A slide number counts as present when the lesson has the same value or one within rounding
+// (0.0821 vs 0.082, 2.998 vs 3.00). Values are compared as numbers, relative tolerance 0.3%.
+const val = k => Number(String(k).replace('e', 'e'));
+export function matcher(keys) {
+  const exact = new Set(keys);
+  const vals = [...exact].map(val).filter(Number.isFinite).sort((a, b) => a - b);
+  return n => {
+    if (exact.has(n)) return true;
+    const v = val(n);
+    if (!Number.isFinite(v)) return false;
+    const tol = Math.abs(v) * 0.003;
+    let lo = 0, hi = vals.length;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (vals[mid] < v - tol) lo = mid + 1; else hi = mid; }
+    return lo < vals.length && vals[lo] <= v + tol;
+  };
+}
+// PASS while at most 5% of the slide numbers are missing; WARN above that. Pages without a text layer
+// count against it only when they are more than 10% of the pages checked.
+export const MISS_SHARE = 0.05, NOTEXT_SHARE = 0.10;
+export function judge(row) {
+  const parts = [];
+  if (row.numbers_missing) parts.push(`${row.numbers_missing} of ${row.numbers_checked} slide numbers not found in the lesson (${Math.round(1000 * row.numbers_missing / Math.max(1, row.numbers_checked)) / 10}%)`);
+  if (row.pages_without_text) parts.push(`${row.pages_without_text} of ${row.pages_checked} pages have no text layer, so they are not checked`);
+  const bad = row.numbers_checked && row.numbers_missing / row.numbers_checked > MISS_SHARE || row.pages_checked && row.pages_without_text / row.pages_checked > NOTEXT_SHARE;
+  return {status: bad ? 'WARN' : 'PASS', parts};
 }
 
 export function allStrings(v, acc = []) {
@@ -82,6 +110,7 @@ export function checkCourse({repoRoot, courseId, scanFiles, treeRoot, only, extr
   const topics = [], findings = [], inventory = [];
   const textCache = new Map();
   const pagesOf = f => {
+    if (f.scanned === false) throw new Error(f.notReal || 'not a scannable format');
     if (!textCache.has(f.sha256)) textCache.set(f.sha256, extract(path.join(treeRoot, f.rel), f.ext));
     return textCache.get(f.sha256);
   };
@@ -89,13 +118,13 @@ export function checkCourse({repoRoot, courseId, scanFiles, treeRoot, only, extr
   const mapped = new Set(fs.existsSync(covDir) ? fs.readdirSync(covDir).filter(f => f.endsWith('.json')).map(f => f.replace(/\.json$/, '')) : []);
   for (const id of [...new Set([...ids, ...mapped])].sort((a, b) => a.localeCompare(b, 'en', {numeric: true}))) {
     if (only && id !== only) continue;
-    const row = {course: courseId, topic: id, status: 'PASS', reason: '', pages_checked: 0, numbers_missing: 0, pages_without_text: 0, sources_missing: 0};
+    const row = {course: courseId, topic: id, status: 'PASS', reason: '', pages_checked: 0, numbers_checked: 0, numbers_missing: 0, pages_without_text: 0, sources_missing: 0, sources_unreadable: 0};
     topics.push(row);
-    if (!mapped.has(id)) { row.status = 'WARN'; row.reason = 'no source map in the repo for this topic'; continue; }
+    if (!mapped.has(id)) { row.status = 'N/A'; row.reason = 'no source map in the repo for this topic, so its slides are checked only in the (course) row'; continue; }
     if (!ids.has(id)) { row.status = 'WARN'; row.reason = 'source map has no lesson file'; continue; }
     const map = JSON.parse(fs.readFileSync(path.join(covDir, id + '.json'), 'utf8'));
     const lesson = JSON.parse(fs.readFileSync(path.join(topicDir, id + '.json'), 'utf8'));
-    const have = numbersIn(allStrings(lesson).join('\n'));
+    const have = matcher(numbersIn(allStrings(lesson).join('\n')));
     row.name = lesson.name || lesson.title || '';
     const live = new Map();
     for (const p of map.pages || []) {
@@ -117,7 +146,14 @@ export function checkCourse({repoRoot, courseId, scanFiles, treeRoot, only, extr
         reasons.push(`source not found: ${part.file || part.sha256.slice(0, 12)}` + (same ? ` (a file with this name exists at ${same.rel} but its content differs)` : ''));
         continue;
       }
-      const pages = pagesOf(f);
+      let pages;
+      try { pages = pagesOf(f); } catch (e) {
+        row.sources_unreadable++;
+        const why = !f.scanned ? `${path.basename(f.rel)} is a ${f.ext} file; export it to PDF to check it` : String(e.message).split('\n')[0].slice(0, 120);
+        reasons.push(why);
+        findings.push({course: courseId, topic: id, source_file: path.basename(f.rel), locator: '', kind: 'file not checked', source_text: why, lesson_blocks: ''});
+        continue;
+      }
       part.pages.forEach((srcPage, i) => {
         const deckPage = part.first + i;
         const text = pages[f.ext === '.docx' ? 0 : srcPage - 1];
@@ -127,9 +163,9 @@ export function checkCourse({repoRoot, courseId, scanFiles, treeRoot, only, extr
         const nums = numbersIn(text);
         inv.numbers = nums.size;
         if (live.has(deckPage)) {
-          row.pages_checked++;
+          row.pages_checked++; row.numbers_checked += nums.size;
           if (inv.text_layer === 'no') { row.pages_without_text++; findings.push({course: courseId, topic: id, source_file: inv.source_file, locator: `page ${srcPage}`, kind: 'page has no text layer (needs OCR)', source_text: '', lesson_blocks: [...new Set(live.get(deckPage).flatMap(u => u.targets || []))].join(' ')}); }
-          for (const n of nums) if (!have.has(n)) {
+          for (const n of nums) if (!have(n)) {
             row.numbers_missing++; inv.numbers_missing++;
             const line = text.split('\n').find(l => numbersIn(l).has(n)) || '';
             findings.push({course: courseId, topic: id, source_file: inv.source_file, locator: `page ${srcPage}`, kind: 'number not in lesson', source_text: `${n} :: ${line.trim().slice(0, 160)}`, lesson_blocks: [...new Set(live.get(deckPage).flatMap(u => u.targets || []))].join(' ')});
@@ -139,10 +175,11 @@ export function checkCourse({repoRoot, courseId, scanFiles, treeRoot, only, extr
       });
     }
     if (row.sources_missing) row.status = 'FAIL';
-    else if (row.status !== 'FAIL' && (row.numbers_missing || row.pages_without_text)) row.status = 'WARN';
-    if (row.sources_missing) {} 
-    if (row.numbers_missing) reasons.push(`${row.numbers_missing} number(s) from the slides not found in the lesson`);
-    if (row.pages_without_text) reasons.push(`${row.pages_without_text} page(s) without a text layer`);
+    else if (row.status !== 'FAIL') {
+      const j = judge(row);
+      row.status = row.sources_unreadable ? 'WARN' : j.status;
+      reasons.push(...j.parts);
+    }
     row.reason = reasons.join('; ');
   }
   courseLevel({repoRoot, courseId, scanFiles, treeRoot, pagesOf, topics, findings, inventory, ids, topicDir, only});
@@ -157,8 +194,9 @@ function courseLevel({repoRoot, courseId, scanFiles, pagesOf, topics, findings, 
   for (const id of ids) add(id, allStrings(JSON.parse(fs.readFileSync(path.join(topicDir, id + '.json'), 'utf8'))).join('\n'));
   const ex = path.join(repoRoot, 'src', `course-exercises-${courseId}.json`);
   if (fs.existsSync(ex)) add('exercises', allStrings(JSON.parse(fs.readFileSync(ex, 'utf8'))).join('\n'));
-  const row = {course: courseId, topic: '(course)', name: 'all source files against all lessons', status: 'PASS', reason: '', pages_checked: 0, numbers_missing: 0, pages_without_text: 0, sources_missing: 0};
+  const row = {course: courseId, topic: '(course)', name: 'all source files against all lessons', status: 'PASS', reason: '', pages_checked: 0, numbers_checked: 0, numbers_missing: 0, pages_without_text: 0, sources_missing: 0, sources_unreadable: 0};
   const skip = new Set(['reference']);
+  const present = matcher(where.keys());
   for (const f of scanFiles) {
     if (!f.scanned || f.duplicateOf || f.companionOf || skip.has(f.kind)) continue;
     let pages;
@@ -167,9 +205,9 @@ function courseLevel({repoRoot, courseId, scanFiles, pagesOf, topics, findings, 
       const hasText = text.replace(/\s/g, '').length >= 20;
       const nums = numbersIn(text);
       let miss = 0;
-      row.pages_checked++;
+      row.pages_checked++; row.numbers_checked += nums.size;
       if (!hasText) { row.pages_without_text++; findings.push({course: courseId, topic: '(course)', source_file: path.basename(f.rel), locator: `page ${i + 1}`, kind: 'page has no text layer (needs OCR)', source_text: '', lesson_blocks: ''}); }
-      for (const n of nums) if (!where.has(n)) {
+      for (const n of nums) if (!present(n)) {
         miss++; row.numbers_missing++;
         const line = text.split('\n').find(l => numbersIn(l).has(n)) || '';
         findings.push({course: courseId, topic: '(course)', source_file: path.basename(f.rel), locator: `page ${i + 1}`, kind: 'number not in any lesson', source_text: `${n} :: ${line.trim().slice(0, 160)}`, lesson_blocks: ''});
@@ -177,10 +215,10 @@ function courseLevel({repoRoot, courseId, scanFiles, pagesOf, topics, findings, 
       inventory.push({course: courseId, topic: '(course)', deck_page: '', source_file: path.basename(f.rel), source_page: i + 1, text_layer: hasText ? 'yes' : 'no', numbers: nums.size, numbers_missing: miss, counted: 'yes'});
     });
   }
-  if (row.numbers_missing || row.pages_without_text) { row.status = 'WARN'; row.reason = `${row.numbers_missing} number(s) on source pages not in any lesson; ${row.pages_without_text} page(s) without a text layer`; }
+  { const j = judge(row); row.status = row.status === 'WARN' ? 'WARN' : j.status; row.reason = j.parts.join('; '); }
   topics.push(row);
 }
 
-export const TOPIC_COLS = ['course', 'topic', 'name', 'status', 'reason', 'pages_checked', 'numbers_missing', 'pages_without_text', 'sources_missing'];
+export const TOPIC_COLS = ['course', 'topic', 'name', 'status', 'reason', 'pages_checked', 'numbers_checked', 'numbers_missing', 'pages_without_text', 'sources_missing', 'sources_unreadable'];
 export const FINDING_COLS = ['course', 'topic', 'source_file', 'locator', 'kind', 'source_text', 'lesson_blocks'];
 export const INVENTORY_COLS = ['course', 'topic', 'deck_page', 'source_file', 'source_page', 'text_layer', 'numbers', 'numbers_missing', 'counted'];

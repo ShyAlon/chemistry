@@ -88,6 +88,12 @@ export function scan(root, al, manifests = {}, opts = {}) {
     if (c.ignored) { ignored.add(c.ignored); continue; }
     const f = {rel, ext, kind: kindOf(rel.split(path.sep)), course: c.course || null, how: c.how || null, scanned: SCANNED.has(ext)};
     f.sha256 = sha(abs);
+    // a file whose bytes are not what its extension says (a renamed .pptx, a broken download) is not scanned
+    if (f.scanned) {
+      const head = fs.readFileSync(abs).subarray(0, 5).toString('latin1');
+      if (ext === '.pdf' && !head.startsWith('%PDF-')) { f.scanned = false; f.notReal = 'not a real PDF'; }
+      if (ext === '.docx' && !head.startsWith('PK')) { f.scanned = false; f.notReal = 'not a real .docx'; }
+    }
     const hits = byHash.get(f.sha256) || [];
     if (!f.course && hits.length) { f.course = hits[0].course; f.how = 'hash'; }
     if (f.course && hits.length && !hits.some(h => h.course === f.course)) {
@@ -157,7 +163,7 @@ export function planText(r) {
     for (const x of c.changed) L.push(`  changed since the site was built: ${x.name} (the file in your folder has different content: ${x.now})`);
     for (const f of r.files.filter(x => x.course === id)) {
       const note = [f.how, f.kind, f.duplicateOf ? 'duplicate of ' + f.duplicateOf : '', f.companionOf ? 'companion of ' + f.companionOf : '',
-        !f.scanned && !f.companionOf ? 'not scanned' : '', c.hasList && !f.listed && !f.duplicateOf && !f.companionOf ? 'unlisted' : ''].filter(Boolean).join(', ');
+        !f.scanned && !f.companionOf ? (f.notReal ? 'not scanned: ' + f.notReal : 'not scanned') : '', c.hasList && !f.listed && !f.duplicateOf && !f.companionOf ? 'unlisted' : ''].filter(Boolean).join(', ');
       L.push(`  ${f.rel}  [${note}]`);
     }
   }

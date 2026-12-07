@@ -13,7 +13,7 @@ function tree(files) {
   for (const [rel, body] of Object.entries(files)) {
     const p = path.join(root, rel);
     fs.mkdirSync(path.dirname(p), {recursive: true});
-    fs.writeFileSync(p, body);
+    fs.writeFileSync(p, rel.endsWith('.pdf') ? '%PDF-' + body : rel.endsWith('.docx') ? 'PK' + body : body);
   }
   return root;
 }
@@ -79,7 +79,7 @@ test('short file-name prefix works, full course names do not count as prefixes',
 
 test('hash assigns a loose file; a folder/hash conflict stops with the file named', () => {
   const root = tree({'loose/a.pdf': 'AAA', 'General Chemistry 1/b.pdf': 'BBB'});
-  const man = {'general-chemistry-2': [{file: 'a.pdf', sha256: sha('AAA')}, {file: 'gone.pdf', sha256: sha('ZZZ')}], '84101': [{file: 'b.pdf', sha256: sha('BBB')}]};
+  const man = {'general-chemistry-2': [{file: 'a.pdf', sha256: sha('%PDF-AAA')}, {file: 'gone.pdf', sha256: sha('%PDF-ZZZ')}], '84101': [{file: 'b.pdf', sha256: sha('%PDF-BBB')}]};
   let r = scan(root, al, man);
   assert.equal(r.files.find(x => x.rel === 'loose/a.pdf').how, 'hash');
   assert.deepEqual(r.courses['general-chemistry-2'].missing, ['gone.pdf']);
@@ -123,7 +123,7 @@ test('Office lock files are ignored, kinds fit Nuclear/Nano/Solid State names', 
 });
 
 test('a changed source is reported once; identical content under different names warns', () => {
-  const man = {'general-chemistry-2': [{file: 'Equilibrium.pdf', sha256: sha('OLD')}]};
+  const man = {'general-chemistry-2': [{file: 'Equilibrium.pdf', sha256: sha('%PDF-OLD')}]};
   const root = tree({'General Chemistry 2/Lectures/Equilibrium.pdf': 'NEW',
     'General Chemistry 1/Recitations/תרגול 4 חלק ב.pdf': 'SAME', 'General Chemistry 1/Lessons/lecture 8 Mastai.pdf': 'SAME'});
   const r = scan(root, al, man);
@@ -132,4 +132,15 @@ test('a changed source is reported once; identical content under different names
   assert.match(text, /changed since the site was built: Equilibrium\.pdf/);
   assert.doesNotMatch(text, /missing: Equilibrium/);
   assert.match(text, /warning: .*חלק ב.*lecture 8 Mastai.*mis-saved/s);
+});
+
+test('a file that is not what its extension says is listed as not scanned, never an error', () => {
+  const root = tree({'Solid State/Lectures/real.pdf': 'ok'});
+  fs.writeFileSync(path.join(root, 'Solid State/Lectures/fake.pdf'), 'PK\u0003\u0004 this is really a pptx');
+  const r = scan(root, al, {});
+  assert.deepEqual(r.errors, []);
+  const f = r.files.find(x => x.rel.endsWith('fake.pdf'));
+  assert.equal(f.scanned, false);
+  assert.match(planText(r), /fake\.pdf.*not scanned: not a real PDF/);
+  assert.equal(r.courses['solid-state'].notScanned, 1);
 });

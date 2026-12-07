@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {numbersIn, pageList, sourceParts, toCsv, checkCourse} from '../scripts/library/check.mjs';
+import {numbersIn, pageList, sourceParts, toCsv, checkCourse, matcher, judge} from '../scripts/library/check.mjs';
 
 test('numbers: notation variants meet, noise is dropped', () => {
   assert.deepEqual([...numbersIn('Ksp = 1.82 × 10⁻¹⁰')], ['1.82e-10']);
@@ -50,7 +50,7 @@ test('topic with a file-listed source: missing numbers, admin pages skipped, der
   assert.equal(t.T1.numbers_missing, 2);               // 4.56 and 1.2 on page 3; admin page 2 not counted
   assert.equal(t.T1.pages_checked, 2);
   assert.equal(t.T2.status, 'N/A');
-  assert.equal(t.T3.status, 'WARN');
+  assert.equal(t.T3.status, 'N/A');
   assert.match(t.T3.reason, /no source map/);
   assert.ok(r.findings.some(f => f.topic === 'T1' && f.source_text.startsWith('4.56') && f.lesson_blocks === 'theory:T1-t2'));
   assert.equal(r.inventory.filter(i => i.topic === 'T1').length, 3);
@@ -78,4 +78,29 @@ test('check refuses to write reports inside the repo and needs --out', () => {
   assert.equal(r.status, 2);
   assert.match(r.stderr, /inside the repo/);
   assert.equal(fs.existsSync(path.join(process.cwd(), 'reports-x')), false);
+});
+
+test('rounding and notation: close values count as present; thresholds', () => {
+  const m = matcher(numbersIn('R = 0.082 and c = 3.00×10⁸ and 9.109×10⁻³¹'));
+  assert.equal(m('0.0821'), true);
+  assert.equal(m('2.998e8'), true);
+  assert.equal(m('9.109e-31'), true);
+  assert.equal(m('0.092'), false);
+  assert.deepEqual([...numbersIn('9.109 E−31 and 1.2 ∙ 10−22')].sort(), ['1.2e-22', '9.109e-31']);
+  const row = x => ({pages_checked: 10, numbers_checked: 100, numbers_missing: 0, pages_without_text: 0, ...x});
+  assert.equal(judge(row({numbers_missing: 5})).status, 'PASS');
+  assert.equal(judge(row({numbers_missing: 6})).status, 'WARN');
+  assert.equal(judge(row({pages_without_text: 1})).status, 'PASS');
+  assert.equal(judge(row({pages_without_text: 2})).status, 'WARN');
+});
+
+test('an unreadable source does not stop the run; the topic says what to do', () => {
+  const repo = fakeRepo();
+  const files = [{rel: 'deck.pdf', ext: '.pdf', sha256: 'h1', scanned: false, kind: 'lecture'}];
+  const r = checkCourse({repoRoot: repo, courseId: 'c', scanFiles: files, treeRoot: '/x', extract: () => { throw new Error('boom'); }});
+  const t1 = r.topics.find(x => x.topic === 'T1');
+  assert.equal(t1.status, 'WARN');
+  assert.equal(t1.sources_unreadable, 1);
+  assert.ok(r.findings.some(f => f.kind === 'file not checked' && f.topic === 'T1'));
+  assert.ok(r.topics.some(x => x.topic === '(course)'));
 });

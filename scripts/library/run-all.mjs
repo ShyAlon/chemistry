@@ -10,7 +10,7 @@ import {fileURLToPath} from 'node:url';
 import {loadAliases, scan, readManifests, planText} from './scan.mjs';
 import {manifestsFromScan} from './hashes.mjs';
 import {compareVersions, versionsCsv, versionsText} from './versions.mjs';
-import {checkCourse, makeOcr, ocrAvailable, toCsv, TOPIC_COLS, RECITATION_COLS, FINDING_COLS, INVENTORY_COLS} from './check.mjs';
+import {checkCourse, exerciseTextFile, makeOcr, ocrAvailable, toCsv, TOPIC_COLS, RECITATION_COLS, FINDING_COLS, INVENTORY_COLS} from './check.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, '..', '..');
@@ -66,11 +66,13 @@ if (args.includes('--ocr')) {
   console.log('OCR on: image-only pages are read with Tesseract (first run is slow, results are cached in ~/.cache/chem-library/ocr).');
 }
 const all = {topics: [], findings: [], inventory: [], recitations: []};
+const textFiles = [];
 try {
   for (const id of wanted) {
     if (!r.courses[id].found) { console.log(`${r.courses[id].title}: no files found, skipped`); continue; }
     const c = checkCourse({repoRoot, courseId: id, scanFiles: r.files.filter(f => f.course === id), treeRoot: path.resolve(root), only: val('topic'), ocr});
     for (const k of Object.keys(all)) all[k].push(...c[k]);
+    if (c.texts.length) textFiles.push({id, title: r.courses[id].title, text: exerciseTextFile(r.courses[id].title, c.texts), n: c.texts.length});
     const n = s => c.topics.filter(t => t.status === s).length;
     const rw = c.recitations.filter(x => x.status === 'WARN').length;
     console.log(`${r.courses[id].title}: ${c.recitations.length} exercise sheets (${rw} need work); ${c.topics.length} topics, PASS ${n('PASS')}, WARN ${n('WARN')}, FAIL ${n('FAIL')}`);
@@ -81,7 +83,13 @@ fs.writeFileSync(path.join(out, 'topics.csv'), toCsv(TOPIC_COLS, all.topics));
 fs.writeFileSync(path.join(out, 'findings.csv'), toCsv(FINDING_COLS, all.findings));
 fs.writeFileSync(path.join(out, 'recitations.csv'), toCsv(RECITATION_COLS, all.recitations));
 fs.writeFileSync(path.join(out, 'inventory.csv'), toCsv(INVENTORY_COLS, all.inventory));
+if (textFiles.length) {
+  const td = path.join(out, 'exercise-text');
+  fs.mkdirSync(td, {recursive: true});
+  for (const t of textFiles) fs.writeFileSync(path.join(td, t.id + '.txt'), t.text);
+  console.log(`Exercise text: ${textFiles.map(t => `${t.id}.txt (${t.n} files)`).join(', ')} in ${td}. Send these text files, not the PDFs.`);
+}
 const vrows = compareVersions({files: r.files.filter(f => wanted.includes(f.course)), root: path.resolve(root)});
 fs.writeFileSync(path.join(out, 'versions.csv'), versionsCsv(vrows));
 if (vrows.length) console.log(`${vrows.length} pair(s) of file versions compared (versions.csv). Versions changing is normal; the newer file is the one to check.`);
-console.log('Reports written to ' + path.resolve(out) + ' (topics.csv, recitations.csv, findings.csv, inventory.csv, versions.csv)');
+console.log('Reports written to ' + path.resolve(out) + ' (topics.csv, recitations.csv, findings.csv, inventory.csv, versions.csv, exercise-text/)');

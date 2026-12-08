@@ -3711,7 +3711,7 @@
    "allowedSymbols": [],
    "note": "Nuclear E7 source-coverage repair: legacy capture-reaction display split into two lines (reviewer finding t04); same two reactions, no quantities."
   },
-  "general-chemistry-2/E1/theory/21": {
+  "general-chemistry-2/E1/theory/22": {
    "expression": "H₂O(l) ⇌ H₂O(g)   Kp = P(H₂O)",
    "contextDigest": "e8f927569ae3909fa8eb654ca2ee75426e4a2ecd3a558451343bdf848cd80124",
    "bindings": {
@@ -3738,7 +3738,7 @@
    ],
    "note": "GC2 E1 mobile legibility restructure; explicit bindings, not global letter inference."
   },
-  "general-chemistry-2/E1/theory/23": {
+  "general-chemistry-2/E1/theory/24": {
    "expression": "CuSO₄·5H₂O(s) ⇌   CuSO₄·3H₂O(s)   + 2H₂O(g)   Kp = P(H₂O)²",
    "contextDigest": "e8f927569ae3909fa8eb654ca2ee75426e4a2ecd3a558451343bdf848cd80124",
    "bindings": {
@@ -3769,7 +3769,7 @@
    ],
    "note": "GC2 E1 mobile legibility restructure; explicit bindings, not global letter inference."
   },
-  "general-chemistry-2/E1/theory/24": {
+  "general-chemistry-2/E1/theory/25": {
    "expression": "C(s) + H₂O(g) ⇌   CO(g) + H₂(g)   Kc = frac{[CO][H₂]}{[H₂O]}",
    "contextDigest": "e8f927569ae3909fa8eb654ca2ee75426e4a2ecd3a558451343bdf848cd80124",
    "bindings": {
@@ -3812,7 +3812,7 @@
    ],
    "note": "GC2 E1 mobile legibility restructure; explicit bindings, not global letter inference."
   },
-  "general-chemistry-2/E1/theory/25": {
+  "general-chemistry-2/E1/theory/26": {
    "expression": "2H₂O(l) ⇌ H₃O⁺ + OH⁻   Kw = [H₃O⁺][OH⁻]",
    "contextDigest": "e8f927569ae3909fa8eb654ca2ee75426e4a2ecd3a558451343bdf848cd80124",
    "bindings": {
@@ -3837,7 +3837,7 @@
    ],
    "note": "GC2 E1 mobile legibility restructure; explicit bindings, not global letter inference."
   },
-  "general-chemistry-2/E1/theory/26": {
+  "general-chemistry-2/E1/theory/27": {
    "expression": "La³⁺ + 3IO₃⁻ ⇌   La(IO₃)₃(s)   Kc = frac{1}{[La³⁺][IO₃⁻]³}",
    "contextDigest": "e8f927569ae3909fa8eb654ca2ee75426e4a2ecd3a558451343bdf848cd80124",
    "bindings": {
@@ -3866,7 +3866,7 @@
    ],
    "note": "GC2 E1 mobile legibility restructure; explicit bindings, not global letter inference."
   },
-  "general-chemistry-2/E1/theory/28": {
+  "general-chemistry-2/E1/theory/29": {
    "expression": "3HNO₂(aq) ⇌   2NO(g) + H⁺ + NO₃⁻   + H₂O(l)   K = frac{[H⁺][NO₃⁻]P(NO)²}{[HNO₂]³}",
    "contextDigest": "e8f927569ae3909fa8eb654ca2ee75426e4a2ecd3a558451343bdf848cd80124",
    "bindings": {

@@ -15,8 +15,8 @@
   "status": "done",
   "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "094bc31e7c6e351c0710b135dfc8a4b14e76d004e4391dd5603c00ec9029467a",
-  "contentSha256": "d94583c4b6de3aeee5fcc76e8533e1f48a21399007c7535345dc837ca18e1414",
-  "unitMapSha256": "19c1ee9506f18091ea85cdcb40a3f5c421364ab644d0ae2f1d62ccef1bd15282",
+  "contentSha256": "e4ea55956e5b50d1fb2429066fbaa9909b9435941fc30941faa73e306f965c71",
+  "unitMapSha256": "0e1ca5e01a69c183c56357a39533290a4f4e9ceb5e5b46e898def2ab2ec5d2ff",
   "figuresSha256": "d39a7678e317ab582b4c10e309200e220c8db8a8d5a7c180fd2c6710f49ea39c",
   "adminPagesAttested": [
    1,
@@ -1091,6 +1091,27 @@
     "theory:E10-t26"
    ],
    "rationale": "Section headings; not slide content."
+  },
+  {
+   "id": "a04",
+   "targets": [
+    "theory:E10-t29"
+   ],
+   "rationale": "Own interactive straight-line comparison from the lesson integrated laws; not from the slides."
+  },
+  {
+   "id": "a05",
+   "targets": [
+    "theory:E10-t30"
+   ],
+   "rationale": "Own interactive half-life comparison from the lesson integrated laws; not from the slides."
+  },
+  {
+   "id": "a06",
+   "targets": [
+    "theory:E10-t31"
+   ],
+   "rationale": "Own computed chart of the effect of doubling a concentration from the lesson rule; not from the slides."
   }
  ]
 }

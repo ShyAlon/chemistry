@@ -3,6 +3,14 @@
 import React from 'react';
 import {createRoot} from 'react-dom/client';
 import {figures} from '../../src/figures.jsx';
-window.__figureIds=Object.keys(figures);
+import {gc2E9Figures} from '../../src/figures-gc2-visual-e9.jsx';
+import {gc2E10Figures} from '../../src/figures-gc2-visual-e10.jsx';
+import {gc2E11Figures} from '../../src/figures-gc2-visual-e11.jsx';
+import {gc2E12Figures} from '../../src/figures-gc2-visual-e12.jsx';
+import {gc2E13Figures} from '../../src/figures-gc2-visual-e13.jsx';
+// GC2 visual figures are probed under a gc2v: prefix; they are checked for text outside the viewBox only.
+const visual=Object.fromEntries(Object.entries({...gc2E9Figures,...gc2E10Figures,...gc2E11Figures,...gc2E12Figures,...gc2E13Figures}).map(([k,v])=>['gc2v:'+k,v]));
+const all={...figures,...visual};
+window.__figureIds=Object.keys(all);
 const root=createRoot(document.getElementById('root'));
-root.render(<div>{Object.entries(figures).map(([id,F])=><section key={id} data-fig={id}><F accent="#71e4f4"/></section>)}</div>);
+root.render(<div>{Object.entries(all).map(([id,F])=><section key={id} data-fig={id}><F accent="#71e4f4"/></section>)}</div>);

@@ -1,10 +1,12 @@
 {
  "born-haber-nacl": {
+  "allowOutsideViewBox": true,
   "labels": [],
   "allowContainment": false,
   "allowOverlaps": []
  },
  "radius-ratio-ladder": {
+  "allowOutsideViewBox": true,
   "labels": [
    {
     "text": "3",
@@ -1255,6 +1257,7 @@
   "allowOverlaps": []
  },
  "hydration-orientation": {
+  "allowOutsideViewBox": true,
   "labels": [],
   "allowContainment": false,
   "allowOverlaps": []

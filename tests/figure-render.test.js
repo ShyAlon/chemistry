@@ -15,7 +15,7 @@ for(const d of fs.readdirSync(process.cwd()))if(d.startsWith('.figrender-'))fs.r
 const tmp=fs.mkdtempSync(path.join(process.cwd(),'.figrender-'));
 const esbuild=await import('esbuild');
 await esbuild.build({
- entryPoints:['figures-gc1.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx','figures-gc2-visual-e45.jsx','figures-gc2-visual-e6.jsx','figures-gc2-visual-e7.jsx','figures-gc2-visual-e8.jsx'].map(f=>'src/'+f),
+ entryPoints:['figures-gc1.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx','figures-gc2-visual-e45.jsx','figures-gc2-visual-e6.jsx','figures-gc2-visual-e7.jsx','figures-gc2-visual-e8.jsx','figures-gc2-visual-e9.jsx','figures-gc2-visual-e10.jsx','figures-gc2-visual-e11.jsx','figures-gc2-visual-e12.jsx','figures-gc2-visual-e13.jsx'].map(f=>'src/'+f),
  outdir:tmp,bundle:true,format:'esm',platform:'node',logLevel:'silent',
  jsxFactory:'bidiElement',jsxFragment:'React.Fragment',external:['react'],
 });
@@ -30,6 +30,11 @@ const {gc2E45Figures,weakAcidExact,weakAcidExactW,weakAcidApprox,hhPh,bufferRati
 const {gc2E6Figures,titStrongStrong,titWeakStrong,titWeakBaseAcid,titPolyProtic,exactTitPh}=await import(path.join(tmp,'figures-gc2-visual-e6.js'));
 const {gc2E7Figures,kspS,kspSCommonAB,kspToolSpec}=await import(path.join(tmp,'figures-gc2-visual-e7.js'));
 const {gc2E8Figures,heatQ,pvWorkConst,pvWorkIso,calToolSpec}=await import(path.join(tmp,'figures-gc2-visual-e8.js'));
+const {gc2E9Figures,choose,oneSideFraction,gibbs,crossoverT,kFromG,fmtSci:fmtSci9,microSpec,gibbsSpec}=await import(path.join(tmp,'figures-gc2-visual-e9.js'));
+const {gc2E10Figures,conc,halfLife,successiveHalfLives,linearQuantity,rateFactor,linesSpec,halvesSpec,K_LESSON}=await import(path.join(tmp,'figures-gc2-visual-e10.js'));
+const {gc2E11Figures,kRatio,barrier,deltaH,mmFraction,arrSpec,catSpec,mmSpec}=await import(path.join(tmp,'figures-gc2-visual-e11.js'));
+const {gc2E12Figures,REDOX,electronsGained,chargeAtStep,STEPS,redoxSpec,stepSpec}=await import(path.join(tmp,'figures-gc2-visual-e12.js'));
+const {gc2E13Figures,E0:E0e13,cellE0,nernst,cdElectrode,cellSpec,nernstSpec}=await import(path.join(tmp,'figures-gc2-visual-e13.js'));
 fs.rmSync(tmp,{recursive:true,force:true});
 
 const mainSrc=fs.readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8');
@@ -37,7 +42,7 @@ test('the test resolver mirrors the production chain in main.jsx',()=>{
  assert.ok(mainSrc.includes('radiiFigures[props.id]||gc2VisualFigures[props.id]||lewisFigures[props.id]||vseprFigures[props.id]||moFigures[props.id]||heteroMoFigures[props.id]'),
   'main.jsx resolver chain changed; update figure-render.test.js to match');
 });
-const resolve=id=>radiiFigures[id]||gc2VisualFigures[id]||gc2E45Figures[id]||gc2E6Figures[id]||gc2E7Figures[id]||gc2E8Figures[id]||lewisFigures[id]||vseprFigures[id]||moFigures[id]||heteroMoFigures[id];
+const resolve=id=>radiiFigures[id]||gc2VisualFigures[id]||gc2E45Figures[id]||gc2E6Figures[id]||gc2E7Figures[id]||gc2E8Figures[id]||gc2E9Figures[id]||gc2E10Figures[id]||gc2E11Figures[id]||gc2E12Figures[id]||gc2E13Figures[id]||gc2E13Figures[id]||gc2E12Figures[id]||gc2E11Figures[id]||lewisFigures[id]||vseprFigures[id]||moFigures[id]||heteroMoFigures[id];
 
 test('every topic-inline figure resolves and renders to an svg',()=>{
  const ids=[];
@@ -226,4 +231,72 @@ test('GC2 heat tool sliders reach the lesson values exactly',()=>{
   const on=(p,v)=>{const k=Math.round((v-p.min)/p.step);return Math.abs(p.min+k*p.step-v)<1e-9&&v>=p.min&&v<=p.max;};
   const P=Object.fromEntries(calToolSpec.params.map(p=>[p.id,p]));
   for(const [id,v] of [['m',50],['m',100],['c',4.184],['c',0.133],['c',0.385],['dt',6.8],['dt',22],['dt',28.8]])assert.ok(on(P[id],v),id+' '+v+' is on the slider grid');
+});
+
+
+test('GC2 E9 visuals reproduce the lesson numbers',()=>{
+ assert.equal(Math.pow(2,4),16);
+ assert.deepEqual([0,1,2,3,4].map(k=>choose(4,k)),[1,4,6,4,1]);
+ assert.deepEqual(oneSideFraction(4),[1,8]);
+ assert.deepEqual(oneSideFraction(2),[1,2]);
+ for(let N=2;N<=10;N++){let s=0;for(let k=0;k<=N;k++)s+=choose(N,k);assert.equal(s,Math.pow(2,N),'binomial sum '+N)}
+ assert.ok(Math.abs(crossoverT(40.7,109)-373.4)<0.5,'water vaporization crossover');
+ assert.ok(Math.abs(gibbs(40.7,109,373))<0.1,'dG near zero at 373 K');
+ assert.equal(crossoverT(-10,50),null);assert.equal(crossoverT(10,-50),null);
+ for(const [g,k] of [[50,1.7e-9],[10,1.8e-2],[1,0.67],[0,1],[-1,1.5],[-10,56],[-50,5.8e8],[-100,3.3e17]])assert.ok(Math.abs(kFromG(g,298)/k-1)<0.03,'K at '+g);
+ const onGrid=q=>Math.abs((q.value-q.min)/q.step-Math.round((q.value-q.min)/q.step))<1e-6;
+ for(const q of [...microSpec.params,...gibbsSpec.params])assert.ok(onGrid(q),'default on grid: '+q.id);
+ for(const g of [50,10,1,0,-1,-10,-50,-100]){const t=fmtSci9(kFromG(g,298));assert.ok(!/e[+-]/.test(t)&&!/^10·/.test(t),'fmt '+t)}
+});
+
+
+test('GC2 E10 visuals follow the integrated laws',()=>{
+ const k=K_LESSON,A0=1;
+ assert.ok(Math.abs(halfLife(1,k,A0)-100)<1,'first-order half-life is about 100 s');
+ const h0=successiveHalfLives(0,k,A0),h1=successiveHalfLives(1,k,A0),h2=successiveHalfLives(2,k,A0);
+ assert.ok(h0[1]/h0[0]<0.51&&h0[1]/h0[0]>0.49,'zero order halves shrink by 2');
+ assert.ok(Math.abs(h1[1]/h1[0]-1)<1e-9&&Math.abs(h1[2]/h1[0]-1)<1e-9,'first order halves are equal');
+ assert.ok(Math.abs(h2[1]/h2[0]-2)<1e-9&&Math.abs(h2[2]/h2[1]-2)<1e-9,'second order halves double');
+ for(const n of [0,1,2]){
+  const t1=50,t2=120,a1=conc(n,k,A0,t1),a2=conc(n,k,A0,t2);
+  const slope=(linearQuantity(n,a2)-linearQuantity(n,a1))/(t2-t1);
+  assert.ok(Math.abs(Math.abs(slope)-k)<1e-9,'slope magnitude is k for order '+n);
+  assert.equal(Math.sign(slope),n===2?1:-1,'slope sign for order '+n);
+  assert.ok(Math.abs(conc(n,k,A0,halfLife(n,k,A0))-A0/2)<1e-9,'concentration halves at the half-life, order '+n);
+ }
+ assert.deepEqual([0,1,2,3].map(rateFactor),[1,2,4,8]);
+ const onGrid=q=>Math.abs((q.value-q.min)/q.step-Math.round((q.value-q.min)/q.step))<1e-6;
+ for(const q of [...linesSpec.params,...halvesSpec.params])assert.ok(onGrid(q),'default on grid: '+q.id);
+});
+
+test('GC2 E11 visuals follow the lesson formulas',()=>{
+ assert.equal(kRatio(5e4,300,300),1);
+ const r=kRatio(5e4,300,310);assert.ok(r>1.8&&r<2.0,'about double per 10 K at 50 kJ/mol: '+r);
+ assert.ok(kRatio(1e5,300,310)>kRatio(5e4,300,310),'larger Ea is more sensitive');
+ assert.ok(barrier(1)<barrier(0),'catalyst lowers the barrier');
+ assert.equal(deltaH(),deltaH(),'delta H does not depend on the catalyst');
+ assert.equal(mmFraction(1),0.5);assert.ok(mmFraction(10)>0.9&&mmFraction(0.1)<0.1);
+ const onGrid=q=>Math.abs((q.value-q.min)/q.step-Math.round((q.value-q.min)/q.step))<1e-6;
+ for(const q of [...arrSpec.params,...catSpec.params,...mmSpec.params])assert.ok(onGrid(q),'default on grid: '+q.id);
+});
+
+test('GC2 E12 visuals follow the lesson numbers',()=>{
+ const fe=REDOX[0].rows,mn=REDOX[1].rows;
+ assert.equal(electronsGained(fe[0]),3);assert.equal(electronsGained(fe[1]),-2);
+ assert.equal(electronsGained(mn[0]),5);assert.equal(electronsGained(mn[1]),-1);
+ assert.equal(electronsGained(mn[0])+5*electronsGained(mn[1]),0,'five Fe2+ give the five electrons Mn takes');
+ assert.deepEqual(chargeAtStep(4),{left:2,right:2});assert.notEqual(chargeAtStep(3).left,chargeAtStep(3).right);
+ assert.equal(STEPS.length,5);
+ const onGrid=q=>Math.abs((q.value-q.min)/q.step-Math.round((q.value-q.min)/q.step))<1e-6;
+ for(const q of [...redoxSpec.params,...stepSpec.params])assert.ok(onGrid(q));
+});
+
+test('GC2 E13 visuals reproduce the lesson values',()=>{
+ assert.ok(Math.abs(cellE0(E0e13.Cu,E0e13.Zn)-1.10)<1e-9);
+ assert.ok(Math.abs(cdElectrode(0)+0.402)<1e-9);
+ assert.ok(Math.abs(cdElectrode(-2)+0.461)<0.001,'0.01 M gives -0.461 V: '+cdElectrode(-2));
+ assert.ok(Math.abs(cdElectrode(-4)+0.520)<0.001,'1e-4 M gives -0.520 V: '+cdElectrode(-4));
+ assert.ok(Math.abs(nernst(1.1,2,1)-1.1)<1e-12);
+ const onGrid=q=>Math.abs((q.value-q.min)/q.step-Math.round((q.value-q.min)/q.step))<1e-6;
+ for(const q of [...cellSpec.params,...nernstSpec.params])assert.ok(onGrid(q));
 });

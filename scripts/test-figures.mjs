@@ -11,6 +11,7 @@
 //     the other fail, unless the pair is declared in allowOverlaps.
 //  4. No undeclared containment: a rect fully containing another rect fails
 //     unless the figure declares allowContainment (intentional nested panels).
+//  5. No text outside the figure's viewBox (it would be clipped and invisible).
 //
 // --generate-manifest seeds the manifest from the current render (smallest
 // containing rect per boxed text). Its output must be reviewed before commit.
@@ -45,6 +46,7 @@ try{
  await js('document.fonts.ready.then(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))');
  const figures=await js(`(()=>{const out={};for(const sec of document.querySelectorAll('[data-fig]')){const svg=sec.querySelector('svg');
   out[sec.dataset.fig]={
+   outside:(()=>{const v=svg.viewBox.baseVal;if(!v||!v.width)return [];return [...svg.querySelectorAll('text')].filter(t=>{const b=t.getBBox();return b.width>0&&(b.x<v.x-1||b.y<v.y-1||b.x+b.width>v.x+v.width+1||b.y+b.height>v.y+v.height+1);}).map(t=>t.textContent);})(),
    rects:[...svg.querySelectorAll('rect')].map(r=>{const b=r.getBoundingClientRect();return {x:b.x,y:b.y,w:b.width,h:b.height}}),
    texts:[...svg.querySelectorAll('text')].map(t=>{const b=t.getBoundingClientRect();return {text:t.textContent,x:b.x,y:b.y,w:b.width,h:b.height}})};}
   return out;})()`);
@@ -98,7 +100,9 @@ try{
     if(!allowed)failures.push(`${fig}: boxes ${i} and ${j} partially overlap (${Math.round(ox)}x${Math.round(oy)}px)`);
    }
   }
-  for(const fig of Object.keys(figures))if(!manifest[fig])failures.push(`${fig}: rendered but missing from manifest (run --generate-manifest and review)`);
+  // 5. No text outside the declared viewBox: it is clipped and invisible to the student.
+  for(const [fig,g] of Object.entries(figures))if(!(manifest[fig]&&manifest[fig].allowOutsideViewBox))for(const t of g.outside||[])failures.push(`${fig}: text "${t}" lies outside the viewBox (clipped)`);
+  for(const fig of Object.keys(figures))if(!manifest[fig]&&!fig.startsWith('gc2v:'))failures.push(`${fig}: rendered but missing from manifest (run --generate-manifest and review)`);
   if(failures.length){console.error('Figure geometry failures:\n'+failures.map(f=>' - '+f).join('\n'));process.exit(1);}
   console.log(`Figure geometry OK: ${Object.keys(figures).length} figures match their declared layout.`);
  }

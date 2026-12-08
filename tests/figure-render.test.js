@@ -34,7 +34,7 @@ const {gc2E9Figures,choose,oneSideFraction,gibbs,crossoverT,kFromG,fmtSci:fmtSci
 const {gc2E10Figures,conc,halfLife,successiveHalfLives,linearQuantity,rateFactor,linesSpec,halvesSpec,K_LESSON}=await import(path.join(tmp,'figures-gc2-visual-e10.js'));
 const {gc2E11Figures,kRatio,barrier,deltaH,mmFraction,arrSpec,catSpec,mmSpec}=await import(path.join(tmp,'figures-gc2-visual-e11.js'));
 const {gc2E12Figures,REDOX,electronsGained,chargeAtStep,STEPS,redoxSpec,stepSpec}=await import(path.join(tmp,'figures-gc2-visual-e12.js'));
-const {inorgVisualFigures,slaterZeff,jumpGroup,xpsPeaks,zeffSpec,jumpSpec,xpsSpec,photoelectric,bohrE,bohrJump,deBroglie,qnPick,nodes,fillConfig,fillText,fillBoxes,HC_EV_NM,peSpec,bohrSpec,dbSpec,qnSpec,nodeSpec,fillSpec}=await import(path.join(tmp,'figures-84102-visual.js'));
+const {inorgVisualFigures,eaSign,ionPick,IONIC_RADII,eaSpec,ionSpec,slaterZeff,jumpGroup,xpsPeaks,zeffSpec,jumpSpec,xpsSpec,photoelectric,bohrE,bohrJump,deBroglie,qnPick,nodes,fillConfig,fillText,fillBoxes,HC_EV_NM,peSpec,bohrSpec,dbSpec,qnSpec,nodeSpec,fillSpec}=await import(path.join(tmp,'figures-84102-visual.js'));
 const {gc2E13Figures,E0:E0e13,cellE0,nernst,cdElectrode,cellSpec,nernstSpec}=await import(path.join(tmp,'figures-gc2-visual-e13.js'));
 fs.rmSync(tmp,{recursive:true,force:true});
 
@@ -331,7 +331,15 @@ test('Inorganic visuals reproduce the lesson numbers',()=>{
  // photoelectron peaks: Mg has four (1s 2s 2p 3s), Na four, Al five (3p), Ne three
  assert.deepEqual(xpsPeaks(12).map(d=>d.sub),['1s','2s','2p','3s']);assert.equal(xpsPeaks(11).length,4);assert.equal(xpsPeaks(13).length,5);assert.equal(xpsPeaks(10).length,3);
  assert.equal(xpsPeaks(12).find(d=>d.sub==='2p').count,6);
- for(const sp of [peSpec,bohrSpec,dbSpec,qnSpec,nodeSpec,fillSpec,zeffSpec,jumpSpec,xpsSpec]){
+ // EA sign: the lesson's chlorine example, dE about -349 kJ/mol, gives EA +349 by the course definition
+ assert.equal(eaSign(-349).course,349);assert.equal(eaSign(-349).other,-349);assert.ok(eaSign(-349).releases);assert.equal(eaSign(50).releases,false);
+ // ionic radii: every pair equals the lesson's table lines (group lists in the P13 theory)
+ {const th=JSON.parse(fs.readFileSync(new URL('../src/content/84102/topics/P13.json',import.meta.url),'utf8')).content.theory;
+  for(const g of IONIC_RADII){const line=th.find(b=>(b.text||'').startsWith('קבוצה '+g.group+': '));assert.ok(line,'group '+g.group);
+   const nums=[...line.text.matchAll(/(\d+)/g)].map(m=>+m[1]).filter(n=>n>30);
+   assert.deepEqual(g.members.flatMap(m=>[m[1],m[2]]),nums,'group '+g.group)}}
+ assert.ok(Math.abs(ionPick(5,2).ratio-167/99)<1e-12);assert.ok(ionPick(1,2).ratio<1&&ionPick(4,2).ratio>1);assert.equal(ionPick(5,2).ionName,'Cl⁻');assert.equal(ionPick(4,1).ionName,'O²⁻');assert.equal(ionPick(3,2).ionName,'Al³⁺');
+ for(const sp of [peSpec,bohrSpec,dbSpec,qnSpec,nodeSpec,fillSpec,zeffSpec,jumpSpec,xpsSpec,eaSpec,ionSpec]){
   const o=Object.fromEntries(sp.params.map(p=>[p.id,p.value]));
   assert.ok(sp.label(o).length>20);
   for(const t of [0,0.5,1])assert.doesNotThrow(()=>render(sp.frame(t,{accent:'#71e4f4',params:o})),sp.id);

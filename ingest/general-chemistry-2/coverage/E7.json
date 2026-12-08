@@ -1336,6 +1336,16 @@
     "theory:E7-t53"
    ],
    "rationale": "Own interactive Ksp calculator built on the site animation framework; not from the slides."
+  },
+  {
+   "id": "a10",
+   "targets": [
+    "worked:17",
+    "worked:18",
+    "worked:19",
+    "worked:20"
+   ],
+   "rationale": "Own worked examples that add method practice; not slide exercises."
   }
  ]
 }

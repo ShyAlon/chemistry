@@ -55,7 +55,7 @@ try{
  for(const width of [320,390,1280]){
   await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
   await navigate('#course/general-chemistry-2');await wait(`!!document.querySelector('a[href="#course/general-chemistry-2/exercises"]')`);
-  await navigate('#course/general-chemistry-2/exercises');await wait(`document.querySelectorAll('.cx-sheet').length===5`);await noOverflow();await shot('gc2-index-'+width);
+  await navigate('#course/general-chemistry-2/exercises');await wait(`document.querySelectorAll('.cx-sheet').length===7`);await noOverflow();await shot('gc2-index-'+width);
   await js(`document.querySelector('#cx-ex3').open=true;true`);
   assert.equal(await js(`document.querySelectorAll('#cx-ex3 .cx-row').length`),6);
   assert.ok(await js(`[...document.querySelectorAll('#cx-ex3 .cx-row')].every(r=>r.querySelector('a'))`));

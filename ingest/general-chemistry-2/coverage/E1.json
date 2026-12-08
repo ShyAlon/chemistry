@@ -1275,6 +1275,16 @@
     "theory:E1-t71"
    ],
    "rationale": "סימולטור אינטראקטיבי של המחבר ל-Q מול K בתגובת H₂ ו-I₂. אינו שקופית."
+  },
+  {
+   "id": "a5",
+   "targets": [
+    "worked:10",
+    "worked:11",
+    "worked:12",
+    "worked:13"
+   ],
+   "rationale": "Own worked examples that add method practice; not slide exercises."
   }
  ]
 }

@@ -634,6 +634,11 @@
       {
        "topic": "E1",
        "kind": "worked",
+       "id": "13"
+      },
+      {
+       "topic": "E1",
+       "kind": "worked",
        "id": "3"
       },
       {
@@ -717,6 +722,11 @@
       {
        "topic": "E1",
        "kind": "worked",
+       "id": "10"
+      },
+      {
+       "topic": "E1",
+       "kind": "worked",
        "id": "8"
       },
       {
@@ -744,6 +754,11 @@
       {
        "topic": "E1",
        "kind": "worked",
+       "id": "11"
+      },
+      {
+       "topic": "E1",
+       "kind": "worked",
        "id": "8"
       },
       {
@@ -763,6 +778,11 @@
      "label": "תרגיל 8",
      "use": "method-only",
      "links": [
+      {
+       "topic": "E1",
+       "kind": "worked",
+       "id": "12"
+      },
       {
        "topic": "E1",
        "kind": "worked",
@@ -791,6 +811,11 @@
      "label": "תרגיל 1",
      "use": "method-only",
      "links": [
+      {
+       "topic": "E7",
+       "kind": "worked",
+       "id": "17"
+      },
       {
        "topic": "E7",
        "kind": "worked",
@@ -860,6 +885,11 @@
       {
        "topic": "E7",
        "kind": "worked",
+       "id": "18"
+      },
+      {
+       "topic": "E7",
+       "kind": "worked",
        "id": "9"
       },
       {
@@ -904,6 +934,11 @@
       {
        "topic": "E7",
        "kind": "worked",
+       "id": "19"
+      },
+      {
+       "topic": "E7",
+       "kind": "worked",
        "id": "10"
       },
       {
@@ -918,6 +953,11 @@
      "label": "תרגיל 7",
      "use": "method-only",
      "links": [
+      {
+       "topic": "E7",
+       "kind": "worked",
+       "id": "20"
+      },
       {
        "topic": "E7",
        "kind": "worked",

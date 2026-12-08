@@ -29,11 +29,6 @@
       {
        "topic": "P1",
        "kind": "quiz",
-       "id": "4"
-      },
-      {
-       "topic": "P1",
-       "kind": "quiz",
        "id": "6"
       }
      ]
@@ -471,11 +466,6 @@
        "topic": "P14",
        "kind": "theory",
        "id": "P14-t12"
-      },
-      {
-       "topic": "P14",
-       "kind": "theory",
-       "id": "P14-t79"
       }
      ]
     },

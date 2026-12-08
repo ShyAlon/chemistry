@@ -1,0 +1,236 @@
+import {bidiElement} from './bidi-react.js';
+import React from 'react';
+import {C,T,L,Dot,Fig,Curve} from './figures-core.jsx';
+import {AnimatedFigure,seg,lerp} from './anim-core.jsx';
+// Inorganic chemistry visuals for the first topics: photoelectric effect, Bohr jumps, de Broglie wavelength,
+// quantum-number choices, node counting and electron filling. Every number is computed from the lesson's own
+// relations (E = hc/λ with hc = 1239.84 eV·nm, Eₙ = −13.6/n² eV, λ = h/mv, n−l−1 nodes, Aufbau order).
+
+const GREEN='#4ed97a',BLUE='#8fb5ff',AMBER='#f2c14e';
+const sup=n=>String(n).replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+const sci=(v,d=1)=>{if(v===0)return '0';const e=Math.floor(Math.log10(Math.abs(v))),m=v/Math.pow(10,e),r=Number(m.toFixed(d)),mm=r>=10?r/10:r,ee=r>=10?e+1:e;return mm.toFixed(d)+'·10'+String(ee).replace('-','⁻').replace(/\d/g,x=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[x])};
+export const HC_EV_NM=1239.84;
+export const H_PLANCK=6.626e-34;
+export const RH_EV=13.6;
+
+// P2: photoelectric effect.
+export const photoelectric=(lambdaNm,phi)=>{const E=HC_EV_NM/lambdaNm;return {E,emits:E>=phi,Ek:Math.max(0,E-phi)}};
+function peFrame(t,{accent,params}){
+  const lam=params.lam,phi=params.phi,N=Math.round(params.I);
+  const {E,emits,Ek}=photoelectric(lam,phi);
+  const p=seg(t,0.1,0.55),q=seg(t,0.55,0.95);
+  const Y=e=>250-e*17,hE=lerp(0,E,p);
+  const ph=Y(Math.min(phi,hE));
+  return <>
+    <T x={280} y={10} size={13} fill={C.ink}>פוטון אחד פוגע במתכת: האם יוצא אלקטרון?</T>
+    <L x1={60} y1={250} x2={250} y2={250} stroke={C.line}/>
+    <rect x={90} y={Y(hE)} width={64} height={Math.max(250-Y(hE),0.5)} fill={BLUE} opacity={0.85} rx={3}/>
+    <rect x={90} y={ph} width={64} height={Math.max(250-ph,0.5)} fill={C.dim} opacity={0.9} rx={3}/>
+    <L x1={70} y1={Y(phi)} x2={230} y2={Y(phi)} stroke={C.warn} w={1.6} dash="5 4"/>
+    <T x={238} y={Y(phi)+4} anchor="start" ltr size={11} fill={C.warn}>φ = {phi.toFixed(1)} eV</T>
+    <T x={122} y={266} ltr size={11} fill={C.mut}>hν = {E.toFixed(2)} eV</T>
+    {Ek>0.05&&hE>phi&&q>0.2&&<T x={122} y={Y((hE+phi)/2)+4} ltr size={11} fill={C.ink}>Eₖ</T>}
+    <rect x={330} y={170} width={200} height={14} fill={C.soft} rx={3}/>
+    <T x={430} y={206} size={11} fill={C.mut}>משטח המתכת</T>
+    {emits?Array.from({length:Math.min(N,10)},(_,i)=>{const x=345+i*19,len=lerp(10,70,Math.min(Ek/6,1))*q;return <g key={i}>
+      <Dot cx={x} cy={166-len} r={4} fill={GREEN}/>
+      <L x1={x} y1={166} x2={x} y2={166-len} stroke={GREEN} w={1.4} opacity={0.6}/></g>}):
+    <T x={430} y={120} size={13} fill={C.warn}>לא יוצא אף אלקטרון</T>}
+    <T x={280} y={290} ltr size={13} fill={emits?GREEN:C.warn}>λ = {Math.round(lam)} nm   Eₖ = {Ek.toFixed(2)} eV</T>
+    <T x={280} y={312} size={11} fill={C.mut}>{emits?'עוצמה גבוהה יותר מוסיפה אלקטרונים, לא אנרגיה קינטית גדולה יותר':'מתחת לסף, הגברת העוצמה לא עוזרת: כל פוטון בודד חלש מדי'}</T>
+  </>;
+}
+export const peSpec={
+  id:'pe-explorer',duration:6,viewBox:'0 -26 560 340',
+  label:o=>`אפקט פוטואלקטרי. פוטון באורך גל ${Math.round(o.lam)} ננומטר ופונקציית עבודה ${o.phi.toFixed(1)} אלקטרון-וולט. ${photoelectric(o.lam,o.phi).emits?'יוצא אלקטרון עם אנרגיה קינטית '+photoelectric(o.lam,o.phi).Ek.toFixed(2)+' אלקטרון-וולט':'לא יוצא אלקטרון'}`,
+  stages:[{at:0,label:'1. פוטון ופונקציית עבודה'},{at:0.1,label:'2. אנרגיית הפוטון'},{at:0.55,label:'3. מה נשאר לאלקטרון'}],
+  params:[
+    {id:'lam',label:'אורך גל בננומטר',min:100,max:600,step:1,value:243},
+    {id:'phi',label:'פונקציית עבודה ב-eV',min:1,max:6,step:0.1,value:5.1},
+    {id:'I',label:'עוצמה (מספר פוטונים)',min:1,max:10,step:1,value:3}
+  ],
+  frame:(t,o)=>peFrame(t,o)
+};
+export const PeExplorer=({accent})=><AnimatedFigure spec={peSpec} accent={accent}/>;
+
+// P3: a Bohr transition.
+export const bohrE=n=>-RH_EV/(n*n);
+export const bohrJump=(ni,nf)=>{const dE=bohrE(nf)-bohrE(ni),Ep=Math.abs(dE),lam=Ep>0?HC_EV_NM/Ep:null;
+  const kind=ni===nf?'none':dE<0?'emit':'absorb';
+  const region=lam===null?'':lam<10?'רנטגן':lam<400?'אולטרה-סגול':lam<=700?'נראה':'אינפרא-אדום';
+  const series=Math.min(ni,nf);return {dE,Ep,lam,kind,region,series}};
+const SERIES={1:'ליימן',2:'בלמר',3:'פאשן',4:'ברקט'};
+function bohrFrame(t,{accent,params}){
+  const ni=Math.round(params.ni),nf=Math.round(params.nf);
+  const j=bohrJump(ni,nf),Y=n=>250-(bohrE(n)+RH_EV)/RH_EV*190;
+  const p=seg(t,0.15,0.7),q=seg(t,0.7,0.98);
+  const xa=240,ya=Y(ni),yb=lerp(Y(ni),Y(nf),p);
+  const col=j.kind==='emit'?GREEN:j.kind==='absorb'?AMBER:C.mut;
+  return <>
+    <T x={280} y={10} size={13} fill={C.ink}>קפיצה בין רמות באטום מימן</T>
+    {[1,2,3,4,5,6,7].map(n=>{const sel=n===ni||n===nf,lab=n<=3||sel;return <g key={n}>
+      <L x1={80} y1={Y(n)} x2={400} y2={Y(n)} stroke={sel?C.ink:C.line} w={sel?2:1}/>
+      {lab&&<T x={70} y={Y(n)+4} anchor="end" ltr size={10} fill={sel?C.ink:C.mut}>n={n}</T>}
+      {lab&&<T x={410} y={Y(n)+4} anchor="start" ltr size={10} fill={C.dim}>{bohrE(n).toFixed(2)} eV</T>}</g>})}
+    {j.kind!=='none'&&<g>
+      <L x1={xa} y1={ya} x2={xa} y2={yb} stroke={col} w={2.6}/>
+      <Dot cx={xa} cy={yb} r={5} fill={col}/>
+      {q>0.1&&<Curve d={`M${xa+14},${yb}q10,-8 20,0t20,0t20,0t20,0`} stroke={col} w={2.2} opacity={q}/>}
+    </g>}
+    <T x={280} y={282} size={13} fill={col}>{j.kind==='none'?'אין מעבר: אותה רמה':(j.kind==='emit'?'פליטה':'בליעה')+' של פוטון'}</T>
+    {j.kind!=='none'&&<T x={280} y={302} ltr size={12} fill={C.ink}>ΔE = {j.dE.toFixed(2)} eV   λ = {Math.round(j.lam)} nm</T>}
+    {j.kind!=='none'&&<T x={280} y={322} size={11} fill={C.mut}>תחום: {j.region}. סדרת {SERIES[j.series]||'נוספת'} (הרמה התחתונה n = {j.series})</T>}
+  </>;
+}
+export const bohrSpec={
+  id:'bohr-jump',duration:6,viewBox:'0 -26 560 356',
+  label:o=>{const j=bohrJump(Math.round(o.ni),Math.round(o.nf));return `קפיצה באטום מימן מרמה ${Math.round(o.ni)} לרמה ${Math.round(o.nf)}. ${j.kind==='none'?'אין מעבר':(j.kind==='emit'?'פליטה':'בליעה')+' של פוטון באורך גל '+Math.round(j.lam||0)+' ננומטר בתחום '+j.region}`},
+  stages:[{at:0,label:'1. הרמות'},{at:0.15,label:'2. הקפיצה'},{at:0.7,label:'3. הפוטון'}],
+  params:[
+    {id:'ni',label:'רמה התחלתית n',min:1,max:7,step:1,value:3},
+    {id:'nf',label:'רמה סופית n',min:1,max:7,step:1,value:2}
+  ],
+  frame:(t,o)=>bohrFrame(t,o)
+};
+export const BohrJump=({accent})=><AnimatedFigure spec={bohrSpec} accent={accent}/>;
+
+// P4: de Broglie wavelength against size.
+export const deBroglie=(m,v)=>H_PLANCK/(m*v);
+function dbFrame(t,{accent,params}){
+  const me=params.me,ve=params.ve,m=Math.pow(10,me),v=Math.pow(10,ve),lam=deBroglie(m,v);
+  const X=e=>70+(e+36)/30*400,lg=Math.log10(lam),p=seg(t,0.1,0.8);
+  const atom=Math.log10(5.29e-11),wave=lg>=-11;
+  return <>
+    <T x={280} y={10} size={13} fill={C.ink}>אורך הגל של חלקיק: λ = h / (m·v)</T>
+    <L x1={70} y1={150} x2={470} y2={150} stroke={C.line}/>
+    {[-36,-30,-24,-18,-12,-6].map(e=><g key={e}><L x1={X(e)} y1={146} x2={X(e)} y2={154} stroke={C.line}/><T x={X(e)} y={170} ltr size={10} fill={C.mut}>10{e<0?'⁻':''}{sup(Math.abs(e))}</T></g>)}
+    <T x={X(-36)+4} y={192} anchor="start" size={11} fill={C.dim}>מטר</T>
+    <L x1={X(atom)} y1={92} x2={X(atom)} y2={150} stroke={AMBER} w={1.6} dash="4 3"/>
+    <T x={X(atom)} y={84} size={11} fill={AMBER}>גודל אטום</T>
+    <Dot cx={lerp(X(-36),X(Math.max(-36,Math.min(-6,lg))),p)} cy={150} r={7} fill={wave?GREEN:C.warn}/>
+    <T x={280} y={236} ltr size={12} fill={C.ink}>m = {sci(m)} kg   v = {sci(v)} m/s</T>
+    <T x={280} y={258} ltr size={14} fill={wave?GREEN:C.warn}>λ = {sci(lam)} m</T>
+    <T x={280} y={284} size={12} fill={C.ink}>{wave?'בקנה מידה של אטום: התכונות הגליות חשובות':'קטן בהרבה מאטום: אי אפשר לראות תכונות גליות'}</T>
+  </>;
+}
+export const dbSpec={
+  id:'debroglie-scale',duration:5,viewBox:'0 -26 560 320',
+  label:o=>`אורך גל דה-ברויי. מסה 10 בחזקת ${o.me.toFixed(1)} קילוגרם ומהירות 10 בחזקת ${o.ve.toFixed(1)} מטר לשנייה נותנים אורך גל ${sci(deBroglie(Math.pow(10,o.me),Math.pow(10,o.ve)))} מטר`,
+  stages:[{at:0,label:'1. מסה ומהירות'},{at:0.1,label:'2. אורך הגל'},{at:0.8,label:'3. השוואה לאטום'}],
+  params:[
+    {id:'me',label:'מסה: החזקה של 10 בק״ג',min:-31,max:0,step:0.1,value:-30.04},
+    {id:'ve',label:'מהירות: החזקה של 10 במ׳/ש׳',min:0,max:8,step:0.1,value:6}
+  ],
+  frame:(t,o)=>dbFrame(t,o)
+};
+export const DebroglieScale=({accent})=><AnimatedFigure spec={dbSpec} accent={accent}/>;
+
+// P5: which quantum numbers are allowed, and how many orbitals and electrons follow.
+const SUB='spdfg';
+export const qnPick=(n,l,ml)=>{const L2=Math.min(l,n-1),M=Math.max(-L2,Math.min(L2,ml));
+  return {n,l:L2,ml:M,lClamped:L2!==l,mClamped:M!==ml,name:n+SUB[L2],orbitals:2*L2+1,electrons:2*(2*L2+1),shellOrbitals:n*n}};
+function qnFrame(t,{accent,params}){
+  const r=qnPick(Math.round(params.n),Math.round(params.l),Math.round(params.ml));
+  const p=seg(t,0.1,0.7),q=seg(t,0.7,0.98);
+  const W=36,x0=280-r.orbitals*W/2;
+  return <>
+    <T x={280} y={10} size={13} fill={C.ink}>מספרים קוונטיים ← אורביטל</T>
+    <T x={280} y={50} ltr size={14} fill={C.ink}>n = {r.n}   l = {r.l}   mₗ = {r.ml}</T>
+    {(r.lClamped||r.mClamped)&&<T x={280} y={72} size={11} fill={C.warn}>{r.lClamped?'l מוגבל לערכים 0 עד n−1. ':''}{r.mClamped?'mₗ מוגבל לערכים −l עד +l.':''}</T>}
+    <T x={280} y={110} ltr size={20} fill={GREEN}>{r.name}</T>
+    {Array.from({length:r.orbitals},(_,i)=>{const m=i-r.l,sel=m===r.ml;return <g key={i}>
+      <rect x={x0+i*W+3} y={134} width={W-6} height={lerp(0,34,p)} fill={sel?GREEN:C.soft} opacity={sel?0.9:1} rx={4}/>
+      <T x={x0+i*W+W/2} y={186} ltr size={10} fill={sel?GREEN:C.mut}>{m>0?'+'+m:m}</T></g>})}
+    <T x={280} y={210} size={11} fill={C.mut}>כל ריבוע הוא אורביטל, והמסומן הוא מה שבחרתם</T>
+    {q>0.2&&<>
+      <T x={280} y={240} size={12} fill={C.ink}>בתת-הקליפה {r.orbitals} אורביטלים, כלומר עד {r.electrons} אלקטרונים</T>
+      <T x={280} y={262} size={12} fill={C.ink}>ברמה n = {r.n} יש {r.shellOrbitals} אורביטלים</T></>}
+  </>;
+}
+export const qnSpec={
+  id:'qn-picker',duration:5,viewBox:'0 -26 560 290',
+  label:o=>{const r=qnPick(Math.round(o.n),Math.round(o.l),Math.round(o.ml));return `בחירת מספרים קוונטיים. n ${r.n}, l ${r.l}, m ${r.ml}. האורביטל ${r.name}, ${r.orbitals} אורביטלים בתת-הקליפה ו-${r.shellOrbitals} ברמה`},
+  stages:[{at:0,label:'1. בוחרים n, l ו-mₗ'},{at:0.1,label:'2. תת-הקליפה'},{at:0.7,label:'3. הספירה'}],
+  params:[
+    {id:'n',label:'n',min:1,max:5,step:1,value:3},
+    {id:'l',label:'l',min:0,max:4,step:1,value:1},
+    {id:'ml',label:'mₗ',min:-4,max:4,step:1,value:0}
+  ],
+  frame:(t,o)=>qnFrame(t,o)
+};
+export const QnPicker=({accent})=><AnimatedFigure spec={qnSpec} accent={accent}/>;
+
+// P6: counting nodes.
+export const nodes=(n,l)=>{const L2=Math.min(l,n-1);return {l:L2,radial:n-L2-1,angular:L2,total:n-1,name:n+SUB[L2]}};
+function nodeFrame(t,{accent,params}){
+  const d=nodes(Math.round(params.n),Math.round(params.l));
+  const p=seg(t,0.1,0.75),q=seg(t,0.75,0.98);
+  const cx=280,cy=140,R=90;
+  return <>
+    <T x={280} y={10} size={13} fill={C.ink}>נודות של האורביטל {d.name}</T>
+    <circle cx={cx} cy={cy} r={R} fill="none" stroke={C.soft} strokeWidth={1.5}/>
+    {Array.from({length:d.radial},(_,i)=><circle key={i} cx={cx} cy={cy} r={(i+1)/(d.radial+1)*R*p} fill="none" stroke={GREEN} strokeWidth={2.2}/>)}
+    {Array.from({length:d.angular},(_,i)=>{const a=Math.PI*i/d.angular+0.3;return <L key={i} x1={cx-Math.cos(a)*R*p} y1={cy-Math.sin(a)*R*p} x2={cx+Math.cos(a)*R*p} y2={cy+Math.sin(a)*R*p} stroke={AMBER} w={2.2} dash="6 4"/>})}
+    <Dot cx={cx} cy={cy} r={3} fill={C.ink}/>
+    <T x={150} y={250} size={12} fill={GREEN}>עיגולים ירוקים: נודות רדיאליות</T>
+    <T x={410} y={250} size={12} fill={AMBER}>קווים כתומים: נודות זוויתיות</T>
+    {q>0.2&&<T x={280} y={278} ltr size={13} fill={C.ink}>radial = n − l − 1 = {d.radial}   angular = l = {d.angular}   total = n − 1 = {d.total}</T>}
+  </>;
+}
+export const nodeSpec={
+  id:'node-counter',duration:5,viewBox:'0 -26 560 310',
+  label:o=>{const d=nodes(Math.round(o.n),Math.round(o.l));return `נודות של האורביטל ${d.name}: ${d.radial} רדיאליות, ${d.angular} זוויתיות, ${d.total} בסך הכול`},
+  stages:[{at:0,label:'1. האורביטל'},{at:0.1,label:'2. הנודות מופיעות'},{at:0.75,label:'3. הספירה'}],
+  params:[
+    {id:'n',label:'n',min:1,max:5,step:1,value:3},
+    {id:'l',label:'l',min:0,max:4,step:1,value:1}
+  ],
+  frame:(t,o)=>nodeFrame(t,o)
+};
+export const NodeCounter=({accent})=><AnimatedFigure spec={nodeSpec} accent={accent}/>;
+
+// P7: filling the orbitals in Aufbau order, with Cr and Cu as exceptions.
+const ORDER=[['1s',1],['2s',1],['2p',3],['3s',1],['3p',3],['4s',1],['3d',5],['4p',3]];
+const CAP=Object.fromEntries(ORDER.map(([k,n])=>[k,n*2]));
+export const fillConfig=Z=>{const e=Object.fromEntries(ORDER.map(([k])=>[k,0]));let r=Z;
+  for(const [k] of ORDER){const t=Math.min(r,CAP[k]);e[k]=t;r-=t;if(r<=0)break}
+  if(Z===24){e['4s']=1;e['3d']=5}
+  if(Z===29){e['4s']=1;e['3d']=10}
+  return e};
+export const fillBoxes=(sub,count)=>{const n=CAP[sub]/2,b=Array.from({length:n},()=>0);let c=count;
+  for(let i=0;i<n&&c>0;i++){b[i]=1;c--}for(let i=0;i<n&&c>0;i++){b[i]=2;c--}return b};
+export const fillText=Z=>{const e=fillConfig(Z);const core=Z>=36?'[Kr]':Z>=18?'[Ar]':Z>=10?'[Ne]':Z>=2?'[He]':'';
+  const done=core==='[Kr]'?['1s','2s','2p','3s','3p','4s','3d','4p']:core==='[Ar]'?['1s','2s','2p','3s','3p']:core==='[Ne]'?['1s','2s','2p']:core==='[He]'?['1s']:[];
+  const rest=ORDER.map(([k])=>k).filter(k=>!done.includes(k)&&e[k]>0);
+  return (core?core:'')+rest.map(k=>k+sup(e[k])).join('')};
+function fillFrame(t,{accent,params}){
+  const Z=Math.round(params.Z),e=fillConfig(Z),p=seg(t,0.1,0.85);
+  const W=30;let x=10;const boxes=[];
+  ORDER.forEach(([k,n],gi)=>{const b=fillBoxes(k,e[k]);
+    for(let i=0;i<n;i++){boxes.push({k,i,x,c:b[i]});x+=W}
+    boxes.push({gap:true,x});x+=6});
+  const shown=Math.round(Z*p);
+  const eShown=fillConfig(Math.max(1,shown));
+  return <>
+    <T x={280} y={10} size={13} fill={C.ink}>אכלוס אורביטלים לפי סדר האנרגיה, יסוד מספר {Z}</T>
+    {(()=>{let acc=0;const els=[];ORDER.forEach(([k,n])=>{const bs=fillBoxes(k,(p<0.999?eShown:e)[k]);
+      bs.forEach((c,i)=>{const bx=boxes.filter(b=>b.k===k)[i];els.push(<g key={k+i}>
+        <rect x={bx.x+2} y={90} width={W-5} height={40} fill={c?C.soft:C.faint} stroke={c?accent||BLUE:C.line} rx={4}/>
+        {c>=1&&<T x={bx.x+W/2-4} y={116} ltr size={15} fill={GREEN}>↑</T>}
+        {c===2&&<T x={bx.x+W/2+5} y={116} ltr size={15} fill={AMBER}>↓</T>}</g>)});
+      const first=boxes.find(b=>b.k===k);els.push(<T key={'l'+k} x={first.x+n*W/2-2} y={150} ltr size={11} fill={C.mut}>{k}</T>)});return els})()}
+    <T x={280} y={200} ltr size={15} fill={C.ink}>{fillText(Z)}</T>
+    <T x={280} y={232} size={12} fill={(Z===24||Z===29)?AMBER:C.mut}>{Z===24?'חריג: אלקטרון עובר מ-4s ל-3d כדי ש-3d תהיה חצי מלאה':Z===29?'חריג: אלקטרון עובר מ-4s ל-3d כדי ש-3d תהיה מלאה':'ממלאים לפי הסדר, ובתת-קליפה קודם אלקטרון בודד בכל אורביטל (הונד)'}</T>
+  </>;
+}
+export const fillSpec={
+  id:'fill-walk',duration:7,viewBox:'0 -26 560 262',
+  label:o=>`אכלוס אורביטלים ליסוד מספר ${Math.round(o.Z)}: ${fillText(Math.round(o.Z))}`,
+  stages:[{at:0,label:'1. בוחרים יסוד'},{at:0.1,label:'2. האלקטרונים נכנסים'},{at:0.85,label:'3. הקונפיגורציה'}],
+  params:[{id:'Z',label:'מספר אטומי Z',min:1,max:36,step:1,value:24}],
+  frame:(t,o)=>fillFrame(t,o)
+};
+export const FillWalk=({accent})=><AnimatedFigure spec={fillSpec} accent={accent}/>;
+
+export const inorgVisualFigures={'pe-explorer':PeExplorer,'bohr-jump':BohrJump,'debroglie-scale':DebroglieScale,'qn-picker':QnPicker,'node-counter':NodeCounter,'fill-walk':FillWalk};
+export const inorgVisualSchematic=new Set([]);

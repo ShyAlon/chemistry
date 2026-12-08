@@ -7,7 +7,7 @@ const apply=(root,list)=>{for(const [path,old] of list){let o=root;for(const k o
 export function revertContentText(topic,courseId){
  const t=structuredClone(topic);
  // Later additive figure blocks (inorganic visuals) sit mid-array; the fixture paths address the array without them.
- if(t.content?.theory)t.content.theory=t.content.theory.filter(b=>!(b.style==='Figure'&&['pe-explorer','bohr-jump','debroglie-scale','qn-picker','node-counter','fill-walk'].includes(b.figure)));
+ if(t.content?.theory)t.content.theory=t.content.theory.filter(b=>!(b.style==='Figure'&&['pe-explorer','bohr-jump','debroglie-scale','qn-picker','node-counter','fill-walk','zeff-slater','ie-jump-group','xps-builder'].includes(b.figure)));
  const keys=Object.keys(before.topics).filter(k=>k.split('|')[0].endsWith('/'+t.id)&&k.split('|')[1]===t.title&&(!courseId||k.startsWith(courseId+'/')));
  for(const k of keys)apply(t,before.topics[k]);
  return t;

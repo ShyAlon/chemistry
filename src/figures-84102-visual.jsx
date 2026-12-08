@@ -232,5 +232,90 @@ export const fillSpec={
 };
 export const FillWalk=({accent})=><AnimatedFigure spec={fillSpec} accent={accent}/>;
 
-export const inorgVisualFigures={'pe-explorer':PeExplorer,'bohr-jump':BohrJump,'debroglie-scale':DebroglieScale,'qn-picker':QnPicker,'node-counter':NodeCounter,'fill-walk':FillWalk};
+
+// P8: Z_eff of a valence electron from the lesson's shielding rule of thumb (0.35 per electron in the same shell,
+// 0.85 per electron one shell in, 1.00 per electron deeper). Valid here for Z = 3 to 18.
+const SHELL_N={'1s':1,'2s':2,'2p':2,'3s':3,'3p':3};
+export const slaterZeff=Z=>{const e=fillConfig(Z);let nv=1;for(const k of Object.keys(SHELL_N))if(e[k]>0)nv=Math.max(nv,SHELL_N[k]);
+  let same=0,inner=0,deep=0;for(const k of Object.keys(SHELL_N)){const c=e[k]||0,n=SHELL_N[k];if(n===nv)same+=c;else if(n===nv-1)inner+=c;else deep+=c}
+  same-=1;const S=0.35*same+0.85*inner+1.0*deep;return {Z,n:nv,same,inner,deep,S,Zeff:Z-S}};
+function zeffFrame(t,{accent,params}){
+  const Z=Math.round(params.Z),d=slaterZeff(Z),p=seg(t,0.1,0.55),q=seg(t,0.55,0.95);
+  const X=v=>90+v/20*380,bar=(y,v,col,lab,anim)=><g>
+    <rect x={90} y={y} width={Math.max(X(v)-90,0.5)*anim} height={26} fill={col} rx={4} opacity={0.9}/>
+    <T x={80} y={y+18} anchor="end" ltr size={12} fill={C.mut}>{lab}</T>
+    <T x={X(v)*anim+(1-anim)*90+8} y={y+18} anchor="start" ltr size={12} fill={C.ink}>{v.toFixed(2)}</T></g>;
+  return <>
+    <T x={280} y={10} size={13} fill={C.ink}>המטען שאלקטרון הערכיות מרגיש: Z_eff = Z − S</T>
+    <T x={280} y={34} ltr size={12} fill={C.mut}>Z = {Z}   n = {d.n}</T>
+    {bar(60,Z,C.dim,'Z',1)}
+    {bar(100,d.S,AMBER,'S',p)}
+    {bar(140,d.Zeff,GREEN,'Z_eff',q)}
+    {q>0.2&&<T x={280} y={206} ltr size={12} fill={C.ink}>S = 0.35·{d.same} + 0.85·{d.inner} + 1.00·{d.deep} = {d.S.toFixed(2)}</T>}
+    <T x={280} y={232} size={11} fill={C.mut}>0.35 לכל אלקטרון באותה קליפה, 0.85 לקליפה אחת פנימה, 1.00 לעמוקות יותר: כלל אצבע, לא ערך מדויק</T>
+  </>;
+}
+export const zeffSpec={
+  id:'zeff-slater',duration:5,viewBox:'0 -26 560 260',
+  label:o=>{const d=slaterZeff(Math.round(o.Z));return `מיסוך ביסוד מספר ${d.Z}: מיסוך S בערך ${d.S.toFixed(2)} ומטען אפקטיבי Z_eff בערך ${d.Zeff.toFixed(2)}`},
+  stages:[{at:0,label:'1. מטען הגרעין Z'},{at:0.1,label:'2. המיסוך S'},{at:0.55,label:'3. מה נשאר: Z_eff'}],
+  params:[{id:'Z',label:'מספר אטומי Z',min:3,max:18,step:1,value:11}],
+  frame:(t,o)=>zeffFrame(t,o)
+};
+export const ZeffSlater=({accent})=><AnimatedFigure spec={zeffSpec} accent={accent}/>;
+
+// P9: where the jump in successive ionisation energies falls tells the number of valence electrons.
+// The bars are a schematic of the pattern (a gentle rise, then a jump), not measured values.
+export const jumpGroup=k=>({k,group:k<=2?k:10+k});
+function jumpFrame(t,{accent,params}){
+  const k=Math.round(params.k),g=jumpGroup(k),p=seg(t,0.1,0.7),q=seg(t,0.7,0.98),m=Math.min(k+2,8);
+  const h=i=>i<=k?30+i*12:30+k*12+110+(i-k-1)*30;
+  return <>
+    <T x={280} y={10} size={13} fill={C.ink}>אנרגיות יינון עוקבות: הקפיצה מראה את מספר אלקטרוני הערכיות</T>
+    <L x1={50} y1={250} x2={510} y2={250} stroke={C.line}/>
+    {Array.from({length:m},(_,i)=>{const n=i+1,x=280-m*26+i*52+9,v=h(n)*p,jump=n===k+1;return <g key={n}>
+      <rect x={x} y={250-v} width={34} height={v} fill={jump?C.warn:accent||BLUE} opacity={jump?0.6:0.8} rx={3}/>
+      <T x={x+17} y={268} ltr size={11} fill={C.mut}>IE{n}</T></g>})}
+    <T x={280} y={296} size={13} fill={GREEN}>הקפיצה באה אחרי ההוצאה ה-{k}, ולכן יש {k} אלקטרוני ערכיות</T>
+    {q>0.2&&<T x={280} y={320} size={12} fill={C.ink}>טור {g.group}</T>}
+    <T x={280} y={344} size={11} fill={C.mut}>סכמה של הדפוס בלבד: גובה העמודות אינו ערכים נמדדים</T>
+  </>;
+}
+export const jumpSpec={
+  id:'ie-jump-group',duration:5,viewBox:'0 -26 560 380',
+  label:o=>{const g=jumpGroup(Math.round(o.k));return `קפיצה באנרגיות היינון העוקבות אחרי ההוצאה ה-${g.k} מראה ${g.k} אלקטרוני ערכיות, טור ${g.group}`},
+  stages:[{at:0,label:'1. אנרגיות יינון עוקבות'},{at:0.1,label:'2. הקפיצה'},{at:0.7,label:'3. הטור'}],
+  params:[{id:'k',label:'איפה הקפיצה: אחרי איזו הוצאה',min:1,max:8,step:1,value:3}],
+  frame:(t,o)=>jumpFrame(t,o)
+};
+export const IeJumpGroup=({accent})=><AnimatedFigure spec={jumpSpec} accent={accent}/>;
+
+// P10: a photoelectron spectrum has one peak per occupied subshell, its height following the electron count.
+// Peak order follows the filling order; spacing is schematic, not measured binding energies.
+const XPS_ORDER=['1s','2s','2p','3s','3p'];
+export const xpsPeaks=Z=>{const e=fillConfig(Z);return XPS_ORDER.filter(k=>e[k]>0).map(k=>({sub:k,count:e[k]}))};
+function xpsFrame(t,{accent,params}){
+  const Z=Math.round(params.Z),pk=xpsPeaks(Z),p=seg(t,0.1,0.8),q=seg(t,0.8,0.98);
+  const X=i=>120+i*75;
+  return <>
+    <T x={280} y={10} size={13} fill={C.ink}>ספקטרום XPS: פסגה לכל תת-קליפה מאוכלסת</T>
+    <L x1={50} y1={250} x2={520} y2={250} stroke={C.line}/>
+    {pk.map((d,i)=>{const hh=d.count*20*p;return <g key={d.sub}>
+      <Curve d={`M${X(i)-20},250 Q${X(i)},${250-hh*2} ${X(i)+20},250`} stroke={accent||BLUE} w={2.4}/>
+      <T x={X(i)} y={244-hh*1.0-4} ltr size={12} fill={C.ink}>{d.sub}</T>
+      {q>0.2&&<T x={X(i)} y={268} ltr size={11} fill={GREEN}>{d.count} e⁻</T>}</g>})}
+    <T x={280} y={286} size={11} fill={C.mut}>אנרגיית קשירה גבוהה (ליבה) משמאל, נמוכה (ערכיות) מימין</T>
+    <T x={280} y={314} ltr size={13} fill={GREEN}>{fillText(Z)}   ←   {pk.length} peaks</T>
+  </>;
+}
+export const xpsSpec={
+  id:'xps-builder',duration:5,viewBox:'0 -26 560 350',
+  label:o=>{const Z=Math.round(o.Z),pk=xpsPeaks(Z);return `ספקטרום XPS של היסוד מספר ${Z}: ${pk.length} פסגות, תתי-קליפות ${pk.map(d=>d.sub+' עם '+d.count+' אלקטרונים').join(', ')}`},
+  stages:[{at:0,label:'1. בוחרים יסוד'},{at:0.1,label:'2. הפסגות'},{at:0.8,label:'3. הספירה'}],
+  params:[{id:'Z',label:'מספר אטומי Z',min:3,max:18,step:1,value:12}],
+  frame:(t,o)=>xpsFrame(t,o)
+};
+export const XpsBuilder=({accent})=><AnimatedFigure spec={xpsSpec} accent={accent}/>;
+
+export const inorgVisualFigures={'pe-explorer':PeExplorer,'bohr-jump':BohrJump,'debroglie-scale':DebroglieScale,'qn-picker':QnPicker,'node-counter':NodeCounter,'fill-walk':FillWalk,'zeff-slater':ZeffSlater,'ie-jump-group':IeJumpGroup,'xps-builder':XpsBuilder};
 export const inorgVisualSchematic=new Set([]);

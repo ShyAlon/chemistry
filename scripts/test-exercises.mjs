@@ -67,5 +67,5 @@ try{
   assert.equal(await js(`document.querySelectorAll('.worked')[${Number(n)-1}].id`),'worked-'+n);await noOverflow();await shot('gc2-worked-'+width);
  }
  assert.deepEqual(errors,[],'No runtime exceptions on the exercises journey');
- console.log('EXERCISES PASSED: course-home link, 20 sheets, GC2 five sheets and links, homework 3 rows and links, no uncovered questions in homework 6, worked and quiz deep links, 320/390/1280 without overflow');
+ console.log('EXERCISES PASSED: course-home link, 20 sheets, GC2 seven sheets and links, homework 3 rows and links, no uncovered questions in homework 6, worked and quiz deep links, 320/390/1280 without overflow');
 }finally{ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}

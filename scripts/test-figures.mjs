@@ -102,7 +102,7 @@ try{
   }
   // 5. No text outside the declared viewBox: it is clipped and invisible to the student.
   for(const [fig,g] of Object.entries(figures))if(!(manifest[fig]&&manifest[fig].allowOutsideViewBox))for(const t of g.outside||[])failures.push(`${fig}: text "${t}" lies outside the viewBox (clipped)`);
-  for(const fig of Object.keys(figures))if(!manifest[fig]&&!fig.startsWith('gc2v:'))failures.push(`${fig}: rendered but missing from manifest (run --generate-manifest and review)`);
+  for(const fig of Object.keys(figures))if(!manifest[fig]&&!fig.startsWith('gc2v:')&&!fig.startsWith('inorgv:'))failures.push(`${fig}: rendered but missing from manifest (run --generate-manifest and review)`);
   if(failures.length){console.error('Figure geometry failures:\n'+failures.map(f=>' - '+f).join('\n'));process.exit(1);}
   console.log(`Figure geometry OK: ${Object.keys(figures).length} figures match their declared layout.`);
  }

@@ -15,8 +15,8 @@
   "status": "done",
   "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "e4acd959fc561ee6bb0dc70acf409ebfb5c45aa70828c6190fedc4ba6539503d",
-  "contentSha256": "2ab4e7a99a35b24bd7e95299aee7f2ff9a7d50977f0ab3800deaf3fa3091ebd5",
-  "unitMapSha256": "d7bf152b7e485a3aecc4ec6b095a3fd08079c116952603252c36232dcf48603b",
+  "contentSha256": "6f9441b3ca3308e4270910fdfb3036d97bbcbdd588e0de259f037f2da2bca8a1",
+  "unitMapSha256": "613da454c672ce10a2aac16b39c3b6445de3bab3343d5b877f3fc91dab318d6a",
   "figuresSha256": "d39a7678e317ab582b4c10e309200e220c8db8a8d5a7c180fd2c6710f49ea39c",
   "adminPagesAttested": []
  },
@@ -1275,6 +1275,16 @@
     "theory:E1-t71"
    ],
    "rationale": "סימולטור אינטראקטיבי של המחבר ל-Q מול K בתגובת H₂ ו-I₂. אינו שקופית."
+  },
+  {
+   "id": "a5",
+   "targets": [
+    "worked:10",
+    "worked:11",
+    "worked:12",
+    "worked:13"
+   ],
+   "rationale": "Own worked examples that add method practice; not slide exercises."
   }
  ]
 }

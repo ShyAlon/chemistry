@@ -574,6 +574,408 @@
      ]
     }
    ]
+  },
+  {
+   "id": "hw1",
+   "title": "תרגיל בית 1: שיווי משקל",
+   "rows": [
+    {
+     "ref": "Q1",
+     "label": "תרגיל 1, סעיפים א-ד",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "E2",
+       "kind": "worked",
+       "id": "4"
+      },
+      {
+       "topic": "E2",
+       "kind": "worked",
+       "id": "6"
+      },
+      {
+       "topic": "E2",
+       "kind": "worked",
+       "id": "8"
+      },
+      {
+       "topic": "E2",
+       "kind": "quiz",
+       "id": "1"
+      },
+      {
+       "topic": "E2",
+       "kind": "quiz",
+       "id": "2"
+      },
+      {
+       "topic": "E2",
+       "kind": "quiz",
+       "id": "3"
+      },
+      {
+       "topic": "E2",
+       "kind": "quiz",
+       "id": "7"
+      },
+      {
+       "topic": "E2",
+       "kind": "quiz",
+       "id": "8"
+      }
+     ]
+    },
+    {
+     "ref": "Q2",
+     "label": "תרגיל 2",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "E1",
+       "kind": "worked",
+       "id": "13"
+      },
+      {
+       "topic": "E1",
+       "kind": "worked",
+       "id": "3"
+      },
+      {
+       "topic": "E1",
+       "kind": "worked",
+       "id": "9"
+      },
+      {
+       "topic": "E1",
+       "kind": "worked",
+       "id": "2"
+      }
+     ]
+    },
+    {
+     "ref": "Q3",
+     "label": "תרגיל 3",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "E1",
+       "kind": "worked",
+       "id": "5"
+      },
+      {
+       "topic": "E1",
+       "kind": "worked",
+       "id": "3"
+      }
+     ]
+    },
+    {
+     "ref": "Q4",
+     "label": "תרגיל 4",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "E1",
+       "kind": "worked",
+       "id": "3"
+      },
+      {
+       "topic": "E1",
+       "kind": "worked",
+       "id": "7"
+      }
+     ]
+    },
+    {
+     "ref": "Q5",
+     "label": "תרגיל 5",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "E1",
+       "kind": "worked",
+       "id": "2"
+      },
+      {
+       "topic": "E1",
+       "kind": "worked",
+       "id": "9"
+      },
+      {
+       "topic": "E1",
+       "kind": "quiz",
+       "id": "14"
+      },
+      {
+       "topic": "E2",
+       "kind": "worked",
+       "id": "11"
+      }
+     ]
+    },
+    {
+     "ref": "Q6",
+     "label": "תרגיל 6",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "E1",
+       "kind": "worked",
+       "id": "10"
+      },
+      {
+       "topic": "E1",
+       "kind": "worked",
+       "id": "8"
+      },
+      {
+       "topic": "E2",
+       "kind": "worked",
+       "id": "7"
+      },
+      {
+       "topic": "E2",
+       "kind": "worked",
+       "id": "8"
+      },
+      {
+       "topic": "E2",
+       "kind": "quiz",
+       "id": "18"
+      }
+     ]
+    },
+    {
+     "ref": "Q7",
+     "label": "תרגיל 7",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "E1",
+       "kind": "worked",
+       "id": "11"
+      },
+      {
+       "topic": "E1",
+       "kind": "worked",
+       "id": "8"
+      },
+      {
+       "topic": "E2",
+       "kind": "worked",
+       "id": "7"
+      },
+      {
+       "topic": "E2",
+       "kind": "worked",
+       "id": "8"
+      }
+     ]
+    },
+    {
+     "ref": "Q8",
+     "label": "תרגיל 8",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "E1",
+       "kind": "worked",
+       "id": "12"
+      },
+      {
+       "topic": "E1",
+       "kind": "worked",
+       "id": "8"
+      },
+      {
+       "topic": "E2",
+       "kind": "worked",
+       "id": "7"
+      },
+      {
+       "topic": "E2",
+       "kind": "worked",
+       "id": "8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hw2",
+   "title": "תרגיל בית 2: מלחים קשי תמס ומכפלת מסיסות",
+   "rows": [
+    {
+     "ref": "Q1",
+     "label": "תרגיל 1",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "E7",
+       "kind": "worked",
+       "id": "17"
+      },
+      {
+       "topic": "E7",
+       "kind": "worked",
+       "id": "1"
+      },
+      {
+       "topic": "E7",
+       "kind": "quiz",
+       "id": "1"
+      },
+      {
+       "topic": "E7",
+       "kind": "quiz",
+       "id": "7"
+      }
+     ]
+    },
+    {
+     "ref": "Q2",
+     "label": "תרגיל 2",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "E7",
+       "kind": "worked",
+       "id": "1"
+      },
+      {
+       "topic": "E7",
+       "kind": "worked",
+       "id": "13"
+      }
+     ]
+    },
+    {
+     "ref": "Q3",
+     "label": "תרגיל 3",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "E7",
+       "kind": "worked",
+       "id": "15"
+      },
+      {
+       "topic": "E7",
+       "kind": "worked",
+       "id": "5"
+      },
+      {
+       "topic": "E7",
+       "kind": "quiz",
+       "id": "2"
+      },
+      {
+       "topic": "E7",
+       "kind": "quiz",
+       "id": "12"
+      }
+     ]
+    },
+    {
+     "ref": "Q4",
+     "label": "תרגיל 4",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "E7",
+       "kind": "worked",
+       "id": "18"
+      },
+      {
+       "topic": "E7",
+       "kind": "worked",
+       "id": "9"
+      },
+      {
+       "topic": "E7",
+       "kind": "worked",
+       "id": "2"
+      },
+      {
+       "topic": "E7",
+       "kind": "worked",
+       "id": "14"
+      }
+     ]
+    },
+    {
+     "ref": "Q5",
+     "label": "תרגיל 5",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "E7",
+       "kind": "worked",
+       "id": "4"
+      },
+      {
+       "topic": "E7",
+       "kind": "worked",
+       "id": "10"
+      },
+      {
+       "topic": "E7",
+       "kind": "worked",
+       "id": "12"
+      }
+     ]
+    },
+    {
+     "ref": "Q6",
+     "label": "תרגיל 6",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "E7",
+       "kind": "worked",
+       "id": "19"
+      },
+      {
+       "topic": "E7",
+       "kind": "worked",
+       "id": "10"
+      },
+      {
+       "topic": "E7",
+       "kind": "worked",
+       "id": "4"
+      }
+     ]
+    },
+    {
+     "ref": "Q7",
+     "label": "תרגיל 7",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "E7",
+       "kind": "worked",
+       "id": "20"
+      },
+      {
+       "topic": "E7",
+       "kind": "worked",
+       "id": "10"
+      },
+      {
+       "topic": "E7",
+       "kind": "worked",
+       "id": "4"
+      },
+      {
+       "topic": "E7",
+       "kind": "worked",
+       "id": "5"
+      }
+     ]
+    }
+   ]
   }
  ]
 }

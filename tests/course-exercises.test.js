@@ -43,7 +43,7 @@ const gc2=JSON.parse(fs.readFileSync(new URL('../src/course-exercises-general-ch
 const gc2course=catalogue.courses.find(c=>c.id==='general-chemistry-2');
 const gc2topic=id=>gc2course.topics.find(t=>t.id===id);
 test('GC2 index: each sheet lists exactly the questions of the source sheet',()=>{
- const expected={ex1:5,ex2:5,ex3:6,rec1:5,rec2:6};
+ const expected={ex1:5,ex2:5,ex3:6,rec1:5,rec2:6,hw1:8,hw2:7};
  assert.deepEqual(gc2.sheets.map(s=>s.id),Object.keys(expected));
  for(const s of gc2.sheets)assert.deepEqual(s.rows.map(r=>r.ref),Array.from({length:expected[s.id]},(_,i)=>'Q'+(i+1)),s.id);
 });

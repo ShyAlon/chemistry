@@ -1,0 +1,47 @@
+{
+ "course": "nuclear",
+ "version": 1,
+ "note": "Pinned hashes of the privately supplied source files. The files are never committed.",
+ "sources": [
+  {
+   "file": "3 - שיטות אפיון וציוד אנליטי.pdf",
+   "sha256": "1abc56071e736712ed6d44d24507146cd14c67d955d3b24f039450b79bfd1656"
+  },
+  {
+   "file": "4- גרעין האטום ודעיכה רדיואקטיבית.pdf",
+   "sha256": "42be6d80dac5c10143d414a0459f514dd0aa911714f878914d51db53195e7d59"
+  },
+  {
+   "file": "5- אפקטים פיזיקליים של קרינה מייננת.pdf",
+   "sha256": "b9dcaa8f7ac43897751132631b1afbedd7b34225f460054ae6634088f96f880c"
+  },
+  {
+   "file": "6-   מעגל הדלק באנרגיה גרעינית.pdf",
+   "sha256": "1d287b2db61c29ef1aad6e307c57612e1a7eb50fe3c1c61df4c5ed2c0e6377b0"
+  },
+  {
+   "file": "7-תהליכי יצירת אנרגיה.pdf",
+   "sha256": "43b369c40b708d24891bf3d00af77a5003b3450b0b24345922d89729b8b06358"
+  },
+  {
+   "file": "8-אנרגיה גרעינית .pdf",
+   "sha256": "e7830a7403224aa2153f8cfb848d471a184dbf8f1de15437fff852e7b4f3a60b"
+  },
+  {
+   "file": "נושא 1 -שימושי קרינה מיננת.pdf",
+   "sha256": "6fe09ddb7770c4d5a82f7bbe6cfafe287b6a4cbde105ec8962ef54eb95f2ae2e"
+  },
+  {
+   "file": "נושא 2 - היסטוריה.pdf",
+   "sha256": "2b70dbca01573e5e24e429ea3d30e70a363083e0dfc8faaf81b7e627c7f36fef"
+  },
+  {
+   "file": "נושא 9 - השפעות ביולוגיות של קרינה מייננת.pdf",
+   "sha256": "dce4016a7248fe97e5295021c1d5d4de36049092d26990efe2b2054d0c4a65af"
+  },
+  {
+   "file": "פוסטר סופי אנרגיה גרעינית אנסטסיה מרץ.pdf",
+   "sha256": "0d70654bc9dd0ca4b0e7568871f9e2af19e20f6da739ff2572c7cf1eec91c177"
+  }
+ ]
+}

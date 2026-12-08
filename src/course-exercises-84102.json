@@ -173,6 +173,170 @@
    ]
   },
   {
+   "id": "hw3",
+   "title": "תרגיל בית 3: מבנה האטום ואורביטלים",
+   "rows": [
+    {
+     "ref": "Q1",
+     "label": "שאלה 1",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "P4",
+       "kind": "worked",
+       "id": "5"
+      },
+      {
+       "topic": "P4",
+       "kind": "worked",
+       "id": "2"
+      }
+     ]
+    },
+    {
+     "ref": "Q2",
+     "label": "שאלה 2",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "P4",
+       "kind": "worked",
+       "id": "4"
+      },
+      {
+       "topic": "P4",
+       "kind": "worked",
+       "id": "3"
+      }
+     ]
+    },
+    {
+     "ref": "Q3",
+     "label": "שאלה 3",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "P4",
+       "kind": "worked",
+       "id": "3"
+      },
+      {
+       "topic": "P4",
+       "kind": "worked",
+       "id": "4"
+      }
+     ]
+    },
+    {
+     "ref": "Q4",
+     "label": "שאלה 4, סעיפים א-ב",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "P4",
+       "kind": "worked",
+       "id": "1"
+      },
+      {
+       "topic": "P4",
+       "kind": "quiz",
+       "id": "3"
+      }
+     ]
+    },
+    {
+     "ref": "Q5",
+     "label": "שאלה 5, סעיפים א-ד",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "P5",
+       "kind": "worked",
+       "id": "4"
+      },
+      {
+       "topic": "P5",
+       "kind": "quiz",
+       "id": "5"
+      }
+     ]
+    },
+    {
+     "ref": "Q6",
+     "label": "שאלה 6",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "P5",
+       "kind": "worked",
+       "id": "1"
+      },
+      {
+       "topic": "P5",
+       "kind": "worked",
+       "id": "3"
+      }
+     ]
+    },
+    {
+     "ref": "Q7",
+     "label": "שאלה 7, סעיפים א-ד",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "P5",
+       "kind": "worked",
+       "id": "4"
+      },
+      {
+       "topic": "P5",
+       "kind": "worked",
+       "id": "5"
+      }
+     ]
+    },
+    {
+     "ref": "Q8",
+     "label": "שאלה 8, סעיפים א-ב",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "P6",
+       "kind": "worked",
+       "id": "1"
+      }
+     ]
+    },
+    {
+     "ref": "Q9",
+     "label": "שאלה 9",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "P6",
+       "kind": "worked",
+       "id": "1"
+      },
+      {
+       "topic": "P6",
+       "kind": "worked",
+       "id": "2"
+      },
+      {
+       "topic": "P6",
+       "kind": "worked",
+       "id": "3"
+      },
+      {
+       "topic": "P6",
+       "kind": "quiz",
+       "id": "1"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "hw4",
    "title": "תרגיל בית 4: אורביטלים, אכלוס ואנרגיית יינון",
    "rows": [

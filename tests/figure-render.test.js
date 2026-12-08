@@ -15,7 +15,7 @@ for(const d of fs.readdirSync(process.cwd()))if(d.startsWith('.figrender-'))fs.r
 const tmp=fs.mkdtempSync(path.join(process.cwd(),'.figrender-'));
 const esbuild=await import('esbuild');
 await esbuild.build({
- entryPoints:['figures-gc1.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx','figures-gc2-visual-e45.jsx','figures-gc2-visual-e6.jsx','figures-gc2-visual-e7.jsx','figures-gc2-visual-e8.jsx','figures-gc2-visual-e9.jsx','figures-gc2-visual-e10.jsx','figures-gc2-visual-e11.jsx','figures-gc2-visual-e12.jsx','figures-gc2-visual-e13.jsx'].map(f=>'src/'+f),
+ entryPoints:['figures-gc1.jsx','figures-84102-visual.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx','figures-gc2-visual-e45.jsx','figures-gc2-visual-e6.jsx','figures-gc2-visual-e7.jsx','figures-gc2-visual-e8.jsx','figures-gc2-visual-e9.jsx','figures-gc2-visual-e10.jsx','figures-gc2-visual-e11.jsx','figures-gc2-visual-e12.jsx','figures-gc2-visual-e13.jsx'].map(f=>'src/'+f),
  outdir:tmp,bundle:true,format:'esm',platform:'node',logLevel:'silent',
  jsxFactory:'bidiElement',jsxFragment:'React.Fragment',external:['react'],
 });
@@ -34,6 +34,7 @@ const {gc2E9Figures,choose,oneSideFraction,gibbs,crossoverT,kFromG,fmtSci:fmtSci
 const {gc2E10Figures,conc,halfLife,successiveHalfLives,linearQuantity,rateFactor,linesSpec,halvesSpec,K_LESSON}=await import(path.join(tmp,'figures-gc2-visual-e10.js'));
 const {gc2E11Figures,kRatio,barrier,deltaH,mmFraction,arrSpec,catSpec,mmSpec}=await import(path.join(tmp,'figures-gc2-visual-e11.js'));
 const {gc2E12Figures,REDOX,electronsGained,chargeAtStep,STEPS,redoxSpec,stepSpec}=await import(path.join(tmp,'figures-gc2-visual-e12.js'));
+const {inorgVisualFigures,photoelectric,bohrE,bohrJump,deBroglie,qnPick,nodes,fillConfig,fillText,fillBoxes,HC_EV_NM,peSpec,bohrSpec,dbSpec,qnSpec,nodeSpec,fillSpec}=await import(path.join(tmp,'figures-84102-visual.js'));
 const {gc2E13Figures,E0:E0e13,cellE0,nernst,cdElectrode,cellSpec,nernstSpec}=await import(path.join(tmp,'figures-gc2-visual-e13.js'));
 fs.rmSync(tmp,{recursive:true,force:true});
 
@@ -42,7 +43,7 @@ test('the test resolver mirrors the production chain in main.jsx',()=>{
  assert.ok(mainSrc.includes('radiiFigures[props.id]||gc2VisualFigures[props.id]||lewisFigures[props.id]||vseprFigures[props.id]||moFigures[props.id]||heteroMoFigures[props.id]'),
   'main.jsx resolver chain changed; update figure-render.test.js to match');
 });
-const resolve=id=>radiiFigures[id]||gc2VisualFigures[id]||gc2E45Figures[id]||gc2E6Figures[id]||gc2E7Figures[id]||gc2E8Figures[id]||gc2E9Figures[id]||gc2E10Figures[id]||gc2E11Figures[id]||gc2E12Figures[id]||gc2E13Figures[id]||gc2E13Figures[id]||gc2E12Figures[id]||gc2E11Figures[id]||lewisFigures[id]||vseprFigures[id]||moFigures[id]||heteroMoFigures[id];
+const resolve=id=>inorgVisualFigures[id]||radiiFigures[id]||gc2VisualFigures[id]||gc2E45Figures[id]||gc2E6Figures[id]||gc2E7Figures[id]||gc2E8Figures[id]||gc2E9Figures[id]||gc2E10Figures[id]||gc2E11Figures[id]||gc2E12Figures[id]||gc2E13Figures[id]||gc2E13Figures[id]||gc2E12Figures[id]||gc2E11Figures[id]||lewisFigures[id]||vseprFigures[id]||moFigures[id]||heteroMoFigures[id];
 
 test('every topic-inline figure resolves and renders to an svg',()=>{
  const ids=[];
@@ -299,4 +300,31 @@ test('GC2 E13 visuals reproduce the lesson values',()=>{
  assert.ok(Math.abs(nernst(1.1,2,1)-1.1)<1e-12);
  const onGrid=q=>Math.abs((q.value-q.min)/q.step-Math.round((q.value-q.min)/q.step))<1e-6;
  for(const q of [...cellSpec.params,...nernstSpec.params])assert.ok(onGrid(q));
+});
+
+test('Inorganic visuals reproduce the lesson numbers',()=>{
+ // photoelectric: 243 nm on gold (5.1 eV) is the threshold, shorter wavelengths leave kinetic energy
+ const a=photoelectric(243,5.1);assert.ok(a.emits&&a.Ek<0.01);
+ assert.equal(photoelectric(300,5.1).emits,false);
+ assert.ok(Math.abs(photoelectric(200,5.1).Ek-(HC_EV_NM/200-5.1))<1e-9);
+ // Bohr: 3 to 2 is 1.89 eV and 656 nm, emission, visible, Balmer; 1 to 3 is absorption
+ const b=bohrJump(3,2);assert.equal(b.kind,'emit');assert.ok(Math.abs(b.Ep-1.889)<0.001);assert.equal(Math.round(b.lam),656);assert.equal(b.region,'נראה');assert.equal(b.series,2);
+ assert.equal(bohrJump(1,3).kind,'absorb');assert.equal(bohrJump(4,4).kind,'none');assert.equal(bohrE(1),-13.6);
+ // de Broglie: electron at 1e6 m/s is atomic scale, a baseball is about 1e-34 m
+ const e=deBroglie(9.109e-31,1e6);assert.ok(e>6e-10&&e<8e-10);
+ const ball=deBroglie(0.145,40);assert.ok(ball>1e-34&&ball<1.3e-34);
+ // quantum numbers: l is limited to n-1 and ml to l; counts are 2l+1 and n squared
+ const q=qnPick(3,1,0);assert.equal(q.name,'3p');assert.equal(q.orbitals,3);assert.equal(q.electrons,6);assert.equal(q.shellOrbitals,9);
+ const q2=qnPick(2,3,-2);assert.equal(q2.l,1);assert.equal(q2.ml,-1);assert.ok(q2.lClamped&&q2.mClamped);
+ // nodes: radial n-l-1, angular l, total n-1
+ const n1=nodes(3,1);assert.deepEqual([n1.radial,n1.angular,n1.total],[1,1,2]);assert.equal(nodes(2,0).radial,1);assert.equal(nodes(2,1).radial,0);assert.equal(nodes(1,3).l,0);
+ // filling: Cr and Cu exceptions, Hund before pairing, electron count equals Z
+ for(let Z=1;Z<=36;Z++)assert.equal(Object.values(fillConfig(Z)).reduce((x,y)=>x+y,0),Z,'Z='+Z);
+ assert.equal(fillText(24),'[Ar]4s¹3d⁵');assert.equal(fillText(29),'[Ar]4s¹3d¹⁰');assert.equal(fillText(6),'[He]2s²2p²');assert.equal(fillText(26),'[Ar]4s²3d⁶');
+ assert.deepEqual(fillBoxes('2p',2),[1,1,0]);assert.deepEqual(fillBoxes('2p',4),[2,1,1]);
+ for(const sp of [peSpec,bohrSpec,dbSpec,qnSpec,nodeSpec,fillSpec]){
+  const o=Object.fromEntries(sp.params.map(p=>[p.id,p.value]));
+  assert.ok(sp.label(o).length>20);
+  for(const t of [0,0.5,1])assert.doesNotThrow(()=>render(sp.frame(t,{accent:'#71e4f4',params:o})),sp.id);
+ }
 });

@@ -78,11 +78,6 @@
      "use": "method-only",
      "links": [
       {
-       "topic": "P1",
-       "kind": "worked",
-       "id": "3"
-      },
-      {
        "topic": "P2",
        "kind": "worked",
        "id": "2"

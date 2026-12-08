@@ -54,6 +54,9 @@ try{
  // General Chemistry II: link on the course page, five sheets, every row linked, worked link opens that example.
  for(const width of [320,390,1280]){
   await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
+  await navigate('#course/solid-state');await wait(`!!document.querySelector('a[href="#course/solid-state/exercises"]')`);
+  await navigate('#course/solid-state/exercises');await wait(`document.querySelectorAll('.cx-sheet').length===2`);await noOverflow();await shot('ss-index-'+width);
+  assert.ok(await js(`[...document.querySelectorAll('.cx-sheet a')].every(a=>a.getAttribute('href').startsWith('#course/solid-state/'))`));
   await navigate('#course/general-chemistry-2');await wait(`!!document.querySelector('a[href="#course/general-chemistry-2/exercises"]')`);
   await navigate('#course/general-chemistry-2/exercises');await wait(`document.querySelectorAll('.cx-sheet').length===5`);await noOverflow();await shot('gc2-index-'+width);
   await js(`document.querySelector('#cx-ex3').open=true;true`);

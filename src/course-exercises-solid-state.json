@@ -1,0 +1,184 @@
+{
+ "course": "solid-state",
+ "intro": "לכל שאלה בתרגול ובבוחן התרגול מופיע הפריט באתר שמכסה אותה. כל קישור פותח את התרגיל הפתור או את שאלת הבוחן עצמם.",
+ "sheets": [
+  {
+   "id": "ta1",
+   "title": "תרגול 1: גבישים יוניים",
+   "rows": [
+    {
+     "ref": "Q1",
+     "label": "שאלה 1, סעיפים א-ב",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "SS2",
+       "kind": "worked",
+       "id": "1"
+      },
+      {
+       "topic": "SS2",
+       "kind": "worked",
+       "id": "2"
+      },
+      {
+       "topic": "SS2",
+       "kind": "quiz",
+       "id": "3"
+      },
+      {
+       "topic": "SS2",
+       "kind": "quiz",
+       "id": "4"
+      }
+     ]
+    },
+    {
+     "ref": "Q2",
+     "label": "שאלה 2, סעיפים א-ד",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "SS3",
+       "kind": "worked",
+       "id": "1"
+      },
+      {
+       "topic": "SS3",
+       "kind": "worked",
+       "id": "2"
+      },
+      {
+       "topic": "SS3",
+       "kind": "worked",
+       "id": "3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quiz1",
+   "title": "בוחן 1: גרסת תרגול",
+   "rows": [
+    {
+     "ref": "Q1א",
+     "label": "שאלה 1, סעיף א",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "SS4",
+       "kind": "quiz",
+       "id": "1"
+      },
+      {
+       "topic": "SS4",
+       "kind": "worked",
+       "id": "4"
+      }
+     ]
+    },
+    {
+     "ref": "Q1ב",
+     "label": "שאלה 1, סעיף ב",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "SS1",
+       "kind": "worked",
+       "id": "4"
+      },
+      {
+       "topic": "SS2",
+       "kind": "worked",
+       "id": "3"
+      },
+      {
+       "topic": "SS2",
+       "kind": "quiz",
+       "id": "6"
+      }
+     ]
+    },
+    {
+     "ref": "Q2",
+     "label": "שאלה 2",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "SS2",
+       "kind": "worked",
+       "id": "3"
+      },
+      {
+       "topic": "SS2",
+       "kind": "worked",
+       "id": "4"
+      },
+      {
+       "topic": "SS2",
+       "kind": "quiz",
+       "id": "3"
+      },
+      {
+       "topic": "SS2",
+       "kind": "quiz",
+       "id": "4"
+      }
+     ]
+    },
+    {
+     "ref": "Q3א",
+     "label": "שאלה 3, סעיף א",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "SS4",
+       "kind": "worked",
+       "id": "1"
+      },
+      {
+       "topic": "SS4",
+       "kind": "quiz",
+       "id": "5"
+      }
+     ]
+    },
+    {
+     "ref": "Q3ב",
+     "label": "שאלה 3, סעיף ב",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "SS4",
+       "kind": "worked",
+       "id": "1"
+      },
+      {
+       "topic": "SS4",
+       "kind": "worked",
+       "id": "4"
+      }
+     ]
+    },
+    {
+     "ref": "Q3ג",
+     "label": "שאלה 3, סעיף ג",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "SS4",
+       "kind": "quiz",
+       "id": "3"
+      },
+      {
+       "topic": "SS4",
+       "kind": "worked",
+       "id": "3"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

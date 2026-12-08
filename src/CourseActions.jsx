@@ -14,6 +14,7 @@ export function CourseActions({course,glossaryCount}){
   {href:'course/84101/exercises',label:'תרגילי הקורס',title:'תרגילי הקורס',body:'כל תרגיל בית, בוחן ותרגול של הקורס, שאלה אחר שאלה, עם הפריט באתר שמכסה אותה. אפשר לפתוח תרגיל ולדעת בדיוק איפה לתרגל כל שאלה.'},
   {href:'course/84101/mock-exam',label:'בחינה לדוגמה',title:'בחינה לדוגמה במספרים משתנים',body:'5 שאלות רב־שלביות עם מספרים חדשים בכל פעם, שעון עצר עם השהיה, בדיקה אוטומטית בסובלנות 5% וסימון עצמי לסעיפי הסבר אחרי חשיפת תשובות מודל. מבחנים נשמרים שלושה חודשים.'});
  if(course.id==='general-chemistry-2')items.push({href:'course/general-chemistry-2/exercises',label:'תרגילי הקורס',title:'תרגילי הקורס',body:'כל תרגיל כיתה ותרגול של הקורס, שאלה אחר שאלה, עם הפריט באתר שמכסה אותה. אפשר לפתוח תרגיל ולדעת בדיוק איפה לתרגל כל שאלה.'});
+ if(course.id==='solid-state')items.push({href:'course/solid-state/exercises',label:'תרגילי הקורס',title:'תרגילי הקורס',body:'כל תרגול ובוחן תרגול של הקורס, שאלה אחר שאלה, עם הפריט באתר שמכסה אותה. אפשר לפתוח תרגיל ולדעת בדיוק איפה לתרגל כל שאלה.'});
  if(course.id==='84102')items.push({href:'course/84102/practice',label:'תרגולים מעורבים לבוחן',title:'תרגולים מעורבים לבוחן',body:'8 תרגולים חדשים, 10 שאלות אמריקאיות בכל אחד. פתרונות והסברים אחרי הגשה.'});
  if(glossaryCount>0)items.push({href:'course/'+course.id+'/glossary',label:'מילון המונחים',title:'מילון המונחים של הקורס',body:`${glossaryCount} מונחים מוגדרים, מקובצים לפי נושאי הקורס, עם סינון בעברית ובאנגלית. כל מונח מקשר לנושא שמלמד אותו.`});
  if(!items.length)return null;

@@ -62,3 +62,20 @@ test('GC2 index: every link resolves, every row has a link or a stated reason, n
   assert.doesNotMatch(s.title,/\b(?:G|P|E|SS)\d{1,2}\b|שקף|עמוד/);
  }
 });
+
+// Solid State exercise index: written by hand from the TA assignment and the practice quiz.
+const ss=JSON.parse(fs.readFileSync(new URL('../src/course-exercises-solid-state.json',import.meta.url),'utf8'));
+const sscourse=catalogue.courses.find(c=>c.id==='solid-state');
+test('Solid State index: sheets, questions, every link resolves, no locators or topic codes in display text',()=>{
+ const expected={ta1:['Q1','Q2'],quiz1:['Q1א','Q1ב','Q2','Q3א','Q3ב','Q3ג']};
+ assert.deepEqual(ss.sheets.map(s=>s.id),Object.keys(expected));
+ const check=l=>{const t=sscourse.topics.find(x=>x.id===l.topic);assert.ok(t,'topic '+l.topic);const c=t.content||t;
+  if(l.kind==='worked')assert.ok(/^\d+$/.test(l.id)&&Number(l.id)>=1&&Number(l.id)<=c.worked.length,'worked '+l.topic+'/'+l.id);
+  else if(l.kind==='quiz')assert.ok(c.quiz.some(q=>String(q.id)===l.id),'quiz '+l.topic+'/'+l.id);
+  else assert.ok(c.theory.some(b=>b.id===l.id),'theory '+l.topic+'/'+l.id)};
+ for(const s of ss.sheets){
+  assert.deepEqual(s.rows.map(r=>r.ref),expected[s.id],s.id);
+  for(const r of s.rows){assert.ok(r.links.length>0,s.id+r.ref);r.links.forEach(check);assert.doesNotMatch(r.label,/\b(?:G|P|E|SS)\d{1,2}\b|שקף|עמוד/)}
+  assert.doesNotMatch(s.title,/\b(?:G|P|E|SS)\d{1,2}\b|שקף|עמוד/);
+ }
+});

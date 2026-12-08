@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
-import {numbersIn, pageList, sourceParts, toCsv, checkCourse, matcher, judge} from '../scripts/library/check.mjs';
+import {numbersIn, pageList, sourceParts, toCsv, checkCourse, matcher, judge, exerciseTextFile} from '../scripts/library/check.mjs';
 
 test('numbers: notation variants meet, noise is dropped', () => {
   assert.deepEqual([...numbersIn('Ksp = 1.82 × 10⁻¹⁰')], ['1.82e-10']);
@@ -182,4 +182,25 @@ test('a sheet number is not given a letter from the next word', async () => {
   assert.equal(sheetKey('תרגול 4 - גזים אידיאלים.pdf'), 'rec:4');
   assert.equal(sheetKey('תרגול 5א- תאוריה קינטית.pdf'), 'rec:5a');
   assert.equal(sheetKey('תרגיל בית 6 א+ב.pdf'), 'hw:6a');
+});
+
+test('exercise text export: names, pages, OCR marks, blank pages', () => {
+  const t = exerciseTextFile('Course X', [
+    {file: 'sub/b sheet.pdf', kind: 'homework', pages: ['Q1  \n\n\n\nQ2 answer 3.5'], ocr: []},
+    {file: 'a deck.pdf', kind: 'recitation', pages: ['', 'slide text'], ocr: [1]}]);
+  assert.match(t, /^# Course X: text of exercise/);
+  assert.ok(t.indexOf('=== a deck.pdf') < t.indexOf('=== b sheet.pdf'));
+  assert.match(t, /--- page 1 \(no text\) ---/);
+  assert.match(t, /--- page 2 \(read by OCR, may have errors\) ---\nslide text/);
+  assert.match(t, /Q1\n\nQ2 answer 3\.5/);
+  assert.doesNotMatch(t, /sub\//);
+});
+
+test('checkCourse returns the text of exercise files only', () => {
+  const repo = fakeRepo();
+  const files = [
+    {rel: 'deck.pdf', sha256: 'h1', ext: '.pdf', kind: 'slides'},
+    {rel: 'hw 1.pdf', sha256: 'h9', ext: '.pdf', kind: 'homework'}];
+  const c = checkCourse({repoRoot: repo, courseId: 'c', scanFiles: files, treeRoot: '/x', extract: f => f.includes('hw') ? ['Q1 5.5 mol'] : ['a', 'b', 'c']});
+  assert.deepEqual(c.texts.map(t => [t.file, t.pages.length]), [['hw 1.pdf', 1]]);
 });

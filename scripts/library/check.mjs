@@ -286,7 +286,28 @@ export function checkCourse({repoRoot, courseId, scanFiles, treeRoot, only, extr
   courseLevel({repoRoot, courseId, scanFiles, treeRoot, pagesOf, viaOcr, topics, findings, inventory, ids, topicDir, only});
   const rc = recitationRows({repoRoot, courseId, scanFiles});
   findings.push(...rc.findings);
-  return {topics, findings, inventory, recitations: rc.rows};
+  // Plain text of the exercise, recitation and exam files, so it can be shared without the PDFs.
+  const texts = [];
+  for (const f of scanFiles.filter(isExercise)) {
+    if (f.scanned === false) continue;
+    try { texts.push({file: f.rel, kind: f.kind, pages: pagesOf(f), ocr: [...(ocrd.get(f.sha256) || [])]}); } catch { /* unreadable files are already reported elsewhere */ }
+  }
+  return {topics, findings, inventory, recitations: rc.rows, texts};
+}
+
+// One text file per course: file name, then each page's text, with OCR pages marked.
+export function exerciseTextFile(title, texts) {
+  const out = [`# ${title}: text of exercise, recitation and exam files (plain text only, no PDFs)`, ''];
+  for (const t of [...texts].sort((a, b) => a.file.localeCompare(b.file, 'en', {numeric: true}))) {
+    out.push('=== ' + path.basename(t.file) + ' (' + t.kind + ', ' + t.pages.length + ' page' + (t.pages.length === 1 ? '' : 's') + ') ===');
+    t.pages.forEach((pg, i) => {
+      const body = pg.replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n').trim();
+      out.push('--- page ' + (i + 1) + (t.ocr.includes(i) ? ' (read by OCR, may have errors)' : '') + (body ? '' : ' (no text)') + ' ---');
+      if (body) out.push(body);
+      out.push('');
+    });
+  }
+  return out.join('\n') + '\n';
 }
 
 // Every number on every page of every source file, looked up in all lesson text of the course.

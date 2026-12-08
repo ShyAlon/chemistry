@@ -1,0 +1,43 @@
+{
+ "course": "nano",
+ "version": 1,
+ "note": "Pinned hashes of the privately supplied source files. The files are never committed.",
+ "sources": [
+  {
+   "file": "Article_AgRodsAu_2020.pdf",
+   "sha256": "2c71ded39ce3e0942ad81b88110556aec0b5fd68384cc8a39ecb8900a85fadd7"
+  },
+  {
+   "file": "Chapter1.pptx",
+   "sha256": "e170501bfe81d3fa92352d6cd1c17f7b36a389becc241caba6341861c3c27c7b"
+  },
+  {
+   "file": "Chapter2_light.pdf",
+   "sha256": "99f9152cd337e7f0709b6b868ce3b440bdd866a7af216ee08d1caa659fc0d571"
+  },
+  {
+   "file": "Chapter3_PV.pdf",
+   "sha256": "c0803bf49dadcc8d76254f7eeb4a4cc805ae7fe60dead89c9ece8e5e5a1ffa5b"
+  },
+  {
+   "file": "Chapter4_Batteries.pdf",
+   "sha256": "c9bb14f828e65af241068366036c0311fd30a846348cba6b4adec4ff5945a584"
+  },
+  {
+   "file": "Ligands_Nanoparticles.pdf",
+   "sha256": "c805a4ce706b4b55b8edfcb11a4dc3ec1c8a09513a1e0ba1bbc1203460714013"
+  },
+  {
+   "file": "PbSe_2017.pdf",
+   "sha256": "2e0e2edca317387a0b28a2f957eae8f7b711406e7d3aaefe14ad87cdb273ed0d"
+  },
+  {
+   "file": "Plasmon_Shape_2026.pdf",
+   "sha256": "12e27e25f3ed1876e4afb5ba3f5203df2489b38b3098853297924727c5caa2c0"
+  },
+  {
+   "file": "Turkevich.pdf",
+   "sha256": "a026f8b32b0b767de1e614b5a41a87bc245fc8f41cf2a7fd4eddade6440e2fd4"
+  }
+ ]
+}

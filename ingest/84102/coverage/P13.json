@@ -29,8 +29,8 @@
     "status": "done",
     "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
     "sourceSha256": "14141de40b8791f55111e5feab1b25feeb161dddadb4d640650850d5a5692479",
-    "contentSha256": "a9e37496320e54dcf5b1d7f2145dd1f6b06b3584bcd26184f0aafbbd13686512",
-    "unitMapSha256": "092018f99d97c900169060b915576b43f8abe3be8afbb878b77f3a8478c9e431",
+    "contentSha256": "0d4bb1f562db582b7e728973b3caf65dc476029276c6aa06a9b6914d3f24a489",
+    "unitMapSha256": "b6ddb21ff1c426bb675a419350159bad710988ee07c8e6aeebb64cc3dc81de45",
     "figuresSha256": "a8c5f79ffb972e9db3c5a87a8dc744c974349053bc22f690256ad9bc4fcde090",
     "adminPagesAttested": []
   },
@@ -380,7 +380,8 @@
         "theory:P13-t24",
         "theory:P13-t33",
         "theory:P13-t43",
-        "theory:P13-t44"
+        "theory:P13-t44",
+        "theory:P13-t58"
       ],
       "rationale": "מלכודת, מטען קטיון, איור מקורי וקישור ל־P9 וזיקה; נוסף להוראה."
     }

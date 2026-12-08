@@ -317,5 +317,72 @@ export const xpsSpec={
 };
 export const XpsBuilder=({accent})=><AnimatedFigure spec={xpsSpec} accent={accent}/>;
 
-export const inorgVisualFigures={'pe-explorer':PeExplorer,'bohr-jump':BohrJump,'debroglie-scale':DebroglieScale,'qn-picker':QnPicker,'node-counter':NodeCounter,'fill-walk':FillWalk,'zeff-slater':ZeffSlater,'ie-jump-group':IeJumpGroup,'xps-builder':XpsBuilder};
+// P11: the sign of the electron affinity. The lesson defines EA = -dE for X(g) + e- -> X-(g); other sources call dE itself the EA.
+export const eaSign=dE=>({dE,course:-dE,other:dE,releases:dE<0,zero:dE===0});
+function eaFrame(t,{accent,params}){
+  const d=eaSign(Math.round(params.dE)),p=seg(t,0.1,0.6),q=seg(t,0.6,0.97);
+  const Y=e=>100-e*0.13,y0=Y(0),y1=lerp(y0,Y(d.dE),p);
+  const col=d.zero?C.mut:d.releases?GREEN:AMBER;
+  return <>
+    <T x={280} y={10} size={13} fill={C.ink}>קליטת אלקטרון: שינוי האנרגיה והזיקה האלקטרונית</T>
+    <L x1={70} y1={y0} x2={250} y2={y0} stroke={C.ink} w={2}/>
+    <T x={160} y={y0-8} ltr size={11} fill={C.mut}>X(g) + e⁻</T>
+    <L x1={70} y1={Y(d.dE)} x2={250} y2={Y(d.dE)} stroke={C.ink} w={2}/>
+    <T x={160} y={Y(d.dE)+(d.dE<=0?16:-8)} ltr size={11} fill={C.mut}>X⁻(g)</T>
+    {!d.zero&&<><L x1={285} y1={y0} x2={285} y2={y1} stroke={col} w={2.6}/><Dot cx={285} cy={y1} r={5} fill={col}/></>}
+    <T x={330} y={y0+4} anchor="start" ltr size={12} fill={col}>ΔE = {d.dE<0?'−'+(-d.dE):d.dE} kJ/mol</T>
+    <T x={280} y={196} size={12} fill={d.zero?C.mut:col}>{d.zero?'אין שינוי אנרגיה':d.releases?'הקליטה פולטת אנרגיה':'הקליטה דורשת אנרגיה'}</T>
+    {q>0.2&&<>
+      <T x={280} y={224} ltr size={13} fill={C.ink}>EA = −ΔE = {d.course>0?'+':d.course<0?'−':''}{Math.abs(d.course)} kJ/mol</T>
+      <T x={280} y={250} ltr size={12} fill={C.mut}>EA = ΔE = {d.other>0?'+':d.other<0?'−':''}{Math.abs(d.other)} kJ/mol</T>
+      <T x={280} y={276} size={11} fill={C.mut}>כתבו תמיד את התהליך ואת הסימן</T></>}
+  </>;
+}
+export const eaSpec={
+  id:'ea-sign',duration:5,viewBox:'0 -26 560 330',
+  label:o=>{const d=eaSign(Math.round(o.dE));return `קליטת אלקטרון עם שינוי אנרגיה ${d.dE} קילוג'אול למול. בהגדרה שבה הזיקה האלקטרונית הפוכה לשינוי האנרגיה היא ${d.course}, ובמוסכמה האחרת ${d.other}`},
+  stages:[{at:0,label:'1. התהליך'},{at:0.1,label:'2. שינוי האנרגיה'},{at:0.6,label:'3. שתי המוסכמות'}],
+  params:[{id:'dE',label:'ΔE בקילוג׳אול למול',min:-400,max:100,step:1,value:-349}],
+  frame:(t,o)=>eaFrame(t,o)
+};
+export const EaSign=({accent})=><AnimatedFigure spec={eaSpec} accent={accent}/>;
+
+// P13: atom against its ion on one scale, from the lesson's table of atomic and ionic radii (pm).
+export const IONIC_RADII=[
+  {group:1,charge:1,members:[['Li',134,90],['Na',154,116],['K',196,152],['Rb',211,166]]},
+  {group:2,charge:2,members:[['Be',90,59],['Mg',130,86],['Ca',174,114],['Sr',192,132]]},
+  {group:13,charge:3,members:[['B',82,41],['Al',118,68],['Ga',126,76],['In',144,94]]},
+  {group:16,charge:-2,members:[['O',73,126],['S',102,170],['Se',116,184],['Te',135,207]]},
+  {group:17,charge:-1,members:[['F',71,119],['Cl',99,167],['Br',114,182],['I',133,206]]}];
+export const ionLabel=(sym,charge)=>sym+(Math.abs(charge)>1?sup(Math.abs(charge)):'')+(charge>0?'⁺':'⁻');
+export const ionPick=(gi,mi)=>{const g=IONIC_RADII[Math.max(0,Math.min(4,gi-1))],m=g.members[Math.max(0,Math.min(3,mi-1))];
+  return {group:g.group,charge:g.charge,sym:m[0],atom:m[1],ion:m[2],ratio:m[2]/m[1],ionName:ionLabel(m[0],g.charge)}};
+function ionFrame(t,{accent,params}){
+  const d=ionPick(Math.round(params.g),Math.round(params.m)),p=seg(t,0.1,0.6),q=seg(t,0.6,0.97);
+  const k=0.5,ra=d.atom*k,ri=lerp(d.atom,d.ion,p)*k,cy=150;
+  return <>
+    <T x={280} y={10} size={13} fill={C.ink}>אטום ויון באותו קנה מידה</T>
+    <circle cx={140} cy={cy} r={ra} fill={C.soft} stroke={C.dim} strokeWidth={1.5}/>
+    <circle cx={420} cy={cy} r={ri} fill={d.charge>0?C.soft:'none'} stroke={d.charge>0?BLUE:AMBER} strokeWidth={2}/>
+    <T x={140} y={cy+4} ltr size={14} fill={C.ink}>{d.sym}</T>
+    <T x={420} y={cy+4} ltr size={14} fill={C.ink}>{d.ionName}</T>
+    <T x={140} y={282} ltr size={12} fill={C.mut}>{d.atom} pm</T>
+    <T x={420} y={282} ltr size={12} fill={d.charge>0?BLUE:AMBER}>{d.ion} pm</T>
+    {q>0.2&&<T x={280} y={310} size={13} fill={d.charge>0?BLUE:AMBER}>{d.charge>0?'הקטיון קטן מהאטום':'האניון גדול מהאטום'}: {Math.round(d.ratio*100)}% מגודל האטום</T>}
+    <T x={280} y={334} size={11} fill={C.mut}>קבוצה {d.group}. ערכי האטום כאן שייכים לטבלה היונית ושונים מהטבלה האטומית</T>
+  </>;
+}
+export const ionSpec={
+  id:'ion-radius-picker',duration:5,viewBox:'0 -26 560 370',
+  label:o=>{const d=ionPick(Math.round(o.g),Math.round(o.m));return `רדיוס האטום ${d.sym} הוא ${d.atom} פיקומטר ורדיוס היון ${d.ionName} הוא ${d.ion} פיקומטר: ${d.charge>0?'הקטיון קטן':'האניון גדול'} מהאטום`},
+  stages:[{at:0,label:'1. האטום'},{at:0.1,label:'2. היון'},{at:0.6,label:'3. ההשוואה'}],
+  params:[
+    {id:'g',label:'קבוצה (1, 2, 13, 16, 17)',min:1,max:5,step:1,value:5},
+    {id:'m',label:'מחזור (2 עד 5)',min:1,max:4,step:1,value:2}
+  ],
+  frame:(t,o)=>ionFrame(t,o)
+};
+export const IonRadiusPicker=({accent})=><AnimatedFigure spec={ionSpec} accent={accent}/>;
+
+export const inorgVisualFigures={'pe-explorer':PeExplorer,'bohr-jump':BohrJump,'debroglie-scale':DebroglieScale,'qn-picker':QnPicker,'node-counter':NodeCounter,'fill-walk':FillWalk,'zeff-slater':ZeffSlater,'ie-jump-group':IeJumpGroup,'xps-builder':XpsBuilder,'ea-sign':EaSign,'ion-radius-picker':IonRadiusPicker};
 export const inorgVisualSchematic=new Set([]);

@@ -290,7 +290,7 @@ export function checkCourse({repoRoot, courseId, scanFiles, treeRoot, only, extr
   const texts = [];
   for (const f of scanFiles.filter(isExercise)) {
     if (f.scanned === false) continue;
-    try { texts.push({file: f.rel, kind: f.kind, pages: pagesOf(f), ocr: [...(ocrd.get(f.sha256) || [])]}); } catch { /* unreadable files are already reported elsewhere */ }
+    try { texts.push({file: f.rel, abs: path.join(treeRoot, f.rel), kind: f.kind, pages: pagesOf(f), ocr: [...(ocrd.get(f.sha256) || [])]}); } catch { /* unreadable files are already reported elsewhere */ }
   }
   return {topics, findings, inventory, recitations: rc.rows, texts};
 }

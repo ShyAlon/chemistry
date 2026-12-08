@@ -34,7 +34,7 @@ const {gc2E9Figures,choose,oneSideFraction,gibbs,crossoverT,kFromG,fmtSci:fmtSci
 const {gc2E10Figures,conc,halfLife,successiveHalfLives,linearQuantity,rateFactor,linesSpec,halvesSpec,K_LESSON}=await import(path.join(tmp,'figures-gc2-visual-e10.js'));
 const {gc2E11Figures,kRatio,barrier,deltaH,mmFraction,arrSpec,catSpec,mmSpec}=await import(path.join(tmp,'figures-gc2-visual-e11.js'));
 const {gc2E12Figures,REDOX,electronsGained,chargeAtStep,STEPS,redoxSpec,stepSpec}=await import(path.join(tmp,'figures-gc2-visual-e12.js'));
-const {inorgVisualFigures,photoelectric,bohrE,bohrJump,deBroglie,qnPick,nodes,fillConfig,fillText,fillBoxes,HC_EV_NM,peSpec,bohrSpec,dbSpec,qnSpec,nodeSpec,fillSpec}=await import(path.join(tmp,'figures-84102-visual.js'));
+const {inorgVisualFigures,slaterZeff,jumpGroup,xpsPeaks,zeffSpec,jumpSpec,xpsSpec,photoelectric,bohrE,bohrJump,deBroglie,qnPick,nodes,fillConfig,fillText,fillBoxes,HC_EV_NM,peSpec,bohrSpec,dbSpec,qnSpec,nodeSpec,fillSpec}=await import(path.join(tmp,'figures-84102-visual.js'));
 const {gc2E13Figures,E0:E0e13,cellE0,nernst,cdElectrode,cellSpec,nernstSpec}=await import(path.join(tmp,'figures-gc2-visual-e13.js'));
 fs.rmSync(tmp,{recursive:true,force:true});
 
@@ -322,7 +322,16 @@ test('Inorganic visuals reproduce the lesson numbers',()=>{
  for(let Z=1;Z<=36;Z++)assert.equal(Object.values(fillConfig(Z)).reduce((x,y)=>x+y,0),Z,'Z='+Z);
  assert.equal(fillText(24),'[Ar]4s¹3d⁵');assert.equal(fillText(29),'[Ar]4s¹3d¹⁰');assert.equal(fillText(6),'[He]2s²2p²');assert.equal(fillText(26),'[Ar]4s²3d⁶');
  assert.deepEqual(fillBoxes('2p',2),[1,1,0]);assert.deepEqual(fillBoxes('2p',4),[2,1,1]);
- for(const sp of [peSpec,bohrSpec,dbSpec,qnSpec,nodeSpec,fillSpec]){
+ // Z_eff from the lesson's rule of thumb: Na 2.2, Cl 6.1, F 5.2, and +0.65 per proton inside a period
+ assert.ok(Math.abs(slaterZeff(11).Zeff-2.2)<1e-9);assert.ok(Math.abs(slaterZeff(17).Zeff-6.1)<1e-9);assert.ok(Math.abs(slaterZeff(9).Zeff-5.2)<1e-9);
+ for(let Z=12;Z<=18;Z++)assert.ok(Math.abs(slaterZeff(Z).Zeff-slaterZeff(Z-1).Zeff-0.65)<1e-9,'Z='+Z);
+ for(let Z=3;Z<=18;Z++){const d=slaterZeff(Z);assert.ok(d.Zeff>=1&&d.Zeff<=Z,'bounds Z='+Z)}
+ // ionisation jump: group 1, 2 follow k; k = 3 to 8 give groups 13 to 18
+ assert.deepEqual([1,2,3,4,8].map(k=>jumpGroup(k).group),[1,2,13,14,18]);
+ // photoelectron peaks: Mg has four (1s 2s 2p 3s), Na four, Al five (3p), Ne three
+ assert.deepEqual(xpsPeaks(12).map(d=>d.sub),['1s','2s','2p','3s']);assert.equal(xpsPeaks(11).length,4);assert.equal(xpsPeaks(13).length,5);assert.equal(xpsPeaks(10).length,3);
+ assert.equal(xpsPeaks(12).find(d=>d.sub==='2p').count,6);
+ for(const sp of [peSpec,bohrSpec,dbSpec,qnSpec,nodeSpec,fillSpec,zeffSpec,jumpSpec,xpsSpec]){
   const o=Object.fromEntries(sp.params.map(p=>[p.id,p.value]));
   assert.ok(sp.label(o).length>20);
   for(const t of [0,0.5,1])assert.doesNotThrow(()=>render(sp.frame(t,{accent:'#71e4f4',params:o})),sp.id);

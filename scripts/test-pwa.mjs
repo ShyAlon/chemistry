@@ -45,6 +45,37 @@ const shot=async name=>{if(out)await writeFile(path.join(out,name+'.png'),Buffer
  const progress='{"P7":{"answers":{},"complete":true,"score":5}}';
  await js(`localStorage.setItem('spectra-course-84102-progress-v1',${JSON.stringify(progress)});true`);
  await shot('iphone-install-offline-ready');await js(`document.querySelector('.ra-close').click();true`);
+
+ // Installed-app navigation: standalone display mode shows a back button and reopens on the last viewed page.
+ // iOS reports the installed app through navigator.standalone; the test page reads it from localStorage.
+ await call('Page.addScriptToEvaluateOnNewDocument',{source:`Object.defineProperty(Navigator.prototype,'standalone',{get(){return localStorage.getItem('test-standalone')==='1'},configurable:true})`});
+ const standalone=async on=>js(`localStorage.setItem('test-standalone',${on?"'1'":"'0'"});true`);
+ const hashNow=()=>js(`location.hash`);const view=()=>js(`JSON.parse(localStorage.getItem('spectra-last-view')||'null')`);
+ const leave=async()=>{await call('Page.navigate',{url:origin+'/leave-page'});await wait(`location.pathname==='/leave-page'&&document.readyState==='complete'`)};
+ const fresh=async hash=>{await leave();await navigate(hash)};
+ await standalone(false);await js(`localStorage.removeItem('spectra-last-view');true`);
+ await fresh('#course/84102/P7');await wait(`document.querySelector('.theory')?.textContent.length>100`);
+ assert.equal(await js(`!!document.querySelector('.pwa-back')`),false,'No back button in a normal browser tab');
+ assert.equal(await view(),null,'A normal browser tab remembers nothing');await shot('iphone-browser-no-back-button');
+ await standalone(true);
+ await fresh('#course/84102/P7');await wait(`!!document.querySelector('.pwa-back')`);
+ await js(`window.scrollTo(0,600);true`);await wait(`window.scrollY>300`);await wait(`(JSON.parse(localStorage.getItem('spectra-last-view')||'null')?.y||0)>300`);
+ assert.equal((await view()).route,'course/84102/P7');await js(`window.scrollTo(0,0);true`);await shot('iphone-standalone-back-button');await js(`window.scrollTo(0,600);true`);await wait(`(JSON.parse(localStorage.getItem('spectra-last-view')||'null')?.y||0)>300`);
+ await fresh('');await wait(`document.querySelector('.theory')?.textContent.length>100`);
+ assert.equal(await hashNow(),'#course/84102/P7','Reopening on the bare address returns to the last page');
+ await wait(`window.scrollY>250`);
+ await fresh('#course/84102/P8');await wait(`document.querySelector('.theory')?.textContent.length>100`);
+ assert.equal(await hashNow(),'#course/84102/P8','A link with its own page wins over the remembered one');
+ await leave();await js(`localStorage.setItem('spectra-last-view',JSON.stringify({route:'course/84102/P99',y:0}));true`);
+ await navigate('');await wait(`!!document.querySelector('.header')`);
+ assert.equal(await js(`location.hash.replace('#','')`),'','A removed topic falls back to the home page');assert.equal(await js(`!!document.querySelector('.pwa-back')`),false,'No back button on the home page');
+ await fresh('#course/84102');await wait(`!!document.querySelector('.pwa-back')`);
+ await js(`location.hash='course/84102/P7';true`);await wait(`document.querySelector('.theory')?.textContent.length>100`);
+ await js(`document.querySelector('.pwa-back').click();true`);await wait(`location.hash==='#course/84102'`);
+ await fresh('#course/84102/P7');await wait(`!!document.querySelector('.pwa-back')`);await js(`document.querySelector('.pwa-back').click();true`);await wait(`location.hash==='#course/84102'`);
+ await js(`location.hash='';true`);await wait(`localStorage.getItem('spectra-last-view')===null`);
+ await fresh('');await wait(`!!document.querySelector('.header')`);assert.equal(await js(`location.hash.replace('#','')`),'','Leaving on the home page reopens on the home page');
+ await standalone(false);
  offline=true;
  await call('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
  await navigate('#course/84102/P7');assert.ok(await js(`document.querySelector('.theory').textContent.length>100`));

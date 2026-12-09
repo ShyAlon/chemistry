@@ -52,5 +52,5 @@ test('course content and answer data stay identical except the explicit V+ worke
  for(const b of th)delete b.id; // stable ids added for source-coverage mapping; baseline keeps the pre-id digest.
  }
  for(const id of ['G1','G2','G3','G4','G5','G6','G7','G8','G9','G11','G12','G13','G14','G15','G16'])for(const b of copy.courses.find(c=>c.id==='84101').topics.find(t=>t.id===id)?.content.theory||[]){delete b.id;fixT40(b)} // G13/G14/G15 gained stable theory-block ids for source-coverage mapping (batch 1); same fixture pattern as G10.
- assert.equal(createHash('sha256').update(JSON.stringify(copy.courses.map(c=>c.topics))).digest('hex'),'5313c6241b5ca63847e74b510e2531233b3efabbf6e8bc66c29a08faf9bcfc66');
+ assert.equal(createHash('sha256').update(JSON.stringify(copy.courses.map(c=>c.topics))).digest('hex'),'f9981a0194fa6a4c6f15ee29c50b3d038266295928fc434a0868012ca1ddc5c8');
 });

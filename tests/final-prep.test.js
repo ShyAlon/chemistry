@@ -89,6 +89,8 @@ test('final preparation is append-only on exact reviewed main; every other byte 
   th.find(b=>(b.text||'').includes('המהלך החופשי הממוצע λ')).text='המהלך החופשי הממוצע λ הוא המרחק שמולקולה עוברת בין התנגשות להתנגשות. הוא מתקצר כשהלחץ עולה (יותר מולקולות בדרך) וכשהמולקולות גדולות (קוטר ρ גדול — שטח חתך גדול יותר).';
   const cvb=th.find(b=>(b.text||'').includes('אלו ערכי מינימום'));
   cvb.text=cvb.text.replace('מתעוררת ו-Cv גדל מעבר להם, וגם סביב טמפרטורת החדר הערכים הנמדדים בגזים ממשיים מעט גבוהים מהמודל הקלאסי. לכן','מתעוררת ו-Cv גדל מעבר להם. לכן');}
+ // G9 enrichment-layer paragraph (converted notation block) is not in the topic JSON, so the content-text fixture cannot reach it; restore the reviewed wording here.
+ {const g=original.courses.find(c=>c.id==='84101').topics.find(t=>t.id==='G9').content.theory.find(b=>(b.text||'').includes('היחידה הקובעת את R'));g.text=g.text.replace('היא שגיאת היחידות הנפוצה. והטמפרטורה','היא שגיאת היחידות הנפוצה בקורס. והטמפרטורה')}
  assert.equal(createHash('sha256').update(JSON.stringify(original)).digest('hex'),'b906701f6c39d2883ee94a731810ba9d40fd78e6df7b6e2683e06bb95fa19da0');
  assert.equal(course.topics.length,16);
  for(const [id,add] of Object.entries(layer)){

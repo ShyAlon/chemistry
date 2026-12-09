@@ -15,8 +15,8 @@
   "status": "done",
   "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "e5102e707d9467facce4aefa25aacc1ddbdf75ee3a5e593c492a44d75b848b73",
-  "contentSha256": "c2e04a1dd63e0a1d911a9f7fe85700c5e7c395873c49ae021cdf15e8a55df60f",
-  "unitMapSha256": "fee432f1e27c6c1c7f7340695147047fc7e2e85dfe301f90c9bd28ad4eaa61a8",
+  "contentSha256": "a56f3728343a2e2570e85bb5bb7acaee666db90000791a6a153fc7e250a53f7a",
+  "unitMapSha256": "ae5d0242464d429607dd48a61ddecbcb78143ed211d77bc8fe319e5833a61b54",
   "figuresSha256": "d39a7678e317ab582b4c10e309200e220c8db8a8d5a7c180fd2c6710f49ea39c",
   "adminPagesAttested": [
    1
@@ -886,6 +886,20 @@
     "theory:E3-t58"
    ],
    "rationale": "ציורי מחבר: אדוקט לואיס, ציר תחמוצות ומים אמפוטריים. סכמטיים, אינם שקופיות."
+  },
+  {
+   "id": "a10",
+   "targets": [
+    "theory:E3-t59"
+   ],
+   "rationale": "ציור של המחבר: אלקטרוליט חזק, חלש ולא אלקטרוליט ברמת החלקיקים ובמוליכות, מהדוגמאות של הנושא. אינו שקופית."
+  },
+  {
+   "id": "a11",
+   "targets": [
+    "theory:E3-t60"
+   ],
+   "rationale": "סימולטור של המחבר: זוג צמוד עם pKa ו-pKb שסכומם 14, מערכי Ka שברשימת הנושא. אינו שקופית."
   }
  ]
 }

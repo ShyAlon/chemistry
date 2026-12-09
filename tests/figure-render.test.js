@@ -15,7 +15,7 @@ for(const d of fs.readdirSync(process.cwd()))if(d.startsWith('.figrender-'))fs.r
 const tmp=fs.mkdtempSync(path.join(process.cwd(),'.figrender-'));
 const esbuild=await import('esbuild');
 await esbuild.build({
- entryPoints:['figures-gc1.jsx','figures-gc1-visual.jsx','figures-nano-visual.jsx','figures-84102-visual.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx','figures-gc2-visual-e45.jsx','figures-gc2-visual-e6.jsx','figures-gc2-visual-e7.jsx','figures-gc2-visual-e8.jsx','figures-gc2-visual-e9.jsx','figures-gc2-visual-e10.jsx','figures-gc2-visual-e11.jsx','figures-gc2-visual-e12.jsx','figures-gc2-visual-e13.jsx','figures-gc2-visual-e1b.jsx','figures-gc2-visual-e2b.jsx','figures-gc2-visual-e3b.jsx','figures-gc2-visual-e4b.jsx'].map(f=>'src/'+f),
+ entryPoints:['figures-gc1.jsx','figures-gc1-visual.jsx','figures-nano-visual.jsx','figures-84102-visual.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx','figures-gc2-visual-e45.jsx','figures-gc2-visual-e6.jsx','figures-gc2-visual-e7.jsx','figures-gc2-visual-e8.jsx','figures-gc2-visual-e9.jsx','figures-gc2-visual-e10.jsx','figures-gc2-visual-e11.jsx','figures-gc2-visual-e12.jsx','figures-gc2-visual-e13.jsx','figures-gc2-visual-e1b.jsx','figures-gc2-visual-e2b.jsx','figures-gc2-visual-e3b.jsx','figures-gc2-visual-e4b.jsx','figures-gc2-visual-e5b.jsx'].map(f=>'src/'+f),
  outdir:tmp,bundle:true,format:'esm',platform:'node',logLevel:'silent',
  jsxFactory:'bidiElement',jsxFragment:'React.Fragment',external:['react'],
 });
@@ -37,6 +37,7 @@ const {gc2E12Figures,REDOX,electronsGained,chargeAtStep,STEPS,redoxSpec,stepSpec
 const {inorgVisualFigures,eaSign,ionPick,IONIC_RADII,eaSpec,ionSpec,slaterZeff,jumpGroup,xpsPeaks,zeffSpec,jumpSpec,xpsSpec,photoelectric,bohrE,bohrJump,deBroglie,qnPick,nodes,fillConfig,fillText,fillBoxes,HC_EV_NM,peSpec,bohrSpec,dbSpec,qnSpec,nodeSpec,fillSpec,bandClass,bandSpec,photonGap,photonSpec,niRatio,carrierSpec,dopantCount,dopeSpec,coulombPick,coulombSpec,bornHaber,bhSpec,ratioPick,ratioSpec,hydridePick,hydrideSpec}=await import(path.join(tmp,'figures-84102-visual.js'));
 const {gc1VisualFigures,isotopePick,daltonPick,daltonPress,vpPick,colligPick,isotopeSpec,daltonSpec,vpSpec,colligSpec}=await import(path.join(tmp,'figures-gc1-visual.js'));
 const {nanoVisualFigures,gapPick,cdsePick,gapSpec,cdseSpec}=await import(path.join(tmp,'figures-nano-visual.js'));
+const {gc2E5bFigures,waterPH,bufferPH,waterBufSpec}=await import(path.join(tmp,'figures-gc2-visual-e5b.js'));
 const {gc2E4bFigures,pickSalt,SALTS,saltSpec}=await import(path.join(tmp,'figures-gc2-visual-e4b.js'));
 const {gc2E3bFigures,ELECTROLYTES,PAIRS,pickPair,pickElectrolyte,electrolyteSpec,pairSpec}=await import(path.join(tmp,'figures-gc2-visual-e3b.js'));
 const {gc2E2bFigures,STRESSES,pickStress,volumeRatio,volumeDir,VOLUME_RXN,stressSpec,volumeSpec}=await import(path.join(tmp,'figures-gc2-visual-e2b.js'));
@@ -49,7 +50,7 @@ test('the test resolver mirrors the production chain in main.jsx',()=>{
  assert.ok(mainSrc.includes('radiiFigures[props.id]||gc2VisualFigures[props.id]||lewisFigures[props.id]||vseprFigures[props.id]||moFigures[props.id]||heteroMoFigures[props.id]'),
   'main.jsx resolver chain changed; update figure-render.test.js to match');
 });
-const resolve=id=>inorgVisualFigures[id]||gc1VisualFigures[id]||nanoVisualFigures[id]||radiiFigures[id]||gc2VisualFigures[id]||gc2E45Figures[id]||gc2E6Figures[id]||gc2E7Figures[id]||gc2E8Figures[id]||gc2E9Figures[id]||gc2E10Figures[id]||gc2E11Figures[id]||gc2E12Figures[id]||gc2E13Figures[id]||gc2E1bFigures[id]||gc2E2bFigures[id]||gc2E3bFigures[id]||gc2E4bFigures[id]||gc2E13Figures[id]||gc2E12Figures[id]||gc2E11Figures[id]||lewisFigures[id]||vseprFigures[id]||moFigures[id]||heteroMoFigures[id];
+const resolve=id=>inorgVisualFigures[id]||gc1VisualFigures[id]||nanoVisualFigures[id]||radiiFigures[id]||gc2VisualFigures[id]||gc2E45Figures[id]||gc2E6Figures[id]||gc2E7Figures[id]||gc2E8Figures[id]||gc2E9Figures[id]||gc2E10Figures[id]||gc2E11Figures[id]||gc2E12Figures[id]||gc2E13Figures[id]||gc2E1bFigures[id]||gc2E2bFigures[id]||gc2E3bFigures[id]||gc2E4bFigures[id]||gc2E5bFigures[id]||gc2E13Figures[id]||gc2E12Figures[id]||gc2E11Figures[id]||lewisFigures[id]||vseprFigures[id]||moFigures[id]||heteroMoFigures[id];
 
 test('every topic-inline figure resolves and renders to an svg',()=>{
  const ids=[];
@@ -474,4 +475,17 @@ test('Equilibrium of acids and bases salt visual reproduces the lesson constants
  assert.ok(pickSalt(2).pH>7&&pickSalt(3).pH<7);assert.ok(Math.abs(pickSalt(3).K*1.8e-5-1e-14)<1e-24);
  const o=Object.fromEntries(saltSpec.params.map(p=>[p.id,p.value]));assert.ok(saltSpec.label(o).length>20);
  for(let v=1;v<=SALTS.length;v++)for(const t of [0,0.5,1])assert.doesNotThrow(()=>render(saltSpec.frame(t,{accent:'#71e4f4',params:{...o,s:v}})),'salt '+v);
+});
+
+test('Buffers extra visual reproduces the lesson numbers',()=>{
+ // the lesson's drop: 0.05 mL of 1 M HCl in 100 mL water goes from pH 7 to about 3.3 (a 3.7 unit drop); base side mirrors to 10.7
+ assert.ok(Math.abs(waterPH(1,1)-3.3)<0.01);assert.ok(Math.abs(waterPH(2,1)-10.7)<0.01);assert.equal(waterPH(1,0),7);
+ // buffer: 10 mmol each of acid and conjugate base, pKa 3.74; one drop moves the pH by well under 0.01 in either direction
+ assert.ok(Math.abs(bufferPH(1,0)-3.745)<0.001);assert.ok(Math.abs(bufferPH(1,1)-bufferPH(1,0))<0.01&&bufferPH(1,1)<bufferPH(1,0));assert.ok(bufferPH(2,1)>bufferPH(2,0));
+ // the buffer always moves far less than water for the same drops
+ for(const k of [1,2])for(let n=1;n<=10;n++)assert.ok(Math.abs(bufferPH(k,n)-bufferPH(k,0))<Math.abs(waterPH(k,n)-7)/100,k+' '+n);
+ const th=JSON.parse(fs.readFileSync(new URL('../src/content/general-chemistry-2/topics/E5.json',import.meta.url),'utf8')).content.theory;
+ const text=th.map(b=>b.text||'').join('\n');assert.ok(text.includes('טיפה אחת (0.05 mL) של 1 M HCl')&&text.includes('3.3'));
+ const o=Object.fromEntries(waterBufSpec.params.map(p=>[p.id,p.value]));assert.ok(waterBufSpec.label(o).length>20);
+ for(const k of [1,2])for(const n of [1,5,10])for(const t of [0,0.5,1])assert.doesNotThrow(()=>render(waterBufSpec.frame(t,{accent:'#71e4f4',params:{n,kind:k}})),'buf '+k+' '+n);
 });

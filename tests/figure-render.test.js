@@ -34,7 +34,7 @@ const {gc2E9Figures,choose,oneSideFraction,gibbs,crossoverT,kFromG,fmtSci:fmtSci
 const {gc2E10Figures,conc,halfLife,successiveHalfLives,linearQuantity,rateFactor,linesSpec,halvesSpec,K_LESSON}=await import(path.join(tmp,'figures-gc2-visual-e10.js'));
 const {gc2E11Figures,kRatio,barrier,deltaH,mmFraction,arrSpec,catSpec,mmSpec}=await import(path.join(tmp,'figures-gc2-visual-e11.js'));
 const {gc2E12Figures,REDOX,electronsGained,chargeAtStep,STEPS,redoxSpec,stepSpec}=await import(path.join(tmp,'figures-gc2-visual-e12.js'));
-const {inorgVisualFigures,eaSign,ionPick,IONIC_RADII,eaSpec,ionSpec,slaterZeff,jumpGroup,xpsPeaks,zeffSpec,jumpSpec,xpsSpec,photoelectric,bohrE,bohrJump,deBroglie,qnPick,nodes,fillConfig,fillText,fillBoxes,HC_EV_NM,peSpec,bohrSpec,dbSpec,qnSpec,nodeSpec,fillSpec}=await import(path.join(tmp,'figures-84102-visual.js'));
+const {inorgVisualFigures,eaSign,ionPick,IONIC_RADII,eaSpec,ionSpec,slaterZeff,jumpGroup,xpsPeaks,zeffSpec,jumpSpec,xpsSpec,photoelectric,bohrE,bohrJump,deBroglie,qnPick,nodes,fillConfig,fillText,fillBoxes,HC_EV_NM,peSpec,bohrSpec,dbSpec,qnSpec,nodeSpec,fillSpec,bandClass,bandSpec,photonGap,photonSpec,niRatio,carrierSpec,dopantCount,dopeSpec}=await import(path.join(tmp,'figures-84102-visual.js'));
 const {gc2E13Figures,E0:E0e13,cellE0,nernst,cdElectrode,cellSpec,nernstSpec}=await import(path.join(tmp,'figures-gc2-visual-e13.js'));
 fs.rmSync(tmp,{recursive:true,force:true});
 
@@ -339,9 +339,22 @@ test('Inorganic visuals reproduce the lesson numbers',()=>{
    const nums=[...line.text.matchAll(/(\d+)/g)].map(m=>+m[1]).filter(n=>n>30);
    assert.deepEqual(g.members.flatMap(m=>[m[1],m[2]]),nums,'group '+g.group)}}
  assert.ok(Math.abs(ionPick(5,2).ratio-167/99)<1e-12);assert.ok(ionPick(1,2).ratio<1&&ionPick(4,2).ratio>1);assert.equal(ionPick(5,2).ionName,'Cl⁻');assert.equal(ionPick(4,1).ionName,'O²⁻');assert.equal(ionPick(3,2).ionName,'Al³⁺');
- for(const sp of [peSpec,bohrSpec,dbSpec,qnSpec,nodeSpec,fillSpec,zeffSpec,jumpSpec,xpsSpec,eaSpec,ionSpec]){
+ for(const sp of [peSpec,bohrSpec,dbSpec,qnSpec,nodeSpec,fillSpec,zeffSpec,jumpSpec,xpsSpec,eaSpec,ionSpec,bandSpec,photonSpec,carrierSpec,dopeSpec]){
   const o=Object.fromEntries(sp.params.map(p=>[p.id,p.value]));
   assert.ok(sp.label(o).length>20);
   for(const t of [0,0.5,1])assert.doesNotThrow(()=>render(sp.frame(t,{accent:'#71e4f4',params:o})),sp.id);
  }
+});
+
+test('solid-state visuals reproduce the lesson numbers',()=>{
+ const ss=id=>JSON.parse(fs.readFileSync(new URL('../src/content/solid-state/topics/'+id+'.json',import.meta.url),'utf8')).content.theory.map(b=>b.text||'').join(' ');
+ // SS5: classes by gap, the 1 to 3 eV rule of thumb and the two exceptions below 1 eV
+ assert.equal(bandClass(0),'metal');assert.equal(bandClass(0.67),'semi');assert.equal(bandClass(1.12),'semi');assert.equal(bandClass(3),'insul');assert.ok(ss('SS5').includes('0.67')&&ss('SS5').includes('0.16'));
+ // SS6: the worked example (2 eV photon, Eg 1.7 eV) gives 0.3 eV of heat and a 1.7 eV emission
+ const w=photonGap(620,1.7);assert.ok(Math.abs(w.E-2)<1e-12&&Math.abs(w.heat-0.3)<1e-12&&Math.abs(1240/w.emitNm-1.7)<1e-9);assert.ok(ss('SS6').includes('0.3 eV')&&ss('SS6').includes('1.7 eV'));
+ assert.equal(photonGap(1100,1.7).abs,false);assert.ok(w.emitNm>620);
+ // SS7: ratio is 1 at 300 K, grows with T and grows faster for a larger gap
+ assert.ok(Math.abs(niRatio(1.12,300)-1)<1e-12);assert.ok(niRatio(1.12,400)>100&&niRatio(1.12,250)<1);assert.ok(niRatio(2,400)>niRatio(1,400));
+ // SS8: 2e-6 of Ge (Vm 13.57) gives the lesson's 4.44e22 hosts and 8.87e16 carriers
+ const dc=dopantCount(2,-6,2);assert.ok(Math.abs(dc.host/4.44e22-1)<2e-3&&Math.abs(dc.n/8.87e16-1)<2e-3&&dc.carrier==='e'&&dopantCount(2,-6,1).carrier==='h');assert.ok(ss('SS8').includes('8.87')&&ss('SS8').includes('4.44'));
 });

@@ -35,7 +35,7 @@ function peFrame(t,{accent,params}){
     {emits?Array.from({length:Math.min(N,10)},(_,i)=>{const x=345+i*19,len=lerp(10,70,Math.min(Ek/6,1))*q;return <g key={i}>
       <Dot cx={x} cy={166-len} r={4} fill={GREEN}/>
       <L x1={x} y1={166} x2={x} y2={166-len} stroke={GREEN} w={1.4} opacity={0.6}/></g>}):
-    <T x={430} y={120} size={13} fill={C.warn}>לא יוצא אף אלקטרון</T>}
+    <T x={455} y={120} size={13} fill={C.warn}>לא יוצא אף אלקטרון</T>}
     <T x={280} y={290} ltr size={13} fill={emits?GREEN:C.warn}>λ = {Math.round(lam)} nm   Eₖ = {Ek.toFixed(2)} eV</T>
     <T x={280} y={312} size={11} fill={C.mut}>{emits?'עוצמה גבוהה יותר מוסיפה אלקטרונים, לא אנרגיה קינטית גדולה יותר':'מתחת לסף, הגברת העוצמה לא עוזרת: כל פוטון בודד חלש מדי'}</T>
   </>;
@@ -309,7 +309,7 @@ function xpsFrame(t,{accent,params}){
   </>;
 }
 export const xpsSpec={
-  id:'xps-builder',duration:5,viewBox:'0 -26 560 350',
+  id:'xps-builder',duration:5,viewBox:'0 -26 560 360',
   label:o=>{const Z=Math.round(o.Z),pk=xpsPeaks(Z);return `ספקטרום XPS של היסוד מספר ${Z}: ${pk.length} פסגות, תתי-קליפות ${pk.map(d=>d.sub+' עם '+d.count+' אלקטרונים').join(', ')}`},
   stages:[{at:0,label:'1. בוחרים יסוד'},{at:0.1,label:'2. הפסגות'},{at:0.8,label:'3. הספירה'}],
   params:[{id:'Z',label:'מספר אטומי Z',min:3,max:18,step:1,value:12}],
@@ -384,5 +384,115 @@ export const ionSpec={
 };
 export const IonRadiusPicker=({accent})=><AnimatedFigure spec={ionSpec} accent={accent}/>;
 
-export const inorgVisualFigures={'pe-explorer':PeExplorer,'bohr-jump':BohrJump,'debroglie-scale':DebroglieScale,'qn-picker':QnPicker,'node-counter':NodeCounter,'fill-walk':FillWalk,'zeff-slater':ZeffSlater,'ie-jump-group':IeJumpGroup,'xps-builder':XpsBuilder,'ea-sign':EaSign,'ion-radius-picker':IonRadiusPicker};
+// Solid state SS5 to SS8: band classes by gap, photon against gap, carrier density against temperature and dopant counting.
+// Numbers come from the lessons: 1 to 3 eV semiconductor range, E ≈ 1240/λ, ni ∝ T^(3/2)·exp(−Eg/2kT), N_host = N_A/Vm.
+export const KB_EV=8.617e-5;
+export const bandClass=Eg=>Eg<=0?'metal':Eg<3?'semi':'insul';
+function bandFrame(t,{accent,params}){
+  const Eg=Math.max(0,Math.min(6,params.Eg)),cls=bandClass(Eg),p=seg(t,0.1,0.6),q=seg(t,0.6,0.97);
+  const gap=lerp(0,Eg*36,p),vbTop=240,cbBottom=cls==='metal'?vbTop+16:vbTop-gap,col=cls==='metal'?AMBER:cls==='semi'?GREEN:BLUE;
+  const name=cls==='metal'?'מתכת: אין פער, הפסים נוגעים או חופפים':cls==='semi'?'מוליך למחצה: פער קטן':'מבודד: פער גדול';
+  return <>
+    <T x={280} y={-10} size={13} fill={C.ink}>פס הערכיות, פס ההולכה והפער ביניהם</T>
+    <rect x={120} y={vbTop} width={170} height={40} fill={C.soft} stroke={BLUE} strokeWidth={1.6} rx={3}/>
+    <rect x={120} y={cbBottom-40} width={170} height={40} fill="none" stroke={AMBER} strokeWidth={1.6} rx={3} strokeDasharray="5 3"/>
+    <T x={205} y={vbTop+25} size={12} fill={C.ink}>פס הערכיות (מלא)</T>
+    <T x={205} y={cbBottom-15} size={12} fill={C.mut}>פס ההולכה (ריק)</T>
+    {cls!=='metal'&&gap>4&&<><L x1={330} y1={vbTop} x2={330} y2={cbBottom} stroke={col} w={2.4}/><Dot cx={330} cy={cbBottom} r={4.5} fill={col}/>
+      <T x={345} y={(vbTop+cbBottom)/2+4} anchor="start" ltr size={12} fill={col}>Eg = {Eg.toFixed(2)} eV</T></>}
+    {cls==='metal'&&<T x={345} y={vbTop-4} anchor="start" size={12} fill={AMBER}>Eg = 0, אין פער</T>}
+    <T x={280} y={304} size={13} fill={col}>{name}</T>
+    {q>0.2&&<T x={280} y={326} size={11} fill={C.mut}>{cls==='semi'&&Eg<1?'פער קטן מאחד אלקטרון־וולט: מחוץ לכלל האצבע, ועדיין מוליך למחצה':cls==='semi'?'בתוך כלל האצבע של אחד עד שלושה אלקטרון־וולט':cls==='insul'?'מעל שלושה אלקטרון־וולט: האלקטרונים קשורים היטב':'אלקטרונים נעים בחופשיות'}</T>}
+  </>;
+}
+export const bandSpec={
+  id:'band-gap-picker',duration:5,viewBox:'0 -26 560 360',
+  label:o=>{const c=bandClass(o.Eg);return `פער אנרגיה של ${Number(o.Eg).toFixed(2)} אלקטרון־וולט: ${c==='metal'?'אין פער, החומר מתכת':c==='semi'?'פער קטן, החומר מוליך למחצה':'פער גדול, החומר מבודד'}.`},
+  stages:[{at:0,label:'1. הפסים'},{at:0.1,label:'2. הפער'},{at:0.6,label:'3. הסיווג'}],
+  params:[{id:'Eg',label:'הפער Eg ב-eV',min:0,max:6,step:0.05,value:0.67}],
+  frame:(t,o)=>bandFrame(t,o)
+};
+export const BandGapPicker=({accent})=><AnimatedFigure spec={bandSpec} accent={accent}/>;
+
+export const photonGap=(lam,Eg)=>{const E=1240/lam,abs=E>=Eg;return {E,abs,heat:abs?E-Eg:0,emitNm:abs?1240/Eg:null}};
+function photonFrame(t,{accent,params}){
+  const d=photonGap(params.lam,params.Eg),Eg=params.Eg,p=seg(t,0.1,0.45),h=seg(t,0.45,0.7),r=seg(t,0.7,0.97);
+  const Y=e=>250-e*50,top=Y(d.E);
+  return <>
+    <T x={280} y={-10} size={13} fill={C.ink}>פוטון מול הפער: בליעה, חום ופליטה</T>
+    <L x1={40} y1={Y(0)} x2={340} y2={Y(0)} stroke={C.line} w={2}/><T x={40} y={Y(0)+16} anchor="start" size={11} fill={C.mut}>ראש פס הערכיות</T>
+    <L x1={40} y1={Y(Eg)} x2={340} y2={Y(Eg)} stroke={AMBER} w={2}/><T x={40} y={Y(Eg)-6} anchor="start" size={11} fill={AMBER}>תחתית פס ההולכה</T>
+    <L x1={200} y1={Y(0)} x2={200} y2={lerp(Y(0),top,p)} stroke={BLUE} w={2.6} dash={d.abs?undefined:'5 4'}/>
+    <Dot cx={200} cy={lerp(Y(0),top,p)} r={4.5} fill={BLUE}/>
+    {d.abs&&h>0&&<><L x1={260} y1={top} x2={260} y2={lerp(top,Y(Eg),h)} stroke={C.warn} w={2.4}/></>}
+    {d.abs&&r>0&&<><L x1={320} y1={Y(Eg)} x2={320} y2={lerp(Y(Eg),Y(0),r)} stroke={GREEN} w={2.4}/></>}
+    <T x={455} y={60} ltr size={13} fill={BLUE}>E = 1240/{Math.round(params.lam)} = {d.E.toFixed(2)} eV</T>
+    <T x={455} y={86} size={12} fill={d.abs?GREEN:C.warn}>{d.abs?'האנרגיה מספיקה: הפוטון נבלע':'האנרגיה קטנה מהפער: הפוטון לא נבלע'}</T>
+    {d.abs&&<><T x={455} y={112} size={11} fill={C.mut}>אנרגיה שנפלטת כחום</T><T x={455} y={130} ltr size={12} fill={C.warn}>{d.heat.toFixed(2)} eV</T>
+    <T x={455} y={158} size={11} fill={C.mut}>אורך גל הפליטה האפשרית</T><T x={455} y={176} ltr size={12} fill={GREEN}>{d.emitNm.toFixed(0)} nm</T>
+    <T x={455} y={200} size={11} fill={C.mut}>ארוך יותר מהנבלע</T></>}
+    <T x={280} y={284} ltr size={11} fill={C.mut}>λ = {Math.round(params.lam)} nm    Eg = {Eg.toFixed(2)} eV</T>
+  </>;
+}
+export const photonSpec={
+  id:'photon-gap-picker',duration:6,viewBox:'0 -26 560 320',
+  label:o=>{const d=photonGap(o.lam,o.Eg);return d.abs?`פוטון של ${d.E.toFixed(2)} אלקטרון־וולט נבלע: ${d.heat.toFixed(2)} נפלטים כחום ופליטה אפשרית ב-${d.emitNm.toFixed(0)} ננומטר.`:`פוטון של ${d.E.toFixed(2)} אלקטרון־וולט קטן מהפער ${Number(o.Eg).toFixed(2)} ולכן לא נבלע.`},
+  stages:[{at:0,label:'1. הפוטון'},{at:0.1,label:'2. עירור'},{at:0.45,label:'3. חום'},{at:0.7,label:'4. פליטה'}],
+  params:[{id:'lam',label:'אורך גל ב-nm',min:300,max:1600,step:10,value:620},{id:'Eg',label:'הפער Eg ב-eV',min:0.5,max:4,step:0.05,value:1.7}],
+  frame:(t,o)=>photonFrame(t,o)
+};
+export const PhotonGapPicker=({accent})=><AnimatedFigure spec={photonSpec} accent={accent}/>;
+
+export const niRatio=(Eg,T)=>Math.pow(T/300,1.5)*Math.exp(-Eg/(2*KB_EV)*(1/T-1/300));
+function carrierFrame(t,{accent,params}){
+  const Eg=params.Eg,Tk=params.T,r=niRatio(Eg,Tk),lg=Math.log10(r),p=seg(t,0.1,0.6),q=seg(t,0.6,0.97);
+  const X=k=>40+24*(Math.max(-4,Math.min(16,k))+4),x1=X(0),xr=X(lg*p);
+  return <>
+    <T x={280} y={-10} size={13} fill={C.ink}>כמה נושאים נוספים נוצרים כשמחממים</T>
+    <L x1={40} y1={150} x2={520} y2={150} stroke={C.line} w={2}/>
+    {[-4,0,4,8,12,16].map(k=><g key={k}><L x1={X(k)} y1={144} x2={X(k)} y2={156} stroke={C.line}/><T x={X(k)} y={172} ltr size={10} fill={C.mut}>10{k<0?'⁻'+sup(-k):sup(k)}</T></g>)}
+    <Dot cx={x1} cy={150} r={5} fill={C.dim}/><T x={x1} y={132} ltr size={11} fill={C.mut}>300 K</T>
+    <Dot cx={xr} cy={150} r={6} fill={lg>=0?GREEN:BLUE}/><T x={xr} y={116} ltr size={11} fill={lg>=0?GREEN:BLUE}>{Math.round(Tk)} K</T>
+    <T x={280} y={214} ltr size={13} fill={C.ink}>nᵢ(T) / nᵢ(300 K) = {sci(r,1)}</T>
+    {q>0.2&&<T x={280} y={244} size={12} fill={lg>=0?GREEN:BLUE}>{Tk>300?'חימום יוצר הרבה יותר זוגות אלקטרון-חור':Tk<300?'קירור מצמצם את מספר הזוגות':'אותה טמפרטורה: אותו מספר נושאים'}</T>}
+    {q>0.2&&<T x={280} y={268} size={11} fill={C.mut}>ציר לוגריתמי: כל שנתה היא פי 10000 מהקודמת. פער גדול יותר מגדיל את הקפיצה</T>}
+    <T x={280} y={286} ltr size={11} fill={C.mut}>Eg = {Eg.toFixed(2)} eV    T = {Math.round(Tk)} K</T>
+  </>;
+}
+export const carrierSpec={
+  id:'carrier-temperature',duration:5,viewBox:'0 -26 560 320',
+  label:o=>`צפיפות הנושאים האינטרינסית ב-${Math.round(o.T)} קלווין לעומת 300 קלווין, עם פער ${Number(o.Eg).toFixed(2)} אלקטרון־וולט: פי ${sci(niRatio(o.Eg,o.T),1)}.`,
+  stages:[{at:0,label:'1. הנתונים'},{at:0.1,label:'2. השינוי'},{at:0.6,label:'3. המשמעות'}],
+  params:[{id:'Eg',label:'הפער Eg ב-eV',min:0.5,max:3,step:0.05,value:1.12},{id:'T',label:'טמפרטורה ב-K',min:250,max:700,step:10,value:400}],
+  frame:(t,o)=>carrierFrame(t,o)
+};
+export const CarrierTemperature=({accent})=><AnimatedFigure spec={carrierSpec} accent={accent}/>;
+
+export const NA_AVO=6.02e23,VM_GE=13.57;
+export const dopantCount=(mant,exp,type)=>{const f=mant*Math.pow(10,exp),host=NA_AVO/VM_GE;return {f,host,n:f*host,perAtoms:Math.round(1/f),carrier:type>=2?'e':'h'}};
+function dopeFrame(t,{accent,params}){
+  const d=dopantCount(Math.round(params.mant),Math.round(params.exp),Math.round(params.g)),p=seg(t,0.1,0.5),q=seg(t,0.5,0.97),n=d.carrier==='e';
+  const col=n?GREEN:AMBER;
+  return <>
+    <T x={280} y={-10} size={13} fill={C.ink}>ספירת נושאים בגרמניום מסומם</T>
+    {Array.from({length:60},(_,i)=>{const x=60+(i%12)*20,y=20+Math.floor(i/12)*20,hit=i===27;return <Dot key={i} cx={x} cy={y} r={hit?6:3.5} fill={hit?col:C.dim}/>})}
+    <T x={180} y={132} size={11} fill={C.mut}>אטום זיהום אחד מתוך כל {d.perAtoms.toLocaleString('en-US')} אטומי מארח</T>
+    <T x={450} y={22} size={11} fill={C.mut}>שבר הזיהום</T><T x={450} y={42} ltr size={12} fill={C.ink}>{sci(d.f,1)}</T>
+    {p>0.3&&<><T x={450} y={80} size={11} fill={C.mut}>אטומי מארח בסנטימטר מעוקב</T><T x={450} y={100} ltr size={12} fill={C.ink}>{sci(d.host,2)} cm⁻³</T></>}
+    {q>0.3&&<><T x={280} y={196} ltr size={14} fill={col}>{n?'n':'p'} ≈ {sci(d.n,2)} cm⁻³</T>
+    <T x={280} y={226} size={12} fill={col}>{n?'תורם מעמודה 15: כל אטום נותן אלקטרון נייד לפס ההולכה':'מקלט מעמודה 13: כל אטום יוצר חור נייד בפס הערכיות'}</T>
+    <T x={280} y={252} size={11} fill={C.mut}>בהנחה של יינון מלא וללא קיזוז. מחלקים בנפח המולרי, לא כופלים</T></>}
+    <T x={280} y={286} ltr size={11} fill={C.mut}>13.57 cm³/mol</T>
+  </>;
+}
+export const dopeSpec={
+  id:'doping-count',duration:5,viewBox:'0 -26 560 320',
+  label:o=>{const d=dopantCount(Math.round(o.mant),Math.round(o.exp),Math.round(o.g));return `שבר זיהום ${sci(d.f,1)} בגרמניום נותן בערך ${sci(d.n,2)} ${d.carrier==='e'?'אלקטרונים חופשיים':'חורים'} לסנטימטר מעוקב.`},
+  stages:[{at:0,label:'1. השבר'},{at:0.1,label:'2. אטומי המארח'},{at:0.5,label:'3. הנושאים'}],
+  params:[{id:'mant',label:'מכפלה (1 עד 9)',min:1,max:9,step:1,value:2},{id:'exp',label:'חזקת 10 של שבר הזיהום',min:-8,max:-4,step:1,value:-6},{id:'g',label:'עמודת הזיהום (1 = 13, 2 = 15)',min:1,max:2,step:1,value:2}],
+  frame:(t,o)=>dopeFrame(t,o)
+};
+export const DopingCount=({accent})=><AnimatedFigure spec={dopeSpec} accent={accent}/>;
+
+export const inorgVisualFigures={'pe-explorer':PeExplorer,'bohr-jump':BohrJump,'debroglie-scale':DebroglieScale,'qn-picker':QnPicker,'node-counter':NodeCounter,'fill-walk':FillWalk,'zeff-slater':ZeffSlater,'ie-jump-group':IeJumpGroup,'xps-builder':XpsBuilder,'ea-sign':EaSign,'ion-radius-picker':IonRadiusPicker,'band-gap-picker':BandGapPicker,'photon-gap-picker':PhotonGapPicker,'carrier-temperature':CarrierTemperature,'doping-count':DopingCount};
 export const inorgVisualSchematic=new Set([]);

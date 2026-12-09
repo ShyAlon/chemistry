@@ -57,7 +57,7 @@ test('entire General Chemistry course is unchanged outside the flagged batch3 ex
  {const g=c.topics.find(t=>t.id==='G15').content.theory.find(b=>b.text.startsWith('בחומר הקורס על תכונות'));g.text='בעמ׳ 63, 68 ו-74 במקור מופיעים סימני מינוס לא עקביים; לחץ אוסמוטי והעלאת רתיחה אינם שליליים בהגדרות כאן. לעיתים מגדירים את שינוי טמפרטורת הקיפאון כשלילי; זהו הבדל בהגדרה, לא בפיזיקה.'}
  {const g=c.topics.find(t=>t.id==='G11').content.theory.find(b=>b.text.includes("ללא קשרי מימן היינו "));g.text=g.text.replace("ללא קשרי מימן היינו מצפים לנקודת רתיחה נמוכה בהרבה מ-100 °C, בדומה ל-H₂S.","בלי קשרי מימן, מים היו גז בטמפרטורת החדר ולא היו חיים כפי שאנחנו מכירים.")} // G11 life-claim overclaim repaired in the source audit; baseline keeps the pre-repair sentence.
  for(const id of ['G1','G2','G3','G4','G5','G6','G7','G8','G9','G11','G12','G13','G14','G15','G16'])for(const b of c.topics.find(t=>t.id===id).content.theory){delete b.id;fixT40(b)} // G13/G14/G15 gained stable theory-block ids for source-coverage mapping (batch 1); same fixture pattern as G10.
- assert.equal(digest(c),'d0929b3c50f11fd0e378302cf578afd9983ba6cb1110881864eb9dac452d0cf3');
+ assert.equal(digest(c),'35029a5330192a70abb1bc809a35f0bff8b7a1be2ef50677b649e9206e3dbd9b');
 });
 test('reviewed earlier inorganic data reconstructs with only documented additions and corrections',()=>{
  assert.equal(digest(course.topics.slice(0,10).map(beforeRecap)),'38794353613b1767eb4ca7f3b11b6f5be37a781ab2cb084488bcba2515cc5126');

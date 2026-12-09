@@ -15,7 +15,7 @@ for(const d of fs.readdirSync(process.cwd()))if(d.startsWith('.figrender-'))fs.r
 const tmp=fs.mkdtempSync(path.join(process.cwd(),'.figrender-'));
 const esbuild=await import('esbuild');
 await esbuild.build({
- entryPoints:['figures-gc1.jsx','figures-gc1-visual.jsx','figures-84102-visual.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx','figures-gc2-visual-e45.jsx','figures-gc2-visual-e6.jsx','figures-gc2-visual-e7.jsx','figures-gc2-visual-e8.jsx','figures-gc2-visual-e9.jsx','figures-gc2-visual-e10.jsx','figures-gc2-visual-e11.jsx','figures-gc2-visual-e12.jsx','figures-gc2-visual-e13.jsx'].map(f=>'src/'+f),
+ entryPoints:['figures-gc1.jsx','figures-gc1-visual.jsx','figures-nano-visual.jsx','figures-84102-visual.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx','figures-gc2-visual-e45.jsx','figures-gc2-visual-e6.jsx','figures-gc2-visual-e7.jsx','figures-gc2-visual-e8.jsx','figures-gc2-visual-e9.jsx','figures-gc2-visual-e10.jsx','figures-gc2-visual-e11.jsx','figures-gc2-visual-e12.jsx','figures-gc2-visual-e13.jsx'].map(f=>'src/'+f),
  outdir:tmp,bundle:true,format:'esm',platform:'node',logLevel:'silent',
  jsxFactory:'bidiElement',jsxFragment:'React.Fragment',external:['react'],
 });
@@ -36,6 +36,7 @@ const {gc2E11Figures,kRatio,barrier,deltaH,mmFraction,arrSpec,catSpec,mmSpec}=aw
 const {gc2E12Figures,REDOX,electronsGained,chargeAtStep,STEPS,redoxSpec,stepSpec}=await import(path.join(tmp,'figures-gc2-visual-e12.js'));
 const {inorgVisualFigures,eaSign,ionPick,IONIC_RADII,eaSpec,ionSpec,slaterZeff,jumpGroup,xpsPeaks,zeffSpec,jumpSpec,xpsSpec,photoelectric,bohrE,bohrJump,deBroglie,qnPick,nodes,fillConfig,fillText,fillBoxes,HC_EV_NM,peSpec,bohrSpec,dbSpec,qnSpec,nodeSpec,fillSpec,bandClass,bandSpec,photonGap,photonSpec,niRatio,carrierSpec,dopantCount,dopeSpec,coulombPick,coulombSpec,bornHaber,bhSpec,ratioPick,ratioSpec,hydridePick,hydrideSpec}=await import(path.join(tmp,'figures-84102-visual.js'));
 const {gc1VisualFigures,isotopePick,daltonPick,daltonPress,vpPick,colligPick,isotopeSpec,daltonSpec,vpSpec,colligSpec}=await import(path.join(tmp,'figures-gc1-visual.js'));
+const {nanoVisualFigures,gapPick,cdsePick,gapSpec,cdseSpec}=await import(path.join(tmp,'figures-nano-visual.js'));
 const {gc2E13Figures,E0:E0e13,cellE0,nernst,cdElectrode,cellSpec,nernstSpec}=await import(path.join(tmp,'figures-gc2-visual-e13.js'));
 fs.rmSync(tmp,{recursive:true,force:true});
 
@@ -44,7 +45,7 @@ test('the test resolver mirrors the production chain in main.jsx',()=>{
  assert.ok(mainSrc.includes('radiiFigures[props.id]||gc2VisualFigures[props.id]||lewisFigures[props.id]||vseprFigures[props.id]||moFigures[props.id]||heteroMoFigures[props.id]'),
   'main.jsx resolver chain changed; update figure-render.test.js to match');
 });
-const resolve=id=>inorgVisualFigures[id]||gc1VisualFigures[id]||radiiFigures[id]||gc2VisualFigures[id]||gc2E45Figures[id]||gc2E6Figures[id]||gc2E7Figures[id]||gc2E8Figures[id]||gc2E9Figures[id]||gc2E10Figures[id]||gc2E11Figures[id]||gc2E12Figures[id]||gc2E13Figures[id]||gc2E13Figures[id]||gc2E12Figures[id]||gc2E11Figures[id]||lewisFigures[id]||vseprFigures[id]||moFigures[id]||heteroMoFigures[id];
+const resolve=id=>inorgVisualFigures[id]||gc1VisualFigures[id]||nanoVisualFigures[id]||radiiFigures[id]||gc2VisualFigures[id]||gc2E45Figures[id]||gc2E6Figures[id]||gc2E7Figures[id]||gc2E8Figures[id]||gc2E9Figures[id]||gc2E10Figures[id]||gc2E11Figures[id]||gc2E12Figures[id]||gc2E13Figures[id]||gc2E13Figures[id]||gc2E12Figures[id]||gc2E11Figures[id]||lewisFigures[id]||vseprFigures[id]||moFigures[id]||heteroMoFigures[id];
 
 test('every topic-inline figure resolves and renders to an svg',()=>{
  const ids=[];
@@ -391,6 +392,20 @@ test('general chemistry 1 visuals reproduce the lesson numbers',()=>{
  const c=colligPick(3,0.1);assert.equal(c.i,3);assert.ok(Math.abs(c.dTf-0.558)<1e-9&&Math.abs(c.dTb-0.1536)<1e-9);assert.ok(colligPick(1,0.1).dTf<colligPick(2,0.1).dTf);
  for(const x of ['1.86','0.512','i=1','i≈2','i≈3'])assert.ok(gc('G15').includes(x),x);
  for(const sp of [isotopeSpec,daltonSpec,vpSpec,colligSpec]){
+  const o=Object.fromEntries(sp.params.map(p=>[p.id,p.value]));assert.ok(sp.label(o).length>20);
+  for(const t of [0,0.5,1])assert.doesNotThrow(()=>render(sp.frame(t,{accent:'#71e4f4',params:o})),sp.id);
+ }
+});
+test('nano visuals reproduce the lesson numbers',()=>{
+ const nano=id=>JSON.stringify(JSON.parse(fs.readFileSync(new URL('../src/content/nano/topics/'+id+'.json',import.meta.url),'utf8')).content);
+ // N9: the six bulk gaps of the table and the matching wavelengths
+ assert.deepEqual([1,2,3,4,5,6].map(k=>gapPick(k).E),[3.54,2.58,2.26,2.25,1.43,0.73]);
+ for(const x of ['ZnS 3.54','ZnSe 2.58','ZnTe 2.26','GaP 2.25','GaAs 1.43','GaSb 0.73'])assert.ok(nano('N9').includes(x),x);
+ assert.deepEqual([1,2,3,4,5,6].map(k=>gapPick(k).zone),['uv','vis','vis','vis','ir','ir']);assert.ok(gapPick(1).nm<gapPick(6).nm);for(const k of [1,2,3,4,5,6]){const o={k};assert.ok(!/\d{3}/.test(gapSpec.label(o)),'no wavelength in the label');assert.ok(!/\d{3}/.test(JSON.stringify(render(gapSpec.frame(1,{accent:'#fff',params:o})).match(/>[^<]*</g))),'no wavelength drawn')}
+ // N2: CdSe 1.5 nm at 525 nm and 4.5 nm at 655 nm, smaller dot has the larger gap
+ const a=cdsePick(1),b=cdsePick(2);assert.equal(a.d,1.5);assert.equal(a.nm,525);assert.equal(b.d,4.5);assert.equal(b.nm,655);assert.ok(a.E>b.E&&Math.abs(a.E-2.362)<0.001&&Math.abs(b.E-1.893)<0.001);
+ assert.ok(!/2\.36|1\.89/.test(render(cdseSpec.frame(1,{accent:'#fff',params:{k:1}}))),'no photon energy drawn');for(const x of ['1.5-4.5 nm','655 nm','525 nm'])assert.ok(nano('N2').includes(x),x);
+ for(const sp of [gapSpec,cdseSpec]){
   const o=Object.fromEntries(sp.params.map(p=>[p.id,p.value]));assert.ok(sp.label(o).length>20);
   for(const t of [0,0.5,1])assert.doesNotThrow(()=>render(sp.frame(t,{accent:'#71e4f4',params:o})),sp.id);
  }

@@ -274,6 +274,13 @@
     "style": "Callout",
     "batch5": true,
     "id": "G2-t34"
+   },
+   {
+    "id": "G2-t35",
+    "style": "Figure",
+    "figure": "isotope-average",
+    "text": "נסו קודם לנחש: האם הממוצע המשוקלל של כלור קרוב יותר ל-35 או ל-37, ולמה? עברו בין כלור לניאון וראו איפה הממוצע נופל.",
+    "enrich": true
    }
   ],
   "worked": [

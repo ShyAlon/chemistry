@@ -387,8 +387,8 @@
   "status": "done",
   "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "516cd98b5326281d0dcf8de2c8e5c37b453ca25d8aa3e49dbf7b4977e064e5e0",
-  "contentSha256": "10c9ef47a26ece785c78a71cd7a9b56ca8b27db204be0a8ac1ff8642f74d6118",
-  "unitMapSha256": "7d6e536e367cf0683affe6dfbf5f566bd989af469177b9a12eceb9680d6cdb93",
+  "contentSha256": "af72ae94bba428c86ad6c89bad19c84d64b7f5db35659548ad0e9f943751a1f1",
+  "unitMapSha256": "35a0b9014dec2cc019084c4b3d09e7346a8be7ff86d4c0e7b6c43e76e084da6e",
   "figuresSha256": "012965fb81436540d45cce932f2b7a1e020cfd1ea35d80c3e5a6179c9d3d7835",
   "adminPagesAttested": []
  },
@@ -420,6 +420,13 @@
     "theory:G2-t12"
    ],
    "rationale": "שכיחויות הכלור 75.78% ו-24.22% מגיעות מתרגול 2 ולא מהשקופית; נוסף להוראה."
+  },
+  {
+   "id": "a4",
+   "rationale": "איור ממוצע משוקלל של איזוטופים נגזר משכיחויות ומסות שבטקסט; אין איור מקביל בשקפים",
+   "targets": [
+    "theory:G2-t35"
+   ]
   }
  ],
  "supportingSources": [

@@ -10,8 +10,8 @@
   "status": "done",
   "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "ad37228b88e075f2422303c051057b3cbd9adf1004d311f258d4d4f8b9e2c04b",
-  "contentSha256": "921319eafc2df68841d9e6fa80f160577479bd519dfa1773db9e455632927dfb",
-  "unitMapSha256": "e668209e026af49fbcd22259cfd9b7c44c66d81435a850bb3559a6b3efcd0980",
+  "contentSha256": "3f81ae286d330f4beed376e4f8af8448f3bd7a858e5bd90a294d5598df7eae5c",
+  "unitMapSha256": "ecddfb2525413ddc959f46e883c37ccd1b78e3efb703f3d1dc55920b33d0036c",
   "figuresSha256": "012965fb81436540d45cce932f2b7a1e020cfd1ea35d80c3e5a6179c9d3d7835",
   "adminPagesAttested": [
    1
@@ -59,6 +59,13 @@
     "worked:12"
    ],
    "rationale": "בניית דיאגרמת פאזות מטבלת נתונים, הכרעת פאזות ובחירת נקודות לקלאוזיוס-קלפירון בסגנון שאלת הבחינה; המקור מציג דיאגרמה מוכנה, ואין בו שקף בנייה מטבלה."
+  },
+  {
+   "id": "a3",
+   "rationale": "איור עקומת לחץ האדים נגזר מנקודות העוגן שבטקסט; אין איור מקביל בשקפים",
+   "targets": [
+    "theory:G13-t38"
+   ]
   }
  ],
  "supportingSources": [

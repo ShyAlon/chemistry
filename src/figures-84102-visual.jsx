@@ -374,7 +374,7 @@ function ionFrame(t,{accent,params}){
 }
 export const ionSpec={
   id:'ion-radius-picker',duration:5,viewBox:'0 -26 560 370',
-  label:o=>{const d=ionPick(Math.round(o.g),Math.round(o.m));return `רדיוס האטום ${d.sym} הוא ${d.atom} פיקומטר ורדיוס היון ${d.ionName} הוא ${d.ion} פיקומטר: ${d.charge>0?'הקטיון קטן':'האניון גדול'} מהאטום`},
+  label:o=>{const d=ionPick(Math.round(o.g),Math.round(o.m));return `רדיוס האטום ${d.sym} הוא ${d.atom} pm ורדיוס היון ${d.ionName} הוא ${d.ion} pm: ${d.charge>0?'הקטיון קטן':'האניון גדול'} מהאטום`},
   stages:[{at:0,label:'1. האטום'},{at:0.1,label:'2. היון'},{at:0.6,label:'3. ההשוואה'}],
   params:[
     {id:'g',label:'קבוצה (1, 2, 13, 16, 17)',min:1,max:5,step:1,value:5},
@@ -494,5 +494,109 @@ export const dopeSpec={
 };
 export const DopingCount=({accent})=><AnimatedFigure spec={dopeSpec} accent={accent}/>;
 
-export const inorgVisualFigures={'pe-explorer':PeExplorer,'bohr-jump':BohrJump,'debroglie-scale':DebroglieScale,'qn-picker':QnPicker,'node-counter':NodeCounter,'fill-walk':FillWalk,'zeff-slater':ZeffSlater,'ie-jump-group':IeJumpGroup,'xps-builder':XpsBuilder,'ea-sign':EaSign,'ion-radius-picker':IonRadiusPicker,'band-gap-picker':BandGapPicker,'photon-gap-picker':PhotonGapPicker,'carrier-temperature':CarrierTemperature,'doping-count':DopingCount};
+// Solid state SS1 to SS4 (second batch). Every number below is quoted from the lessons.
+export const IONIC_PAIRS=[{name:'NaCl',q:1,r:283,tm:801},{name:'MgO',q:2,r:212,tm:2852},{name:'RbI',q:1,r:372,tm:642}];
+export const coulombPick=k=>{const p=IONIC_PAIRS[Math.max(0,Math.min(2,Math.round(k)-1))],base=IONIC_PAIRS[0],qq=p.q*p.q,f=qq/(p.r*p.r),f0=1/(base.r*base.r);return {...p,qq,rel:f/f0}};
+function coulombFrame(t,{accent,params}){
+  const d=coulombPick(params.k),p=seg(t,0.1,0.55),q=seg(t,0.55,0.97),col=d.rel>1.05?GREEN:d.rel<0.95?BLUE:C.ink;
+  const half=d.r*0.28*0.5+10,cy=130;
+  return <>
+    <T x={280} y={-10} size={13} fill={C.ink}>משיכה בין היונים וטמפרטורת ההתכה</T>
+    <circle cx={200-half} cy={cy} r={d.q>1?36:30} fill={C.soft} stroke={BLUE} strokeWidth={2}/>
+    <circle cx={200+half} cy={cy} r={d.q>1?30:34} fill="none" stroke={AMBER} strokeWidth={2}/>
+    <T x={200-half} y={cy+4} ltr size={12} fill={C.ink}>{d.q>1?'2+':'+'}</T><T x={200+half} y={cy+4} ltr size={12} fill={C.ink}>{d.q>1?'2−':'−'}</T>
+    <T x={200} y={cy+70} ltr size={13} fill={C.ink}>{d.name}</T>
+    <T x={200} y={cy+92} ltr size={11} fill={C.mut}>r = {d.r} pm</T>
+    <T x={410} y={20} size={11} fill={C.mut}>מכפלת המטענים</T><T x={410} y={40} ltr size={13} fill={C.ink}>{d.qq}</T>
+    <T x={410} y={72} size={11} fill={C.mut}>המשיכה ביחס לנתרן כלורי</T><T x={410} y={92} ltr size={13} fill={col}>{(lerp(1,d.rel,p)).toFixed(1)}×</T>
+    {q>0.2&&<><T x={410} y={124} size={11} fill={C.mut}>טמפרטורת התכה</T><T x={410} y={144} ltr size={13} fill={col}>{d.tm} °C</T></>}
+    {q>0.4&&<T x={280} y={262} size={12} fill={col}>{d.rel>1.05?'מטען גדול ומרחק קצר: משיכה חזקה, התכה גבוהה':d.rel<0.95?'אותו מטען ומרחק גדול יותר: משיכה חלשה יותר, התכה נמוכה יותר':'ההשוואה נעשית מול NaCl'}</T>}
+  </>;
+}
+export const coulombSpec={
+  id:'coulomb-melting',duration:5,viewBox:'0 -26 560 310',
+  label:o=>{const d=coulombPick(o.k);return `${d.name}: מכפלת מטענים ${d.qq}, מרחק ${d.r} pm, משיכה פי ${d.rel.toFixed(1)} מזו של NaCl וטמפרטורת התכה ${d.tm} מעלות.`},
+  stages:[{at:0,label:'1. הזוג'},{at:0.1,label:'2. המשיכה'},{at:0.55,label:'3. ההתכה'}],
+  params:[{id:'k',label:'תרכובת (1 NaCl, 2 MgO, 3 RbI)',min:1,max:3,step:1,value:2}],
+  frame:(t,o)=>coulombFrame(t,o)
+};
+export const CoulombMelting=({accent})=><AnimatedFigure spec={coulombSpec} accent={accent}/>;
+
+export const BH_STEPS=[['סובלימציה',107],['יינון',496],['חצי דיסוציאציה',121],['זיקה אלקטרונית',-349],['יצירת סריג',-786]];
+export const bornHaber=n=>{const k=Math.max(0,Math.min(5,Math.round(n)));let run=0;const levels=[0];for(let i=0;i<k;i++){run+=BH_STEPS[i][1];levels.push(run)}return {k,levels,total:run}};
+function bhFrame(t,{accent,params}){
+  const d=bornHaber(params.n),p=seg(t,0.1,0.8),Y=v=>170-v*0.17;
+  const shown=Math.min(d.k,Math.floor(p*d.k+0.0001+(p>=1?1:0)));
+  return <>
+    <T x={280} y={-10} size={13} fill={C.ink}>מעגל בורן-האבר, צעד אחר צעד</T>
+    <L x1={40} y1={Y(0)} x2={520} y2={Y(0)} stroke={C.line} w={1.4} dash="5 4"/>
+    {BH_STEPS.slice(0,d.k).map((st,i)=>{const x=60+i*92,a=Y(d.levels[i]),b=Y(d.levels[i+1]),up=st[1]>0,c=up?AMBER:GREEN,vis=i<shown||p>=1;
+      return <g key={i} opacity={vis?1:0.25}><rect x={x} y={Math.min(a,b)} width={56} height={Math.max(Math.abs(b-a),2)} fill={c} opacity={0.75} rx={3}/>
+      <T x={x+28} y={Math.min(a,b)-6} ltr size={11} fill={c}>{st[1]>0?'+':'−'}{Math.abs(st[1])}</T>
+      <T x={x+28} y={i%2?262:278} size={10} fill={C.mut}>{st[0]}</T></g>})}
+    <T x={280} y={304} ltr size={13} fill={d.k===5?GREEN:C.ink}>{d.k===5?'ΔHf = '+(d.total<0?'−':'+')+Math.abs(d.total)+' kJ/mol':'סכום עד כה = '+(d.total<0?'−':'+')+Math.abs(d.total)+' kJ/mol'}</T>
+  </>;
+}
+export const bhSpec={
+  id:'born-haber-steps',duration:6,viewBox:'0 -26 560 340',
+  label:o=>{const d=bornHaber(o.n);return `מעגל בורן-האבר ל-NaCl אחרי ${d.k} צעדים: הסכום הוא ${d.total} קילוג'אול למול${d.k===5?', אנתלפיית היצירה':''}.`},
+  stages:[{at:0,label:'1. הצעדים'},{at:0.1,label:'2. הצטברות'},{at:0.8,label:'3. הסכום'}],
+  params:[{id:'n',label:'מספר הצעדים (1 עד 5)',min:1,max:5,step:1,value:5}],
+  frame:(t,o)=>bhFrame(t,o)
+};
+export const BornHaberSteps=({accent})=><AnimatedFigure spec={bhSpec} accent={accent}/>;
+
+export const RATIO_PAIRS=[{name:'CsI',rc:167,ra:220},{name:'NiO',rc:69,ra:140},{name:'KI',rc:138,ra:220},{name:'NiS',rc:69,ra:184}];
+export const RATIO_TABLE=[[0.155,0.225,3,'משולש מישורי'],[0.225,0.414,4,'טטרהדרלי'],[0.414,0.732,6,'אוקטהדרלי'],[0.732,1.0001,8,'קובייתי']];
+export const ratioPick=k=>{const p=RATIO_PAIRS[Math.max(0,Math.min(3,Math.round(k)-1))],rho=p.rc/p.ra,row=RATIO_TABLE.find(r=>rho>=r[0]&&rho<r[1]);return {...p,rho,cn:row?row[2]:null,geo:row?row[3]:'מחוץ לטבלה'}};
+function ratioFrame(t,{accent,params}){
+  const d=ratioPick(params.k),p=seg(t,0.1,0.55),q=seg(t,0.55,0.97),X=v=>60+(v-0.1)*470/0.9;
+  return <>
+    <T x={280} y={-10} size={13} fill={C.ink}>יחס הרדיוסים קובע את מספר הקואורדינציה</T>
+    {RATIO_TABLE.map((r,i)=>{const a=X(r[0]),b=X(Math.min(r[1],1));const on=d.cn===r[2]&&q>0.2;return <g key={i}>
+      <rect x={a} y={110} width={b-a-2} height={34} fill={on?GREEN:C.soft} opacity={on?0.8:0.6} rx={3}/>
+      <T x={(a+b)/2} y={132} ltr size={12} fill={C.ink}>CN {r[2]}</T>
+      <T x={a} y={162} anchor="start" ltr size={9} fill={C.mut}>{r[0]}</T></g>})}
+    <T x={X(1)} y={162} ltr size={9} fill={C.mut}>1.0</T>
+    <L x1={X(lerp(0.1,d.rho,p))} y1={90} x2={X(lerp(0.1,d.rho,p))} y2={110} stroke={AMBER} w={2.4}/><Dot cx={X(lerp(0.1,d.rho,p))} cy={88} r={5} fill={AMBER}/>
+    <T x={280} y={22} ltr size={13} fill={C.mut}>{d.name}</T><T x={280} y={46} ltr size={14} fill={C.ink}>ρ = {d.rc}/{d.ra} = {d.rho.toFixed(3)}</T>
+    {q>0.2&&<T x={280} y={206} size={14} fill={GREEN}>{d.cn?'מספר קואורדינציה '+d.cn+', '+d.geo:'מחוץ לטווחי הטבלה'}</T>}
+    {q>0.4&&<T x={280} y={240} size={11} fill={C.mut}>זה קירוב של כדורים קשיחים: חוזה את הסביבה, לא מבטיח את מבנה הגביש</T>}
+  </>;
+}
+export const ratioSpec={
+  id:'ratio-pick',duration:5,viewBox:'0 -26 560 280',
+  label:o=>{const d=ratioPick(o.k);return `${d.name}: יחס רדיוסים ${d.rho.toFixed(3)}, ${d.cn?'מספר קואורדינציה '+d.cn+' ('+d.geo+')':'מחוץ לטווחי הטבלה'}.`},
+  stages:[{at:0,label:'1. הרדיוסים'},{at:0.1,label:'2. היחס'},{at:0.55,label:'3. הטבלה'}],
+  params:[{id:'k',label:'תרכובת (1 CsI, 2 NiO, 3 KI, 4 NiS)',min:1,max:4,step:1,value:1}],
+  frame:(t,o)=>ratioFrame(t,o)
+};
+export const RatioPick=({accent})=><AnimatedFigure spec={ratioSpec} accent={accent}/>;
+
+export const HYDRIDE_PAIRS=[{a:['H₂O',100,'קשר מימן'],b:['H₂S',-60,'דיפול-דיפול']},{a:['HF',19.5,'קשר מימן'],b:['HCl',-85,'דיפול-דיפול']}];
+export const hydridePick=k=>{const p=HYDRIDE_PAIRS[Math.max(0,Math.min(1,Math.round(k)-1))];return {...p,gap:p.a[1]-p.b[1]}};
+function hydrideFrame(t,{accent,params}){
+  const d=hydridePick(params.k),p=seg(t,0.1,0.6),q=seg(t,0.6,0.97),Y=v=>200-(v+100)*0.9;
+  const bars=[d.a,d.b];
+  return <>
+    <T x={280} y={-10} size={13} fill={C.ink}>שני חומרים מקבילים ונקודות הרתיחה שלהם</T>
+    <L x1={80} y1={Y(0)} x2={480} y2={Y(0)} stroke={C.line} w={1} dash="4 4"/><T x={70} y={Y(0)+4} anchor="end" ltr size={10} fill={C.mut}>0 °C</T>
+    {bars.map((b,i)=>{const x=140+i*200,y0=Y(0),y1=Y(lerp(0,b[1],p)),c=i===0?GREEN:BLUE;return <g key={i}>
+      <rect x={x} y={Math.min(y0,y1)} width={70} height={Math.max(Math.abs(y1-y0),2)} fill={c} opacity={0.8} rx={3}/>
+      <T x={x+35} y={Math.min(y0,y1)-8} ltr size={12} fill={c}>{b[1]} °C</T>
+      <T x={x+35} y={228} ltr size={13} fill={C.ink}>{b[0]}</T>
+      {q>0.2&&<T x={x+35} y={248} size={11} fill={c}>{b[2]}</T>}</g>})}
+    {q>0.4&&<T x={280} y={284} size={12} fill={GREEN}>במשפחות מקבילות קשר מימן חזק מדיפול-דיפול, וההפרש כאן {Math.round(d.gap)} מעלות</T>}
+  </>;
+}
+export const hydrideSpec={
+  id:'hydride-pairs',duration:5,viewBox:'0 -26 560 320',
+  label:o=>{const d=hydridePick(o.k);return `${d.a[0]} רותח ב-${d.a[1]} מעלות עם ${d.a[2]}, ו-${d.b[0]} ב-${d.b[1]} מעלות עם ${d.b[2]}.`},
+  stages:[{at:0,label:'1. הזוג'},{at:0.1,label:'2. הרתיחה'},{at:0.6,label:'3. הכוח'}],
+  params:[{id:'k',label:'זוג (1 או 2)',min:1,max:2,step:1,value:1}],
+  frame:(t,o)=>hydrideFrame(t,o)
+};
+export const HydridePairs=({accent})=><AnimatedFigure spec={hydrideSpec} accent={accent}/>;
+
+export const inorgVisualFigures={'pe-explorer':PeExplorer,'bohr-jump':BohrJump,'debroglie-scale':DebroglieScale,'qn-picker':QnPicker,'node-counter':NodeCounter,'fill-walk':FillWalk,'zeff-slater':ZeffSlater,'ie-jump-group':IeJumpGroup,'xps-builder':XpsBuilder,'ea-sign':EaSign,'ion-radius-picker':IonRadiusPicker,'band-gap-picker':BandGapPicker,'photon-gap-picker':PhotonGapPicker,'carrier-temperature':CarrierTemperature,'doping-count':DopingCount,'coulomb-melting':CoulombMelting,'born-haber-steps':BornHaberSteps,'ratio-pick':RatioPick,'hydride-pairs':HydridePairs};
 export const inorgVisualSchematic=new Set([]);

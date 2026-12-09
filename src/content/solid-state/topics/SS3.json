@@ -82,6 +82,13 @@
     "style": "Callout",
     "emphasis": false,
     "id": "SS3-t13"
+   },
+   {
+    "id": "SS3-t14",
+    "style": "Figure",
+    "figure": "ratio-pick",
+    "text": "נסו קודם לנחש: צזיום יודידי עם רדיוסים 167 ו-220 pm, איזה מספר קואורדינציה צפוי? עברו בין ארבע התרכובות וראו איפה כל יחס נופל בטבלה.",
+    "enrich": true
    }
   ],
   "worked": [

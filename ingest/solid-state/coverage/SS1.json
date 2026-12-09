@@ -42,8 +42,8 @@
     "status": "done",
     "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
     "sourceSha256": "06c937e72047647be22e7f02226906e08425fa5794201408852b4b0375d40f09",
-    "contentSha256": "13554d11327481009d5386b94a6403e8ee59415858368d2f9de04a36d12c8e34",
-    "unitMapSha256": "703542ebb41ebe38c984bc63909b4e3f6e17ac06033f1631a18d6201e58da05d",
+    "contentSha256": "65f87f98cc505fe3da2b9f1feb0c2296ecdd27501a34269e21d9ca25b264c712",
+    "unitMapSha256": "85b1323b78082b99b2903eca4f202ff50e8699e059e88f6b68366d102dfce8c0",
     "figuresSha256": "09f76981aba86a78888f8a2105db1fbd29f7c6e2a34faf8beb1ca49c67eb78d1",
     "adminPagesAttested": [
       1,
@@ -908,6 +908,15 @@
             "worked:4"
           ]
         }
+      ]
+    }
+  ],
+  "lessonAdditions": [
+    {
+      "id": "a1",
+      "rationale": "איור השוואת משיכה קולונית וטמפרטורת התכה (NaCl, MgO, RbI) נגזר ממרחקי ומטעני היונים שבטקסט; אין איור מקביל בשקפים",
+      "targets": [
+        "theory:SS1-t36"
       ]
     }
   ]

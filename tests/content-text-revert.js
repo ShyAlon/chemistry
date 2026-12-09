@@ -15,7 +15,7 @@ export function restoreP8Quiz4(t,courseId){
 export function revertContentText(topic,courseId){
  const t=structuredClone(topic);
  // Later additive figure blocks (inorganic visuals) sit mid-array; the fixture paths address the array without them.
- if(t.content?.theory)t.content.theory=t.content.theory.filter(b=>!(b.style==='Figure'&&['pe-explorer','bohr-jump','debroglie-scale','qn-picker','node-counter','fill-walk','zeff-slater','ie-jump-group','xps-builder','ea-sign','ion-radius-picker','band-gap-picker','photon-gap-picker','carrier-temperature','doping-count'].includes(b.figure)));
+ if(t.content?.theory)t.content.theory=t.content.theory.filter(b=>!(b.style==='Figure'&&['pe-explorer','bohr-jump','debroglie-scale','qn-picker','node-counter','fill-walk','zeff-slater','ie-jump-group','xps-builder','ea-sign','ion-radius-picker','band-gap-picker','photon-gap-picker','carrier-temperature','doping-count','coulomb-melting','born-haber-steps','ratio-pick','hydride-pairs'].includes(b.figure)));
  const keys=Object.keys(before.topics).filter(k=>k.split('|')[0].endsWith('/'+t.id)&&k.split('|')[1]===t.title&&(!courseId||k.startsWith(courseId+'/')));
  for(const k of keys)apply(t,before.topics[k]);
  restoreP8Quiz4(t,courseId);

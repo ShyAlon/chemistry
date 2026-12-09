@@ -214,6 +214,13 @@
     "style": "Normal",
     "emphasis": false,
     "id": "SS1-t28"
+   },
+   {
+    "id": "SS1-t36",
+    "style": "Figure",
+    "figure": "coulomb-melting",
+    "text": "נסו קודם לנחש: מגנזיום חמצני מול NaCl, מי נמס בטמפרטורה גבוהה יותר ובכמה חזקה המשיכה? בחרו תרכובת וראו איך המטען והמרחק משנים את המשיכה.",
+    "enrich": true
    }
   ],
   "worked": [

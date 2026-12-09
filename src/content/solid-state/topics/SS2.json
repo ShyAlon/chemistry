@@ -130,6 +130,13 @@
     "style": "Callout",
     "emphasis": false,
     "id": "SS2-t20"
+   },
+   {
+    "id": "SS2-t22",
+    "style": "Figure",
+    "figure": "born-haber-steps",
+    "text": "נסו קודם לנחש: אחרי חמשת הצעדים, מה הסכום ומה הסימן שלו? העלו את מספר הצעדים וראו איפה כל צעד מעלה או מוריד את האנרגיה.",
+    "enrich": true
    }
   ],
   "worked": [

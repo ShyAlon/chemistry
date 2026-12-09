@@ -21,5 +21,8 @@ echo
 node scripts/library/run-all.mjs check "$ROOT" --out "$OUT" --allow-unassigned $OCR
 STATUS=$?
 echo
+echo "Course-referring wording in the lessons (report only, nothing is changed):"
+node scripts/check-course-refs.mjs
+echo
 [ $STATUS -eq 0 ] && open "$OUT"
 read -n1 -p "Done. Press any key to close."

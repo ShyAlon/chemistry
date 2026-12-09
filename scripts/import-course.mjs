@@ -17,6 +17,7 @@ import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {readDocuments,contentRoot as defaultContentRoot} from './content-store.mjs';
+import {scanDoc} from './course-refs.mjs';
 import {assembleCatalogue} from '../src/catalogue-contract.js';
 import {ARRAYS,readStaged,applyCorrections,verifySources,baselineLedger,ingestLedger,buildWriteSet,classifyReimport,hash,loadJson,blockKey,arrayMode} from './import-lib.mjs';
 
@@ -53,6 +54,8 @@ const loadManifest=()=>{const p=path.join(ingestDir,'sources.manifest.json');if(
 const currentDocs=()=>readDocuments(contentRootDir);
 const currentCourse=()=>{const cat=assembleCatalogue(currentDocs());return cat.courses.find(c=>c.id===course)||null};
 
+// Student-facing text must not refer to the course, its materials, lectures or slides (see scripts/course-refs.mjs).
+function courseRefHits(staged){return Object.entries(staged.correctedFiles).flatMap(([id,doc])=>scanDoc(doc,'topics/'+id+'.json'))}
 function prepareStaged(){
  const stagedDir=flag('staged');if(!stagedDir)fail('--staged DIR is required');
  const staged=readStaged(stagedDir);
@@ -91,6 +94,9 @@ if(command==='baseline'){
 }else if(command==='check'){
  const staged=prepareStaged();
  console.log('staged content valid: '+staged.topics.topics.length+' topics; corrections applied: '+(staged.applied.join(', ')||'none'));
+ {const hits=courseRefHits(staged).filter(h=>h.tier==='definite');
+  if(hits.length){console.log('WARNING: '+hits.length+' student-facing string(s) refer to the course, its materials, lectures or slides; ingest will refuse them. First ones:');for(const h of hits.slice(0,10))console.log('  '+h.file+h.path+' ['+h.rule+'] '+h.excerpt)}
+  else console.log('no course references in student-facing text')}
  if(fs.existsSync(path.join(ingestDir,'sources.manifest.json'))){
   const srcDir=flag('sources');
   if(srcDir){verifySources(loadManifest(),srcDir);console.log('source manifest verified against '+srcDir);advisoryPreprocess(srcDir)}
@@ -105,6 +111,8 @@ if(command==='baseline'){
 
 }else if(command==='ingest'){
  const staged=prepareStaged();
+ {const hits=courseRefHits(staged).filter(h=>h.tier==='definite');
+  if(hits.length)fail(hits.length+' student-facing string(s) refer to the course, its materials, lectures or slides; rewrite them as plain statements and run check again. First: '+hits[0].file+hits[0].path+' ['+hits[0].rule+'] '+hits[0].excerpt)}
  const sourcesDir=flag('sources');if(!sourcesDir)fail('--sources DIR is required for ingest');
  const manifest=loadManifest();
  verifySources(manifest,sourcesDir);

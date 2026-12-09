@@ -15,7 +15,7 @@ for(const d of fs.readdirSync(process.cwd()))if(d.startsWith('.figrender-'))fs.r
 const tmp=fs.mkdtempSync(path.join(process.cwd(),'.figrender-'));
 const esbuild=await import('esbuild');
 await esbuild.build({
- entryPoints:['figures-gc1.jsx','figures-gc1-visual.jsx','figures-nano-visual.jsx','figures-84102-visual.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx','figures-gc2-visual-e45.jsx','figures-gc2-visual-e6.jsx','figures-gc2-visual-e7.jsx','figures-gc2-visual-e8.jsx','figures-gc2-visual-e9.jsx','figures-gc2-visual-e10.jsx','figures-gc2-visual-e11.jsx','figures-gc2-visual-e12.jsx','figures-gc2-visual-e13.jsx','figures-gc2-visual-e1b.jsx'].map(f=>'src/'+f),
+ entryPoints:['figures-gc1.jsx','figures-gc1-visual.jsx','figures-nano-visual.jsx','figures-84102-visual.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx','figures-gc2-visual-e45.jsx','figures-gc2-visual-e6.jsx','figures-gc2-visual-e7.jsx','figures-gc2-visual-e8.jsx','figures-gc2-visual-e9.jsx','figures-gc2-visual-e10.jsx','figures-gc2-visual-e11.jsx','figures-gc2-visual-e12.jsx','figures-gc2-visual-e13.jsx','figures-gc2-visual-e1b.jsx','figures-gc2-visual-e2b.jsx','figures-gc2-visual-e3b.jsx','figures-gc2-visual-e4b.jsx'].map(f=>'src/'+f),
  outdir:tmp,bundle:true,format:'esm',platform:'node',logLevel:'silent',
  jsxFactory:'bidiElement',jsxFragment:'React.Fragment',external:['react'],
 });
@@ -37,6 +37,9 @@ const {gc2E12Figures,REDOX,electronsGained,chargeAtStep,STEPS,redoxSpec,stepSpec
 const {inorgVisualFigures,eaSign,ionPick,IONIC_RADII,eaSpec,ionSpec,slaterZeff,jumpGroup,xpsPeaks,zeffSpec,jumpSpec,xpsSpec,photoelectric,bohrE,bohrJump,deBroglie,qnPick,nodes,fillConfig,fillText,fillBoxes,HC_EV_NM,peSpec,bohrSpec,dbSpec,qnSpec,nodeSpec,fillSpec,bandClass,bandSpec,photonGap,photonSpec,niRatio,carrierSpec,dopantCount,dopeSpec,coulombPick,coulombSpec,bornHaber,bhSpec,ratioPick,ratioSpec,hydridePick,hydrideSpec}=await import(path.join(tmp,'figures-84102-visual.js'));
 const {gc1VisualFigures,isotopePick,daltonPick,daltonPress,vpPick,colligPick,isotopeSpec,daltonSpec,vpSpec,colligSpec}=await import(path.join(tmp,'figures-gc1-visual.js'));
 const {nanoVisualFigures,gapPick,cdsePick,gapSpec,cdseSpec}=await import(path.join(tmp,'figures-nano-visual.js'));
+const {gc2E4bFigures,pickSalt,SALTS,saltSpec}=await import(path.join(tmp,'figures-gc2-visual-e4b.js'));
+const {gc2E3bFigures,ELECTROLYTES,PAIRS,pickPair,pickElectrolyte,electrolyteSpec,pairSpec}=await import(path.join(tmp,'figures-gc2-visual-e3b.js'));
+const {gc2E2bFigures,STRESSES,pickStress,volumeRatio,volumeDir,VOLUME_RXN,stressSpec,volumeSpec}=await import(path.join(tmp,'figures-gc2-visual-e2b.js'));
 const {gc2E1bFigures,kAlgebra,shiftAdd,eqStart,pickSpecies,SPECIES_RXN,algebraSpec,shiftSpec,speciesSpec}=await import(path.join(tmp,'figures-gc2-visual-e1b.js'));
 const {gc2E13Figures,E0:E0e13,cellE0,nernst,cdElectrode,cellSpec,nernstSpec}=await import(path.join(tmp,'figures-gc2-visual-e13.js'));
 fs.rmSync(tmp,{recursive:true,force:true});
@@ -46,7 +49,7 @@ test('the test resolver mirrors the production chain in main.jsx',()=>{
  assert.ok(mainSrc.includes('radiiFigures[props.id]||gc2VisualFigures[props.id]||lewisFigures[props.id]||vseprFigures[props.id]||moFigures[props.id]||heteroMoFigures[props.id]'),
   'main.jsx resolver chain changed; update figure-render.test.js to match');
 });
-const resolve=id=>inorgVisualFigures[id]||gc1VisualFigures[id]||nanoVisualFigures[id]||radiiFigures[id]||gc2VisualFigures[id]||gc2E45Figures[id]||gc2E6Figures[id]||gc2E7Figures[id]||gc2E8Figures[id]||gc2E9Figures[id]||gc2E10Figures[id]||gc2E11Figures[id]||gc2E12Figures[id]||gc2E13Figures[id]||gc2E1bFigures[id]||gc2E13Figures[id]||gc2E12Figures[id]||gc2E11Figures[id]||lewisFigures[id]||vseprFigures[id]||moFigures[id]||heteroMoFigures[id];
+const resolve=id=>inorgVisualFigures[id]||gc1VisualFigures[id]||nanoVisualFigures[id]||radiiFigures[id]||gc2VisualFigures[id]||gc2E45Figures[id]||gc2E6Figures[id]||gc2E7Figures[id]||gc2E8Figures[id]||gc2E9Figures[id]||gc2E10Figures[id]||gc2E11Figures[id]||gc2E12Figures[id]||gc2E13Figures[id]||gc2E1bFigures[id]||gc2E2bFigures[id]||gc2E3bFigures[id]||gc2E4bFigures[id]||gc2E13Figures[id]||gc2E12Figures[id]||gc2E11Figures[id]||lewisFigures[id]||vseprFigures[id]||moFigures[id]||heteroMoFigures[id];
 
 test('every topic-inline figure resolves and renders to an svg',()=>{
  const ids=[];
@@ -430,4 +433,45 @@ test('Equilibrium I extra visuals reproduce the lesson numbers',()=>{
   const o=Object.fromEntries(sp.params.map(p=>[p.id,p.value]));assert.ok(sp.label(o).length>20);
   for(let v=sp.params[0].min;v<=sp.params[0].max;v+=sp.params[0].step)for(const t of [0,0.5,1])assert.doesNotThrow(()=>render(sp.frame(t,{accent:'#71e4f4',params:{...o,[sp.params[0].id]:v}})),sp.id+' '+v);
  }
+});
+
+test('Equilibrium II extra visuals reproduce the lesson numbers',()=>{
+ // volume change: concentrations scale by 1/v, so Q/K = (1/v)^dn; the lesson's N2O4 (Q = 2K) and N2 + 3H2 (Q = K/4) at half volume
+ assert.ok(Math.abs(volumeRatio(0.5,1)-2)<1e-12);assert.ok(Math.abs(volumeRatio(0.5,-2)-0.25)<1e-12);assert.equal(volumeDir(0.5,0),0);assert.equal(volumeDir(0.5,1),-1);assert.equal(volumeDir(0.5,-2),1);assert.equal(volumeDir(1,1),0);
+ for(const r of VOLUME_RXN){const g=s=>s.split(' → ').map(Number);const m=g(r.moles);assert.equal(m[1]-m[0],r.dn,r.name)}
+ // stress table: direction follows Q/K (Q < K forward) and the lesson's summary row for A(s) + 2B(g) <=> C(s) + D(g), exothermic
+ for(const s of STRESSES){assert.equal(s.dir,s.r<0?1:s.r>0?-1:0,s.n)}
+ assert.equal(pickStress(1).dir,1);assert.equal(pickStress(5).dir,1);assert.equal(pickStress(6).dir,-1);assert.equal(pickStress(7).dir,-1);assert.equal(pickStress(8).dir,1);assert.equal(pickStress(9).dir,0);assert.equal(pickStress(10).dir,0);
+ // Q = [D]/[B]^2: doubling B -> K/4, halving volume -> K/2
+ const qk=(cD,cB)=>Math.log2(cD/(cB*cB));assert.equal(pickStress(1).r,qk(1,2));assert.equal(pickStress(2).r,qk(1,0.5));assert.equal(pickStress(3).r,qk(2,1));assert.equal(pickStress(4).r,qk(0.5,1));assert.equal(pickStress(5).r,qk(2,2));assert.equal(pickStress(6).r,qk(0.5,0.5));
+ for(const sp of [stressSpec,volumeSpec]){
+  const o=Object.fromEntries(sp.params.map(p=>[p.id,p.value]));assert.ok(sp.label(o).length>20);
+  for(let v=sp.params[0].min;v<=sp.params[0].max+1e-9;v+=sp.params[0].step)for(const t of [0,0.5,1])assert.doesNotThrow(()=>render(sp.frame(t,{accent:'#71e4f4',params:{...o,[sp.params[0].id]:v}})),sp.id+' '+v);
+ }
+});
+
+test('Acids and bases extra visuals reproduce the lesson numbers',()=>{
+ // conjugate pairs: pKa + pKb = 14 and Ka * Kb = Kw; the lesson's HF pKa is about 3.17 and HCN about 9.21
+ for(let k=1;k<=PAIRS.length;k++){const d=pickPair(k);assert.ok(Math.abs(d.pKa+d.pKb-14)<1e-12);assert.ok(Math.abs(d.Ka*d.Kb-1e-14)<1e-24)}
+ assert.ok(Math.abs(pickPair(2).pKa-3.17)<0.005);assert.ok(Math.abs(pickPair(4).pKa-9.21)<0.005);
+ const th=JSON.parse(fs.readFileSync(new URL('../src/content/general-chemistry-2/topics/E3.json',import.meta.url),'utf8')).content.theory;
+ const text=th.map(b=>b.text||'').join('\n');
+ for(const x of ['HNO₂ ≈ 7.2·10⁻⁴','HF ≈ 6.8·10⁻⁴','HOCl ≈ 2.9·10⁻⁸','HCN ≈ 6.2·10⁻¹⁰','פנול ≈ 1.0·10⁻¹⁰'])assert.ok(text.includes(x),x);
+ // electrolytes: strong splits all ten, weak few, non none; conductivity follows
+ assert.equal(pickElectrolyte(1).split,10);assert.ok(pickElectrolyte(2).split>0&&pickElectrolyte(2).split<10);assert.equal(pickElectrolyte(3).split,0);
+ assert.ok(pickElectrolyte(1).glow>pickElectrolyte(2).glow&&pickElectrolyte(2).glow>pickElectrolyte(3).glow);
+ assert.ok(text.includes('MgCl₂ → Mg²⁺ + 2Cl⁻')&&text.includes('CH₃OH אינו אלקטרוליט'));
+ for(const sp of [electrolyteSpec,pairSpec]){
+  const o=Object.fromEntries(sp.params.map(p=>[p.id,p.value]));assert.ok(sp.label(o).length>20);
+  for(let v=sp.params[0].min;v<=sp.params[0].max+1e-9;v+=sp.params[0].step)for(const t of [0,0.5,1])assert.doesNotThrow(()=>render(sp.frame(t,{accent:'#71e4f4',params:{...o,[sp.params[0].id]:v}})),sp.id+' '+v);
+ }
+});
+test('Equilibrium of acids and bases salt visual reproduces the lesson constants',()=>{
+ const th=JSON.parse(fs.readFileSync(new URL('../src/content/general-chemistry-2/topics/E4.json',import.meta.url),'utf8')).content.theory;
+ const text=th.map(b=>b.text||'').join('\n');assert.ok(text.includes('5.7·10⁻¹⁰'));
+ // 0.10 M sodium acetate: x = sqrt(Kb c), pH about 8.88; ammonium chloride about 5.13; sodium chloride 7
+ assert.ok(Math.abs(pickSalt(2).pH-8.88)<0.005);assert.ok(Math.abs(pickSalt(3).pH-5.13)<0.005);assert.equal(pickSalt(1).pH,7);
+ assert.ok(pickSalt(2).pH>7&&pickSalt(3).pH<7);assert.ok(Math.abs(pickSalt(3).K*1.8e-5-1e-14)<1e-24);
+ const o=Object.fromEntries(saltSpec.params.map(p=>[p.id,p.value]));assert.ok(saltSpec.label(o).length>20);
+ for(let v=1;v<=SALTS.length;v++)for(const t of [0,0.5,1])assert.doesNotThrow(()=>render(saltSpec.frame(t,{accent:'#71e4f4',params:{...o,s:v}})),'salt '+v);
 });

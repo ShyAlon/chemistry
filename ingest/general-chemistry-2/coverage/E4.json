@@ -15,8 +15,8 @@
   "status": "done",
   "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "db242da4c0fe35fc9d0d1e3356a86373402c520d7626d66e3610f7a82f1751e1",
-  "contentSha256": "5170f1ee6a07d84a6f5b5c62b20647aeba4a8738740f7bbddd35fa23c278a4fb",
-  "unitMapSha256": "b9feb7e3cde558f9b9db5904f1f9582a42efd1b4f50594b04e37e86314fc9be2",
+  "contentSha256": "04b417eb2821a614dfafd8e3d2136432e5a8d6c06293d28f8fa79e9adb4c2aa1",
+  "unitMapSha256": "09700092d86985026e57a550284ffa742058e21d92f013ae893cedba63108198",
   "figuresSha256": "d39a7678e317ab582b4c10e309200e220c8db8a8d5a7c180fd2c6710f49ea39c",
   "adminPagesAttested": [
    16
@@ -939,6 +939,13 @@
     "theory:E4-t45"
    ],
    "rationale": "Own acid-rain scale diagram using values stated in t33-t34."
+  },
+  {
+   "id": "a13",
+   "targets": [
+    "theory:E4-t46"
+   ],
+   "rationale": "סימולטור של המחבר: איזה יון של מלח עובר הידרוליזה ואיפה ה-pH, מקבועי הנושא (Kb של אצטט, Kb של אמוניה). אינו שקופית."
   }
  ]
 }

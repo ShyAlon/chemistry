@@ -15,8 +15,8 @@
   "status": "done",
   "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "e4acd959fc561ee6bb0dc70acf409ebfb5c45aa70828c6190fedc4ba6539503d",
-  "contentSha256": "decee964a1a059a0b819ac8a313d876d89a80761c504e84d964f5127376e6f60",
-  "unitMapSha256": "9596751eb8ab1defe714e3d8557fa2aeade9113de683426a89c33f614db14981",
+  "contentSha256": "4b14b7dcbd1f969058cfd088e72a84675b3b331cd5de87c474f3772d665aefd3",
+  "unitMapSha256": "d1ba7924e0fdf9890b8c78371a05bb6a2b0f9575cd564301cf82bb28b0b662ee",
   "figuresSha256": "d39a7678e317ab582b4c10e309200e220c8db8a8d5a7c180fd2c6710f49ea39c",
   "adminPagesAttested": []
  },
@@ -1288,6 +1288,27 @@
     "worked:13"
    ],
    "rationale": "Own worked examples that add method practice; not slide exercises."
+  },
+  {
+   "id": "a6",
+   "targets": [
+    "theory:E1-t75"
+   ],
+   "rationale": "ציור של המחבר: כתיבה מחדש של התגובה (היפוך, הכפלה, חיבור) על ציר K לוגריתמי, מדוגמאות הלימוד. אינו שקופית."
+  },
+  {
+   "id": "a7",
+   "targets": [
+    "theory:E1-t76"
+   ],
+   "rationale": "סימולטור של המחבר: הוספת מגיב משנה כמויות ולא את K, בתגובת H₂ ו-I₂ עם K = 50. אינו שקופית."
+  },
+  {
+   "id": "a8",
+   "targets": [
+    "theory:E1-t77"
+   ],
+   "rationale": "ציור של המחבר: אילו חומרים נכנסים לביטוי של K בתגובות ההטרוגניות שבשיעור. אינו שקופית."
   }
  ]
 }

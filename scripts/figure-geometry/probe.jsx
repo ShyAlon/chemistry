@@ -6,13 +6,14 @@ import {figures} from '../../src/figures.jsx';
 import {inorgVisualFigures} from '../../src/figures-84102-visual.jsx';
 import {gc1VisualFigures} from '../../src/figures-gc1-visual.jsx';
 import {nanoVisualFigures} from '../../src/figures-nano-visual.jsx';
+import {gc2E1bFigures} from '../../src/figures-gc2-visual-e1b.jsx';
 import {gc2E9Figures} from '../../src/figures-gc2-visual-e9.jsx';
 import {gc2E10Figures} from '../../src/figures-gc2-visual-e10.jsx';
 import {gc2E11Figures} from '../../src/figures-gc2-visual-e11.jsx';
 import {gc2E12Figures} from '../../src/figures-gc2-visual-e12.jsx';
 import {gc2E13Figures} from '../../src/figures-gc2-visual-e13.jsx';
 // GC2 visual figures are probed under a gc2v: prefix; they are checked for text outside the viewBox only.
-const visual=Object.fromEntries(Object.entries({...gc2E9Figures,...gc2E10Figures,...gc2E11Figures,...gc2E12Figures,...gc2E13Figures}).map(([k,v])=>['gc2v:'+k,v]));
+const visual=Object.fromEntries(Object.entries({...gc2E1bFigures,...gc2E9Figures,...gc2E10Figures,...gc2E11Figures,...gc2E12Figures,...gc2E13Figures}).map(([k,v])=>['gc2v:'+k,v]));
 const inorg=Object.fromEntries(Object.entries(inorgVisualFigures).map(([k,v])=>['inorgv:'+k,v]));
 const gc1v=Object.fromEntries(Object.entries(gc1VisualFigures).map(([k,v])=>['gc1v:'+k,v]));
 const nanov=Object.fromEntries(Object.entries(nanoVisualFigures).map(([k,v])=>['nanov:'+k,v]));

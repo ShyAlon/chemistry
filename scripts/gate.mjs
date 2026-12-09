@@ -19,6 +19,7 @@ const logDir=process.env.GATE_LOG_DIR||'/tmp/gate-logs';
 const sh=(cmd,env={})=>({cmd,env});
 const steps=[
  {id:'npm-test',fast:true,...sh('npm test')},
+ {id:'course-refs',fast:true,...sh('node scripts/check-course-refs.mjs'),hint:'report only: course-referring wording in student-facing text is listed, not failing yet'},
  {id:'rules',fast:true,...sh('npm run test:rules')},
  {id:'release-output-tests',fast:true,...sh('python3 scripts/test-release-output.py')},
  {id:'coverage-release',fast:true,...sh('npm run release:coverage')},

@@ -48,6 +48,19 @@ The Cartoon Guide to Chemistry is on a hard blocklist inside
 admit it. Adding or replacing sources otherwise requires a reviewed manifest
 revision with fresh hashes.
 
+## Wording rule for authored text
+
+Student-facing text (theory, worked solutions, quiz questions, answers and
+explanations, figure captions, source lines) is written as plain statements. It
+never says "the course", "course materials", "the lecture", "the slides", or
+gives a page, slide or lecture locator, and it never points out a mistake in a
+source: the correct value is stated quietly. Keep such references in the
+`provenance` block only, which is not shown to students.
+
+`check` lists every offending string with its file and path. `ingest` refuses a
+new course while any remain. The same rules (`scripts/course-refs.mjs`) power the
+repo-wide report: `node scripts/check-course-refs.mjs` (add `--list` for every hit).
+
 ## Guarantees and limits
 
 - No build/test/CI step may modify `src/content`: `scripts/content-freeze.mjs`

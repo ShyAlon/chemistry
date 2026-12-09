@@ -434,3 +434,15 @@ test('keyed: skipping every entry changes nothing, skipped edit stays while acce
  decideRun(root,()=>skip);
  assert.equal(fs.readFileSync(path.join(root,'src/content/demo/topics/T1.json'),'utf8'),before);
 });
+
+test('check warns about, and ingest refuses, student-facing text that refers to the course',t=>{
+ const root=fixture();t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+ const f=path.join(root,'staged/demo/topics/T2.json');
+ const doc=JSON.parse(fs.readFileSync(f,'utf8'));doc.content.theory[0].text='הערך נמדד לפי חומרי הקורס.';writeJson(f,doc);
+ const staged=path.join(root,'staged/demo');
+ const c=cli('check','demo','--root',root,'--staged',staged);
+ assert.equal(c.status,0,c.stderr);assert.match(c.stdout,/WARNING: 1 student-facing string/);
+ const r=cli('ingest','demo','--root',root,'--staged',staged,'--sources',path.join(root,'sources/demo'));
+ assert.notEqual(r.status,0);assert.match(r.stderr+r.stdout,/refer to the course/);
+ assert.ok(!fs.existsSync(path.join(root,'src/content/demo')));
+});

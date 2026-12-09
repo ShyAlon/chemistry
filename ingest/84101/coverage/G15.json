@@ -10,8 +10,8 @@
   "status": "done",
   "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "a867dcbcc8881e1498bf99309470d402dc8774b5b222f26ebdb693e8e84ca1d2",
-  "contentSha256": "98af1be6f6a1569d5f2dd740f94d80861e4fff45a893ac509cc7d2125ad31706",
-  "unitMapSha256": "49945a84a5623d3a7b5435e51529ae9c08c14a42dfd09154764c34c607b739ee",
+  "contentSha256": "3e5665d616e1aa10f283d6408c87f36fc80cf5b3c4d07efcbf95c71762e36260",
+  "unitMapSha256": "627ec73de986400dabe06bb8c5af285c6b96742580bddd27eba81dea7d4ba7bc",
   "figuresSha256": "012965fb81436540d45cce932f2b7a1e020cfd1ea35d80c3e5a6179c9d3d7835",
   "adminPagesAttested": []
  },
@@ -65,6 +65,13 @@
     "quiz:15"
    ],
    "rationale": "לחץ אדים שווה בשני כלים ומסות ממס שונות. מבוסס על תרגיל בית 6 שאלה 18 (סוכר ו-NaCl); אין שקף מקור."
+  },
+  {
+   "id": "a4",
+   "rationale": "איור ספירת חלקיקים נגזר מגורמי ון הוף וקבועי הממס שבטקסט; אין איור מקביל בשקפים",
+   "targets": [
+    "theory:G15-t60"
+   ]
   }
  ],
  "supportingSources": [

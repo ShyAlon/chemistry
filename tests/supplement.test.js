@@ -48,7 +48,7 @@ test('new routes resolve without changing the course layout',()=>{
 });
 test('new figures are registered, labels meet 18px and formula sheet covers additions',()=>{
  const registry=readFileSync(new URL('../src/figures.jsx',import.meta.url),'utf8');
- const figs=added.flatMap(t=>t.content.theory.filter(p=>p.style==='Figure'));assert.equal(figs.length,5);
+ const visual=readFileSync(new URL('../src/figures-gc1-visual.jsx',import.meta.url),'utf8');const figs=added.flatMap(t=>t.content.theory.filter(p=>p.style==='Figure'&&!visual.includes("'"+p.figure+"':")));assert.equal(figs.length,5);
  for(const f of figs)assert.ok(registry.includes("'"+f.figure+"':"));
  const jsx=readFileSync(new URL('../src/figures-supplement.jsx',import.meta.url),'utf8');
  assert.ok([...jsx.matchAll(/size=\{(\d+)\}/g)].every(m=>+m[1]>=18));

@@ -15,7 +15,7 @@ for(const d of fs.readdirSync(process.cwd()))if(d.startsWith('.figrender-'))fs.r
 const tmp=fs.mkdtempSync(path.join(process.cwd(),'.figrender-'));
 const esbuild=await import('esbuild');
 await esbuild.build({
- entryPoints:['figures-gc1.jsx','figures-84102-visual.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx','figures-gc2-visual-e45.jsx','figures-gc2-visual-e6.jsx','figures-gc2-visual-e7.jsx','figures-gc2-visual-e8.jsx','figures-gc2-visual-e9.jsx','figures-gc2-visual-e10.jsx','figures-gc2-visual-e11.jsx','figures-gc2-visual-e12.jsx','figures-gc2-visual-e13.jsx'].map(f=>'src/'+f),
+ entryPoints:['figures-gc1.jsx','figures-gc1-visual.jsx','figures-84102-visual.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx','figures-gc2-visual-e45.jsx','figures-gc2-visual-e6.jsx','figures-gc2-visual-e7.jsx','figures-gc2-visual-e8.jsx','figures-gc2-visual-e9.jsx','figures-gc2-visual-e10.jsx','figures-gc2-visual-e11.jsx','figures-gc2-visual-e12.jsx','figures-gc2-visual-e13.jsx'].map(f=>'src/'+f),
  outdir:tmp,bundle:true,format:'esm',platform:'node',logLevel:'silent',
  jsxFactory:'bidiElement',jsxFragment:'React.Fragment',external:['react'],
 });
@@ -35,6 +35,7 @@ const {gc2E10Figures,conc,halfLife,successiveHalfLives,linearQuantity,rateFactor
 const {gc2E11Figures,kRatio,barrier,deltaH,mmFraction,arrSpec,catSpec,mmSpec}=await import(path.join(tmp,'figures-gc2-visual-e11.js'));
 const {gc2E12Figures,REDOX,electronsGained,chargeAtStep,STEPS,redoxSpec,stepSpec}=await import(path.join(tmp,'figures-gc2-visual-e12.js'));
 const {inorgVisualFigures,eaSign,ionPick,IONIC_RADII,eaSpec,ionSpec,slaterZeff,jumpGroup,xpsPeaks,zeffSpec,jumpSpec,xpsSpec,photoelectric,bohrE,bohrJump,deBroglie,qnPick,nodes,fillConfig,fillText,fillBoxes,HC_EV_NM,peSpec,bohrSpec,dbSpec,qnSpec,nodeSpec,fillSpec,bandClass,bandSpec,photonGap,photonSpec,niRatio,carrierSpec,dopantCount,dopeSpec,coulombPick,coulombSpec,bornHaber,bhSpec,ratioPick,ratioSpec,hydridePick,hydrideSpec}=await import(path.join(tmp,'figures-84102-visual.js'));
+const {gc1VisualFigures,isotopePick,daltonPick,daltonPress,vpPick,colligPick,isotopeSpec,daltonSpec,vpSpec,colligSpec}=await import(path.join(tmp,'figures-gc1-visual.js'));
 const {gc2E13Figures,E0:E0e13,cellE0,nernst,cdElectrode,cellSpec,nernstSpec}=await import(path.join(tmp,'figures-gc2-visual-e13.js'));
 fs.rmSync(tmp,{recursive:true,force:true});
 
@@ -43,7 +44,7 @@ test('the test resolver mirrors the production chain in main.jsx',()=>{
  assert.ok(mainSrc.includes('radiiFigures[props.id]||gc2VisualFigures[props.id]||lewisFigures[props.id]||vseprFigures[props.id]||moFigures[props.id]||heteroMoFigures[props.id]'),
   'main.jsx resolver chain changed; update figure-render.test.js to match');
 });
-const resolve=id=>inorgVisualFigures[id]||radiiFigures[id]||gc2VisualFigures[id]||gc2E45Figures[id]||gc2E6Figures[id]||gc2E7Figures[id]||gc2E8Figures[id]||gc2E9Figures[id]||gc2E10Figures[id]||gc2E11Figures[id]||gc2E12Figures[id]||gc2E13Figures[id]||gc2E13Figures[id]||gc2E12Figures[id]||gc2E11Figures[id]||lewisFigures[id]||vseprFigures[id]||moFigures[id]||heteroMoFigures[id];
+const resolve=id=>inorgVisualFigures[id]||gc1VisualFigures[id]||radiiFigures[id]||gc2VisualFigures[id]||gc2E45Figures[id]||gc2E6Figures[id]||gc2E7Figures[id]||gc2E8Figures[id]||gc2E9Figures[id]||gc2E10Figures[id]||gc2E11Figures[id]||gc2E12Figures[id]||gc2E13Figures[id]||gc2E13Figures[id]||gc2E12Figures[id]||gc2E11Figures[id]||lewisFigures[id]||vseprFigures[id]||moFigures[id]||heteroMoFigures[id];
 
 test('every topic-inline figure resolves and renders to an svg',()=>{
  const ids=[];
@@ -373,4 +374,24 @@ test('solid-state structure and bonding visuals reproduce the lesson numbers',()
  // SS4: hydride pairs and their boiling points
  const h1=hydridePick(1),h2=hydridePick(2);assert.ok(h1.a[1]===100&&h1.b[1]===-60&&h2.a[1]===19.5&&h2.b[1]===-85&&h1.gap>0&&h2.gap>0);
  for(const x of ['100','60','85','19.5'])assert.ok(ss('SS4').includes(x),x);
+});
+
+test('general chemistry 1 visuals reproduce the lesson numbers',()=>{
+ const gc=(id)=>JSON.stringify(JSON.parse(fs.readFileSync(new URL('../src/content/84101/topics/'+id+'.json',import.meta.url),'utf8')).content);
+ // G2: chlorine average 35.45 from the exact masses, neon 20.19 from mass numbers
+ assert.ok(Math.abs(isotopePick(1).avg-35.45)<0.005);assert.ok(Math.abs(isotopePick(2).avg-20.19)<0.005);
+ for(const x of ['34.969','36.966','75.78','24.22','35.45','90.51','0.27','9.22','20.19'])assert.ok(gc('G2').includes(x),x);
+ // G9: 5.0 L at 20 C, 0.50 mol H2 gives 2.4 atm, 1.25 mol He gives 6.0 atm, together 8.4 atm
+ const d3=daltonPick(3);assert.equal(d3.h.toFixed(1),'2.4');assert.equal(d3.e.toFixed(1),'6.0');assert.equal(d3.total.toFixed(1),'8.4');assert.equal(daltonPick(1).total.toFixed(1),'2.4');
+ for(const x of ['2.4 atm','6.0 atm','8.4 atm'])assert.ok(gc('G9').includes(x),x);
+ // G13: the five water anchors of the lesson
+ assert.deepEqual([1,2,3,4,5].map(k=>vpPick(k).P),[4.6,17.5,23.8,92.5,760]);assert.ok(vpPick(5).boils&&!vpPick(4).boils);assert.ok(Math.abs(vpPick(5).ratio-32)<0.2);
+ for(const x of ['4.6','17.5','23.8','92.5','760'])assert.ok(gc('G13').includes(x),x);
+ // G15: i of 1, 2, 3 with Kf 1.86 and Kb 0.512
+ const c=colligPick(3,0.1);assert.equal(c.i,3);assert.ok(Math.abs(c.dTf-0.558)<1e-9&&Math.abs(c.dTb-0.1536)<1e-9);assert.ok(colligPick(1,0.1).dTf<colligPick(2,0.1).dTf);
+ for(const x of ['1.86','0.512','i=1','i≈2','i≈3'])assert.ok(gc('G15').includes(x),x);
+ for(const sp of [isotopeSpec,daltonSpec,vpSpec,colligSpec]){
+  const o=Object.fromEntries(sp.params.map(p=>[p.id,p.value]));assert.ok(sp.label(o).length>20);
+  for(const t of [0,0.5,1])assert.doesNotThrow(()=>render(sp.frame(t,{accent:'#71e4f4',params:o})),sp.id);
+ }
 });

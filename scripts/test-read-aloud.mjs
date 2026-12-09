@@ -45,12 +45,12 @@ try{
  const iso=n=>js(`(()=>{const d=new Date();d.setDate(d.getDate()+${n});const p=x=>String(x).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())})()`);
  for(const width of [320,390,1280]){
   await call('Emulation.setDeviceMetricsOverride',{width,height:1400,deviceScaleFactor:1,mobile:false});
-  await call('Page.navigate',{url:origin+'/chemistry/index.html#/references'});await wait(1200);
+  await call('Page.navigate',{url:origin+'/chemistry/index.html#/references'});await ready('.ref-group-title');
   const landing=await js(`document.body.innerText`);
   assert.ok(!landing.includes('ניסוי הקראה בעברית'),'the read-aloud trial entry is gone');
   assert.ok(landing.includes('גאומטריה מולקולרית'),'geometry entry on the references landing');
   assert.deepEqual(await js(`[...document.querySelectorAll('.ref-group-title')].map(e=>e.textContent)`),['נוסחאות','טבלאות ויסודות','מבנה וצורה'],'landing groups');
-  await call('Page.navigate',{url:origin+'/chemistry/index.html#/references/read-aloud'});await wait(800);
+  await call('Page.navigate',{url:origin+'/chemistry/index.html#/references/read-aloud'});await ready('.ref-group-title');
   assert.ok(!(await js(`document.body.innerText`)).includes('ניסוי הקראה'),'the old route shows the landing');
   await call('Page.navigate',{url:origin+'/chemistry/index.html#/references/geometry'});await ready('.geo-table');
   assert.equal(await js(`document.querySelectorAll('.geo-table td:not(.geo-empty)').length`),15,'15 shapes');

@@ -16,6 +16,12 @@
     "emphasis": false
    },
    {
+    "text": "נסו קודם לנחש: איזה מהחומרים בטבלה הוא הקרוב ביותר לכחול, ואיזה כבר רחוק מהנראה בגודל בלוק? עברו בין החומרים וראו את אורך הגל המקביל לכל פער.",
+    "style": "Figure",
+    "figure": "qd-bulk-gap",
+    "id": "N9-t12"
+   },
+   {
     "text": "הזרקה חמה (Hot Injection)",
     "style": "Heading",
     "emphasis": true

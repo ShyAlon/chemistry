@@ -36,8 +36,8 @@
     "status": "done",
     "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
     "sourceSha256": "f4bedaaf0681e2d453b2afa22725da09c091cb1f063d7e0c092bbe436b404d71",
-    "contentSha256": "5e6c17a50d82436225cfc2df12639c6879cf2aeb858ff1354304873584e30333",
-    "unitMapSha256": "97ab994aef6045f294d6f7aae8a20660ad5a504caa325b0d623bab9e6749a859",
+    "contentSha256": "075635ae8d25b0131753e16c93b1b99ba477eab25dd6488ca8557e82f74be7fd",
+    "unitMapSha256": "d5d4085dc432063aa00886047cc8d6e886f3d048ff27b34703642351d80e4ee0",
     "figuresSha256": "09f76981aba86a78888f8a2105db1fbd29f7c6e2a34faf8beb1ca49c67eb78d1",
     "adminPagesAttested": [
       4
@@ -221,6 +221,13 @@
       "rationale": "איור גיאומטריות הקואורדינציה (NaCl/CsCl/ZnS) נגזר מהטבלה; אין איור מקביל בשקפים",
       "targets": [
         "theory:SS3-t10"
+      ]
+    },
+    {
+      "id": "a2",
+      "rationale": "איור בחירת מספר קואורדינציה לפי יחס הרדיוסים נגזר מארבע הדוגמאות שבטקסט; אין איור מקביל בשקפים",
+      "targets": [
+        "theory:SS3-t14"
       ]
     }
   ]

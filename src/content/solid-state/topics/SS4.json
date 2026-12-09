@@ -194,6 +194,13 @@
     "style": "Normal",
     "emphasis": false,
     "id": "SS4-t20"
+   },
+   {
+    "id": "SS4-t35",
+    "style": "Figure",
+    "figure": "hydride-pairs",
+    "text": "נסו קודם לנחש: מים וגופרית מימנית, מי רותח גבוה יותר ולמה? עברו בין שני הזוגות וראו איזה כוח פועל בכל חומר.",
+    "enrich": true
    }
   ],
   "worked": [

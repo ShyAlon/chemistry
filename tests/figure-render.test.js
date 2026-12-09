@@ -15,7 +15,7 @@ for(const d of fs.readdirSync(process.cwd()))if(d.startsWith('.figrender-'))fs.r
 const tmp=fs.mkdtempSync(path.join(process.cwd(),'.figrender-'));
 const esbuild=await import('esbuild');
 await esbuild.build({
- entryPoints:['figures-gc1.jsx','figures-gc1-visual.jsx','figures-nano-visual.jsx','figures-84102-visual.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx','figures-gc2-visual-e45.jsx','figures-gc2-visual-e6.jsx','figures-gc2-visual-e7.jsx','figures-gc2-visual-e8.jsx','figures-gc2-visual-e9.jsx','figures-gc2-visual-e10.jsx','figures-gc2-visual-e11.jsx','figures-gc2-visual-e12.jsx','figures-gc2-visual-e13.jsx'].map(f=>'src/'+f),
+ entryPoints:['figures-gc1.jsx','figures-gc1-visual.jsx','figures-nano-visual.jsx','figures-84102-visual.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx','figures-gc2-visual-e45.jsx','figures-gc2-visual-e6.jsx','figures-gc2-visual-e7.jsx','figures-gc2-visual-e8.jsx','figures-gc2-visual-e9.jsx','figures-gc2-visual-e10.jsx','figures-gc2-visual-e11.jsx','figures-gc2-visual-e12.jsx','figures-gc2-visual-e13.jsx','figures-gc2-visual-e1b.jsx'].map(f=>'src/'+f),
  outdir:tmp,bundle:true,format:'esm',platform:'node',logLevel:'silent',
  jsxFactory:'bidiElement',jsxFragment:'React.Fragment',external:['react'],
 });
@@ -37,6 +37,7 @@ const {gc2E12Figures,REDOX,electronsGained,chargeAtStep,STEPS,redoxSpec,stepSpec
 const {inorgVisualFigures,eaSign,ionPick,IONIC_RADII,eaSpec,ionSpec,slaterZeff,jumpGroup,xpsPeaks,zeffSpec,jumpSpec,xpsSpec,photoelectric,bohrE,bohrJump,deBroglie,qnPick,nodes,fillConfig,fillText,fillBoxes,HC_EV_NM,peSpec,bohrSpec,dbSpec,qnSpec,nodeSpec,fillSpec,bandClass,bandSpec,photonGap,photonSpec,niRatio,carrierSpec,dopantCount,dopeSpec,coulombPick,coulombSpec,bornHaber,bhSpec,ratioPick,ratioSpec,hydridePick,hydrideSpec}=await import(path.join(tmp,'figures-84102-visual.js'));
 const {gc1VisualFigures,isotopePick,daltonPick,daltonPress,vpPick,colligPick,isotopeSpec,daltonSpec,vpSpec,colligSpec}=await import(path.join(tmp,'figures-gc1-visual.js'));
 const {nanoVisualFigures,gapPick,cdsePick,gapSpec,cdseSpec}=await import(path.join(tmp,'figures-nano-visual.js'));
+const {gc2E1bFigures,kAlgebra,shiftAdd,eqStart,pickSpecies,SPECIES_RXN,algebraSpec,shiftSpec,speciesSpec}=await import(path.join(tmp,'figures-gc2-visual-e1b.js'));
 const {gc2E13Figures,E0:E0e13,cellE0,nernst,cdElectrode,cellSpec,nernstSpec}=await import(path.join(tmp,'figures-gc2-visual-e13.js'));
 fs.rmSync(tmp,{recursive:true,force:true});
 
@@ -45,7 +46,7 @@ test('the test resolver mirrors the production chain in main.jsx',()=>{
  assert.ok(mainSrc.includes('radiiFigures[props.id]||gc2VisualFigures[props.id]||lewisFigures[props.id]||vseprFigures[props.id]||moFigures[props.id]||heteroMoFigures[props.id]'),
   'main.jsx resolver chain changed; update figure-render.test.js to match');
 });
-const resolve=id=>inorgVisualFigures[id]||gc1VisualFigures[id]||nanoVisualFigures[id]||radiiFigures[id]||gc2VisualFigures[id]||gc2E45Figures[id]||gc2E6Figures[id]||gc2E7Figures[id]||gc2E8Figures[id]||gc2E9Figures[id]||gc2E10Figures[id]||gc2E11Figures[id]||gc2E12Figures[id]||gc2E13Figures[id]||gc2E13Figures[id]||gc2E12Figures[id]||gc2E11Figures[id]||lewisFigures[id]||vseprFigures[id]||moFigures[id]||heteroMoFigures[id];
+const resolve=id=>inorgVisualFigures[id]||gc1VisualFigures[id]||nanoVisualFigures[id]||radiiFigures[id]||gc2VisualFigures[id]||gc2E45Figures[id]||gc2E6Figures[id]||gc2E7Figures[id]||gc2E8Figures[id]||gc2E9Figures[id]||gc2E10Figures[id]||gc2E11Figures[id]||gc2E12Figures[id]||gc2E13Figures[id]||gc2E1bFigures[id]||gc2E13Figures[id]||gc2E12Figures[id]||gc2E11Figures[id]||lewisFigures[id]||vseprFigures[id]||moFigures[id]||heteroMoFigures[id];
 
 test('every topic-inline figure resolves and renders to an svg',()=>{
  const ids=[];
@@ -408,5 +409,25 @@ test('nano visuals reproduce the lesson numbers',()=>{
  for(const sp of [gapSpec,cdseSpec]){
   const o=Object.fromEntries(sp.params.map(p=>[p.id,p.value]));assert.ok(sp.label(o).length>20);
   for(const t of [0,0.5,1])assert.doesNotThrow(()=>render(sp.frame(t,{accent:'#71e4f4',params:o})),sp.id);
+ }
+});
+
+test('Equilibrium I extra visuals reproduce the lesson numbers',()=>{
+ // K algebra: the lesson's CO + 2H2 examples and the N2/NO addition
+ assert.ok(Math.abs(kAlgebra(1).K1-1/14.5)<1e-12);assert.ok(Math.abs(kAlgebra(2).K1-14.5**2)<1e-9);assert.ok(Math.abs(kAlgebra(3).K1-Math.sqrt(14.5))<1e-12);
+ assert.ok(Math.abs(Math.log10(kAlgebra(4).K1)-Math.log10(4.7e-31/2.7e-18))<1e-12);assert.equal(kAlgebra(4).K0,null);
+ // reverse reflects K around 1; doubling coefficients squares it
+ assert.ok(Math.abs(Math.log10(kAlgebra(1).K1)+Math.log10(kAlgebra(1).K0))<1e-12);assert.ok(Math.abs(Math.log10(kAlgebra(2).K1)-2*Math.log10(14.5))<1e-12);
+ // H2 + I2 <-> 2HI at K = 50: the lesson's ICE numbers (0.22, 0.22, 1.56), then adding H2 moves amounts but not K
+ const s=eqStart();assert.ok(Math.abs(s.H-0.22)<0.005&&Math.abs(s.HI-1.56)<0.005);
+ for(const a of [0,0.5,1,2]){const d=shiftAdd(a);assert.ok(Math.abs(d.Kend-50)<1e-6,'K after adding '+a);assert.ok(d.end.H>=0&&d.end.I>=0);if(a>0){assert.ok(d.Qjump<50);assert.ok(d.end.HI>s.HI);assert.ok(d.end.I<s.I)}}
+ // species: every listed expression matches its entries (gas and solute in, solid and pure liquid out) and the lesson's text lines
+ const th=JSON.parse(fs.readFileSync(new URL('../src/content/general-chemistry-2/topics/E1.json',import.meta.url),'utf8')).content.theory;
+ const text=th.map(b=>b.text||'').join('\n');
+ for(const r of SPECIES_RXN)for(const sp of r.sp){assert.equal(sp[4],(sp[1]==='g'||sp[1]==='aq')?1:0,r.name+' '+sp[0]);}
+ assert.ok(text.includes('CuSO₄·5H₂O(s)')&&text.includes('Kp = P(H₂O)²')&&text.includes('Kp = P(CO₂)'));assert.equal(pickSpecies(6).sp.length,5);
+ for(const sp of [algebraSpec,shiftSpec,speciesSpec]){
+  const o=Object.fromEntries(sp.params.map(p=>[p.id,p.value]));assert.ok(sp.label(o).length>20);
+  for(let v=sp.params[0].min;v<=sp.params[0].max;v+=sp.params[0].step)for(const t of [0,0.5,1])assert.doesNotThrow(()=>render(sp.frame(t,{accent:'#71e4f4',params:{...o,[sp.params[0].id]:v}})),sp.id+' '+v);
  }
 });

@@ -61,6 +61,12 @@
     "emphasis": false
    },
    {
+    "style": "Figure",
+    "figure": "photon-gap-picker",
+    "text": "נסו קודם לנחש: חומר עם פער של 1.7 eV מקבל פוטון של 2 eV. כמה אנרגיה הופכת לחום, ואיזה פוטון יכול לצאת בפליטה? שנו את אורך הגל ואת הפער.",
+    "enrich": true
+   },
+   {
     "text": "מפליטה לספקטרום בליעה",
     "style": "Heading",
     "emphasis": true

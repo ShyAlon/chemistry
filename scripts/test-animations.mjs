@@ -58,7 +58,7 @@ const base7=`http://127.0.0.1:${s.address().port}/chemistry/index.html#/course/s
 await call('Page.navigate',{url:'about:blank'});await call('Page.navigate',{url:base7});await sleep(2500);await ev(`document.querySelector('.anim').scrollIntoView({block:'center'})`);await sleep(300);
 st=await state();assert.ok(st,'SS7 animated figure present');assert.equal(st.t,1,'SS7 opens on the poster frame');
 assert.deepEqual(await prm(),{temp:300},'SS7 temperature starts at the lesson value');
-const circ=()=>ev(`document.querySelectorAll('.anim svg circle').length`);
+const circ=()=>ev(`document.querySelector('.anim').querySelectorAll('svg circle').length`); // first figure on the page only; later pickers add their own dots
 const svgText=()=>ev(`document.querySelector('.anim svg').textContent`);
 assert.equal(await circ(),6,'one electron and one hole per panel at 300 K');
 assert.ok((await svgText()).includes('ni(T)/ni(300K)'),'quantitative ratio readout shown');
@@ -72,13 +72,13 @@ await setP('temp',400);await sleep(100);assert.equal(await circ(),8,'one extra s
 await setP('temp',200);await sleep(100);assert.equal(await circ(),6,'the thermal pair is NOT removed at 200 K: no false zero at finite temperature');
 assert.ok((await svgText()).includes('לא אפס'),'low-temperature note says tiny but nonzero');
 assert.ok(!(await svgText()).includes('אין מספיק אנרגיה תרמית'),'old hard-cutoff wording is gone');
-const op200=await ev(`(()=>{const d=[...document.querySelectorAll('.anim svg circle')];return Math.min(...d.map(c=>parseFloat(c.getAttribute('opacity')||'1')))})()`);
+const op200=await ev(`(()=>{const d=[...document.querySelector('.anim').querySelectorAll('svg circle')];return Math.min(...d.map(c=>parseFloat(c.getAttribute('opacity')||'1')))})()`);
 assert.ok(op200<0.6,'thermal pair is faded at 200 K, opacity '+op200);
 assert.ok((await svgText()).includes('4·10⁻⁸'),'one-significant-figure ratio at 200 K (4e-8)');
 st=await state();assert.equal(st.playing,'0');assert.equal(st.t,1,'changing temperature does not play or move time');
 assert.ok((await ev(`document.querySelector('.anim .anim-stage').textContent`)).includes('מעט זוגות'),'low-temperature stage label');
 await setP('temp',300);await sleep(100);assert.equal(await circ(),6,'back to one pair per panel at 300 K');
-const op300=await ev(`(()=>{const d=[...document.querySelectorAll('.anim svg circle')];return Math.min(...d.map(c=>parseFloat(c.getAttribute('opacity')||'1')))})()`);
+const op300=await ev(`(()=>{const d=[...document.querySelector('.anim').querySelectorAll('svg circle')];return Math.min(...d.map(c=>parseFloat(c.getAttribute('opacity')||'1')))})()`);
 assert.ok(op300>=0.99,'thermal pair full opacity at 300 K, opacity '+op300);
 for(const T of [200,300,500]){await setP('temp',T);for(let v=0;v<=1000;v+=100){await setScrub(v);const r=await ev(bounds);assert.equal(r.bad,0,`no NaN T=${T} t=${v}`);assert.deepEqual(r.out,[],`text inside viewBox T=${T} t=${v}`)}}
 await click('.anim-param-reset');await sleep(100);assert.deepEqual(await prm(),{temp:300},'reset restores lesson temperature');

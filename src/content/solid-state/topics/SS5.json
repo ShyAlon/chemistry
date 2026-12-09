@@ -66,6 +66,12 @@
     "emphasis": false
    },
    {
+    "style": "Figure",
+    "figure": "band-gap-picker",
+    "text": "נסו קודם לנחש: גרמניום עם פער של 0.67 eV, האם הוא מתכת, מוליך למחצה או מבודד? הזיזו את הפער ובדקו איפה עובר כל גבול.",
+    "enrich": true
+   },
+   {
     "text": "רמת פרמי ונושאי מטען",
     "style": "Heading",
     "emphasis": true

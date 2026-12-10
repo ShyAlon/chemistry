@@ -15,8 +15,8 @@
   "status": "done",
   "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "c21bd3182059d0be2a0c2fed01bd1cd96ba33ac14f9dcf8ffc07ed31ae72a591",
-  "contentSha256": "8243de551c783d204486aa3868d501d3b2fbe027a9272311809d87d1024cc1da",
-  "unitMapSha256": "70dc9acb4dfe12f47fc18f656876583c5dc8ae70f3d326494740979407fd2503",
+  "contentSha256": "8a6ecb598a9b0fdcfd6b7b5c9fd4c51fc64775f6b08d2dfd0fc6e6ae08f913b8",
+  "unitMapSha256": "1d2e84299dd0022e1e946e85dd9ac2f2a730d187f4a2476a2dfeb83c399ff864",
   "figuresSha256": "d39a7678e317ab582b4c10e309200e220c8db8a8d5a7c180fd2c6710f49ea39c",
   "adminPagesAttested": [
    28,
@@ -550,6 +550,13 @@
     "theory:E11-t33"
    ],
    "rationale": "Own interactive Michaelis-Menten curve from the lesson formula; not from the slides."
+  },
+  {
+   "id": "a07",
+   "targets": [
+    "theory:E11-t34"
+   ],
+   "rationale": "סימולטור של המחבר שמרכז את שלושת המנגנונים של הנושא: צעד איטי ראשון, שיווי משקל מהיר ואחריו צעד איטי, וגבול המצב היציב, עם הצעד הקובע וחוק הקצב של כל אחד. אינו שקופית."
   }
  ]
 }

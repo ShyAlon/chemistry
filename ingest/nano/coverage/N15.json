@@ -1,0 +1,116 @@
+{
+ "schema": 2,
+ "course": "nano",
+ "topic": "N15",
+ "source": {
+  "sha256": "ce597058e87e68ddabddef8d0607e232c5ac1ddc74a21d043794f5537b19b6b3",
+  "kind": "multi-file-deck",
+  "pageCount": 5,
+  "locatorScheme": "Local page indexes enumerate source.files.pages in order, using physical PDF pages. Image hashes are from Poppler pdftoppm 100-dpi PNG renders. Coverage is the mapped units only, not whole-deck completion.",
+  "files": [
+   {
+    "file": "Chapter3_PV.pdf",
+    "sha256": "c0803bf49dadcc8d76254f7eeb4a4cc805ae7fe60dead89c9ece8e5e5a1ffa5b",
+    "pages": "12,13,14,15,18",
+    "firstPage": 1
+   }
+  ]
+ },
+ "authoredBy": [
+  "agent-01M89RY0MXDEQWC4Q42F62CKET"
+ ],
+ "semanticReview": {
+  "status": "done",
+  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
+  "sourceSha256": "ce597058e87e68ddabddef8d0607e232c5ac1ddc74a21d043794f5537b19b6b3",
+  "contentSha256": "d35d174daae64973693dd1d6a485af8a63e0260a3a87468bd474f5bd539bbcf6",
+  "unitMapSha256": "c2043c57eca9a22e05ca30f45fd96e2caec24aede8bbf0dfd16c71c4c00d6ffd",
+  "figuresSha256": "00c94aae4dec9ef96f33361ab9f7e1a499474638ebcc88b447758b41e7b115d3",
+  "adminPagesAttested": []
+ },
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "b07b523643eb59e8ff1305359d09cf0961c4b970ac79cecf220d12031cbf1653",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "concept",
+     "disposition": "adapted",
+     "label": "פערים ונשאים במתכת, מבודד ומוליך למחצה",
+     "targets": [
+      "theory:N15-t01",
+      "theory:N15-t03"
+     ],
+     "rationale": "Original beginner-level explanation or diagram; source artwork not reproduced."
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "29686b75df6cbe3eeae374a30236880b3ebd9af87cf80dd24c188836e8fbc323",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "אכלוס מצבים ורמת פרמי",
+     "targets": [
+      "theory:N15-t07"
+     ],
+     "rationale": "Original beginner-level explanation or diagram; source artwork not reproduced."
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "1048418eeba15bfb2d1a75771cdc65ead14dfef318600e9693fbe8a349ace7ee",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "concept",
+     "disposition": "adapted",
+     "label": "חומר עצמי ושוויון ריכוזי נשאים",
+     "targets": [
+      "theory:N15-t06"
+     ],
+     "rationale": "Original beginner-level explanation or diagram; source artwork not reproduced."
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "imageSha256": "95b1b4ef7cd69a28664e6d7c949b46e0db02c2c3f10579d1bc374bc419a677d9",
+   "units": [
+    {
+     "id": "p04.u1",
+     "kind": "claim",
+     "disposition": "adapted",
+     "label": "תלות ברמת פרמי ומכפלת ריכוזים בשיווי משקל",
+     "targets": [
+      "theory:N15-t08"
+     ],
+     "rationale": "Original beginner-level explanation or diagram; source artwork not reproduced."
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "imageSha256": "c8bcf43cf8aea94f839ab3625a3bdb117c5a47f0ba98453dae5eea1e0d86de9f",
+   "units": [
+    {
+     "id": "p05.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "בליעת פוטון, עירור, חור והתאחות",
+     "targets": [
+      "theory:N15-t02",
+      "theory:N15-t03",
+      "theory:N15-t04"
+     ],
+     "rationale": "Original beginner-level explanation or diagram; source artwork not reproduced."
+    }
+   ]
+  }
+ ]
+}

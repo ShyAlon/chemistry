@@ -1,0 +1,109 @@
+{
+ "schema": 2,
+ "course": "nano",
+ "topic": "N17",
+ "source": {
+  "sha256": "77b3c58bdab36e6f39882263f64eafd0e5cbc8821e734418b99c46ab220d2595",
+  "kind": "multi-file-deck",
+  "pageCount": 3,
+  "locatorScheme": "Local page indexes enumerate source.files.pages in order, using physical PDF pages. Image hashes are from Poppler pdftoppm 100-dpi PNG renders. Coverage is the mapped units only, not whole-deck completion.",
+  "files": [
+   {
+    "file": "Chapter3_PV.pdf",
+    "sha256": "c0803bf49dadcc8d76254f7eeb4a4cc805ae7fe60dead89c9ece8e5e5a1ffa5b",
+    "pages": "7,20,26",
+    "firstPage": 1
+   }
+  ]
+ },
+ "authoredBy": [
+  "agent-01M89RY0MXDEQWC4Q42F62CKET"
+ ],
+ "semanticReview": {
+  "status": "done",
+  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
+  "sourceSha256": "77b3c58bdab36e6f39882263f64eafd0e5cbc8821e734418b99c46ab220d2595",
+  "contentSha256": "5cbf785c94e4b76a2f8b36252fc2722b4068b0fdf2f34613ef57eddf32417d2c",
+  "unitMapSha256": "257cd25f31f924c52b0ddf332cfe6f8181aae5eaf7d086c5c50e1705c9da8e8e",
+  "figuresSha256": "00c94aae4dec9ef96f33361ab9f7e1a499474638ebcc88b447758b41e7b115d3",
+  "adminPagesAttested": []
+ },
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "1c1e5e4194a471d31459792244c736150193f8f4a1f8ae0a180f70cda5b9b859",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "עקומת זרם מתח, נקודות קצה והספק מרבי",
+     "targets": [
+      "theory:N17-t01",
+      "theory:N17-t02",
+      "theory:N17-t03",
+      "theory:N17-t04",
+      "theory:N17-t05"
+     ],
+     "rationale": "Original beginner-level explanation or diagram; source artwork not reproduced."
+    },
+    {
+     "id": "p01.u2",
+     "kind": "concept",
+     "disposition": "adapted",
+     "label": "פוטונים נכנסים ואלקטרונים נאספים באורך גל מסוים",
+     "targets": [
+      "theory:N17-t07"
+     ],
+     "rationale": "Original beginner-level explanation or diagram; source artwork not reproduced."
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "49709210b5f1a02554670234585c80d1732ce50782b09d8fa473dd1537ff1833",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "קריאת העקומה ומדדי מילוי ונצילות",
+     "targets": [
+      "theory:N17-t01",
+      "theory:N17-t03",
+      "theory:N17-t04",
+      "theory:N17-t05",
+      "worked:1"
+     ],
+     "rationale": "Original beginner-level explanation or diagram; source artwork not reproduced."
+    },
+    {
+     "id": "p02.u2",
+     "kind": "concept",
+     "disposition": "adapted",
+     "label": "הבדל בין נצילות הספק ל-IPCE",
+     "targets": [
+      "theory:N17-t07"
+     ],
+     "rationale": "Original beginner-level explanation or diagram; source artwork not reproduced."
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "44388894a03895c54341a7fdc727cfdb4779bd6ed99b692a659a8cda6c7e8435",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "עקומת תא מסחרי, קווי הספק שווה ונצילות היסטורית",
+     "targets": [
+      "theory:N17-t08"
+     ],
+     "rationale": "Original beginner-level explanation or diagram; source artwork not reproduced."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "schema": 2,
+ "course": "nano",
+ "topic": "N16",
+ "source": {
+  "sha256": "09060e2a359e587435b62a125e5c16d3053ab8d2433ceff254e98f41f1a412db",
+  "kind": "multi-file-deck",
+  "pageCount": 4,
+  "locatorScheme": "Local page indexes enumerate source.files.pages in order, using physical PDF pages. Image hashes are from Poppler pdftoppm 100-dpi PNG renders. Coverage is the mapped units only, not whole-deck completion.",
+  "files": [
+   {
+    "file": "Chapter3_PV.pdf",
+    "sha256": "c0803bf49dadcc8d76254f7eeb4a4cc805ae7fe60dead89c9ece8e5e5a1ffa5b",
+    "pages": "16,17,18,19",
+    "firstPage": 1
+   }
+  ]
+ },
+ "authoredBy": [
+  "agent-01M89RY0MXDEQWC4Q42F62CKET"
+ ],
+ "semanticReview": {
+  "status": "done",
+  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
+  "sourceSha256": "09060e2a359e587435b62a125e5c16d3053ab8d2433ceff254e98f41f1a412db",
+  "contentSha256": "3680d772819e1468149fdc9b38ea54e183d1cad2039f6dd78ac12c6d0de50243",
+  "unitMapSha256": "5e0b2a822628437e20f90365ac1703a8009e2f77916d72bb6654ab3130a270bd",
+  "figuresSha256": "00c94aae4dec9ef96f33361ab9f7e1a499474638ebcc88b447758b41e7b115d3",
+  "adminPagesAttested": []
+ },
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "0d1be54c1ea76bb80e7b111397e50750899d5b4e6ae378684e808cf03cf69d3c",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "concept",
+     "disposition": "adapted",
+     "label": "אילוח n ותורמים",
+     "targets": [
+      "theory:N16-t01",
+      "theory:N16-t02",
+      "theory:N16-t03"
+     ],
+     "rationale": "Original beginner-level explanation or diagram; source artwork not reproduced."
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "c8c9ba67817cae517b970c17eae486a5372363f3ca0ad4db10766aa845fd6c55",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "concept",
+     "disposition": "adapted",
+     "label": "אילוח p ומקבלים",
+     "targets": [
+      "theory:N16-t01",
+      "theory:N16-t02",
+      "theory:N16-t03"
+     ],
+     "rationale": "Original beginner-level explanation or diagram; source artwork not reproduced."
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "c8bcf43cf8aea94f839ab3625a3bdb117c5a47f0ba98453dae5eea1e0d86de9f",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "פסים בצומת לעומת חומרים נפרדים",
+     "targets": [
+      "theory:N16-t07",
+      "theory:N16-t08"
+     ],
+     "rationale": "Original beginner-level explanation or diagram; source artwork not reproduced."
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "imageSha256": "df12f5ce432adb91ff9ba3d394db0f7e9f33798bed0c5a68ba6a7359c1744c09",
+   "units": [
+    {
+     "id": "p04.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "מטען קבוע, אזור מחסור, כיוון שדה והפרדת מטענים",
+     "targets": [
+      "theory:N16-t05",
+      "theory:N16-t06",
+      "theory:N16-t07",
+      "theory:N16-t08"
+     ],
+     "rationale": "Original beginner-level explanation or diagram; source artwork not reproduced."
+    }
+   ]
+  }
+ ]
+}

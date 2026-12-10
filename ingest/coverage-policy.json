@@ -79,6 +79,46 @@
     "package.json",
     "package-lock.json"
    ]
+  },
+  "nano/N14": {
+   "roots": [
+    "figures-nano-pv.jsx",
+    "style.css"
+   ],
+   "extraFiles": [
+    "package.json",
+    "package-lock.json"
+   ]
+  },
+  "nano/N15": {
+   "roots": [
+    "figures-nano-pv.jsx",
+    "style.css"
+   ],
+   "extraFiles": [
+    "package.json",
+    "package-lock.json"
+   ]
+  },
+  "nano/N16": {
+   "roots": [
+    "figures-nano-pv.jsx",
+    "style.css"
+   ],
+   "extraFiles": [
+    "package.json",
+    "package-lock.json"
+   ]
+  },
+  "nano/N17": {
+   "roots": [
+    "figures-nano-pv.jsx",
+    "style.css"
+   ],
+   "extraFiles": [
+    "package.json",
+    "package-lock.json"
+   ]
   }
  },
  "legacyUnaudited": [

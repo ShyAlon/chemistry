@@ -77,3 +77,5 @@ console.log('NANO ANIMATIONS PASSED: lamer-burst (poster purity, slow/classic/fa
 s.close();ch.kill();
 await import('./test-animations-mo.mjs');
 await import('./test-animations-mo-hetero.mjs');
+
+await import('./test-nano-pv.mjs');

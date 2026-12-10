@@ -52,7 +52,7 @@ test('final preparation is append-only on exact reviewed main; every other byte 
  // G3 quiz 4 gained the additive answerLines display field (one LTR line per compound); the baseline keeps the pre-field digest.
  delete original.courses.find(c=>c.id==='84101').topics.find(t=>t.id==='G3').content.quiz.find(q=>q.id===4).answerLines;for(const g of ['G2','G4'])for(const q of original.courses.find(c=>c.id==='84101').topics.find(t=>t.id===g).content.quiz){delete q.answerLines;delete q.answerNote}
  // Nano N13 is a new topic authored after the reviewed-main snapshot this hash protects; drop it so the hash still proves every pre-existing byte is retained.
- {const n=original.courses.find(c=>c.id==='nano');n.topics=n.topics.filter(t=>t.id!=='N13');}
+ {const n=original.courses.find(c=>c.id==='nano');n.topics=n.topics.filter(t=>!['N13','N14','N15','N16','N17'].includes(t.id));}
   // The final-prep fixture pins the 84102 inorganic recap as it was before P13 existed. P13 is a later, separate topic, so it is removed from this one fixture copy; the shipped catalogue still contains it and is tested elsewhere.
  {const n=original.courses.find(c=>c.id==='84102');n.topics=n.topics.filter(t=>!['P13','P14','P15'].includes(t.id));}
  // 84102/P3 isotope-abundance example rephrased (pill-adjacent parentheses); the baseline keeps the pre-repair sentence.

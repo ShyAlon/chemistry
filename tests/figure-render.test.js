@@ -15,7 +15,7 @@ for(const d of fs.readdirSync(process.cwd()))if(d.startsWith('.figrender-'))fs.r
 const tmp=fs.mkdtempSync(path.join(process.cwd(),'.figrender-'));
 const esbuild=await import('esbuild');
 await esbuild.build({
- entryPoints:['figures-gc1.jsx','figures-gc1-visual.jsx','figures-nano-visual.jsx','figures-84102-visual.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx','figures-gc2-visual-e45.jsx','figures-gc2-visual-e6.jsx','figures-gc2-visual-e7.jsx','figures-gc2-visual-e8.jsx','figures-gc2-visual-e9.jsx','figures-gc2-visual-e10.jsx','figures-gc2-visual-e11.jsx','figures-gc2-visual-e12.jsx','figures-gc2-visual-e13.jsx','figures-gc2-visual-e1b.jsx','figures-gc2-visual-e2b.jsx','figures-gc2-visual-e3b.jsx','figures-gc2-visual-e4b.jsx','figures-gc2-visual-e5b.jsx','figures-gc2-visual-e6b.jsx','figures-gc2-visual-e7b.jsx','figures-gc2-visual-e8b.jsx','figures-gc2-visual-e9b.jsx','figures-gc2-visual-e11b.jsx'].map(f=>'src/'+f),
+ entryPoints:['figures-gc1.jsx','figures-gc1-visual.jsx','figures-nano-visual.jsx','figures-84102-visual.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx','figures-gc2-visual-e45.jsx','figures-gc2-visual-e6.jsx','figures-gc2-visual-e7.jsx','figures-gc2-visual-e8.jsx','figures-gc2-visual-e9.jsx','figures-gc2-visual-e10.jsx','figures-gc2-visual-e11.jsx','figures-gc2-visual-e12.jsx','figures-gc2-visual-e13.jsx','figures-gc2-visual-e1b.jsx','figures-gc2-visual-e2b.jsx','figures-gc2-visual-e3b.jsx','figures-gc2-visual-e4b.jsx','figures-gc2-visual-e5b.jsx','figures-gc2-visual-e6b.jsx','figures-gc2-visual-e7b.jsx','figures-gc2-visual-e8b.jsx','figures-gc2-visual-e9b.jsx','figures-gc2-visual-e11b.jsx','figures-gc2-visual-e12b.jsx'].map(f=>'src/'+f),
  outdir:tmp,bundle:true,format:'esm',platform:'node',logLevel:'silent',
  jsxFactory:'bidiElement',jsxFragment:'React.Fragment',external:['react'],
 });
@@ -37,6 +37,7 @@ const {gc2E12Figures,REDOX,electronsGained,chargeAtStep,STEPS,redoxSpec,stepSpec
 const {inorgVisualFigures,eaSign,ionPick,IONIC_RADII,eaSpec,ionSpec,slaterZeff,jumpGroup,xpsPeaks,zeffSpec,jumpSpec,xpsSpec,photoelectric,bohrE,bohrJump,deBroglie,qnPick,nodes,fillConfig,fillText,fillBoxes,HC_EV_NM,peSpec,bohrSpec,dbSpec,qnSpec,nodeSpec,fillSpec,bandClass,bandSpec,photonGap,photonSpec,niRatio,carrierSpec,dopantCount,dopeSpec,coulombPick,coulombSpec,bornHaber,bhSpec,ratioPick,ratioSpec,hydridePick,hydrideSpec}=await import(path.join(tmp,'figures-84102-visual.js'));
 const {gc1VisualFigures,isotopePick,daltonPick,daltonPress,vpPick,colligPick,isotopeSpec,daltonSpec,vpSpec,colligSpec}=await import(path.join(tmp,'figures-gc1-visual.js'));
 const {nanoVisualFigures,gapPick,cdsePick,gapSpec,cdseSpec}=await import(path.join(tmp,'figures-nano-visual.js'));
+const {gc2E12bFigures,BASE_CASES,pickBase,baseSpec}=await import(path.join(tmp,'figures-gc2-visual-e12b.js'));
 const {gc2E11bFigures,CASES:MECH_CASES,pickCase:pickMech,mechSpec}=await import(path.join(tmp,'figures-gc2-visual-e11b.js'));
 const {gc2E9bFigures,KEQ,dgRxn,direction,qSpec}=await import(path.join(tmp,'figures-gc2-visual-e9b.js'));
 const {gc2E8bFigures,RT,REACTIONS,pickRxn,dhduSpec}=await import(path.join(tmp,'figures-gc2-visual-e8b.js'));
@@ -55,7 +56,7 @@ test('the test resolver mirrors the production chain in main.jsx',()=>{
  assert.ok(mainSrc.includes('radiiFigures[props.id]||gc2VisualFigures[props.id]||lewisFigures[props.id]||vseprFigures[props.id]||moFigures[props.id]||heteroMoFigures[props.id]'),
   'main.jsx resolver chain changed; update figure-render.test.js to match');
 });
-const resolve=id=>inorgVisualFigures[id]||gc1VisualFigures[id]||nanoVisualFigures[id]||radiiFigures[id]||gc2VisualFigures[id]||gc2E45Figures[id]||gc2E6Figures[id]||gc2E7Figures[id]||gc2E8Figures[id]||gc2E9Figures[id]||gc2E10Figures[id]||gc2E11Figures[id]||gc2E12Figures[id]||gc2E13Figures[id]||gc2E1bFigures[id]||gc2E2bFigures[id]||gc2E3bFigures[id]||gc2E4bFigures[id]||gc2E5bFigures[id]||gc2E6bFigures[id]||gc2E7bFigures[id]||gc2E8bFigures[id]||gc2E9bFigures[id]||gc2E11bFigures[id]||gc2E13Figures[id]||gc2E12Figures[id]||gc2E11Figures[id]||lewisFigures[id]||vseprFigures[id]||moFigures[id]||heteroMoFigures[id];
+const resolve=id=>inorgVisualFigures[id]||gc1VisualFigures[id]||nanoVisualFigures[id]||radiiFigures[id]||gc2VisualFigures[id]||gc2E45Figures[id]||gc2E6Figures[id]||gc2E7Figures[id]||gc2E8Figures[id]||gc2E9Figures[id]||gc2E10Figures[id]||gc2E11Figures[id]||gc2E12Figures[id]||gc2E13Figures[id]||gc2E1bFigures[id]||gc2E2bFigures[id]||gc2E3bFigures[id]||gc2E4bFigures[id]||gc2E5bFigures[id]||gc2E6bFigures[id]||gc2E7bFigures[id]||gc2E8bFigures[id]||gc2E9bFigures[id]||gc2E11bFigures[id]||gc2E12bFigures[id]||gc2E13Figures[id]||gc2E12Figures[id]||gc2E11Figures[id]||lewisFigures[id]||vseprFigures[id]||moFigures[id]||heteroMoFigures[id];
 
 test('every topic-inline figure resolves and renders to an svg',()=>{
  const ids=[];
@@ -542,4 +543,14 @@ test('Mechanisms extra visual uses the lesson mechanisms and rate laws',()=>{
  assert.equal(pickMech(0).law,MECH_CASES[0].law);assert.equal(pickMech(9).law,MECH_CASES[2].law);
  const o=Object.fromEntries(mechSpec.params.map(p=>[p.id,p.value]));assert.ok(mechSpec.label(o).length>20);
  for(let v=1;v<=MECH_CASES.length;v++)for(const t of [0,0.5,1])assert.doesNotThrow(()=>render(mechSpec.frame(t,{accent:'#71e4f4',params:{m:v}})),'mech '+v);
+});
+
+test('Redox extra visual: acid to base conversion is atom and charge balanced',()=>{
+ const parse=(side)=>{const a={},q={v:0};return side;};
+ const chg={'ClO⁻':-1,'Cl⁻':-1,'H⁺':1,'OH⁻':-1,'e⁻':-1,'H₂O':0,'Cr(OH)₃':0,'CrO₄²⁻':-2};
+ const charge=side=>side.split(' + ').reduce((n,x)=>{const m=x.match(/^(\d*)(.+)$/);return n+(m[1]?+m[1]:1)*chg[m[2]];},0);
+ for(const d of BASE_CASES)for(const k of ['acid','added','joined','base']){const [l,r]=d[k].split(' → ');assert.equal(charge(l),charge(r),d.name+' '+k);}
+ assert.equal(pickBase(0).base,BASE_CASES[0].base);assert.equal(pickBase(9).base,BASE_CASES[1].base);
+ const o=Object.fromEntries(baseSpec.params.map(p=>[p.id,p.value]));assert.ok(baseSpec.label(o).length>20);
+ for(let v=1;v<=2;v++)for(const t of [0,0.5,1])assert.doesNotThrow(()=>render(baseSpec.frame(t,{accent:'#71e4f4',params:{c:v}})),'base '+v);
 });

@@ -200,6 +200,13 @@
     "emphasis": false
    },
    {
+    "id": "E12-t42",
+    "text": "נסו קודם לנחש: איך נראית חצי התגובה בסביבה בסיסית אחרי שמוסיפים הידרוקסיד? בחרו חצי תגובה וראו אם ניחשתם.",
+    "style": "Figure",
+    "figure": "half-acid-to-base",
+    "emphasis": false
+   },
+   {
     "id": "E12-t29",
     "text": "אי-פרופורציה",
     "style": "Heading",

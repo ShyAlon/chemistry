@@ -8,6 +8,7 @@ export function fold(line){
  for(const ch of line){const n=enc.encode(ch).length;if(len+n>limit){out.push(cur);cur=' ';len=1;limit=75}cur+=ch;len+=n}
  out.push(cur);return out.join('\r\n');
 }
+// DTSTART and DTEND are floating local times on purpose: the same wall clock on any device, no VTIMEZONE block.
 export function buildICS(blocks,{now=new Date(),label='לימוד'}={}){
  const z=now.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Spectra//Study planner//HE','CALSCALE:GREGORIAN'];

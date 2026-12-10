@@ -15,8 +15,8 @@
   "status": "done",
   "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "8a2b9900420f154233117d4c279a7b57c72049805f5c00238ce06c00ede6fc52",
-  "contentSha256": "aba60f1759e3cc9d6603aadb8f90a94d95f94ace490fc9f840f0c361e3d7e17d",
-  "unitMapSha256": "3e6448d5e2fa0d58d25e59fc8a413253a7f952e01f923ade91de47bee549dc01",
+  "contentSha256": "27316e193d71e35f562834c6c803a2aaf8f4f940b96b5e692d541328abfc03dd",
+  "unitMapSha256": "cf1592693850278b45d681884329b4b099b82ed6e71f492fbb0511a7cc660f1c",
   "figuresSha256": "d39a7678e317ab582b4c10e309200e220c8db8a8d5a7c180fd2c6710f49ea39c",
   "adminPagesAttested": [
    12,
@@ -1085,6 +1085,13 @@
     "theory:E13-t40"
    ],
    "rationale": "Own interactive Nernst chart from the lesson cadmium values; not from the slides."
+  },
+  {
+   "id": "a07",
+   "targets": [
+    "theory:E13-t41"
+   ],
+   "rationale": "סימולטור של המחבר שמשווה בין תא גלווני לתא אלקטרוליטי על אותן אלקטרודות: איזו אלקטרודה היא האנודה, סימנה, כיוון האלקטרונים והתגובה בכל אלקטרודה. אינו שקופית."
   }
  ]
 }

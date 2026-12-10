@@ -133,6 +133,13 @@
     "emphasis": false
    },
    {
+    "id": "E11-t34",
+    "text": "נסו קודם לנחש: בכל מנגנון, איזה צעד קובע את חוק הקצב ואיך נראה החוק? בחרו מנגנון וראו אם ניחשתם.",
+    "style": "Figure",
+    "figure": "mech-rate-step",
+    "emphasis": false
+   },
+   {
     "id": "E11-t21",
     "text": "קטליזה",
     "style": "Heading",

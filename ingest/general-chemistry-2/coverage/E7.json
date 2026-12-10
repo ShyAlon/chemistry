@@ -15,8 +15,8 @@
   "status": "done",
   "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "dc3bb08a6e7186cd4825676c0d4397e1f3beb40fbc1192fb12b808965d0c48c2",
-  "contentSha256": "539fa7d3d4ace313584d2ffff55d4f9ee808c033ea7f851f3de76f3dbe8ebe65",
-  "unitMapSha256": "2601e41487d91c4cc1c0f2e9678fd509c40e24804367bce04867bab2690f7fd2",
+  "contentSha256": "f21b4b566daf6ac8cb58e38aebefc6b3bcd2a3058dcf68f7a691f51c36c34212",
+  "unitMapSha256": "c9ec93f7b361c651e91003d46d41d256278b9621efd6ac3c7a64ada53d18250a",
   "figuresSha256": "d39a7678e317ab582b4c10e309200e220c8db8a8d5a7c180fd2c6710f49ea39c",
   "adminPagesAttested": [
    1
@@ -1346,6 +1346,13 @@
     "worked:20"
    ],
    "rationale": "Own worked examples that add method practice; not slide exercises."
+  },
+  {
+   "id": "a11",
+   "targets": [
+    "theory:E7-t54"
+   ],
+   "rationale": "סימולטור של המחבר להמסת משקעים: מגיב מסלק יון אחד, Q יורד מתחת ל-Ksp ומשקע מתמוסס, לפי התגובות של הנושא. אינו שקופית."
   }
  ]
 }

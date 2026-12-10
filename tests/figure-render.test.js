@@ -15,7 +15,7 @@ for(const d of fs.readdirSync(process.cwd()))if(d.startsWith('.figrender-'))fs.r
 const tmp=fs.mkdtempSync(path.join(process.cwd(),'.figrender-'));
 const esbuild=await import('esbuild');
 await esbuild.build({
- entryPoints:['figures-gc1.jsx','figures-gc1-visual.jsx','figures-nano-visual.jsx','figures-84102-visual.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx','figures-gc2-visual-e45.jsx','figures-gc2-visual-e6.jsx','figures-gc2-visual-e7.jsx','figures-gc2-visual-e8.jsx','figures-gc2-visual-e9.jsx','figures-gc2-visual-e10.jsx','figures-gc2-visual-e11.jsx','figures-gc2-visual-e12.jsx','figures-gc2-visual-e13.jsx','figures-gc2-visual-e1b.jsx','figures-gc2-visual-e2b.jsx','figures-gc2-visual-e3b.jsx','figures-gc2-visual-e4b.jsx','figures-gc2-visual-e5b.jsx','figures-gc2-visual-e6b.jsx','figures-gc2-visual-e7b.jsx'].map(f=>'src/'+f),
+ entryPoints:['figures-gc1.jsx','figures-gc1-visual.jsx','figures-nano-visual.jsx','figures-84102-visual.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx','figures-gc2-visual-e45.jsx','figures-gc2-visual-e6.jsx','figures-gc2-visual-e7.jsx','figures-gc2-visual-e8.jsx','figures-gc2-visual-e9.jsx','figures-gc2-visual-e10.jsx','figures-gc2-visual-e11.jsx','figures-gc2-visual-e12.jsx','figures-gc2-visual-e13.jsx','figures-gc2-visual-e1b.jsx','figures-gc2-visual-e2b.jsx','figures-gc2-visual-e3b.jsx','figures-gc2-visual-e4b.jsx','figures-gc2-visual-e5b.jsx','figures-gc2-visual-e6b.jsx','figures-gc2-visual-e7b.jsx','figures-gc2-visual-e8b.jsx'].map(f=>'src/'+f),
  outdir:tmp,bundle:true,format:'esm',platform:'node',logLevel:'silent',
  jsxFactory:'bidiElement',jsxFragment:'React.Fragment',external:['react'],
 });
@@ -37,6 +37,7 @@ const {gc2E12Figures,REDOX,electronsGained,chargeAtStep,STEPS,redoxSpec,stepSpec
 const {inorgVisualFigures,eaSign,ionPick,IONIC_RADII,eaSpec,ionSpec,slaterZeff,jumpGroup,xpsPeaks,zeffSpec,jumpSpec,xpsSpec,photoelectric,bohrE,bohrJump,deBroglie,qnPick,nodes,fillConfig,fillText,fillBoxes,HC_EV_NM,peSpec,bohrSpec,dbSpec,qnSpec,nodeSpec,fillSpec,bandClass,bandSpec,photonGap,photonSpec,niRatio,carrierSpec,dopantCount,dopeSpec,coulombPick,coulombSpec,bornHaber,bhSpec,ratioPick,ratioSpec,hydridePick,hydrideSpec}=await import(path.join(tmp,'figures-84102-visual.js'));
 const {gc1VisualFigures,isotopePick,daltonPick,daltonPress,vpPick,colligPick,isotopeSpec,daltonSpec,vpSpec,colligSpec}=await import(path.join(tmp,'figures-gc1-visual.js'));
 const {nanoVisualFigures,gapPick,cdsePick,gapSpec,cdseSpec}=await import(path.join(tmp,'figures-nano-visual.js'));
+const {gc2E8bFigures,RT,REACTIONS,pickRxn,dhduSpec}=await import(path.join(tmp,'figures-gc2-visual-e8b.js'));
 const {gc2E7bFigures,CASES,pickCase,dissolveSpec}=await import(path.join(tmp,'figures-gc2-visual-e7b.js'));
 const {gc2E6bFigures,titrationError,errSpec}=await import(path.join(tmp,'figures-gc2-visual-e6b.js'));
 const {gc2E5bFigures,waterPH,bufferPH,waterBufSpec}=await import(path.join(tmp,'figures-gc2-visual-e5b.js'));
@@ -52,7 +53,7 @@ test('the test resolver mirrors the production chain in main.jsx',()=>{
  assert.ok(mainSrc.includes('radiiFigures[props.id]||gc2VisualFigures[props.id]||lewisFigures[props.id]||vseprFigures[props.id]||moFigures[props.id]||heteroMoFigures[props.id]'),
   'main.jsx resolver chain changed; update figure-render.test.js to match');
 });
-const resolve=id=>inorgVisualFigures[id]||gc1VisualFigures[id]||nanoVisualFigures[id]||radiiFigures[id]||gc2VisualFigures[id]||gc2E45Figures[id]||gc2E6Figures[id]||gc2E7Figures[id]||gc2E8Figures[id]||gc2E9Figures[id]||gc2E10Figures[id]||gc2E11Figures[id]||gc2E12Figures[id]||gc2E13Figures[id]||gc2E1bFigures[id]||gc2E2bFigures[id]||gc2E3bFigures[id]||gc2E4bFigures[id]||gc2E5bFigures[id]||gc2E6bFigures[id]||gc2E7bFigures[id]||gc2E13Figures[id]||gc2E12Figures[id]||gc2E11Figures[id]||lewisFigures[id]||vseprFigures[id]||moFigures[id]||heteroMoFigures[id];
+const resolve=id=>inorgVisualFigures[id]||gc1VisualFigures[id]||nanoVisualFigures[id]||radiiFigures[id]||gc2VisualFigures[id]||gc2E45Figures[id]||gc2E6Figures[id]||gc2E7Figures[id]||gc2E8Figures[id]||gc2E9Figures[id]||gc2E10Figures[id]||gc2E11Figures[id]||gc2E12Figures[id]||gc2E13Figures[id]||gc2E1bFigures[id]||gc2E2bFigures[id]||gc2E3bFigures[id]||gc2E4bFigures[id]||gc2E5bFigures[id]||gc2E6bFigures[id]||gc2E7bFigures[id]||gc2E8bFigures[id]||gc2E13Figures[id]||gc2E12Figures[id]||gc2E11Figures[id]||lewisFigures[id]||vseprFigures[id]||moFigures[id]||heteroMoFigures[id];
 
 test('every topic-inline figure resolves and renders to an svg',()=>{
  const ids=[];
@@ -509,4 +510,14 @@ test('Solubility extra visual uses the lesson reactions',()=>{
  assert.equal(pickCase(0).solid,'Al(OH)₃');assert.equal(pickCase(9).solid,'AgCl');
  const o=Object.fromEntries(dissolveSpec.params.map(p=>[p.id,p.value]));assert.ok(dissolveSpec.label(o).length>20);
  for(let v=1;v<=CASES.length;v++)for(const t of [0,0.5,1])assert.doesNotThrow(()=>render(dissolveSpec.frame(t,{accent:'#71e4f4',params:{c:v}})),'case '+v);
+});
+
+test('Thermochemistry extra visual: DH minus DU is dn times RT',()=>{
+ const th=JSON.parse(fs.readFileSync(new URL('../src/content/general-chemistry-2/topics/E8.json',import.meta.url),'utf8')).content.theory;
+ const text=th.map(b=>b.text||'').join('\n');assert.ok(text.includes('ΔH = ΔU + Δn_gas·RT'));
+ // lesson example: 2CO + O2 -> 2CO2, DH = -566 kJ, dn = -1, DU about -563.5 kJ
+ assert.ok(Math.abs((-566-pickRxn(2).gap)+563.5)<0.05);assert.equal(pickRxn(2).dn,-1);
+ assert.ok(Math.abs(RT-2.479)<0.001);assert.equal(pickRxn(3).gap,0);assert.ok(pickRxn(1).gap>0&&pickRxn(4).gap>0);
+ const o=Object.fromEntries(dhduSpec.params.map(p=>[p.id,p.value]));assert.ok(dhduSpec.label(o).length>20);
+ for(let v=1;v<=REACTIONS.length;v++)for(const t of [0,0.5,1])assert.doesNotThrow(()=>render(dhduSpec.frame(t,{accent:'#71e4f4',params:{r:v}})),'rxn '+v);
 });

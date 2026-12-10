@@ -34,7 +34,7 @@ const {gc2E9Figures,choose,oneSideFraction,gibbs,crossoverT,kFromG,fmtSci:fmtSci
 const {gc2E10Figures,conc,halfLife,successiveHalfLives,linearQuantity,rateFactor,linesSpec,halvesSpec,K_LESSON}=await import(path.join(tmp,'figures-gc2-visual-e10.js'));
 const {gc2E11Figures,kRatio,barrier,deltaH,mmFraction,arrSpec,catSpec,mmSpec}=await import(path.join(tmp,'figures-gc2-visual-e11.js'));
 const {gc2E12Figures,REDOX,electronsGained,chargeAtStep,STEPS,redoxSpec,stepSpec}=await import(path.join(tmp,'figures-gc2-visual-e12.js'));
-const {inorgVisualFigures,eaSign,ionPick,IONIC_RADII,eaSpec,ionSpec,slaterZeff,jumpGroup,xpsPeaks,zeffSpec,jumpSpec,xpsSpec,photoelectric,bohrE,bohrJump,deBroglie,qnPick,nodes,fillConfig,fillText,fillBoxes,HC_EV_NM,peSpec,bohrSpec,dbSpec,qnSpec,nodeSpec,fillSpec,bandClass,bandSpec,photonGap,photonSpec,niRatio,carrierSpec,dopantCount,dopeSpec,coulombPick,coulombSpec,bornHaber,bhSpec,ratioPick,ratioSpec,hydridePick,hydrideSpec,isoCount,NE_ISOTOPES,isoSpec}=await import(path.join(tmp,'figures-84102-visual.js'));
+const {inorgVisualFigures,eaSign,ionPick,IONIC_RADII,eaSpec,ionSpec,slaterZeff,jumpGroup,xpsPeaks,zeffSpec,jumpSpec,xpsSpec,photoelectric,bohrE,bohrJump,deBroglie,qnPick,nodes,fillConfig,fillText,fillBoxes,HC_EV_NM,peSpec,bohrSpec,dbSpec,qnSpec,nodeSpec,fillSpec,bandClass,bandSpec,photonGap,photonSpec,niRatio,carrierSpec,dopantCount,dopeSpec,coulombPick,coulombSpec,bornHaber,bhSpec,ratioPick,ratioSpec,hydridePick,hydrideSpec,isoCount,NE_ISOTOPES,isoSpec,sulfateCharges,formalChargeSpec}=await import(path.join(tmp,'figures-84102-visual.js'));
 const {gc1VisualFigures,isotopePick,daltonPick,daltonPress,vpPick,colligPick,isotopeSpec,daltonSpec,vpSpec,colligSpec}=await import(path.join(tmp,'figures-gc1-visual.js'));
 const {nanoVisualFigures,gapPick,cdsePick,gapSpec,cdseSpec}=await import(path.join(tmp,'figures-nano-visual.js'));
 const {gc2E13bFigures,POLARITY,pickPolarity,polaritySpec}=await import(path.join(tmp,'figures-gc2-visual-e13b.js'));
@@ -575,4 +575,16 @@ test('Isotope count figure matches the lesson isotopes and conserves particles',
  assert.equal(isoCount(0,0).A,20);assert.equal(isoCount(9,9).A,22);assert.equal(isoCount(9,9).charge,2);
  const o=Object.fromEntries(isoSpec.params.map(p=>[p.id,p.value]));assert.ok(isoSpec.label(o).length>20);
  for(let k=1;k<=3;k++)for(let q=-1;q<=2;q++)for(const t of [0,0.5,1])assert.doesNotThrow(()=>render(isoSpec.frame(t,{accent:'#71e4f4',params:{k,q}})),'iso '+k+' '+q);
+});
+
+test('Sulphate formal charge agrees for both Lewis drawings without showing the answers before reveal',()=>{
+ for(const [structure,orders,charges] of [[1,[1,1,1,1],[2,-1,-1,-1,-1]],[2,[2,2,1,1],[0,0,0,-1,-1]]]){
+  const d=sulfateCharges(structure===2);
+  assert.deepEqual(d.orders,orders);assert.deepEqual([d.sulfur,...d.oxygens].map(a=>a.charge),charges);assert.equal(d.total,-2);
+  assert.equal([...d.oxygens,d.sulfur].reduce((n,a)=>n+2*a.pairs,0)+2*d.sulfur.bonds,32);
+  for(const t of [0,.55,.56,1]){
+   const svg=render(formalChargeSpec.frame(t,{accent:'#71e4f4',params:{structure}})).replace(/<[^>]*>/g,'').replace(/[\u200b\u200e\u200f\u2060\u2066-\u2069]/g,'').replace(/&nbsp;|\u00a0/g,' ');
+   assert.equal(svg.includes('ΣFC = ?'),t<.56);assert.equal(svg.includes('ΣFC = −2 = q'),t>=.56);
+  }
+ }
 });

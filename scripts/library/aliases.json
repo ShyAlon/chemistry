@@ -7,5 +7,6 @@
   "nuclear": {"title": "Nuclear Energy", "folders": ["Nuclear Energy", "Nuclear", "nuc"], "prefixes": ["nuc"]},
   "nano": {"title": "Nano", "folders": ["Nano", "Nanomaterials"], "prefixes": []}
  },
+ "reportPriority": ["84102"],
  "ignored": ["Materials Lab"]
 }

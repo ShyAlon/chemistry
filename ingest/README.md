@@ -147,3 +147,20 @@ position, so an insert, delete or reorder no longer shifts every later block.
   a removal you did not accept stays before its current successor.
 - **Ledger v2.** The ledger records a hash lookup of delivered blocks
   (`ledgerVersion: 2`). Version 1 ledgers still read.
+
+## Local intake status
+
+Run All adds a private status report to each successful `check`. To make only
+that report, run `node scripts/library/run-all.mjs status ROOT --out DIR`.
+Both commands work offline by default. `--live` checks the fixed public worker
+URL without sending source data. An unchecked or unmatched build is unknown.
+
+The report includes every catalogue course, plus courses registered for local
+intake or already pinned in a source manifest. A new course can appear before
+it has any pins: use its catalogue name or ID as the folder name, or register a
+local folder alias in `scripts/library/aliases.json` (also accepted via
+`--aliases FILE`). `reportPriority` in the same configuration only controls
+which sections appear first. All courses use the same scan, recitation,
+fingerprint and report logic. Adding a course to the report is not lesson
+publication: content, source pins and coverage still follow the review process
+above.

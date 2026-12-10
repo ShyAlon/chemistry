@@ -15,8 +15,8 @@
   "status": "done",
   "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "e105fbe29b9ff1336c28974e71b85c21c9b70f2ee98ebe766485fa970f78dfbc",
-  "contentSha256": "24d6c50179036b158ac3b73c4d9f890512aadf9f9ff009e1c6bddc6e63e02684",
-  "unitMapSha256": "fa695992f9251dbb527857a26db6045f8ca491c0d4ce0be1dfb688ae3bfc15fe",
+  "contentSha256": "2c22030c12bf32c5eca9182ab87148aaecdb19df3962e7ee9f3f9e705a1059b9",
+  "unitMapSha256": "7667a3b24dcd3c8ff9dab7180ea1c07b595729b4453b8d2d32c0e70f2f451d49",
   "figuresSha256": "d39a7678e317ab582b4c10e309200e220c8db8a8d5a7c180fd2c6710f49ea39c",
   "adminPagesAttested": [
    44
@@ -818,6 +818,13 @@
     "theory:E5-t37"
    ],
    "rationale": "Own interactive buffer calculator built on the site animation framework; not from the slides."
+  },
+  {
+   "id": "a11",
+   "targets": [
+    "theory:E5-t38"
+   ],
+   "rationale": "סימולטור של המחבר: אותן טיפות של חומצה חזקה או בסיס חזק במים טהורים ובבופר חומצה חלשה, עם הטיפה של הנושא (0.05 מילימול ב-100 mL). אינו שקופית."
   }
  ]
 }

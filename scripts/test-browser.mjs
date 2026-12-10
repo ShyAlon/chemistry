@@ -125,6 +125,13 @@ try{
  // Optional local partition keeps the same default CI gate intact.
  const matrixOnly=process.env.BROWSER_MATRIX_ONLY;assert.ok([undefined,'1'].includes(matrixOnly),'Unknown local matrix mode');
  if(!matrixOnly){
+ // The task form and its course filter follow the same catalogue as the site picker.
+ await call('Emulation.setDeviceMetricsOverride',{width:320,height:844,deviceScaleFactor:1,mobile:false});
+ await call('Page.navigate',{url:origin+'/chemistry/index.html#/study-day'});await ready('.sd-form select');
+ const taskCourseOptions=[...data.courses.filter(c=>c.topics?.length).map(c=>[c.id,c.name]),['general','כללי']];
+ const studyDayCourseOptions=await js(`['.sd-form .sd-course-select','.sd-filters select'].map(sel=>[...document.querySelector(sel).options].map(o=>[o.value,o.textContent]))`);
+ assert.deepEqual(studyDayCourseOptions[0],taskCourseOptions);
+ assert.deepEqual(studyDayCourseOptions[1].slice(1),taskCourseOptions);
  // Scroll-linked shared header: visible navigation, compact geometry and return to full size.
  for(const [width,height] of [[320,800],[390,844],[667,375],[1100,800],[1280,900],[1440,900],[1366,650]]){
   await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});

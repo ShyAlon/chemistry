@@ -1,0 +1,4 @@
+/* Keep the full catalogue labels readable in the narrow task form. */
+@media (max-width: 360px) {
+ .sd-form .sd-course-select { font-size: 16px; padding-inline: 6px; }
+}

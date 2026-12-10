@@ -598,5 +598,37 @@ export const hydrideSpec={
 };
 export const HydridePairs=({accent})=><AnimatedFigure spec={hydrideSpec} accent={accent}/>;
 
-export const inorgVisualFigures={'pe-explorer':PeExplorer,'bohr-jump':BohrJump,'debroglie-scale':DebroglieScale,'qn-picker':QnPicker,'node-counter':NodeCounter,'fill-walk':FillWalk,'zeff-slater':ZeffSlater,'ie-jump-group':IeJumpGroup,'xps-builder':XpsBuilder,'ea-sign':EaSign,'ion-radius-picker':IonRadiusPicker,'band-gap-picker':BandGapPicker,'photon-gap-picker':PhotonGapPicker,'carrier-temperature':CarrierTemperature,'doping-count':DopingCount,'coulomb-melting':CoulombMelting,'born-haber-steps':BornHaberSteps,'ratio-pick':RatioPick,'hydride-pairs':HydridePairs};
+// P3: counting particles in an isotope and its ion (neon, with the lesson's isotopes and abundances).
+export const NE_ISOTOPES=[{A:20,ab:90.5},{A:21,ab:0.3},{A:22,ab:9.2}];
+export const isoCount=(k,q)=>{const iso=NE_ISOTOPES[Math.max(1,Math.min(3,Math.round(k)))-1],Z=10,ch=Math.max(-1,Math.min(2,Math.round(q)));
+  return {A:iso.A,Z,N:iso.A-Z,e:Z-ch,charge:ch,ab:iso.ab}};
+const chargeText=c=>c===0?'':(Math.abs(c)>1?sup(Math.abs(c)):'')+(c>0?'⁺':'⁻');
+function isoFrame(t,{accent,params}){
+  const d=isoCount(params.k,params.q),p=seg(t,0.1,0.6),q=seg(t,0.6,0.97);
+  const rows=[['פרוטונים',d.Z,GREEN],['נייטרונים',d.N,AMBER],['אלקטרונים',d.e,BLUE]];
+  return <>
+    <T x={280} y={-10} size={13} fill={C.ink}>כמה חלקיקים יש באיזוטופ ובאיון שלו?</T>
+    <T x={280} y={26} ltr size={18} fill={C.ink}>Ne-{d.A}{chargeText(d.charge)}</T>
+    <T x={280} y={48} ltr size={12} fill={C.mut}>A = {d.A}   Z = {d.Z}   N = A − Z</T>
+    {rows.map((r,i)=>{const y=76+i*44,w=lerp(0,r[1],p)*17;return <g key={i}>
+      <T x={150} y={y+14} anchor="end" size={12} fill={r[2]}>{r[0]}</T>
+      <rect x={160} y={y} width={Math.max(w,1)} height={20} fill={r[2]} opacity={0.85} rx={3}/>
+      {q>0.1&&<T x={170+r[1]*17} y={y+15} anchor="start" ltr size={13} fill={C.ink}>{r[1]}</T>}</g>})}
+    {q>0.3&&<T x={280} y={230} size={12} fill={GREEN}>{d.charge===0?'נייטרלי: אלקטרונים = פרוטונים':d.charge>0?'קטיון: חסרים אלקטרונים':'אניון: יש אלקטרון עודף'}</T>}
+    {q>0.5&&<T x={280} y={252} size={11} fill={C.mut}>הפרוטונים קובעים את היסוד, הנייטרונים את האיזוטופ, האלקטרונים את המטען</T>}
+    {q>0.7&&<><T x={350} y={274} size={11} fill={C.mut}>שכיחות באופן טבעי</T><T x={235} y={274} ltr size={11} fill={C.mut}>{d.ab+'%'}</T></>}
+  </>;
+}
+export const isoSpec={
+  id:'isotope-count',duration:5,viewBox:'0 -26 560 310',
+  label:o=>{const d=isoCount(o.k,o.q);return `Ne-${d.A}${chargeText(d.charge)}: ${d.Z} פרוטונים, ${d.N} נייטרונים ו-${d.e} אלקטרונים.`},
+  stages:[{at:0,label:'1. האיזוטופ'},{at:0.1,label:'2. הספירה'},{at:0.6,label:'3. המטען'}],
+  params:[
+    {id:'k',label:'איזוטופ (1 עד 3, לפי מספר המסה מהקטן לגדול)',min:1,max:3,step:1,value:2},
+    {id:'q',label:'מטען היון (מינוס 1 עד 2)',min:-1,max:2,step:1,value:0}
+  ],
+  frame:(t,o)=>isoFrame(t,o)
+};
+export const IsotopeCount=({accent})=><AnimatedFigure spec={isoSpec} accent={accent}/>;
+export const inorgVisualFigures={'pe-explorer':PeExplorer,'bohr-jump':BohrJump,'debroglie-scale':DebroglieScale,'qn-picker':QnPicker,'node-counter':NodeCounter,'fill-walk':FillWalk,'zeff-slater':ZeffSlater,'ie-jump-group':IeJumpGroup,'xps-builder':XpsBuilder,'ea-sign':EaSign,'ion-radius-picker':IonRadiusPicker,'band-gap-picker':BandGapPicker,'photon-gap-picker':PhotonGapPicker,'carrier-temperature':CarrierTemperature,'doping-count':DopingCount,'coulomb-melting':CoulombMelting,'born-haber-steps':BornHaberSteps,'ratio-pick':RatioPick,'hydride-pairs':HydridePairs,'isotope-count':IsotopeCount};
 export const inorgVisualSchematic=new Set([]);

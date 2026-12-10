@@ -34,7 +34,7 @@ const {gc2E9Figures,choose,oneSideFraction,gibbs,crossoverT,kFromG,fmtSci:fmtSci
 const {gc2E10Figures,conc,halfLife,successiveHalfLives,linearQuantity,rateFactor,linesSpec,halvesSpec,K_LESSON}=await import(path.join(tmp,'figures-gc2-visual-e10.js'));
 const {gc2E11Figures,kRatio,barrier,deltaH,mmFraction,arrSpec,catSpec,mmSpec}=await import(path.join(tmp,'figures-gc2-visual-e11.js'));
 const {gc2E12Figures,REDOX,electronsGained,chargeAtStep,STEPS,redoxSpec,stepSpec}=await import(path.join(tmp,'figures-gc2-visual-e12.js'));
-const {inorgVisualFigures,eaSign,ionPick,IONIC_RADII,eaSpec,ionSpec,slaterZeff,jumpGroup,xpsPeaks,zeffSpec,jumpSpec,xpsSpec,photoelectric,bohrE,bohrJump,deBroglie,qnPick,nodes,fillConfig,fillText,fillBoxes,HC_EV_NM,peSpec,bohrSpec,dbSpec,qnSpec,nodeSpec,fillSpec,bandClass,bandSpec,photonGap,photonSpec,niRatio,carrierSpec,dopantCount,dopeSpec,coulombPick,coulombSpec,bornHaber,bhSpec,ratioPick,ratioSpec,hydridePick,hydrideSpec}=await import(path.join(tmp,'figures-84102-visual.js'));
+const {inorgVisualFigures,eaSign,ionPick,IONIC_RADII,eaSpec,ionSpec,slaterZeff,jumpGroup,xpsPeaks,zeffSpec,jumpSpec,xpsSpec,photoelectric,bohrE,bohrJump,deBroglie,qnPick,nodes,fillConfig,fillText,fillBoxes,HC_EV_NM,peSpec,bohrSpec,dbSpec,qnSpec,nodeSpec,fillSpec,bandClass,bandSpec,photonGap,photonSpec,niRatio,carrierSpec,dopantCount,dopeSpec,coulombPick,coulombSpec,bornHaber,bhSpec,ratioPick,ratioSpec,hydridePick,hydrideSpec,isoCount,NE_ISOTOPES,isoSpec}=await import(path.join(tmp,'figures-84102-visual.js'));
 const {gc1VisualFigures,isotopePick,daltonPick,daltonPress,vpPick,colligPick,isotopeSpec,daltonSpec,vpSpec,colligSpec}=await import(path.join(tmp,'figures-gc1-visual.js'));
 const {nanoVisualFigures,gapPick,cdsePick,gapSpec,cdseSpec}=await import(path.join(tmp,'figures-nano-visual.js'));
 const {gc2E13bFigures,POLARITY,pickPolarity,polaritySpec}=await import(path.join(tmp,'figures-gc2-visual-e13b.js'));
@@ -565,4 +565,14 @@ test('Electrochemistry extra visual: polarity swaps while anode stays oxidation'
  assert.equal(pickPolarity(0).name,POLARITY[0].name);assert.equal(pickPolarity(9).name,POLARITY[1].name);
  const o=Object.fromEntries(polaritySpec.params.map(p=>[p.id,p.value]));assert.ok(polaritySpec.label(o).length>20);
  for(let v=1;v<=2;v++)for(const t of [0,0.5,1])assert.doesNotThrow(()=>render(polaritySpec.frame(t,{accent:'#71e4f4',params:{mode:v}})),'pol '+v);
+});
+
+test('Isotope count figure matches the lesson isotopes and conserves particles',()=>{
+ const th=JSON.parse(fs.readFileSync(new URL('../src/content/84102/topics/P3.json',import.meta.url),'utf8')).content.theory;
+ const text=th.map(b=>b.text||'').join('\n');
+ for(const i of NE_ISOTOPES){assert.ok(text.includes('Ne-'+i.A+' בשכיחות '+i.ab+'%'),String(i.A));}
+ for(let k=1;k<=3;k++)for(let q=-1;q<=2;q++){const d=isoCount(k,q);assert.equal(d.Z,10);assert.equal(d.N,d.A-d.Z);assert.equal(d.e,d.Z-q);assert.equal(d.charge,q);}
+ assert.equal(isoCount(0,0).A,20);assert.equal(isoCount(9,9).A,22);assert.equal(isoCount(9,9).charge,2);
+ const o=Object.fromEntries(isoSpec.params.map(p=>[p.id,p.value]));assert.ok(isoSpec.label(o).length>20);
+ for(let k=1;k<=3;k++)for(let q=-1;q<=2;q++)for(const t of [0,0.5,1])assert.doesNotThrow(()=>render(isoSpec.frame(t,{accent:'#71e4f4',params:{k,q}})),'iso '+k+' '+q);
 });

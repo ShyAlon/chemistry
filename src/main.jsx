@@ -76,11 +76,12 @@ const gc2VisualSchematic=new Set([...gc2SchemBase,...gc2E45Schematic,...gc2E6Sch
 import {inorgVisualFigures,inorgVisualSchematic} from './figures-84102-visual.jsx';
 import {nanoVisualFigures} from './figures-nano-visual.jsx';
 import {nanoPvFigures} from './figures-nano-pv.jsx';
+import {nanoPvMaterialsFigures} from './figures-nano-pv-materials.jsx';
 import {gc1VisualFigures} from './figures-gc1-visual.jsx';
 import {vseprFigures} from './figures-vsepr.jsx';
 import {moFigures} from './figures-mo.jsx';
 import {heteroMoFigures} from './figures-mo-hetero.jsx';
-const Figure=props=>{const R=radiiFigures[props.id]||gc2VisualFigures[props.id]||lewisFigures[props.id]||vseprFigures[props.id]||moFigures[props.id]||heteroMoFigures[props.id]||inorgVisualFigures[props.id]||gc1VisualFigures[props.id]||nanoVisualFigures[props.id]||nanoPvFigures[props.id];return R?<R accent={props.accent||'#71e4f4'}/>:<Gc1Figure {...props}/>};
+const Figure=props=>{const R=radiiFigures[props.id]||gc2VisualFigures[props.id]||lewisFigures[props.id]||vseprFigures[props.id]||moFigures[props.id]||heteroMoFigures[props.id]||inorgVisualFigures[props.id]||gc1VisualFigures[props.id]||nanoVisualFigures[props.id]||nanoPvFigures[props.id]||nanoPvMaterialsFigures[props.id];return R?<R accent={props.accent||'#71e4f4'}/>:<Gc1Figure {...props}/>};
 import {References,parseReferenceRoute} from './references.jsx';
 import {ToolsApp,isToolsRoute} from './tools/ToolsApp.jsx';
 import {ToolChips} from './ToolChips.jsx';

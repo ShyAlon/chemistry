@@ -1,0 +1,83 @@
+{
+  "schema": 2,
+  "course": "nano",
+  "topic": "N18",
+  "source": {
+    "sha256": "9023c2e8198f2e589f3ab39082c6341e616eb4727c38e2fd1d4690a3e032f4ac",
+    "kind": "multi-file-deck",
+    "pageCount": 2,
+    "locatorScheme": "Local page indexes enumerate source.files.pages in order, using physical PDF pages. Image hashes are Poppler 100-dpi PNG renders. Only the listed units are claimed.",
+    "files": [
+      {
+        "file": "Chapter3_PV.pdf",
+        "sha256": "c0803bf49dadcc8d76254f7eeb4a4cc805ae7fe60dead89c9ece8e5e5a1ffa5b",
+        "pages": "21,22",
+        "firstPage": 1
+      }
+    ]
+  },
+  "authoredBy": [
+    "agent-01M89RY0MXDEQWC4Q42F62CKET"
+  ],
+  "semanticReview": {
+    "status": "done",
+    "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
+    "sourceSha256": "9023c2e8198f2e589f3ab39082c6341e616eb4727c38e2fd1d4690a3e032f4ac",
+    "contentSha256": "37f8ad352742b84972171021c39ff0052bc7a704d52da3f9062e8e3cc2d56f2e",
+    "unitMapSha256": "057722dbefbbfd774895a9f6ec42b243a7a3311df7eea14c6c6e5b159b9c6a50",
+    "figuresSha256": "902f16f924e13554a52e078d3a4bd1953188fcd639baeb75856fedecd69520f7",
+    "adminPagesAttested": []
+  },
+  "pages": [
+    {
+      "page": 1,
+      "imageSha256": "7c830b74618eccaaea68ec53f4e3b5edc2b5fa02f174eeb73b7151fafe5e3de2",
+      "units": [
+        {
+          "id": "p01.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "בליעה ויכולת איסוף לפני התאחות",
+          "targets": [
+            "theory:N18-t01"
+          ],
+          "rationale": "Adapted concept only; private source artwork is not reproduced."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "imageSha256": "b9a293b99ce4330b983e9ed9a50518bfc19e448fcdd894ee2fcff1b9feea6bcc",
+      "units": [
+        {
+          "id": "p02.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "זמינות, יציבות, בטיחות ויכולת ייצור",
+          "targets": [
+            "theory:N18-t04"
+          ],
+          "rationale": "Adapted concept only; private source artwork is not reproduced."
+        }
+      ]
+    }
+  ],
+  "lessonAdditions": [
+    {
+      "id": "a1",
+      "targets": [
+        "theory:N18-t02",
+        "theory:N18-t03"
+      ],
+      "rationale": "Original equal-absorption prediction, schematic redraw and conditional explanation."
+    },
+    {
+      "id": "a2",
+      "targets": [
+        "worked:1",
+        "quiz:1"
+      ],
+      "rationale": "Original application and qualitative knowledge check."
+    }
+  ]
+}

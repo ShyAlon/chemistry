@@ -9,8 +9,9 @@ export const SCANNED = new Set(['.pdf', '.docx']);
 export const NOT_SCANNED = new Set(['.doc', '.ppt', '.pptx', '.xls', '.xlsx', '.odt', '.odp']);
 const norm = s => String(s).normalize('NFC').toLowerCase().replace(/[\s_\-]+/g, ' ').trim();
 
-export function loadAliases(file) {
+export function loadAliases(file, catalogue = []) {
   const j = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const courses = {...j.courses};
   const folderMap = new Map(), prefixMap = new Map(), errors = [];
   for (const [id, c] of Object.entries(j.courses)) {
     for (const [list, map] of [[c.folders, folderMap], [c.prefixes || [], prefixMap]]) {
@@ -23,7 +24,20 @@ export function loadAliases(file) {
   }
   const ignored = new Set((j.ignored || []).map(norm));
   for (const k of ignored) if (folderMap.has(k)) errors.push(`"${k}" is both a course alias and ignored`);
-  return {courses: j.courses, folderMap, prefixMap, ignored, errors};
+  // Catalogue entries need no intake-specific code or manifest to be recognized.
+  // Their exact names and IDs are fallback folder aliases; explicit local aliases win.
+  const fallback = new Map(), ambiguous = new Set();
+  for (const c of catalogue) {
+    if (!Object.hasOwn(courses, c.id)) courses[c.id] = {title: c.englishName || c.name || c.id};
+    for (const name of [c.id, c.englishName, c.name].filter(Boolean)) {
+      const k = norm(name);
+      if (!k || ignored.has(k) || folderMap.has(k)) continue;
+      if (fallback.has(k) && fallback.get(k) !== c.id) ambiguous.add(k);
+      else fallback.set(k, c.id);
+    }
+  }
+  for (const [k, id] of fallback) if (!ambiguous.has(k)) folderMap.set(k, id);
+  return {courses, reportPriority: j.reportPriority || [], folderMap, prefixMap, ignored, errors};
 }
 
 const KINDS = [

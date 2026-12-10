@@ -15,8 +15,8 @@
   "status": "done",
   "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "b97d2ec77fdbd93a9fc9486f7a00e3377c3d158a63f55554cd6ddd2dbfc1107c",
-  "contentSha256": "78d7d968f7ec8a719af0980b58515a68fcb26297fe7ac72adef9908ea146cb91",
-  "unitMapSha256": "0558ecf01ddafc5b1f699e75ffd287fa9947e5fa56ed83af2249fa3bfc8b5c53",
+  "contentSha256": "448766e76f16d2e6483c59c540bcf474752379b021f595feffe9ac92695297e4",
+  "unitMapSha256": "79a3cee772dc12f2ed1fa34af86fb7108439a87d6c5795666759b72c6206deb8",
   "figuresSha256": "d39a7678e317ab582b4c10e309200e220c8db8a8d5a7c180fd2c6710f49ea39c",
   "adminPagesAttested": [
    7,
@@ -777,6 +777,13 @@
     "theory:E6-t47"
    ],
    "rationale": "Own indicator range chart from the lesson table (colours marked approximate); not from the slides."
+  },
+  {
+   "id": "a11",
+   "targets": [
+    "theory:E6-t48"
+   ],
+   "rationale": "סימולטור של המחבר לשגיאת טיטרציה: נקודת הסיום מול נקודת השקילות (30.00 mL) והשגיאה באחוזים לפי הנוסחה של הנושא. אינו שקופית."
   }
  ]
 }

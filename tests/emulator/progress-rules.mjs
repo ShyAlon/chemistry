@@ -7,9 +7,9 @@ try{await env.clearFirestore();
  await check('exact uncertain acknowledgement retry does not add metadata',async()=>{await ga.commit(op(q,false),m);const d=(await ga.load())[rid];assert.equal(d.answers[q].revision,undefined);assert.equal(d.answers[q].operationId,undefined);});
  await check('typed fields, unknown questions, unknown records and activity paths denied',async()=>{await assertFails(ga.commit({...op(),value:{...op().value,text:'private'}},m));await assertFails(ga.commit({...op(),item:'unknown'},m));await assertFails(ga.commit({...op(),record:'unknown'},m));await assertFails(setDoc(doc(A,'users/progress-a/activity/today'),{visits:1}));});
  await check('server timestamps, schema and answer kinds enforced',async()=>{const d=(await getDoc(ref)).data();await assertFails(setDoc(ref,{...d,updatedAt:'client'}));await assertFails(setDoc(ref,{...d,schema:99,updatedAt:serverTimestamp()}));await assertFails(ga.commit({...op(),value:{...op().value,kind:'wrong'}},m));});
- await check('all 88 catalogue records fit Rules validation limits',async()=>{for(const [id,meta] of Object.entries(manifest)){const item=meta.kind==='topic'?Object.keys(meta.questions)[0]:'result',value=meta.kind==='topic'?{correct:true,kind:meta.questions[item],at}:{choices:Array(10).fill(0),score:7,at,attempts:1};await ga.commit({record:id,item,value},meta);}assert.equal(Object.keys(await ga.load()).length,88);});
- await check('Nano PV N14–N17 accept owner quiz 1 and deny all foreign access',async()=>{
-  for(const topic of ['N14','N15','N16','N17']){
+ await check('all 91 catalogue records fit Rules validation limits',async()=>{for(const [id,meta] of Object.entries(manifest)){const item=meta.kind==='topic'?Object.keys(meta.questions)[0]:'result',value=meta.kind==='topic'?{correct:true,kind:meta.questions[item],at}:{choices:Array(10).fill(0),score:7,at,attempts:1};await ga.commit({record:id,item,value},meta);}assert.equal(Object.keys(await ga.load()).length,91);});
+ await check('Nano PV N14–N20 accept owner quiz 1 and deny all foreign access',async()=>{
+  for(const topic of ['N14','N15','N16','N17','N18','N19','N20']){
    const id=`nano~${topic}`,meta=manifest[id],value={correct:true,kind:'mcq',at};
    assert.deepEqual(meta.questions,{'1':'mcq'});
    const own=doc(A,`users/progress-a/studyProgress/${id}`);
@@ -28,7 +28,7 @@ try{await env.clearFirestore();
   }
  });
  await check('practice invalid choices or unapproved fields denied',async()=>{const [id,meta]=Object.entries(manifest).find(([,m])=>m.kind==='practice'),v={choices:Array(10).fill(4),score:7,at,attempts:1};await assertFails(ga.commit({record:id,item:'result',value:v},meta));await assertFails(ga.commit({record:id,item:'result',value:{...v,choices:Array(10).fill(0),draft:'private'}},meta));});
- await check('topic reset deletes target, retains other records and creates no history',async()=>{await ga.reset(`topic.${m.course}.${m.topic}`);assert.equal((await getDoc(ref)).exists(),false);assert.equal(Object.keys(await ga.load()).length,87);await env.withSecurityRulesDisabled(async c=>assert.equal((await getDocs(collection(c.firestore(),'users/progress-a/studyEpochs'))).size,0));});
+ await check('topic reset deletes target, retains other records and creates no history',async()=>{await ga.reset(`topic.${m.course}.${m.topic}`);assert.equal((await getDoc(ref)).exists(),false);assert.equal(Object.keys(await ga.load()).length,90);await env.withSecurityRulesDisabled(async c=>assert.equal((await getDocs(collection(c.firestore(),'users/progress-a/studyEpochs'))).size,0));});
  await check('reset batch verifies all progress physically removed',async()=>{await ga.reset('all');assert.deepEqual(await ga.load(),{});});
  await check('existing adult declaration and write-only reports unchanged',async()=>{await setDoc(doc(A,'users/progress-a'),{adultConfirmed:true});await getDoc(doc(A,'users/progress-a'));await assertFails(getDoc(doc(B,'users/progress-a')));await setDoc(doc(A,'misses/progress-fixture'),{question:'synthetic',uid:'progress-a'});await assertFails(getDoc(doc(A,'misses/progress-fixture')));});
  await check('account switch fences old gateway',async()=>{account={uid:'progress-b'};await assert.rejects(ga.commit(op(),m),e=>e.code==='progress/account-changed');account={uid:'progress-a'};});

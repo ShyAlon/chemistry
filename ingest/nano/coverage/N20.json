@@ -1,0 +1,132 @@
+{
+  "schema": 2,
+  "course": "nano",
+  "topic": "N20",
+  "source": {
+    "sha256": "45307065485a7c934aa8d75f03b17ec36284a2b65afdd19a9e77134da8e41aae",
+    "kind": "multi-file-deck",
+    "pageCount": 5,
+    "locatorScheme": "Local page indexes enumerate source.files.pages in order, using physical PDF pages. Image hashes are Poppler 100-dpi PNG renders. Only the listed units are claimed.",
+    "files": [
+      {
+        "file": "Chapter3_PV.pdf",
+        "sha256": "c0803bf49dadcc8d76254f7eeb4a4cc805ae7fe60dead89c9ece8e5e5a1ffa5b",
+        "pages": "25,33,41,42,43",
+        "firstPage": 1
+      }
+    ]
+  },
+  "authoredBy": [
+    "agent-01M89RY0MXDEQWC4Q42F62CKET"
+  ],
+  "semanticReview": {
+    "status": "done",
+    "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
+    "sourceSha256": "45307065485a7c934aa8d75f03b17ec36284a2b65afdd19a9e77134da8e41aae",
+    "contentSha256": "83eb8dee8245e704632206879c84e4addb81e9f28cb75051b1597d8a8217663d",
+    "unitMapSha256": "df7f6b73efaea842f68b7f0d0fa4006b051ae7f8f30324b0d31124b65b0fa3b6",
+    "figuresSha256": "902f16f924e13554a52e078d3a4bd1953188fcd639baeb75856fedecd69520f7",
+    "adminPagesAttested": []
+  },
+  "pages": [
+    {
+      "page": 1,
+      "imageSha256": "f1f7e3e5c61c14a29613319f495514706226d354effa3a0774b07c37b32fc62d",
+      "units": [
+        {
+          "id": "p01.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "פרוסה גבישית לעומת שכבה בולעת על מצע",
+          "targets": [
+            "theory:N20-t01"
+          ],
+          "rationale": "Adapted concept only; private source artwork is not reproduced."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "imageSha256": "854885939fbbef10ddc82fc823f9f2e4aace1a2ace221044ccb9bac24745f1b0",
+      "units": [
+        {
+          "id": "p02.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "סיליקון אמורפי ממוּימן כחומר בולע",
+          "targets": [
+            "theory:N20-t01"
+          ],
+          "rationale": "Adapted concept only; private source artwork is not reproduced."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "imageSha256": "3662b48f8ae2cde9bc9846bc145d00a04be6d36a17be79ddfffed217097e9114",
+      "units": [
+        {
+          "id": "p03.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "קדמיום טלוריד ו־CIGS כדוגמאות למשפחות תאים",
+          "targets": [
+            "theory:N20-t01"
+          ],
+          "rationale": "Adapted concept only; private source artwork is not reproduced."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "imageSha256": "e38687a104c3cc0535630b8691ae9b6eaeffac81ba3018e3f65d450c436f38bb",
+      "units": [
+        {
+          "id": "p04.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מבנה תא CdTe כדוגמה לתפקידי המצע ושכבות העזר",
+          "targets": [
+            "theory:N20-t04"
+          ],
+          "rationale": "Adapted concept only; private source artwork is not reproduced."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "imageSha256": "4eb96abf71c458cf672d4b93c7c49362b6ed67cdd9c1ca713d56ef5f648a4512",
+      "units": [
+        {
+          "id": "p05.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "הרכב CIGS ומבנה תא לדוגמה, בהשוואה למבנה CdTe",
+          "targets": [
+            "theory:N20-t01",
+            "theory:N20-t04"
+          ],
+          "rationale": "Adapted concept only; private source artwork is not reproduced."
+        }
+      ]
+    }
+  ],
+  "lessonAdditions": [
+    {
+      "id": "a1",
+      "targets": [
+        "theory:N20-t02",
+        "theory:N20-t03"
+      ],
+      "rationale": "Original light-facing contact scenario and generic diagram, not a reproduction of any source stack."
+    },
+    {
+      "id": "a2",
+      "targets": [
+        "worked:1",
+        "quiz:1"
+      ],
+      "rationale": "Original worked contact example and recap question."
+    }
+  ]
+}

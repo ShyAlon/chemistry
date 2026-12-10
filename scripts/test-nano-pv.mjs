@@ -22,6 +22,9 @@ const predictions={
  N14:{figure:0,controls:['לפני הגילוי','חשיפת המסלולים'],initial:'האור פוגע בתא, והעומס מחובר למעגל.',absent:/החזרה, מעבר וחום|כאור מוחזר|עובר דרך התא|אור שעובר בלי להיבלע/,answers:[[/כאור מוחזר/,/חלק מהאנרגיה מגיע לעומס/]]},
  N15:{figure:0,controls:['לפני הגילוי','0.9 eV','1.5 eV'],initial:'אלקטרון בפס הערכיות; פס ההולכה מעליו.',absent:/פוטון חלש|פוטון מתאים|אין מספיק אנרגיה|לא מספיק למעבר|עובר את סף האנרגיה|משאיר חור/,answers:[[/לא מספיק למעבר/,/האלקטרון נשאר בפס הערכיות/],[/עובר את סף האנרגיה/,/משאיר חור בפס הערכיות/]]},
  N16:{figure:1,controls:['לפני המגע','אחרי המגע','תחת אור'],initial:'שני אזורי סיליקון לפני המגע.',absent:/האלקטרון נע לצד|דוחף את האלקטרון|האלקטרון נע לכיוון|החור לכיוון/,answers:[[/חזו לאיזה צד/,/שדה שמצביע/],[/דוחף את האלקטרון/,/האלקטרון נע לצד n והחור לצד p/]]},
+ N18:{figure:0,figures:1,controls:['לפני הגילוי','בדיקת התחזית'],initial:'שתי דגימות שמקבלות אותה הארה; איננו מציגים את הזרם',absent:/חומר א׳ נותן יותר זרם|המטען מגיע למגע\.|לפני המגע\./,answers:[[/חומר א׳ נותן יותר זרם/,/בחומר ב חלק מהמטענים מתאחים לפני המגע/]]},
+ N19:{figure:0,figures:2,controls:['לפני הגילוי','בדיקת התחזית'],initial:'שתי פרוסות באותו רוחב ובעוביים שונים; אין כאן תשובה לגבי האור',absent:/פרוסה דקה צורכת פחות|חלק גדול יותר ממנו יכול לצאת|בפרוסה הדקה מסלול מעבר קצר יותר/,answers:[[/פרוסה דקה צורכת פחות/,/בפרוסה הדקה מסלול מעבר קצר יותר/]]},
+ N20:{figure:0,figures:1,controls:['לפני הגילוי','בדיקת התחזית'],initial:'אור מגיע לשכבה א, תחתיה החומר הבולע ואז שכבה ב',absent:/שכבה א׳ יכולה להיות מגע מוליך שקוף|אור עובר דרך המגע הקדמי/,answers:[[/שכבה א׳ יכולה להיות מגע מוליך שקוף/,/אור עובר דרך המגע הקדמי/]]},
  N17:{figure:0,controls:['לפני הגילוי','קצר','נקודה בעקומה','מעגל פתוח'],initial:'עקומת זרם–מתח של תא מואר ללא נקודה מסומנת.',absent:/מתח אפס|המתח אפס|זרם אפס|הזרם אפס|ההספק אפס|נקודת ההספק המרבי/,answers:[[/מתח אפס/,/בקצר המתח וההספק אפס/],[/המלבן הגדול ביותר/,/מלבן המתח כפול הזרם הגדול ביותר/],[/גם כאן ההספק אפס/,/במעגל פתוח הזרם וההספק אפס/]]},
 };
 try{
@@ -37,11 +40,11 @@ try{
  const errors=[];ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.method==='Runtime.exceptionThrown')errors.push(m.params)});
  for(const width of [320,390]){
   await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:true});
-  for(const id of ['N14','N15','N16','N17']){
-   await navigate('#course/nano/'+id); await wait(`!!document.querySelector('.theory .figure-block')&&document.querySelectorAll('.figure-block svg').length===2`);
+  for(const id of ['N14','N15','N16','N17','N18','N19','N20']){
+   const spec=predictions[id],figureCount=spec.figures||2;
+   await navigate('#course/nano/'+id); await wait(`!!document.querySelector('.theory .figure-block')&&document.querySelectorAll('.figure-block svg').length===${figureCount}`);
    await js(`document.fonts.ready.then(()=>true)`);
    const check=async()=>{const box=await js(`return (()=>{const bad=[];for(const svg of document.querySelectorAll('.figure-block svg')){const v=svg.viewBox.baseVal;for(const t of svg.querySelectorAll('text')){const b=t.getBBox();if(b.x<-1||b.y<-1||b.x+b.width>v.width+1||b.y+b.height>v.height+1)bad.push(t.textContent)}}return {bad,scroll:document.documentElement.scrollWidth,width:innerWidth}})()`);assert.deepEqual(box.bad,[]);assert.ok(box.scroll<=box.width+1,JSON.stringify(box));};
-   const spec=predictions[id];
    const fig=`document.querySelectorAll('.figure-block')[${spec.figure}]`;
    const axImageNames=async()=> (await call('Accessibility.getFullAXTree')).nodes.filter(n=>!n.ignored&&n.role?.value==='image').map(n=>n.name?.value);
    const toStep=async(n,j)=>{const b=`document.querySelectorAll('.figure-block')[${n}].querySelectorAll('[aria-pressed]')[${j}]`;await js(`${b}.click();true`);await wait(`${b}.getAttribute('aria-pressed')==='true'`);await check();};
@@ -62,7 +65,7 @@ try{
    };
    assert.deepEqual(await js(`Array.from(${fig}.querySelectorAll('[aria-pressed]'),b=>b.innerText.trim())`),spec.controls);
    assert.equal(await js(`${fig}.querySelectorAll('[aria-pressed]')[0].getAttribute('aria-pressed')`),'true');
-   for(const n of [0,1]){
+   for(let n=0;n<figureCount;n++){
     await js(`document.querySelectorAll('.figure-block')[${n}].scrollIntoView({block:'center',behavior:'instant'});true`);
     await check();
     if(n===spec.figure){await neutral();await shot(id+'-predict-'+width);}
@@ -80,5 +83,5 @@ try{
    await toStep(spec.figure,0);await neutral();
   }
  }
- assert.equal(errors.length,0);console.log('PV: 8 app figures at 320/390px; verified predict/reveal text and accessible labels, no label clipping or page overflow');
+ assert.equal(errors.length,0);console.log('PV: 12 app figures at 320/390px; verified predict/reveal text and accessible labels, no label clipping or page overflow');
 }finally{ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}

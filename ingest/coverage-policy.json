@@ -119,6 +119,36 @@
     "package.json",
     "package-lock.json"
    ]
+  },
+  "nano/N18": {
+   "roots": [
+    "figures-nano-pv-materials.jsx",
+    "style.css"
+   ],
+   "extraFiles": [
+    "package.json",
+    "package-lock.json"
+   ]
+  },
+  "nano/N19": {
+   "roots": [
+    "figures-nano-pv-materials.jsx",
+    "style.css"
+   ],
+   "extraFiles": [
+    "package.json",
+    "package-lock.json"
+   ]
+  },
+  "nano/N20": {
+   "roots": [
+    "figures-nano-pv-materials.jsx",
+    "style.css"
+   ],
+   "extraFiles": [
+    "package.json",
+    "package-lock.json"
+   ]
   }
  },
  "legacyUnaudited": [

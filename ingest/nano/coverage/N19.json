@@ -1,0 +1,122 @@
+{
+  "schema": 2,
+  "course": "nano",
+  "topic": "N19",
+  "source": {
+    "sha256": "0891f68864d095c8733f5d7a1087fd183f901cd4e78e13ace437459d13cb413c",
+    "kind": "multi-file-deck",
+    "pageCount": 4,
+    "locatorScheme": "Local page indexes enumerate source.files.pages in order, using physical PDF pages. Image hashes are Poppler 100-dpi PNG renders. Only the listed units are claimed.",
+    "files": [
+      {
+        "file": "Chapter3_PV.pdf",
+        "sha256": "c0803bf49dadcc8d76254f7eeb4a4cc805ae7fe60dead89c9ece8e5e5a1ffa5b",
+        "pages": "21,25,27,30",
+        "firstPage": 1
+      }
+    ]
+  },
+  "authoredBy": [
+    "agent-01M89RY0MXDEQWC4Q42F62CKET"
+  ],
+  "semanticReview": {
+    "status": "done",
+    "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
+    "sourceSha256": "0891f68864d095c8733f5d7a1087fd183f901cd4e78e13ace437459d13cb413c",
+    "contentSha256": "5ddc7ea9dc507e8ba4851fe6fbd1227a729826aa9053364fe27f95cedf802147",
+    "unitMapSha256": "29f416f053da20db36b2a11b3894941fb9395cbd3e5cd1697fbf05428110f7ef",
+    "figuresSha256": "902f16f924e13554a52e078d3a4bd1953188fcd639baeb75856fedecd69520f7",
+    "adminPagesAttested": []
+  },
+  "pages": [
+    {
+      "page": 1,
+      "imageSha256": "7c830b74618eccaaea68ec53f4e3b5edc2b5fa02f174eeb73b7151fafe5e3de2",
+      "units": [
+        {
+          "id": "p01.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "עובי בולע, עומק בליעה ולכידת אור",
+          "targets": [
+            "theory:N19-t05"
+          ],
+          "rationale": "Adapted concept only; private source artwork is not reproduced."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "imageSha256": "f1f7e3e5c61c14a29613319f495514706226d354effa3a0774b07c37b32fc62d",
+      "units": [
+        {
+          "id": "p02.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "הפרוסה היא החומר הבולע בתא גבישי",
+          "targets": [
+            "theory:N19-t01"
+          ],
+          "rationale": "Adapted concept only; private source artwork is not reproduced."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "imageSha256": "2f2cd1aad9060fe8d203c4d9f907702c83ca873bb0adfeadd2396f5ea7aa8f43",
+      "units": [
+        {
+          "id": "p03.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "טיהור סיליקון כחומר מוצא",
+          "targets": [
+            "theory:N19-t01"
+          ],
+          "rationale": "Adapted concept only; private source artwork is not reproduced."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "imageSha256": "1447069e1cc3ad0446d603960714aa18f3a1d1e01dc00d4ce0082cee4f7c250a",
+      "units": [
+        {
+          "id": "p04.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "פרוסות סיליקון יוצרו בעוביים שונים, ללא מספרים או השוואת תקופות",
+          "targets": [
+            "theory:N19-t01"
+          ],
+          "rationale": "Adapted concept only; private source artwork is not reproduced."
+        }
+      ]
+    }
+  ],
+  "lessonAdditions": [
+    {
+      "id": "a1",
+      "targets": [
+        "theory:N19-t02",
+        "theory:N19-t03"
+      ],
+      "rationale": "Original thick/thin prediction and reveal at fixed area. Handling and single-pass absorption are qualitative context."
+    },
+    {
+      "id": "a2",
+      "targets": [
+        "theory:N19-t04"
+      ],
+      "rationale": "Original ingot-to-wafer-to-cell illustration; not adapted from the foil page. DOE manufacturing background."
+    },
+    {
+      "id": "a3",
+      "targets": [
+        "worked:1",
+        "quiz:1"
+      ],
+      "rationale": "Original worked application and question using the light-path model."
+    }
+  ]
+}

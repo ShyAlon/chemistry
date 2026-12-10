@@ -33,14 +33,13 @@
  ],
  "semanticReview": {
   "status": "done",
-  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
+  "reviewer": "shyalon",
   "sourceSha256": "1a3ab35cedb9fca723d7679bb5d541d67a666d0ae3bfadb4b26eb65c73803a68",
-  "contentSha256": "b69f5b7c43bfd6a13f377d5ad023b8fad1fe709ddd299f0acaceddca5a09edce",
-  "unitMapSha256": "ebff6d4689da004d2c249b13c1e06940aeb6508bf8b886424d58bc9e036446f3",
+  "contentSha256": "54e6edeeac997c6301f61a3605aecf5e43c8ea51345976451c2118799e78849d",
+  "unitMapSha256": "54594bd73594fcdb205d308145b3f66902f6181fc3387efbf371a0570b5508fd",
   "figuresSha256": "62c89759d8d9fbfa0c6e73c8aa1dacedd2b463fe44957434d38ac9ba56b409f3",
   "adminPagesAttested": [
    1,
-   21,
    72,
    140
   ]
@@ -388,10 +387,14 @@
    "units": [
     {
      "id": "p21.u1",
-     "kind": "marker",
-     "disposition": "admin",
-     "label": "תמונת סיכום של אניון וקטיון",
-     "rationale": "תמונה מעבר בלבד; התוכן כבר הופיע בשקופיות הקודמות."
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "סימני מטען של יונים: אניון שלילי וקטיון חיובי",
+     "targets": [
+      "theory:P14-t23",
+      "theory:P14-t218",
+      "theory:P14-t220"
+     ]
     }
    ]
   },
@@ -4036,6 +4039,13 @@
     "theory:P14-t162"
    ],
    "rationale": "הערה של המחבר על זוויות אמיתיות; הערכים מקובלים ואינם מחומרי הקורס."
+  },
+  {
+   "id": "a5",
+   "targets": [
+    "theory:P14-a05"
+   ],
+   "rationale": "תרשים לתרגול והשוואת המטענים הפורמליים בשני מבני לואיס של יון הסולפט."
   }
  ]
 }

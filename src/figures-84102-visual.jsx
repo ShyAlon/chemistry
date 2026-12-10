@@ -630,5 +630,49 @@ export const isoSpec={
   frame:(t,o)=>isoFrame(t,o)
 };
 export const IsotopeCount=({accent})=><AnimatedFigure spec={isoSpec} accent={accent}/>;
-export const inorgVisualFigures={'pe-explorer':PeExplorer,'bohr-jump':BohrJump,'debroglie-scale':DebroglieScale,'qn-picker':QnPicker,'node-counter':NodeCounter,'fill-walk':FillWalk,'zeff-slater':ZeffSlater,'ie-jump-group':IeJumpGroup,'xps-builder':XpsBuilder,'ea-sign':EaSign,'ion-radius-picker':IonRadiusPicker,'band-gap-picker':BandGapPicker,'photon-gap-picker':PhotonGapPicker,'carrier-temperature':CarrierTemperature,'doping-count':DopingCount,'coulomb-melting':CoulombMelting,'born-haber-steps':BornHaberSteps,'ratio-pick':RatioPick,'hydride-pairs':HydridePairs,'isotope-count':IsotopeCount};
+// Compare two Lewis drawings of the same ion using formal-charge bookkeeping.
+export function sulfateCharges(expanded){
+  const orders=expanded?[2,2,1,1]:[1,1,1,1];
+  const count=(element,valence,pairs,bonds)=>({element,valence,pairs,bonds,charge:valence-2*pairs-bonds});
+  const sulfur=count('S',6,0,orders.reduce((a,b)=>a+b,0));
+  const oxygens=orders.map(b=>count('O',6,4-b,b));
+  return {orders,sulfur,oxygens,total:[sulfur,...oxygens].reduce((s,a)=>s+a.charge,0)};
+}
+const fcSign=n=>n>0?'+'+n:n<0?'−'+(-n):'0';
+function formalChargeFrame(t,{accent,params}){
+  const expanded=params.structure===2,d=sulfateCharges(expanded);
+  const atoms=[[280,103],[360,169],[280,232],[200,169]];
+  const reveal=t>=0.56;
+  const rows=[d.sulfur,...d.oxygens];
+  return <g transform="translate(0 46)">
+    <T x={280} y={35} ltr size={26} fill={C.ink}>SO₄²⁻</T>
+    <T x={280} y={68} size={20} fill={C.ink}>{expanded?'שני קשרים כפולים':'ארבעה קשרים יחידים'}</T>
+    {atoms.map(([x,y],i)=>{const dx=x-280,dy=y-169,h=x===280;return <g key={i}>
+      {(d.orders[i]===1?[0]:[-3,3]).map(k=><L key={k} x1={280+dx*.23+(h?k:0)} y1={169+dy*.23+(h?0:k)} x2={280+dx*.70+(h?k:0)} y2={169+dy*.70+(h?0:k)} stroke={accent} w={2}/>)}
+      <T x={x} y={y+7} ltr size={20} fill={C.ink}>{'O'+['₁','₂','₃','₄'][i]}</T>
+    </g>})}
+    <T x={280} y={176} ltr size={20} fill={C.ink}>S</T>
+    <T x={280} y={264} ltr size={23} fill={C.ink}>FC = V − 2·LP − B</T>
+    <L x1={124} x2={436} y1={313} y2={313}/>
+    {[['אטום',147],['V',212],['LP',280],['B',348],['FC',413]].map(([label,x],i)=><T key={label} x={x} y={301} ltr={i>0} size={22} fill={C.ink}>{label}</T>)}
+    {rows.map((a,i)=>{const y=341+i*31;return <g key={i}>
+      {[[i===0?'S':'O'+['₁','₂','₃','₄'][i-1],147],[a.valence,212],[a.pairs,280],[a.bonds,348],[reveal?fcSign(a.charge):'?',413]].map(([v,x])=><T key={x} x={x} y={y} ltr size={23} fill={x===413?accent:C.ink}>{v}</T>)}
+    </g>})}
+    <L x1={124} x2={436} y1={477} y2={477}/>
+    <T x={280} y={506} ltr size={20} fill={C.ink}>{reveal?'ΣFC = '+fcSign(d.total)+' = q':'ΣFC = ?'}</T>
+    {reveal&&expanded&&<>
+      <T x={280} y={540} size={20} fill={C.ink}>המטענים הפורמליים קטנים יותר</T>
+      <T x={280} y={567} size={20} fill={C.ink}>אם מותר אוקטט מורחב</T>
+    </>}
+  </g>;
+}
+export const formalChargeSpec={
+  id:'formal-charge-compare',duration:5,poster:0,viewBox:'106 0 348 635',
+  label:()=> 'השוואת מטענים פורמליים בשני מבני לואיס של יון הסולפט',
+  stages:[{at:0,label:'ניחוש לפי הספירה'},{at:0.56,label:'בדיקת המטענים'}],
+  params:[{id:'structure',label:'מבנה לואיס',min:1,max:2,step:1,value:1,options:['קשרים יחידים','גם קשרים כפולים']}],
+  frame:formalChargeFrame
+};
+export const FormalChargeCompare=({accent})=><AnimatedFigure spec={formalChargeSpec} accent={accent}/>;
+export const inorgVisualFigures={'pe-explorer':PeExplorer,'bohr-jump':BohrJump,'debroglie-scale':DebroglieScale,'qn-picker':QnPicker,'node-counter':NodeCounter,'fill-walk':FillWalk,'zeff-slater':ZeffSlater,'ie-jump-group':IeJumpGroup,'xps-builder':XpsBuilder,'ea-sign':EaSign,'ion-radius-picker':IonRadiusPicker,'band-gap-picker':BandGapPicker,'photon-gap-picker':PhotonGapPicker,'carrier-temperature':CarrierTemperature,'doping-count':DopingCount,'coulomb-melting':CoulombMelting,'born-haber-steps':BornHaberSteps,'ratio-pick':RatioPick,'hydride-pairs':HydridePairs,'isotope-count':IsotopeCount,'formal-charge-compare':FormalChargeCompare};
 export const inorgVisualSchematic=new Set([]);

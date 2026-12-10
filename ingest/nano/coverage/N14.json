@@ -1,0 +1,135 @@
+{
+ "schema": 2,
+ "course": "nano",
+ "topic": "N14",
+ "source": {
+  "sha256": "e36ba386708ba6e24c2c7222ca030eb8dcaaec44681a98d0c0da44ced44429fc",
+  "kind": "multi-file-deck",
+  "pageCount": 5,
+  "locatorScheme": "Local page indexes enumerate source.files.pages in order, using physical PDF pages. Image hashes are from Poppler pdftoppm 100-dpi PNG renders. Coverage is the mapped units only, not whole-deck completion.",
+  "files": [
+   {
+    "file": "Chapter3_PV.pdf",
+    "sha256": "c0803bf49dadcc8d76254f7eeb4a4cc805ae7fe60dead89c9ece8e5e5a1ffa5b",
+    "pages": "3,4,5,6,11",
+    "firstPage": 1
+   }
+  ]
+ },
+ "authoredBy": [
+  "agent-01M89RY0MXDEQWC4Q42F62CKET"
+ ],
+ "semanticReview": {
+  "status": "done",
+  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
+  "sourceSha256": "e36ba386708ba6e24c2c7222ca030eb8dcaaec44681a98d0c0da44ced44429fc",
+  "contentSha256": "78d3980d431d9002abd26cea9c21b644e26df398c71cdc294cb262fa9b7ba132",
+  "unitMapSha256": "1e41f30591d2891fec2f068eaab936381caa9782cce184a5d8daa018192e2b31",
+  "figuresSha256": "00c94aae4dec9ef96f33361ab9f7e1a499474638ebcc88b447758b41e7b115d3",
+  "adminPagesAttested": []
+ },
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "c6a605e6efaf106957081990bbc9c9453e8183ce853b50f0261b7f08f3c2c474",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "claim",
+     "disposition": "adapted",
+     "label": "ההקשר הסביבתי להפקת חשמל סולארי",
+     "targets": [
+      "theory:N14-t09"
+     ],
+     "rationale": "Original beginner-level explanation or diagram; source artwork not reproduced."
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "600a7d8f3aae5edd2ec3b25438f32a026f3ca6039570112940285574b8e3b508",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "משאב שמש לעומת צריכה; המרה ואגירה",
+     "targets": [
+      "theory:N14-t01",
+      "theory:N14-t03",
+      "theory:N14-t09"
+     ],
+     "rationale": "Original beginner-level explanation or diagram; source artwork not reproduced."
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "3c403901f41102a9a02c220354dfa2a7ab6cf730deefe2265ae3d8d6a4ab7d87",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "concept",
+     "disposition": "adapted",
+     "label": "מניע למעבר לדלקים פחות מזהמים בהפקת חשמל",
+     "targets": [
+      "theory:N14-t09"
+     ],
+     "rationale": "Original beginner-level explanation or diagram; source artwork not reproduced."
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "imageSha256": "63e2230fafc3a88dc765358f8c319762a1c24d4368472af7137ea40221a2cbe7",
+   "units": [
+    {
+     "id": "p04.u1",
+     "kind": "claim",
+     "disposition": "adapted",
+     "label": "אבני דרך והשוואת שיאים בתנאים תלויי מדידה",
+     "targets": [
+      "theory:N14-t09"
+     ],
+     "rationale": "Original beginner-level explanation or diagram; source artwork not reproduced."
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "imageSha256": "c94cdd1cead4f8768cf772c6ebcd974a7f747fd43da4bd68cb9bcf27bf30674b",
+   "units": [
+    {
+     "id": "p05.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "תחומי ספקטרום וסף סיליקון",
+     "targets": [
+      "theory:N14-t05",
+      "theory:N14-t06"
+     ],
+     "rationale": "Original beginner-level explanation or diagram; source artwork not reproduced."
+    },
+    {
+     "id": "p05.u2",
+     "kind": "concept",
+     "disposition": "adapted",
+     "label": "תנאי ייחוס ומסת אוויר",
+     "targets": [
+      "theory:N14-t08"
+     ],
+     "rationale": "Original beginner-level explanation or diagram; source artwork not reproduced."
+    }
+   ]
+  }
+ ],
+ "lessonAdditions": [
+  {
+   "id": "a1",
+   "targets": [
+    "theory:N14-t02"
+   ],
+   "rationale": "Original 100 W prediction prompt to elicit an energy-loss path before the reveal; the number is illustrative and not a source claim."
+  }
+ ]
+}

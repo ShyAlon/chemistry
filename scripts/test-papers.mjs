@@ -42,7 +42,7 @@ try{
  for(const width of [320,390,1280]){
   await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
   await navigate('#course/nano');await wait(`!!document.querySelector('.paper-entry')`);await geometry();await js(`document.querySelector('.paper-entry').scrollIntoView({block:'center'});true`);await shot('nano-map-'+width);
-  assert.equal(await js(`document.querySelectorAll('.topic-card').length`),13);
+  assert.equal(await js(`document.querySelectorAll('.topic-card').length`),17);
   await js(`localStorage.setItem('spectra-course-nano-progress-v1',${JSON.stringify(stored)});true`);
   for(const id of ['shape-2026','pbse-2017']){
    await navigate('#course/nano');await wait(`!!document.querySelector('.paper-entry')`);await js(`document.querySelector('.paper-entry a[href="#course/nano/papers/${id}"]').click();true`);await wait(`!!document.querySelector('.paper-reading')`);await geometry();await shot(id+'-reading-'+width);

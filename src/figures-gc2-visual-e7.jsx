@@ -17,8 +17,8 @@ export const kspSCommonAB=(Ksp,c)=>2*Ksp/(c+Math.sqrt(c*c+4*Ksp));
 export function KspSForms({accent}){
   const rows=[['AgCl',1.82e-10,kspS(0,1.82e-10),'Ksp = S²'],['Ag₂CrO₄',1.1e-12,kspS(1,1.1e-12),'Ksp = 4S³']];
   const bh=v=>v/6.5e-5*56;
-  return <Fig viewBox="0 -26 560 304" label="השוואת מסיסות: ל-AgCl יש Ksp גדול יותר אבל המסיסות שלו 1.35 כפול 10 בחזקת מינוס 5 קטנה מזו של Ag2CrO4 שהיא 6.5 כפול 10 בחזקת מינוס 5, כי יחס היונים שונה">
-    <T x={280} y={8} size={13} fill={C.ink}>מסיסות גדולה לא תמיד נובעת מקבוע גדול</T>
+  return <Fig viewBox="0 -26 560 348" label="השוואת מסיסות: ל-AgCl יש Ksp גדול יותר אבל המסיסות שלו 1.35 כפול 10 בחזקת מינוס 5 קטנה מזו של Ag2CrO4 שהיא 6.5 כפול 10 בחזקת מינוס 5, כי יחס היונים שונה. גודל קבוע המסיסות לבדו מנבא את סדר המסיסויות רק אם יחס היונים זהה ותנאי ההשוואה זהים. אם יחסי היונים שונים, מחשבים את המסיסות המולרית של כל מלח ומשווים את הערכים באותם תנאים.">
+    <T x={170} y={8} size={13} fill={C.ink}>מסיסות גדולה לא תמיד נובעת מקבוע גדול</T>
     {rows.map(([name,K,S,expr],i)=>{const base=150+i*90;return <g key={i}>
       <T x={520} y={base-58} anchor="end" ltr size={13} fill={C.ink}>{name}</T>
       <T x={520} y={base-42} anchor="end" ltr size={11} fill={C.mut}>{expr} , Ksp = {fmtSci(K)}</T>
@@ -26,7 +26,9 @@ export function KspSForms({accent}){
       <T x={157} y={base-bh(S)-8} ltr size={11} fill={C.ink}>S = {fmtSci(S)} M</T>
       <L x1={110} y1={base} x2={330} y2={base} stroke={C.line}/>
     </g>})}
-    <T x={280} y={268} size={11} fill={C.mut}>מסיסות משווים רק בין מלחים עם אותו יחס יונים</T>
+    <T x={280} y={264} size={16} fill={C.ink}>אותו יחס יונים: אפשר להשוות לפי קבועי המסיסות</T>
+    <T x={280} y={285} size={16} fill={C.ink}>יחסי יונים שונים: מחשבים ומשווים מסיסויות מולריות</T>
+    <T x={280} y={307} size={15} fill={C.mut}>בשני המקרים משווים באותם תנאים</T>
   </Fig>;
 }
 
@@ -210,9 +212,33 @@ export function KspSCount({accent}){
   </Fig>;
 }
 
+// Product membership, not stoichiometric counting: only the dissolved ions feed Ksp.
+export function KspProduct({accent}){
+  return <Fig viewBox="0 0 400 306" label="מה נכנס למכפלת המסיסות של AgCl? יוני הכסף והכלוריד המומסים נכנסים לפי הפעילויות שלהם בתמיסה רוויה. בקירוב של תמיסה מדוללת: Ksp שווה ריכוז יוני הכסף כפול ריכוז יוני הכלוריד. AgCl מוצק אינו נכנס: פעילות המוצק הטהור היא אחת.">
+    <T x={14} y={38} anchor="start" size={21} fill={C.ink}>מה נכנס למכפלה?</T>
+    <T x={200} y={82} ltr size={23} fill={C.ink}>AgCl(s) ⇌ Ag⁺(aq) + Cl⁻(aq)</T>
+    <Box x={10} y={104} w={116} h={70} fill={C.faint} stroke={accent||BLUE}/>
+    <Box x={142} y={104} w={116} h={70} fill={C.faint} stroke={GREEN}/>
+    <Box x={274} y={104} w={116} h={70} stroke={C.dim} dash="4 4"/>
+    <T x={68} y={133} size={20} ltr fill={C.ink}>Ag⁺(aq)</T>
+    <T x={200} y={133} size={20} ltr fill={C.ink}>Cl⁻(aq)</T>
+    <T x={332} y={133} size={20} ltr fill={C.ink}>AgCl(s)</T>
+    <T x={68} y={158} size={19} fill={C.ink}>יון מומס</T>
+    <T x={200} y={158} size={19} fill={C.ink}>יון מומס</T>
+    <T x={332} y={158} size={19} fill={C.ink}>מוצק טהור</T>
+    <Arrow x1={68} y1={174} x2={68} y2={218} stroke={accent||BLUE} id="ksp-product-ag"/>
+    <Arrow x1={200} y1={174} x2={200} y2={218} stroke={GREEN} id="ksp-product-cl"/>
+    <T x={332} y={199} size={19} fill={C.mut}>פעילות 1</T>
+    <T x={332} y={225} size={19} fill={C.ink}>לא נכנס</T>
+    <Box x={10} y={221} w={248} h={50} fill={C.faint}/>
+    <T x={134} y={254} size={24} ltr fill={C.ink}>Ksp ≈ [Ag⁺] × [Cl⁻]</T>
+    <T x={134} y={296} size={19} fill={C.mut}>קירוב לתמיסה מדוללת</T>
+  </Fig>;
+}
+
 export const gc2E7Figures={
   'ksp-s-forms':KspSForms,'ksp-q-gauge':KspQGauge,'ksp-common-ion':KspCommonIon,
   'ksp-rules-grid':KspRulesGrid,'ksp-selective':KspSelective,'ksp-tool':KspTool,'ksp-equil':KspEquil,
-  'ksp-dissolve-compare':KspDissolveCompare,'ksp-s-count':KspSCount
+  'ksp-dissolve-compare':KspDissolveCompare,'ksp-s-count':KspSCount,'ksp-product':KspProduct
 };
 export const gc2E7Schematic=new Set(['ksp-q-gauge']);

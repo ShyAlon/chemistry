@@ -20,14 +20,14 @@ test('E5 map is valid, traced, and has no pending exclusions',()=>{
  const r=checkTopic(topic,cov());assert.deepEqual(r.errors,[]);assert.deepEqual(r.unmapped,[]);assert.deepEqual(r.pending,[]);
 });
 test('legacy topics are unaudited only via the explicit allowlist; new topics without maps fail',()=>{
- const rows=checkAll();assert.equal(rows.filter(r=>r.status==='fail').length,0);assert.equal(rows.filter(r=>r.status==='unaudited').length,29);
+ const rows=checkAll();assert.equal(rows.filter(r=>r.status==='fail').length,0);assert.equal(rows.filter(r=>r.status==='unaudited').length,25);
  const pol={...loadPolicy(),legacyUnaudited:loadPolicy().legacyUnaudited.slice(1)};
  const miss=checkAll({policy:pol}).filter(r=>r.status==='fail');assert.equal(miss.length,1);assert.match(miss[0].errors[0],/no coverage map and not on the legacy-unaudited allowlist/);
  assert.match(checkAll({policy:{...loadPolicy(),legacyUnaudited:[...loadPolicy().legacyUnaudited,'nuclear/E5']}}).filter(r=>r.status==='fail').map(r=>r.errors[0]).join('|'),/remove it/);
  assert.match(checkAll({policy:{...loadPolicy(),legacyUnaudited:[...loadPolicy().legacyUnaudited,'nuclear/Z9']}}).filter(r=>r.status==='fail').map(r=>r.errors[0]).join('|'),/does not exist/);
 });
 test('legacy topics are unaudited, not failed',()=>{
- const rows=checkAll();assert.equal(rows.filter(r=>r.status==='fail').length,0);assert.equal(rows.filter(r=>r.status==='unaudited').length,29);
+ const rows=checkAll();assert.equal(rows.filter(r=>r.status==='fail').length,0);assert.equal(rows.filter(r=>r.status==='unaudited').length,25);
 });
 test('deck files are pinned to the manifest, spans respect real page counts, and the cross-topic partition is accountable',()=>{
  const manifest=[{file:'a.pdf',sha256:'a'.repeat(64)},{file:'b.pdf',sha256:'b'.repeat(64)}];
@@ -45,7 +45,37 @@ test('deck files are pinned to the manifest, spans respect real page counts, and
  assert.match(sourceBindingErrors({decks:[deck('T1','a.pdf',[1,2]),deck('T2','a.pdf',[2,4]),deck('T2','b.pdf',[1,2])],manifest,partition}).join('|'),/a\.pdf page 3 is not in any topic deck/);
  assert.match(sourceBindingErrors({decks:[deck('T1','a.pdf',[1,2,3,4]),deck('T2','a.pdf',[2]),deck('T2','b.pdf',[1,2])],manifest,partition:{...partition,shared:[]}}).join('|'),/page 2 is in T1\+T2 without a matching shared declaration/);
  assert.match(sourceBindingErrors({decks:[deck('T1','a.pdf',[1,3]),deck('T2','a.pdf',[2,4]),deck('T2','b.pdf',[1,2])],manifest,partition}).join('|'),/shared declaration for page 2 has no multi-topic coverage/);
+ // a physical page repeated inside one topic deck fails; the historic cross-topic shared declarations are cross-topic and stay allowed
+ assert.match(sourceBindingErrors({decks:[deck('T1','a.pdf',[1,2,2]),deck('T2','a.pdf',[3,4]),deck('T2','b.pdf',[1,2])],manifest,partition}).join('|'),/page 2 appears twice for the same topic and file/);
+ // the same page split across two descriptor entries for the same topic and file also fails
+ assert.match(sourceBindingErrors({decks:[deck('T1','a.pdf',[1,2]),deck('T1','a.pdf',[2]),deck('T2','a.pdf',[3,4]),deck('T2','b.pdf',[1,2])],manifest,partition}).join('|'),/page 2 appears twice for the same topic and file/);
+ // distinct pages across two entries for the same topic and file stay allowed
+ assert.deepEqual(sourceBindingErrors({decks:[deck('T1','a.pdf',[1,2]),deck('T1','a.pdf',[3]),deck('T2','a.pdf',[2,4]),deck('T2','b.pdf',[1,2])],manifest,partition}),[]);
  assert.deepEqual(parseSpan('1-3,5'),[1,2,3,5]);
+});
+test('SS5-SS8 owner spans are exact and the TA4 boundary is enforced',()=>{
+ const read=u=>JSON.parse(fs.readFileSync(new URL('../ingest/solid-state/coverage/'+u+'.json',import.meta.url)));
+ const span=(u,i)=>parseSpan(read(u).source.files[i].pages);
+ const file=(u,i)=>read(u).source.files[i].file;
+ assert.equal(file('SS5',0),'TA 4 Band theory 4.11.26.pdf');
+ assert.equal(file('SS6',0),'TA 4 Band theory 4.11.26.pdf');
+ assert.equal(file('SS6',1),'TA 5 Band Theory  Semiconductors.pdf'); // the double space is part of the real filename
+ assert.equal(file('SS7',0),'MM TA 6 Doping.pdf');
+ assert.equal(file('SS8',0),'MM TA 6 Doping.pdf');
+ assert.deepEqual(span('SS5',0),[1,2,3,4,5]); // TA4 1-5
+ assert.deepEqual(span('SS6',0),[6,7,8,9,10,11,12,13,14,15]); // TA4 6-15
+ assert.deepEqual(span('SS6',1),Array.from({length:17},(_,i)=>i+1)); // TA5 1-17
+ assert.deepEqual(span('SS7',0),[1,2,3,4,5,6,7,8]); // TA6 1-8
+ assert.deepEqual(span('SS8',0),Array.from({length:9},(_,i)=>i+9)); // TA6 9-17
+ const manifest=JSON.parse(fs.readFileSync(new URL('../ingest/solid-state/sources.manifest.json',import.meta.url))).sources;
+ const part=loadPolicy().sourcePartition['solid-state'];
+ const three=new Set(['TA 4 Band theory 4.11.26.pdf','TA 5 Band Theory  Semiconductors.pdf','MM TA 6 Doping.pdf']);
+ const partition={...part,files:part.files.filter(f=>three.has(f.file)),shared:(part.shared||[]).filter(s=>three.has(s.file))};
+ assert.deepEqual(partition.files.map(f=>f.pageCount),[15,17,17]);
+ const decks=['SS5','SS6','SS7','SS8'].flatMap(u=>{const c=read(u);return c.source.files.map(f=>({topic:c.topic,file:f.file,sha256:f.sha256,pages:parseSpan(f.pages)}))});
+ assert.deepEqual(sourceBindingErrors({decks,manifest,partition}),[]); // exact-once over the three decks
+ const swapped=decks.map(d=>d.topic==='SS5'?{...d,pages:[1,2,3,4,5,6]}:d);
+ assert.match(sourceBindingErrors({decks:swapped,manifest,partition}).join('|'),/page 6 is in SS5\+SS6 without a matching shared declaration/);
 });
 test('multi-file deck descriptor: spans, firstPage order, pageCount and digest are enforced',()=>{
  const files=[{file:'a.pdf',sha256:'a'.repeat(64),pages:'1-20',firstPage:1},{file:'b.pdf',sha256:'b'.repeat(64),pages:'21-40',firstPage:21}];

@@ -1,0 +1,524 @@
+{
+ "schema": 2,
+ "course": "solid-state",
+ "topic": "SS6",
+ "source": {
+  "sha256": "642e4003b7d578d344c551260423eaa889060a5c1a6029d6665d308b6b10948e",
+  "kind": "multi-file-deck",
+  "pageCount": 27,
+  "locatorScheme": "deck-page: global pages concatenate the listed source spans in file order. Per-page imageSha256 = sha256 of the 100-dpi PNG render (pdftoppm -r 100 -png). source.sha256 = sha256(JSON.stringify(source.files)).",
+  "files": [
+   {
+    "file": "TA 4 Band theory 4.11.26.pdf",
+    "sha256": "01f7ef9876b7619ab91f4382dd7b7fb77ff7fa4248826e64d08e970daf68a91b",
+    "pages": "6-15",
+    "firstPage": 1
+   },
+   {
+    "file": "TA 5 Band Theory  Semiconductors.pdf",
+    "sha256": "22ce1c7e2e765207dead8574cba55f311e2b8a9a6b31ce8a61501c5ca8f54665",
+    "pages": "1-17",
+    "firstPage": 11
+   }
+  ]
+ },
+ "authoredBy": [
+  "agent-01M8PAM8CJHSTG6R35CGBNGH39"
+ ],
+ "semanticReview": {
+  "status": "done",
+  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
+  "sourceSha256": "642e4003b7d578d344c551260423eaa889060a5c1a6029d6665d308b6b10948e",
+  "contentSha256": "15bea4ceef8c1afcbe4e02cdfcf10d8a15a49bbe661296387bed3a6d96fcd6e6",
+  "unitMapSha256": "948be962052d1992bc22b986f3cd6f989c47661e96eed2f6e833cc35bccf47bd",
+  "figuresSha256": "f9fcca9a41bc6df6026837e632359cff549e9d5ef73c38dfc2a9fccb54a69ebb",
+  "adminPagesAttested": [
+   10,
+   11,
+   27
+  ]
+ },
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "3c9a28c864d5badb367bbdcec4c998e096ea0af24f1ed6694dbdcb655ba09668",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אנרגיית פוטון E=hc/λ וקיצור 1240",
+     "targets": [
+      "theory:SS6-t02",
+      "theory:SS6-t03",
+      "quiz:1"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "3b68d1152869cb57c765bf65afe94842e033d7c28091b09be6399f2331f1f4b3",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "עירור, רגיעה ופליטה - שלושה שלבים",
+     "targets": [
+      "theory:SS6-t05",
+      "theory:SS6-t07",
+      "quiz:4"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "b053e0c0339b11e8d07d54848dd1128b4471fef5d9ab9979ada8f506568eae69",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "דוגמה מספרית: Eg=1.7 eV עם פוטון 2 eV",
+     "targets": [
+      "theory:SS6-t06",
+      "theory:SS6-t07",
+      "theory:SS6-t12",
+      "quiz:1"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "imageSha256": "e56af318aafa6c8249d2fe8d8ce364d4894af8289f6fd7e9597cebe54d2603a9",
+   "units": [
+    {
+     "id": "p04.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "סיליקון בולע אור ירוק",
+     "targets": [
+      "worked:1"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "imageSha256": "ff52cc47168fed304997c789ad8897b212a0188bb3c2d0f76d9293e62cc18faa",
+   "units": [
+    {
+     "id": "p05.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "פליטת סיליקון - אומדן מותנה",
+     "targets": [
+      "worked:2",
+      "quiz:8"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "imageSha256": "e6507dd641b13d7d62ee38b46a0906db38a6b890c1887faba91954a6c2d65b20",
+   "units": [
+    {
+     "id": "p06.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "חומר X מעביר אדום בוהק - קצה בליעה",
+     "targets": [
+      "theory:SS6-t10",
+      "quiz:5"
+     ]
+    },
+    {
+     "id": "p06.u2",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "שלישיית התנהגות-אור (מעביר/מחזיר/בולע)",
+     "targets": [
+      "theory:SS6-t19"
+     ],
+     "rationale": "צויר מחדש כאיור מקורי (light-behavior-triptych) בגישת המודל המפושט; אין העתקת אמנות המקור"
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "imageSha256": "52ed916ade9904564007e0a43c5861adb8ce9563ee424b414da38584fbabd32b",
+   "units": [
+    {
+     "id": "p07.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "פתרון חומר X: פער 1.77 eV",
+     "targets": [
+      "theory:SS6-t11",
+      "quiz:2"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "imageSha256": "f35d5a72b01f2f93d8e53bb921fb627b86b377e96a48c6fa925f89c43d39beaf",
+   "units": [
+    {
+     "id": "p08.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "חומר Z פולט ב-600 nm",
+     "targets": [
+      "theory:SS6-t14",
+      "quiz:6",
+      "quiz:7"
+     ]
+    },
+    {
+     "id": "p08.u2",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "סקיצת ספקטרום בליעה",
+     "targets": [
+      "theory:SS6-t20"
+     ],
+     "rationale": "צוירה מחדש כאיור מקורי (absorption-edge-sketch) עם הסתייגות גלויה; אין העתקת אמנות המקור"
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "imageSha256": "68ade4c6fb406542f822755229c59bdb5f568e5b69ced89a88229a18c2d312b3",
+   "units": [
+    {
+     "id": "p09.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "פתרון חומר Z: פער 2.07 eV, צהוב/כתום",
+     "targets": [
+      "theory:SS6-t14",
+      "quiz:7"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "imageSha256": "41087641c26c98294aba108d01487d8d363734ba0ea2e0342c6814f9a483be4f",
+   "units": [
+    {
+     "id": "p10.u1",
+     "kind": "marker",
+     "disposition": "admin",
+     "label": "שקף Thank You",
+     "rationale": "שקופית ניהולית בלבד, ללא תוכן לקצר"
+    }
+   ]
+  },
+  {
+   "page": 11,
+   "imageSha256": "a7576e3f655babeb586d760dd778d9f917130557da31259d616f9390d2887ff0",
+   "units": [
+    {
+     "id": "p11.u1",
+     "kind": "title",
+     "disposition": "admin",
+     "label": "שקף כותרת: Band Theory & Semiconductors",
+     "rationale": "שקופית ניהולית בלבד, ללא תוכן לקצר"
+    }
+   ]
+  },
+  {
+   "page": 12,
+   "imageSha256": "b05bfa145de19acc4e321bc37320c563b8615cac90b45d6810b6953940376dc5",
+   "units": [
+    {
+     "id": "p12.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "תזכורת: פס ערכיות, פס הולכה ופער",
+     "targets": [
+      "SS5/theory:SS5-t05",
+      "SS5/theory:SS5-t07"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "imageSha256": "ca805dc45c15b4315870ba65ca64c6164b7d034884ebabb21ac64c4a7f37ac85",
+   "units": [
+    {
+     "id": "p13.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "תזכורת: עירור ופליטה",
+     "targets": [
+      "theory:SS6-t05"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 14,
+   "imageSha256": "a52bf14b08b674174815f4cd2500bf351aa3859ed708e2ff918a9b836c849ac0",
+   "units": [
+    {
+     "id": "p14.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "תזכורת: דיאגרמת שלושת סוגי החומרים",
+     "targets": [
+      "SS5/theory:SS5-t10",
+      "SS5/theory:SS5-t11"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 15,
+   "imageSha256": "fb77d478661f62564675cc5fc394b579f4837c863cf0a10fe7c2631b0e8ecf32",
+   "units": [
+    {
+     "id": "p15.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "תזכורת: אנרגיית פוטון",
+     "targets": [
+      "theory:SS6-t02",
+      "theory:SS6-t03"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 16,
+   "imageSha256": "9ecb37dbfb3270d2a0278601ea18aa67bfea47473661ad8e4e7b88a4c9d1b490",
+   "units": [
+    {
+     "id": "p16.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "חזרה: חומר X מעביר אדום",
+     "targets": [
+      "theory:SS6-t10",
+      "quiz:5"
+     ]
+    },
+    {
+     "id": "p16.u2",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "שלישיית התנהגות-אור (חזרה)",
+     "targets": [
+      "theory:SS6-t19"
+     ],
+     "rationale": "אותו איור מקורי מ-TA4 עמוד 11; הטריפטיכון משרת את שני השקפים"
+    }
+   ]
+  },
+  {
+   "page": 17,
+   "imageSha256": "b3a7fdadbd96e4030da2bb696124b311a3837101af24612278cb183081ccfeed",
+   "units": [
+    {
+     "id": "p17.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "חזרה: פתרון X 1.77 eV",
+     "targets": [
+      "theory:SS6-t11",
+      "quiz:2"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 18,
+   "imageSha256": "d23ed3c7180b4205e71a67c2692465003f9877ea262b83641d0d1cb7e3b736a2",
+   "units": [
+    {
+     "id": "p18.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "חזרה: חומר Z פליטה 600 nm",
+     "targets": [
+      "theory:SS6-t14",
+      "quiz:6"
+     ]
+    },
+    {
+     "id": "p18.u2",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "סקיצת ספקטרום בליעה (חזרה)",
+     "targets": [
+      "theory:SS6-t20"
+     ],
+     "rationale": "אותה סקיצה מקורית מ-TA4 עמוד 13; משרתת את שני השקפים"
+    }
+   ]
+  },
+  {
+   "page": 19,
+   "imageSha256": "be0e4cfc14401ca663d4bc086b0e6f76cb8d1ff008d4b2ebf98eacbe56c138b4",
+   "units": [
+    {
+     "id": "p19.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "חזרה: פתרון Z 2.07 eV",
+     "targets": [
+      "theory:SS6-t14",
+      "quiz:6"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 20,
+   "imageSha256": "067ad3979bbba79dbe89ff9b9f2ad71d8b03c4a52970b60b69651ba8de6b1002",
+   "units": [
+    {
+     "id": "p20.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "בוחן פופ: סף בליעה ב-620 ננומטר ופער הסיליקון",
+     "targets": [
+      "theory:SS6-t02",
+      "worked:1",
+      "worked:5"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 21,
+   "imageSha256": "9a70e7d9045931d312fb9cf2f8086c6e0d87ba23bac3d9e0c285e4a062cd750e",
+   "units": [
+    {
+     "id": "p21.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מגמות קישור: רדיוס, אלקטרו־שליליות, חוזק קשר",
+     "targets": [
+      "theory:SS6-t16"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 22,
+   "imageSha256": "cc7dc21ecb29565c099e6bb87a93dda9d6692ae9980365f2dad942464c72c372",
+   "units": [
+    {
+     "id": "p22.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "שאלת קצה הבליעה של CdTe",
+     "targets": [
+      "worked:3",
+      "quiz:3"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 23,
+   "imageSha256": "68cc3e30e95da3df489ad6f9b0563a71fb4ad575aeec7a809753d0ab6133e51e",
+   "units": [
+    {
+     "id": "p23.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "פתרון CdTe: קצה ועקומה, הערת הסריג",
+     "targets": [
+      "worked:3",
+      "theory:SS6-t18",
+      "quiz:3"
+     ],
+     "rationale": "ההשוואה אורגני/אי־אורגני בשקף רחבה מהמודל; היעדים מלמדים את תיאור הסריג והקצה בתוך המודל בלבד"
+    }
+   ]
+  },
+  {
+   "page": 24,
+   "imageSha256": "0db7ae74b4ce2e35d0e535d33b0527e9f5d58fad59b94d8dc6161e891b94f34b",
+   "units": [
+    {
+     "id": "p24.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "שאלת CdS מול CdTe",
+     "targets": [
+      "worked:4",
+      "theory:SS6-t16",
+      "theory:SS6-t17"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 25,
+   "imageSha256": "3bdd0ad3d7057a96dccb6f5fdfe09f40f42a5dac47103b7515614f915bf6cc61",
+   "units": [
+    {
+     "id": "p25.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "פתרון CdS מול CdTe",
+     "targets": [
+      "worked:4",
+      "theory:SS6-t16",
+      "theory:SS6-t17"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 26,
+   "imageSha256": "978c1a984eb6369b394ee2062e744afce05492d86f5d6ee9cc0d53449324de06",
+   "units": [
+    {
+     "id": "p26.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "בוחן פופ: אטום גדול יותר - קשר חלש יותר - פער קטן יותר",
+     "targets": [
+      "theory:SS6-t16",
+      "theory:SS6-t17",
+      "worked:4"
+     ],
+     "rationale": "מגמה בתוך סדרה קרובה של חומרים, לא חוק כללי"
+    }
+   ]
+  },
+  {
+   "page": 27,
+   "imageSha256": "41087641c26c98294aba108d01487d8d363734ba0ea2e0342c6814f9a483be4f",
+   "units": [
+    {
+     "id": "p27.u1",
+     "kind": "marker",
+     "disposition": "admin",
+     "label": "שקף Thank You",
+     "rationale": "שקופית ניהולית בלבד, ללא תוכן לקצר"
+    }
+   ]
+  }
+ ],
+ "lessonAdditions": [
+  {
+   "id": "a1",
+   "rationale": "הדגשה זהירה שהפליטה הקרינתית מותנית (למשל מלמ עקיף); ניסוח מקורי של השיעור מעבר לשקפים",
+   "targets": [
+    "theory:SS6-t08"
+   ]
+  }
+ ]
+}

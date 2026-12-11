@@ -1,0 +1,174 @@
+{
+ "schema": 2,
+ "course": "solid-state",
+ "topic": "SS5",
+ "source": {
+  "sha256": "a24d3316006334357f3d7ce7dfd119be95dfcc1751fb30c26378c08751296b13",
+  "kind": "multi-file-deck",
+  "pageCount": 5,
+  "locatorScheme": "deck-page: global pages concatenate the listed source spans in file order. Per-page imageSha256 = sha256 of the 100-dpi PNG render (pdftoppm -r 100 -png). source.sha256 = sha256(JSON.stringify(source.files)).",
+  "files": [
+   {
+    "file": "TA 4 Band theory 4.11.26.pdf",
+    "sha256": "01f7ef9876b7619ab91f4382dd7b7fb77ff7fa4248826e64d08e970daf68a91b",
+    "pages": "1-5",
+    "firstPage": 1
+   }
+  ]
+ },
+ "authoredBy": [
+  "agent-01M8PAM8CJHSTG6R35CGBNGH39"
+ ],
+ "semanticReview": {
+  "status": "done",
+  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
+  "sourceSha256": "a24d3316006334357f3d7ce7dfd119be95dfcc1751fb30c26378c08751296b13",
+  "contentSha256": "bdd0f747a1402f935886630f7d21bf991e058ff39d5ade3830722d810a52c83d",
+  "unitMapSha256": "4f9576d1dfe5f316161990a072185622c3327aba13a309cc435aec15fa8e9cda",
+  "figuresSha256": "09f76981aba86a78888f8a2105db1fbd29f7c6e2a34faf8beb1ca49c67eb78d1",
+  "adminPagesAttested": []
+ },
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "57cdae68d07a1b55010c91b0e7cb25dd2d4f9d79a9730e20fbd6351e767bdcf8",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "title",
+     "disposition": "admin",
+     "label": "שקף כותרת: Band theory",
+     "rationale": "שקופית ניהולית בלבד, ללא תוכן לקצר"
+    },
+    {
+     "id": "p01.u2",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "גרפיקת N אורביטלים הופכים לפס אנרגיה",
+     "targets": [
+      "theory:SS5-t05"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "1dc9591446ad3aee938d88d9249514c1ef7abc0ac4d1b94eccee984deb594e2e",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "שני מודלים VB/MO וחפיפת LCAO",
+     "targets": [
+      "theory:SS5-t02",
+      "theory:SS5-t03",
+      "theory:SS5-t04"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "d6c647b5360144fa9b22dd2c759d604d3454067d85b48d1509d45cae4fd0859c",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "N אורביטלים אטומיים נותנים N מצבים ו-2N אלקטרונים",
+     "targets": [
+      "theory:SS5-t05",
+      "quiz:1"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "imageSha256": "00287e0581ac798afc896107d5ff8b7dd2c0ea3b07acc448ce5738fb3c654077",
+   "units": [
+    {
+     "id": "p04.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "פס ערכיות, פס הולכה, פער אנרגיה וחורים",
+     "targets": [
+      "theory:SS5-t07",
+      "theory:SS5-t08",
+      "theory:SS5-t16",
+      "quiz:2"
+     ]
+    },
+    {
+     "id": "p04.u2",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "סיווג מתכת/מוליך למחצה/מבודד וכלל 1-3 eV",
+     "targets": [
+      "theory:SS5-t10",
+      "quiz:4",
+      "quiz:6",
+      "quiz:7"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "imageSha256": "7e8b5332b87c8a663c1cab356b471e66947efa39a78d72a791f2dc032666cbc9",
+   "units": [
+    {
+     "id": "p05.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "סרגל סיווג חומרים לפי פער",
+     "targets": [
+      "theory:SS5-t11",
+      "theory:SS5-t13",
+      "quiz:6"
+     ]
+    }
+   ]
+  }
+ ],
+ "lessonAdditions": [
+  {
+   "id": "a1",
+   "rationale": "גשר מוקדם לרמת פרמי; ההצגה המלאה והכיסוי מהמקור הם ב-TA6 (SS7). נושאי המטען מכוסים מ-TA4 עמוד 4",
+   "targets": [
+    "theory:SS5-t15"
+   ]
+  },
+  {
+   "id": "a2",
+   "rationale": "גשר מוקדם לעירור אופטי; ההצגה המלאה ב-TA4 עמודים 6-15 (SS6). נוסף כהכנה לנושא הבא",
+   "targets": [
+    "theory:SS5-t18"
+   ]
+  },
+  {
+   "id": "a3",
+   "rationale": "הדגשת כלל האצבע והחריגים (Ge עם 0.67 eV, InSb) בניסוח מקורי של השיעור; הסיווג עצמו מכוסה מהשקפים",
+   "targets": [
+    "theory:SS5-t12"
+   ]
+  },
+  {
+   "id": "a4",
+   "rationale": "תרגילים פתורים בניסוח מקורי לתרגול המושגים המכוסים",
+   "targets": [
+    "worked:1",
+    "worked:2",
+    "worked:3"
+   ]
+  },
+  {
+   "id": "a5",
+   "rationale": "דוגמת Pd ו-Sn מתכתי נוספה בעקבות בוחן הפופ ב-TA6 (ממופה מ-SS8); אין מקור בטווח SS5",
+   "targets": [
+    "theory:SS5-t19"
+   ]
+  }
+ ]
+}

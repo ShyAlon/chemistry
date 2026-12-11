@@ -8,6 +8,7 @@ import {gc1VisualFigures} from '../../src/figures-gc1-visual.jsx';
 import {nanoVisualFigures} from '../../src/figures-nano-visual.jsx';
 import {nanoPvMaterialsFigures} from '../../src/figures-nano-pv-materials.jsx';
 import {nanoPvFigures} from '../../src/figures-nano-pv.jsx';
+import {ss6VisualFigures} from '../../src/figures-ss6-visual.jsx';
 import {gc2E1bFigures} from '../../src/figures-gc2-visual-e1b.jsx';
 import {gc2E2bFigures} from '../../src/figures-gc2-visual-e2b.jsx';
 import {gc2E3bFigures} from '../../src/figures-gc2-visual-e3b.jsx';
@@ -30,7 +31,8 @@ const visual=Object.fromEntries(Object.entries({...gc2E1bFigures,...gc2E2bFigure
 const inorg=Object.fromEntries(Object.entries(inorgVisualFigures).map(([k,v])=>['inorgv:'+k,v]));
 const gc1v=Object.fromEntries(Object.entries(gc1VisualFigures).map(([k,v])=>['gc1v:'+k,v]));
 const nanov=Object.fromEntries(Object.entries({...nanoVisualFigures,...nanoPvFigures,...nanoPvMaterialsFigures}).map(([k,v])=>['nanov:'+k,v]));
-const all={...figures,...visual,...inorg,...gc1v,...nanov};
+const ss6v=Object.fromEntries(Object.entries(ss6VisualFigures).map(([k,v])=>['ss6v:'+k,v]));
+const all={...figures,...visual,...inorg,...gc1v,...nanov,...ss6v};
 window.__figureIds=Object.keys(all);
 const root=createRoot(document.getElementById('root'));
 root.render(<div>{Object.entries(all).map(([id,F])=><section key={id} data-fig={id}><F accent="#71e4f4"/></section>)}</div>);

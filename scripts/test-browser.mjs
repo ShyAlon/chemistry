@@ -132,6 +132,44 @@ try{
  const studyDayCourseOptions=await js(`['.sd-form .sd-course-select','.sd-filters select'].map(sel=>[...document.querySelector(sel).options].map(o=>[o.value,o.textContent]))`);
  assert.deepEqual(studyDayCourseOptions[0],taskCourseOptions);
  assert.deepEqual(studyDayCourseOptions[1].slice(1),taskCourseOptions);
+ // SS6 source-coverage figures on the real production route: identity, order, captions/caveats and zoom-control clearance (independent review ecc75edc item 5). Scoped to the two phone widths the review covered.
+ for(const [width,height] of [[320,800],[390,800]]){
+  await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
+  await call('Page.navigate',{url:origin+'/chemistry/index.html#/course/solid-state/SS6'});
+  await ready('svg[aria-label^="שלושה תרשימים סכמטיים"]');await ready('svg[aria-label^="סקיצה סכמטית של ספקטרום בליעה"]');
+  const follows=await js(`(()=>{const a=document.querySelector('svg[aria-label^="שלושה תרשימים סכמטיים"]'),b=document.querySelector('svg[aria-label^="סקיצה סכמטית של ספקטרום בליעה"]');return !!(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING)})()`);
+  assert.ok(follows,'SS6 triptych must precede the absorption spectrum on the route at '+width);
+  const caveats={'שלושה תרשימים סכמטיים':{fragments:['מפושטת','צבע'],both:false},'סקיצה סכמטית של ספקטרום בליעה':{fragments:['מודל קצה'],both:true}};
+  for(const label of ['שלושה תרשימים סכמטיים','סקיצה סכמטית של ספקטרום בליעה']){
+   const block=await js(`(()=>{const svg=document.querySelector('svg[aria-label^="${label}"]');const b=svg.closest('.figure-block');return {name:svg.getAttribute('aria-label'),caption:b.querySelector('figcaption').textContent,zoomLabel:b.querySelector('.fig-zoom').getAttribute('aria-label')||''}})()`);
+   const {fragments,both}=caveats[label];
+   for(const fragment of fragments){
+    if(both){assert.ok(block.caption.includes(fragment),'SS6 caveat missing from the caption at '+width+' ('+label+'): '+fragment);assert.ok(block.name.includes(fragment),'SS6 caveat missing from the accessible name at '+width+' ('+label+'): '+fragment)}
+    else assert.ok(block.caption.includes(fragment)||block.name.includes(fragment),'SS6 figure caveat fragment missing from caption and accessible name at '+width+' ('+label+'): '+fragment+' in '+JSON.stringify(block));
+   }
+   assert.ok(block.zoomLabel.length>0,'SS6 zoom control keeps its accessible name at '+width+' ('+label+')');
+   for(const phase of ['normal','zoomed']){
+    if(phase==='zoomed'){
+     await js(`(()=>{const b=document.querySelector('svg[aria-label^="${label}"]').closest('.figure-block');b.scrollIntoView({block:'center'});b.querySelector('.fig-zoom').click();})()`);
+     await js('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
+     const zoomState=await js(`(()=>{const b=document.querySelector('svg[aria-label^="${label}"]').closest('.figure-block');return {zoomed:b.classList.contains('zoomed'),expanded:b.querySelector('.fig-zoom').getAttribute('aria-expanded')}})()`);
+     assert.deepEqual(zoomState,{zoomed:true,expanded:'true'},'SS6 zoom click did not apply the zoomed class and aria-expanded at '+width+' ('+label+')');
+    }
+    for(const pan of phase==='zoomed'?[0,1]:[0]){
+     if(pan){
+      // The scroller is LTR (.fig-scroll{direction:ltr}): pan with a positive scrollTo, wait for layout, then prove it moved.
+      await js(`(()=>{const sc=document.querySelector('svg[aria-label^="${label}"]').closest('.figure-block').querySelector('.fig-scroll');sc.scrollTo({left:sc.scrollWidth});})()`);
+      await js('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
+      assert.ok(await js(`document.querySelector('svg[aria-label^="${label}"]').closest('.figure-block').querySelector('.fig-scroll').scrollLeft>0`),'SS6 pan did not move the LTR scroller at '+width+' '+phase+' ('+label+')');
+     }
+     const hits=await js(`(()=>{const svg=document.querySelector('svg[aria-label^="${label}"]');const br=svg.closest('.figure-block').querySelector('.fig-zoom').getBoundingClientRect();const out=[];for(const t of svg.querySelectorAll('text')){const r=t.getBoundingClientRect();if(Math.min(r.right,br.right)-Math.max(r.left,br.left)>0&&Math.min(r.bottom,br.bottom)-Math.max(r.top,br.top)>0)out.push(t.textContent)}return out})()`);
+     assert.deepEqual(hits,[],'SS6 figure text under the zoom control at '+width+' '+phase+' pan='+pan+' ('+label+')');
+    }
+   }
+   await js(`(()=>{const b=document.querySelector('svg[aria-label^="${label}"]').closest('.figure-block');if(b.classList.contains('zoomed'))b.querySelector('.fig-zoom').click();})()`);
+  }
+  await shot('ss6-figures-'+width);
+ }
  // Scroll-linked shared header: visible navigation, compact geometry and return to full size.
  for(const [width,height] of [[320,800],[390,844],[667,375],[1100,800],[1280,900],[1440,900],[1366,650]]){
   await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});

@@ -1,0 +1,21 @@
+.nano-batteries{max-width:720px;margin-inline:auto}
+.nano-batteries .battery-back{display:inline-flex;align-items:center;min-height:44px}
+.nano-batteries .battery-card{margin:18px 0;padding:clamp(12px,3vw,20px);min-width:0}
+.nano-batteries h2{font-size:clamp(22px,4vw,29px);line-height:1.25;margin:6px 0 12px}
+.nano-batteries p,.nano-batteries figcaption{font-size:18px;line-height:1.55}
+.nano-batteries .tag{font-size:15px;font-weight:700;color:#bdd6e9}
+.nano-batteries .prompt{border-inline-start:3px solid #ffd486;padding-inline-start:10px}
+.nano-batteries figure{margin:10px 0}
+.nano-batteries figure svg{display:block;width:100%;height:auto}
+.nano-batteries figcaption{color:#bdd6e9;margin-top:8px}
+.nano-batteries .battery-check{min-height:44px;margin:6px 0}
+.nano-batteries .battery-reveal{margin-top:12px;padding:12px;border-radius:10px;background:#0c192b;border:1px solid #3a5471}
+.nano-batteries .battery-reveal h3{color:#ffd486;margin:0 0 8px}
+.nano-batteries .battery-no-save{color:#bdd6e9;margin:10px 0 20px}
+.nano-batteries .takeaway{margin-top:12px;color:#b4efbc}
+.nano-batteries .chip{stroke:#587b9c;stroke-width:2}
+.nano-batteries .blue{stroke:#8cdaf6;stroke-width:5;fill:none}
+.nano-batteries .gold{stroke:#ffd486;stroke-width:5;fill:none}
+.nano-batteries .bright{fill:#edfbff}
+.nano-batteries .svglabel{font:700 26px system-ui,sans-serif;direction:rtl;text-anchor:middle}
+.nano-batteries .svgnum{font:700 23px system-ui,sans-serif;direction:ltr;text-anchor:middle}

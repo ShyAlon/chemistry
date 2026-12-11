@@ -1,0 +1,7 @@
+/* Floating controls (back, timer chip, chat) rest translucent and fade in over one second
+   while the page scrolls; keyboard focus, hover and an open panel keep them solid.
+   Imported after style.css so these transitions extend the base rules. Kept out of
+   style.css on purpose: that file is hash-bound to reviewed figures. */
+.chat-fab{transition:transform .2s,opacity 1s ease}
+.pomo-chip,.pwa-back{transition:opacity 1s ease}
+body:not(.scrolling) .chat-fab:not(:hover):not(:focus-visible):not([aria-expanded=true]),body:not(.scrolling) .pomo-chip:not(:hover):not(:focus-visible):not([aria-expanded=true]),body:not(.scrolling) .pwa-back:not(:hover):not(:focus-visible){opacity:.15}

@@ -51,6 +51,11 @@ const KINDS = [
 ];
 export function kindOf(relParts) {
   const base = relParts[relParts.length - 1];
+  // Specific document names (e.g. a formula sheet or exam) refine the
+  // standardized folder category; otherwise the nearest category wins.
+  for (const [k, re] of KINDS) if (re.test(base)) return k;
+  const folders = {'exercises':'homework','exercise':'homework','recitations':'recitation','lessons':'lecture','lectures':'lecture','exam prep':'exam','papers':'paper'};
+  for (const part of relParts.slice(0,-1).reverse()) if (folders[norm(part)]) return folders[norm(part)];
   for (const text of [base, ...relParts.slice(0, -1).reverse()])
     for (const [k, re] of KINDS) if (re.test(text)) return k;
   return 'other';

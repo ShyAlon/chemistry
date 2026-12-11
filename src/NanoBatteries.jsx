@@ -4,7 +4,7 @@ import {PageTitle} from './PageTitle.jsx';
 import './nano-batteries.css';
 
 // Predict-and-check only. No attempts, account progress, or storage.
-export const isNanoBatteriesRoute=route=>route.replace(/^\//,'')==='course/nano/batteries';
+export {isNanoBatteriesRoute} from './route-matchers.js';
 function Lesson({id}){
  const [open,setOpen]=useState(false),region='r'+id;
  if(id==='B1')return <article id="B1" className="battery-card panel" aria-labelledby="B1-title">

@@ -5,7 +5,7 @@
   "84102": {"title": "Inorganic Chemistry", "folders": ["Inorganic Chemistry", "Inorganic", "inorg", "84102"], "prefixes": ["inorg"]},
   "solid-state": {"title": "Solid State", "folders": ["Solid State", "ss"], "prefixes": ["ss"]},
   "nuclear": {"title": "Nuclear Energy", "folders": ["Nuclear Energy", "Nuclear", "nuc"], "prefixes": ["nuc"]},
-  "nano": {"title": "Nano", "folders": ["Nano", "Nanomaterials"], "prefixes": []}
+  "nano": {"title": "Nano", "folders": ["Nano", "Nanomaterials", "Nano Materials"], "prefixes": []}
  },
  "reportPriority": ["84102"],
  "ignored": ["Materials Lab"]

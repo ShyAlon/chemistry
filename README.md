@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-4. פתחו את הכתובת ש-Vite מציג, בדרך כלל `http://127.0.0.1:5173`.
+4. פתחו את הכתובת ש-Vite מציג, בדרך כלל `http://127.0.0.1:5173/chemistry/`.
 5. לעצירה: `Ctrl+C` בחלון ה-Terminal.
 
 ההתקנה הראשונה דורשת אינטרנט להורדת החבילות. הכניסה, סנכרון ההתקדמות וצ'אט ה-AI תלויים בשירותי Firebase ובחיבור רשת. קובצי הלימוד והעיצוב כלולים באתר. בדיקות הדפדפן משתמשות בכפילים מקומיים ואינן פונות לחשבונות או למסדי נתונים חיים. אין צורך לפתוח את `index.html` ישירות.
@@ -128,5 +128,11 @@ Course and topic order is now explicit in the split catalogues. Add course metad
 "איפוס כל ההתקדמות" מחייב שלב אישור נוסף, עם מיקוד ברירת מחדל בביטול. האיפוס מוחק את מפתחות ההתקדמות של SPECTRA בלבד בכל הקורסים, כולל מפתח v1 הישן כדי שלא תתחדש התקדמות בהגירה. הוא לא מוחק חומר לימוד או נתונים של אתרים אחרים באותו origin. Escape או לחיצה מחוץ לתפריט סוגרים בלי לאפס. אם האחסון חסום מוצגת שגיאה והמסך אינו מסומן כמאופס. איפוס הבוחן/הקורס הקיים נשאר נפרד.
 
 ## Checking a change locally
+
+For local UI development without a Firebase account, run `node scripts/dev-local.mjs` and open the printed `/chemistry/` URL. This uses the existing Firebase test doubles: authentication is automatic, progress is mocked, and AI replies are canned. `npm run dev` continues to use live Firebase.
+
+Run `node scripts/check-quick.mjs` for focused catalogue, loading, search and chemistry checks, or `node scripts/build-bundle.mjs` for a fast production bundle. These commands do not replace the full release checks in `npm run build`.
+
+The browser search index is generated automatically by Vite from the current content on every build. There is no index file to update or commit. Editing course JSON during development invalidates both the navigation summary and search index and reloads the page. See [the architecture decisions and implications](architecture.md).
 
 Run `node scripts/gate.mjs` (full gate; `--fast` for unit, rules and coverage only) on the exact commit you want to publish, and `node scripts/review-impact.mjs` before committing to see which recorded reviews a change invalidates. `node scripts/record-review.mjs` records a finished independent review. See `docs/review-and-gate-tooling.md`.

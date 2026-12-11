@@ -145,19 +145,30 @@ export function IsotopeCard({sym,a}){
 export function ElementPill({sym,a,cardContent,ariaLabel,cls,children}){
  const [open,setOpen]=React.useState(false);const [inert,setInert]=React.useState(false);const [pos,setPos]=React.useState(null);
  const ref=React.useRef(null);const card=React.useRef(null);const id=React.useId();const timer=React.useRef(0);
+ const focusCard=React.useRef(false);
  React.useEffect(()=>{if(ref.current&&ref.current.parentElement&&ref.current.parentElement.closest('button,a,summary,label,select'))setInert(true)},[]);
  React.useEffect(()=>()=>clearTimeout(timer.current),[]);
  React.useLayoutEffect(()=>{
   if(!open||!ref.current)return;
   const place=()=>{if(window.innerWidth<=700){setPos(null);return}
-   const r=ref.current.getBoundingClientRect();const w=Math.min(340,window.innerWidth-16);
-   const left=Math.min(Math.max(8,r.left+r.width/2-w/2),window.innerWidth-w-8);
-   const below=window.innerHeight-r.bottom;const need=card.current?card.current.offsetHeight+10:260;
-   setPos({left,width:w,...(below>=need||below>=r.top?{top:r.bottom+6}:{bottom:window.innerHeight-r.top+6})})};
-  place();window.addEventListener('scroll',place,true);window.addEventListener('resize',place);
+   const r=ref.current.getBoundingClientRect(),viewportWidth=document.documentElement.clientWidth;
+   const w=Math.min(340,viewportWidth-16);
+   const left=Math.min(Math.max(8,r.left+r.width/2-w/2),viewportWidth-w-8);
+   const viewport=window.innerHeight,gutter=8,gap=6;
+   const height=Math.min(viewport-2*gutter,(card.current?.scrollHeight??258)+2);
+   const below=viewport-gutter-r.bottom-gap,above=r.top-gap-gutter;
+   const preferBelow=below>=height||below>=above;
+   const ideal=preferBelow?r.bottom+gap:r.top-gap-height;
+   const top=Math.max(gutter,Math.min(ideal,viewport-gutter-height));
+   setPos({left,width:w,top});};
+  place();
+  if(focusCard.current){focusCard.current=false;card.current?.focus({preventScroll:true});}
+  const observer=new ResizeObserver(place);if(card.current)observer.observe(card.current);
+  const onScroll=e=>{if(!card.current?.contains(e.target))place()};
+  window.addEventListener('scroll',onScroll,true);window.addEventListener('resize',place);
   const away=e=>{if(!ref.current.contains(e.target)&&!(card.current&&card.current.contains(e.target)))setOpen(false)};
   document.addEventListener('pointerdown',away);
-  return()=>{window.removeEventListener('scroll',place,true);window.removeEventListener('resize',place);document.removeEventListener('pointerdown',away)};
+  return()=>{observer.disconnect();window.removeEventListener('scroll',onScroll,true);window.removeEventListener('resize',place);document.removeEventListener('pointerdown',away)};
  },[open]);
  const cancel=()=>clearTimeout(timer.current);
  const close=()=>{cancel();setOpen(false)};
@@ -165,10 +176,10 @@ export function ElementPill({sym,a,cardContent,ariaLabel,cls,children}){
  return h(React.Fragment,null,
   h('span',{ref,className:'el-pill'+(open?' open':'')+(cls?' '+cls:''),dir:'ltr',role:'button',tabIndex:0,'aria-haspopup':'dialog','aria-expanded':open,'aria-controls':open?id:undefined,
    onClick:()=>{cancel();setOpen(o=>!o)},
-   onKeyDown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setOpen(o=>!o)}else if(e.key==='Escape'){close()}},
+   onKeyDown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cancel();focusCard.current=!open;setOpen(!open)}else if(e.key==='Escape'){close()}},
    onPointerEnter:e=>{if(e.pointerType==='mouse'){cancel();timer.current=setTimeout(()=>setOpen(true),450)}},
    onPointerLeave:e=>{if(e.pointerType==='mouse'){cancel();timer.current=setTimeout(()=>setOpen(false),220)}}},children),
-  open&&typeof document!=='undefined'&&createPortal(h('div',{ref:card,id,role:'dialog','aria-label':ariaLabel||('פרטי היסוד '+sym),className:'el-card'+(pos?' floating':''),style:pos||undefined,
+  open&&typeof document!=='undefined'&&createPortal(h('div',{ref:card,id,role:'dialog',tabIndex:-1,'aria-label':ariaLabel||('פרטי היסוד '+sym),className:'el-card'+(pos?' floating':''),style:pos||undefined,
    onKeyDown:e=>{if(e.key==='Escape'){close();ref.current&&ref.current.focus()}},
    onPointerEnter:e=>{if(e.pointerType==='mouse')cancel()},onPointerLeave:e=>{if(e.pointerType==='mouse'){cancel();timer.current=setTimeout(()=>setOpen(false),220)}}},
    h('button',{type:'button',className:'el-card-close','aria-label':'סגירה',onClick:()=>{close();ref.current&&ref.current.focus()}},'✕'),

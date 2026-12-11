@@ -43,6 +43,30 @@ try{
  const KEY='spectra-planner-v1:'+encodeURIComponent('stub-learner');
  const setVal=(sel,v)=>js(`(()=>{const el=document.querySelector(${JSON.stringify(sel)});const proto=el.tagName==='SELECT'?HTMLSelectElement.prototype:HTMLInputElement.prototype;Object.getOwnPropertyDescriptor(proto,'value').set.call(el,${JSON.stringify(v)});el.dispatchEvent(new Event(el.tagName==='SELECT'?'change':'input',{bubbles:true}))})()`);
  const iso=n=>js(`(()=>{const d=new Date();d.setDate(d.getDate()+${n});const p=x=>String(x).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())})()`);
+ // G3 ammonium sulfate makes a tall ionic card. Exercise the real keyboard path.
+ {
+  const formula='(NH₄)₂SO₄';
+  const trigger=`[...document.querySelectorAll('.theory .el-pill-formula')].find(e=>e.textContent.trim()===${JSON.stringify(formula)})`;
+  const key=async name=>{const windowsVirtualKeyCode={Enter:13,End:35,Escape:27}[name];const args={key:name,code:name,windowsVirtualKeyCode};await call('Input.dispatchKeyEvent',{type:'keyDown',...args});await call('Input.dispatchKeyEvent',{type:'keyUp',...args});};
+  for(const [width,height] of [[1100,800],[1100,360],[320,800]]){
+   await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
+   await call('Page.navigate',{url:origin+'/chemistry/index.html#/course/84101/G3'});await ready('.theory .el-pill-formula');
+   assert.ok(await js(`(()=>{const e=${trigger};if(!e)return false;e.scrollIntoView({block:'center'});e.focus();return document.activeElement===e})()`),'G3 formula trigger');
+   await key('Enter');await ready('.el-card .ionic-notation');
+   const before=await js(`(()=>{const c=document.querySelector('.el-card'),r=c.getBoundingClientRect(),t=c.querySelector('.el-card-title').getBoundingClientRect(),x=c.querySelector('.el-card-close').getBoundingClientRect();return {inBounds:r.top>=7&&r.bottom<=innerHeight-7&&r.left>=7&&r.right<=innerWidth-7,header:t.top>=r.top&&t.bottom<=r.bottom&&x.top>=r.top&&x.bottom<=r.bottom,focused:document.activeElement===c,overflow:c.scrollWidth>c.clientWidth+1,canScroll:c.scrollHeight>c.clientHeight}})()`);
+   assert.ok(before.inBounds&&before.header&&before.focused&&!before.overflow,JSON.stringify({width,height,before}));
+   await shot('ionic-g3-'+width+'x'+height);
+   if(height===360||width===320){
+    assert.ok(before.canScroll,'short desktop and phone have internal scroll');
+    await key('End');await wait(300);
+    assert.ok(await js(`(()=>{const c=document.querySelector('.el-card'),r=c.getBoundingClientRect(),n=c.querySelector('.lewis-note').getBoundingClientRect();return c.scrollTop>0&&n.top>=r.top&&n.bottom<=r.bottom})()`),'keyboard reaches bottom note');
+    await shot('ionic-g3-'+width+'x'+height+'-scrolled');
+   }
+   await key('Escape');
+   assert.ok(await js(`!document.querySelector('.el-card')&&document.activeElement===(${trigger})`),'Escape restores focus to G3 trigger');
+  }
+  console.log('IONIC CARD PASSED: G3 ammonium sulfate at 1100x800, 1100x360 and 320x800; viewport bounds, heading, close, keyboard scroll and focus return');
+ }
  for(const width of [320,390,1280]){
   await call('Emulation.setDeviceMetricsOverride',{width,height:1400,deviceScaleFactor:1,mobile:false});
   await call('Page.navigate',{url:origin+'/chemistry/index.html#/references'});await ready('.ref-group-title');

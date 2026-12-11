@@ -7,9 +7,15 @@ const ANIONS={'F':-1,'Cl':-1,'Br':-1,'I':-1,'O':-2,'S':-2,'N':-3,'P':-3,'H':-1,'
 const CATIONS=new Map(elements.filter(e=>e.b==='s'&&e.g<=2&&e.s!=='H'&&e.s!=='He'&&e.s!=='Be').map(e=>[e.s,e.g]));
 for(const [s,q] of [['Al',3],['Zn',2],['Ag',1],['NH₄',1]])CATIONS.set(s,q);
 
-// Match whole ion groups and verify neutrality; never infer an oxidation state
-// or split a polyatomic ion into its constituent atoms.
+// Only reviewed formula units from course examples and their common salts.
+// Charge balance alone does not identify how a compound bonds in context.
+const FORMULA_UNITS=new Set([
+ 'NaCl','CaCl₂','MgO','Na₂S','NaOH','KNO₃','Na₂SO₄','Ca(OH)₂',
+ '(NH₄)₂SO₄','NH₄Cl','Al₂O₃','AgCl','Ag₂CrO₄','CaF₂','CaSO₄',
+ 'BaCl₂','Ba(NO₃)₂','BaSO₄',
+]);
 export function ionicSpecies(formula){
+ if(!FORMULA_UNITS.has(formula))return null;
  const m=/^(\(NH₄\)|NH₄|[A-Z][a-z]?)([₀-₉]*)(.+)$/.exec(formula);
  if(!m)return null;
  const cation=m[1].replace(/[()]/g,''),positive=CATIONS.get(cation),nc=count(m[2]);

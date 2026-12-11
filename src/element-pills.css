@@ -1,8 +1,8 @@
 .el-pill{display:inline-block;direction:ltr;unicode-bidi:isolate;white-space:nowrap;padding:0 .4em;margin-inline:.1em;border:1px solid #2c3c55;border-radius:999px;background:#0f1a2c;line-height:1.35;cursor:pointer}
 .el-pill:hover,.el-pill.open,.el-pill:focus-visible{border-color:var(--accent);outline:none;background:#13243a}
 .el-pill-inert{cursor:inherit}
-.el-card{position:fixed;z-index:60;inset-inline:8px;bottom:8px;max-height:60vh;overflow:auto;background:#0b1626;border:1px solid #4d7080;border-radius:12px;box-shadow:0 18px 50px #000b,0 0 40px #5bdae71f;padding:14px 16px;font-size:16px;line-height:1.5;direction:rtl;text-align:start}
-.el-card.floating{inset-inline:auto;bottom:auto;max-height:none;overflow:visible}
+.el-card{position:fixed;z-index:60;inset-inline:8px;bottom:8px;max-height:60vh;overflow:auto;overscroll-behavior:contain;background:#0b1626;border:1px solid #4d7080;border-radius:12px;box-shadow:0 18px 50px #000b,0 0 40px #5bdae71f;padding:14px 16px;font-size:16px;line-height:1.5;direction:rtl;text-align:start}
+.el-card.floating{inset-inline:auto;bottom:auto;max-height:calc(100dvh - 16px)}
 .el-card-close{float:inline-end;background:none;border:1px solid #2c3c55;border-radius:8px;min-width:44px;min-height:44px;color:inherit}
 .el-card-title{font-size:19px;font-weight:700;margin-bottom:6px}.el-card-en{font-weight:400;color:var(--muted);font-size:15px}
 .el-card-iso{color:var(--accent)}

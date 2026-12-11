@@ -86,6 +86,25 @@ try{
   // Delete.
   await reload('.planner-item');await js(`document.querySelector('.planner-remove').click()`);await wait(150);
   assert.equal(await js(`document.querySelectorAll('.planner-item').length`),1,'delete removes one');
+  // Week plan: subjects come from the catalogue, defaults unchanged, Nanomaterials opt-in.
+  const catCount=JSON.parse(await readFile(new URL('../src/content/courses.json',import.meta.url),'utf8')).courses.length;
+  const subs=await js(`[...document.querySelectorAll('.week-plan .planner-day')].map(e=>({t:e.textContent.trim(),on:e.querySelector('input').checked}))`);
+  assert.equal(subs.length,catCount,'every catalogue course is a week-plan subject at '+width);
+  assert.deepEqual(subs.filter(x=>x.on).map(x=>x.t),['כימיה אי-אורגנית','מצב מוצק','פוסטר גרעיני','כימיה כללית 2: שיעורי בית 2'],'default week subjects at '+width);
+  const nanoIdx=subs.findIndex(x=>x.t.includes('ננו-חומרים'));
+  assert.ok(nanoIdx>=0&&subs[nanoIdx].on===false,'Nanomaterials is listed but not selected at '+width);
+  await js(`document.querySelector('.week-plan .primary').click()`);await wait(150);
+  const countWeek=()=>js(`document.querySelectorAll('.week-plan .planner-blocks .planner-item').length`);
+  assert.equal(await countWeek(),12,'default week: ten blocks plus two fixed items at '+width);
+  assert.equal(await js(`[...document.querySelectorAll('.week-plan .planner-blocks .planner-item')].filter(e=>e.textContent.includes('ננו-חומרים')).length`),0,'no Nano block by default at '+width);
+  assert.ok(await js(`!!document.querySelector('.week-plan .planner-download')`),'week calendar-file download at '+width);
+  await js('document.querySelectorAll(`.week-plan .planner-day input`)['+nanoIdx+'].click()');await wait(100);
+  assert.equal(await js(`document.querySelectorAll('.week-plan .planner-blocks').length`),0,'subject change clears the stale week at '+width);
+  await js(`document.querySelector('.week-plan .primary').click()`);await wait(150);
+  assert.equal(await countWeek(),12,'week with Nano: same ten time slots plus two fixed items, subjects share the day at '+width);
+  assert.equal(await js(`[...document.querySelectorAll('.week-plan .planner-blocks .planner-item')].filter(e=>e.textContent.includes('ננו-חומרים')).length`),2,'Nano is interleaved on both study days at '+width);
+  await shot('week-plan-'+width);
+  assert.ok(await js(`document.documentElement.scrollWidth<=innerWidth+1`),'no overflow with the week plan at '+width);
  }
  console.log('Planner browser PASSED: entry link, Study Day top-bar button, validation, add/sort/countdown, persistence per account, delete, tap sizes and no overflow at 320/390/1280.');
 }finally{ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}

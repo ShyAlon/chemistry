@@ -13,11 +13,11 @@
  ],
  "semanticReview": {
   "status": "done",
-  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
+  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
   "sourceSha256": "dc3bb08a6e7186cd4825676c0d4397e1f3beb40fbc1192fb12b808965d0c48c2",
-  "contentSha256": "f21b4b566daf6ac8cb58e38aebefc6b3bcd2a3058dcf68f7a691f51c36c34212",
-  "unitMapSha256": "c9ec93f7b361c651e91003d46d41d256278b9621efd6ac3c7a64ada53d18250a",
-  "figuresSha256": "d39a7678e317ab582b4c10e309200e220c8db8a8d5a7c180fd2c6710f49ea39c",
+  "contentSha256": "fa37d9c337b845e44759a438e4b282d19e79ae2dddb46fd40a98f04665434796",
+  "unitMapSha256": "2e64041ff2ed3f2d0aad3f63b1ba11462c0a5e8afc774b772a2d8b436a42bba0",
+  "figuresSha256": "1d5e1146acdf5195ba3e720360bec92c805a37cdc9a0d0a007c51970631e3922",
   "adminPagesAttested": [
    1
   ]
@@ -46,9 +46,11 @@
      "disposition": "covered",
      "label": "AgCl turbidity at 1.9 mg/L against NaCl at 316 g/L",
      "targets": [
-      "theory:E7-t10"
+      "theory:E7-t10",
+      "theory:E7-t57",
+      "theory:E7-t67"
      ],
-     "rationale": "Molar conversion is lesson text."
+     "rationale": "Molar conversion is lesson text; the equal-dose hypothetical diagram is an authored addition (a12), not this demonstration."
     }
    ]
   },
@@ -62,7 +64,8 @@
      "disposition": "covered",
      "label": "sparingly soluble: solubility below about 0.01 to 0.1 mol/L",
      "targets": [
-      "theory:E7-t02"
+      "theory:E7-t02",
+      "theory:E7-t58"
      ]
     }
    ]
@@ -77,9 +80,11 @@
      "disposition": "adapted",
      "label": "particle picture of AgCl dissolving to ions",
      "targets": [
-      "theory:E7-t02"
+      "theory:E7-t02",
+      "theory:E7-t59",
+      "theory:E7-t66"
      ],
-     "rationale": "Text adaptation, no picture."
+     "rationale": "The page's solid-versus-ions sketch is the source analogy; the lesson redraws it as an original diagram with authored captions."
     }
    ]
   },
@@ -94,8 +99,11 @@
      "label": "equilibrium expression for AgCl(s) and the Ksp definition",
      "targets": [
       "theory:E7-t02",
-      "theory:E7-t03"
-     ]
+      "theory:E7-t03",
+      "theory:E7-t61",
+      "theory:E7-t62"
+     ],
+     "rationale": "Slide gives the AgCl Ksp expression and the S-squared relation; the numerical evaluation of S in the worked example is an authored computation from the lesson Ksp value."
     }
    ]
   },
@@ -1353,6 +1361,19 @@
     "theory:E7-t54"
    ],
    "rationale": "סימולטור של המחבר להמסת משקעים: מגיב מסלק יון אחד, Q יורד מתחת ל-Ksp ומשקע מתמוסס, לפי התגובות של הנושא. אינו שקופית."
+  },
+  {
+   "id": "a12",
+   "targets": [
+    "theory:E7-t55",
+    "theory:E7-t56",
+    "theory:E7-t63",
+    "theory:E7-t68",
+    "theory:E7-t64",
+    "theory:E7-t65",
+    "theory:E7-t69"
+   ],
+   "rationale": "Own slow opening: definitions, CaF2 example, ion-count schematic and the hypothetical equal-dose diagram (stated 5.4 mol dose, authored; not the slide demonstration). Not from the slides."
   }
  ]
 }

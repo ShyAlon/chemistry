@@ -1,6 +1,6 @@
 import {bidiElement} from './bidi-react.js';
 import React from 'react';
-import {C,T,L,Arrow,Dot,Fig,Curve} from './figures-core.jsx';
+import {C,T,L,Arrow,Dot,Fig,Curve,Box} from './figures-core.jsx';
 import {AnimatedFigure,seg,lerp} from './anim-core.jsx';
 import {fmtSci} from './figures-gc2-visual-e45.jsx';
 // Solubility and Ksp visuals. Values computed from the lesson's Ksp constants; the Q gauge and rules grid are schematic.
@@ -137,8 +137,82 @@ export const kspToolSpec={
 };
 export const KspTool=({accent})=><AnimatedFigure spec={kspToolSpec} accent={accent}/>;
 
+// A saturated AgCl solution: most of the salt stays solid, a few ions are in solution,
+// and dissolving and precipitating run at the same rate, so the concentrations stay fixed. Schematic.
+export function KspEquil({accent}){
+  const ag=[[186,80],[246,120],[206,155]],cl=[[226,95],[276,160],[161,140]];
+  return <Fig viewBox="0 -26 560 300" label="תמיסה רוויה של AgCl: רוב המלח נשאר מוצק בתחתית, מעט יוני כסף וכלוריד נמצאים בתמיסה, החץ של ההתמוססות שווה באורכו לחץ של השיקוע כי הקצבים שווים, ולכן הריכוזים קבועים">
+    <T x={170} y={8} size={13} fill={C.ink}>תמיסה רוויה: שיווי משקל דינמי</T>
+    <rect x={98} y={44} width={256} height={164} fill={C.faint} rx={8}/>
+    <Box x={96} y={42} w={260} h={168} rx={8}/>
+    <rect x={116} y={182} width={220} height={20} fill={C.dim} rx={4}/>
+    <T x={226} y={196} size={11} fill={C.ink}>מוצק AgCl</T>
+    {ag.map(([x,y],i)=><Dot key={'a'+i} cx={x} cy={y} r={5} fill={accent||BLUE}/>)}
+    {cl.map(([x,y],i)=><Dot key={'c'+i} cx={x} cy={y} r={5} fill={GREEN}/>)}
+    <T x={198} y={84} anchor="start" ltr size={9} fill={C.mut}>Ag⁺</T>
+    <T x={288} y={164} anchor="start" ltr size={9} fill={C.mut}>Cl⁻</T>
+    <Dot cx={30} cy={60} r={5} fill={accent||BLUE}/><T x={42} y={64} anchor="start" ltr size={13} fill={C.mut}>Ag⁺</T>
+    <Dot cx={30} cy={82} r={5} fill={GREEN}/><T x={42} y={86} anchor="start" ltr size={13} fill={C.mut}>Cl⁻</T>
+    <Arrow x1={301} y1={178} x2={301} y2={104} stroke={GREEN}/>
+    <T x={313} y={144} anchor="start" size={11} fill={C.ink}>מתמוסס</T>
+    <Arrow x1={151} y1={104} x2={151} y2={178} stroke={accent||BLUE}/>
+    <T x={139} y={144} anchor="end" size={11} fill={C.ink}>שוקע</T>
+    <T x={280} y={240} size={13} fill={C.mut}>קצב ההתמוססות שווה לקצב השיקוע, ולכן הריכוזים קבועים</T>
+    <T x={280} y={264} size={11} fill={C.dim}>התרשים סכמטי</T>
+  </Fig>;
+}
+
+// The same amount of each salt in a litre of starting water: NaCl dissolves completely (clear
+// solution); in AgCl most of the salt settles to the bottom and the liquid above can be clear.
+// Cloudiness would mean suspended solid particles, not dissolved ions. Schematic.
+export function KspDissolveCompare({accent}){
+  const beaker=(x,label,sub,solid,ions)=>{const els=[];
+   els.push(<rect key='f' x={x+2} y={64} width={156} height={120} fill={C.faint} rx={8}/>);
+   els.push(<Box key='b' x={x} y={62} w={160} h={124} rx={8}/>);
+   if(solid)els.push(<rect key='s' x={x+18} y={164} width={124} height={16} fill={C.dim} rx={4}/>);
+   ions.forEach(([ix,iy],i)=>els.push(<Dot key={'i'+i} cx={x+ix} cy={iy} r={4} fill={accent||BLUE}/>));
+   els.push(<T key='l' x={x+80} y={44} ltr size={14} fill={C.ink}>{label}</T>);
+   els.push(<T key='u' x={x+80} y={206} size={12} fill={C.mut}>{sub}</T>);
+   return els};
+  const many=[[30,90],[70,110],[110,95],[45,135],[90,140],[125,130],[60,80],[105,115],[35,155],[80,95],[130,150],[55,120]];
+  const few=[[40,100],[100,90],[70,130]];
+  return <Fig viewBox="0 -26 560 320" label="תרחיש היפותטי, לא ההדגמה שבמצגת: אותה כמות מלח בכל כוס, בליטר מים התחלתיים, במינון דמיוני שווה של 5.4 מול מכל מלח, מעל המסיסות של AgCl ומתחת למסיסות של NaCl. NaCl מתמוסס כולו ליונים והתמיסה שקופה. ב-AgCl רוב המלח שוקע למטה כמוצק והתמיסה שמעליו יכולה להיות שקופה; עכירות פירושה חלקיקים מוצקים מרחפים, לא יונים מומסים">
+    <T x={190} y={8} size={13} fill={C.ink}>תרחיש היפותטי: אותה כמות מלח, תוצאה שונה לגמרי</T>
+    {beaker(30,'NaCl','מתמוסס כולו ליונים; תמיסה שקופה',false,many)}
+    {beaker(198,'AgCl','המוצק שוקע; עכירות היא חלקיקים מרחפים',true,few)}
+    <T x={110} y={242} size={12} fill={C.dim}>מתמוססים ≈ 5.4 מול</T>
+    <T x={110} y={264} size={12} fill={C.dim}>בליטר מים התחלתיים</T>
+    <T x={278} y={242} size={12} fill={C.dim}>מתמוססים ≈ 10⁻⁵ מול</T>
+    <T x={278} y={264} size={12} fill={C.dim}>בליטר מים התחלתיים</T>
+    <T x={280} y={290} size={11} fill={C.dim}>מינון דמיוני שווה: 5.4 מול מכל מלח; מעל מסיסות ה-AgCl, מתחת למסיסות ה-NaCl</T>
+  </Fig>;
+}
+
+// Each dissolved mole puts every ion at S times its coefficient, with S the moles of salt
+// dissolved per litre of saturated solution: AgCl gives S and S, CaF2 gives S and 2S.
+// This is why Ksp expressions differ. Schematic.
+export function KspSCount({accent}){
+  const row=(y,name,ions,expr)=>{const els=[];
+   els.push(<T key='n' x={545} y={y+6} anchor="end" ltr size={17} fill={C.ink}>{name}</T>);
+   els.push(<T key='s' x={372} y={y+6} ltr size={14} fill={C.mut}>S מול מתמוססים</T>);
+   ions.forEach(([tx,tt,col],i)=>els.push(<g key={i}>
+     <rect x={tx-46} y={y-19} width={92} height={34} fill={C.faint} rx={7}/>
+     <T x={tx} y={y+6} ltr size={15} fill={col}>{tt}</T>
+   </g>));
+   els.push(<T key='e' x={280} y={y+46} ltr size={15} fill={C.ink}>{expr}</T>);
+   return els};
+  return <Fig viewBox="0 -30 560 330" label="ספירת יונים: S הוא מספר המולים של המלח שמתמוסס בכל ליטר תמיסה רוויה. S מול AgCl נותנים S מול Ag+ ו-S מול Cl-, ולכן Ksp שווה S בריבוע. S מול CaF2 נותנים S מול Ca2+ ו-2S מול F-, ולכן Ksp שווה 4S בשלישית">
+    <T x={180} y={8} size={16} fill={C.ink}>כל יון מופיע ב-S כפול המקדם שלו</T>
+    <T x={190} y={34} size={13} fill={C.mut}>S = מספר המולים של המלח שמתמוסס בכל ליטר תמיסה רוויה</T>
+    {row(95,'AgCl',[[160,'[Ag⁺] = S',accent||BLUE],[270,'[Cl⁻] = S',GREEN]],'Ksp = S · S = S²')}
+    {row(210,'CaF₂',[[120,'[Ca²⁺] = S',accent||BLUE],[250,'[F⁻] = 2S',GREEN]],'Ksp = S · (2S)² = 4S³')}
+    <T x={280} y={292} size={12} fill={C.dim}>התרשים סכמטי</T>
+  </Fig>;
+}
+
 export const gc2E7Figures={
   'ksp-s-forms':KspSForms,'ksp-q-gauge':KspQGauge,'ksp-common-ion':KspCommonIon,
-  'ksp-rules-grid':KspRulesGrid,'ksp-selective':KspSelective,'ksp-tool':KspTool
+  'ksp-rules-grid':KspRulesGrid,'ksp-selective':KspSelective,'ksp-tool':KspTool,'ksp-equil':KspEquil,
+  'ksp-dissolve-compare':KspDissolveCompare,'ksp-s-count':KspSCount
 };
 export const gc2E7Schematic=new Set(['ksp-q-gauge']);

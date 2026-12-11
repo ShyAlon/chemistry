@@ -15,9 +15,9 @@
   "status": "done",
   "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
   "sourceSha256": "dc3bb08a6e7186cd4825676c0d4397e1f3beb40fbc1192fb12b808965d0c48c2",
-  "contentSha256": "fa37d9c337b845e44759a438e4b282d19e79ae2dddb46fd40a98f04665434796",
-  "unitMapSha256": "2e64041ff2ed3f2d0aad3f63b1ba11462c0a5e8afc774b772a2d8b436a42bba0",
-  "figuresSha256": "1d5e1146acdf5195ba3e720360bec92c805a37cdc9a0d0a007c51970631e3922",
+  "contentSha256": "c37fcf1f08f06620764cbfe79c85555543fe0d9d045a47fc1ad138e9f3cc1f6e",
+  "unitMapSha256": "e58a98247503e7907fe69310247569bb867d15f5ed5133ad64289292a4721e0f",
+  "figuresSha256": "2632e9162f56010c9bedfde47965a511bfa90714002a6346c0ef05b56b4e9a6a",
   "adminPagesAttested": [
    1
   ]
@@ -1374,6 +1374,13 @@
     "theory:E7-t69"
    ],
    "rationale": "Own slow opening: definitions, CaF2 example, ion-count schematic and the hypothetical equal-dose diagram (stated 5.4 mol dose, authored; not the slide demonstration). Not from the slides."
+  },
+  {
+   "id": "a13",
+   "targets": [
+    "theory:E7-t70"
+   ],
+   "rationale": "Original schematic distinguishing dissolved ions in the solubility product from the pure solid; no source image reproduced."
   }
  ]
 }

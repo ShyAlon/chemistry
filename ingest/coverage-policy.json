@@ -150,6 +150,17 @@
     "package-lock.json"
    ]
   },
+  "solid-state/SS6": {
+   "roots": [
+    "figures-solid-state.jsx",
+    "figures-ss6-visual.jsx",
+    "style.css"
+   ],
+   "extraFiles": [
+    "package.json",
+    "package-lock.json"
+   ]
+  },
   "general-chemistry-2/E7": {
    "roots": [
     "figures.jsx",
@@ -187,11 +198,7 @@
   "nano/N10",
   "nano/N11",
   "nano/N12",
-  "nano/N13",
-  "solid-state/SS5",
-  "solid-state/SS6",
-  "solid-state/SS7",
-  "solid-state/SS8"
+  "nano/N13"
  ],
  "authorAliases": [
   [
@@ -229,6 +236,18 @@
     {
      "file": "Intermolecular forces.pptx",
      "pageCount": 15
+    },
+    {
+     "file": "TA 4 Band theory 4.11.26.pdf",
+     "pageCount": 15
+    },
+    {
+     "file": "TA 5 Band Theory  Semiconductors.pdf",
+     "pageCount": 17
+    },
+    {
+     "file": "MM TA 6 Doping.pdf",
+     "pageCount": 17
     }
    ],
    "shared": [

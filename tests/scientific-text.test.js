@@ -25,6 +25,23 @@ test('only authored equation blocks get standalone layout; long source lines are
  const equations=data.courses.flatMap(c=>c.topics.filter(t=>!/^G1[3-6]$/.test(t.id)).flatMap(t=>t.content.theory.filter(p=>p.layout==='equation'&&!p.batch2&&!p.batch3&&!p.batch4&&!p.recap&&!p.finalPrep&&p.notationOf===undefined)));assert.equal(equations.length,108);for(const p of equations)assert.ok(!/[\u0590-\u05ff]/.test(p.text));
 });
 
+test('Solid State SS5-SS8 repair additions and corrections are present in the live catalogue',()=>{
+ // Positive assertions next to the beforePractice baseline exemptions: reverting one of these repairs must still fail even though the baseline hash stays pinned.
+ const ss=data.courses.find(c=>c.id==='solid-state');const tp=id=>ss.topics.find(t=>t.id===id);
+ assert.ok(tp('SS5').content.theory.some(b=>b.id==='SS5-t19'&&b.text.includes('פלדיום')),'SS5-t19 Pd/Sn callout missing');
+ assert.ok(tp('SS6').content.theory.some(b=>b.id==='SS6-t19'&&b.figure==='light-behavior-triptych'),'SS6-t19 triptych figure missing');
+ assert.ok(tp('SS6').content.theory.some(b=>b.id==='SS6-t20'&&b.figure==='absorption-edge-sketch'),'SS6-t20 absorption sketch missing');
+ assert.ok(tp('SS6').content.worked.some(w=>w.title==='סוג 5: סף הבליעה של אור אדום בסיליקון'),'SS6 red-light threshold worked example missing');
+ assert.ok(tp('SS8').content.theory.some(b=>b.id==='SS8-t09'&&b.text.includes('4.436×10²²')),'SS8-t09 rounding-order wording missing');
+ assert.ok(tp('SS8').content.worked.find(w=>w.title.startsWith('סוג 1: צפיפות נושאים')).content.some(l=>l.includes('4.436×10²²')),'SS8 worked-1 rounding-order line missing');
+ assert.ok(tp('SS8').content.quiz.find(q=>q.id===4).answer.includes('4.436×10²²'),'SS8 quiz 4 rounding-order answer missing');
+ assert.ok(tp('SS8').content.quiz.find(q=>q.id===5).answer.includes('8.88×10¹⁶'),'SS8 quiz 5 rounding-order answer missing');
+ assert.ok(tp('SS6').content.theory.some(b=>b.id==='SS6-t10'&&b.text.includes('עולה בקנה אחד')),'SS6-t10 model-conditional wording missing');
+ assert.ok(tp('SS6').content.quiz.find(q=>q.id===5).answer.includes('אינו הוכחה'),'SS6 quiz 5 conditional answer missing');
+ assert.ok(tp('SS6').content.worked.find(w=>w.title.startsWith('סוג 5')).content.some(l=>l.includes('מותרת אנרגטית')),'SS6 worked-5 energetically-allowed wording missing');
+ assert.ok(tp('SS7').content.theory.some(b=>b.id==='SS7-t05'&&b.text.includes('e^(-Eg/(2k_B·T))')&&b.text.includes('במונה של המעריכון')),'SS7-t05 exponent grouping missing');
+});
+
 test('nuclear course content is pinned to its reviewed snapshot',()=>{
  const nuclear=data.courses.find(c=>c.id==='nuclear');
  assert.ok(nuclear);assert.equal(nuclear.topics.length,10);

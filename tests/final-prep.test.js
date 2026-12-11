@@ -19,6 +19,23 @@ const blocksText=x=>x.solutionBlocks.map(b=>b.math||b.text).join(' ');
 const w=(id,i)=>blocksText(layer[id].worked[i]);
 const e=id=>exam.find(e=>e.id===id).parts.map(blocksText).join(' ');
 
+test('Solid State SS5-SS8 repair additions and corrections are present in the live catalogue',()=>{
+ // Positive assertions next to the before-repair fixture substitution below: reverting one of these repairs must still fail even though the fixture keeps the baseline hash.
+ const ss=catalogue.courses.find(c=>c.id==='solid-state');const tp=id=>ss.topics.find(t=>t.id===id);
+ assert.ok(tp('SS5').content.theory.some(b=>b.id==='SS5-t19'&&b.text.includes('פלדיום')),'SS5-t19 Pd/Sn callout missing');
+ assert.ok(tp('SS6').content.theory.some(b=>b.id==='SS6-t19'&&b.figure==='light-behavior-triptych'),'SS6-t19 triptych figure missing');
+ assert.ok(tp('SS6').content.theory.some(b=>b.id==='SS6-t20'&&b.figure==='absorption-edge-sketch'),'SS6-t20 absorption sketch missing');
+ assert.ok(tp('SS6').content.worked.some(w=>w.title==='סוג 5: סף הבליעה של אור אדום בסיליקון'),'SS6 red-light threshold worked example missing');
+ assert.ok(tp('SS8').content.theory.some(b=>b.id==='SS8-t09'&&b.text.includes('4.436×10²²')),'SS8-t09 rounding-order wording missing');
+ assert.ok(tp('SS8').content.worked.find(w=>w.title.startsWith('סוג 1: צפיפות נושאים')).content.some(l=>l.includes('4.436×10²²')),'SS8 worked-1 rounding-order line missing');
+ assert.ok(tp('SS8').content.quiz.find(q=>q.id===4).answer.includes('4.436×10²²'),'SS8 quiz 4 rounding-order answer missing');
+ assert.ok(tp('SS8').content.quiz.find(q=>q.id===5).answer.includes('8.88×10¹⁶'),'SS8 quiz 5 rounding-order answer missing');
+ assert.ok(tp('SS6').content.theory.some(b=>b.id==='SS6-t10'&&b.text.includes('עולה בקנה אחד')),'SS6-t10 model-conditional wording missing');
+ assert.ok(tp('SS6').content.quiz.find(q=>q.id===5).answer.includes('אינו הוכחה'),'SS6 quiz 5 conditional answer missing');
+ assert.ok(tp('SS6').content.worked.find(w=>w.title.startsWith('סוג 5')).content.some(l=>l.includes('מותרת אנרגטית')),'SS6 worked-5 energetically-allowed wording missing');
+ assert.ok(tp('SS7').content.theory.some(b=>b.id==='SS7-t05'&&b.text.includes('e^(-Eg/(2k_B·T))')&&b.text.includes('במונה של המעריכון')),'SS7-t05 exponent grouping missing');
+});
+
 test('final preparation is append-only on exact reviewed main; every other byte of the parsed catalogue is retained',()=>{
  const original=structuredClone(catalogue);
  // 84102/P16 gained three additive blocks (P16-t59, P16-t60 stepped MO figures, P16-t61 paramagnetic/diamagnetic definition) after this snapshot. They are additive and sit mid-lesson, and the
@@ -47,7 +64,8 @@ test('final preparation is append-only on exact reviewed main; every other byte 
 // Nuclear E1 was intentionally repaired (source coverage, stable ids, unsupported-claim and internal-code removals); same fixture pattern as E5-E7.
  {const n=original.courses.find(c=>c.id==='nuclear'),i=n.topics.findIndex(t=>t.id==='E1');n.topics[i]=JSON.parse(readFileSync(new URL('./fixtures/nuclear-E1-before-repair.json',import.meta.url)))}
 // Solid State SS1-SS4 gained stable theory-block ids for source-coverage mapping; same fixture pattern as E5/E6.
- for(const id of ['SS1','SS2','SS3','SS4']){const n=original.courses.find(c=>c.id==='solid-state'),i=n.topics.findIndex(t=>t.id===id);n.topics[i]=JSON.parse(readFileSync(new URL('./fixtures/solid-state-'+id+'-before-repair.json',import.meta.url)))}
+ // SS5-SS8 were intentionally repaired (source coverage against TA 4/TA 5/MM TA 6, stable ids, corrections, two additive SS6 figures); same fixture pattern.
+ for(const id of ['SS1','SS2','SS3','SS4','SS5','SS6','SS7','SS8']){const n=original.courses.find(c=>c.id==='solid-state'),i=n.topics.findIndex(t=>t.id===id);n.topics[i]=JSON.parse(readFileSync(new URL('./fixtures/solid-state-'+id+'-before-repair.json',import.meta.url)))}
  original.courses=original.courses.filter(c=>c.id!=='general-chemistry-2');
  // G3 quiz 4 gained the additive answerLines display field (one LTR line per compound); the baseline keeps the pre-field digest.
  delete original.courses.find(c=>c.id==='84101').topics.find(t=>t.id==='G3').content.quiz.find(q=>q.id===4).answerLines;for(const g of ['G2','G4'])for(const q of original.courses.find(c=>c.id==='84101').topics.find(t=>t.id===g).content.quiz){delete q.answerLines;delete q.answerNote}

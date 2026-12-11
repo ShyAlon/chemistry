@@ -1,0 +1,207 @@
+{
+ "schema": 2,
+ "course": "solid-state",
+ "topic": "SS8",
+ "source": {
+  "sha256": "66dbb3055256956848c23fd397eb78a2eb7c2707806f64d4d1aa8b62244e0635",
+  "kind": "multi-file-deck",
+  "pageCount": 9,
+  "locatorScheme": "deck-page: global pages concatenate the listed source spans in file order. Per-page imageSha256 = sha256 of the 100-dpi PNG render (pdftoppm -r 100 -png). source.sha256 = sha256(JSON.stringify(source.files)).",
+  "files": [
+   {
+    "file": "MM TA 6 Doping.pdf",
+    "sha256": "6e8f70df5439117e817b11c6429bb9918be0426c33fa0f8b8ec682b151c00b6e",
+    "pages": "9-17",
+    "firstPage": 1
+   }
+  ]
+ },
+ "authoredBy": [
+  "agent-01M8PAM8CJHSTG6R35CGBNGH39"
+ ],
+ "semanticReview": {
+  "status": "done",
+  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
+  "sourceSha256": "66dbb3055256956848c23fd397eb78a2eb7c2707806f64d4d1aa8b62244e0635",
+  "contentSha256": "41918d77d85cad4002610868632a5c86bc0acb8a87291c9d29b140da5e5f8b07",
+  "unitMapSha256": "2cfa6165679b42ea3275d742400b0f84b6f2b4bd37f8347d125dd75184bf2f62",
+  "figuresSha256": "09f76981aba86a78888f8a2105db1fbd29f7c6e2a34faf8beb1ca49c67eb78d1",
+  "adminPagesAttested": [
+   9
+  ]
+ },
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "7bff95a4658d362eae2aa5c41fd2acca179c64bd520b45648fba76b0ad897093",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "הגדרת סימום",
+     "targets": [
+      "theory:SS8-t02",
+      "quiz:1"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "0553b0c454950bc1a3b4f4bb43c6ab49ec30bf5692f83943c02416193b412fec",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "סימום n (תורמים מעמודה 15) וסימום p (מקבלים)",
+     "targets": [
+      "theory:SS8-t02",
+      "theory:SS8-t06",
+      "theory:SS8-t07",
+      "quiz:1",
+      "quiz:2",
+      "quiz:8"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "101f00d31497d70294257534cb5fc0e5c4efd566f93f792e135065e1449ccd61",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "שאלת גרמניום עם Sb 0.0002% ומשימת רמת התורם",
+     "targets": [
+      "worked:1",
+      "theory:SS8-t11",
+      "theory:SS8-t07",
+      "quiz:3",
+      "quiz:4",
+      "quiz:5",
+      "quiz:8"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "imageSha256": "0b9fe7e4f5864602528eae226c0ec23d194ad001a6c4046a45ef1bc56da5ddc4",
+   "units": [
+    {
+     "id": "p04.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "פתרון: צפיפות נושאים בקירוב יינון מלא ורמת התורם",
+     "targets": [
+      "worked:1",
+      "theory:SS8-t09",
+      "theory:SS8-t10",
+      "theory:SS8-t07",
+      "quiz:5",
+      "quiz:8"
+     ],
+     "rationale": "השיעור 8.87e16 ללא עיגון ביניים (4.436e22); השקף 8.88e16 עם הביניים המעוגלים 4.44e22 - הבדל סדר עיגון, שניהם תקינים; נוסח השיעור תוקן"
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "imageSha256": "7d03eae66b4bc11092947280c35cd07e24d67f2309037aea39cb0bfde1b99680",
+   "units": [
+    {
+     "id": "p05.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "שאלת גרף σ מול T למוליך מסומם",
+     "targets": [
+      "worked:2",
+      "quiz:6"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "imageSha256": "120d4ca78ebac95d3eae084f71a10de9da7c2137ef00849924e04e16c1acd2e8",
+   "units": [
+    {
+     "id": "p06.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "פתרון: מסומם מול אינטרינסי, T0",
+     "targets": [
+      "worked:2",
+      "theory:SS8-t14",
+      "quiz:7"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "imageSha256": "31072bfdcb1602467b936e327ba50554b6fd53463aea6c865008000ac0fbe1a9",
+   "units": [
+    {
+     "id": "p07.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "בוחן פופ: סימני σ מול T של מתכת/מלמ/מבודד",
+     "targets": [
+      "SS7/theory:SS7-t11",
+      "SS7/theory:SS7-t12"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "imageSha256": "38dca50f345d32b937cbb67e499ba0c2cdda5bdda190a2818ec1b6b2fdc1ff21",
+   "units": [
+    {
+     "id": "p08.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "בוחן פופ: הפער של Pd ו-Sn מתכתי",
+     "targets": [
+      "SS5/theory:SS5-t19"
+     ],
+     "rationale": "חלק מהבועות מכוסות בשקף ולא מסיקים את תוכנן; Sn מטופל כצורתו המתכתית בלבד"
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "imageSha256": "b1e7c93e13c12b1a0be01a0e74768022d1dff265e3c0254be7bc8614454366dc",
+   "units": [
+    {
+     "id": "p09.u1",
+     "kind": "marker",
+     "disposition": "admin",
+     "label": "שקף Thank You",
+     "rationale": "שקופית ניהולית בלבד, ללא תוכן לקצר"
+    }
+   ]
+  }
+ ],
+ "lessonAdditions": [
+  {
+   "id": "a1",
+   "rationale": "הדגשת היון הקבוע שנותר אחרי יינון תורם; ניסוח מקורי של השיעור",
+   "targets": [
+    "theory:SS8-t04"
+   ]
+  },
+  {
+   "id": "a2",
+   "rationale": "בלוק ההסבר על T0 כולל הסתייגות freeze-out בטמפרטורות נמוכות; במקור T0 מופיע דרך התרגיל בלבד",
+   "targets": [
+    "theory:SS8-t13"
+   ]
+  }
+ ]
+}

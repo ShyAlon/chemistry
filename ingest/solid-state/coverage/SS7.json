@@ -1,0 +1,195 @@
+{
+ "schema": 2,
+ "course": "solid-state",
+ "topic": "SS7",
+ "source": {
+  "sha256": "aed962308202a51117b324747f71f6b52ab1fa7750595704f82d05b8c772681e",
+  "kind": "multi-file-deck",
+  "pageCount": 8,
+  "locatorScheme": "deck-page: global pages concatenate the listed source spans in file order. Per-page imageSha256 = sha256 of the 100-dpi PNG render (pdftoppm -r 100 -png). source.sha256 = sha256(JSON.stringify(source.files)).",
+  "files": [
+   {
+    "file": "MM TA 6 Doping.pdf",
+    "sha256": "6e8f70df5439117e817b11c6429bb9918be0426c33fa0f8b8ec682b151c00b6e",
+    "pages": "1-8",
+    "firstPage": 1
+   }
+  ]
+ },
+ "authoredBy": [
+  "agent-01M8PAM8CJHSTG6R35CGBNGH39"
+ ],
+ "semanticReview": {
+  "status": "done",
+  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
+  "sourceSha256": "aed962308202a51117b324747f71f6b52ab1fa7750595704f82d05b8c772681e",
+  "contentSha256": "2e28ae2a12b19d5a065384d0df8af0af79161651408052044db417e5a916f531",
+  "unitMapSha256": "7aeff2cc27d4e12c06d4ffbc7147a000ea3c9f820110ba3c7f6d4e14c061f141",
+  "figuresSha256": "09f76981aba86a78888f8a2105db1fbd29f7c6e2a34faf8beb1ca49c67eb78d1",
+  "adminPagesAttested": []
+ },
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "1685752d1e595987c4165347a7a8f94229fb6562fd86e2abcfeb91acbba19a16",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "title",
+     "disposition": "admin",
+     "label": "שקף כותרת: Doping",
+     "rationale": "שקופית ניהולית בלבד, ללא תוכן לקצר"
+    },
+    {
+     "id": "p01.u2",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "סכמת מבנים אינטרינסי/n/p בשקף הכותרת",
+     "targets": [
+      "SS8/theory:SS8-t02",
+      "SS8/theory:SS8-t04"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "9315b903706c866d8e71e71a55f87cab072e7dd9e7636adafc9d19b3efc6b3b1",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "שלוש דרכים ליצירת נושאים",
+     "targets": [
+      "theory:SS7-t02",
+      "theory:SS7-t03",
+      "quiz:1"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "e0f20cb3c066d33923c915897b13c6855065cd5e918150b2b95b2bcc74998120",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "רמת פרמי ובועית k_B T ≈ 26 meV בטמפרטורת החדר",
+     "targets": [
+      "SS5/theory:SS5-t15",
+      "quiz:6"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "imageSha256": "954a5c8b850af4dfe3f719ac700191578faefec5e13c3ea362b01161c9f371d4",
+   "units": [
+    {
+     "id": "p04.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "נושאי מטען: אלקטרון וחור, אינטרינסי n=p",
+     "targets": [
+      "theory:SS7-t05",
+      "quiz:1",
+      "quiz:3",
+      "quiz:7"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "imageSha256": "621829820df75b7c2af11876690f0ff5bd29fd318849d0a5f33126b54b572b00",
+   "units": [
+    {
+     "id": "p05.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "ניידות, מוליכות ונוסחת ni",
+     "targets": [
+      "theory:SS7-t08",
+      "theory:SS7-t09",
+      "theory:SS7-t05",
+      "quiz:5",
+      "quiz:6"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "imageSha256": "9fef48ae4b67136adb17a67dd006afff5b774186f6be3bf2c6c04dfa87fb831a",
+   "units": [
+    {
+     "id": "p06.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אינטואיציית מקסוול-בולצמן",
+     "targets": [
+      "theory:SS7-t06"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "imageSha256": "8c2addc4cc9b9d52915496565557f18129c52f5379a52a92c03675f26f94891d",
+   "units": [
+    {
+     "id": "p07.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "השפעת טמפרטורה: חתימות מתכת/אינטרינסי/מבודד",
+     "targets": [
+      "theory:SS7-t11",
+      "theory:SS7-t12",
+      "theory:SS7-t14",
+      "quiz:2",
+      "quiz:4",
+      "quiz:5"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "imageSha256": "1d869e37770396e8d75242ae36fd4e4f4f0e8a320becb22fdd24881fe3f89a28",
+   "units": [
+    {
+     "id": "p08.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "בוחן פופ: עירור יוצר אלקטרון וחור",
+     "targets": [
+      "theory:SS7-t02",
+      "theory:SS7-t03",
+      "quiz:1"
+     ]
+    }
+   ]
+  }
+ ],
+ "lessonAdditions": [
+  {
+   "id": "a1",
+   "rationale": "הדגשה שהמגמה מפושטת ותלויית משטר סימום; ניסוח מקורי של השיעור",
+   "targets": [
+    "theory:SS7-t13"
+   ]
+  },
+  {
+   "id": "a2",
+   "rationale": "תרגילים פתורים נוספים בניסוח מקורי (השוואת צפיפויות דרך הפער; מוליכות מצפיפות וניידויות)",
+   "targets": [
+    "worked:2",
+    "worked:3"
+   ]
+  }
+ ]
+}

@@ -226,6 +226,7 @@ export function sourceBindingErrors({decks,manifest,partition}){
  const e=[];
  const mset=manifest?new Map(manifest.map(s=>[s.file,s.sha256])):null;
  const counts=new Map((partition?.files||[]).map(f=>[f.file,f.pageCount]));
+ const seenByTopicFile=new Map();
  for(const d of decks){
   const w='deck '+(d.topic||'?')+' '+(d.file||'?')+': ';
   if(mset){
@@ -234,6 +235,11 @@ export function sourceBindingErrors({decks,manifest,partition}){
   }else e.push(w+'multi-file deck but no sources.manifest.json');
   const pc=counts.get(d.file);
   if(pc!==undefined){const over=(d.pages||[]).filter(p=>p>pc);if(over.length)e.push(w+'span page '+over[0]+' exceeds the real page count '+pc)}
+  // A physical page may appear once per (topic,file): repeated within one entry or split across two entries both fail.
+  const key=(d.topic||'?')+'|'+(d.file||'?');
+  if(!seenByTopicFile.has(key))seenByTopicFile.set(key,new Set());
+  const seen=seenByTopicFile.get(key);
+  for(const pg of d.pages||[]){if(seen.has(pg)){e.push(w+'page '+pg+' appears twice for the same topic and file');break}seen.add(pg)}
  }
  for(const pf of partition?.files||[]){
   const cover=new Map();

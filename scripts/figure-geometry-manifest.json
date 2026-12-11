@@ -1752,5 +1752,48 @@
   "labels": [],
   "allowContainment": false,
   "allowOverlaps": []
+ },
+ "ss6v:light-behavior-triptych": {
+  "labels": [
+   {
+    "text": "מבודד",
+    "box": 0
+   },
+   {
+    "text": "מעביר את רוב האור",
+    "box": 0
+   },
+   {
+    "text": "מתכת",
+    "box": 2
+   },
+   {
+    "text": "מחזירה את רוב האור",
+    "box": 2
+   },
+   {
+    "text": "מוליך למחצה",
+    "box": 4
+   },
+   {
+    "text": "נבלע",
+    "box": 4
+   },
+   {
+    "text": "עובר",
+    "box": 4
+   },
+   {
+    "text": "בולע קצר־גל, מעביר ארוך־גל",
+    "box": 4
+   }
+  ],
+  "allowContainment": true,
+  "allowOverlaps": []
+ },
+ "ss6v:absorption-edge-sketch": {
+  "labels": [],
+  "allowContainment": false,
+  "allowOverlaps": []
  }
 }

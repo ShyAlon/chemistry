@@ -1,7 +1,8 @@
 import React from 'react';
 import {createPortal} from 'react-dom';
 import {elements} from './reference-data.js';
-import {lewisFor} from './lewis.js';
+import {lewisFor,val} from './lewis.js';
+import {ionicNotation,ionicSpecies} from './ionic-notation.js';
 import {LewisSvg,plan as lewisPlan} from './lewis-svg.js';
 // Element pills: an isotope written in prose (²³⁸U, U-235) becomes one small left-to-right pill, so Hebrew text around it
 // cannot reorder it. Tap, click, hover or keyboard focus opens a card with the element's data (reference-data.js: NIST, CIAAW,
@@ -174,7 +175,20 @@ export function ElementPill({sym,a,cardContent,ariaLabel,cls,children}){
    cardContent||h(IsotopeCard,{sym,a})),document.body));
 }
 // Lewis section: structure from the engine in lewis.js, shown only when the structure passed its checks.
+function IonicDiagram({formula}){
+ const ions=ionicSpecies(formula);
+ return h('div',{className:'ionic-notation',dir:'ltr',role:'img','aria-label':ionicNotation(formula)},ions.map((ion,i)=>{
+  const magnitude=Math.abs(ion.charge),charge=(magnitude>1?magnitude:'')+(ion.charge>0?'+':'−');
+  const monatomic=/^[A-Z][a-z]?$/.test(ion.formula);
+  const result=monatomic?null:lewisFor(ion.formula+(magnitude>1?[...String(magnitude)].map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join(''):'')+(ion.charge>0?'⁺':'⁻'));
+  const st=monatomic?{atoms:[{sym:ion.formula,fc:0,lone:ion.charge<0?val(ion.formula)-ion.charge:0}],bonds:[]}:result?.structure;
+  return h('span',{className:'ionic-species',key:i},ion.count>1?h('span',{className:'ionic-count'},ion.count):null,
+   st?h(LewisSvg,{st,total:ion.charge,label:ion.formula+' '+charge}):h('span',null,'['+ion.formula+']',h('sup',null,charge)));
+ }));
+}
 function LewisPanel({formula}){
+ const notation=ionicNotation(formula);
+ if(notation)return h('div',{className:'lewis-box'},h('h3',null,'כתיב יוני'),h(IonicDiagram,{formula}),h('p',{className:'lewis-note'},'הנוסחה מתארת יחס בין יונים בסריג היוני.'));
  const r=lewisFor(formula);
  const lab='מבנה לואיס';
  if(r.status==='ion')return null;

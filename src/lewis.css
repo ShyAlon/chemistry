@@ -3,3 +3,7 @@
 .lewis-svg{display:block;width:100%;height:auto;margin:4px auto;color:var(--text,#e8edf6)}
 .lewis-box ul{margin:6px 0 0;padding-inline-start:18px;font-size:15px}
 .lewis-note{font-size:15px;color:var(--muted,#a4b0c4);margin:6px 0 0}
+.ionic-notation{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;font-size:22px;unicode-bidi:isolate;padding:10px 0}
+.ionic-species{display:inline-flex;align-items:center;max-width:100%;min-width:0}
+.ionic-species .lewis-svg{width:auto;height:112px;max-width:100%;margin:0}
+.ionic-count{font-size:22px;margin-inline-end:2px}

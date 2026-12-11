@@ -66,7 +66,7 @@ export function Planner({user,courses}){
    {!upcoming.length&&<p className="muted">קודם מוסיפים מועד קרוב.</p>}
    {plan&&(plan.blocks.length?<><ul className="planner-list planner-blocks">{plan.blocks.map((b,i)=><li key={i} className="planner-item"><div className="planner-item-main"><strong className="planner-title"><bdi>{b.title}</bdi></strong></div><div className="planner-when"><span className="planner-date" dir="ltr">{b.date} {b.start}-{b.end}</span></div></li>)}</ul>{Object.keys(plan.short).length>0&&<p role="status" className="warning">לא נמצא מקום לכל המקטעים: {Object.entries(plan.short).map(([id,n])=>{const ev=events.find(x=>x.id===id);return (ev?ev.title:'')+' (חסרים '+n+')'}).join(', ')}. אפשר להוסיף ימים או להרחיב את השעות.</p>}<button type="button" className="quiet planner-download" onClick={()=>downloadICS(plan.blocks)}>הורדת קובץ יומן (‎.ics)</button></>:<p role="status" className="warning">לא נמצאו מקטעים פנויים לפני המועדים. אפשר להוסיף ימים או להרחיב את השעות.</p>)}
   </section>
-  <WeekPlan/>
+  <WeekPlan courses={courses}/>
   <p className="picker-privacy"><span className="live-dot"/> המועדים נשמרים רק במכשיר הזה, לפי החשבון המחובר. הם לא נשלחים לשום מקום ולא מחוברים ליומן. קובץ היומן נוצר בדפדפן ויורד למכשיר.</p>
  </main>;
 }

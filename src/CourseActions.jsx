@@ -7,6 +7,7 @@ import {papers} from './paper-discussions.js';
 // explanation in a tap/hover tooltip instead of a stacked full-width panel.
 export function CourseActions({course,glossaryCount}){
  const items=[];
+ if(course.id==='nano')items.push({href:'course/nano/batteries',label:'סוללות · יחידת רשות',title:'איך תא ליתיום־יון עובד?',body:'שלושה שיעורים קצרים על פריקה, טעינה וגרפיט. התחזיות לתרגול עצמי ואינן נשמרות.'});
  if(course.id==='nano')for(const p of papers)items.push({href:'course/nano/papers/'+p.id,paper:true,label:<>מדריך דיון · <bdi dir="ltr">{p.short}</bdi></>,title:'שני מאמרים. מעבר לתקציר.',body:'מה הטענה, איזו ראיה תומכת בה, מה עדיין לא הוכח ואיך מסבירים את זה בקול. ניתוח איורים, חישובים ושאלות המשך לדיון.',note:'מסלולי קריאה נפרדים. 12 נושאי הקורס וההתקדמות הקיימת נשארים כפי שהיו.'});
  if(course.id==='nuclear')items.push({href:'course/nuclear/E10',label:'משימת הפוסטר',title:'משימת הפוסטר - רוב הציון בקורס הזה',body:'מדריך מלא לבניית פוסטר מדעי: בחירת נושא, מבנה אפשרי שנלמד מניתוח הדוגמה שצורפה, עומק מול רוחב, איורים ומספרים, וצ\'ק-ליסט לפני ההגשה.'});
  if(course.id==='84101')items.push(

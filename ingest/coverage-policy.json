@@ -149,6 +149,17 @@
     "package.json",
     "package-lock.json"
    ]
+  },
+  "general-chemistry-2/E7": {
+   "roots": [
+    "figures.jsx",
+    "style.css",
+    "figures-gc2-visual-e7.jsx"
+   ],
+   "extraFiles": [
+    "package.json",
+    "package-lock.json"
+   ]
   }
  },
  "legacyUnaudited": [

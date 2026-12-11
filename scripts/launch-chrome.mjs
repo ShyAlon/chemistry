@@ -11,7 +11,7 @@ export async function launchChrome(profile,{attempts=3,timeoutMs=20000,bin=proce
  for(let attempt=1;attempt<=attempts;attempt++){
   const dir=path.join(profile,`launch-${attempt}`);
   await mkdir(dir,{recursive:true});
-  const chrome=spawn(bin,['--headless','--no-sandbox','--disable-gpu','--remote-allow-origins=*','--remote-debugging-port=0',`--user-data-dir=${dir}`,'about:blank'],{stdio:['ignore','ignore','pipe']});
+  const chrome=spawn(bin,['--headless','--no-sandbox','--disable-gpu','--no-first-run','--no-default-browser-check','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows','--remote-allow-origins=*','--remote-debugging-port=0',`--user-data-dir=${dir}`,'about:blank'],{stdio:['ignore','ignore','pipe']});
   let text='',exit='not observed';
   const clean=()=>text.replaceAll(profile,'[temporary-profile]').replace(/wss?:\/\/[^\s]+/g,'[debug-endpoint]').replace(/https?:\/\/[^\s]+/g,'[url]').slice(-3000);
   try{

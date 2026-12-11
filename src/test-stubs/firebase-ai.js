@@ -1,5 +1,5 @@
 export class GoogleAIBackend{}
-export function getAI(){return {stub:true}}
+export function getAI(){if(typeof window!=='undefined')window.__stubAiInitializations=(window.__stubAiInitializations||0)+1;return {stub:true}}
 // Mirrors the production structured-routing contract (JSON mode): a plain
 // answer plus intent terms that match the real catalogue deterministically,
 // so hermetic browser suites exercise the exact card/miss code paths.

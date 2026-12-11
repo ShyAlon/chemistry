@@ -159,7 +159,7 @@ test('shared display references (formula sheet, prose placeholders, search) come
  assert.equal(resolveConstants('{Nₐ@count}'),'6.022×10²³');
  const main=readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8');
  assert.ok(main.includes('resolveConstants(text)'),'Rich text resolves placeholders');
- const search=readFileSync(new URL('../src/search.js',import.meta.url),'utf8');
+ const search=readFileSync(new URL('../src/search-documents.js',import.meta.url),'utf8');
  assert.ok(search.includes("map(p=>resolveConstants(p.text||''))"),'search indexes resolved text');
  const mole=gc.topics.find(t=>t.id==='G2').content.theory.find(b=>b.text.includes('{Nₐ@count}'));
  assert.ok(mole&&!/6\.022/.test(mole.text));

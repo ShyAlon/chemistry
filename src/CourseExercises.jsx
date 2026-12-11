@@ -6,14 +6,9 @@ import dataSs from './course-exercises-solid-state.json';
 import data84102 from './course-exercises-84102.json';
 import './course-exercises.css';
 
-// Route tail of a topic page: "course/84101/<topic>/<worked|quiz|theory>/<id>" opens that tab at that item.
-export function topicFocus(route){
- const p=route.replace(/^\//,'').split('/');
- return p[0]==='course'&&p[3]&&['worked','quiz','theory'].includes(p[3])?{kind:p[3],id:p[4]||null}:null;
-}
+export {topicFocus,hasExercises} from './course-exercise-routes.js';
 // One exercise index per course; a course without an entry has no exercises page.
 const INDEX={'84101':data84101,'general-chemistry-2':dataGc2,'solid-state':dataSs,'84102':data84102};
-export const hasExercises=courseId=>Object.hasOwn(INDEX,courseId);
 const USE={'data-and-method':'אותם נתונים ואותה שיטה','method-only':'אותה שיטה, מספרים אחרים','not-covered':'לא נכלל'};
 export const linkHref=(l,courseId='84101')=>'#course/'+courseId+'/'+l.topic+'/'+l.kind+(l.id?'/'+l.id:'');
 export function linkParts(l,topics){

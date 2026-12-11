@@ -41,7 +41,7 @@ try{
  const untilOpacity=async(sel,want,timeout=5000)=>{const t0=Date.now();for(;;){const v=parseFloat(await opacity(sel));if(want(v))return v;if(Date.now()-t0>timeout)throw Error('opacity of '+sel+' stuck at '+v);await wait(60)}};
  const key=async key=>{const params={key,code:key,nativeVirtualKeyCode:9,windowsVirtualKeyCode:9};await call('Input.dispatchKeyEvent',{type:'keyDown',...params});await call('Input.dispatchKeyEvent',{type:'keyUp',...params})};
  await call('Runtime.enable');await call('Page.enable');
- await call('Page.addScriptToEvaluateOnNewDocument',{source:`navigator.serviceWorker.register=()=>Promise.reject(new Error('Workers tested by dedicated PWA suite'))`});
+ await call('Page.addScriptToEvaluateOnNewDocument',{source:`if(navigator.serviceWorker)navigator.serviceWorker.register=()=>Promise.reject(new Error('Workers tested by dedicated PWA suite'))`});
 
  // Phone: a topic page carries all three controls (the back pill needs installed-app mode).
  await call('Page.addScriptToEvaluateOnNewDocument',{source:`Object.defineProperty(Navigator.prototype,'standalone',{get(){return true},configurable:true})`});

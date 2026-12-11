@@ -55,10 +55,10 @@ const {ss6VisualFigures}=await import(path.join(tmp,'figures-ss6-visual.js'));
 const {gc2E13Figures,E0:E0e13,cellE0,nernst,cdElectrode,cellSpec,nernstSpec}=await import(path.join(tmp,'figures-gc2-visual-e13.js'));
 fs.rmSync(tmp,{recursive:true,force:true});
 
-const mainSrc=fs.readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8');
-test('the test resolver mirrors the production chain in main.jsx',()=>{
+const mainSrc=fs.readFileSync(new URL('../src/TopicFigure.jsx',import.meta.url),'utf8');
+test('the test resolver mirrors the production chain in TopicFigure.jsx',()=>{
  assert.ok(mainSrc.includes('radiiFigures[props.id]||gc2VisualFigures[props.id]||lewisFigures[props.id]||vseprFigures[props.id]||moFigures[props.id]||heteroMoFigures[props.id]'),
-  'main.jsx resolver chain changed; update figure-render.test.js to match');
+  'TopicFigure.jsx resolver chain changed; update figure-render.test.js to match');
 });
 const resolve=id=>ss6VisualFigures[id]||inorgVisualFigures[id]||gc1VisualFigures[id]||nanoVisualFigures[id]||nanoPvFigures[id]||nanoPvMaterialsFigures[id]||radiiFigures[id]||gc2VisualFigures[id]||gc2E45Figures[id]||gc2E6Figures[id]||gc2E7Figures[id]||gc2E8Figures[id]||gc2E9Figures[id]||gc2E10Figures[id]||gc2E11Figures[id]||gc2E12Figures[id]||gc2E13Figures[id]||gc2E1bFigures[id]||gc2E2bFigures[id]||gc2E3bFigures[id]||gc2E4bFigures[id]||gc2E5bFigures[id]||gc2E6bFigures[id]||gc2E7bFigures[id]||gc2E8bFigures[id]||gc2E9bFigures[id]||gc2E11bFigures[id]||gc2E12bFigures[id]||gc2E13bFigures[id]||gc2E13Figures[id]||gc2E12Figures[id]||gc2E11Figures[id]||lewisFigures[id]||vseprFigures[id]||moFigures[id]||heteroMoFigures[id];
 

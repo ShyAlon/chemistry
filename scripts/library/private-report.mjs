@@ -8,7 +8,7 @@ const inside = (parent, child) => {
 
 // Walk the destination one component at a time. Do not traverse links or shared writable
 // directories. A trusted-owner sticky ancestor (e.g. /tmp on Linux) protects owned child entries.
-export function createPrivateReport(base, repoRoot, inputRoot) {
+export function privateOutputRoot(base, repoRoot, inputRoot, {create = true} = {}) {
   const dst = path.isAbsolute(base) ? base : process.cwd() + path.sep + base;
   const parts = dst.split(path.sep).filter(p => p && p !== '.');
   if (parts.includes('..')) throw new Error('report destination cannot contain parent traversal');
@@ -23,6 +23,7 @@ export function createPrivateReport(base, repoRoot, inputRoot) {
     try { st = fs.lstatSync(cur); }
     catch (err) {
       if (err.code !== 'ENOENT') throw err;
+      if (!create) return null;
       fs.mkdirSync(cur, {mode: 0o700});
       st = fs.lstatSync(cur);
     }
@@ -32,7 +33,11 @@ export function createPrivateReport(base, repoRoot, inputRoot) {
       throw new Error('report destination is in a shared or unowned directory: ' + cur);
     }
   }
-  return fs.mkdtempSync(path.join(target, 'run-'));
+  return target;
+}
+
+export function createPrivateReport(base, repoRoot, inputRoot) {
+  return fs.mkdtempSync(path.join(privateOutputRoot(base, repoRoot, inputRoot), 'run-'));
 }
 
 export function writePrivateFile(file, data) {

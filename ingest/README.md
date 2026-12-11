@@ -164,3 +164,75 @@ which sections appear first. All courses use the same scan, recitation,
 fingerprint and report logic. Adding a course to the report is not lesson
 publication: content, source pins and coverage still follow the review process
 above.
+
+## Reuse exact PDF source pages (private local pilot)
+
+Use the same course manifests and coverage maps to reuse source evidence without
+asking for the originals again. The offline `source-store.mjs` command accepts
+already-pinned PDFs, regardless of the attachment filename. It stores the exact
+PDF and each physical page's UTF-8 text layer and full-color 100 dpi PNG, alongside
+checksums. One source SHA-256 and extraction profile identify one stored copy.
+The store is evidence, not a second catalogue or source manifest.
+
+Requires Node 24 and Poppler (`brew install poppler` on macOS). Pick an
+owner-only local folder outside the checkout and outside any Git repo:
+
+```sh
+STORE="$HOME/.spectra-source-store"
+node scripts/library/source-store.mjs ingest --course COURSE_ID --store "$STORE" /path/to/deck.pdf
+node scripts/library/source-store.mjs verify --course COURSE_ID --topic TOPIC_ID --store "$STORE"
+```
+
+`verify` is read-only: it does not create a missing store or need the original input path. It resolves the source spans in an
+existing multi-file coverage map and compares each stored rendered page against
+its `imageSha256`. It returns each map page, source filename and physical page,
+with a private path to the matching PNG and text. Status is `match`, `missing`,
+`mismatch` or `unsupported` per page; a partial match exits 1, and broken metadata,
+integrity or configuration exits 2. Keep the report private too. In particular,
+rendering differences between Poppler installations may be reported as mismatches
+even for exact PDF bytes. Do not change a map hash just to make a render pass.
+
+This pilot does not OCR image-only text, play embedded media, verify single-file
+compiled topic maps, approve a source revision, attest a review or change
+anything published. It uses no network or account and is not part of the site
+build. A new or changed original must first follow the normal source-pinning
+workflow. Copy or back up the store as ordinary files if needed, keeping its
+access private; a task workspace is not a durable owner-controlled backup.
+
+For a private backup, preserve the original PDF and exact rendered PNG bytes.
+Lossless image conversion can preserve every pixel while changing the PNG's
+checksum. Smaller or re-encoded previews are optional derivatives; never use
+one as the map-bound review image. A portable archive can compress text and
+wrap exact PNGs without changing what the verifier reads after unpacking.
+If storage grows, deduplicate images by their full SHA-256 while preserving
+separate physical-page and map-page references. Do not deduplicate by a visual
+similarity score or filename. Keep a shared folder restricted and separate
+from the public repository. This pilot does not upload, share or sync files.
+
+Use Python 3 (standard library) for portable ZIP export and restore. Use the Node CLI below, not the internal Python helper, which assumes the CLI has already validated its private staging paths:
+
+```sh
+node scripts/library/source-store.mjs export --course COURSE_ID --store "$STORE" \
+  --archive-dir "$HOME/.spectra-source-backups" --digest SOURCE_SHA256
+node scripts/library/source-store.mjs restore --course COURSE_ID \
+  --store "$HOME/.spectra-source-restored" /path/to/source-archive.zip
+```
+
+Export does not overwrite existing archives and checks the archive by restoring
+into a temporary private directory first. Restore needs only the ZIP, existing
+course manifest and map, and an owner-only destination. It does not need Poppler
+or the original upload path. It checks the PDF against the manifest and all
+page files against the archive checksums before adding the store entry. Run
+`verify` after restore to cross-check the exact PNGs against the map's independent
+image digests. Archive checksums detect corruption, not authorship or a semantic
+review; obtain the archive from its agreed private location.
+
+ZIPs are not encrypted. Keep them in owner-controlled private storage and use
+this offline tool for trusted course files, not as a public upload service.
+Each archive is restored independently; if a later archive fails, earlier
+verified entries remain in the store. Byte-identical ZIP exports are expected
+on the same Python and compression toolchain, not across toolchain versions.
+The original PDF is byte-verified against the current manifest, and mapped
+PNG bytes are byte-verified against the current map by `verify`. The ZIP's
+own checksums do not independently authenticate extracted text or unmapped
+renders, or prove that those derivatives came from the PDF.

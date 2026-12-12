@@ -236,3 +236,43 @@ The original PDF is byte-verified against the current manifest, and mapped
 PNG bytes are byte-verified against the current map by `verify`. The ZIP's
 own checksums do not independently authenticate extracted text or unmapped
 renders, or prove that those derivatives came from the PDF.
+
+## Offline batch course workbooks
+
+Use Node 24 and Poppler. From the repo root:
+
+```sh
+node scripts/library/ingest-courses.mjs \
+  --sources "$HOME/Courses/Chemistry" --out "$HOME/Spectra-intake" solid-state 84102
+```
+
+The command accepts one or more course IDs. Use `--aliases FILE` for an
+additional course folder mapping. It creates a new private run; nothing writes
+into the source folder or repository. Open `workbook/index.html` in that run.
+The workbook has extracted text, physical-page references and input hashes,
+review windows, an unassigned lane, and available previews for text-empty pages.
+Window boundaries and extracted heading hints are not approved lesson titles.
+There is no model call, lesson generation, publication, or review sign-off.
+
+Edit each `workbook/<course>/course-plan.json` to move page IDs, change window
+order or add a review note. Keep each page ID exactly once across the windows
+and the unassigned lane. IDs for added windows must be unique `unit-N` values.
+The starting unit JSON files are editable notes from intake, not a second
+assignment list; a grouping change does not rewrite, delete or create those
+files. Notes are never merged automatically between windows.
+
+To see edited groupings, run the following with the exact retained run path and
+same selected course IDs. Use the new view path printed by the command:
+
+```sh
+node scripts/library/source-workbook.mjs --batch "$RUN" \
+  --out "$RUN/workbook" --resume solid-state 84102
+```
+
+Resume validates extract hashes and current source pins, then creates a new
+read-only view of the edited plan. Previous views and editable files are not
+written. Unknown, duplicate or missing page IDs stop the refresh before a view
+is created. Changed extraction evidence requires a separate workbook; there
+is no silent migration of notes. Keep the retained run private and in place
+because views link to its extracts and available previews. Inspect original
+visuals even on pages with text. A matched hash is not a completeness check.

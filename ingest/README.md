@@ -288,3 +288,36 @@ For an existing workbook created before this separation, use the same resume
 command above. The new view separates the retained evidence without reading
 original PDFs or altering the original workbook. The retained data cannot
 reconstruct every routing conflict or determine the subject of an unpinned PDF.
+
+Wide-net discovery: each intake also records every walked file in the run's
+discovery ledger (`discovery` in extraction.json/run.json) and on the
+workbook's top-level page. Files routed to known courses that were not
+selected appear as counts only; unrouted files keep any quarantine reason and
+a clearly-labeled unverified course guess from folder-name overlap; files
+skipped for their extension, a temporary/system name or an ignored folder are
+listed under exclusions. Discovery never assigns membership: only a manifest
+content hash verifies course membership.
+
+DOCX and PPTX sources are read locally by a small built-in OOXML text
+extractor, so no converter setup is needed. A Word document contributes one whole-document text extract, and each
+PowerPoint slide contributes a separately counted extract in presentation
+order. Neither is a PDF page. Legacy .doc/.ppt files,
+corrupt archives and image-only content produce explicit warnings and never
+stop the run. Extraction happens only for the selected courses.
+
+Inputs larger than 128 MiB are reported without reading their contents.
+Office archives check each CRC and limit actual inflation, cumulative expanded
+size and text XML size. Corrupt, encrypted or oversized inputs receive an
+explicit warning. Office extraction reads text only, with no visual preview,
+OCR, or claim that formulas and diagrams were captured.
+Word extracts are labeled whole-document text extracts, not physical pages,
+and slide/Word extracts are counted separately from verified PDF pages.
+Exact duplicates and oversized files stay visible under "Discovered but
+not retained"; known unselected courses show only counts, even for skipped
+or conflicting files.
+
+PDF previews fit within 1600 × 1600 pixels and 8 MiB per preview, with at
+most 64 MiB of previews per course. A missing preview is flagged without
+dropping the PDF page. Office text output is limited to 1 MiB per source,
+and PowerPoint to 1000 resolved slides. Sources over the Office limits stay
+listed with a warning; no partial Office text is presented as complete.

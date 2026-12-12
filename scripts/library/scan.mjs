@@ -4,10 +4,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import {MAX_SOURCE_BYTES,readBoundedSource} from './bounded-source.mjs';
 
 export const SCANNED = new Set(['.pdf', '.docx']);
 export const NOT_SCANNED = new Set(['.doc', '.ppt', '.pptx', '.xls', '.xlsx', '.odt', '.odp']);
-const norm = s => String(s).normalize('NFC').toLowerCase().replace(/[\s_\-]+/g, ' ').trim();
+export const norm = s => String(s).normalize('NFC').toLowerCase().replace(/[\s_\-]+/g, ' ').trim();
 
 export function loadAliases(file, catalogue = []) {
   const j = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -93,28 +94,40 @@ export function scan(root, al, manifests = {}, opts = {}) {
     if (!byHash.has(s.sha256)) byHash.set(s.sha256, []);
     byHash.get(s.sha256).push({course: cid, file: s.file});
   }
-  const files = [], seen = new Map(), ignored = new Set(), all = [...walk(root)];
+  const files = [], seen = new Map(), ignored = new Set(), all = [...walk(root)], skipped = [];
   for (const abs of all) {
     const rel = path.relative(root, abs), ext = path.extname(abs).toLowerCase();
-    if (/^(~\$|\.~lock\.|thumbs\.db$|desktop\.ini$)/i.test(path.basename(abs))) continue;   // Office/OS temp files
-    if (!SCANNED.has(ext) && !NOT_SCANNED.has(ext)) continue;
     const c = courseOf(rel, al);
-    if (c.ignored) { ignored.add(c.ignored); continue; }
-    const f = {rel, ext, kind: kindOf(rel.split(path.sep)), course: c.course || null, how: c.how || null, scanned: SCANNED.has(ext)};
-    f.sha256 = sha(abs);
-    // a file whose bytes are not what its extension says (a renamed .pptx, a broken download) is not scanned
+    const stem=norm(path.parse(rel).name.replace(/^(~\$|\.~lock\.)/i,''));
+    const prefix=stem.includes(' ')?al.prefixMap.get(stem.split(' ')[0]):undefined;
+    if (/^(~\$|\.~lock\.|thumbs\.db$|desktop\.ini$)/i.test(path.basename(abs))) { skipped.push({rel, course:c.course, prefix, reason:'temporary-or-system-file'}); continue; }
+    if (!SCANNED.has(ext) && !NOT_SCANNED.has(ext)) { skipped.push({rel, course:c.course, prefix, reason:'unsupported-extension', ext}); continue; }
+    if (c.ignored) { ignored.add(c.ignored); skipped.push({rel,prefix,reason:'ignored-folder',folder:c.ignored}); continue; }
+    const f = {rel, ext, kind:kindOf(rel.split(path.sep)), course:c.course||null, how:c.how||null, scanned:SCANNED.has(ext)||Boolean(opts.workbookMembership&&ext==='.pptx')};
+    let head='';
+    if(opts.workbookMembership){
+      if(fs.lstatSync(abs).size>MAX_SOURCE_BYTES){f.oversized=true;f.scanned=false;}
+      else {
+        try{const bytes=readBoundedSource(abs); f.sha256=crypto.createHash('sha256').update(bytes).digest('hex'); head=bytes.subarray(0,5).toString('latin1');}
+        catch{f.scanned=false;f.notReal='could not read a regular file within the size limit';}
+      }
+    }else{
+      f.sha256=sha(abs);
+      if(f.scanned)head=fs.readFileSync(abs).subarray(0,5).toString('latin1');
+    }
     if (f.scanned) {
-      const head = fs.readFileSync(abs).subarray(0, 5).toString('latin1');
       if (ext === '.pdf' && !head.startsWith('%PDF-')) { f.scanned = false; f.notReal = 'not a real PDF'; }
-      if (ext === '.docx' && !head.startsWith('PK')) { f.scanned = false; f.notReal = 'not a real .docx'; }
+      if ((ext === '.docx' || ext === '.pptx') && !head.startsWith('PK')) { f.scanned = false; f.notReal = 'not a real '+ext; }
     }
     const hits = byHash.get(f.sha256) || [];
     if(opts.workbookMembership){
       // A folder/prefix is a discovery hint, never course membership.
       const known=[...new Set(hits.map(h=>h.course))];
+      f.manifestCourses=known;
       const first=norm(path.parse(rel).name).split(' ')[0];
       const pref=norm(path.parse(rel).name).includes(' ')?al.prefixMap.get(first):undefined;
       f.courseHint=f.course;
+      f.conflictingPrefix=f.course&&pref&&pref!==f.course?pref:null;
       if(known.length===1&&(!f.course||f.course===known[0])){f.course=known[0];f.how='hash';}
       else if(known.length||f.course&&pref&&pref!==f.course){
         f.quarantine=known.length>1?'multiple-manifest-matches':known.length?'manifest-route-conflict':'folder-prefix-conflict';f.course=null;
@@ -135,6 +148,7 @@ export function scan(root, al, manifests = {}, opts = {}) {
   }
   // duplicates by hash within a course, and companion files (same stem, doc/ppt/docx beside a pdf)
   for (const f of files) {
+    if(!f.sha256)continue;
     const k = f.course + ':' + f.sha256;
     if (seen.has(k)) { f.duplicateOf = seen.get(k); } else seen.set(k, f.rel);
   }
@@ -168,7 +182,7 @@ export function scan(root, al, manifests = {}, opts = {}) {
       duplicates: own.filter(f => f.duplicateOf).length, notScanned: own.filter(f => !f.scanned && !f.companionOf).length,
       companions: own.filter(f => f.companionOf).length, missing, changed, hasList: listed.length > 0};
   }
-  return {errors, warnings, files, courses, ignored: [...ignored], root};
+  return {errors, warnings, files, courses, skipped, ignored: [...ignored], root};
 }
 
 export function readManifests(repoRoot) {

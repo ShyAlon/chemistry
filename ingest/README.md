@@ -321,3 +321,32 @@ most 64 MiB of previews per course. A missing preview is flagged without
 dropping the PDF page. Office text output is limited to 1 MiB per source,
 and PowerPoint to 1000 resolved slides. Sources over the Office limits stay
 listed with a warning; no partial Office text is presented as complete.
+
+## Prepare a private lesson evidence packet
+
+Use a retained local intake run and the exact PDF names from that course's
+source manifest. The examples below use placeholder paths and names:
+
+```sh
+node scripts/library/lesson-evidence-packet.mjs \
+  --batch "$RETAINED_RUN" --course COURSE_ID \
+  --window 'Source A.pdf:3-5' --window 'Source B.pdf:2' \
+  --pdf-dir "$LOCAL_PDF_DIR" --out "$PRIVATE_EVIDENCE_DIR"
+```
+
+`--window` selects physical PDF pages and can be repeated (at most 24 pages
+in total). The optional `--pdf-dir` is a single directory containing originals
+under their manifest filenames. If the available originals have different
+names, place copies with the manifest filenames in a separate local folder.
+The tool checks their bytes against the manifest before rendering with
+Poppler. A saved preview can be shown if rendering is unavailable; it is
+labeled separately. Missing visuals are an explicit review gap.
+
+The output directory must be separate from the repository, original PDF
+folder and retained run, not above or below any of them. Open `evidence.html`
+inside the new private output run. Page references and image hashes are in
+`evidence.json`, and `outline.json` is an editable, empty scaffold. Retained
+text may be incomplete or reordered: check equations and diagrams against
+the original page image. Hash checks do not establish that a claim is true.
+This tool does not select content, write or approve a lesson, edit the prior
+workbook, or support Office extracts in evidence packets. Nothing is uploaded.

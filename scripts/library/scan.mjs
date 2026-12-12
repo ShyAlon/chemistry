@@ -5,9 +5,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
-export const SCANNED = new Set(['.pdf', '.docx']);
-export const NOT_SCANNED = new Set(['.doc', '.ppt', '.pptx', '.xls', '.xlsx', '.odt', '.odp']);
-const norm = s => String(s).normalize('NFC').toLowerCase().replace(/[\s_\-]+/g, ' ').trim();
+export const SCANNED = new Set(['.pdf', '.docx', '.pptx']);
+export const NOT_SCANNED = new Set(['.doc', '.ppt', '.xls', '.xlsx', '.odt', '.odp']);
+export const norm = s => String(s).normalize('NFC').toLowerCase().replace(/[\s_\-]+/g, ' ').trim();
 
 export function loadAliases(file, catalogue = []) {
   const j = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -93,20 +93,21 @@ export function scan(root, al, manifests = {}, opts = {}) {
     if (!byHash.has(s.sha256)) byHash.set(s.sha256, []);
     byHash.get(s.sha256).push({course: cid, file: s.file});
   }
-  const files = [], seen = new Map(), ignored = new Set(), all = [...walk(root)];
+  const files = [], seen = new Map(), ignored = new Set(), all = [...walk(root)], skipped = [];
   for (const abs of all) {
     const rel = path.relative(root, abs), ext = path.extname(abs).toLowerCase();
-    if (/^(~\$|\.~lock\.|thumbs\.db$|desktop\.ini$)/i.test(path.basename(abs))) continue;   // Office/OS temp files
-    if (!SCANNED.has(ext) && !NOT_SCANNED.has(ext)) continue;
+    if (/^(~\$|\.~lock\.|thumbs\.db$|desktop\.ini$)/i.test(path.basename(abs))) { skipped.push({rel, reason: 'temporary-or-system-file'}); continue; }   // Office/OS temp files
+    if (!SCANNED.has(ext) && !NOT_SCANNED.has(ext)) { skipped.push({rel, reason: 'unsupported-extension', ext}); continue; }
     const c = courseOf(rel, al);
-    if (c.ignored) { ignored.add(c.ignored); continue; }
+    if (c.ignored) { ignored.add(c.ignored); skipped.push({rel, reason: 'ignored-folder', folder: c.ignored}); continue; }
     const f = {rel, ext, kind: kindOf(rel.split(path.sep)), course: c.course || null, how: c.how || null, scanned: SCANNED.has(ext)};
+    if (fs.statSync(abs).size > 128*1024*1024) f.oversized = true;
     f.sha256 = sha(abs);
     // a file whose bytes are not what its extension says (a renamed .pptx, a broken download) is not scanned
     if (f.scanned) {
       const head = fs.readFileSync(abs).subarray(0, 5).toString('latin1');
       if (ext === '.pdf' && !head.startsWith('%PDF-')) { f.scanned = false; f.notReal = 'not a real PDF'; }
-      if (ext === '.docx' && !head.startsWith('PK')) { f.scanned = false; f.notReal = 'not a real .docx'; }
+      if ((ext === '.docx' || ext === '.pptx') && !head.startsWith('PK')) { f.scanned = false; f.notReal = 'not a real '+ext; }
     }
     const hits = byHash.get(f.sha256) || [];
     if(opts.workbookMembership){
@@ -168,7 +169,7 @@ export function scan(root, al, manifests = {}, opts = {}) {
       duplicates: own.filter(f => f.duplicateOf).length, notScanned: own.filter(f => !f.scanned && !f.companionOf).length,
       companions: own.filter(f => f.companionOf).length, missing, changed, hasList: listed.length > 0};
   }
-  return {errors, warnings, files, courses, ignored: [...ignored], root};
+  return {errors, warnings, files, courses, skipped, ignored: [...ignored], root};
 }
 
 export function readManifests(repoRoot) {

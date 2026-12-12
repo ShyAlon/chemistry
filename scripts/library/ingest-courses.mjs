@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parseArgs} from 'node:util';
-import {loadAliases,scan,readManifests} from './scan.mjs';
+import {loadAliases,scan,readManifests,norm} from './scan.mjs';
 import {createPrivateReport,privateOutputRoot,writePrivateFile} from './private-report.mjs';
 import {sourceDraft} from './source-draft.mjs';
 import {buildWorkbook} from './source-workbook.mjs';
@@ -33,12 +33,30 @@ try {
  privateOutputRoot(values.out,repo,source,{create:false});
  const scanned=scan(source,aliases,manifests,{allowUnassigned:true,workbookMembership:true});
  if(scanned.errors.length)throw new Error(scanned.errors.join('\n'));
+ // Wide-net discovery: every walked file is accounted for. Discovery is by
+ // extension and folder only; course membership stays manifest-hash-only.
+ const suggest=rel=>{
+  const dirs=rel.split('/').slice(0,-1).map(d=>new Set(norm(d).split(' ').filter(Boolean)));
+  const hits=new Set();
+  for(const [alias,cid] of aliases.folderMap){
+   const at=[...new Set(alias.split(' ').filter(Boolean))];
+   if(at.length&&dirs.some(dt=>at.every(t=>dt.has(t))))hits.add(cid);
+  }
+  return [...hits].sort();
+ };
+ const selectedSet=new Set(ids), routedNotSelected=new Map();
+ for(const f of scanned.files){
+  if(!f.course||selectedSet.has(f.course))continue;
+  const d=routedNotSelected.get(f.course)??{course:f.course,files:0,manifestVerified:0,unverifiedCandidates:0};
+  d.files++; if(f.listed)d.manifestVerified++; else d.unverifiedCandidates++; routedNotSelected.set(f.course,d);
+ }
+ const discovery={routedNotSelected:[...routedNotSelected.values()].sort((a,b)=>a.course.localeCompare(b.course)),unrouted:scanned.files.filter(f=>!f.course).map(f=>({rel:f.rel,reason:f.quarantine??'no-course-evidence',suggestions:suggest(f.rel)})),excluded:scanned.skipped,notRetained:[...scanned.files.filter(f=>f.duplicateOf).map(f=>({rel:f.rel,reason:'exact duplicate',kept:f.duplicateOf})),...scanned.files.filter(f=>f.oversized).map(f=>({rel:f.rel,reason:'over 128 MiB'}))]};
  const out=createPrivateReport(values.out,repo,source), summary=[];
  for(const course of ids)summary.push(sourceDraft({dest:mkdir(path.join(out,course)),source,course,files:scanned.files.filter(f=>f.course===course),pins:manifests[course]??[]}));
- const result={stage:'source-draft-only',summary,unassigned:scanned.files.filter(f=>!f.course).map(f=>f.quarantine?`${f.rel} [${f.quarantine}]`:f.rel)};
+ const result={stage:'source-draft-only',summary,unassigned:scanned.files.filter(f=>!f.course).map(f=>f.quarantine?`${f.rel} [${f.quarantine}]`:f.rel),discovery};
  json(path.join(out,'extraction.json'),result);
- result.workbook=buildWorkbook({repo,batch:out,out:path.join(out,'workbook'),courses:ids,sourceRoot:source,unassigned:result.unassigned});
+ result.workbook=buildWorkbook({repo,batch:out,out:path.join(out,'workbook'),courses:ids,sourceRoot:source,unassigned:result.unassigned,discovery});
  json(path.join(out,'run.json'),result);
  console.log(JSON.stringify({out,summary,workbook:result.workbook},null,1));
- if(summary.some(c=>(!c.verifiedCoursePages&&!c.unverifiedCandidatePages)||c.warnings))process.exitCode=1;
+ if(summary.some(c=>(!c.verifiedCoursePages&&!c.unverifiedCandidatePages&&!c.verifiedOfficeExtracts&&!c.unverifiedOfficeExtracts)||c.warnings))process.exitCode=1;
 }catch(e){console.error(e.message);process.exitCode=2;}

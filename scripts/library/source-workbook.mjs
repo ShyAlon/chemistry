@@ -27,10 +27,23 @@ function validatePlan(plan,course,cards){
  if(used.size!==map.size)throw Error('WORKBOOK_PLAN_PAGE_MISSING');
  return {units,lane};
 }
-const cardHtml=c=>`<article><strong>${esc(c.file)} · physical page ${c.physicalPage}</strong><p class="flag">${esc(c.imageReview)} · ${esc(c.pinStatus)}</p>${c.headingHint?`<p>Extracted heading hint: <bdi>${esc(c.headingHint)}</bdi></p>`:''}${c.excerpt.trim()?`<details open><summary>Extract from source (not teaching prose)</summary><pre dir="auto">${esc(c.excerpt)}</pre></details>`:'<p>No usable text layer.</p>'}<a href="${esc(pathToFileURL(c.extractPath).href)}">Exact retained extract</a>${c.previewPath?` · <a href="${esc(pathToFileURL(c.previewPath).href)}">Page image preview</a>`:''}</article>`;
+const pageLabel=c=>c.medium==='word-extract'?'whole-document text extract (no fixed pagination)':c.medium==='slide'?`slide ${c.physicalPage}`:`physical page ${c.physicalPage}`;
+const cardHtml=c=>`<article><strong>${esc(c.file)} · ${pageLabel(c)}</strong>${c.medium&&c.medium!=='pdf-page'&&!c.previewPath?'<p class="flag">No rendered preview; inspect the original file for visuals.</p>':''}<p class="flag">${esc(c.imageReview)} · ${esc(c.pinStatus)}</p>${c.headingHint?`<p>Extracted heading hint: <bdi>${esc(c.headingHint)}</bdi></p>`:''}${c.excerpt.trim()?`<details open><summary>Extract from source (not teaching prose)</summary><pre dir="auto">${esc(c.excerpt)}</pre></details>`:'<p>No usable text layer.</p>'}<a href="${esc(pathToFileURL(c.extractPath).href)}">Exact retained extract</a>${c.previewPath?` · <a href="${esc(pathToFileURL(c.previewPath).href)}">Page image preview</a>`:''}</article>`;
 const matched=c=>c.pinStatus==='manifest-matched-at-intake';
-const reportCounts=g=>({verifiedCoursePages:g.reduce((n,x)=>n+x.cards.filter(matched).length,0),unverifiedCandidatePages:g.reduce((n,x)=>n+x.cards.filter(c=>!matched(c)).length,0)});
-function renderPlans(dir,gathered,plans,unassigned){
+const reportCounts=g=>{const pdf=(x,f)=>x.cards.filter(c=>f(c)&&c.medium==='pdf-page').length,office=(x,f)=>x.cards.filter(c=>f(c)&&c.medium!=='pdf-page').length;return {verifiedCoursePages:g.reduce((n,x)=>n+pdf(x,matched),0),verifiedOfficeExtracts:g.reduce((n,x)=>n+office(x,matched),0),unverifiedCandidatePages:g.reduce((n,x)=>n+pdf(x,c=>!matched(c)),0),unverifiedOfficeExtracts:g.reduce((n,x)=>n+office(x,c=>!matched(c)),0)};};
+function discoveryHtml(unassigned,discovery){
+ const items=discovery?.unrouted?discovery.unrouted.map(u=>`<li>${esc(u.rel)} · ${esc(u.reason)}${u.suggestions?.length?` · possible course: ${u.suggestions.map(esc).join(', ')} (unverified guess from folder name)`:' · no course evidence'}</li>`).join(''):unassigned.map(x=>`<li>${esc(x)}</li>`).join('');
+ let h=`<ul>${items}</ul>`;
+ const rns=discovery?.routedNotSelected??[];
+ if(rns.length)h+=`<h2>Other known courses discovered (not selected)</h2><p>Discovered only; nothing was extracted or counted for these courses in this run.</p><ul>${rns.map(d=>`<li>${esc(d.course)}: ${d.files} file(s) · ${d.manifestVerified} manifest-verified · ${d.unverifiedCandidates} unverified</li>`).join('')}</ul>`;
+ const nr=discovery?.notRetained??[];
+ if(nr.length)h+=`<h2>Discovered but not retained (${nr.length})</h2><ul>${nr.map(e=>`<li>${esc(e.rel)} · ${esc(e.reason)}${e.kept?` (kept: ${esc(e.kept)})`:''}</li>`).join('')}</ul>`;
+ const ex=discovery?.excluded??[];
+ if(ex.length){const by={};for(const e of ex){const k=e.ext?`${e.reason}: ${e.ext}`:e.reason;by[k]=(by[k]??0)+1;}
+  h+=`<h2>Excluded from discovery (${ex.length})</h2><ul>${Object.entries(by).sort().map(([k,n])=>`<li>${esc(k)}: ${n}</li>`).join('')}</ul><details><summary>Excluded paths</summary><ul>${ex.map(e=>`<li>${esc(e.rel)}</li>`).join('')}</ul></details>`;}
+ return h;
+}
+function renderPlans(dir,gathered,plans,unassigned,discovery){
  const root=[];
  for(const [i,{course,cards,inventory,pinnedShas}] of gathered.entries()){
   const dst=path.join(dir,course);if(!fs.existsSync(dst))fs.mkdirSync(dst,{mode:0o700});
@@ -40,16 +53,18 @@ function renderPlans(dir,gathered,plans,unassigned){
   const noPage=candidateFiles.filter(f=>!candidates.some(c=>c.pdfSha256===f.sha256));
   const matchedNoPage=inventory.filter(f=>pinnedShas.has(f.sha256)&&!verified.some(c=>c.pdfSha256===f.sha256));
   const visuals=verified.filter(c=>c.imageReview==='image-required');
+  const vPdf=verified.filter(c=>c.medium==='pdf-page').length, vOff=verified.length-vPdf;
+  const cPdf=candidates.filter(c=>c.medium==='pdf-page').length, cOff=candidates.length-cPdf;
   const visible=units.map(u=>({...u,cards:u.cards.filter(c=>matched(c)&&c.imageReview!=='image-required')})).filter(u=>u.cards.length);
   for(const u of visible)writePrivateFile(path.join(dst,u.id+'.html'),doc(`Review window ${u.id.slice(5)}`,`<p>Provisional grouping, not a lesson or a lesson title. Review boundaries, diagrams and maths.</p>${u.reviewNote?`<p>Reviewer note: <bdi>${esc(u.reviewNote)}</bdi></p>`:''}`+u.cards.map(cardHtml).join('')));
   const laneHtml=(title,list)=>`<h2>${title}</h2>${list.map(cardHtml).join('')||'<p>No pages in this lane.</p>'}`;
-  writePrivateFile(path.join(dst,'index.html'),doc(course,`<p>${verified.length} manifest-matched course pages. ${candidates.length} pages from ${candidateFiles.length} unverified file(s) are excluded from that count. ${visuals.length} matched pages need image review because there is no readable text.</p><ul>${visible.map(u=>`<li><a href="${u.id}.html">Review window ${u.id.slice(5)}</a> · ${u.cards.length} page(s) · uncertain boundary</li>`).join('')}</ul>${laneHtml('Unverified discoveries (not assigned to this course)',candidates)}${noPage.length?`<h3>Unverified files without retained pages</h3><ul>${noPage.map(f=>`<li>${esc(f.relativePath)}</li>`).join('')}</ul>`:''}${matchedNoPage.length?`<h3>Matched files without retained pages (extraction incomplete at intake)</h3><ul>${matchedNoPage.map(f=>`<li>${esc(f.relativePath)}</li>`).join('')}</ul>`:''}${laneHtml('Matched pages needing image review',visuals)}${laneHtml('Other unassigned matched pages',lane.filter(c=>matched(c)&&c.imageReview!=='image-required'))}`));
+  writePrivateFile(path.join(dst,'index.html'),doc(course,`<p>${vPdf} manifest-matched PDF pages${vOff?` plus ${vOff} matched slide/Word text extracts`:''}. ${cPdf} PDF page(s)${cOff?` plus ${cOff} slide/Word text extracts`:''} from ${candidateFiles.length} unverified file(s) are excluded from that count. ${visuals.length} matched pages need image review because there is no readable text.</p><ul>${visible.map(u=>`<li><a href="${u.id}.html">Review window ${u.id.slice(5)}</a> · ${u.cards.length} page(s) · uncertain boundary</li>`).join('')}</ul>${laneHtml('Unverified discoveries (not assigned to this course)',candidates)}${noPage.length?`<h3>Unverified files without retained pages</h3><ul>${noPage.map(f=>`<li>${esc(f.relativePath)}</li>`).join('')}</ul>`:''}${matchedNoPage.length?`<h3>Matched files without retained pages (extraction incomplete at intake)</h3><ul>${matchedNoPage.map(f=>`<li>${esc(f.relativePath)}</li>`).join('')}</ul>`:''}${laneHtml('Matched pages needing image review',visuals)}${laneHtml('Other unassigned matched pages',lane.filter(c=>matched(c)&&c.imageReview!=='image-required'))}`));
   root.push(`<li><a href="${esc(course)}/index.html">${esc(course)}</a>: ${verified.length} manifest-matched pages · ${candidateFiles.length} unverified files / ${candidates.length} pages (excluded)</li>`);
 
  }
- writePrivateFile(path.join(dir,'index.html'),doc('Course refinement workbooks',`<ul>${root.join('')}</ul><h2>Files with no course assignment (${unassigned.length})</h2><p>These files are not included in any course total. Older runs may not retain routing details.</p><ul>${unassigned.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`));
+ writePrivateFile(path.join(dir,'index.html'),doc('Course refinement workbooks',`<ul>${root.join('')}</ul><h2>Files with no course assignment (${unassigned.length})</h2><p>These files are not included in any course total. Older runs may not retain routing details.</p>${discoveryHtml(unassigned,discovery)}`));
 }
-export function buildWorkbook({repo,batch,out,courses,unassigned=[],sourceRoot,resume=false}){
+export function buildWorkbook({repo,batch,out,courses,unassigned=[],sourceRoot,resume=false,discovery=null}){
  exact(batch,true);
  if(fs.realpathSync(batch)!==path.resolve(batch)||new Set(courses).size!==courses.length||!courses.length)throw Error('WORKBOOK_INPUT');
  if(sourceRoot)privateOutputRoot(out,repo,sourceRoot,{create:false});
@@ -64,7 +79,7 @@ export function buildWorkbook({repo,batch,out,courses,unassigned=[],sourceRoot,r
   const manifestPath=path.join(repo,'ingest',course,'sources.manifest.json');
   const pins=fs.existsSync(manifestPath)?get(manifestPath).sources:[];
   const pinnedShas=new Set(pins.filter(x=>/\.pdf$/i.test(x.file)).map(x=>x.sha256));
-  const ids=new Set();const cards=[];
+  const ids=new Set();const cards=[],cores=[];
   for(const p of index.pages){
    const digest=p.sourceSha256, physicalPage=p.physicalPage, id=`${digest}:p${physicalPage}`;
    if(!/^[a-f0-9]{64}$/.test(digest)||!Number.isInteger(physicalPage)||physicalPage<1||ids.has(id))throw Error('WORKBOOK_PAGE_ID');
@@ -77,9 +92,10 @@ export function buildWorkbook({repo,batch,out,courses,unassigned=[],sourceRoot,r
    const textPath=exact(path.join(dir,p.textFile)), bytes=fs.readFileSync(textPath);
    if(sha(bytes)!==p.textSha256)throw Error('WORKBOOK_EXTRACT_CHANGED');
    const text=bytes.toString('utf8'), preview=p.previewFile?exact(path.join(dir,p.previewFile)):null;
-   cards.push({id,pdfSha256:digest,physicalPage,file:pin?.file??src.relativePath,pinStatus:pin?'manifest-matched-at-intake':'unverified-source-candidate',textSha256:p.textSha256,headingHint:p.headingHint??null,extractPath:textPath,previewPath:preview,previewSha256:preview?sha(fs.readFileSync(preview)):null,imageReview:!text.trim()?'image-required':'check-original-visuals',excerpt:text.split(/\r?\n/).slice(0,16).join('\n').slice(0,1200),lane:!pin||!text.trim()?'unassigned':'provisional-unit'});
+   const card={medium:p.medium??'pdf-page',id,pdfSha256:digest,physicalPage,file:pin?.file??src.relativePath,pinStatus:pin?'manifest-matched-at-intake':'unverified-source-candidate',textSha256:p.textSha256,headingHint:p.headingHint??null,extractPath:textPath,previewPath:preview,previewSha256:preview?sha(fs.readFileSync(preview)):null,imageReview:!text.trim()?'image-required':'check-original-visuals',excerpt:text.split(/\r?\n/).slice(0,16).join('\n').slice(0,1200),lane:!pin||!text.trim()?'unassigned':'provisional-unit'};
+   const {medium:_m,...core}=card;cores.push(core);cards.push(card);
   }
-  const sig=sha(JSON.stringify({cards,inventory:index.inventory,warnings:index.warnings}));
+  const sig=sha(JSON.stringify({cards:cores,inventory:index.inventory,warnings:index.warnings}));
   gathered.push({course,cards,sig,inventory:index.inventory,pinnedShas,warnings:index.warnings});
  }
  const binding={stage:'source-first-workbook',batch,courses:gathered.map(x=>[x.course,x.sig]),unassigned};
@@ -90,7 +106,7 @@ export function buildWorkbook({repo,batch,out,courses,unassigned=[],sourceRoot,r
   if(JSON.stringify(get(exact(marker)))!==JSON.stringify(binding))throw Error('WORKBOOK_INPUT_CHANGED_NEW_OUTPUT_REQUIRED');
   const plans=gathered.map(g=>validatePlan(get(exact(path.join(exact(path.join(out,g.course),true),'course-plan.json'))),g.course,g.cards));
   const view=fs.mkdtempSync(path.join(out,'view-'));
-  renderPlans(view,gathered,plans,unassigned);
+  renderPlans(view,gathered,plans,unassigned,discovery);
   return {state:'existing-workbook-preserved',view:path.join(view,'index.html'),courses:courses.length,...reportCounts(gathered)};
  }
  // The marker is written last; a failed run is distinguishable from a completed workbook.
@@ -110,7 +126,7 @@ export function buildWorkbook({repo,batch,out,courses,unassigned=[],sourceRoot,r
   for(const u of units)write(dst,u.id+'.json',{stage:'unreviewed-unit-workbook',publishable:false,windowId:u.id,order:units.indexOf(u)+1,boundaries:'uncertain',explanation:'',workedPractice:'',gapNotes:'',sources:u.cards.map(c=>({id:c.id,physicalPage:c.physicalPage,pdfSha256:c.pdfSha256,textSha256:c.textSha256,excerpt:c.excerpt,disposition:'undecided',reviewNote:''}))});
   plans.push(validatePlan(plan,course,cards));
  }
- renderPlans(out,gathered,plans,unassigned);
+ renderPlans(out,gathered,plans,unassigned,discovery);
  write(out,'workbook-evidence.json',binding);
  return {state:'workbook-created',view:path.join(out,'index.html'),courses:courses.length,...reportCounts(gathered)};
 }
@@ -123,6 +139,6 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
   const batch=path.resolve(v.batch);
   const inv=get(exact(path.join(batch,'extraction.json')));
   if(inv.stage!=='source-draft-only'||!Array.isArray(inv.unassigned))throw Error('WORKBOOK_BATCH_INDEX');
-  console.log(JSON.stringify(buildWorkbook({repo:fileURLToPath(new URL('../../',import.meta.url)),batch,out:path.resolve(v.out),courses,unassigned:inv.unassigned,resume:v.resume})));
+  console.log(JSON.stringify(buildWorkbook({repo:fileURLToPath(new URL('../../',import.meta.url)),batch,out:path.resolve(v.out),courses,unassigned:inv.unassigned,resume:v.resume,discovery:inv.discovery??null})));
  }catch(e){console.error(e.message);process.exitCode=2;}
 }

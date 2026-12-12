@@ -288,3 +288,25 @@ For an existing workbook created before this separation, use the same resume
 command above. The new view separates the retained evidence without reading
 original PDFs or altering the original workbook. The retained data cannot
 reconstruct every routing conflict or determine the subject of an unpinned PDF.
+
+Wide-net discovery: each intake also records every walked file in the run's
+discovery ledger (`discovery` in extraction.json/run.json) and on the
+workbook's top-level page. Files routed to known courses that were not
+selected appear as counts only; unrouted files keep any quarantine reason and
+a clearly-labeled unverified course guess from folder-name overlap; files
+skipped for their extension, a temporary/system name or an ignored folder are
+listed under exclusions. Discovery never assigns membership: only a manifest
+content hash verifies course membership.
+
+DOCX and PPTX sources are read locally by a small built-in OOXML text
+extractor, so no converter setup is needed. A Word document contributes one
+page; each presentation slide contributes one page. Legacy .doc/.ppt files,
+corrupt archives and image-only content produce explicit warnings and never
+stop the run. Extraction happens only for the selected courses.
+
+OOXML archives are integrity-checked (CRC, bounded entry count and sizes);
+corrupt, encrypted or oversized inputs fail with an explicit warning.
+Word extracts are labeled whole-document text extracts, not physical pages,
+and slide/Word extracts are counted separately from verified PDF pages.
+Files dropped as exact duplicates or for exceeding 128 MiB stay visible in
+the discovery ledger under "Discovered but not retained".

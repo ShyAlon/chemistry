@@ -1,0 +1,117 @@
+// Model-free course refinement workbook. This never creates reviewed lessons.
+import fs from 'node:fs';
+import path from 'node:path';
+import {createHash} from 'node:crypto';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {parseArgs} from 'node:util';
+import {privateOutputRoot,writePrivateFile} from './private-report.mjs';
+const sha=x=>createHash('sha256').update(x).digest('hex');
+const get=p=>JSON.parse(fs.readFileSync(p,'utf8'));
+const write=(dir,n,d)=>writePrivateFile(path.join(dir,n),JSON.stringify(d,null,1)+'\n');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const doc=(title,body)=>`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>${esc(title)}</title><style>body{font:16px/1.5 system-ui;color:#213547;background:#f6f8fb;max-width:950px;margin:2rem auto;padding:0 1rem}article{padding:12px;border:1px solid #ccd8e0;background:white;margin:.7rem 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}li{margin:.35em 0}.flag{background:#fff3d6;padding:6px}</style><h1>${esc(title)}</h1><p>Private source workbook · unreviewed · not teaching content or a release record.</p>${body}</html>`;
+const exact=(p,dir=false)=>{const s=fs.lstatSync(p);if(s.uid!==process.getuid()||(s.mode&0o077)||(dir?!s.isDirectory():!s.isFile()))throw Error('WORKBOOK_PRIVATE_INPUT');return p;};
+function safeDest(out,repo,batch){
+ for(let p=path.resolve(out);;p=path.dirname(p)){if(fs.existsSync(path.join(p,'.git'))||['HEAD','objects'].every(n=>fs.existsSync(path.join(p,n))))throw Error('WORKBOOK_OUTPUT_IN_REPO');if(path.dirname(p)===p)break;}
+ return privateOutputRoot(out,repo,path.resolve(out)===path.join(batch,'workbook')?repo:batch,{create:false});
+}
+function validatePlan(plan,course,cards){
+ if(plan?.stage!=='editable-course-plan'||plan.publishable!==false||plan.course!==course||!Array.isArray(plan.units)||!Array.isArray(plan.unassigned))throw Error('WORKBOOK_PLAN_SCHEMA');
+ const map=new Map(cards.map(c=>[c.id,c])),used=new Set(),windows=new Set();
+ const add=id=>{const p=map.get(id);if(!p||used.has(id))throw Error('WORKBOOK_PLAN_PAGE_UNKNOWN_OR_DUPLICATE');used.add(id);return p;};
+ const units=plan.units.map(u=>{
+  if(!/^unit-[1-9]\d{0,5}$/.test(u.id)||windows.has(u.id)||!Array.isArray(u.pageIds)||!u.pageIds.length||typeof u.reviewNote!=='string')throw Error('WORKBOOK_PLAN_WINDOW');
+  windows.add(u.id);return {...u,cards:u.pageIds.map(add)};
+ });
+ const lane=plan.unassigned.map(u=>add(u.id));
+ if(used.size!==map.size)throw Error('WORKBOOK_PLAN_PAGE_MISSING');
+ return {units,lane};
+}
+const cardHtml=c=>`<article><strong>${esc(c.file)} · physical page ${c.physicalPage}</strong><p class="flag">${esc(c.imageReview)} · ${esc(c.pinStatus)}</p>${c.headingHint?`<p>Extracted heading hint: <bdi>${esc(c.headingHint)}</bdi></p>`:''}${c.excerpt.trim()?`<details open><summary>Extract from source (not teaching prose)</summary><pre dir="auto">${esc(c.excerpt)}</pre></details>`:'<p>No usable text layer.</p>'}<a href="${esc(pathToFileURL(c.extractPath).href)}">Exact retained extract</a>${c.previewPath?` · <a href="${esc(pathToFileURL(c.previewPath).href)}">Page image preview</a>`:''}</article>`;
+function renderPlans(dir,gathered,plans,unassigned){
+ const root=[];
+ for(const [i,{course,cards}] of gathered.entries()){
+  const dst=path.join(dir,course);if(!fs.existsSync(dst))fs.mkdirSync(dst,{mode:0o700});
+  const {units,lane}=plans[i];
+  for(const u of units)writePrivateFile(path.join(dst,u.id+'.html'),doc(`Review window ${u.id.slice(5)}`,`<p>Provisional grouping, not a lesson or a lesson title. Review boundaries, diagrams and maths.</p>${u.reviewNote?`<p>Reviewer note: <bdi>${esc(u.reviewNote)}</bdi></p>`:''}`+u.cards.map(cardHtml).join('')));
+  writePrivateFile(path.join(dst,'index.html'),doc(course,`<p>${cards.length} indexed physical pages; ${lane.length} unassigned. Groupings come from the editable course plan. All pages still need visual review.</p><ul>${units.map(u=>`<li><a href="${u.id}.html">Review window ${u.id.slice(5)}</a> · ${u.cards.length} page(s) · uncertain boundary</li>`).join('')}</ul><h2>Unassigned</h2>${lane.map(cardHtml).join('')||'<p>No pages in this lane.</p>'}`));
+  root.push(`<li><a href="${esc(course)}/index.html">${esc(course)}</a>: ${cards.length} pages</li>`);
+ }
+ writePrivateFile(path.join(dir,'index.html'),doc('Course refinement workbooks',`<ul>${root.join('')}</ul><h2>Files with no course assignment</h2><ul>${unassigned.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`));
+}
+export function buildWorkbook({repo,batch,out,courses,unassigned=[],sourceRoot,resume=false}){
+ exact(batch,true);
+ if(fs.realpathSync(batch)!==path.resolve(batch)||new Set(courses).size!==courses.length||!courses.length)throw Error('WORKBOOK_INPUT');
+ if(sourceRoot)privateOutputRoot(out,repo,sourceRoot,{create:false});
+ // Inline output is intentionally restricted to the one dedicated sibling of course extracts.
+ safeDest(out,repo,batch);
+ if(!fs.existsSync(path.dirname(out)))throw Error('WORKBOOK_OUTPUT_PARENT_MISSING');
+ const gathered=[];
+ for(const course of courses){
+  if(!/^[a-zA-Z0-9][a-zA-Z0-9_-]*$/.test(course)||course==='workbook')throw Error('WORKBOOK_COURSE');
+  const dir=exact(path.join(batch,course),true), index=get(exact(path.join(dir,'source-draft.json')));
+  if(index.course!==course||index.stage!=='source-draft-only')throw Error('WORKBOOK_INDEX');
+  const manifestPath=path.join(repo,'ingest',course,'sources.manifest.json');
+  const pins=fs.existsSync(manifestPath)?get(manifestPath).sources:[];
+  const ids=new Set();const cards=[];
+  for(const p of index.pages){
+   const digest=p.sourceSha256, physicalPage=p.physicalPage, id=`${digest}:p${physicalPage}`;
+   if(!/^[a-f0-9]{64}$/.test(digest)||!Number.isInteger(physicalPage)||physicalPage<1||ids.has(id))throw Error('WORKBOOK_PAGE_ID');
+   ids.add(id);
+   const src=index.inventory.find(x=>x.sha256===digest);if(!src)throw Error('WORKBOOK_SOURCE');
+   const pin=pins.find(x=>x.sha256===digest&&/\.pdf$/i.test(x.file));
+   if(src.state==='matches-current-manifest'&&!pin)throw Error('WORKBOOK_PIN_CHANGED');
+   const stem=`${digest}-p${String(physicalPage).padStart(4,'0')}`;
+   if(p.textFile!==`${stem}.txt`||(p.previewFile&&p.previewFile!==`${stem}.png`))throw Error('WORKBOOK_LOCATOR');
+   const textPath=exact(path.join(dir,p.textFile)), bytes=fs.readFileSync(textPath);
+   if(sha(bytes)!==p.textSha256)throw Error('WORKBOOK_EXTRACT_CHANGED');
+   const text=bytes.toString('utf8'), preview=p.previewFile?exact(path.join(dir,p.previewFile)):null;
+   cards.push({id,pdfSha256:digest,physicalPage,file:pin?.file??src.relativePath,pinStatus:pin?'manifest-matched-at-intake':'unverified-source-candidate',textSha256:p.textSha256,headingHint:p.headingHint??null,extractPath:textPath,previewPath:preview,previewSha256:preview?sha(fs.readFileSync(preview)):null,imageReview:!text.trim()?'image-required':'check-original-visuals',excerpt:text.split(/\r?\n/).slice(0,16).join('\n').slice(0,1200),lane:!pin||!text.trim()?'unassigned':'provisional-unit'});
+  }
+  const sig=sha(JSON.stringify({cards,inventory:index.inventory,warnings:index.warnings}));
+  gathered.push({course,cards,sig,warnings:index.warnings});
+ }
+ const binding={stage:'source-first-workbook',batch,courses:gathered.map(x=>[x.course,x.sig]),unassigned};
+ const marker=path.join(out,'workbook-evidence.json');
+ if(fs.existsSync(out)){
+  exact(out,true);
+  if(!resume||!fs.existsSync(marker))throw Error('WORKBOOK_OUTPUT_EXISTS');
+  if(JSON.stringify(get(exact(marker)))!==JSON.stringify(binding))throw Error('WORKBOOK_INPUT_CHANGED_NEW_OUTPUT_REQUIRED');
+  const plans=gathered.map(g=>validatePlan(get(exact(path.join(exact(path.join(out,g.course),true),'course-plan.json'))),g.course,g.cards));
+  const view=fs.mkdtempSync(path.join(out,'view-'));
+  renderPlans(view,gathered,plans,unassigned);
+  return {state:'existing-workbook-preserved',view:path.join(view,'index.html'),courses:courses.length,pages:gathered.reduce((n,c)=>n+c.cards.length,0)};
+ }
+ // The marker is written last; a failed run is distinguishable from a completed workbook.
+ fs.mkdirSync(out,{mode:0o700});
+ const plans=[];
+ for(const {course,cards,warnings} of gathered){
+  const dst=path.join(out,course);fs.mkdirSync(dst,{mode:0o700});
+  const units=[];
+  for(const card of cards.filter(c=>c.lane==='provisional-unit')){
+   let u=units.at(-1);
+   if(!u||u.cards.length===4||u.digest!==card.pdfSha256||u.cards.at(-1).physicalPage+1!==card.physicalPage){u={id:`unit-${units.length+1}`,digest:card.pdfSha256,cards:[]};units.push(u);}
+   u.cards.push(card);
+  }
+  const lane=cards.filter(c=>c.lane==='unassigned');
+  const plan={stage:'editable-course-plan',publishable:false,course,units:units.map(u=>({id:u.id,boundaries:'uncertain',pageIds:u.cards.map(c=>c.id),reviewNote:''})),unassigned:lane.map(c=>({id:c.id,reason:c.pinStatus!=='manifest-matched-at-intake'?'source-admission-needed':'image-review-required',disposition:'undecided'})),intakeWarnings:warnings};
+  write(dst,'source-evidence.json',cards.map(({excerpt,...rest})=>rest));write(dst,'course-plan.json',plan);
+  for(const u of units)write(dst,u.id+'.json',{stage:'unreviewed-unit-workbook',publishable:false,windowId:u.id,order:units.indexOf(u)+1,boundaries:'uncertain',explanation:'',workedPractice:'',gapNotes:'',sources:u.cards.map(c=>({id:c.id,physicalPage:c.physicalPage,pdfSha256:c.pdfSha256,textSha256:c.textSha256,excerpt:c.excerpt,disposition:'undecided',reviewNote:''}))});
+  plans.push(validatePlan(plan,course,cards));
+ }
+ renderPlans(out,gathered,plans,unassigned);
+ write(out,'workbook-evidence.json',binding);
+ return {state:'workbook-created',view:path.join(out,'index.html'),courses:courses.length,pages:gathered.reduce((n,c)=>n+c.cards.length,0)};
+}
+
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+ try{
+  process.umask(0o077);
+  const {values:v,positionals:courses}=parseArgs({allowPositionals:true,options:{batch:{type:'string'},out:{type:'string'},resume:{type:'boolean'}}});
+  if(!v.batch||!v.out||!courses.length)throw Error('Usage: source-workbook.mjs --batch RETAINED_RUN --out PRIVATE_DIR [--resume] COURSE_ID [...]');
+  const batch=path.resolve(v.batch);
+  const inv=get(exact(path.join(batch,'extraction.json')));
+  if(inv.stage!=='source-draft-only'||!Array.isArray(inv.unassigned))throw Error('WORKBOOK_BATCH_INDEX');
+  console.log(JSON.stringify(buildWorkbook({repo:fileURLToPath(new URL('../../',import.meta.url)),batch,out:path.resolve(v.out),courses,unassigned:inv.unassigned,resume:v.resume})));
+ }catch(e){console.error(e.message);process.exitCode=2;}
+}

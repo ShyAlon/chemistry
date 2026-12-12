@@ -5,7 +5,8 @@ import os from 'node:os';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-const {crc32}=await import('../scripts/library/ooxml-text.mjs');
+import {deflateRawSync} from 'node:zlib';
+import {crc32,docxText} from '../scripts/library/ooxml-text.mjs';
 const script=fileURLToPath(new URL('../scripts/library/ingest-courses.mjs',import.meta.url));
 const makePdf = () => {
   const stream = 'BT /F1 12 Tf 10 140 Td (Synthetic test page) Tj ET';
@@ -71,28 +72,34 @@ test('wide-net discovery accounts for unselected courses, unrouted files and exc
  const {invoke,sources}=setup(t);
  fs.mkdirSync(path.join(sources,'One Archive'));fs.writeFileSync(path.join(sources,'One Archive','extra.pdf'),makePdf());
  fs.writeFileSync(path.join(sources,'One','notes.xyz'),'x');
+ const other=path.join(sources,'Two');
+ fs.writeFileSync(path.join(other,'private-notes.xyz'),'x');
+ fs.writeFileSync(path.join(other,'~$private.docx'),'x');
+ fs.copyFileSync(path.join(other,'lecture.pdf'),path.join(other,'private-copy.pdf'));
+ fs.writeFileSync(path.join(other,'private-large.pdf'),'');fs.truncateSync(path.join(other,'private-large.pdf'),129*1024*1024);
  const r=invoke(['new1']);assert.equal(r.status,0,r.stderr);
  const {out}=JSON.parse(r.stdout),report=JSON.parse(fs.readFileSync(path.join(out,'run.json'),'utf8'));
- assert.deepEqual(report.discovery.routedNotSelected.map(d=>[d.course,d.files,d.manifestVerified,d.unverifiedCandidates]),[['new2',1,0,1]]);
+ assert.deepEqual(report.discovery.routedNotSelected.map(d=>[d.course,d.files,d.manifestVerified,d.unverifiedCandidates]),[['new2',3,0,2]]);
  assert.deepEqual(report.discovery.unrouted.map(u=>[u.rel,u.reason,u.suggestions]),[['One Archive/extra.pdf','no-course-evidence',['new1']]]);
  assert.deepEqual(report.discovery.excluded,[{rel:'One/notes.xyz',reason:'unsupported-extension',ext:'.xyz'}]);
  const top=fs.readFileSync(path.join(out,'workbook','index.html'),'utf8');
- assert.match(top,/Other known courses discovered \(not selected\)/);assert.match(top,/new2: 1 file\(s\) · 0 manifest-verified · 1 unverified/);
+ assert.match(top,/Other known courses discovered \(not selected\)/);assert.match(top,/new2: 5 file\(s\) · 0 manifest-verified · 2 unverified · 1 not checked · 2 excluded · 1 duplicates · 1 oversized/);
+ for(const p of ['run.json','extraction.json','workbook/index.html','workbook/new1/index.html'])assert.doesNotMatch(fs.readFileSync(path.join(out,p),'utf8'),/Two\/|private-(notes|copy|large)|private\.docx/);
  assert.match(top,/One Archive\/extra\.pdf · no-course-evidence · possible course: new1/);assert.match(top,/Excluded from discovery \(1\)/);assert.match(top,/unsupported-extension: \.xyz: 1/);
 });
 
 const makeZip=(files,lieSizes=false)=>{const chunks=[],central=[];let off=0;
- for(const [name,data] of files){const nb=Buffer.from(name),d=Buffer.from(data);const cs=lieSizes?100*1024*1024:d.length,crc=crc32(d);
-  const lh=Buffer.alloc(30);lh.writeUInt32LE(0x04034b50,0);lh.writeUInt16LE(20,4);lh.writeUInt32LE(crc,14);lh.writeUInt32LE(cs,18);lh.writeUInt32LE(cs,22);lh.writeUInt16LE(nb.length,26);
-  const cd=Buffer.alloc(46);cd.writeUInt32LE(0x02014b50,0);cd.writeUInt16LE(20,6);cd.writeUInt32LE(crc,16);cd.writeUInt32LE(cs,20);cd.writeUInt32LE(cs,24);cd.writeUInt16LE(nb.length,28);cd.writeUInt32LE(off,42);
-  central.push(Buffer.concat([cd,nb]));chunks.push(Buffer.concat([lh,nb,d]));off+=30+nb.length+d.length;}
+ for(const [name,data,declared,deflate] of files){const nb=Buffer.from(name),d=Buffer.from(data),packed=deflate?deflateRawSync(d):d;const cs=declared??(lieSizes?100*1024*1024:d.length),crc=crc32(d);
+  const lh=Buffer.alloc(30);lh.writeUInt32LE(0x04034b50,0);lh.writeUInt16LE(20,4);lh.writeUInt32LE(crc,14);lh.writeUInt16LE(deflate?8:0,8);lh.writeUInt32LE(packed.length,18);lh.writeUInt32LE(cs,22);lh.writeUInt16LE(nb.length,26);
+  const cd=Buffer.alloc(46);cd.writeUInt32LE(0x02014b50,0);cd.writeUInt16LE(20,6);cd.writeUInt32LE(crc,16);cd.writeUInt16LE(deflate?8:0,10);cd.writeUInt32LE(packed.length,20);cd.writeUInt32LE(cs,24);cd.writeUInt16LE(nb.length,28);cd.writeUInt32LE(off,42);
+  central.push(Buffer.concat([cd,nb]));chunks.push(Buffer.concat([lh,nb,packed]));off+=30+nb.length+packed.length;}
  const cd=Buffer.concat(central),eo=Buffer.alloc(22);eo.writeUInt32LE(0x06054b50,0);eo.writeUInt16LE(central.length,8);eo.writeUInt16LE(central.length,10);eo.writeUInt32LE(cd.length,12);eo.writeUInt32LE(off,16);
  return Buffer.concat([...chunks,cd,eo]);};
 
 test('docx and pptx text is extracted locally; unsupported or image-only files are explicit',{skip:!poppler},t=>{
  const {invoke,sources}=setup(t);
  fs.writeFileSync(path.join(sources,'One','hw.docx'),makeZip([['word/document.xml','<w:p><w:t>Hello docx</w:t></w:p><w:p><w:t>second para</w:t></w:p>']]));
- fs.writeFileSync(path.join(sources,'One','slides.pptx'),makeZip([['ppt/slides/slide2.xml','<a:p><a:t>Slide two</a:t></a:p>'],['ppt/slides/slide1.xml','<a:p><a:t>Slide one</a:t></a:p>'],['ppt/slides/slide10.xml','<a:p><a:t></a:t></a:p>']]));
+ fs.writeFileSync(path.join(sources,'One','slides.pptx'),makeZip([['ppt/slides/slide2.xml','<a:p><a:t>Slide two</a:t></a:p>'],['ppt/slides/slide1.xml','<a:p><a:t>Slide one</a:t></a:p>'],['ppt/slides/slide10.xml','<a:p><a:t></a:t></a:p>'],['ppt/presentation.xml','<p:sldId r:id="r2"/><p:sldId r:id="r1"/><p:sldId r:id="r10"/>'],['ppt/_rels/presentation.xml.rels',[1,2,10].map(n=>`<Relationship Id="r${n}" Type="x/slide" Target="slides/slide${n}.xml"/>`).join('')]]));
  fs.writeFileSync(path.join(sources,'One','empty.docx'),makeZip([['word/document.xml','<w:p></w:p>']]));
  fs.writeFileSync(path.join(sources,'Two','old.doc'),Buffer.from([0xD0,0xCF,0x11,0xE0,1,2,3]));
  const r=invoke(['new1','new2']);assert.equal(r.status,1,r.stderr); // warnings: empty docx + legacy .doc
@@ -100,11 +107,13 @@ test('docx and pptx text is extracted locally; unsupported or image-only files a
  const d1=JSON.parse(fs.readFileSync(path.join(out,'new1','source-draft.json'),'utf8'));
  const byFile=f=>d1.pages.filter(p=>p.sourceSha256===d1.inventory.find(x=>x.relativePath===f)?.sha256);
  const hw=byFile('One/hw.docx');assert.equal(hw.length,1);assert.match(fs.readFileSync(path.join(out,'new1',hw[0].textFile),'utf8'),/Hello docx\nsecond para/);
- const sl=byFile('One/slides.pptx');assert.deepEqual(sl.map(p=>[p.physicalPage,p.headingHint??'',p.needsImageCheck,p.previewFile??null]),[[1,'Slide one',false,null],[2,'Slide two',false,null],[3,'',true,null]]);
+ const sl=byFile('One/slides.pptx');assert.deepEqual(sl.map(p=>[p.physicalPage,p.headingHint??'',p.needsImageCheck,p.previewFile??null]),[[1,'Slide two',false,null],[2,'Slide one',false,null],[3,'',true,null]]);
  assert.equal(byFile('One/empty.docx').length,0);
  assert.equal(hw[0].medium,'word-extract');assert.deepEqual(sl.map(p=>p.medium),['slide','slide','slide']);
  const s1=JSON.parse(r.stdout).summary.find(c=>c.course==='new1');
  assert.deepEqual([s1.unverifiedCandidatePages,s1.unverifiedOfficeExtracts],[1,4]);
+ assert.match(fs.readFileSync(path.join(out,'workbook','index.html'),'utf8'),/0 manifest-matched PDF pages.*1 PDF page \+ 4 Office extracts/);
+ assert.match(fs.readFileSync(path.join(out,'workbook','new1','index.html'),'utf8'),/whole-document text extract.*No rendered preview/);
  assert.ok(d1.warnings.some(w=>w.file==='One/empty.docx'&&/No readable text/.test(w.reason)));
  const d2=JSON.parse(fs.readFileSync(path.join(out,'new2','source-draft.json'),'utf8'));
  assert.equal(d2.pages.length,1); // only the pdf
@@ -129,4 +138,35 @@ test('corrupt, oversized and duplicate discoveries fail explicitly and stay visi
  assert.ok(d1.warnings.some(w=>w.file==='One/big.pdf'&&/128 MiB/.test(w.reason)),JSON.stringify(d1.warnings));
  const top=fs.readFileSync(path.join(out,'workbook','index.html'),'utf8');
  assert.match(top,/Discovered but not retained \(2\)/);assert.match(top,/over 128 MiB/);assert.match(top,/exact duplicate/);
+});
+
+test('OOXML bounds actual inflate output as well as declared total and source reads', async t=>{
+ assert.throws(()=>docxText(makeZip([['word/document.xml','longer than the declared size',1,true]])),/expanded entry exceeds/);
+ const part=Buffer.alloc(64*1024*1024);
+ assert.throws(()=>docxText(makeZip([['part1',part,undefined,true],['part2',part,undefined,true],['part3','x']])),/expanded archive too large/);
+ const oversized=Buffer.alloc(128*1024*1024+1);assert.throws(()=>docxText(oversized),/archive too large/);
+ const {sources}=setup(t), f=path.join(sources,'One','big.docx');fs.writeFileSync(f,'');fs.truncateSync(f,128*1024*1024+1);
+ const {scan,loadAliases}=await import('../scripts/library/scan.mjs');
+ const r=scan(sources,loadAliases(path.join(path.dirname(sources),'aliases.json')),{}, {allowUnassigned:true,workbookMembership:true});
+ const big=r.files.find(x=>x.rel.endsWith('big.docx'));assert.equal(big.sha256,undefined);assert.equal(big.oversized,true);assert.equal(big.scanned,false);
+});
+
+test('pinned Office evidence does not inflate PDF totals',async t=>{
+ const {sources}=setup(t);
+ const root=path.dirname(sources), repo=path.join(root,'repo'), batch=path.join(root,'retained'), course='new1';
+ fs.mkdirSync(path.join(repo,'ingest',course),{recursive:true});
+ fs.mkdirSync(path.join(batch,course),{recursive:true,mode:0o700});fs.chmodSync(batch,0o700);
+ const {createHash}=await import('node:crypto');
+ const {sourceDraft}=await import('../scripts/library/source-draft.mjs');
+ const {buildWorkbook}=await import('../scripts/library/source-workbook.mjs');
+ const rel='One/work.docx', bytes=makeZip([['word/document.xml','<w:p><w:t>Pinned document</w:t></w:p>']]);
+ fs.writeFileSync(path.join(sources,rel),bytes);
+ const sha256=createHash('sha256').update(bytes).digest('hex'), pins=[{sha256,file:'work.docx'}];
+ fs.writeFileSync(path.join(repo,'ingest',course,'sources.manifest.json'),JSON.stringify({sources:pins}));
+ const result=sourceDraft({dest:path.join(batch,course),source:sources,course,files:[{rel,ext:'.docx',scanned:true,sha256}],pins});
+ assert.deepEqual([result.verifiedCoursePages,result.verifiedOfficeExtracts],[0,1]);
+ const out=path.join(batch,'workbook'), view=buildWorkbook({repo,batch,out,courses:[course]});
+ assert.deepEqual([view.verifiedCoursePages,view.verifiedOfficeExtracts],[0,1]);
+ assert.match(fs.readFileSync(view.view,'utf8'),/0 manifest-matched PDF pages \+ 1 matched Office extracts/);
+ assert.equal(buildWorkbook({repo,batch,out,courses:[course],resume:true}).state,'existing-workbook-preserved');
 });

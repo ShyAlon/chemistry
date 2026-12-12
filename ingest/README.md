@@ -299,14 +299,19 @@ listed under exclusions. Discovery never assigns membership: only a manifest
 content hash verifies course membership.
 
 DOCX and PPTX sources are read locally by a small built-in OOXML text
-extractor, so no converter setup is needed. A Word document contributes one
-page; each presentation slide contributes one page. Legacy .doc/.ppt files,
+extractor, so no converter setup is needed. A Word document contributes one whole-document text extract, and each
+PowerPoint slide contributes a separately counted extract in presentation
+order. Neither is a PDF page. Legacy .doc/.ppt files,
 corrupt archives and image-only content produce explicit warnings and never
 stop the run. Extraction happens only for the selected courses.
 
-OOXML archives are integrity-checked (CRC, bounded entry count and sizes);
-corrupt, encrypted or oversized inputs fail with an explicit warning.
+Inputs larger than 128 MiB are reported without reading their contents.
+Office archives check each CRC and limit actual inflation, cumulative expanded
+size and text XML size. Corrupt, encrypted or oversized inputs receive an
+explicit warning. Office extraction reads text only, with no visual preview,
+OCR, or claim that formulas and diagrams were captured.
 Word extracts are labeled whole-document text extracts, not physical pages,
 and slide/Word extracts are counted separately from verified PDF pages.
-Files dropped as exact duplicates or for exceeding 128 MiB stay visible in
-the discovery ledger under "Discovered but not retained".
+Exact duplicates and oversized files stay visible under "Discovered but
+not retained"; known unselected courses show only counts, even for skipped
+or conflicting files.

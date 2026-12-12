@@ -7,6 +7,7 @@ import {parseArgs} from 'node:util';
 import {loadAliases,scan,readManifests,norm} from './scan.mjs';
 import {createPrivateReport,privateOutputRoot,writePrivateFile} from './private-report.mjs';
 import {sourceDraft} from './source-draft.mjs';
+import {BLOCKED_SOURCE} from '../import-lib.mjs';
 import {buildWorkbook} from './source-workbook.mjs';
 const repo=fileURLToPath(new URL('../../',import.meta.url));
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
@@ -45,15 +46,39 @@ try {
   return [...hits].sort();
  };
  const selectedSet=new Set(ids), routedNotSelected=new Map();
+ const hidden=new Set();
+ const addOther=(course,kind)=>{
+  const d=routedNotSelected.get(course)??{course,files:0,manifestVerified:0,unverifiedCandidates:0,notVerified:0,excluded:0,duplicates:0,oversized:0,conflicts:0};
+  d[kind]++;routedNotSelected.set(course,d);return d;
+ };
  for(const f of scanned.files){
-  if(!f.course||selectedSet.has(f.course))continue;
-  const d=routedNotSelected.get(f.course)??{course:f.course,files:0,manifestVerified:0,unverifiedCandidates:0};
-  d.files++; if(f.listed)d.manifestVerified++; else d.unverifiedCandidates++; routedNotSelected.set(f.course,d);
+  const outside=[f.course,f.courseHint,f.quarantine?f.conflictingPrefix:null,...(f.manifestCourses??[])].filter(c=>c&&!selectedSet.has(c));
+  if(!outside.length)continue;
+  hidden.add(f.rel);
+  const d=addOther(outside[0],'files');
+  const key=f.listed?'manifestVerified':f.sha256?'unverifiedCandidates':'notVerified'; d[key]++;
+  if(f.duplicateOf)d.duplicates++;
+  if(f.oversized)d.oversized++;
+  if(f.quarantine)d.conflicts++;
  }
- const discovery={routedNotSelected:[...routedNotSelected.values()].sort((a,b)=>a.course.localeCompare(b.course)),unrouted:scanned.files.filter(f=>!f.course).map(f=>({rel:f.rel,reason:f.quarantine??'no-course-evidence',suggestions:suggest(f.rel)})),excluded:scanned.skipped,notRetained:[...scanned.files.filter(f=>f.duplicateOf).map(f=>({rel:f.rel,reason:'exact duplicate',kept:f.duplicateOf})),...scanned.files.filter(f=>f.oversized).map(f=>({rel:f.rel,reason:'over 128 MiB'}))]};
+ const excluded=[];
+ for(const f of scanned.skipped){
+  if(f.course&&!selectedSet.has(f.course))addOther(f.course,'excluded');
+  else {const {course:_course,...item}=f;excluded.push(item);}
+ }
+ const visible=scanned.files.filter(f=>!hidden.has(f.rel));
+ const unrouted=visible.filter(f=>!f.course);
+ const notRetained=visible.flatMap(f=>{
+  if(f.oversized)return [{rel:f.rel,reason:'over 128 MiB'}];
+  if(!f.sha256)return [{rel:f.rel,reason:'could not read within size limit'}];
+  if(BLOCKED_SOURCE.test(f.rel))return [{rel:f.rel,reason:'excluded by course source policy'}];
+  if(f.duplicateOf)return [{rel:f.rel,reason:'exact duplicate',...(hidden.has(f.duplicateOf)?{}:{kept:f.duplicateOf})}];
+  return [];
+ });
+ const discovery={routedNotSelected:[...routedNotSelected.values()].sort((a,b)=>a.course.localeCompare(b.course)),unrouted:unrouted.map(f=>({rel:f.rel,reason:f.quarantine??'no-course-evidence',suggestions:suggest(f.rel)})),excluded,notRetained};
  const out=createPrivateReport(values.out,repo,source), summary=[];
- for(const course of ids)summary.push(sourceDraft({dest:mkdir(path.join(out,course)),source,course,files:scanned.files.filter(f=>f.course===course),pins:manifests[course]??[]}));
- const result={stage:'source-draft-only',summary,unassigned:scanned.files.filter(f=>!f.course).map(f=>f.quarantine?`${f.rel} [${f.quarantine}]`:f.rel),discovery};
+ for(const course of ids)summary.push(sourceDraft({dest:mkdir(path.join(out,course)),source,course,files:visible.filter(f=>f.course===course),pins:manifests[course]??[]}));
+ const result={stage:'source-draft-only',summary,unassigned:unrouted.map(f=>f.quarantine?`${f.rel} [${f.quarantine}]`:f.rel),discovery};
  json(path.join(out,'extraction.json'),result);
  result.workbook=buildWorkbook({repo,batch:out,out:path.join(out,'workbook'),courses:ids,sourceRoot:source,unassigned:result.unassigned,discovery});
  json(path.join(out,'run.json'),result);

@@ -28,11 +28,11 @@ let ws,id=0;const pending=new Map();
 try{
  const tabs=await(await fetch(`http://127.0.0.1:${new URL(endpoint).port}/json/list`)).json();
  ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);await new Promise(r=>ws.addEventListener('open',r,{once:true}));
- ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id){const [resolve,reject]=pending.get(m.id)||[];pending.delete(m.id);m.error?reject?.(Error(JSON.stringify(m.error))):resolve?.(m.result)}});
+ ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.method==='Runtime.consoleAPICalled'&&m.params.type==='error')console.error('Browser error:',m.params.args.map(a=>a.description||a.value).join(' '));if(m.id){const [resolve,reject]=pending.get(m.id)||[];pending.delete(m.id);m.error?reject?.(Error(JSON.stringify(m.error))):resolve?.(m.result)}});
  const call=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,[resolve,reject]);ws.send(JSON.stringify({id:n,method,params}))});
  const js=async expression=>{if(!expression.includes(';'))expression='return ('+expression+')';const r=await call('Runtime.evaluate',{expression:'(async()=>{'+expression+'})()',returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value};
  const wait=async condition=>{for(let i=0;i<200;i++){if(await js(condition))return;await new Promise(r=>setTimeout(r,50))}throw Error('Not ready: '+condition+' '+await js('JSON.stringify({url:location.href,text:document.body.innerText.slice(0,1000),cells:document.querySelectorAll(".pt-cell").length})'))};
- const navigate=async hash=>{await call('Page.navigate',{url:origin+'/chemistry/'+hash});await wait(`document.readyState==='complete'&&!!document.querySelector('.header')`)};
+ const navigate=async hash=>{await call('Page.navigate',{url:origin+'/chemistry/'+hash});await wait(`document.readyState==='complete'&&!!document.querySelector('.header')&&document.querySelector('.app')?.dataset.route===decodeURIComponent(location.hash.slice(1))&&[...document.querySelectorAll('main')].some(el=>el.offsetParent!==null&&el.getAttribute('role')!=='status')`)};
  const openOffline=async()=>{await js(`document.querySelector('.ra-overlay')?.querySelector('.ra-close')?.click();document.querySelector('.avatar-trigger').click();true`);await wait(`!!document.querySelector('.avatar-offline')`);await js(`document.querySelector('.avatar-offline').click();true`);await wait(`!!document.querySelector('.pwa-status')`)};
 const shot=async name=>{if(out)await writeFile(path.join(out,name+'.png'),Buffer.from((await call('Page.captureScreenshot',{format:'png'})).data,'base64'))};
  await call('Network.enable');await call('Runtime.enable');await call('Page.enable');
@@ -58,7 +58,7 @@ const shot=async name=>{if(out)await writeFile(path.join(out,name+'.png'),Buffer
  assert.equal(await js(`!!document.querySelector('.pwa-back')`),false,'No back button in a normal browser tab');
  assert.equal(await view(),null,'A normal browser tab remembers nothing');await shot('iphone-browser-no-back-button');
  await standalone(true);
- await fresh('#course/84102/P7');await wait(`!!document.querySelector('.pwa-back')`);
+ await fresh('#course/84102/P7');await wait(`!!document.querySelector('.pwa-back')&&!!document.querySelector('.theory')`);
  await js(`window.scrollTo(0,600);true`);await wait(`window.scrollY>300`);await wait(`(JSON.parse(localStorage.getItem('spectra-last-view')||'null')?.y||0)>300`);
  assert.equal((await view()).route,'course/84102/P7');await js(`window.scrollTo(0,0);true`);await shot('iphone-standalone-back-button');await js(`window.scrollTo(0,600);true`);await wait(`(JSON.parse(localStorage.getItem('spectra-last-view')||'null')?.y||0)>300`);
  await fresh('');await wait(`document.querySelector('.theory')?.textContent.length>100`);
@@ -72,7 +72,7 @@ const shot=async name=>{if(out)await writeFile(path.join(out,name+'.png'),Buffer
  await fresh('#course/84102');await wait(`!!document.querySelector('.pwa-back')`);
  await js(`location.hash='course/84102/P7';true`);await wait(`document.querySelector('.theory')?.textContent.length>100`);
  await js(`document.querySelector('.pwa-back').click();true`);await wait(`location.hash==='#course/84102'`);
- await fresh('#course/84102/P7');await wait(`!!document.querySelector('.pwa-back')`);await js(`document.querySelector('.pwa-back').click();true`);await wait(`location.hash==='#course/84102'`);
+ await fresh('#course/84102/P7');await wait(`!!document.querySelector('.pwa-back')&&!!document.querySelector('.theory')`);await js(`document.querySelector('.pwa-back').click();true`);await wait(`location.hash==='#course/84102'`);
  await js(`location.hash='';true`);await wait(`localStorage.getItem('spectra-last-view')===null`);
  await fresh('');await wait(`!!document.querySelector('.header')`);assert.equal(await js(`location.hash.replace('#','')`),'','Leaving on the home page reopens on the home page');
  await standalone(false);

@@ -1,47 +1,13 @@
 // Ranked site search, fully client-side.
-// The index is built lazily from the bundled course/reference data, so it is
+// The browser index is generated at build time from course/reference data, so it is
 // always in sync with the shipped content, works offline in the PWA and costs
 // nothing: no server, no API, no model download. Lexical BM25-style ranking is
 // the right tool here because site search is term lookup over ~60 known pages;
 // see PR notes for the vector-search comparison.
-import catalogue from '#catalogue';
-import {papers} from './paper-discussions.js';
-import {resolveConstants} from './constants.js';
-import {sessions} from './practice-sessions.js';
-import {pages as referencePages} from './reference-pages.js';
-import {constants,courses as formulaCourses} from './reference-formulas.js';
-import {exam84101} from './exam-84101.js';
-import {glossaryDocs} from './glossary-data.js';
-
-// Normalize scientific notation and Hebrew spelling variants so that "H₂O",
-// "H2O", "מים" typed with non-final letters and Latin in any case all match.
-const SUBSUP={'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','₊':'+','⁻':'-','⁺':'+','₋':'-'};
-const FINALS={'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'};
-export function normalizeText(text){
- return String(text||'')
-  .replace(/[₀-₉⁰-⁹¹²³₊⁻⁺₋]/g,ch=>SUBSUP[ch]||ch)
-  .toLowerCase()
-  .replace(/[ךםןףץ]/g,ch=>FINALS[ch]);
-}
-export function tokenize(text){
- // Hebrew letters only (U+05D0-U+05EA): maqaf and cantillation split tokens.
- return normalizeText(text).match(/[a-z0-9]+|[\u05d0-\u05ea]+/g)||[];
-}
-// Hebrew tokens are often written with or without a one-letter prefix
-// (ו/ה/ב/כ/ל/מ/ש). Index both forms so either spelling finds the page.
-const HEBREW_PREFIXES='והבכלמש';
-// Note: tokenize() runs after final-letter normalization, so a plural ים/ן
-// ending reaches us as ימ/נ; suffix variants cover plural/suffix spelling
-// differences (קיבול vs קיבולי, התנגשות vs התנגשויות) at reduced weight.
-const HEBREW_SUFFIXES=['ימ','ות','י'];
-function variants(token){
- if(!/^[\u05d0-\u05ea]/.test(token)||token.length<4)return [token];
- const out=[token];
- if(HEBREW_PREFIXES.includes(token[0]))out.push(token.slice(1));
- const cut=HEBREW_SUFFIXES.find(s=>token.endsWith(s));
- if(cut&&token.length-cut.length>=3)out.push(token.slice(0,-cut.length));
- return out;
-}
+import getSearchIndex from './search-index-provider.js';
+import {normalizeText,tokenize} from './search-text.js';
+export {normalizeText,tokenize} from './search-text.js';
+import {variants} from './search-text.js';
 // Cross-language aliases: the content teaches these scientists' laws in Hebrew
 // transliteration only, so a Latin query would otherwise miss them. Each alias
 // is verified against the shipped content; extend only with terms that appear.
@@ -74,115 +40,9 @@ function prefixForms(term,df){
  return hits.slice(0,5).map(form=>({form,weight:0.7}));
 }
 
-const WEIGHTS={title:6,head:3,body:1};
 const K1=1.2,B=0.75;
 
-function makeDoc({route,kind,context,title,head=[],body=[],titleBoost}){
- return {route,kind,context,title,head,body,titleBoost};
-}
-function collectDocs(){
- const docs=[];
- for(const course of catalogue.courses){
-  docs.push(makeDoc({
-   route:'course/'+course.id,kind:'קורס',context:course.name,title:course.name,
-   head:[course.englishName||''],
-   body:[course.description||''],
-  }));
-  for(const topic of course.topics){
-   const content=topic.content||{theory:[],worked:[],quiz:[]};
-   docs.push(makeDoc({
-    route:'course/'+course.id+'/'+topic.id,kind:'נושא',context:course.name,
-    title:topic.name,
-    head:[topic.id,topic.title||'',...(content.theory||[]).filter(p=>p.style==='Heading').map(p=>p.text||'')],
-    body:[
-     ...(content.theory||[]).filter(p=>p.style!=='Heading').map(p=>resolveConstants(p.text||'')),
-     ...(content.worked||[]).flatMap(w=>[w.title||'',...(w.content||[])]),
-     ...(content.quiz||[]).flatMap(q=>[q.prompt||'',...(q.options||[]),q.answer||'']),
-    ],
-   }));
-  }
- }
- // One doc per glossary term: the term names are heading-weight fields and the
- // definition is the body, so a topic whose title matches still outranks a term,
- // while the term's stable deep link (course/<id>/glossary/<slug>) is the result
- // users can land on and share. Kind chip: מונח.
- const courseNames=Object.fromEntries(catalogue.courses.map(c=>[c.id,c.name]));
- for(const g of glossaryDocs()){
-  docs.push(makeDoc({
-   route:g.route,kind:g.kind,context:courseNames[g.course]||g.course,
-   title:g.title,head:g.headings,body:[g.body],
-   // Term names carry heading weight, not title weight: a topic whose title
-   // matches the query still outranks the glossary term that names it.
-   titleBoost:WEIGHTS.body,
-  }));
- }
- for(const paper of papers){
-  docs.push(makeDoc({
-   route:'course/nano/papers/'+paper.id,kind:'מאמר',context:'ננו-חומרים',
-   title:paper.title,
-   head:[paper.short||'',paper.subtitle||'',paper.kind||'',...(paper.sections||[]).map(s=>s.title||'')],
-   body:[
-    paper.opener||'',
-    ...(paper.sections||[]).flatMap(s=>s.paragraphs||[]),
-    ...(paper.figures||[]).flatMap(f=>[f.title||'',f.caption||'']),
-    ...(paper.examples||[]).flatMap(e=>[e.title||'',...(e.steps||[])]),
-    ...(paper.oral||[]).map(q=>typeof q==='string'?q:(q.q||q.prompt||'')),
-   ],
-  }));
- }
- docs.push(makeDoc({
-  route:'course/84102/practice',kind:'תרגול',context:'כימיה אי-אורגנית',
-  title:'תרגולים מעורבים לבוחן',
-  head:sessions.map((s,i)=>'תרגול '+(i+1)),
-  body:sessions.flatMap(s=>(s.questions||[]).flatMap(q=>[q.prompt||'',...(q.options||[]),q.explanation||''])),
- }));
- docs.push(makeDoc({
-  route:'course/84101/practice',kind:'בחינה',context:'כימיה כללית א׳',
-  title:'שאלות ברמת בחינה',
-  head:exam84101.flatMap(p=>[p.id+' '+p.title,p.topics||'']),
-  body:exam84101.flatMap(p=>[p.given||'',...p.parts.flatMap(part=>[part.question||'',...(part.solution||[])])]),
- }));
- for(const page of referencePages){
-  const extra=[];
-  if(page.id==='formulas'){
-   extra.push(...constants.map(([label,formula,note])=>[label,formula,note||''].join(' ')));
-   for(const fc of formulaCourses)for(const t of fc.topics)extra.push(t.title,...t.items.map(([label,formula,note])=>[label,formula,note||''].join(' ')));
-  }
-  docs.push(makeDoc({
-   route:'references/'+page.id,kind:'מקרא',context:'מקראות',
-   title:page.title,head:[],body:[page.desc,...extra],
-  }));
- }
- return docs;
-}
-
-let cache=null;
-export function buildSearchIndex(){
- if(cache)return cache;
- const docs=collectDocs();
- const df=new Map();
- for(const doc of docs){
-  doc.titleTokens=doc.title?tokenize(doc.title).flatMap(variants):[];
-  doc.headTokens=doc.head.flatMap(t=>tokenize(t).flatMap(variants));
-  doc.bodyTokens=doc.body.flatMap(t=>tokenize(t).flatMap(variants));
-  doc.length=doc.titleTokens.length+doc.headTokens.length+doc.bodyTokens.length;
-  doc.plainTitle=normalizeText(doc.title);
-  // Title without its English parenthetical: the match target for an exact
-  // completed-word hit ("ליגנד" the standalone term, not "החלפת ליגנדים").
-  doc.titleCore=normalizeText(doc.title.replace(/\s*\([^)]*\)/g,' ')).replace(/\s+/g,' ').trim();
-  doc.plainBody=normalizeText(doc.body.join(' '));
-  const seen=new Set([...doc.titleTokens,...doc.headTokens,...doc.bodyTokens]);
-  for(const token of seen)df.set(token,(df.get(token)||0)+1);
- }
- // Vocabulary for the shadow completion: raw words from titles and headings,
- // so the suggestion reads exactly like the site (final letters, casing).
- const vocab=new Map();
- const addWords=text=>{for(const w of String(text||'').split(/\s+/)){const raw=w.replace(/^[("'\[.,;:]+|[)"'\].,;:!?…—־-]+$/g,'');const n=normalizeText(raw);if(n.length>=3&&!vocab.has(n))vocab.set(n,raw)}};
- for(const doc of docs){addWords(doc.title);for(const h of doc.head)addWords(h)}
- const total=docs.reduce((n,d)=>n+d.length,0);
- cache={docs,df,avg:total/docs.length||1,vocab};
- return cache;
-}
+export const buildSearchIndex=()=>getSearchIndex();
 
 // The "shadow" suggestion: while the last word of the query is a strict prefix
 // of a title/heading word, offer its completion. Returns the full completed
@@ -241,8 +101,7 @@ export function searchSite(query,{limit=12}={}){
   for(let ti=0;ti<terms.length;ti++){
    const present=termForms[ti];
    if(!present.length)continue;
-   const counts=(tokens,form)=>tokens.reduce((n,c)=>n+(c===form?1:0),0);
-   const tfW=present.reduce((n,f)=>n+f.weight*((doc.titleBoost||WEIGHTS.title)*counts(doc.titleTokens,f.form)+WEIGHTS.head*counts(doc.headTokens,f.form)+WEIGHTS.body*counts(doc.bodyTokens,f.form)),0);
+   const tfW=present.reduce((n,f)=>n+f.weight*(doc.frequencies[f.form]||0),0);
    if(!tfW)continue;
    score+=Math.max(...present.map(f=>idf(f.form)))*(tfW*(K1+1))/(tfW+K1*(1-B+B*doc.length/avg));
   }

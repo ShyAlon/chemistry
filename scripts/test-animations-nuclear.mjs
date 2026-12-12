@@ -1,11 +1,13 @@
-import {createServer} from 'node:http';import {readFile,writeFile} from 'node:fs/promises';import path from 'node:path';import {spawn} from 'node:child_process';
+import {createServer} from 'node:http';import {readFile,writeFile,mkdtemp,rm} from 'node:fs/promises';import path from 'node:path';import {tmpdir} from 'node:os';import {launchChrome} from './launch-chrome.mjs';
 import assert from 'node:assert/strict';const out=path.resolve(process.env.DIST_DIR||'dist-test');
 const s=createServer(async(q,r)=>{try{let u=new URL(q.url,'http://l').pathname.replace(/^\/chemistry/,'')||'/index.html';if(u==='/')u='/index.html';r.setHeader('Content-Type',({'.html':'text/html','.js':'text/javascript','.css':'text/css'})[path.extname(u)]||'application/octet-stream');r.end(await readFile(path.join(out,u)))}catch{r.statusCode=404;r.end('')}});
 await new Promise(r=>s.listen(0,'127.0.0.1',r));
-const ch=spawn('google-chrome',['--headless=new','--no-sandbox','--remote-debugging-port=9444','about:blank'],{stdio:'ignore'});
-await new Promise(r=>setTimeout(r,2500));
-const tg=await (await fetch('http://127.0.0.1:9444/json')).json();
-const ws=new WebSocket(tg.find(t=>t.type==='page').webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);
+const profile=await mkdtemp(path.join(tmpdir(),'chem-animation-'));
+const {chrome:ch,endpoint}=await launchChrome(profile);
+let ws;
+try{
+const tg=await (await fetch(`http://127.0.0.1:${new URL(endpoint).port}/json/list`)).json();
+ws=new WebSocket(tg.find(t=>t.type==='page').webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);
 let id=0;const pend={};ws.onmessage=m=>{const d=JSON.parse(m.data);if(d.id&&pend[d.id])pend[d.id](d)};
 const call=(method,params={})=>new Promise(r=>{const i=++id;pend[i]=r;ws.send(JSON.stringify({id:i,method,params}))});
 const ev=async e=>(await call('Runtime.evaluate',{expression:e,returnByValue:true,awaitPromise:true})).result.result?.value;
@@ -74,4 +76,4 @@ for(const [id,route] of Object.entries(routes)){
   await setScrub(1000);st=await state();assert.equal(st.playing,'0');
 }
 console.log('NUCLEAR ANIMATIONS PASSED: half-life (poster, sample, fixed seed, extremes) and chain reaction (poster, k, extremes)');
-ch.kill();process.exit(0);
+}finally{ws?.close();s.close();ch.kill('SIGKILL');await new Promise(resolve=>{if(ch.exitCode!==null||ch.signalCode!==null)return resolve();ch.once('exit',resolve);setTimeout(resolve,3000).unref()});await rm(profile,{recursive:true,force:true,maxRetries:5,retryDelay:200});}

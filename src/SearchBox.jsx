@@ -1,6 +1,6 @@
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {bidiElement} from './bidi-display.js';
-import {searchSite,suggestCompletion,tokenize} from './search.js';
+import {tokenize} from './search-text.js';
 
 function Magnifier(){return <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>}
 
@@ -13,17 +13,26 @@ function Highlight({text,terms}){
 
 export function SearchBox(){
  const [open,setOpen]=useState(false);
+ const [engine,setEngine]=useState(null);
+ const [loadError,setLoadError]=useState(false);
+ useEffect(()=>{
+  if(!open||engine)return;
+  let active=true;
+  setLoadError(false);
+  import('./search.js').then(module=>{if(active)setEngine(module)}).catch(()=>{if(active)setLoadError(true)});
+  return()=>{active=false};
+ },[open,engine]);
  const [query,setQuery]=useState('');
  const [active,setActive]=useState(0);
  const inputRef=useRef(null);
  const triggerRef=useRef(null);
- const results=useMemo(()=>open&&query.trim()?searchSite(query):[],[open,query]);
+ const results=useMemo(()=>open&&engine&&query.trim()?engine.searchSite(query):[],[open,engine,query]);
  const terms=useMemo(()=>tokenize(query),[query]);
  // Shadow completion: ghost text finishing the word being typed ("ליגנ" →
  // "ליגנד"), accepted with Tab, a tap on the ghost, or the arrow key that
  // points past the end of the text: ArrowRight in LTR, ArrowLeft in RTL.
  // The opposite arrow stays natural caret motion and is never intercepted.
- const completion=useMemo(()=>open&&query.trim()?suggestCompletion(query):null,[open,query]);
+ const completion=useMemo(()=>open&&engine&&query.trim()?engine.suggestCompletion(query):null,[open,engine,query]);
  // Case-insensitive prefix check: a Latin suggestion keeps the site's casing
  // ("osmo" completes to "Osmosis").
  const ghost=completion&&completion.slice(0,query.length).toLowerCase()===query.toLowerCase()?completion.slice(query.length):null;
@@ -62,7 +71,8 @@ export function SearchBox(){
      <button className="search-close" onClick={close} aria-label="סגירת החיפוש">✕</button>
     </div>
     {!query.trim()&&<p className="search-hint">חיפוש בכל הקורסים, המקראות, המאמרים והתרגולים. התוצאות מדורגות לפי רלוונטיות.</p>}
-    {query.trim()&&!results.length&&<p className="search-hint">לא נמצאו תוצאות ל״{query}״. נסו מונח אחר או כתיב חלופי.</p>}
+    {!engine&&<p role="status">{loadError?'לא ניתן לטעון חיפוש. סגרו ופתחו שוב כדי לנסות.':'טוענים חיפוש…'}</p>}
+    {engine&&query.trim()&&!results.length&&<p className="search-hint">לא נמצאו תוצאות ל״{query}״. נסו מונח אחר או כתיב חלופי.</p>}
     {!!results.length&&<ul className="search-results" role="listbox" aria-label="תוצאות חיפוש">
      {results.map((r,i)=><li key={r.route}>
       <button className={'search-result'+(i===active?' active':'')} role="option" aria-selected={i===active} onClick={()=>go(r.route)} onMouseEnter={()=>setActive(i)}>

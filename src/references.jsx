@@ -15,11 +15,12 @@ import {Formula} from './Formula.js';
 import {enrichment84101} from './enrichment-84101.js';
 import {enrichment84102} from './enrichment-84102.js';
 import {pages,groups} from './reference-pages.js';
+import {parseReferenceRoute} from './route-matchers.js';
 // References: static study aids. Nothing here reads or writes saved progress.
 
 export {pages};
 
-export function parseReferenceRoute(hash){const p=hash.replace(/^#/,'').split('/').filter(Boolean);return p[0]==='references'?{page:p[1]||'',valid:!p[1]||pages.some(x=>x.id===p[1]),...(p[2]?{courseId:p[2]}:{})}:null}
+export {parseReferenceRoute} from './route-matchers.js';
 
 function Shell({title,children}){return <main className="topic-page ref-page"><PageTitle className="ref-title">{title}</PageTitle>{children}</main>}
 

@@ -1,10 +1,8 @@
 import {bidiElement} from './bidi-display.js';
 import React,{useEffect,useRef,useState} from 'react';
-import {getGenerativeModel} from 'firebase/ai';
 import {doc,getDoc,setDoc,addDoc,collection,serverTimestamp} from 'firebase/firestore';
-import {ai,db} from './firebase-init.js';
+import {db} from './firebase-init.js';
 import {CHAT_MODELS,CHAT_TIMEOUT_MS,modelAfterFailure,isQuotaError,buildMissPayload,chatErrorMessage,MISS_QUESTION_MAX,stripMarkdown,buildRoutingSystemInstruction,matchIntentTerms,parseRoutingResponse,ROUTING_GENERATION_CONFIG} from './chat-logic.js';
-import {searchSite} from './search.js';
 
 // The learning chat: a study companion for THIS site. Every learner
 // question is routed to the real catalogue — matching subjects render as
@@ -99,6 +97,7 @@ export function Chat({user}){
   // can only ever be subjects that really exist and invented coverage is
   // structurally impossible. No model calls while typing.
   const attempt=async(name,text)=>{
+    const [{getGenerativeModel,ai},{searchSite}]=await Promise.all([import('./firebase-ai.js'),import('./search.js')]);
     const m=getGenerativeModel(ai,{model:name,systemInstruction:routing.current.instruction,generationConfig:ROUTING_GENERATION_CONFIG});
     const chat=m.startChat({history:model.current.history});
     // A stalled stream is a retryable failure after CHAT_TIMEOUT_MS, so the

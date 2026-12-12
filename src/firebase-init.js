@@ -1,7 +1,6 @@
 import {initializeApp} from 'firebase/app';
 import {getAuth} from 'firebase/auth';
 import {getFirestore} from 'firebase/firestore';
-import {getAI,GoogleAIBackend} from 'firebase/ai';
 import {initializeAppCheck,ReCaptchaEnterpriseProvider} from 'firebase/app-check';
 
 // Public web client configuration for spectra-chemistry. Firebase client
@@ -29,6 +28,3 @@ export const db=getFirestore(app);
 // no billing account exists on the project. Enforcement state is managed
 // deliberately on the project, separately from this client wiring.
 export const appCheck=initializeAppCheck(app,{provider:new ReCaptchaEnterpriseProvider('6LeXQykuAAAAAD3Xw5oDYgdQzc3mA4heOHURVAi5'),isTokenAutoRefreshEnabled:true});
-// Gemini Developer API backend: the free-tier provider verified live on
-// this project (authenticated-users mode, no billing).
-export const ai=getAI(app,{backend:new GoogleAIBackend()});

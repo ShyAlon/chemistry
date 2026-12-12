@@ -315,4 +315,4 @@ export function ToolsApp({route}){
  const r=parseToolsRoute(route)||{tool:''};
  return r.tool==='vsepr'?<VseprTool initial={r}/>:r.tool==='lewis'?<LewisTool initial={r}/>:r.tool==='mo'?<MoTool initial={r}/>:r.tool==='gas'?<GasTool/>:r.tool==='gas-real'?<RealGasTool/>:<Landing/>;
 }
-export const isToolsRoute=route=>!!parseToolsRoute(route);
+export {isToolsRoute} from '../route-matchers.js';

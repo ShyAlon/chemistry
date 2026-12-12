@@ -315,3 +315,9 @@ and slide/Word extracts are counted separately from verified PDF pages.
 Exact duplicates and oversized files stay visible under "Discovered but
 not retained"; known unselected courses show only counts, even for skipped
 or conflicting files.
+
+PDF previews fit within 1600 × 1600 pixels and 8 MiB per preview, with at
+most 64 MiB of previews per course. A missing preview is flagged without
+dropping the PDF page. Office text output is limited to 1 MiB per source,
+and PowerPoint to 1000 resolved slides. Sources over the Office limits stay
+listed with a warning; no partial Office text is presented as complete.

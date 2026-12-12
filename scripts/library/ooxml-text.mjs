@@ -42,11 +42,33 @@ function entries(buf,wanted){
  return out;
 }
 const unescape=s=>s.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&#(x[0-9a-fA-F]+|[0-9]+);/g,(_,n)=>{const c=n[0]==='x'?parseInt(n.slice(1),16):Number(n);return c>0&&c<=0x10ffff?String.fromCodePoint(c):' ';}).replace(/&amp;/g,'&');
-const runs=(xml,tag)=>[...xml.matchAll(new RegExp(`<${tag}(?:\\s[^>/]*)?>([\\s\\S]*?)</${tag}>`,'g'))].map(m=>unescape(m[1])).join('');
+const MAX_TEXT_BYTES=1024*1024, MAX_SLIDES=1000;
+function textOf(xml,paragraph,tag,budget){
+ const text=[];
+ const add=part=>{budget.bytes+=Buffer.byteLength(part);if(budget.bytes>MAX_TEXT_BYTES)throw Error('OOXML extracted text exceeds 1 MiB');text.push(part);};
+ const runs=new RegExp(`<${tag}(?:\\s[^>/]*)?>([\\s\\S]*?)</${tag}>`,'g');
+ let first=true, offset=0;
+ const endTag=`</${paragraph}>`;
+ while(offset<xml.length){
+  const end=xml.indexOf(endTag,offset), chunk=xml.slice(offset,end<0?xml.length:end);
+  offset=end<0?xml.length:end+endTag.length;
+  let started=false, pending='';
+  for(const m of chunk.matchAll(runs)){
+   let part=unescape(m[1]);
+   if(!started)part=part.trimStart();
+   const body=part.trimEnd();
+   if(!body){if(started)pending+=part;continue;}
+   if(!started){if(!first)add('\n');first=false;started=true;}
+   if(pending)add(pending);
+   add(body);pending=part.slice(body.length);
+  }
+ }
+ return text.join('');
+}
 export function docxText(buf){
  const doc=entries(buf,n=>n==='word/document.xml')[0];
  if(!doc)throw Error('not a Word document');
- return doc.raw.toString('utf8').split('</w:p>').map(p=>runs(p,'w:t').trim()).filter(Boolean).join('\n');
+ return textOf(doc.raw.toString('utf8'),'w:p','w:t',{bytes:0});
 }
 const slidePath=/^ppt\/slides\/slide\d+\.xml$/;
 const attrs=tag=>Object.fromEntries([...tag.matchAll(/([\w:.]+)\s*=\s*(["'])(.*?)\2/g)].map(m=>[m[1],m[3]]));
@@ -62,7 +84,15 @@ export function pptxTexts(buf){
    if(slidePath.test(target))rels.set(a.Id,target);
   }
  }
- const slides=[...presentation.matchAll(/<p:sldId\s+[^>]*>/g)].map(([tag])=>parts.get(rels.get(attrs(tag)['r:id'])));
- if(!slides.length||slides.some(s=>s===undefined))throw Error('missing PowerPoint slide or unsupported slide order');
- return slides.map(s=>s.split('</a:p>').map(p=>runs(p,'a:t').trim()).filter(Boolean).join('\n'));
+ const slides=[],seen=new Set();
+ for(const [tag] of presentation.matchAll(/<p:sldId\s+[^>]*>/g)){
+  if(slides.length===MAX_SLIDES)throw Error('PowerPoint exceeds 1000 resolved slides');
+  const target=rels.get(attrs(tag)['r:id']);
+  if(!parts.has(target))throw Error('missing PowerPoint slide or unsupported slide order');
+  if(seen.has(target))throw Error('repeated PowerPoint slide reference');
+  seen.add(target);slides.push(parts.get(target));
+ }
+ if(!slides.length)throw Error('missing PowerPoint slides');
+ const budget={bytes:0};
+ return slides.map(s=>textOf(s,'a:p','a:t',budget));
 }

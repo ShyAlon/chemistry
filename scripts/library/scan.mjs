@@ -98,9 +98,11 @@ export function scan(root, al, manifests = {}, opts = {}) {
   for (const abs of all) {
     const rel = path.relative(root, abs), ext = path.extname(abs).toLowerCase();
     const c = courseOf(rel, al);
-    if (/^(~\$|\.~lock\.|thumbs\.db$|desktop\.ini$)/i.test(path.basename(abs))) { skipped.push({rel, course:c.course, reason:'temporary-or-system-file'}); continue; }
-    if (!SCANNED.has(ext) && !NOT_SCANNED.has(ext)) { skipped.push({rel, course:c.course, reason:'unsupported-extension', ext}); continue; }
-    if (c.ignored) { ignored.add(c.ignored); skipped.push({rel, reason:'ignored-folder', folder:c.ignored}); continue; }
+    const stem=norm(path.parse(rel).name.replace(/^(~\$|\.~lock\.)/i,''));
+    const prefix=stem.includes(' ')?al.prefixMap.get(stem.split(' ')[0]):undefined;
+    if (/^(~\$|\.~lock\.|thumbs\.db$|desktop\.ini$)/i.test(path.basename(abs))) { skipped.push({rel, course:c.course, prefix, reason:'temporary-or-system-file'}); continue; }
+    if (!SCANNED.has(ext) && !NOT_SCANNED.has(ext)) { skipped.push({rel, course:c.course, prefix, reason:'unsupported-extension', ext}); continue; }
+    if (c.ignored) { ignored.add(c.ignored); skipped.push({rel,prefix,reason:'ignored-folder',folder:c.ignored}); continue; }
     const f = {rel, ext, kind:kindOf(rel.split(path.sep)), course:c.course||null, how:c.how||null, scanned:SCANNED.has(ext)||Boolean(opts.workbookMembership&&ext==='.pptx')};
     let head='';
     if(opts.workbookMembership){

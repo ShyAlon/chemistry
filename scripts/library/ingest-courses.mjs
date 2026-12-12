@@ -63,8 +63,9 @@ try {
  }
  const excluded=[];
  for(const f of scanned.skipped){
-  if(f.course&&!selectedSet.has(f.course))addOther(f.course,'excluded');
-  else {const {course:_course,...item}=f;excluded.push(item);}
+  const outside=[f.course,f.prefix].find(c=>c&&!selectedSet.has(c));
+  if(outside)addOther(outside,'excluded');
+  else {const {course:_course,prefix:_prefix,...item}=f;excluded.push(item);}
  }
  const visible=scanned.files.filter(f=>!hidden.has(f.rel));
  const unrouted=visible.filter(f=>!f.course);

@@ -6,11 +6,18 @@ import {writePrivateFile} from './private-report.mjs';
 import {BLOCKED_SOURCE} from '../import-lib.mjs';
 import {readBoundedSource} from './bounded-source.mjs';
 import {docxText,pptxTexts} from './ooxml-text.mjs';
-const run=(tool,args,input)=>execFileSync(tool,args,{input,encoding:'utf8',timeout:20000,env:{...process.env,LC_ALL:'C'},stdio:['pipe','pipe','pipe']});
+const PREVIEW_DIMENSION=1600, PREVIEW_BYTES=8*1024*1024, COURSE_PREVIEW_BYTES=64*1024*1024;
+const run=(tool,args,input,{encoding='utf8',maxBuffer=1024*1024}={})=>execFileSync(tool,args,{input,encoding,maxBuffer,timeout:20000,env:{...process.env,LC_ALL:'C'},stdio:['pipe','pipe','pipe']});
+function pdfPreview(bytes,i){
+ const png=run('pdftoppm',['-f',String(i),'-l',String(i),'-scale-to',String(PREVIEW_DIMENSION),'-png','-singlefile','-'],bytes,{encoding:'buffer',maxBuffer:PREVIEW_BYTES});
+ if(png.length<24||png.length>PREVIEW_BYTES||png.toString('hex',0,8)!=='89504e470d0a1a0a'||png.toString('ascii',12,16)!=='IHDR')throw Error('Invalid bounded PNG preview');
+ for(const offset of [16,20]){const n=png.readUInt32BE(offset);if(n<1||n>PREVIEW_DIMENSION)throw Error('PDF preview exceeds the rendered dimension limit');}
+ return png;
+}
 const json=(p,data)=>writePrivateFile(p,JSON.stringify(data,null,1)+'\n');
 export function sourceDraft({dest,source,course,files,pins}){
  const warnings=[],pages=[],inventory=[];
- const clock=Date.now();
+ const clock=Date.now();let previewBytes=0;
  for(const f of files.filter(f=>!f.duplicateOf).sort((a,b)=>a.rel.localeCompare(b.rel))){
   if(BLOCKED_SOURCE.test(f.rel)){warnings.push({file:f.rel,reason:'Excluded by course source policy'});continue;}
   const p=path.join(source,f.rel),key=f.sha256;
@@ -31,8 +38,8 @@ export function sourceDraft({dest,source,course,files,pins}){
    pages.push(page);
    if(page.needsImageCheck&&renderPreview){
     const stem=name.slice(0,-4);
-    run('pdftoppm',['-f',String(i),'-l',String(i),'-r','100','-png','-singlefile','-',path.join(dest,stem)],bytes);
-    page.previewFile=stem+'.png';
+    try{if(previewBytes>=COURSE_PREVIEW_BYTES)throw Error('Course preview budget exhausted');const png=pdfPreview(bytes,i);if(previewBytes+png.length>COURSE_PREVIEW_BYTES)throw Error('Course preview budget exhausted');writePrivateFile(path.join(dest,stem+'.png'),png);previewBytes+=png.length;page.previewFile=stem+'.png';}
+    catch{warnings.push({file:f.rel,reason:`Page ${i}: bounded preview unavailable; inspect the original for visuals`});}
    }
    entry.extractedPages++;
   };

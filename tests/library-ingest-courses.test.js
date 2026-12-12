@@ -6,12 +6,12 @@ import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {deflateRawSync} from 'node:zlib';
-import {crc32,docxText} from '../scripts/library/ooxml-text.mjs';
+import {crc32,docxText,pptxTexts} from '../scripts/library/ooxml-text.mjs';
 const script=fileURLToPath(new URL('../scripts/library/ingest-courses.mjs',import.meta.url));
-const makePdf = () => {
-  const stream = 'BT /F1 12 Tf 10 140 Td (Synthetic test page) Tj ET';
+const makePdf = (opts={}) => {
+  const stream = opts.blank?'': 'BT /F1 12 Tf 10 140 Td (Synthetic test page) Tj ET';
   const objects = ['<< /Type /Catalog /Pages 2 0 R >>', '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
-    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 240 180] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>',
+    `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${opts.dim??'240 180'}] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>`,
     `<< /Length ${stream.length} >>\nstream\n${stream}\nendstream`, '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'];
   let s = '%PDF-1.4\n';
   const offsets = objects.map((o,i) => {const offset = s.length;s += `${i+1} 0 obj\n${o}\nendobj\n`;return offset;});
@@ -25,7 +25,7 @@ function setup(t){
  fs.mkdirSync(path.join(sources,'One'),{recursive:true});fs.mkdirSync(path.join(sources,'Two'));
  fs.writeFileSync(path.join(sources,'One','lecture.pdf'),makePdf());
  fs.writeFileSync(path.join(sources,'Two','lecture.pdf'),makePdf().replace('Synthetic test page','Different test page'));
- fs.writeFileSync(aliases,JSON.stringify({courses:{new1:{title:'One',folders:['One']},new2:{title:'Two',folders:['Two']}}}));
+ fs.writeFileSync(aliases,JSON.stringify({courses:{new1:{title:'One',folders:['One']},new2:{title:'Two',folders:['Two'],prefixes:['outside']}}}));
  const invoke=(more,opts={})=>spawnSync(process.execPath,[script,'--source-only','--sources',sources,'--out',opts.out??out,'--aliases',aliases,...more],{encoding:'utf8'});
  return {sources,out,invoke};
 }
@@ -75,6 +75,8 @@ test('wide-net discovery accounts for unselected courses, unrouted files and exc
  const other=path.join(sources,'Two');
  fs.writeFileSync(path.join(other,'private-notes.xyz'),'x');
  fs.writeFileSync(path.join(other,'~$private.docx'),'x');
+ fs.writeFileSync(path.join(sources,'One','outside - private-conflict.xyz'),'x');
+ fs.writeFileSync(path.join(sources,'One','~$outside - private-temp.docx'),'x');
  fs.copyFileSync(path.join(other,'lecture.pdf'),path.join(other,'private-copy.pdf'));
  fs.writeFileSync(path.join(other,'private-large.pdf'),'');fs.truncateSync(path.join(other,'private-large.pdf'),129*1024*1024);
  const r=invoke(['new1']);assert.equal(r.status,0,r.stderr);
@@ -83,8 +85,8 @@ test('wide-net discovery accounts for unselected courses, unrouted files and exc
  assert.deepEqual(report.discovery.unrouted.map(u=>[u.rel,u.reason,u.suggestions]),[['One Archive/extra.pdf','no-course-evidence',['new1']]]);
  assert.deepEqual(report.discovery.excluded,[{rel:'One/notes.xyz',reason:'unsupported-extension',ext:'.xyz'}]);
  const top=fs.readFileSync(path.join(out,'workbook','index.html'),'utf8');
- assert.match(top,/Other known courses discovered \(not selected\)/);assert.match(top,/new2: 5 file\(s\) · 0 manifest-verified · 2 unverified · 1 not checked · 2 excluded · 1 duplicates · 1 oversized/);
- for(const p of ['run.json','extraction.json','workbook/index.html','workbook/new1/index.html'])assert.doesNotMatch(fs.readFileSync(path.join(out,p),'utf8'),/Two\/|private-(notes|copy|large)|private\.docx/);
+ assert.match(top,/Other known courses discovered \(not selected\)/);assert.match(top,/new2: 7 file\(s\) · 0 manifest-verified · 2 unverified · 1 not checked · 4 excluded · 1 duplicates · 1 oversized/);
+ for(const p of ['run.json','extraction.json','workbook/index.html','workbook/new1/index.html'])assert.doesNotMatch(fs.readFileSync(path.join(out,p),'utf8'),/Two\/|private-(notes|copy|large|temp|conflict)|private\.docx/);
  assert.match(top,/One Archive\/extra\.pdf · no-course-evidence · possible course: new1/);assert.match(top,/Excluded from discovery \(1\)/);assert.match(top,/unsupported-extension: \.xyz: 1/);
 });
 
@@ -169,4 +171,26 @@ test('pinned Office evidence does not inflate PDF totals',async t=>{
  assert.deepEqual([view.verifiedCoursePages,view.verifiedOfficeExtracts],[0,1]);
  assert.match(fs.readFileSync(view.view,'utf8'),/0 manifest-matched PDF pages \+ 1 matched Office extracts/);
  assert.equal(buildWorkbook({repo,batch,out,courses:[course],resume:true}).state,'existing-workbook-preserved');
+});
+
+test('PDF rendered preview stays within fixed dimensions and byte cap',{skip:!poppler},t=>{
+ const {invoke,sources}=setup(t);
+ fs.writeFileSync(path.join(sources,'One','poster.pdf'),makePdf({blank:true,dim:'2200 1800'}));
+ const r=invoke(['new1']);assert.equal(r.status,0,r.stderr);
+ const {out}=JSON.parse(r.stdout), dir=path.join(out,'new1');
+ const index=JSON.parse(fs.readFileSync(path.join(dir,'source-draft.json'),'utf8'));
+ const p=index.pages.find(p=>p.needsImageCheck);assert.ok(p?.previewFile);
+ const png=fs.readFileSync(path.join(dir,p.previewFile));
+ assert.equal(Math.max(png.readUInt32BE(16),png.readUInt32BE(20)),1600);
+ assert.ok(png.length<=8*1024*1024);
+});
+function slidesZip(texts){
+ const parts=texts.map((text,i)=>[`ppt/slides/slide${i+1}.xml`,`<a:p><a:t>${text}</a:t></a:p>`]);
+ return makeZip([...parts,['ppt/presentation.xml',texts.map((_,i)=>`<p:sldId r:id="r${i+1}"/>`).join('')],['ppt/_rels/presentation.xml.rels',texts.map((_,i)=>`<Relationship Type="x/slide" Id="r${i+1}" Target="slides/slide${i+1}.xml"/>`).join('')]]);
+}
+test('Office limits count UTF-8 text across a source and resolved slides',()=>{
+ assert.throws(()=>docxText(makeZip([['word/document.xml',`<w:p><w:t>${'é'.repeat(524289)}</w:t></w:p>`]])),/extracted text exceeds 1 MiB/);
+ assert.throws(()=>pptxTexts(slidesZip(['a'.repeat(600000),'b'.repeat(500000)])),/extracted text exceeds 1 MiB/);
+ assert.equal(pptxTexts(slidesZip(Array(1000).fill('x'))).length,1000);
+ assert.throws(()=>pptxTexts(slidesZip(Array(1001).fill('x'))),/exceeds 1000 resolved slides/);
 });

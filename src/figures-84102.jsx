@@ -254,9 +254,9 @@ export function IeTrend({accent}){
     {vals.map(([z,e])=><Dot key={z} cx={X(z)} cy={Y(e)} r={2.6} fill={accent}/>)}
     {[2,10,18].map(z=><T key={z} x={X(z)} y={Y(vals[z-1][1])-10} fill={C.ink} ltr size={12} weight="bold">{names[z-1]}</T>)}
     <Dot cx={X(4)} cy={Y(9.32)} r={5} fill="none" stroke="#f2d049" w={2}/>
-    <T x={X(4)} y={Y(9.32)-12} fill="#f2d049" ltr size={12}>Be>B</T>
+    <T x={X(4)} y={Y(9.32)-12} fill="#f2d049" ltr size={12}>Be&gt;B</T>
     <Dot cx={X(7)} cy={Y(14.53)} r={5} fill="none" stroke="#f2d049" w={2}/>
-    <T x={X(7)} y={Y(14.53)-12} fill="#f2d049" ltr size={12}>N>O</T>
+    <T x={X(7)} y={Y(14.53)-12} fill="#f2d049" ltr size={12}>N&gt;O</T>
     <T x={280} y={290}>חריגות: תת-קליפה מלאה (Be) וחצי-מלאה (N) יציבות במיוחד</T>
     <T x={280} y={312} ltr size={12}>עולה משמאל לימין (Z_eff) · קופצת מטה בתחילת שורה חדשה</T>
   </Fig>;

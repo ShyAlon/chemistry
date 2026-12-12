@@ -1,3 +1,4 @@
+import React,{lazy,Suspense,useState,useEffect,useRef,useMemo} from 'react';
 import {TheoryReader} from './TheoryReader.jsx';
 import {HeaderMore} from './header-more.jsx';
 import {useProgress,ProgressNotice,progressLabels} from './Progress.jsx';
@@ -30,7 +31,6 @@ import {AvatarMenu} from './AvatarMenu.jsx';
 import {ReaderStrip} from './ReaderChrome.jsx';
 import {bidiElement} from './bidi-display.js';
 import {SolutionText,ProblemText,PromptText} from './SolutionText.jsx';
-import React,{lazy,Suspense,useState,useEffect,useRef,useMemo} from 'react';
 import {TopicContent} from './TopicContent.jsx';
 import {RouteBoundary} from './RouteBoundary.jsx';
 const FigureBlock=lazy(()=>import('./TopicFigure.jsx').then(m=>({default:m.FigureBlock})));

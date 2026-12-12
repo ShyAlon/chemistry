@@ -15,9 +15,9 @@
   "status": "done",
   "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
   "sourceSha256": "dc3bb08a6e7186cd4825676c0d4397e1f3beb40fbc1192fb12b808965d0c48c2",
-  "contentSha256": "c37fcf1f08f06620764cbfe79c85555543fe0d9d045a47fc1ad138e9f3cc1f6e",
-  "unitMapSha256": "e58a98247503e7907fe69310247569bb867d15f5ed5133ad64289292a4721e0f",
-  "figuresSha256": "2632e9162f56010c9bedfde47965a511bfa90714002a6346c0ef05b56b4e9a6a",
+  "contentSha256": "f706c24ec76472166091964af9a01d7035bcf0226fdbd01f68a062397daef8e7",
+  "unitMapSha256": "ddde2e1c9a5f3298143ea524c8ca4b0d2460d857f64ada75f293875b814941a1",
+  "figuresSha256": "139811908349457ad7a25a58622c1177949facbe233908785074fb3bcefef32b",
   "adminPagesAttested": [
    1
   ]
@@ -1381,6 +1381,13 @@
     "theory:E7-t70"
    ],
    "rationale": "Original schematic distinguishing dissolved ions in the solubility product from the pure solid; no source image reproduced."
+  },
+  {
+   "id": "a14",
+   "targets": [
+    "theory:E7-t71"
+   ],
+   "rationale": "Original schematic of one salt approaching its solubility limit at fixed temperature and amount of water; no numerical data or source artwork reproduced."
   }
  ]
 }

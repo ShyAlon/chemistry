@@ -236,9 +236,29 @@ export function KspProduct({accent}){
   </Fig>;
 }
 
+// One salt, fixed water and temperature, after equilibration. Schematic, not data.
+export function SolubilityLimit({ accent }) {
+  return <Fig viewBox="0 0 400 305" label="גבול המסיסות של מלח אחד בכמות מים ובטמפרטורה קבועות. בציר האופקי כמות המלח שנוספה ובציר האנכי הכמות שהתמוססה. לפני הגבול כל התוספת מתמוססת והקו עולה. בגבול התמיסה רוויה. אחריו הקו אופקי כי תוספת מעבר לגבול נשארת מוצקה. התרשים סכמטי וללא ערכים מספריים.">
+    <T x={15} y={40} anchor="start" size={22} fill={C.ink}>גבול המסיסות</T>
+    <T x={75} y={79} size={19} fill={C.ink}>כמות שהתמוססה</T>
+    <Box x={216} y={95} w={147} h={130} fill={C.faint} stroke="none" rx={0}/>
+    <Arrow x1={45} y1={225} x2={373} y2={225} stroke={C.mut} id="sol-limit-x"/>
+    <Arrow x1={45} y1={225} x2={45} y2={87} stroke={C.mut} id="sol-limit-y"/>
+    <L x1={45} y1={114} x2={216} y2={114} stroke={C.mut} dash="4 5"/>
+    <L x1={216} y1={114} x2={216} y2={225} stroke={C.mut} dash="4 5"/>
+    <Curve d="M45 225 L216 114 H363" w={4} stroke={accent||BLUE}/>
+    <Dot cx={216} cy={114} r={5} fill={C.ink}/>
+    <T x={216} y={103} size={19} fill={C.ink}>נקודת הרוויה</T>
+    <T x={131} y={211} size={18} fill={C.ink}>הכול מתמוסס</T>
+    <T x={290} y={164} size={18} fill={C.ink}>התוספת נשארת מוצקה</T>
+    <T x={207} y={253} size={20} fill={C.ink}>כמות מלח שנוספה</T>
+    <T x={206} y={285} size={18} fill={C.mut}>כמות מים וטמפרטורה קבועות</T>
+  </Fig>;
+}
+
 export const gc2E7Figures={
   'ksp-s-forms':KspSForms,'ksp-q-gauge':KspQGauge,'ksp-common-ion':KspCommonIon,
   'ksp-rules-grid':KspRulesGrid,'ksp-selective':KspSelective,'ksp-tool':KspTool,'ksp-equil':KspEquil,
-  'ksp-dissolve-compare':KspDissolveCompare,'ksp-s-count':KspSCount,'ksp-product':KspProduct
+  'ksp-dissolve-compare':KspDissolveCompare,'ksp-s-count':KspSCount,'ksp-product':KspProduct,'solubility-limit':SolubilityLimit
 };
 export const gc2E7Schematic=new Set(['ksp-q-gauge']);

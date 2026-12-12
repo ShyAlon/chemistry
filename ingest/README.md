@@ -276,3 +276,15 @@ is created. Changed extraction evidence requires a separate workbook; there
 is no silent migration of notes. Keep the retained run private and in place
 because views link to its extracts and available previews. Inspect original
 visuals even on pages with text. A matched hash is not a completeness check.
+
+Course totals count only pages from PDFs matching that course's manifest.
+An admitted PDF with an empty text layer still counts; its pages appear in
+an image-review lane. Unverified files are listed separately with any retained
+pages. Folder and filename signals help find candidates, but do not confirm
+membership. A routing conflict or no course hint can leave a file in the
+workbook's top-level discovery list, without extracting it into a course.
+
+For an existing workbook created before this separation, use the same resume
+command above. The new view separates the retained evidence without reading
+original PDFs or altering the original workbook. The retained data cannot
+reconstruct every routing conflict or determine the subject of an unpinned PDF.

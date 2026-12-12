@@ -31,14 +31,14 @@ try {
  for(const course of ids)if(!safeId.test(course)||course==='workbook'||!Object.hasOwn(aliases.courses,course))throw Error('Unknown course ID: '+course);
  external(values.out);
  privateOutputRoot(values.out,repo,source,{create:false});
- const scanned=scan(source,aliases,manifests,{allowUnassigned:true});
+ const scanned=scan(source,aliases,manifests,{allowUnassigned:true,workbookMembership:true});
  if(scanned.errors.length)throw new Error(scanned.errors.join('\n'));
  const out=createPrivateReport(values.out,repo,source), summary=[];
  for(const course of ids)summary.push(sourceDraft({dest:mkdir(path.join(out,course)),source,course,files:scanned.files.filter(f=>f.course===course),pins:manifests[course]??[]}));
- const result={stage:'source-draft-only',summary,unassigned:scanned.files.filter(f=>!f.course).map(f=>f.rel)};
+ const result={stage:'source-draft-only',summary,unassigned:scanned.files.filter(f=>!f.course).map(f=>f.quarantine?`${f.rel} [${f.quarantine}]`:f.rel)};
  json(path.join(out,'extraction.json'),result);
  result.workbook=buildWorkbook({repo,batch:out,out:path.join(out,'workbook'),courses:ids,sourceRoot:source,unassigned:result.unassigned});
  json(path.join(out,'run.json'),result);
  console.log(JSON.stringify({out,summary,workbook:result.workbook},null,1));
- if(summary.some(c=>!c.physicalPages||c.warnings))process.exitCode=1;
+ if(summary.some(c=>(!c.verifiedCoursePages&&!c.unverifiedCandidatePages)||c.warnings))process.exitCode=1;
 }catch(e){console.error(e.message);process.exitCode=2;}

@@ -109,12 +109,28 @@ export function scan(root, al, manifests = {}, opts = {}) {
       if (ext === '.docx' && !head.startsWith('PK')) { f.scanned = false; f.notReal = 'not a real .docx'; }
     }
     const hits = byHash.get(f.sha256) || [];
+    if(opts.workbookMembership){
+      // A folder/prefix is a discovery hint, never course membership.
+      const known=[...new Set(hits.map(h=>h.course))];
+      const first=norm(path.parse(rel).name).split(' ')[0];
+      const pref=norm(path.parse(rel).name).includes(' ')?al.prefixMap.get(first):undefined;
+      f.courseHint=f.course;
+      if(known.length===1&&(!f.course||f.course===known[0])){f.course=known[0];f.how='hash';}
+      else if(known.length||f.course&&pref&&pref!==f.course){
+        f.quarantine=known.length>1?'multiple-manifest-matches':known.length?'manifest-route-conflict':'folder-prefix-conflict';f.course=null;
+      }
+    }else{
     if (!f.course && hits.length) { f.course = hits[0].course; f.how = 'hash'; }
     if (f.course && hits.length && !hits.some(h => h.course === f.course)) {
       errors.push(`${rel}: sits under ${f.course} but its content is listed for ${hits.map(h => h.course).join(', ')}`);
     }
     f.listed = hits.some(h => h.course === f.course);
     f.listedAs = f.listed ? hits.find(h => h.course === f.course).file : null;
+    }
+    if(opts.workbookMembership){
+      f.listed=hits.some(h=>h.course===f.course);
+      f.listedAs=f.listed?hits.find(h=>h.course===f.course).file:null;
+    }
     files.push(f);
   }
   // duplicates by hash within a course, and companion files (same stem, doc/ppt/docx beside a pdf)

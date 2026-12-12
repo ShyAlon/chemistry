@@ -42,5 +42,7 @@ export function sourceDraft({dest,source,course,files,pins}){
  }
  const draft={stage:'source-draft-only',course,notice:'No teaching content, approval, coverage, or review is inferred. Page headings come from the text layer and can be wrong. Inspect original images before classifying pages; text can omit equations, diagrams and scanned pages.',inventory,pages,warnings,topicPlan:[]};
  json(path.join(dest,'source-draft.json'),draft);
- return {course,sourceFiles:inventory.length,physicalPages:pages.length,unclassifiedPages:pages.length,unreadableTextLayers:pages.filter(p=>p.needsImageCheck).length,unverifiedSourceCandidates:inventory.filter(x=>x.state==='unverified-source-candidate').length,warnings:warnings.length,teachingTopicsAuthored:0};
+ const pinned=new Set(inventory.filter(f=>f.state==='matches-current-manifest').map(f=>f.sha256));
+ const verified=pages.filter(p=>pinned.has(p.sourceSha256));
+ return {course,verifiedSourceFiles:inventory.filter(f=>pinned.has(f.sha256)).length,verifiedCoursePages:verified.length,verifiedPagesWithoutText:verified.filter(p=>p.needsImageCheck).length,unverifiedSourceCandidates:inventory.filter(f=>!pinned.has(f.sha256)).length,unverifiedCandidatePages:pages.length-verified.length,warnings:warnings.length,teachingTopicsAuthored:0};
 }

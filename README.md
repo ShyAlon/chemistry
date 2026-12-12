@@ -10,11 +10,17 @@
 
 ```sh
 npm ci
-npm run dev
+node scripts/dev-preview.mjs
 ```
 
 4. פתחו את הכתובת ש-Vite מציג, בדרך כלל `http://127.0.0.1:5173/chemistry/`.
 5. לעצירה: `Ctrl+C` בחלון ה-Terminal.
+
+`node scripts/dev-preview.mjs` בונה גרסת production ומגיש את `dist` באותה תצורת build שבה משתמשת הפריסה: קבצים ממוזערים, טעינה עצלה, הנתיב `/chemistry/` ו-service worker פעיל. אחרי שינוי קוד יש לעצור ולהריץ שוב את הפקודה. אם קיימת גרסה חדשה שממתינה ב-service worker, יש להפעיל את העדכון דרך ממשק האתר.
+
+לפיתוח עם עדכון אוטומטי אפשר להריץ `node scripts/dev-preview.mjs --fast` ולפתוח `http://127.0.0.1:5174/chemistry/`. הפורט הנפרד מבודד את שרת הפיתוח מה-service worker של גרסת ה-production המקומית.
+
+השרת המקומי משתמש באותם שירותי Firebase כמו האתר המפורסם. מקור הדפדפן נשאר מקומי: הרשאות דומיין של Firebase/reCAPTCHA, אחסון הדפדפן ו-HTTPS של GitHub Pages עשויים להתנהג אחרת. אין שימוש בכפילי הבדיקות בזמן הפעלה מקומית רגילה.
 
 ההתקנה הראשונה דורשת אינטרנט להורדת החבילות. הכניסה, סנכרון ההתקדמות וצ'אט ה-AI תלויים בשירותי Firebase ובחיבור רשת. קובצי הלימוד והעיצוב כלולים באתר. בדיקות הדפדפן משתמשות בכפילים מקומיים ואינן פונות לחשבונות או למסדי נתונים חיים. אין צורך לפתוח את `index.html` ישירות.
 
@@ -51,14 +57,17 @@ P7 → P9 → P10 → P3 → P2 → P5 → P6 → P8 → P1 → P4.
 ## למפתחים
 
 ```sh
-npm run build     # גרסת production בתיקיית dist
-npm run preview   # תצוגה מקומית של build
+node scripts/dev-preview.mjs        # build production והפעלה מקומית בפורט 5173
+node scripts/dev-preview.mjs --fast # שרת פיתוח עם hot reload בפורט 5174
+npm run dev                         # פקודת Vite הקיימת, ללא build production
+npm run build                       # build וכל בדיקות השחרור
+npm run preview                     # הגשת dist קיים ללא build מחדש
 npm test          # בדיקות נתונים, חישוב ושמירה
 ```
 
 `src/main.jsx` - רכיבי הממשק; `src/style.css` - עיצוב ו-RTL; `src/logic.js` - לוגיקת בדיקה, צבע ושמירה; `src/content/courses.json` - כל חומר הלימוד. קובץ נעילה מצורף. אין תלות ב-Python בזמן התקנה או הפעלה.
 
-הקוד נמצא במאגר GitHub שנוצר עבור הפרויקט. האתר מופץ דרך GitHub Pages מתוצרי build שנבנים מקומית ונשלחים לענף gh-pages, ללא GitHub Actions. אין רכיב שרת בפרויקט.
+הקוד נמצא במאגר GitHub שנוצר עבור הפרויקט. האתר מופץ דרך GitHub Pages באמצעות GitHub Actions, מתוצרי production שנבדקו ונשמרו בתהליך השחרור. אין רכיב שרת בפרויקט.
 
 ## מקורות קווי הפליטה
 

@@ -576,6 +576,89 @@
    ]
   },
   {
+   "id": "rec3",
+   "title": "תרגול 3: תרמוכימיה",
+   "rows": [
+    {
+     "ref": "Q1",
+     "label": "תרגיל 1",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "E8",
+       "kind": "worked",
+       "id": "19"
+      }
+     ]
+    },
+    {
+     "ref": "Q2",
+     "label": "תרגיל 2",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "E8",
+       "kind": "worked",
+       "id": "20"
+      }
+     ]
+    },
+    {
+     "ref": "Q3",
+     "label": "תרגיל 3",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "E8",
+       "kind": "worked",
+       "id": "21"
+      }
+     ]
+    },
+    {
+     "ref": "Q4",
+     "label": "תרגיל 4, סעיפים א-ב",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "E8",
+       "kind": "worked",
+       "id": "22"
+      }
+     ]
+    },
+    {
+     "ref": "Q5",
+     "label": "תרגיל 5: דוגמה לסעיף א; לסעיפים ב-ג אין פתרון תואם",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "E8",
+       "kind": "worked",
+       "id": "16"
+      },
+      {
+       "topic": "E8",
+       "kind": "theory",
+       "id": "E8-t34"
+      }
+     ]
+    },
+    {
+     "ref": "Q6",
+     "label": "תרגיל 6, סעיפים ב-ד",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "E8",
+       "kind": "worked",
+       "id": "22"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "hw1",
    "title": "תרגיל בית 1: שיווי משקל",
    "rows": [

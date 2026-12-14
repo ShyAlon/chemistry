@@ -43,9 +43,27 @@ const gc2=JSON.parse(fs.readFileSync(new URL('../src/course-exercises-general-ch
 const gc2course=catalogue.courses.find(c=>c.id==='general-chemistry-2');
 const gc2topic=id=>gc2course.topics.find(t=>t.id===id);
 test('GC2 index: each sheet lists exactly the questions of the source sheet',()=>{
- const expected={ex1:5,ex2:5,ex3:6,rec1:5,rec2:6,hw1:8,hw2:7};
+ const expected={ex1:5,ex2:5,ex3:6,rec1:5,rec2:6,rec3:6,hw1:8,hw2:7};
  assert.deepEqual(gc2.sheets.map(s=>s.id),Object.keys(expected));
  for(const s of gc2.sheets)assert.deepEqual(s.rows.map(r=>r.ref),Array.from({length:expected[s.id]},(_,i)=>'Q'+(i+1)),s.id);
+});
+test('GC2 Recitation 3 reuses verified exercises without claiming that the benzene variants are exact',()=>{
+ const rec3=gc2.sheets.find(s=>s.id==='rec3');
+ assert.equal(rec3.rows.at(-1).label,'תרגיל 6, סעיפים ב-ד');
+ const benzene=rec3.rows.find(r=>r.ref==='Q5');
+ assert.match(benzene.label,/לסעיפים ב-ג אין פתרון תואם/);
+ const formula=gc2topic(benzene.links[0].topic).content.worked[Number(benzene.links[0].id)-1];
+ assert.match(formula.title,/של בנזן/);
+ assert.match(formula.content[0],/2C₆H₆\(l\).*−6535.*חשבו ΔH°f של C₆H₆\(l\)/);
+ assert.deepEqual(benzene.links[1],{topic:'E8',kind:'theory',id:'E8-t34'});
+ assert.deepEqual(rec3.rows.map(r=>[r.ref,r.use,r.links[0]]),[
+  ['Q1','data-and-method',{topic:'E8',kind:'worked',id:'19'}],
+  ['Q2','data-and-method',{topic:'E8',kind:'worked',id:'20'}],
+  ['Q3','data-and-method',{topic:'E8',kind:'worked',id:'21'}],
+  ['Q4','data-and-method',{topic:'E8',kind:'worked',id:'22'}],
+  ['Q5','method-only',{topic:'E8',kind:'worked',id:'16'}],
+  ['Q6','data-and-method',{topic:'E8',kind:'worked',id:'22'}],
+ ]);
 });
 test('GC2 index: every link resolves, every row has a link or a stated reason, no locators in display text',()=>{
  const check=l=>{const t=gc2topic(l.topic);assert.ok(t,'topic '+l.topic);const c=t.content||t;

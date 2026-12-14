@@ -350,3 +350,23 @@ text may be incomplete or reordered: check equations and diagrams against
 the original page image. Hash checks do not establish that a claim is true.
 This tool does not select content, write or approve a lesson, edit the prior
 workbook, or support Office extracts in evidence packets. Nothing is uploaded.
+
+### Optional private exercise review queue
+
+Add `--exercise-review-queue` to `scripts/library/ingest-courses.mjs` to add a
+versioned review queue beside each course's retained source draft. This is an
+offline, review-only output. It considers manifest-matched PDF exercise sheets,
+rechecks retained text hashes and suggests source spans for numbered questions.
+Unrecognized layouts, image-only pages and pages with detected answer markers
+are held; a missing marker does **not** establish that a page is answer-free.
+Raw spans can lose equations or reorder text and are not learner prompts.
+
+Queue rows are unapproved and their question, solution and review fields are
+empty. A separate independent review must transcribe the exact givens and
+learner task from the original page, label any added assumptions, and review the
+matched solution and figures. Do not copy a full mixed question/answer slide
+into a learner prompt. The native format can keep the approved problem in the
+first `content` entry and the separate solution only in subsequent entries;
+never use an explanatory first solution step as the problem. The queue is not
+accepted by the content importer and cannot confer approval or publish lessons.
+The default intake and all existing release gates remain unchanged.

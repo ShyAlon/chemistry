@@ -22,8 +22,8 @@ function external(p){
 }
 try {
  process.umask(0o077);
- const {values,positionals}=parseArgs({allowPositionals:true,options:{sources:{type:'string'},out:{type:'string'},'source-only':{type:'boolean'},aliases:{type:'string'},help:{type:'boolean',short:'h'}}});
- if(values.help){console.log('Usage: node scripts/library/ingest-courses.mjs --sources COURSE_ROOT --out PRIVATE_RUNS COURSE_ID [COURSE_ID ...]');process.exit(0);}
+ const {values,positionals}=parseArgs({allowPositionals:true,options:{sources:{type:'string'},out:{type:'string'},'source-only':{type:'boolean'},'exercise-review-queue':{type:'boolean'},aliases:{type:'string'},help:{type:'boolean',short:'h'}}});
+ if(values.help){console.log('Usage: node scripts/library/ingest-courses.mjs --sources COURSE_ROOT --out PRIVATE_RUNS COURSE_ID [COURSE_ID ...] [--exercise-review-queue]');process.exit(0);}
  if(!values.sources||!values.out||!positionals.length)throw Error('Pass --sources, --out and one or more course IDs');
  const ids=[...new Set(positionals)],source=fs.realpathSync(values.sources);
  const {courses}=read(path.join(repo,'src/content/courses.json'));
@@ -80,9 +80,13 @@ try {
  const out=createPrivateReport(values.out,repo,source), summary=[];
  for(const course of ids)summary.push(sourceDraft({dest:mkdir(path.join(out,course)),source,course,files:visible.filter(f=>f.course===course),pins:manifests[course]??[]}));
  const result={stage:'source-draft-only',summary,unassigned:unrouted.map(f=>f.quarantine?`${f.rel} [${f.quarantine}]`:f.rel),discovery};
+ if(values['exercise-review-queue']){
+  const {writeExerciseReviewQueue}=await import('./exercise-review-queue.mjs');
+  result.exerciseReviewQueues=ids.map(course=>writeExerciseReviewQueue({dir:path.join(out,course),pins:manifests[course]??[]}));
+ }
  json(path.join(out,'extraction.json'),result);
  result.workbook=buildWorkbook({repo,batch:out,out:path.join(out,'workbook'),courses:ids,sourceRoot:source,unassigned:result.unassigned,discovery});
  json(path.join(out,'run.json'),result);
- console.log(JSON.stringify({out,summary,workbook:result.workbook},null,1));
+ console.log(JSON.stringify({out,summary,workbook:result.workbook,...(result.exerciseReviewQueues?{exerciseReviewQueues:result.exerciseReviewQueues}:{})},null,1));
  if(summary.some(c=>(!c.verifiedCoursePages&&!c.unverifiedCandidatePages&&!c.verifiedOfficeExtracts&&!c.unverifiedOfficeExtracts)||c.warnings))process.exitCode=1;
 }catch(e){console.error(e.message);process.exitCode=2;}

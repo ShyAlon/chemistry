@@ -43,27 +43,37 @@ const gc2=JSON.parse(fs.readFileSync(new URL('../src/course-exercises-general-ch
 const gc2course=catalogue.courses.find(c=>c.id==='general-chemistry-2');
 const gc2topic=id=>gc2course.topics.find(t=>t.id===id);
 test('GC2 index: each sheet lists exactly the questions of the source sheet',()=>{
- const expected={ex1:5,ex2:5,ex3:6,rec1:5,rec2:6,rec3:6,hw1:8,hw2:7};
+ const expected={ex1:5,ex2:5,ex3:6,rec1:5,rec2:6,rec3:['Q1','Q2','Q3','Q4','Q5א-ב','Q5ג','Q6א','Q6ב-ד'],rec4:['Q1','Q2','Q5א','Q5ב','Q3'],rec5:6,rec6:['Q1','Q3א','Q3ב'],hw1:8,hw2:7};
  assert.deepEqual(gc2.sheets.map(s=>s.id),Object.keys(expected));
- for(const s of gc2.sheets)assert.deepEqual(s.rows.map(r=>r.ref),Array.from({length:expected[s.id]},(_,i)=>'Q'+(i+1)),s.id);
+ for(const s of gc2.sheets)assert.deepEqual(s.rows.map(r=>r.ref),Array.isArray(expected[s.id])?expected[s.id]:Array.from({length:expected[s.id]},(_,i)=>'Q'+(i+1)),s.id);
 });
-test('GC2 Recitation 3 reuses verified exercises without claiming that the benzene variants are exact',()=>{
- const rec3=gc2.sheets.find(s=>s.id==='rec3');
- assert.equal(rec3.rows.at(-1).label,'תרגיל 6, סעיפים ב-ד');
- const benzene=rec3.rows.find(r=>r.ref==='Q5');
- assert.match(benzene.label,/לסעיפים ב-ג אין פתרון תואם/);
- const formula=gc2topic(benzene.links[0].topic).content.worked[Number(benzene.links[0].id)-1];
- assert.match(formula.title,/של בנזן/);
- assert.match(formula.content[0],/2C₆H₆\(l\).*−6535.*חשבו ΔH°f של C₆H₆\(l\)/);
- assert.deepEqual(benzene.links[1],{topic:'E8',kind:'theory',id:'E8-t34'});
- assert.deepEqual(rec3.rows.map(r=>[r.ref,r.use,r.links[0]]),[
-  ['Q1','data-and-method',{topic:'E8',kind:'worked',id:'19'}],
-  ['Q2','data-and-method',{topic:'E8',kind:'worked',id:'20'}],
-  ['Q3','data-and-method',{topic:'E8',kind:'worked',id:'21'}],
-  ['Q4','data-and-method',{topic:'E8',kind:'worked',id:'22'}],
-  ['Q5','method-only',{topic:'E8',kind:'worked',id:'16'}],
-  ['Q6','data-and-method',{topic:'E8',kind:'worked',id:'22'}],
- ]);
+test('GC2 recitation provenance matches the index and distinguishes adaptations from reuse',()=>{
+ const expected={rec3:['data-and-method','data-and-method','data-and-method','data-and-method','data-and-method','adapted-source','data-and-method','data-and-method'],rec4:['data-and-method','adapted-source','adapted-source','adapted-source','adapted-source'],rec5:['adapted-source','adapted-source','adapted-source','data-and-method','adapted-source','adapted-source'],rec6:['adapted-source','adapted-source','adapted-source']};
+ for(const [i,id] of ['rec3','rec4','rec5','rec6'].entries()){
+  const topic=['E8','E9','E10','E11'][i];
+  const sheet=gc2.sheets.find(s=>s.id===id);
+  const map=JSON.parse(fs.readFileSync(new URL('../ingest/general-chemistry-2/coverage/'+topic+'.json',import.meta.url)));
+  const items=map.supportingSources[0].items;
+  assert.deepEqual(sheet.rows.map(r=>r.use),expected[id]);
+  for(const r of sheet.rows){
+   const item=items.find(x=>x.ref===r.ref);assert.equal(item.use,r.use);
+   assert.deepEqual(item.targets,r.links.map(l=>l.kind+':'+l.id));
+  }
+  if(id==='rec6')assert.deepEqual(items.at(-1),{ref:'p16-19',use:'data-and-method',targets:['worked:6','worked:2']});
+ }
+});
+test('GC2 Recitation 3 exposes complete benzene tasks and a balancing prompt, not their answers',()=>{
+ const r3=gc2.sheets.find(s=>s.id==='rec3'), worked=gc2topic('E8').content.worked;
+ assert.deepEqual(r3.rows.map(r=>r.links.map(l=>l.id)),[['19'],['20'],['21'],['22'],['23'],['23'],['24'],['22']]);
+ const [bz,eth]=worked.slice(22);
+ const [benzPrompt,ethPrompt]=[bz,eth].map(w=>JSON.stringify(w.recitationPrompt));
+ assert.match(benzPrompt,/−3267\.4 kJ/);
+ assert.match(benzPrompt,/C₆H₆\(l\) \+ 15\/2 O₂\(g\) → 6CO₂\(g\) \+ 3H₂O\(g\)/);
+ assert.doesNotMatch(benzPrompt,/49\.0|6534\.8|3135\.4|C₆H₆\(g\)/);
+ for(const a of ['+49.0 kJ/mol','+6534.8 kJ','−3135.4 kJ'])assert.ok(JSON.stringify(bz.recitationSolution).includes(a),a);
+ assert.match(ethPrompt,/___ C₂H₅OH\(l\) \+ ___ O₂\(g\) → ___ CO₂\(g\) \+ ___ H₂O\(l\)/);
+ assert.doesNotMatch(ethPrompt,/3O₂|2CO₂|3H₂O/);
+ assert.ok(eth.recitationSolution.some(b=>b.text==='C₂H₅OH(l) + 3O₂(g) → 2CO₂(g) + 3H₂O(l)'));
 });
 test('GC2 index: every link resolves, every row has a link or a stated reason, no locators in display text',()=>{
  const check=l=>{const t=gc2topic(l.topic);assert.ok(t,'topic '+l.topic);const c=t.content||t;

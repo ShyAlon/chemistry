@@ -9,7 +9,7 @@ import './course-exercises.css';
 export {topicFocus,hasExercises} from './course-exercise-routes.js';
 // One exercise index per course; a course without an entry has no exercises page.
 const INDEX={'84101':data84101,'general-chemistry-2':dataGc2,'solid-state':dataSs,'84102':data84102};
-const USE={'data-and-method':'אותם נתונים ואותה שיטה','method-only':'אותה שיטה, מספרים אחרים','not-covered':'לא נכלל'};
+const USE={'data-and-method':'אותם נתונים ואותה שיטה','method-only':'אותה שיטה, מספרים אחרים','adapted-source':'נוסח מותאם','not-covered':'לא נכלל'};
 export const linkHref=(l,courseId='84101')=>'#course/'+courseId+'/'+l.topic+'/'+l.kind+(l.id?'/'+l.id:'');
 export function linkParts(l,topics){
  const t=topics.find(x=>x.id===l.topic);const name=t?t.name:l.topic;

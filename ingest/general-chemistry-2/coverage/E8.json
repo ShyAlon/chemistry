@@ -3,20 +3,35 @@
  "course": "general-chemistry-2",
  "topic": "E8",
  "source": {
-  "sha256": "84d3858f62e730fe758c30cc44878a60fb730c99eb07a1808086c2c7bc2c5bcd",
+  "sha256": "c20933f5d5a38663503baf32a085a30696310db8fe7a6a5237e820151cafd569",
   "kind": "pdf",
   "pageCount": 70,
-  "locatorScheme": "pdf-page"
+  "locatorScheme": "pdf-page",
+  "files": [
+   {
+    "file": "Thermodynamics - תשפה.pdf",
+    "sha256": "edd30a7658e2f6bce95a230618a6b66425ea7ea811561413122a9832e0496146",
+    "pages": "1-66",
+    "firstPage": 1
+   },
+   {
+    "file": "מצגת חזרה.pdf",
+    "sha256": "de026aadbde320e6170e9b5ce3a7a4c030957ffb804a0ade830de7a2d08dc55a",
+    "pages": "3-6",
+    "firstPage": 67
+   }
+  ]
  },
  "authoredBy": [
-  "chat-01M877TRRM1K3AAJ49C7A13K0A"
+  "chat-01M877TRRM1K3AAJ49C7A13K0A",
+  "agent-01M8PAM8CJHSTG6R35CGBNGH39"
  ],
  "semanticReview": {
   "status": "done",
-  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
-  "sourceSha256": "84d3858f62e730fe758c30cc44878a60fb730c99eb07a1808086c2c7bc2c5bcd",
-  "contentSha256": "5bbb83bddd470fbf24539cf85d1f76a15b18456e5b30302543e4e34b9e2dd377",
-  "unitMapSha256": "06833176ca42372eff0e827dcb7e518692f1a5806ea8fca73d791f52b74b199e",
+  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
+  "sourceSha256": "c20933f5d5a38663503baf32a085a30696310db8fe7a6a5237e820151cafd569",
+  "contentSha256": "8de7b8534f48c2f158dc987618329b334238b55e5a650fcae41afad85cf7ad03",
+  "unitMapSha256": "837c87338b1b286531deed0816e444f747ebf07287e79596b31f78c0f1fbd844",
   "figuresSha256": "d39a7678e317ab582b4c10e309200e220c8db8a8d5a7c180fd2c6710f49ea39c",
   "adminPagesAttested": [
    1
@@ -1247,6 +1262,70 @@
     "theory:E8-t51"
    ],
    "rationale": "סימולטור של המחבר להפרש בין ΔH ל-ΔU: שינוי מולי הגז כפול RT, לפי הקשר של הנושא. אינו שקופית."
+  }
+ ],
+ "supportingSources": [
+  {
+   "file": "תרגול 3 - תרמוכימיה.pdf",
+   "sha256": "abebf6c92a5921d3d7ed1dd18cd7b84f46a13723f48c7e12d1c8d58b8851365a",
+   "items": [
+    {
+     "ref": "Q1",
+     "use": "data-and-method",
+     "targets": [
+      "worked:19"
+     ]
+    },
+    {
+     "ref": "Q2",
+     "use": "data-and-method",
+     "targets": [
+      "worked:20"
+     ]
+    },
+    {
+     "ref": "Q3",
+     "use": "data-and-method",
+     "targets": [
+      "worked:21"
+     ]
+    },
+    {
+     "ref": "Q4",
+     "use": "data-and-method",
+     "targets": [
+      "worked:22"
+     ]
+    },
+    {
+     "ref": "Q5א-ב",
+     "use": "data-and-method",
+     "targets": [
+      "worked:23"
+     ]
+    },
+    {
+     "ref": "Q5ג",
+     "use": "adapted-source",
+     "targets": [
+      "worked:23"
+     ]
+    },
+    {
+     "ref": "Q6א",
+     "use": "data-and-method",
+     "targets": [
+      "worked:24"
+     ]
+    },
+    {
+     "ref": "Q6ב-ד",
+     "use": "data-and-method",
+     "targets": [
+      "worked:22"
+     ]
+    }
+   ]
   }
  ]
 }

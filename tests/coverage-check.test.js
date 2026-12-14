@@ -215,6 +215,7 @@ test('supporting sources are validated structurally, hash-pinned against the man
  const tgt=cov().pages.flatMap(p=>p.units).find(u=>u.targets?.length).targets[0];
  const good=()=>[{file:'x.pdf',sha256:'a'.repeat(64),items:[{ref:'Q6',use:'method-only',targets:[tgt]}]}];
  assert.equal(errs(c=>{c.supportingSources=good()}),'');
+ assert.equal(errs(c=>{c.supportingSources=good();c.supportingSources[0].items[0].use='adapted-source'}),'');
  assert.match(errs(c=>{c.supportingSources=good();c.supportingSources[0].sha256='zz'}),/sha256 must be a 64-hex hash/);
  assert.match(errs(c=>{c.supportingSources=good();c.supportingSources[0].items[0].targets=['theory:E5-t998']}),/target not found theory:E5-t998/);
  assert.match(errs(c=>{c.supportingSources=good();c.supportingSources[0].items[0].use='same'}),/use must be/);

@@ -3,21 +3,36 @@
  "course": "general-chemistry-2",
  "topic": "E9",
  "source": {
-  "sha256": "9e29f74035079730602126ecb93a26e6f3214b1b36a4576dacdc25b98372e735",
+  "sha256": "53a8179eac7d216ee2cc912ccbc5c32884771b32621fa7fa989724dd0f0aff20",
   "kind": "pdf",
   "pageCount": 42,
-  "locatorScheme": "pdf-page"
+  "locatorScheme": "pdf-page",
+  "files": [
+   {
+    "file": "Thermodynamics - תשפה.pdf",
+    "sha256": "edd30a7658e2f6bce95a230618a6b66425ea7ea811561413122a9832e0496146",
+    "pages": "67-104",
+    "firstPage": 1
+   },
+   {
+    "file": "מצגת חזרה.pdf",
+    "sha256": "de026aadbde320e6170e9b5ce3a7a4c030957ffb804a0ade830de7a2d08dc55a",
+    "pages": "15-18",
+    "firstPage": 39
+   }
+  ]
  },
  "authoredBy": [
-  "chat-01M877TRRM1K3AAJ49C7A13K0A"
+  "chat-01M877TRRM1K3AAJ49C7A13K0A",
+  "agent-01M8PAM8CJHSTG6R35CGBNGH39"
  ],
  "semanticReview": {
   "status": "done",
-  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
-  "sourceSha256": "9e29f74035079730602126ecb93a26e6f3214b1b36a4576dacdc25b98372e735",
-  "contentSha256": "115039031e7fe49eb2ee49660524a26c2fdf85e589327930efae81622296eda1",
-  "unitMapSha256": "03cc01ff6207887d59238f0125aef33ce60f665e0f2c4795a481a5ffe9e8254b",
-  "figuresSha256": "d39a7678e317ab582b4c10e309200e220c8db8a8d5a7c180fd2c6710f49ea39c",
+  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
+  "sourceSha256": "53a8179eac7d216ee2cc912ccbc5c32884771b32621fa7fa989724dd0f0aff20",
+  "contentSha256": "38a8d4afd909ef409a1cfcad78645c5815cb1b2daabf55e7414a1953296c7967",
+  "unitMapSha256": "9a0385afb0e33272e9f3cc77d601c4aff0c30fbd99ebb596fb4cace1960f4c64",
+  "figuresSha256": "481da7c73844758c0079d8ae2e8dad7fa9129c9153fc861557c02867dfb8909f",
   "adminPagesAttested": []
  },
  "pages": [
@@ -783,6 +798,49 @@
     "theory:E9-t40"
    ],
    "rationale": "סימולטור של המחבר לכיוון התגובה לפי Q מול K כש-ΔG° חיובי (שורת +10 מהטבלה של הנושא). אינו שקופית."
+  }
+ ],
+ "supportingSources": [
+  {
+   "file": "תרגול 4 - תרמודינמיקה.pdf",
+   "sha256": "edb86f4ce4278bfe2bd8b69195c1d3a5e7c9318500ad0b11a3f7bade7c8e88c3",
+   "items": [
+    {
+     "ref": "Q1",
+     "use": "data-and-method",
+     "targets": [
+      "worked:14"
+     ]
+    },
+    {
+     "ref": "Q2",
+     "use": "adapted-source",
+     "targets": [
+      "worked:15"
+     ]
+    },
+    {
+     "ref": "Q5א",
+     "use": "adapted-source",
+     "targets": [
+      "worked:16"
+     ]
+    },
+    {
+     "ref": "Q5ב",
+     "use": "adapted-source",
+     "targets": [
+      "worked:17"
+     ]
+    },
+    {
+     "ref": "Q3",
+     "use": "adapted-source",
+     "targets": [
+      "worked:18"
+     ]
+    }
+   ]
   }
  ]
 }

@@ -171,6 +171,17 @@
     "package.json",
     "package-lock.json"
    ]
+  },
+  "general-chemistry-2/E9": {
+   "roots": [
+    "figures.jsx",
+    "style.css",
+    "RecitationBlocks.jsx"
+   ],
+   "extraFiles": [
+    "package.json",
+    "package-lock.json"
+   ]
   }
  },
  "legacyUnaudited": [

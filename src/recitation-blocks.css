@@ -1,0 +1,7 @@
+.recitation-blocks { min-width: 0; }
+.recitation-graph { margin: 1rem 0; }
+.recitation-graph img { display: block; width: min(100%, 41.25rem); height: auto; border-radius: .75rem; }
+.recitation-table { max-width: 100%; overflow: auto; }
+.recitation-table table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.recitation-table th, .recitation-table td { text-align: center; padding: .45rem .25rem; border-bottom: 1px solid #435268; }
+.recitation-table tbody th bdi { white-space: nowrap; }

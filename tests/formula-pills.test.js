@@ -82,6 +82,16 @@ test('acronym and notation leaks do not pill',()=>{
  assert.deepEqual(found('CO₂ ו-NaCl'),['CO₂','NaCl']);
 });
 
+test('GC2 kinetics: the third-body mechanism intermediate and sulfuryl chloride render whole',()=>{
+ for(const [token,composition] of [['H₂I','H₂I'],['SO₂Cl₂','Cl₂O₂S']]){
+  const sample='הנוסחה '+token+' נשמרת';
+  assert.deepEqual(found(sample),[token]);
+  assert.deepEqual(rendered(sample),[token]);
+  assert.equal(formulaPieces(sample).map(x=>typeof x==='string'?x:x.text).join(''),sample);
+  assert.equal(formulaMolarMass(token),formulaMolarMass(composition));
+ }
+});
+
 // Reviewed snapshot of every distinct pill token in the content JSON. A new token fails this test until someone
 // reads it and confirms it is a real formula or ion, then regenerates the snapshot with UPDATE_PILL_SNAPSHOT=1.
 test('corpus: the set of distinct pill tokens equals the reviewed snapshot',()=>{

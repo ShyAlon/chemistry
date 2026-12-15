@@ -83,3 +83,47 @@ test('n solve at very low pressure finds the gas root, Z near 1',()=>{
   assert.ok(Math.abs((+p+ +a*r.answer**2/(+v)**2)*(+v-r.answer*+b)-r.answer*R*+t)<1e-9*Math.max(1,+p*+v));
  }
 });
+
+test('amount steps substitute converted input units and reproduce the first iteration',()=>{
+ const input={mode:'n',vals:{p:'405.3',v:'2500',t:'35',a:'4.17',b:'0.03707'},units:{p:'kPa',v:'mL',t:'°C'}};
+ const r=realGasResult(input);assert.equal(r.status,'ok');assert.equal(r.answerText,'n = 0.4038 mol');
+ const P=405.3/101.325,V=2500/1000,T=35+273.15,a=4.17,b=0.03707;
+ const coefficientLines=r.steps.find(s=>s.title==='מציבים במשוואה המעוקבת').lines;
+ const check=(line,unit,wanted)=>{
+  assert.ok(line.endsWith(' '+unit));const n=Number(line.slice(0,-unit.length-1).split(' = ').at(-1).replace('−','-'));
+  assert.ok(Math.abs(n-wanted)<=5e-6*Math.max(1,Math.abs(wanted)), `${line} differs from ${wanted}`);
+ };
+ assert.ok(coefficientLines[0].includes('4.17 L²·atm/mol² × 0.03707 L/mol')&&coefficientLines[0].includes('(2.5 L)²'));
+ assert.ok(coefficientLines[2].includes('308.15 K')&&coefficientLines[2].includes('4 atm × 0.03707 L/mol'));
+ check(coefficientLines[0],'L·atm/mol³',a*b/(V*V));check(coefficientLines[1],'L·atm/mol²',-a/V);
+ check(coefficientLines[2],'L·atm/mol',R*T+P*b);check(coefficientLines[3],'L·atm',-P*V);
+ const first=r.steps.find(s=>s.title==='פותרים בהצבות חוזרות').lines;
+ const n0=P*V/(R*T),p0=P+a*n0*n0/(V*V),free0=V-b*n0;
+ assert.ok(first[1].includes('4 atm')&&first[1].includes('0.395463 mol'));assert.ok(first[2].includes('0.03707 L/mol')&&first[2].includes('2.5 L'));
+ check(first[1],'atm',p0);check(first[2],'L',free0);check(first[3],'mol',p0*free0/(R*T));
+});
+
+test('the ideal comparison is a pure mathematical run with an unchanged value',()=>{
+ const r=realGasResult(REAL_EXAMPLES[0]);assert.equal(r.answerText,'P = 22.12 atm, Z = 0.8987');
+ assert.equal(r.steps.at(-1).lines[0],'P(ideal) = nRT / V = 24.618 atm');
+});
+
+test('tiny volume: nonphysical ideal guess cannot be taught as convergent iteration',()=>{
+ const r=realGasResult({mode:'n',vals:{p:'800',v:'1e-11',t:'300',a:'4.17',b:'0.03707'}});
+ assert.equal(r.status,'ok');assert.equal(r.answerText,'n = 2.177×10⁻¹⁰ mol');assert.equal(r.iterations,false);
+ assert.ok(r.n0>1e-11/0.03707&&r.answer>0&&r.answer<1e-11/0.03707);
+ const all=r.steps.flatMap(s=>[s.why,...s.lines]).join('\n');
+ assert.ok(all.includes('ההצבות החוזרות לא נתנו תוצאה שימושית')&&all.includes('בשיטה נומרית'));
+ assert.ok(!all.includes('n₁ =')&&!all.includes('−4.32572')&&!all.includes('במדויק')&&!all.includes('בחינה לא תבקש'));
+ assert.ok(Math.abs((r.answer*R*300/(1e-11-r.answer*0.03707)-4.17*r.answer*r.answer/(1e-11)**2)-800)<1e-3);
+});
+
+test('a physical starting guess can still leave the valid interval, so hide hand iterates',()=>{
+ const P=20,V=1,T=100,a=4.17,b=0.03707;
+ const r=realGasResult({mode:'n',vals:{p:P,v:V,t:T,a,b}});
+ assert.equal(r.status,'ok');assert.equal(r.iterations,false);assert.equal(r.answerText,'n = 24.86 mol');
+ const next=x=>(P+a*x*x/(V*V))*(V-x*b)/(R*T);
+ assert.ok(r.n0>0&&r.n0<V/b&&next(r.n0)>0&&next(r.n0)<V/b&&next(next(next(r.n0)))>V/b);
+ assert.ok(r.steps.some(s=>s.lines.includes('ההצבות החוזרות לא נתנו תוצאה שימושית.')));
+ assert.ok(!r.steps.flatMap(s=>s.lines).some(line=>line.startsWith('n₁ =')));
+});

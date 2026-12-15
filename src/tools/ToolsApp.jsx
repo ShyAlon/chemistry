@@ -50,6 +50,9 @@ function Stepper({label,value,min,max,canUp,canDown,onChange,id}){
  </div>;
 }
 
+// Treat each decimal angle and its degree sign as one LTR unit in Hebrew.
+const VseprAngle=({text})=>/[א-ת]/.test(text)?text.split(/(\d+(?:\.\d+)?°|[A-Za-z][A-Za-z0-9₀-₉]*)/g).map((part,i)=>i%2?<bdi key={i} dir="ltr" className="bidi-short">{part}</bdi>:part):<bdi dir="ltr">{text}</bdi>;
+
 function VseprTool({initial}){
  const [x,setX]=useState(initial.x),[e,setE]=useState(initial.e);
  useEffect(()=>{markSeen('vsepr')},[]);
@@ -75,11 +78,11 @@ function VseprTool({initial}){
     <div><h2>{r.shape}</h2>
      <dl><dt>סוג</dt><dd dir="ltr">{r.type}{r.example?' · '+r.example:''}</dd>
       <dt>גיאומטריית אזורי האלקטרונים</dt><dd>{r.electron}</dd>
-      <dt>זווית קשר</dt><dd><Ltr text={r.angle}/></dd></dl>
+      <dt>זווית קשר</dt><dd><VseprAngle text={r.angle}/></dd></dl>
     </div>
    </div>
    <div className="tool-steps mo-steps">{r.steps.map((s,i)=><details className="tool-step" key={i+s.title} open><summary><span className="n" dir="ltr">{i+1}</span>{s.title}</summary>
-    <p className="line"><Line text={s.line}/></p><p className="why">{s.why}</p></details>)}</div>
+    <p className="line">{i===r.steps.length-1?<VseprAngle text={s.line}/>:<Line text={s.line}/>}</p><p className="why">{s.why}</p></details>)}</div>
   </section>}
   <nav className="tool-links" aria-label="תרגול קשור"><a href="#/references/geometry">טבלת הגאומטריות</a><a href="#/course/84102/P14">הנושא: מבנה לואיס, רזוננס, VSEPR וקוטביות</a><a href="#/tools">כל הכלים</a></nav>
  </main>;

@@ -58,18 +58,37 @@ function nResult(input){
  if(!roots.length)return {status:'invalid',mode,bad:[{k:'p',why:'noroot'}]};
  const n=roots[0],top=V/b,n0=P*V/(R*T),free=V-n*b;
  const conv=[['p',P],['v',V],['t',T]].filter(([k])=>(k==='p'?pu:units[k])!==BASE[k]).map(([k,x])=>convLine(k,num[k],k==='p'?pu:units[k],x));
- // successive substitution: the way to do it by hand
+ // Show hand iteration only if the initial guess and every iterate stay physical
+ // and it reaches the already selected numerical root at a relative tolerance.
+ const physical=x=>Number.isFinite(x)&&x>0&&x<top&&V-x*b>0;
  const it=[];let x=n0,conv_ok=false;
- for(let i=0;i<60;i++){x=(P+a*x*x/(V*V))*(V-x*b)/(R*T);if(i<3)it.push(x);if(Math.abs(x-n)<1e-9*Math.max(1,n)){conv_ok=true;break}}
+ if(physical(x))for(let i=0;i<60;i++){
+  x=(P+a*x*x/(V*V))*(V-x*b)/(R*T);
+  if(!physical(x))break;
+  if(i<3)it.push(x);
+  if(Math.abs(x-n)/n<=1e-9){conv_ok=true;break}
+ }
  const c3=a*b/(V*V),c2=-a/V,c1=R*T+P*b,c0=-P*V;
+ const initialPressure=P+a*n0*n0/(V*V),initialFree=V-n0*b;
+ const coefficients=[
+  `(ab / V²) = (${fmt(a)} L²·atm/mol² × ${fmt(b)} L/mol) / (${fmt(V)} L)² = ${fmt(c3)} L·atm/mol³`,
+  `−(a / V) = −(${fmt(a)} L²·atm/mol²) / (${fmt(V)} L) = ${fmt(c2)} L·atm/mol²`,
+  `RT + Pb = (${R} L·atm/(mol·K) × ${fmt(T)} K) + (${fmt(P)} atm × ${fmt(b)} L/mol) = ${fmt(c1)} L·atm/mol`,
+  `−PV = −(${fmt(P)} atm × ${fmt(V)} L) = ${fmt(c0)} L·atm`
+ ];
+ const firstIteration=()=>[
+  `P + an₀² / V² = ${fmt(P)} atm + (${fmt(a)} L²·atm/mol² × (${fmt(n0)} mol)²) / (${fmt(V)} L)² = ${fmt(initialPressure)} atm`,
+  `V − n₀b = ${fmt(V)} L − ${fmt(n0)} mol × ${fmt(b)} L/mol = ${fmt(initialFree)} L`,
+  `n₁ = (${fmt(initialPressure)} atm × ${fmt(initialFree)} L) / (${R} L·atm/(mol·K) × ${fmt(T)} K) = ${fmt(it[0])} mol`
+ ];
  const Pchk=pOf(n,V,T,a,b),Z=P*V/(n*R*T);
  const steps=[
   {title:'הנוסחה והנעלם',lines:['(P + an² / V²)(V − nb) = nRT','(ab / V²)n³ − (a / V)n² + (RT + Pb)n − PV = 0',`R = ${R} L·atm/(mol·K)`],why:'n מופיע בשני מקומות, ולכן המשוואה מעוקבת ב־n ואי אפשר לבודד אותו בצעד אחד. פותחים סוגריים ומעבירים הכול לצד אחד.'},
   {title:'ממירים ליחידות של R',lines:conv.length?conv:['כל הערכים כבר ביחידות של R'],why:'לחץ באטמוספרות, נפח בליטרים וטמפרטורה בקלווין. a ו־b כבר ב־L²·atm/mol² וב־L/mol.'},
-  {title:'ניחוש התחלתי מגז אידיאלי',lines:[`n₀ = PV / (RT) = (${fmt(P)} atm × ${fmt(V)} L) / (${R} L·atm/(mol·K) × ${fmt(T)} K) = ${fmt(n0)} mol`],why:'מתחילים מכמות החומר שהייתה יוצאת אילו הגז היה אידיאלי. הגז האמיתי קרוב אליה.'},
-  {title:'מציבים במשוואה המעוקבת',lines:[`(ab / V²) = ${fmt(c3)}`,`−(a / V) = ${fmt(c2)}`,`RT + Pb = ${fmt(c1)}`,`−PV = ${fmt(c0)}`,`${fmt(c3)} n³ ${c2<0?'−':'+'} ${fmt(Math.abs(c2))} n² + ${fmt(c1)} n ${c0<0?'−':'+'} ${fmt(Math.abs(c0))} = 0`],why:'כל המקדמים הם מספרים אחרי ההצבה. נשאר למצוא את n.'},
-  ...(conv_ok?[{title:'פותרים בהצבות חוזרות',lines:['n = (P + an² / V²)(V − nb) / (RT)',...it.map((v,i)=>`n${'₁₂₃'[i]} = ${fmt(v)} mol`),'ממשיכים עד שהערך מפסיק להשתנות'],why:'מציבים את הניחוש באגף ימין ומקבלים ניחוש טוב יותר. אחרי כמה סיבובים הערך מתייצב. בחינה לא תבקש יותר משלושה סיבובים.'}]:[]),
-  {title:'התוצאה',lines:[`n = ${fmt(n,4)} mol`,`V − nb = ${fmt(V)} L − ${fmt(n)} mol × ${fmt(b)} L/mol = ${fmt(free)} L`,...(roots.length>1?[`פתרונות נוספים של המשוואה: ${roots.slice(1).map(r=>fmt(r,4)).join(', ')} mol`]:[])],why:'הכלי פותר את המשוואה המעוקבת במדויק, ולכן התוצאה לא תלויה במספר הסיבובים.'+(roots.length>1?' בטמפרטורה הזאת למשוואה יש כמה פתרונות מתמטיים. הפתרון הקטן הוא מצב של גז. הגדולים הם צפיפות של נוזל או מצב לא יציב, ולכן לא משתמשים בהם.':'')},
+  {title:'ניחוש התחלתי מגז אידיאלי',lines:[`n₀ = PV / (RT) = (${fmt(P)} atm × ${fmt(V)} L) / (${R} L·atm/(mol·K) × ${fmt(T)} K) = ${fmt(n0)} mol`],why:'מתחילים מכמות החומר שהייתה יוצאת אילו הגז היה אידיאלי. זו נקודת התחלה לבדיקה, לא תוצאה של מודל ואן דר ואלס.'},
+  {title:'מציבים במשוואה המעוקבת',lines:[...coefficients,`${fmt(c3)} n³ ${c2<0?'−':'+'} ${fmt(Math.abs(c2))} n² + ${fmt(c1)} n ${c0<0?'−':'+'} ${fmt(Math.abs(c0))} = 0`],why:'המקדמים מוצגים אחרי ההצבה ובעיגול. נשאר למצוא את כמות החומר.'},
+  ...(conv_ok?[{title:'פותרים בהצבות חוזרות',lines:['n = (P + an² / V²)(V − nb) / (RT)',...firstIteration(),...it.slice(1).map((v,i)=>`n${'₂₃'[i]} = ${fmt(v)} mol`),'ממשיכים עד שהערך מפסיק להשתנות'],why:'במקרה הזה ההצבות מתכנסות לפתרון. הערכים המוצגים מעוגלים.'}]:[{title:'הצבות חוזרות',lines:['ההצבות החוזרות לא נתנו תוצאה שימושית.'],why:'הכלי מוצא את הפתרון בשיטה נומרית במקום להסתמך על ההצבות.'}]),
+  {title:'התוצאה',lines:[`n = ${fmt(n,4)} mol`,`V − nb = ${fmt(V)} L − ${fmt(n)} mol × ${fmt(b)} L/mol = ${fmt(free)} L`,...(roots.length>1?[`פתרונות נוספים של המשוואה: ${roots.slice(1).map(r=>fmt(r,4)).join(', ')} mol`]:[])],why:'הכלי מוצא את הפתרון של המשוואה בשיטה נומרית, בלי להסתמך על מספר הסיבובים בהצבות החוזרות.'+(roots.length>1?' בטמפרטורה הזאת למשוואה יש כמה פתרונות מתמטיים. הפתרון הקטן הוא מצב של גז. הגדולים הם צפיפות של נוזל או מצב לא יציב, ולכן לא משתמשים בהם.':'')},
   {title:'בדיקה',lines:[`P = nRT / (V − nb) − an² / V² = ${fmt(Pchk,6)} atm`,`הלחץ שנתנו: ${fmt(P)} atm`,`Z = PV / (nRT) = ${fmt(Z,4)}`],why:'מציבים את n בחזרה בנוסחת הלחץ. אם יוצא הלחץ שנתנו, n נכון.'}
  ];
  return {status:'ok',mode,answer:n,unit:'mol',roots,Z,n0,iterations:conv_ok,answerText:`n = ${fmt(n,4)} mol`,warn:roots.length>1?'multi':'',steps};
@@ -123,6 +142,6 @@ export function realGasResult(input){
    {title:'איבר הדחייה',lines:[`nRT / (V − nb) = (${fmt(n)} mol × ${R} L·atm/(mol·K) × ${fmt(T)} K) / ${fmt(free)} L = ${fmt(rep)} atm`],why:'זה הלחץ אם יש רק נפח מולקולרי, בלי משיכה.'},
    {title:'איבר המשיכה',lines:[`an² / V² = (${fmt(a)} L²·atm/mol² × (${fmt(n)} mol)²) / (${fmt(V)} L)² = ${fmt(att)} atm`],why:'המשיכה בין המולקולות מורידה את הלחץ.'},
    {title:'הלחץ',lines:[`P = ${fmt(rep)} atm − ${fmt(att)} atm = ${fmt(P,4)} atm`],why:'לשם השוואה, לגז אידיאלי הלחץ היה nRT / V.'},
-   {title:'לחץ אידיאלי ומקדם דחיסות',lines:[`P אידיאלי = nRT / V = ${fmt(Pid)} atm`,`Z = PV / (nRT) = (${fmt(P,6)} atm × ${fmt(V)} L) / (${fmt(n)} mol × ${R} L·atm/(mol·K) × ${fmt(T)} K) = ${fmt(Z,4)}`],why:'Z קטן מ־1 כשהמשיכה חשובה יותר, וגדול מ־1 כשהנפח המולקולרי חשוב יותר.'}
+   {title:'לחץ אידיאלי ומקדם דחיסות',lines:[`P(ideal) = nRT / V = ${fmt(Pid)} atm`,`Z = PV / (nRT) = (${fmt(P,6)} atm × ${fmt(V)} L) / (${fmt(n)} mol × ${R} L·atm/(mol·K) × ${fmt(T)} K) = ${fmt(Z,4)}`],why:'Z קטן מ־1 כשהמשיכה חשובה יותר, וגדול מ־1 כשהנפח המולקולרי חשוב יותר.'}
   ]};
 }

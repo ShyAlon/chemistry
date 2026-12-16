@@ -101,13 +101,13 @@ try{
    await js(`document.querySelector('.el-card-close').click()`);await wait(200);
   }
  }
- // Top bar on phones: Study Day stays, the other entries live in the "עוד" menu; wide screens keep every button.
+ // Topic top bar on phones: sections, Study Day and Tools stay visible; secondary entries are in "עוד".
  for(const width of [320,390]){
   await call('Emulation.setDeviceMetricsOverride',{width,height:700,deviceScaleFactor:1,mobile:false});
   await call('Page.navigate',{url:origin+'/chemistry/index.html#/course/84101/G1'});await ready('.header-tools');await wait(500);
-  const bar=await js(`(()=>({h:document.querySelector('.header').getBoundingClientRect().height,over:document.documentElement.scrollWidth>innerWidth,shown:[...document.querySelectorAll('.header-tools button')].filter(e=>getComputedStyle(e).display!=='none'&&!e.closest('.hd-more-panel')).map(e=>e.textContent.trim())}))()`);
+  const bar=await js(`(()=>({h:document.querySelector('.header').getBoundingClientRect().height,over:document.documentElement.scrollWidth>innerWidth,shown:[...document.querySelectorAll('.header-tools button')].filter(e=>e.getClientRects().length&&!e.closest('.hd-more-panel')).map(e=>e.innerText.trim())}))()`);
   if(width<=520)assert.equal(bar.h,104,'phone bar at '+width);assert.ok(!bar.over,'no horizontal overflow at '+width);
-  assert.deepEqual(bar.shown.map(t=>t.replace(/\s*▾/,'')),['יום לימוד','כלים','עוד'],'three buttons on the phone bar at '+width);
+  assert.deepEqual(bar.shown.map(t=>t.replace(/\s*▾/,'')),['קטעים','יום לימוד','כלים','עוד'],'four visible topic buttons on the phone bar at '+width);
   await js(`document.querySelector('.hd-more-btn').click()`);await wait(200);
   const menu=await js(`(()=>({exp:document.querySelector('.hd-more-btn').getAttribute('aria-expanded'),items:[...document.querySelectorAll('.hd-more-item')].map(e=>[e.textContent,Math.round(e.getBoundingClientRect().height)])}))()`);
   assert.equal(menu.exp,'true');assert.deepEqual(menu.items.map(i=>i[0]),['כל הקורסים','מקראות','על המעבדה']);assert.ok(menu.items.every(i=>i[1]>=44),'44px menu items at '+width);
@@ -304,8 +304,8 @@ try{
  }
  await call('Emulation.setDeviceMetricsOverride',{width:1280,height:700,deviceScaleFactor:1,mobile:false});
  await call('Page.navigate',{url:origin+'/chemistry/index.html#/course/84101/G1'});await ready('.header-tools');await wait(500);
- const wide=await js(`[...document.querySelectorAll('.header-tools button')].filter(e=>getComputedStyle(e).display!=='none'&&!e.closest('.hd-more')).map(e=>e.textContent.trim())`);
- assert.deepEqual(wide,['כל הקורסים','יום לימוד','כלים','מקראות','על המעבדה'],'wide screens keep every button on the bar');
+ const wide=await js(`[...document.querySelectorAll('.header-tools button')].filter(e=>e.getClientRects().length&&!e.closest('.hd-more')).map(e=>e.innerText.trim())`);
+ assert.deepEqual(wide,['ניווט בנושא','כל הקורסים','יום לימוד','כלים','מקראות','על המעבדה'],'wide screens keep every button on the bar');
  // Equation lines cut out of Hebrew paragraphs (Inorganic P15/P16 and GC1): boxed, inside the screen, 18px or larger, text intact.
  for(const width of [320,390,1280]){
   await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<500});

@@ -12,11 +12,11 @@ export function topicFormulas(courseId,topicId){
  return formulaCourses.find(c=>c.id===courseId)?.topics.find(t=>t.id===topicId)||null;
 }
 
-export function TopicFormulas({courseId,topic}){
+export function TopicFormulas({courseId,topic,sidebarAnchor=false}){
  const data=topicFormulas(courseId,topic.id);
  if(!data)return null;
  return <>
-  <div className="lesson-intro"><span className="eyebrow">נוסחאות / {topic.id}</span><h2>הנוסחאות של הנושא, ליד התרגיל.</h2>
+  <div className="lesson-intro" id={sidebarAnchor?'topic-formulas-start':undefined} data-topic-target={sidebarAnchor||undefined} tabIndex={sidebarAnchor?-1:undefined}><span className="eyebrow">נוסחאות / {topic.id}</span><h2>הנוסחאות של הנושא, ליד התרגיל.</h2>
    <p className="muted">אותן נוסחאות כמו בדף הנוסחאות של הקורס. ריחוף, מקלדת או הקשה על נוסחה מציגים את מקרא הסמלים שלה.</p></div>
   <section className="panel ref-topic topic-formulas">
    <dl className="ref-items">{data.items.map(([label,expr,note,symbols],i)=><div key={i}>

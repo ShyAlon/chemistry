@@ -306,6 +306,30 @@ window.__setField=(el,v)=>{const proto=el.tagName==='TEXTAREA'?HTMLTextAreaEleme
   await mouse(640,125);
   assert.equal(await js("!!document.querySelector('.pomo-panel')"),false,'outside desktop click closes the settings');
   assert.equal(await js(`JSON.parse(localStorage.getItem(${JSON.stringify(KEY)})).endsAt`),deadline,'desktop dismissal also preserves the deadline');
+
+  // Hover is passive: it must not take focus from an active timer field.
+  const move=async(x,y)=>call('Input.dispatchMouseEvent',{type:'mouseMoved',x,y,buttons:0});
+  const pillAgain=await rect('.pomo-chip');await mouse(pillAgain.l+pillAgain.w/2,pillAgain.t+pillAgain.h/2);await ready('.pomo-panel');
+  await js(`document.querySelector('.pomo-settings summary').click()`);await ready('.pomo-settings[open]');
+  await js(`document.querySelector('#pomo-focus').focus()`);
+  await move(640,180);await move(1255,180);await wait(450);
+  assert.equal(await js("!!document.querySelector('.topic-sidebar[open]')"),false,'right-edge hover yields while a timer field is focused');
+  assert.equal(await js("document.activeElement?.matches('#pomo-focus')"),true,'the timer field keeps focus');
+  await shot('pomodoro-hover-keeps-timer-focus');
+  // Leave the edge and take focus out of the field without clicking outside.
+  // Now hover may open the drawer on top of settings; it gets Escape first.
+  await move(640,180);
+  await js(`document.querySelector('.pomo-chip').focus()`);
+  await move(1255,180);await ready('.topic-sidebar[open]');
+  assert.equal(await js("!!document.querySelector('.pomo-panel')"),true,'hover did not click outside timer settings');
+  await key('Escape',27);
+  for(let i=0;i<70&&await js("!!document.querySelector('.topic-sidebar[open]')");i++)await wait(40);
+  assert.equal(await js("!!document.querySelector('.topic-sidebar[open]')"),false,'first Escape closes the drawer');
+  assert.equal(await js("!!document.querySelector('.pomo-panel')"),true,'first Escape leaves timer settings open');
+  await key('Escape',27);
+  assert.equal(await js("!!document.querySelector('.pomo-panel')"),false,'next Escape closes timer settings');
+  assert.equal(await js("document.activeElement?.matches('.pomo-chip')"),true,'focus returns to the timer button');
+  assert.equal(await js(`JSON.parse(localStorage.getItem(${JSON.stringify(KEY)})).endsAt`),deadline,'the hover and Escape sequence preserves the deadline');
  }
  console.log('Pomodoro browser PASSED: default-on chip, no overlap with chat, 320/390/1280 layouts, countdown, reload by end time, pause, settings, actual repeat cadence and Stop, stale silent completion, two-tab completion with one sound train, cross-tab dismissal, round count, sidebar coexistence and panel dismissal.');
 }finally{ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}

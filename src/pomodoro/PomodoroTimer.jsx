@@ -10,6 +10,8 @@ const SOUND_LABELS={bell:'פעמון',tap:'נקישה',tone:'צליל רך'};
 const AMBIENT_LABELS={off:'כבוי',rain:'גשם',spring:'מעיין מבעבע',shore:'חוף ים'};
 const LABELS={focus:'ריכוז',rest:'הפסקה',long:'הפסקה ארוכה'};
 const load=()=>{try{const raw=localStorage.getItem(STORAGE_KEY);return raw?parseStored(raw,Date.now()):createState(Date.now())}catch{return createState(Date.now())}};
+const DISMISS_KEY=`${STORAGE_KEY}:dismissed`;
+const wasDismissed=end=>{try{return localStorage.getItem(DISMISS_KEY)===String(end)}catch{return false}};
 const save=s=>{try{localStorage.setItem(STORAGE_KEY,serialize(s))}catch{}};
 
 function NumberField({id,label,value,range,onCommit}){
@@ -30,7 +32,12 @@ export function PomodoroTimer(){
  const commit=next=>{ref.current=next;setS(next);save(next)};
  const run=(fn)=>{const t=Date.now();commit(fn(ref.current,t));setNow(t)};
  const stopAlarm=()=>{silenced.current=ref.current.completion?.end??null;alarm.current?.();alarm.current=null;setRinging(false);};
- const dismiss=()=>{stopAlarm();setNotice('');};
+ const clearNotice=()=>{stopAlarm();setNotice('');};
+ const dismiss=()=>{
+  const end=ref.current.completion?.end;
+  if(end!=null)try{localStorage.setItem(DISMISS_KEY,String(end))}catch{}
+  clearNotice();
+ };
  const prepareAudio=()=>{
   if(!audio.current||audio.current.state==='closed')audio.current=alarmAudio();
   if(audio.current&&audio.current.state!=='running')audio.current.resume().catch(()=>{});
@@ -45,7 +52,7 @@ export function PomodoroTimer(){
   const eligible=()=>{
    const {completion,settings}=ref.current;
    return mounted.current&&!document.hidden&&completion?.end===c.end&&silenced.current!==c.end&&
-    settings.sound&&settings.volume>0&&Date.now()-c.end<=(settings.alarmPlays-1)*settings.alarmGap*1000+1250;
+    settings.sound&&settings.volume>0&&!wasDismissed(c.end)&&Date.now()-c.end<=(settings.alarmPlays-1)*settings.alarmGap*1000+1250;
   };
   if(!eligible())return;
   if(!audio.current||audio.current.state==='closed')audio.current=alarmAudio();
@@ -65,7 +72,7 @@ export function PomodoroTimer(){
    const settings=ref.current.settings;
    alarm.current?.();
    alarm.current=startAlarm({end:c.end,plays:settings.alarmPlays,gap:settings.alarmGap*1000,onActive:setRinging,
-    play:()=>audio.current?.state==='running'?playCue(settings.soundKind,c.event==='focus-done'?'break':'focus',settings.volume,audio.current):undefined});
+    play:()=>!document.hidden&&!wasDismissed(c.end)&&audio.current?.state==='running'?playCue(settings.soundKind,c.event==='focus-done'?'break':'focus',settings.volume,audio.current):undefined});
   };
   const ready=()=>{
    if(navigator.locks?.request)navigator.locks.request(`${STORAGE_KEY}:alarm`,attempt).catch(attempt);
@@ -77,6 +84,7 @@ export function PomodoroTimer(){
  const announce=c=>{
   if(!c||consumed.current===c.end)return;
   consumed.current=c.end;
+  if(wasDismissed(c.end))return;
   setNotice(noticeFor(c.event));
   ring(c);
  };
@@ -108,14 +116,22 @@ export function PomodoroTimer(){
  useEffect(()=>{
   mounted.current=true;
   announce(ref.current.completion);
-  const wake=()=>{if(!document.hidden){check();ring(ref.current.completion)}};
+  const wake=()=>{
+   if(document.hidden){if(alarm.current)stopAlarm();return;}
+   const c=ref.current.completion;
+   if(c&&wasDismissed(c.end))clearNotice();
+   check();ring(c);
+  };
   const external=()=>{
    const next=load();
    if(!next.settings.sound||next.settings.volume===0||next.completion?.end!==ref.current.completion?.end)stopAlarm();
    if(!next.completion)setNotice('');
    ref.current=next;setS(next);announce(next.completion);
   };
-  const sync=e=>{if(e.key===STORAGE_KEY)external()};
+  const sync=e=>{
+   if(e.key===STORAGE_KEY)external();
+   else if(e.key===DISMISS_KEY&&ref.current.completion&&wasDismissed(ref.current.completion.end))clearNotice();
+  };
   document.addEventListener('visibilitychange',wake);addEventListener('focus',wake);addEventListener('storage',sync);addEventListener('pomodoro-sync',external);
   check();
   return()=>{mounted.current=false;document.removeEventListener('visibilitychange',wake);removeEventListener('focus',wake);removeEventListener('storage',sync);removeEventListener('pomodoro-sync',external);alarm.current?.();if(audio.current&&audio.current.state!=='closed')audio.current.close().catch(()=>{});audio.current=null;};
@@ -146,9 +162,9 @@ export function PomodoroTimer(){
    <div className="pomo-head"><strong>{LABELS[s.mode]}</strong><span className="pomo-count">היום: <bdi>{s.today.count}</bdi> סבבים</span></div>
    <div className="pomo-clock" dir="ltr" aria-hidden="true">{clock}</div>
    <div className="pomo-actions">
-    {s.running?<button className="secondary" onClick={()=>run(pause)}>השהיה</button>:<button className="primary" onClick={()=>{dismiss();if(ref.current.settings.sound)prepareAudio();run(start)}}>{left<modeFull(s)?'המשך':'התחלה'}</button>}
-    <button className="secondary" onClick={()=>{dismiss();run(reset)}}>איפוס</button>
-    <button className="secondary" onClick={()=>{dismiss();run(skip)}}>דילוג</button>
+    {s.running?<button className="secondary" onClick={()=>run(pause)}>השהיה</button>:<button className="primary" onClick={()=>{clearNotice();if(ref.current.settings.sound)prepareAudio();run(start)}}>{left<modeFull(s)?'המשך':'התחלה'}</button>}
+    <button className="secondary" onClick={()=>{clearNotice();run(reset)}}>איפוס</button>
+    <button className="secondary" onClick={()=>{clearNotice();run(skip)}}>דילוג</button>
    </div>
    <details className="pomo-settings">
     <summary>הגדרות</summary>

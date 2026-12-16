@@ -200,6 +200,15 @@
     "package.json",
     "package-lock.json"
    ]
+  },
+  "solid-state/SS11": {
+   "roots": [
+    "figures-ss11.jsx"
+   ],
+   "extraFiles": [
+    "package.json",
+    "package-lock.json"
+   ]
   }
  },
  "legacyUnaudited": [
@@ -285,6 +294,10 @@
     {
      "file": "TA 8 Solid State TA 8 - 2.12.26.pdf",
      "pageCount": 19
+    },
+    {
+     "file": "TA 9 Solid State TA 9 8.12.26.pdf",
+     "pageCount": 17
     }
    ],
    "shared": [

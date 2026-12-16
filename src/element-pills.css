@@ -8,3 +8,11 @@
 .el-card-iso{color:var(--accent)}
 .el-card dl{margin:0}.el-card dl>div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-top:1px solid #243044}.el-card dt{color:var(--muted)}.el-card dd{margin:0}
 @media print{.el-card{display:none}.el-pill{border:0;padding:0;background:none}}
+
+/* Keep punctuation attached to its chip and keep the list's direction independent of Hebrew prose. */
+.el-paren-list{unicode-bidi:isolate}
+.el-paren-item{display:inline-block;white-space:nowrap}
+.el-paren-item:not(:last-child){margin-inline-end:.22em}
+.el-paren-short{white-space:nowrap}
+
+.el-paren-list.el-paren-short{display:inline-block}

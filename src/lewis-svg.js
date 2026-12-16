@@ -90,5 +90,9 @@ export function LewisSvg({st,label,total=0}){
   els.push(h('text',{key:'tot',className:'lewis-total',x:x1+6,y:y0-4,fontSize:16,fontWeight:700,fill:'currentColor',style:{direction:'ltr',unicodeBidi:'isolate'}},sgn(total)));
   vx1=x1+36;vy0=y0-24;
  }
+ // Neutral molecules can have formal charges outside the atom/dot box (e.g. CO).
+ // Include the entire painted badge plus breathing room before SVG clipping is applied.
+ const badgeExtent=BADGE_R+0.5+4;
+ for(const {q:[x,y]} of badges){vx0=Math.min(vx0,x-badgeExtent);vx1=Math.max(vx1,x+badgeExtent);vy0=Math.min(vy0,y-badgeExtent);vy1=Math.max(vy1,y+badgeExtent)}
  return h('svg',{className:'lewis-svg',viewBox:`${vx0} ${vy0} ${vx1-vx0} ${vy1-vy0}`,role:'img','aria-label':label,style:{maxWidth:Math.max(140,(vx1-vx0)*1.6)+'px'}},els);
 }

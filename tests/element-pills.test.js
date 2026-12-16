@@ -87,3 +87,54 @@ test('a leading coefficient does not hide the formula: 2NO₂ pills, ASCII and m
  const t='N₂O₄ ⇌ 2NO₂';
  assert.equal(formulaPieces(t).map(p=>p.text??p).join(''),t);
 });
+test('parenthesized chip lists isolate separately from leading Latin labels and keep all punctuation',()=>{
+ const source='קבוצה 13 (B, Al); בלוק s (H, He, Li, Be); בלוק p (B, C, N, O, F, Ne).';
+ const out=html(bidiElement('p',{},source));
+ assert.equal(out.replace(/<[^>]+>/g,''),source);
+ assert.equal((out.match(/class="el-paren-list(?: el-paren-short)?"/g)||[]).length,3);
+ for(const token of ['13','s','p'])assert.match(out,new RegExp(`${token} </bdi><bdi dir="ltr" class="el-paren-list(?: el-paren-short)?">`));
+});
+test('short parenthesized Hebrew counts stay intact without treating compounds, quantities, or variables as lists',()=>{
+ const source='לבורון (3 קשרים). Fe(CN)₆, (Na, Mg)₂, (Cx, Cy), A(B, C).';
+ const out=html(bidiElement('p',{},source));
+ assert.equal(out.replace(/<[^>]+>/g,''),source);
+ assert.match(out,/<bdi dir="rtl" class="bidi-run el-paren-short">/);
+ assert.doesNotMatch(out,/class="el-paren-list(?: el-paren-short)?"/);
+});
+
+test('a short element pair with a Hebrew conjunction stays in RTL flow with live chips',()=>{
+ const source='דוגמה (Cr ו־Sn) בסוגריים.';
+ const out=html(bidiElement('p',{},source));
+ assert.equal(out.replace(/<[^>]+>/g,''),source);
+ assert.match(out,/<bdi dir="rtl" class="bidi-run el-paren-short">/);
+ assert.deepEqual([...out.matchAll(/el-pill-formula[^>]*>([^<]+)</g)].map(m=>m[1]),['Cr','Sn']);
+});
+test('parenthesized equation operands keep baseline order, chip identities, and a single LTR run',()=>{
+ const examples=[
+  ['משוואה A + (B, C) → D בסוף','bidi-run bidi-short','A + (<chip>B</chip>, <chip>C</chip>) → D'],
+  ['הפונקציה y = f (B, C) + x ממשיכה','bidi-run bidi-short','y = f (<chip>B</chip>, <chip>C</chip>) + x'],
+  ['בתגובה A + (B, C) + NaCl → D + E + F + G + H בסוף','bidi-run bidi-eq','A + (<chip>B</chip>, <chip>C</chip>) + <chip>NaCl</chip> → D + E + F + G + H'],
+  ['היחס (Na, Mg)/2 לפני האיזון','bidi-run','(<chip>Na</chip>, <chip>Mg</chip>)/2'],
+ ];
+ for(const [source,css,contents] of examples){
+  const actual=html(bidiElement('p',{},source));
+  assert.doesNotMatch(actual,/el-paren-/);
+  const simplified=actual.replace(/<span class="el-pill[^>]*>([^<]+)<\/span>/g,'<chip>$1</chip>');
+  assert.ok(simplified.includes(`<bdi dir="ltr" class="${css}">${contents}</bdi>`),simplified);
+ }
+});
+test('standalone function calls and numeric expressions are not split like chemistry prose labels',()=>{
+ const b='<span class="el-pill el-pill-formula" dir="ltr" role="button" tabindex="0" aria-haspopup="dialog" aria-expanded="false">B</span>';
+ const c=b.replace('>B<','>C<');
+ for(const [before,token] of [['פונקציה','f '],['הפונקציה','p '],['פונקציה','f'],['ערך','2 '],['אטומי מבלוק','p ']]){
+  const source=`${before} ${token}(B, C) בסוף`;
+  assert.equal(html(bidiElement('p',{},source)),`<p>${before} <bdi dir="ltr" class="bidi-run">${token}(${b}, ${c})</bdi> בסוף</p>`);
+ }
+});
+test('superscript-adjacent lists retain the original charge guard and do not gain chips',()=>{
+ const actual=html(bidiElement('p',{},'ערך (Na, Mg)²⁺ בתמיסה'));
+ assert.equal(actual,'<p>ערך <bdi dir="ltr" class="bidi-run">(Na, Mg)<sup>2+</sup></bdi> בתמיסה</p>');
+ const rtl=html(bidiElement('p',{},'דוגמה (3 קשרים)² מפסיקה'));
+ assert.doesNotMatch(rtl,/el-paren-/);
+ assert.equal(rtl.replace(/<[^>]+>/g,''),'דוגמה (3 קשרים)² מפסיקה');
+});

@@ -182,6 +182,15 @@
     "package.json",
     "package-lock.json"
    ]
+  },
+  "solid-state/SS9": {
+   "roots": [
+    "figures-ss9.jsx"
+   ],
+   "extraFiles": [
+    "package.json",
+    "package-lock.json"
+   ]
   }
  },
  "legacyUnaudited": [
@@ -259,6 +268,10 @@
     {
      "file": "MM TA 6 Doping.pdf",
      "pageCount": 17
+    },
+    {
+     "file": "TA 7 Semiconductors Devices.pdf",
+     "pageCount": 13
     }
    ],
    "shared": [

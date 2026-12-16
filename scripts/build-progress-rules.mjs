@@ -1,10 +1,21 @@
 import {readFile,writeFile} from 'node:fs/promises';import catalogue from '#catalogue';import {sessions} from '../src/practice-sessions.js';import {buildManifest} from '../src/progress-model.js';
 const courses=catalogue.courses.map(c=>({...c,topics:c.topics.map(t=>({...t,...t.content}))})),manifest=buildManifest(courses,sessions),spec=Object.fromEntries(Object.entries(manifest).map(([id,m])=>[id,m.kind==='practice'?{'@practice':true}:m.questions]));
+// Firestore evaluates a request's rules with a per-request expression budget. One flat
+// ternary chain over every record makes a late-chain id evaluate nearly the whole chain,
+// and the budget ran out as the catalogue grew. Split the lookup per course prefix so a
+// request evaluates only its own course's chain.
+const byPrefix={};
+for(const [id,q] of Object.entries(spec)){const p=id.split('~')[0];(byPrefix[p]??=[]).push([id,q])}
+const fn=p=>'questions_'+p.replace(/[^A-Za-z0-9]/g,'_');
+const chainOf=entries=>entries.map(([id,q])=>`id==${JSON.stringify(id)}?${JSON.stringify(q)}:`).join('')+'{}';
+const router=Object.keys(byPrefix).map(p=>`p==${JSON.stringify(p)}?${fn(p)}(id):`).join('')+'{}';
+const lookupFns=Object.entries(byPrefix).map(([p,entries])=>`    function ${fn(p)}(id) { return ${chainOf(entries)} }`).join('\n');
 const block=`
     // Account-bound outcomes only. No activity or reset-history collections.
     function owned(uid) { return request.auth != null && request.auth.uid==uid
       && !exists(/databases/$(database)/documents/users/$(uid)/studyAccess/closed); }
-    function questions(id) { return ${Object.entries(spec).map(([id,q])=>`id==${JSON.stringify(id)}?${JSON.stringify(q)}:`).join('')}{}; }
+    function questions(id) { let p=id.split('~')[0]; return ${router} }
+${lookupFns}
     function time(v) { return v.at is string && v.at.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\\\.[0-9]{3}Z$'); }
     function topicData(d,q) {
       let key=d.changedQuestion; let old=resource==null?{}:resource.data.answers; let v=d.answers[key];

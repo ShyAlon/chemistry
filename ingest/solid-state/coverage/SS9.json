@@ -1,0 +1,268 @@
+{
+ "schema": 2,
+ "course": "solid-state",
+ "topic": "SS9",
+ "source": {
+  "sha256": "93a6c1658db9ac4eb9029100881e2b3b250dc895c23a20ae1f2dd90eaedd8107",
+  "kind": "multi-file-deck",
+  "pageCount": 13,
+  "locatorScheme": "deck-page: global pages concatenate the listed source spans in file order. Per-page imageSha256 = sha256 of the 100-dpi PNG render (pdftoppm -r 100 -png). source.sha256 = sha256(JSON.stringify(source.files)).",
+  "files": [
+   {
+    "file": "TA 7 Semiconductors Devices.pdf",
+    "sha256": "20b5f0b5a3fddff4d69e0e93c2f34b42896153dba355a3076cb125b3e7e1de3f",
+    "pages": "1-13",
+    "firstPage": 1
+   }
+  ]
+ },
+ "authoredBy": [
+  "agent-01M8PAM8CJHSTG6R35CGBNGH39"
+ ],
+ "semanticReview": {
+  "status": "done",
+  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
+  "sourceSha256": "93a6c1658db9ac4eb9029100881e2b3b250dc895c23a20ae1f2dd90eaedd8107",
+  "contentSha256": "97a0cc3a660bf89bf9c4d85e55a5eeb432abd22659e5b93216d5225d325e6c8a",
+  "unitMapSha256": "4f02298ced0e1ddd86aad9dabd6beafa3dfee861738e6142c30ca679b81b8893",
+  "figuresSha256": "a307513faac729f9435a6449b52181ae5616b923127e06f30227c5a4f4e8be1e",
+  "adminPagesAttested": [
+   1,
+   13
+  ]
+ },
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "369bb8a8659ac3421ea136881c99a84f9c81e55d8dc20577effc80d5d6e726c5",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "title",
+     "disposition": "admin",
+     "label": "שקף כותרת: Semiconductors - electronic devices",
+     "rationale": "שקופית ניהולית בלבד, ללא תוכן לקצר"
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "e7c4090f9bedf9e063a9f3b5e13ad232dc51950bc4a44204f7fd2217a99ae059",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "תזכורת סימום: תורם/מקלט, נושאי רוב, כל אזור ניטרלי",
+     "targets": [
+      "theory:SS9-t02",
+      "worked:3",
+      "quiz:6"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "280a08968f9057c2800265ce3beb945a08d986ffdca8a9e42e9f9e5aebe2a801",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "חזרה: שאלת גרמניום עם Sb 0.0002% (זהה לתרגול 6)",
+     "targets": [
+      "SS8/worked:1",
+      "SS8/quiz:3",
+      "SS8/quiz:4",
+      "SS8/quiz:5",
+      "SS8/quiz:8"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "imageSha256": "f3f29a8c108a12cdba502b440ffb9a1f04ebddbf3646c84b0a33f69e2e6b4ca2",
+   "units": [
+    {
+     "id": "p04.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "חזרה: פתרון Sb ב-Ge, 8.88×10¹⁶",
+     "targets": [
+      "SS8/worked:1",
+      "SS8/quiz:3",
+      "SS8/quiz:4",
+      "SS8/quiz:5"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "imageSha256": "7d03eae66b4bc11092947280c35cd07e24d67f2309037aea39cb0bfde1b99680",
+   "units": [
+    {
+     "id": "p05.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "חזרה: שאלת עקומות המוליכות ו-T0 (זהה לתרגול 6)",
+     "targets": [
+      "SS8/worked:2",
+      "SS7/worked:1",
+      "SS8/quiz:6",
+      "SS8/quiz:7"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "imageSha256": "878a0e7c64366c22b4d009abdc9f0e67ca1b72448a588e2f28487e61561b9d46",
+   "units": [
+    {
+     "id": "p06.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "חזרה: פתרון העקומות ומהות T0",
+     "targets": [
+      "SS8/worked:2",
+      "SS8/quiz:6",
+      "SS8/quiz:7"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "imageSha256": "7c29fa55ab828627769c3fcc31c4542bd8698d9f19d1d0147ea7ea997d006b88",
+   "units": [
+    {
+     "id": "p07.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מצומת P-N ושכבת הריקות: הגדרות והתרשים",
+     "targets": [
+      "theory:SS9-t02",
+      "theory:SS9-t03",
+      "theory:SS9-t05",
+      "theory:SS9-t06"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "imageSha256": "5ff4330357649f7ef80766dd18df91969d141a73b37fae4c1836312b0cff1dc2",
+   "units": [
+    {
+     "id": "p08.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "דיפוזיה וסחיפה, השדה המובנה ושיווי המשקל",
+     "targets": [
+      "theory:SS9-t07",
+      "theory:SS9-t08",
+      "theory:SS9-t06",
+      "worked:1",
+      "quiz:2",
+      "quiz:3",
+      "quiz:7"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "imageSha256": "0d779b615ffdb7e01b1fc11b75023d28b3ffdf9067b0db41b410fcb9f1c51f2a",
+   "units": [
+    {
+     "id": "p09.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "קריאת גרף פער אנרגיה מול קבוע סריג",
+     "targets": [
+      "theory:SS9-t10",
+      "theory:SS9-t13"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "imageSha256": "187d869b844bdb449540ec53132ed95f3f8c19414296023d6a745efdbc57d5da",
+   "units": [
+    {
+     "id": "p10.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "שאלת דיודת GaN הכחולה ופתרונה",
+     "targets": [
+      "worked:2",
+      "theory:SS9-t11",
+      "theory:SS9-t12",
+      "quiz:4",
+      "quiz:5"
+     ]
+    },
+    {
+     "id": "p10.u2",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "גרף פער מול קבוע סריג עם סרט צבעים",
+     "targets": [
+      "theory:SS9-t13"
+     ],
+     "rationale": "צויר מחדש כאיור מקורי (gap-alloy-map); איור המקור אינו מועתק"
+    }
+   ]
+  },
+  {
+   "page": 11,
+   "imageSha256": "c40f6f15d6735a53245677304bd53556e912310f4bcdcfa9e3198cafd0fb8e92",
+   "units": [
+    {
+     "id": "p11.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "בוחן פופ (מם): אין מטען נטו - ההתקן ניטרלי",
+     "targets": [
+      "worked:3",
+      "quiz:6",
+      "theory:SS9-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 12,
+   "imageSha256": "7d34fd5bd9d709e5253318ca1c3100fbf5cb6c1a27c0187c2d8bbe3819d7e42c",
+   "units": [
+    {
+     "id": "p12.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "בוחן פופ: ZnSe מהגרף - פער, אורך גל, פער ישיר",
+     "targets": [
+      "quiz:8",
+      "theory:SS9-t12b"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "imageSha256": "8aad2141c94581c0128c7581d064d164f2d5c43e687b0a1ac7653c173b276dbe",
+   "units": [
+    {
+     "id": "p13.u1",
+     "kind": "marker",
+     "disposition": "admin",
+     "label": "שקף Thank You",
+     "rationale": "שקופית ניהולית בלבד, ללא תוכן לקצר"
+    }
+   ]
+  }
+ ]
+}

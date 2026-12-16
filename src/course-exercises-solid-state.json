@@ -462,6 +462,93 @@
    ]
   },
   {
+   "id": "ta7",
+   "title": "תרגול 7: רכיבי מוליכים למחצה",
+   "rows": [
+    {
+     "ref": "Q1",
+     "label": "שאלה 1: ספירת נושאים ב-Ge מסוכך Sb, סעיפים א-ב",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "SS8",
+       "kind": "worked",
+       "id": "1"
+      },
+      {
+       "topic": "SS8",
+       "kind": "quiz",
+       "id": "3"
+      },
+      {
+       "topic": "SS8",
+       "kind": "quiz",
+       "id": "4"
+      },
+      {
+       "topic": "SS8",
+       "kind": "quiz",
+       "id": "5"
+      },
+      {
+       "topic": "SS8",
+       "kind": "quiz",
+       "id": "8"
+      }
+     ]
+    },
+    {
+     "ref": "Q2",
+     "label": "שאלה 2: עקומות מוליכות מול טמפרטורה ומהות T0",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "SS8",
+       "kind": "worked",
+       "id": "2"
+      },
+      {
+       "topic": "SS7",
+       "kind": "worked",
+       "id": "1"
+      },
+      {
+       "topic": "SS8",
+       "kind": "quiz",
+       "id": "6"
+      },
+      {
+       "topic": "SS8",
+       "kind": "quiz",
+       "id": "7"
+      }
+     ]
+    },
+    {
+     "ref": "Q3",
+     "label": "שאלה 3: דיודה פולטת אור כחולה על בסיס GaN, סעיפים א-ב",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "SS9",
+       "kind": "worked",
+       "id": "2"
+      },
+      {
+       "topic": "SS9",
+       "kind": "quiz",
+       "id": "4"
+      },
+      {
+       "topic": "SS9",
+       "kind": "quiz",
+       "id": "5"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "quiz1",
    "title": "בוחן 1: גרסת תרגול",
    "rows": [

@@ -1,0 +1,2 @@
+/* Equal spacing in the measured and displayed columns. Keep type sizes unchanged. */
+.formula-print-tool :is(.fp-measure, .fp-columns) .fp-row { padding-bottom: 2px; }

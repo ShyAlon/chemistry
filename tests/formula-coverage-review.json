@@ -2,6 +2,32 @@
  "version": 1,
  "scope": "Reviewed repaired records, affected contexts and the 29 supplied-handout display rows. Legacy hashes prevent unreviewed changes; they do not certify old legend completeness.",
  "reviewed": {
+  "84102/P17/סדר אופי s": {
+   "expression": "יותר אופי s: אורביטלי sp, אחריהם sp² ולבסוף sp³",
+   "contextDigest": "bcaeb43dc7027b31c0021802198fd43ba358aacdf9f5bb37fa524e8859624474",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "יותר אופי s: אורביטלי sp, אחריהם sp² ולבסוף sp³",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Verbal rule with explained orbital labels; independent lesson review pending."
+  },
+  "84102/P17/ספירת קשרים": {
+   "expression": "σ אחד בין כל זוג אטומים קשורים; π מוסיף על קשר σ",
+   "contextDigest": "0c363a51c2f03090febfa2d650ac5315f9ce079347b0c97ced639927c38f919a",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "σ אחד בין כל זוג אטומים קשורים; π מוסיף על קשר σ",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": [],
+   "note": "Verbal rule with explained orbital labels; independent lesson review pending."
+  },
   "84101/G4/theory/8": {
    "expression": "n = CV",
    "contextDigest": "e8f927569ae3909fa8eb654ca2ee75426e4a2ecd3a558451343bdf848cd80124",

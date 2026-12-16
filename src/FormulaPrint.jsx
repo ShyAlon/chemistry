@@ -1,4 +1,5 @@
 import {Formula} from './Formula.js';
+import './formula-print-spacing.css';
 import React,{useLayoutEffect,useRef,useState} from 'react';
 import {bidiElement} from "./bidi-display.js";
 import {paginateFormulaGroups} from './formula-print-layout.js';

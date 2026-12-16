@@ -80,6 +80,15 @@
     "package-lock.json"
    ]
   },
+  "84102/P17": {
+   "roots": [
+    "figures-inorg15.jsx"
+   ],
+   "extraFiles": [
+    "package.json",
+    "package-lock.json"
+   ]
+  },
   "nano/N14": {
    "roots": [
     "figures-nano-pv.jsx",

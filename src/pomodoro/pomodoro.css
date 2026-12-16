@@ -29,3 +29,7 @@
 
 .pomo-field select{padding:8px 10px;font-size:16px;min-height:44px}
 .pomo-field input[type=range]{width:55%;min-height:44px;padding:0}
+
+.pomo-toast-actions{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.pomo-stop{border:1px solid #83bdc1;border-radius:8px;background:#183e48;color:#f0fbfc;padding:5px 8px;min-height:44px;font:inherit;font-size:14px}.pomo-toast{max-width:min(320px,100%);flex-wrap:wrap}.pomo-toast>span{flex:1 1 160px}
+
+.pomo:has(.pomo-toast:not(:empty)){max-height:calc(100dvh - var(--chrome-header,84px) - 28px)}.pomo-toast,.pomo-chip{flex:none}.pomo-panel{min-height:0}

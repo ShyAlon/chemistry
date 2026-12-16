@@ -41,7 +41,7 @@ window.__setField=(el,v)=>{const proto=el.tagName==='TEXTAREA'?HTMLTextAreaEleme
  const rect=sel=>js(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});if(!e)return null;const r=e.getBoundingClientRect();return {l:r.left,t:r.top,r:r.right,b:r.bottom,w:r.width,h:r.height}})()`);
  const overlap=(a,b)=>!(a.r<=b.l||b.r<=a.l||a.b<=b.t||b.b<=a.t);
 
- for(const width of [390,1280]){
+ for(const width of [320,390,1280]){
   await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:false});
   await call('Page.navigate',{url:origin+'/chemistry/index.html#course/84101'});await ready('.action-bar').catch(async e=>{console.log('ERRS',JSON.stringify(globalThis.__errs||0));console.log('BODY',(await js('document.body.innerText')).slice(0,300));throw e});
   await js(`localStorage.removeItem(${JSON.stringify(KEY)})`);
@@ -134,5 +134,127 @@ window.__setField=(el,v)=>{const proto=el.tagName==='TEXTAREA'?HTMLTextAreaEleme
   assert.equal(done.today.count,1,'round counted once');assert.equal(done.mode,'rest');assert.equal(done.running,false,'break waits for the user');
   await shot('pomodoro-done-'+width);
  }
- console.log('Pomodoro browser PASSED: default-on chip, no overlap with chat, 390+1280 layouts, countdown, reload by end time, pause, settings, end-of-round message and count.');
+ // Exercise the actual Web Audio scheduling path with an activated document.
+ await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false});
+ await call('Page.navigate',{url:origin+'/chemistry/?alarm-proof=1#course/84101'});await ready('.pomo-chip');
+ await js(`localStorage.removeItem(${JSON.stringify(KEY)});dispatchEvent(new Event('pomodoro-sync'))`);
+ await js(`(()=>{window.__toneStarts=[];if(!window.__toneProbe){window.__toneProbe=1;const start=OscillatorNode.prototype.start;OscillatorNode.prototype.start=function(at){window.__toneStarts.push({wall:Date.now(),at});return start.call(this,at)}}})()`);
+ await js("document.querySelector('.pomo-chip').click()");await ready('.pomo-settings summary');await js("document.querySelector('.pomo-settings summary').click()");
+ await call('Runtime.evaluate',{expression:"document.querySelector('.pomo-check input').click()",userGesture:true});
+ assert.equal(await js("document.querySelector('#pomo-alarm-plays').value"),'4');
+ assert.equal(await js("document.querySelector('#pomo-alarm-gap').value"),'5');
+ await js("window.__setField(document.querySelector('#pomo-alarm-plays'),'3');const gap=document.querySelector('#pomo-alarm-gap');gap.value='3';gap.dispatchEvent(new Event('change',{bubbles:true}));const tone=document.querySelector('#pomo-kind');tone.value='tap';tone.dispatchEvent(new Event('change',{bubbles:true}));gap.scrollIntoView({block:'center'});");
+ await wait(400);await shot('pomodoro-repeat-settings-390');
+ const configured=JSON.parse(await js(`localStorage.getItem(${JSON.stringify(KEY)})`)).settings;
+ assert.equal(configured.alarmPlays,3);assert.equal(configured.alarmGap,3);
+ await js(`(()=>{if(!window.__toneProbe){window.__toneProbe=1;const start=OscillatorNode.prototype.start;OscillatorNode.prototype.start=function(at){window.__toneStarts.push({wall:Date.now(),at});return start.call(this,at)}};window.__toneStarts=[];const o=JSON.parse(localStorage.getItem(${JSON.stringify(KEY)}));o.running=true;o.endsAt=Date.now()+500;localStorage.setItem(${JSON.stringify(KEY)},JSON.stringify(o));dispatchEvent(new Event('pomodoro-sync'))})()`);
+ await ready('.pomo-stop');await shot('pomodoro-alert-stop-390');
+ for(let i=0;i<100&&await js('window.__toneStarts.length')<4;i++)await wait(50);
+ const notes=await js('window.__toneStarts');assert.equal(notes.length,4,'two two-note cues are scheduled');
+ assert.ok(Math.abs(notes[2].wall-notes[0].wall-3000)<450,'selected 3s cadence is reflected in Web Audio scheduling: '+JSON.stringify(notes));
+ await js("document.querySelector('.pomo-stop').click()");await wait(3250);
+ assert.equal(await js('window.__toneStarts.length'),4,'Stop cancels the remaining cue');
+ assert.ok(await js("!!document.querySelector('.pomo-toast [role=status]')&&!document.querySelector('.pomo-stop')&&document.activeElement.matches('.pomo-x')"),'completion stays visible and focus moves to dismiss');
+ await js(`(()=>{document.querySelector('.pomo-x').click();const o=JSON.parse(localStorage.getItem(${JSON.stringify(KEY)}));o.running=true;o.endsAt=Date.now()-120000;o.mode='focus';localStorage.setItem(${JSON.stringify(KEY)},JSON.stringify(o));dispatchEvent(new Event('pomodoro-sync'))})()`);
+ await ready('.pomo-toast [role=status]');assert.equal(await js('window.__toneStarts.length'),4,'stale expiration does not sound');
+ assert.equal(await js("!!document.querySelector('.pomo-stop')"),false,'no Stop button for stale silent completion');
+ // Two tabs share one timer: the hidden tab completes the round, the visible
+ // tab announces it and owns the only sound train; a later skip stays quiet.
+ {
+  const t1id=(await (await fetch(`http://127.0.0.1:${port}/json/list`)).json()).find(t=>t.type==='page').id;
+  const t2=await (await fetch(`http://127.0.0.1:${port}/json/new?about:blank`,{method:'PUT'})).json();
+  const ws2=new WebSocket(t2.webSocketDebuggerUrl);
+  await new Promise(r=>ws2.addEventListener('open',r,{once:true}));
+  let id2=0;const pending2=new Map();
+  ws2.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.method==='Runtime.exceptionThrown')console.error('TAB 2 EXCEPTION',m.params.exceptionDetails?.exception?.description||JSON.stringify(m.params));if(m.method==='Network.loadingFailed')console.error('TAB 2 NETWORK',JSON.stringify(m.params));if(m.id){const [resolve,reject]=pending2.get(m.id)||[];pending2.delete(m.id);m.error?reject?.(Error(JSON.stringify(m.error))):resolve?.(m.result)}});
+  const call2=(method,params={})=>new Promise((resolve,reject)=>{const n=++id2;pending2.set(n,[resolve,reject]);ws2.send(JSON.stringify({id:n,method,params}))});
+  const js2=async expression=>{const r=await call2('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value};
+  try{
+   await call2('Runtime.enable');await call2('Page.enable');await call2('Network.enable');
+   await call2('Page.addScriptToEvaluateOnNewDocument',{source:`if(navigator.serviceWorker)navigator.serviceWorker.register=()=>Promise.reject(new Error('Workers tested by dedicated PWA suite'))`});
+   await call2('Page.navigate',{url:origin+'/chemistry/?timer-tab=2#/course/84101'});
+   await fetch(`http://127.0.0.1:${port}/json/activate/${t1id}`);
+   await ready('.pomo-chip');
+   for(let i=0;i<100;i++){if(await js2("document.readyState==='complete'&&!!document.querySelector('.pomo-chip')"))break;await wait(50)}
+   assert.equal(await js('document.hidden'),false,'tab 1 is the visible tab');
+   assert.equal(await js2('document.hidden'),true,'tab 2 is hidden');
+   await js(`(()=>{const o=JSON.parse(localStorage.getItem(${JSON.stringify(KEY)}));o.settings={...o.settings,sound:true,volume:60,alarmPlays:2,alarmGap:3};o.mode='focus';o.running=false;o.completion=null;localStorage.setItem(${JSON.stringify(KEY)},JSON.stringify(o));dispatchEvent(new Event('pomodoro-sync'))})()`);
+   await wait(300);
+   const probe='window.__toneStarts=[];if(!window.__toneProbe){window.__toneProbe=1;const st=OscillatorNode.prototype.start;OscillatorNode.prototype.start=function(at){window.__toneStarts.push({wall:Date.now(),at});return st.call(this,at)}}';
+   await js(`(()=>{${probe}})()`);await js2(`(()=>{${probe}})()`);
+   const tallyBefore=JSON.parse(await js(`localStorage.getItem(${JSON.stringify(KEY)})`)).today.count;
+   // Delay only the visible tab's completion callback to force the other tab
+   // to persist the natural finish; the real storage event still propagates.
+   await js(`(()=>{const request=navigator.locks.request.bind(navigator.locks);navigator.locks.request=(key,...args)=>key==='spectra-focus-round-end'?new Promise(resolve=>setTimeout(resolve,2200)).then(()=>request(key,...args)):request(key,...args)})()`);
+   await js2(`(()=>{window.__naturalWrites=0;const set=Storage.prototype.setItem;Storage.prototype.setItem=function(key,value){if(key===${JSON.stringify(KEY)}&&JSON.parse(value).completion?.event==='focus-done')window.__naturalWrites++;return set.call(this,key,value)}})()`);
+   // Hidden tab 2 finishes the round on its own tick.
+   await js2(`(()=>{const o=JSON.parse(localStorage.getItem(${JSON.stringify(KEY)}));o.running=true;o.endsAt=Date.now()+400;localStorage.setItem(${JSON.stringify(KEY)},JSON.stringify(o));dispatchEvent(new Event('pomodoro-sync'))})()`);
+   await ready('.pomo-toast [role=status]');
+   assert.match(await js("document.querySelector('.pomo-toast [role=status]').textContent"),/הסתיים/,'visible tab announces the completion');
+   for(let i=0;i<120&&await js('window.__toneStarts.length')<2;i++)await wait(50);
+   assert.ok((await js('window.__toneStarts.length'))>=2,'visible tab plays the cue');
+   assert.equal(await js("!!document.querySelector('.pomo-stop')"),true,'Stop is offered while the train rings');
+   await shot('pomodoro-two-tab-visible-notice');
+   assert.equal(await js2('window.__naturalWrites'),1,'the hidden tab wrote the natural completion');
+   assert.equal(await js2("!!document.querySelector('.pomo-stop')"),false,'hidden tab never offered Stop');
+   for(let i=0;i<160&&await js("!!document.querySelector('.pomo-stop')");i++)await wait(50);
+   assert.equal(await js("!!document.querySelector('.pomo-stop')"),false,'train finished and Stop cleared');
+   assert.equal(await js('window.__toneStarts.length'),4,'exactly one train: two cues, two notes each');
+   assert.equal(await js2('window.__toneStarts.length'),0,'hidden completing tab stays silent');
+   const done=JSON.parse(await js(`localStorage.getItem(${JSON.stringify(KEY)})`));
+   assert.equal(done.today.count,tallyBefore+1,'exactly one tally across both tabs');
+   assert.ok(done.completion&&done.completion.event==='focus-done','natural completion marker persisted');
+   await wait(400);
+   const heard=await js('window.__toneStarts.length');
+   // A skip written by the other tab is not a completion: no new notice, no sound.
+   await js("document.querySelector('.pomo-x').click()");
+   await js2(`(()=>{const o=JSON.parse(localStorage.getItem(${JSON.stringify(KEY)}));o.mode='rest';o.running=false;o.endsAt=null;o.remainingMs=300000;o.completion=null;localStorage.setItem(${JSON.stringify(KEY)},JSON.stringify(o))})()`);
+   await wait(800);
+   assert.equal(await js('window.__toneStarts.length'),heard,'skip in another tab stays silent');
+   assert.equal(await js("!!document.querySelector('.pomo-toast [role=status]')"),false,'skip in another tab shows no completion notice');
+   // A second completion rings in tab 1. Switch after the first cue,
+   // dismiss the synced notice in tab 2 and verify neither tab revives it.
+   await js(`(()=>{window.__toneStarts=[];const o=JSON.parse(localStorage.getItem(${JSON.stringify(KEY)}));o.settings.alarmGap=5;o.mode='focus';o.running=true;o.endsAt=Date.now()+300;o.completion=null;localStorage.setItem(${JSON.stringify(KEY)},JSON.stringify(o));dispatchEvent(new Event('pomodoro-sync'))})()`);
+   await ready('.pomo-stop');
+   assert.equal(await js('window.__toneStarts.length'),2,'owner started precisely one cue before switching');
+   await fetch(`http://127.0.0.1:${port}/json/activate/${t2.id}`);
+   assert.equal(await js('document.hidden'),true);
+   assert.equal(await js2('document.hidden'),false);
+   assert.equal(await js2("!!document.querySelector('.pomo-toast [role=status]')"),true,'tab 2 shows the synced notice');
+   await js2("document.querySelector('.pomo-x').click()");
+   await call2('Page.navigate',{url:origin+'/chemistry/?timer-tab=reloaded#/course/84101'});
+   for(let i=0;i<100;i++){try{if(await js2("location.search.includes('reloaded')&&document.readyState==='complete'&&!!document.querySelector('.pomo-chip')"))break;}catch{}await wait(50)}
+   assert.equal(await js2("!!document.querySelector('.pomo-chip')"),true,'tab 2 is loaded: '+await js2("location.href+' '+document.readyState+' '+document.body?.innerHTML?.slice(0,320)"));
+   await wait(5350);
+   assert.equal(await js2("!!document.querySelector('.pomo-toast [role=status]')"),false,'dismissed notice stays gone after reload');
+   assert.equal(await js("!!document.querySelector('.pomo-toast [role=status]')"),false,'dismissal reaches the prior owner');
+   assert.equal(await js('window.__toneStarts.length'),2,'hidden owner never starts a second cue');
+   await fetch(`http://127.0.0.1:${port}/json/activate/${t1id}`);
+  }finally{ws2.close();await fetch(`http://127.0.0.1:${port}/json/close/${t2.id}`)}
+ }
+ // On a short phone lesson, the modal sidebar temporarily owns input;
+ // after closing it the timer's Stop control must again be reachable.
+ {
+  await call('Emulation.setDeviceMetricsOverride',{width:320,height:568,deviceScaleFactor:1,mobile:true});
+  await call('Page.navigate',{url:origin+'/chemistry/?timer-sidebar=1#/course/84102/P17'});
+  await ready('.topic-sidebar-trigger');await ready('.pomo-chip');
+  const tap=async sel=>{
+   const r=await rect(sel),x=r.l+r.w/2,y=r.t+r.h/2;
+   assert.ok(await js(`document.elementFromPoint(${x},${y})?.closest(${JSON.stringify(sel)})!==null`),sel+' can be reached');
+   await call('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',clickCount:1,x,y});
+   await call('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',clickCount:1,x,y});
+  };
+  await tap('.topic-sidebar-trigger');await ready('.topic-sidebar[open]');
+  await js(`(()=>{const o=JSON.parse(localStorage.getItem(${JSON.stringify(KEY)}));o.settings={...o.settings,sound:true,alarmPlays:4,alarmGap:5};o.mode='focus';o.running=true;o.endsAt=Date.now()+300;o.completion=null;localStorage.setItem(${JSON.stringify(KEY)},JSON.stringify(o));dispatchEvent(new Event('pomodoro-sync'))})()`);
+  await ready('.pomo-stop');await shot('pomodoro-sidebar-modal-320');
+  await tap('.topic-sidebar-close');
+  for(let i=0;i<70&&await js("!!document.querySelector('.topic-sidebar[open]')");i++)await wait(40);
+  assert.equal(await js("!!document.querySelector('.topic-sidebar[open]')"),false,'sidebar closes');
+  const notice=await rect('.pomo-toast'),header=await rect('.header'),chip=await rect('.pomo-chip'),chat=await rect('.chat-fab');
+  assert.ok(notice.t>=header.b&&!overlap(notice,chip)&&(!chat||!overlap(notice,chat)),'notice fits between header and bottom controls');
+  await shot('pomodoro-sidebar-stop-320');await tap('.pomo-stop');
+  assert.equal(await js("!!document.querySelector('.pomo-stop')"),false,'Stop works after closing sidebar');
+  assert.equal(await js("!!document.querySelector('.pomo-toast [role=status]')"),true,'notice remains after Stop');
+ }
+ console.log('Pomodoro browser PASSED: default-on chip, no overlap with chat, 320/390/1280 layouts, countdown, reload by end time, pause, settings, actual repeat cadence and Stop, stale silent completion, two-tab completion with one sound train, cross-tab dismissal, round count and sidebar coexistence.');
 }finally{ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}

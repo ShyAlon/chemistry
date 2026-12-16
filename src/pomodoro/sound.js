@@ -13,13 +13,23 @@ export function cueNotes(kind,cue){
 }
 // Gain is squared so the slider feels even, and capped so 100 is still gentle.
 export const gainFor=volume=>{const n=Math.min(100,Math.max(0,Number(volume)||0))/100;return n*n*0.35};
-export function playCue(kind,cue,volume){
+export function alarmAudio(){
+ try{const Ctx=window.AudioContext||window.webkitAudioContext;return Ctx?new Ctx():null;}catch{return null;}
+}
+export function playCue(kind,cue,volume,shared){
  try{
-  const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
   const peak=gainFor(volume);if(peak<=0)return;
   const v=VOICES[kind]||VOICES.bell;
-  const ctx=new Ctx();
+  const ctx=shared||alarmAudio();if(!ctx||shared&&ctx.state!=='running')return;
   const out=ctx.createGain();out.gain.value=1;out.connect(ctx.destination);
+  let timer,stopped=false;
+  const stop=()=>{
+   if(stopped)return;
+   stopped=true;clearTimeout(timer);ctx.removeEventListener?.('statechange',changed);out.disconnect();
+   if(!shared)ctx.close().catch(()=>{});
+  };
+  const changed=()=>{if(ctx.state!=='running')stop()};
+  if(shared)ctx.addEventListener?.('statechange',changed);
   let end=0;
   for(const [freq,at] of cueNotes(kind,cue)){
    const t=ctx.currentTime+at;
@@ -31,6 +41,7 @@ export function playCue(kind,cue,volume){
    }
    end=Math.max(end,at+v.decay+0.1);
   }
-  setTimeout(()=>ctx.close().catch(()=>{}),Math.ceil(end*1000)+300);
+  timer=setTimeout(stop,Math.ceil(end*1000)+150);
+  return stop;
  }catch{}
 }

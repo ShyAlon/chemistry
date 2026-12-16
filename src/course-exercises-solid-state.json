@@ -549,6 +549,88 @@
    ]
   },
   {
+   "id": "ta8",
+   "title": "תרגול 8: גבישוגרפיה",
+   "rows": [
+    {
+     "ref": "cubic-packing",
+     "label": "ספירת אטומים בתא, מספר קואורדינציה ומקדם אריזה בשלושת הסריגים הקובייתיים",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "SS10",
+       "kind": "worked",
+       "id": "1"
+      },
+      {
+       "topic": "SS10",
+       "kind": "quiz",
+       "id": "1"
+      },
+      {
+       "topic": "SS10",
+       "kind": "quiz",
+       "id": "2"
+      },
+      {
+       "topic": "SS10",
+       "kind": "quiz",
+       "id": "3"
+      },
+      {
+       "topic": "SS10",
+       "kind": "quiz",
+       "id": "4"
+      },
+      {
+       "topic": "SS10",
+       "kind": "quiz",
+       "id": "7"
+      }
+     ]
+    },
+    {
+     "ref": "directions",
+     "label": "סימון גבישוגרפי ומציאת כיוון משתי נקודות",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "SS10",
+       "kind": "worked",
+       "id": "2"
+      },
+      {
+       "topic": "SS10",
+       "kind": "quiz",
+       "id": "5"
+      },
+      {
+       "topic": "SS10",
+       "kind": "quiz",
+       "id": "8"
+      }
+     ]
+    },
+    {
+     "ref": "miller-plane",
+     "label": "מדדי מילר של מישור מוצלל בתא יחידה",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "SS10",
+       "kind": "worked",
+       "id": "3"
+      },
+      {
+       "topic": "SS10",
+       "kind": "quiz",
+       "id": "6"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "quiz1",
    "title": "בוחן 1: גרסת תרגול",
    "rows": [

@@ -1,0 +1,358 @@
+{
+ "schema": 2,
+ "course": "solid-state",
+ "topic": "SS10",
+ "source": {
+  "sha256": "b3cab19d6b07cde2b75a037c6c201aaf11db8fab07801391c446d95e4dda411e",
+  "kind": "multi-file-deck",
+  "pageCount": 19,
+  "locatorScheme": "deck-page: global pages concatenate the listed source spans in file order. Per-page imageSha256 = sha256 of the 100-dpi PNG render (pdftoppm -r 100 -png). source.sha256 = sha256(JSON.stringify(source.files)).",
+  "files": [
+   {
+    "file": "TA 8 Solid State TA 8 - 2.12.26.pdf",
+    "sha256": "d2f623769520e8894b81f7e4f9f26e7f90255d5450dc5fc88d917760e9f8bcdb",
+    "pages": "1-19",
+    "firstPage": 1
+   }
+  ]
+ },
+ "authoredBy": [
+  "agent-01M8PAM8CJHSTG6R35CGBNGH39"
+ ],
+ "semanticReview": {
+  "status": "done",
+  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
+  "sourceSha256": "b3cab19d6b07cde2b75a037c6c201aaf11db8fab07801391c446d95e4dda411e",
+  "contentSha256": "ee70befa71b33d786cd859a954ce8b1189992a77279c594aa7c30a351e45d523",
+  "unitMapSha256": "c3eadce67fd5156c276ee33787af4de6a946758e3ef86b2cba1bcc223c9cce41",
+  "figuresSha256": "fffb0449e64ae154d8a0a665d4c1ca7eaf0c6e889fd6053bf65ee18fa351a733",
+  "adminPagesAttested": [
+   1
+  ]
+ },
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "fbb597c2335d10e0ce77bec6b3515c0262d6d19b0700d503e5be40043bc59d64",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "title",
+     "disposition": "admin",
+     "label": "Crystallography opening slide",
+     "rationale": "Title and date only."
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "79e9f6a3a1d2e987dd795a1f0697a26ee757338b4b0cdf9d0c22d72c16e9dc6c",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Unit cell, cubic lattice parameter, atoms per cell, and coordination number",
+     "targets": [
+      "theory:SS10-t01",
+      "theory:SS10-t02",
+      "theory:SS10-t03"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "700ad333232e673b74a09bf729cfe786da7cb16ab862ca44dbd8322778875a97",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Lattice points and the repeating motif",
+     "targets": [
+      "theory:SS10-t04",
+      "theory:SS10-t05"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "imageSha256": "447e30292abe5625d9c5f68423192a5cf8ec438793daac476563aa8ecf8d2869",
+   "units": [
+    {
+     "id": "p04.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Three cubic unit cells: SC, BCC and FCC",
+     "targets": [
+      "theory:SS10-t06",
+      "theory:SS10-t07",
+      "theory:SS10-t08"
+     ],
+     "rationale": "Original oblique drawings compare corner, body center and face center positions."
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "imageSha256": "dde9c7c5bc0e6bf9e0cccbe2442eff6cd883c7360e90ac6e828dbef38a366767",
+   "units": [
+    {
+     "id": "p05.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "Cube diagonals and the atomic packing factor",
+     "targets": [
+      "theory:SS10-t09",
+      "theory:SS10-t10"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "imageSha256": "85862cc4050e89ce2204a41054d241e14770d43f0d354ee9873a808747a8c6e4",
+   "units": [
+    {
+     "id": "p06.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "BCC body diagonal crosses the central atom and spans four radii",
+     "targets": [
+      "theory:SS10-t08",
+      "theory:SS10-t12",
+      "worked:1"
+     ],
+     "rationale": "Drawn with the BCC selector and derived step by step."
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "imageSha256": "e1cf053bbd608e7fb0ecc50dab177ffdfee859ebcc664c42c4525114ddf5ff1e",
+   "units": [
+    {
+     "id": "p07.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "SC sharing, six neighbors, contact edge and APF calculation",
+     "targets": [
+      "theory:SS10-t11",
+      "quiz:3"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "imageSha256": "6520d0493e21ca26f903b14bd36f84f1892db88a5a862c47fdcb64ae8429f615",
+   "units": [
+    {
+     "id": "p08.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "BCC sharing, eight neighbors, body contact diagonal and APF calculation",
+     "targets": [
+      "theory:SS10-t12",
+      "worked:1",
+      "quiz:2"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "imageSha256": "2a4ce08f532e85742c842f92945683956280d138c135f62d7c9f23d555ac6906",
+   "units": [
+    {
+     "id": "p09.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "FCC sharing, twelve neighbors, face contact diagonal and APF calculation",
+     "targets": [
+      "theory:SS10-t13",
+      "quiz:1",
+      "quiz:4",
+      "quiz:7"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "imageSha256": "01144e5fde3a53d3aca0617f1abfe723451e95362e76371d86dc0018bec41d8f",
+   "units": [
+    {
+     "id": "p10.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "FCC face diagonal crosses a face atom and spans four radii",
+     "targets": [
+      "theory:SS10-t08",
+      "theory:SS10-t13",
+      "quiz:4"
+     ],
+     "rationale": "Redrawn as the FCC selector state."
+    }
+   ]
+  },
+  {
+   "page": 11,
+   "imageSha256": "7915dc189defb999253779abcec8e9564f5203233c655000b44064e38a298747",
+   "units": [
+    {
+     "id": "p11.u1",
+     "kind": "table",
+     "disposition": "corrected",
+     "label": "Comparison of N, CN, APFs, contact relations and edge lengths",
+     "targets": [
+      "theory:SS10-t11",
+      "theory:SS10-t12",
+      "theory:SS10-t13",
+      "theory:SS10-t14",
+      "theory:SS10-t22"
+     ],
+     "rationale": "The equal-radius edge ordering follows the three contact formulas; BCC lies below FCC."
+    }
+   ]
+  },
+  {
+   "page": 12,
+   "imageSha256": "6d1f69bc4db139b56b5d5ddfbf4ea1ce483243c63f6d527699f46c34cc26a168",
+   "units": [
+    {
+     "id": "p12.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "Notation for points, directions, planes and their families",
+     "targets": [
+      "theory:SS10-t15",
+      "theory:SS10-t16",
+      "quiz:5"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "imageSha256": "04e1daffd8ed0971942e43b5fc9fcbcf29873128d38ad28ca92c125b26cfca86",
+   "units": [
+    {
+     "id": "p13.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Point coordinates measured from the origin in cell units",
+     "targets": [
+      "theory:SS10-t23"
+     ],
+     "rationale": "Keeps the point P=(1,1,1) and states how to locate it."
+    }
+   ]
+  },
+  {
+   "page": 14,
+   "imageSha256": "d4d4002a4a1d260339846bd097ed3ba6d07498cd583ccf06684f93ccd34421e1",
+   "units": [
+    {
+     "id": "p14.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "Direction from the endpoints A=(1,0,0) and B=(0,1,0)",
+     "targets": [
+      "theory:SS10-t17",
+      "theory:SS10-t18",
+      "worked:2"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 15,
+   "imageSha256": "3b984df0772ca818f24b3eceb18be8b392512a73345615ef64f64fa0ca25a3f1",
+   "units": [
+    {
+     "id": "p15.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "The three source directions on common axes",
+     "targets": [
+      "theory:SS10-t24",
+      "worked:2",
+      "quiz:8"
+     ],
+     "rationale": "Original wireframe redraw with matching tail and head coordinates."
+    }
+   ]
+  },
+  {
+   "page": 16,
+   "imageSha256": "a53f34ef49bb9be995c3e32e20308b0a5c018e52e4b2b7a929699fdbbd765fb3",
+   "units": [
+    {
+     "id": "p16.u1",
+     "kind": "concept",
+     "disposition": "corrected",
+     "label": "Invert intercepts, clear fractions and write the Miller indices",
+     "targets": [
+      "theory:SS10-t19",
+      "theory:SS10-t20",
+      "worked:3"
+     ],
+     "rationale": "Reducing already integral indices preserves orientation but can change plane spacing. Retain the common factor when indexing a set for spacing; compare the (100) and (200) sets in the next recitation."
+    }
+   ]
+  },
+  {
+   "page": 17,
+   "imageSha256": "d0af955430410f88a3e276ff6fda8fac2eb2558ddd84a07145f176076b9948fc",
+   "units": [
+    {
+     "id": "p17.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "The (100) plane, parallel to axes two and three",
+     "targets": [
+      "worked:3"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 18,
+   "imageSha256": "fa76ff974fc41a187ef8e6fc49e749ff49cf95e804d7def62ce241f334c69ef1",
+   "units": [
+    {
+     "id": "p18.u1",
+     "kind": "exercise",
+     "disposition": "adapted",
+     "label": "Identify the highlighted plane by its intercepts and parallel axis",
+     "targets": [
+      "theory:SS10-t21",
+      "quiz:6"
+     ],
+     "rationale": "New drawing keeps the same intercept geometry and reveals the solution in stages."
+    }
+   ]
+  },
+  {
+   "page": 19,
+   "imageSha256": "27b2295879e2dff14c56f2dd2482f966202676c1db7aa94d1f3b32b733adab97",
+   "units": [
+    {
+     "id": "p19.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "Solution of the highlighted plane: (101); meaning of the zero index",
+     "targets": [
+      "theory:SS10-t20",
+      "theory:SS10-t21",
+      "worked:3",
+      "quiz:6"
+     ]
+    }
+   ]
+  }
+ ]
+}

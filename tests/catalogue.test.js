@@ -9,12 +9,12 @@ import {contentRoot,readDocuments,loadCatalogue,writeCatalogue} from '../scripts
 const clone=()=>structuredClone(readDocuments());
 
 test('split manifest preserves ordered course/topic identity and complete content',()=>{
- assert.deepEqual(catalogue.courses.map(c=>[c.id,c.topics.length]),[['84102',16],['84101',16],['nano',20],['nuclear',10],['solid-state',10],['general-chemistry-2',13]]);
+ assert.deepEqual(catalogue.courses.map(c=>[c.id,c.topics.length]),[['84102',16],['84101',16],['nano',20],['nuclear',10],['solid-state',11],['general-chemistry-2',13]]);
  assert.deepEqual(catalogue.courses[0].topics.map(t=>t.id),['P7','P9','P10','P3','P2','P5','P6','P8','P1','P4','P11','P12','P13','P14','P15','P16']);
- assert.equal(catalogue.courses.flatMap(c=>c.topics).length,85);
- assert.equal(catalogue.courses.flatMap(c=>c.topics.flatMap(t=>t.content.quiz)).length,1008);
+ assert.equal(catalogue.courses.flatMap(c=>c.topics).length,86);
+ assert.equal(catalogue.courses.flatMap(c=>c.topics.flatMap(t=>t.content.quiz)).length,1016);
  assert.deepEqual(loadCatalogue(),catalogue);
- assert.equal(Object.keys(readDocuments()).length,92); // 57 legacy (incl. nano/N13, inorganic P13) + solid-state topics.json + 10 topic files + general-chemistry-2 topics.json + 13 topic files + inorganic P15 + inorganic P16 + Nano PV materials N18–N20
+ assert.equal(Object.keys(readDocuments()).length,93); // 57 legacy (incl. nano/N13, inorganic P13) + solid-state topics.json + 11 topic files + general-chemistry-2 topics.json + 13 topic files + inorganic P15 + inorganic P16 + Nano PV materials N18–N20
 });
 test('missing, orphan and multiply referenced files fail closed',()=>{
  const missing=clone();delete missing['84101/topics/G1.json'];assert.throws(()=>assembleCatalogue(missing),/missing file/);

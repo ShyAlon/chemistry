@@ -1,0 +1,320 @@
+{
+ "schema": 2,
+ "course": "solid-state",
+ "topic": "SS11",
+ "source": {
+  "sha256": "cb696eb2fa08c0919840221e082d1b65f04f54f587388819ebd5ae18764dbba2",
+  "kind": "multi-file-deck",
+  "pageCount": 17,
+  "locatorScheme": "deck-page: global pages concatenate the listed source spans in file order. Per-page imageSha256 = sha256 of the 100-dpi PNG render (pdftoppm -r 100 -png). source.sha256 = sha256(JSON.stringify(source.files)).",
+  "files": [
+   {
+    "file": "TA 9 Solid State TA 9 8.12.26.pdf",
+    "sha256": "fb9146659940cd2d6ad1de6ed157bad49bfa741c3c748126abc0f398b989f0d3",
+    "pages": "1-17",
+    "firstPage": 1
+   }
+  ]
+ },
+ "authoredBy": [
+  "agent-01M8PAM8CJHSTG6R35CGBNGH39"
+ ],
+ "semanticReview": {
+  "status": "done",
+  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
+  "sourceSha256": "cb696eb2fa08c0919840221e082d1b65f04f54f587388819ebd5ae18764dbba2",
+  "contentSha256": "0f7c27475e45c6c579bf4e5990b0c24eec9ac88e26589639eef4c247f2c85e91",
+  "unitMapSha256": "5188776c1c91ccd38ddbbd7381d04afec751f1b22b4f46d85a36ef876bca705c",
+  "figuresSha256": "d08168315e31d7aa0946d745c5c5ddd7db6225a29d6c92d09c342bda8762ffaf",
+  "adminPagesAttested": [
+   1
+  ]
+ },
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "4e871ed3afa0c0532f166c731ef07aad2110505e0343da674a8157724475813a",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "title",
+     "disposition": "admin",
+     "label": "Miller indices and Bragg scattering title",
+     "rationale": "Opening title, author and date only."
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "6d1f69bc4db139b56b5d5ddfbf4ea1ce483243c63f6d527699f46c34cc26a168",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "Notation for positions, directions and plane sets",
+     "targets": [
+      "theory:SS11-t01",
+      "theory:SS11-t02"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "99051cf346f8bf9080bab78b7ce15a11bcf0d7a5c1fdccbb8d8848c1fd2b48c0",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Signed intercepts, parallel axes and origin translation",
+     "targets": [
+      "theory:SS11-t03",
+      "worked:2",
+      "quiz:2"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "imageSha256": "8f00774dd279455b35103914075cc883ca4db846573419f6a4e88bee12b24565",
+   "units": [
+    {
+     "id": "p04.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "Q3 identifies three planes, one through the origin",
+     "targets": [
+      "worked:2"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "imageSha256": "503fa6b941f0b161355d2f24a6bfc18f018039e8edff4b793499900ee922c7c0",
+   "units": [
+    {
+     "id": "p05.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "Q3 results in source order: A (112), B (3 2 −1), C (200)",
+     "targets": [
+      "worked:2",
+      "quiz:2"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "imageSha256": "7c53997b4ac419a1b3182d0c8bdb18f5a74353d50e0438ae9340ccfe70576b56",
+   "units": [
+    {
+     "id": "p06.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Reverse indices to draw a plane; example (101)",
+     "targets": [
+      "theory:SS11-t04",
+      "theory:SS11-t05",
+      "SS10/worked:3"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "imageSha256": "5ce0847e93ee0384f0380dd50b9037d95ff4cd373626a1cae387eaa0763e02fd",
+   "units": [
+    {
+     "id": "p07.u1",
+     "kind": "exercise",
+     "disposition": "adapted",
+     "label": "Q1: sketch the plane (102)",
+     "targets": [
+      "theory:SS11-t06",
+      "worked:1",
+      "quiz:1"
+     ],
+     "rationale": "Original interactive drawing uses the same index and intercepts."
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "imageSha256": "f7f615f0e26952e6a14425cec61902e6887e2257ec246e4caaa0560a55333fe6",
+   "units": [
+    {
+     "id": "p08.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "Q1: intercepts 1, infinity, 1/2",
+     "targets": [
+      "theory:SS11-t06",
+      "worked:1",
+      "quiz:1"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "imageSha256": "7c84c7f8edd650477748a66778316d633e21f1426c49f600afd1e2034b24689b",
+   "units": [
+    {
+     "id": "p09.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "Q2: sketch negative and mixed indices",
+     "targets": [
+      "worked:1"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "imageSha256": "7fafc0457f079c7d49a424f2bb5d0dbc3def6ab33d5934b545d8bc480d37d582",
+   "units": [
+    {
+     "id": "p10.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "Q2: the two triples of reciprocal intercepts",
+     "targets": [
+      "worked:1"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 11,
+   "imageSha256": "a572349fa88d5c9ef69965e0f70e50a9c7541ad848d01efa74d0b98b4bd259be",
+   "units": [
+    {
+     "id": "p11.u1",
+     "kind": "concept",
+     "disposition": "adapted",
+     "label": "Same orientation with different spacing: (100) and (200)",
+     "targets": [
+      "theory:SS11-t07",
+      "theory:SS11-t08",
+      "theory:SS11-t09",
+      "quiz:3",
+      "quiz:8"
+     ],
+     "rationale": "Original cross-section contrasts repeating spacing in one cell."
+    }
+   ]
+  },
+  {
+   "page": 12,
+   "imageSha256": "ac2fca60e59445691a086a14903657025953ec3f72e011a33509415844a1ea82",
+   "units": [
+    {
+     "id": "p12.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "Cubic interplanar spacing formula and repeated parallel planes",
+     "targets": [
+      "theory:SS11-t08",
+      "worked:3",
+      "quiz:4"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "imageSha256": "36bcca422631d06feaaf8b46f6f4d1a55e1e1ecd61ff747a2854dfbfc94b9997",
+   "units": [
+    {
+     "id": "p13.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "Perpendicular separation between neighboring planes",
+     "targets": [
+      "theory:SS11-t08",
+      "theory:SS11-t09",
+      "quiz:4"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 14,
+   "imageSha256": "bc114d57fffb3b0a7bd1d0cd95c803ad351f09c6cf472eb8ac45ef0d4ab6142d",
+   "units": [
+    {
+     "id": "p14.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "XRD intensity versus detector angle 2θ",
+     "targets": [
+      "theory:SS11-t10",
+      "theory:SS11-t11",
+      "worked:3"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 15,
+   "imageSha256": "36cb12f2918ed74e87ed7e8743fc3a7dbfc838cd677663502a59ecdf7c62f0eb",
+   "units": [
+    {
+     "id": "p15.u1",
+     "kind": "equation",
+     "disposition": "adapted",
+     "label": "Constructive interference and derivation of Bragg’s law",
+     "targets": [
+      "theory:SS11-t12",
+      "theory:SS11-t13",
+      "quiz:5",
+      "quiz:7"
+     ],
+     "rationale": "Original staged drawing derives the two matching extra path lengths."
+    }
+   ]
+  },
+  {
+   "page": 16,
+   "imageSha256": "1dadaa9b60ac906cd50aeeba056c35a993d489df3860455845a8f5f2ff14f8e2",
+   "units": [
+    {
+     "id": "p16.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "Cubic plane spacing substituted into Bragg’s law",
+     "targets": [
+      "theory:SS11-t14",
+      "worked:3",
+      "quiz:6",
+      "quiz:8"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 17,
+   "imageSha256": "dc6d7e3b971d4f2aaa99581a015e439cdf566e7ab502c8c1276be8f3608e991a",
+   "units": [
+    {
+     "id": "p17.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Recap of interference from successive parallel planes",
+     "targets": [
+      "theory:SS11-t12",
+      "theory:SS11-t13",
+      "quiz:7"
+     ],
+     "rationale": "The lesson explains the recap geometry without requiring the linked video."
+    }
+   ]
+  }
+ ]
+}

@@ -24,11 +24,12 @@ export function PomodoroTimer(){
  const [now,setNow]=useState(Date.now);
  const [open,setOpen]=useState(false);
  const [notice,setNotice]=useState(''),[ringing,setRinging]=useState(false);
- const ref=useRef(s),audio=useRef(null),alarm=useRef(null),pending=useRef(null),mounted=useRef(true),dismissButton=useRef(null);ref.current=s;
+ const ref=useRef(s),audio=useRef(null),alarm=useRef(null),pending=useRef(null),mounted=useRef(true),dismissButton=useRef(null);
+ const consumed=useRef(null),silenced=useRef(null);ref.current=s;
 
  const commit=next=>{ref.current=next;setS(next);save(next)};
  const run=(fn)=>{const t=Date.now();commit(fn(ref.current,t));setNow(t)};
- const stopAlarm=()=>{alarm.current?.();alarm.current=null;setRinging(false);};
+ const stopAlarm=()=>{silenced.current=ref.current.completion?.end??null;alarm.current?.();alarm.current=null;setRinging(false);};
  const dismiss=()=>{stopAlarm();setNotice('');};
  const prepareAudio=()=>{
   if(!audio.current||audio.current.state==='closed')audio.current=alarmAudio();
@@ -36,24 +37,58 @@ export function PomodoroTimer(){
  };
 
  // A deadline completes the stored round exactly once even when the timer was
- // backgrounded; a sleeping browser can miss sound slots, never accumulate them.
+ // backgrounded. The completion marker it writes lets every other open tab
+ // announce the same finish; skip/reset writes carry no marker and stay quiet.
+ const noticeFor=event=>event==='focus-done'?`סבב ריכוז הסתיים. הגיע זמן ל${LABELS[ref.current.mode]}.`:'ההפסקה הסתיימה. מוכנים לסבב ריכוז הבא?';
+ const ring=c=>{
+  if(!c||document.hidden||silenced.current===c.end)return;
+  const eligible=()=>{
+   const {completion,settings}=ref.current;
+   return mounted.current&&!document.hidden&&completion?.end===c.end&&silenced.current!==c.end&&
+    settings.sound&&settings.volume>0&&Date.now()-c.end<=(settings.alarmPlays-1)*settings.alarmGap*1000+1250;
+  };
+  if(!eligible())return;
+  if(!audio.current||audio.current.state==='closed')audio.current=alarmAudio();
+  // Never claim audible ownership from a hidden or audio-locked tab. Recheck
+  // inside the lock: focus, sound settings or timer state may have changed.
+  const attempt=()=>{
+   if(!eligible()||audio.current?.state!=='running')return;
+   const key=`${STORAGE_KEY}:ring`;
+   const end=String(c.end);
+   try{
+    const raw=localStorage.getItem(STORAGE_KEY);
+    const saved=raw?parseStored(raw,Date.now()):null;
+    if((saved&&(saved.completion?.end!==c.end||!saved.settings.sound||saved.settings.volume===0))||localStorage.getItem(key)===end)return;
+    localStorage.setItem(key,end);
+   }catch{} // Storage unavailable: keep the current tab's timer usable.
+   silenced.current=c.end; // do not restart from repeated focus/storage events
+   const settings=ref.current.settings;
+   alarm.current?.();
+   alarm.current=startAlarm({end:c.end,plays:settings.alarmPlays,gap:settings.alarmGap*1000,onActive:setRinging,
+    play:()=>audio.current?.state==='running'?playCue(settings.soundKind,c.event==='focus-done'?'break':'focus',settings.volume,audio.current):undefined});
+  };
+  const ready=()=>{
+   if(navigator.locks?.request)navigator.locks.request(`${STORAGE_KEY}:alarm`,attempt).catch(attempt);
+   else attempt(); // best effort if this browser does not have Web Locks
+  };
+  if(audio.current?.state==='running')ready();
+  else audio.current?.resume().then(ready).catch(()=>{});
+ };
+ const announce=c=>{
+  if(!c||consumed.current===c.end)return;
+  consumed.current=c.end;
+  setNotice(noticeFor(c.event));
+  ring(c);
+ };
  const complete=(end)=>{
   if(!mounted.current||!ref.current.running||ref.current.endsAt!==end)return;
   const t=Date.now();
   try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const saved=parseStored(raw,t);
-   if(!saved.running||saved.endsAt!==end){ref.current=saved;setS(saved);return;}
+   if(!saved.running||saved.endsAt!==end){ref.current=saved;setS(saved);announce(saved.completion);return;}
   }}catch{}
   const {state,event}=tick(ref.current,t);if(!event)return;
-  commit(state);stopAlarm();
-  setNotice(event==='focus-done'?`סבב ריכוז הסתיים. הגיע זמן ל${LABELS[state.mode]}.`:'ההפסקה הסתיימה. מוכנים לסבב ריכוז הבא?');
-  const settings=state.settings;
-  if(settings.sound&&settings.volume>0){
-   alarm.current=startAlarm({end,plays:settings.alarmPlays,gap:settings.alarmGap*1000,onActive:setRinging,
-    play:()=>{
-     if(!audio.current)audio.current=alarmAudio();
-     if(audio.current?.state==='running')return playCue(settings.soundKind,event==='focus-done'?'break':'focus',settings.volume,audio.current);
-    }});
-  }
+  commit(state);
+  announce(state.completion);
  };
  const check=()=>{
   const t=Date.now();setNow(t);
@@ -72,9 +107,15 @@ export function PomodoroTimer(){
  },[s.running]);
  useEffect(()=>{
   mounted.current=true;
-  const wake=()=>{if(!document.hidden){if(audio.current&&audio.current.state!=='running')audio.current.resume().catch(()=>{});check()}};
-  const sync=e=>{if(e.key===STORAGE_KEY&&e.newValue){const next=parseStored(e.newValue,Date.now());if(next.running||!next.settings.sound)stopAlarm();ref.current=next;setS(next)}};
-  const external=()=>{const next=load();if(next.running||!next.settings.sound)stopAlarm();ref.current=next;setS(next)};
+  announce(ref.current.completion);
+  const wake=()=>{if(!document.hidden){check();ring(ref.current.completion)}};
+  const external=()=>{
+   const next=load();
+   if(!next.settings.sound||next.settings.volume===0||next.completion?.end!==ref.current.completion?.end)stopAlarm();
+   if(!next.completion)setNotice('');
+   ref.current=next;setS(next);announce(next.completion);
+  };
+  const sync=e=>{if(e.key===STORAGE_KEY)external()};
   document.addEventListener('visibilitychange',wake);addEventListener('focus',wake);addEventListener('storage',sync);addEventListener('pomodoro-sync',external);
   check();
   return()=>{mounted.current=false;document.removeEventListener('visibilitychange',wake);removeEventListener('focus',wake);removeEventListener('storage',sync);removeEventListener('pomodoro-sync',external);alarm.current?.();if(audio.current&&audio.current.state!=='closed')audio.current.close().catch(()=>{});audio.current=null;};
@@ -131,7 +172,7 @@ export function PomodoroTimer(){
      <p className="pomo-note">הצליל מתנגן רק בסבבי ריכוז, נעלם בהדרגה בסופם, ושותק בהפסקות.</p>
     </>}
     <button className="quiet" onClick={()=>run((cur,t)=>setSettings(cur,{...DEFAULT_SETTINGS,sound:cur.settings.sound,soundKind:cur.settings.soundKind,volume:cur.settings.volume,alarmPlays:cur.settings.alarmPlays,alarmGap:cur.settings.alarmGap,ambient:cur.settings.ambient,ambientVolume:cur.settings.ambientVolume},t))}>החזרה לברירת מחדל (25/5)</button>
-    <p className="pomo-note">הטיימר נשמר בדפדפן הזה בלבד. אין חשבון, שרת או איסוף נתונים. במסך נעול או בכרטיסייה ברקע, הדפדפן עלול לעכב או לדלג על הצליל. זמן הסיום נשמר.</p>
+    <p className="pomo-note">הטיימר נשמר בדפדפן הזה בלבד. אין חשבון, שרת או איסוף נתונים. הצליל מופעל רק בכרטיסייה גלויה שמורשית לנגן. זמן הסיום נשמר גם כשהמסך נעול.</p>
    </details>
   </section>}
   <div className="pomo-toast">{notice&&<><span role="status" aria-live="polite">{notice}</span><div className="pomo-toast-actions">{ringing&&<button type="button" className="pomo-stop" onClick={()=>{stopAlarm();dismissButton.current?.focus()}}>השתקת הצליל</button>}<button type="button" ref={dismissButton} className="pomo-x" onClick={dismiss} aria-label="סגירת ההודעה">×</button></div></>}</div>

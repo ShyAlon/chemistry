@@ -36,6 +36,18 @@ test('late wake (locked phone for an hour) completes exactly one round',()=>{
  assert.equal(r.event,'focus-done');assert.equal(r.state.today.count,1);
 });
 
+test('natural completion carries a marker; start, pauseless reset and skip clear it',()=>{
+ let s=start(createState(T0),T0);
+ const r=tick(s,T0+25*MIN);
+ assert.deepEqual(r.state.completion,{end:T0+25*MIN,event:'focus-done'});
+ assert.equal(start(r.state,T0+26*MIN).completion,null,'starting the break clears the marker');
+ assert.equal(reset(r.state).completion,null,'reset clears the marker');
+ assert.equal(skip(r.state,T0+26*MIN).completion,null,'skip is not a natural completion');
+ const back=parseStored(serialize(r.state),T0+26*MIN);
+ assert.deepEqual(back.completion,r.state.completion,'marker survives the storage round trip');
+ assert.equal(parseStored(JSON.stringify({...JSON.parse(serialize(r.state)),completion:{end:'soon',event:'surprise'}}),T0).completion,null,'garbage markers are dropped');
+});
+
 test('long break comes after every 4th focus round, then the cycle restarts',()=>{
  let s=createState(T0),now=T0;
  const modes=[];

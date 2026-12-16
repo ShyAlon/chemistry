@@ -252,9 +252,84 @@ window.__setField=(el,v)=>{const proto=el.tagName==='TEXTAREA'?HTMLTextAreaEleme
   assert.equal(await js("!!document.querySelector('.topic-sidebar[open]')"),false,'sidebar closes');
   const notice=await rect('.pomo-toast'),header=await rect('.header'),chip=await rect('.pomo-chip'),chat=await rect('.chat-fab');
   assert.ok(notice.t>=header.b&&!overlap(notice,chip)&&(!chat||!overlap(notice,chat)),'notice fits between header and bottom controls');
-  await shot('pomodoro-sidebar-stop-320');await tap('.pomo-stop');
+  await shot('pomodoro-sidebar-stop-320');
+  await tap('.pomo-chip');await ready('.pomo-panel');
+  for(const type of ['keyDown','keyUp'])await call('Input.dispatchKeyEvent',{type,key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+  assert.equal(await js("!!document.querySelector('.pomo-panel')"),false,'Escape closes the timer panel while ringing');
+  assert.equal(await js("document.activeElement?.matches('.pomo-chip')"),true,'Escape returns focus to the timer button');
+  assert.equal(await js("!!document.querySelector('.pomo-stop')"),true,'Escape does not stop an active alarm');
+  await tap('.pomo-stop');
   assert.equal(await js("!!document.querySelector('.pomo-stop')"),false,'Stop works after closing sidebar');
   assert.equal(await js("!!document.querySelector('.pomo-toast [role=status]')"),true,'notice remains after Stop');
  }
- console.log('Pomodoro browser PASSED: default-on chip, no overlap with chat, 320/390/1280 layouts, countdown, reload by end time, pause, settings, actual repeat cadence and Stop, stale silent completion, two-tab completion with one sound train, cross-tab dismissal, round count and sidebar coexistence.');
+ // Actual touch and keyboard dismissal on a phone-size page, without
+ // changing the running deadline or eating the outside control's click.
+ {
+  const visit=origin+'/chemistry/?timer-dismiss=1#/course/84102/P17';
+  await call('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
+  await call('Page.navigate',{url:visit});await ready('.topic-sidebar-trigger');await ready('.pomo-chip');
+  const touch=async sel=>{const r=await rect(sel),x=r.l+r.w/2,y=r.t+r.h/2;
+   assert.ok(await js(`!!document.elementFromPoint(${x},${y})?.closest(${JSON.stringify(sel)})`),sel+' is reachable');
+   await call('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+   await call('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  };
+  const key=async(key,code,modifiers=0)=>{for(const type of ['keyDown','keyUp'])await call('Input.dispatchKeyEvent',{type,key,code:key==='k'?'KeyK':key,windowsVirtualKeyCode:code,modifiers})};
+  await touch('.pomo-chip');await ready('.pomo-panel');
+  assert.equal(await js("document.querySelector('.pomo-chip').getAttribute('aria-controls')"),'pomo-panel');
+  await touch('.pomo-chip');
+  assert.equal(await js("!!document.querySelector('.pomo-panel')"),false,'tapping the pill again still closes settings');
+  assert.equal(await js("document.querySelector('.pomo-chip').getAttribute('aria-expanded')"),'false');
+  await touch('.pomo-chip');await ready('.pomo-panel');
+  await touch('.pomo-actions .primary');await ready('.pomo[data-running=true]');
+  await touch('.pomo-settings summary');await ready('.pomo-settings[open]');
+  const deadline=await js(`JSON.parse(localStorage.getItem(${JSON.stringify(KEY)})).endsAt`);
+  await key('k',75,2);await ready('.search-panel input');
+  assert.equal(await js("document.activeElement?.matches('.search-panel input')"),true);
+  await key('Escape',27);
+  assert.equal(await js("!!document.querySelector('.search-panel')"),false,'Escape closes Search first');
+  assert.equal(await js("!!document.querySelector('.pomo-panel')"),true,'Escape in Search does not close the timer behind it');
+  await key('Escape',27);
+  assert.equal(await js("document.activeElement?.matches('.pomo-chip')"),true,'next Escape closes timer and restores focus');
+  await touch('.pomo-chip');await ready('.pomo-panel');await shot('pomodoro-before-outside-tap-320');
+  await touch('.topic-sidebar-trigger');await ready('.topic-sidebar[open]');
+  assert.equal(await js("!!document.querySelector('.pomo-panel')"),false,'outside tap closed the timer and activated the outside button');
+  assert.equal(await js(`JSON.parse(localStorage.getItem(${JSON.stringify(KEY)})).endsAt`),deadline,'outside tap and Escape leave running deadline unchanged');
+  await key('Escape',27);await wait(550);await shot('pomodoro-after-outside-tap-320');
+  // Desktop mouse click does not require a focus or layout change to be outside.
+  await call('Emulation.setTouchEmulationEnabled',{enabled:false});
+  await call('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceScaleFactor:1,mobile:false});
+  const mouse=async (x,y)=>{
+   await call('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',clickCount:1,x,y});
+   await call('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',clickCount:1,x,y});
+  };
+  const pill=await rect('.pomo-chip');await mouse(pill.l+pill.w/2,pill.t+pill.h/2);await ready('.pomo-panel');
+  await mouse(640,125);
+  assert.equal(await js("!!document.querySelector('.pomo-panel')"),false,'outside desktop click closes the settings');
+  assert.equal(await js(`JSON.parse(localStorage.getItem(${JSON.stringify(KEY)})).endsAt`),deadline,'desktop dismissal also preserves the deadline');
+
+  // Hover is passive: it must not take focus from an active timer field.
+  const move=async(x,y)=>call('Input.dispatchMouseEvent',{type:'mouseMoved',x,y,buttons:0});
+  const pillAgain=await rect('.pomo-chip');await mouse(pillAgain.l+pillAgain.w/2,pillAgain.t+pillAgain.h/2);await ready('.pomo-panel');
+  await js(`document.querySelector('.pomo-settings summary').click()`);await ready('.pomo-settings[open]');
+  await js(`document.querySelector('#pomo-focus').focus()`);
+  await move(640,180);await move(1255,180);await wait(450);
+  assert.equal(await js("!!document.querySelector('.topic-sidebar[open]')"),false,'right-edge hover yields while a timer field is focused');
+  assert.equal(await js("document.activeElement?.matches('#pomo-focus')"),true,'the timer field keeps focus');
+  await shot('pomodoro-hover-keeps-timer-focus');
+  // Leave the edge and take focus out of the field without clicking outside.
+  // Now hover may open the drawer on top of settings; it gets Escape first.
+  await move(640,180);
+  await js(`document.querySelector('.pomo-chip').focus()`);
+  await move(1255,180);await ready('.topic-sidebar[open]');
+  assert.equal(await js("!!document.querySelector('.pomo-panel')"),true,'hover did not click outside timer settings');
+  await key('Escape',27);
+  for(let i=0;i<70&&await js("!!document.querySelector('.topic-sidebar[open]')");i++)await wait(40);
+  assert.equal(await js("!!document.querySelector('.topic-sidebar[open]')"),false,'first Escape closes the drawer');
+  assert.equal(await js("!!document.querySelector('.pomo-panel')"),true,'first Escape leaves timer settings open');
+  await key('Escape',27);
+  assert.equal(await js("!!document.querySelector('.pomo-panel')"),false,'next Escape closes timer settings');
+  assert.equal(await js("document.activeElement?.matches('.pomo-chip')"),true,'focus returns to the timer button');
+  assert.equal(await js(`JSON.parse(localStorage.getItem(${JSON.stringify(KEY)})).endsAt`),deadline,'the hover and Escape sequence preserves the deadline');
+ }
+ console.log('Pomodoro browser PASSED: default-on chip, no overlap with chat, 320/390/1280 layouts, countdown, reload by end time, pause, settings, actual repeat cadence and Stop, stale silent completion, two-tab completion with one sound train, cross-tab dismissal, round count, sidebar coexistence and panel dismissal.');
 }finally{ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}

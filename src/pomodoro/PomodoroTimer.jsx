@@ -25,6 +25,7 @@ export function PomodoroTimer(){
  const [s,setS]=useState(load);
  const [now,setNow]=useState(Date.now);
  const [open,setOpen]=useState(false);
+ const panelRef=useRef(null),chipRef=useRef(null);
  const [notice,setNotice]=useState(''),[ringing,setRinging]=useState(false);
  const ref=useRef(s),audio=useRef(null),alarm=useRef(null),pending=useRef(null),mounted=useRef(true),dismissButton=useRef(null);
  const consumed=useRef(null),silenced=useRef(null);ref.current=s;
@@ -154,11 +155,31 @@ export function PomodoroTimer(){
  const preview=useRef(null);
  const previewAmbient=()=>{if(preview.current){preview.current.stop(0.3);preview.current=null}const k=ref.current.settings.ambient;if(k==='off')return;const c=startAmbient(k,ref.current.settings.ambientVolume);if(c){preview.current=c;setTimeout(()=>{if(preview.current===c){c.stop(1);preview.current=null}},4500)}};
 
+ // This floating panel is non-modal. A click outside closes it without
+ // consuming the click, and Escape leaves any higher modal in charge.
+ useEffect(()=>{
+  if(!open)return;
+  const outside=e=>{
+   const path=e.composedPath();
+   if(!path.includes(panelRef.current)&&!path.includes(chipRef.current))setOpen(false);
+  };
+  const escape=e=>{
+   if(e.key!=='Escape'||e.defaultPrevented||e.isComposing||e.repeat||
+      document.querySelector('dialog[open],[role="dialog"][aria-modal="true"]'))return;
+   e.preventDefault();
+   setOpen(false);
+   chipRef.current?.focus({preventScroll:true});
+  };
+  document.addEventListener('click',outside,true);
+  document.addEventListener('keydown',escape);
+  return()=>{document.removeEventListener('click',outside,true);document.removeEventListener('keydown',escape);};
+ },[open]);
+
  const left=remaining(s,now);
  const clock=formatClock(left);
  const setting=key=>n=>run((cur,t)=>setSettings(cur,{...cur.settings,[key]:n},t));
  return <div className="pomo" data-mode={s.mode} data-running={s.running?'true':'false'} data-ambient={ambOn}>
-  {open&&<section className="pomo-panel panel" aria-label="טיימר לימוד">
+  {open&&<section id="pomo-panel" ref={panelRef} className="pomo-panel panel" aria-label="טיימר לימוד">
    <div className="pomo-head"><strong>{LABELS[s.mode]}</strong><span className="pomo-count">היום: <bdi>{s.today.count}</bdi> סבבים</span></div>
    <div className="pomo-clock" dir="ltr" aria-hidden="true">{clock}</div>
    <div className="pomo-actions">
@@ -192,7 +213,7 @@ export function PomodoroTimer(){
    </details>
   </section>}
   <div className="pomo-toast">{notice&&<><span role="status" aria-live="polite">{notice}</span><div className="pomo-toast-actions">{ringing&&<button type="button" className="pomo-stop" onClick={()=>{stopAlarm();dismissButton.current?.focus()}}>השתקת הצליל</button>}<button type="button" ref={dismissButton} className="pomo-x" onClick={dismiss} aria-label="סגירת ההודעה">×</button></div></>}</div>
-  <button className="pomo-chip" onClick={()=>setOpen(!open)} aria-expanded={open} aria-label={`טיימר לימוד, ${LABELS[s.mode]}, ${clock}${s.running?'':', מושהה'}`}>
+  <button ref={chipRef} className="pomo-chip" onClick={()=>setOpen(v=>!v)} aria-controls={open?'pomo-panel':undefined} aria-expanded={open} aria-label={`טיימר לימוד, ${LABELS[s.mode]}, ${clock}${s.running?'':', מושהה'}`}>
    <i aria-hidden="true"/><span>{LABELS[s.mode]}</span><bdi dir="ltr">{clock}</bdi>
   </button>
  </div>;

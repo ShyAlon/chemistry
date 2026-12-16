@@ -35,6 +35,7 @@ import {ss6VisualFigures,ss6VisualSchematic} from './figures-ss6-visual.jsx';
 import {ss9Figures,ss9Schematic} from './figures-ss9.jsx';
 import {ss10Figures,ss10Schematic} from './figures-ss10.jsx';
 import {ss11Figures,ss11Schematic} from './figures-ss11.jsx';
+import {ss12Figures,ss12Schematic} from './figures-ss12.jsx';
 import {nanoVisualFigures} from './figures-nano-visual.jsx';
 import {nanoPvFigures} from './figures-nano-pv.jsx';
 import {nanoPvMaterialsFigures} from './figures-nano-pv-materials.jsx';
@@ -42,12 +43,12 @@ import {gc1VisualFigures} from './figures-gc1-visual.jsx';
 import {vseprFigures} from './figures-vsepr.jsx';
 import {moFigures} from './figures-mo.jsx';
 import {heteroMoFigures} from './figures-mo-hetero.jsx';
-export const Figure=props=>{const R=ss11Figures[props.id]||ss10Figures[props.id]||ss9Figures[props.id]||ss6VisualFigures[props.id]||radiiFigures[props.id]||gc2VisualFigures[props.id]||lewisFigures[props.id]||vseprFigures[props.id]||moFigures[props.id]||heteroMoFigures[props.id]||inorgVisualFigures[props.id]||gc1VisualFigures[props.id]||nanoVisualFigures[props.id]||nanoPvFigures[props.id]||nanoPvMaterialsFigures[props.id];return R?<R accent={props.accent||'#71e4f4'}/>:<Gc1Figure {...props}/>};
+export const Figure=props=>{const R=ss12Figures[props.id]||ss11Figures[props.id]||ss10Figures[props.id]||ss9Figures[props.id]||ss6VisualFigures[props.id]||radiiFigures[props.id]||gc2VisualFigures[props.id]||lewisFigures[props.id]||vseprFigures[props.id]||moFigures[props.id]||heteroMoFigures[props.id]||inorgVisualFigures[props.id]||gc1VisualFigures[props.id]||nanoVisualFigures[props.id]||nanoPvFigures[props.id]||nanoPvMaterialsFigures[props.id];return R?<R accent={props.accent||'#71e4f4'}/>:<Gc1Figure {...props}/>};
 
 const animFigureNotes={'nuclear-half-life':' הדגימה האקראית היא הרצה אחת מזרע קבוע: כל הרצה אחרת שונה מעט, ורק בדגימה גדולה הדגימה קרובה לעקומה. חוק הדעיכה N = N₀·2^(−t/t½) זהה לכל איזוטופ. בשינוי זמן המחצית הציר עובר לחלון פיזי קבוע של 20 שניות: זמן מחצית קצר יותר פירושו שיותר גרעינים דעכו באותו זמן פיזי, כלומר דעיכה מהירה יותר.','chain-reaction':' מקדם ההכפלה k הוא הממוצע הצפוי של ההכפלה מדור אחד לדור העוקב (לא מספר הנייטרונים לביקוע); ההנפשה מציגה הכפלת שרשרת בין דורות ואינה מתארת את מנגנון הביקוע המיקרוסקופי של גרעין בודד.','lamer-burst':' הציור מציג את מודל LaMer - מודל איכותני בלי ערכים מספריים, לא מנגנון מבוסס לכל סינתזה; הבחירה היא בין שלושה משטרי ייצור מונומרים. איטי: הרוויה נשארת מתחת לרמה הקריטית בזמן המוצג, ולכן אין פרץ גרעינות ואין אוכלוסייה אחידה של גרעינים; אם נוצרים חלקיקים, ההיווצרות הדרגתית ולא אחידה - כך גם בשיטת הדילול של LaMer ו-Dinegar מתחת לתוספת הקריטית: לא נצפתה נקודת סוף חדה, רק עכירות הגדלה לאט. מבוקר (ברירת המחדל, ציור השיעור): במודל, פרץ גרעינות קצר אחד ואחריו גדילה בלבד, ולכן הגדלים כמעט אחידים. מהיר: הרוויה נבנית מחדש וגרעינות חוזרת - ציור סכמטי למצב שבו הגדלים אינם אחידים, והתוצאה האמיתית תלויה במערכת (LaMer ו-Dinegar, 1950).','carrier-creation':' הקריאה הכמותית מתחת לתרשים: ni ∝ T^(3/2)·e^(−Eg/2kBT) - הצפיפות רציפה וגדלה בכל טמפרטורה, וספירת הזוגות בתרשים להמחשה בלבד. היחס מנורמל ל-300 K עם פער אנרגיה קבוע Eg = 1.7 eV וצפיפויות מצבים אפקטיביות ∝ T^(3/2): מודל מנורמל להמחשה, לא תחזית כמותית לחומר מסוים.'};
 export function FigureBlock({p,accent}){
   const [zoom,setZoom]=useState(false);
-  const note=((schematicFigures.has(p.figure)||gc2VisualSchematic.has(p.figure)||ss6VisualSchematic.has(p.figure)||ss9Schematic.has(p.figure)||ss10Schematic.has(p.figure)||ss11Schematic.has(p.figure))?' התרשים סכמטי ואינו בקנה מידה.':'')+(animFigureNotes[p.figure]||'');
+  const note=((schematicFigures.has(p.figure)||gc2VisualSchematic.has(p.figure)||ss6VisualSchematic.has(p.figure)||ss9Schematic.has(p.figure)||ss10Schematic.has(p.figure)||ss11Schematic.has(p.figure)||ss12Schematic.has(p.figure))?' התרשים סכמטי ואינו בקנה מידה.':'')+(animFigureNotes[p.figure]||'');
   return <figure className={zoom?'figure-block zoomed':'figure-block'}>
     <button type="button" className="fig-zoom" onClick={()=>setZoom(z=>!z)} aria-expanded={zoom} aria-label={zoom?'הקטנת התרשים':'הגדלת התרשים'}>{zoom?'הקטנה ←':'הגדלה +'}</button>
     <div className="fig-scroll"><Figure id={p.figure} accent={accent}/></div>

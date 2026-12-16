@@ -1,0 +1,459 @@
+{
+ "schema": 2,
+ "course": "solid-state",
+ "topic": "SS12",
+ "source": {
+  "sha256": "479cd831540f9847b0ce43e2e3ee93f9b4faee464778b1685f427daad82dea50",
+  "kind": "multi-file-deck",
+  "pageCount": 26,
+  "locatorScheme": "deck-page: global pages concatenate the listed source spans in file order. Per-page imageSha256 = sha256 of the 100-dpi PNG render (pdftoppm -r 100 -png). source.sha256 = sha256(JSON.stringify(source.files)).",
+  "files": [
+   {
+    "file": "TA 10 - XRD.pdf",
+    "sha256": "574ef21c733f6009d9543ec1ff17069ce8d318f6481074f30a2ca4ad8311ad42",
+    "pages": "1-26",
+    "firstPage": 1
+   }
+  ]
+ },
+ "authoredBy": [
+  "agent-01M8PAM8CJHSTG6R35CGBNGH39"
+ ],
+ "semanticReview": {
+  "status": "done",
+  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
+  "sourceSha256": "479cd831540f9847b0ce43e2e3ee93f9b4faee464778b1685f427daad82dea50",
+  "contentSha256": "43bc73d6a0a1e2dea8a98d6b3099ea6267182763555a650fcaeccb3f4d589b28",
+  "unitMapSha256": "4abe8deb8816b556383956e3aa3d0f85d746b3a40ff60cc3cdf0e0ec37526d29",
+  "figuresSha256": "9616006db83ecd9be7358f9602a9dce4ee171e615ce8756ad56fc6aec606eac9",
+  "adminPagesAttested": [
+   1
+  ]
+ },
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "20d98e40f8df97ebbdff2a4867e3002f32605cf006c34c0fb38d56ae8163435d",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "title",
+     "disposition": "admin",
+     "label": "X-ray diffraction title",
+     "rationale": "Opening title, author and date, with a decorative repeat of the Mo spectrum sketch taught with the tube exercise. No unique teaching unit."
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "e5fc5e1404f12e4045279f94cc1215b764b8822923fae5e0ec701d4c1dc6e914",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "Recap of Bragg path difference and interference",
+     "targets": [
+      "theory:SS12-t10",
+      "SS11/theory:SS11-t13"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "20ca7d36bba3d20515bc7455032dd36944a681c8667b52332acbd59448c29a75",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Cathode, accelerating field, anode, shielding and window",
+     "targets": [
+      "theory:SS12-t01",
+      "theory:SS12-t02",
+      "theory:SS12-t03"
+     ],
+     "rationale": "Original schematic and prose cover the tube and its components."
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "imageSha256": "b23cd73854c05ff0781db0a375cebca4ac93acd9293ef35a610928a9f4b4e22b",
+   "units": [
+    {
+     "id": "p04.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Characteristic shell notation and photon energy",
+     "targets": [
+      "theory:SS12-t04",
+      "theory:SS12-t05",
+      "quiz:1"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "imageSha256": "7770992e5d97a1e4025bf59743d58b2cbf5af5a569968ca49a67f424ed4b6ae2",
+   "units": [
+    {
+     "id": "p05.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "Moseley relation, shielding and wavenumber",
+     "targets": [
+      "theory:SS12-t06",
+      "worked:2"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "imageSha256": "b49875e8295004a5b743535a4ff193d8110343ad5da02031a7f5d56c612d1a8e",
+   "units": [
+    {
+     "id": "p06.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "Bremsstrahlung continuum and short-wavelength cutoff",
+     "targets": [
+      "theory:SS12-t07",
+      "worked:2",
+      "quiz:2"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "imageSha256": "47149229ff7bd738c29ce033c2c7ca8f1ba786486dd20bb2ba07dcfb4dbecc6f",
+   "units": [
+    {
+     "id": "p07.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Distinguish source emission from specimen diffraction",
+     "targets": [
+      "theory:SS12-t08",
+      "quiz:3"
+     ],
+     "rationale": "Original paired graphs use illustrative heights, not measured intensities."
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "imageSha256": "9301958c39f5464563e8ac7fc5b6fce7f3edfce777060eaac02e43fa1033143d",
+   "units": [
+    {
+     "id": "p08.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "X-ray wavelength comparable with lattice spacing",
+     "targets": [
+      "theory:SS12-t09",
+      "theory:SS12-t10"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "imageSha256": "343863655272ea9bab812108d56bf38c06450bec9dc4eb48b9a2d42fa098cd6a",
+   "units": [
+    {
+     "id": "p09.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Crystal scattering and angle-dependent interference",
+     "targets": [
+      "theory:SS12-t10",
+      "SS11/theory:SS11-t12"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "imageSha256": "c4c6aac1170a64889b430f838f91d7f353736827c372806f90d991c9239d3fe5",
+   "units": [
+    {
+     "id": "p10.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "Bragg law, two extra segments and 2θ",
+     "targets": [
+      "theory:SS12-t10",
+      "SS11/theory:SS11-t13"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 11,
+   "imageSha256": "cec7577cf37fbbf8a172bdfb9c25599c9af141e1cbfb88277e20f8afe9ec8cf3",
+   "units": [
+    {
+     "id": "p11.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "Cubic peak positions via Bragg and plane spacing",
+     "targets": [
+      "theory:SS12-t10",
+      "theory:SS12-t11"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 12,
+   "imageSha256": "e6c803543b13f85dc4fd9ebfab2acf49919eb0b743dcc9a3522b3e8b973fa7f4",
+   "units": [
+    {
+     "id": "p12.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "Index peaks from normalized sin²θ and check consistent a",
+     "targets": [
+      "theory:SS12-t11",
+      "worked:1",
+      "worked:3"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "imageSha256": "c8b3390182ea0a93b794a23dc5354710ceb07cdbbfdea162f505c3a4a62e1f4e",
+   "units": [
+    {
+     "id": "p13.u1",
+     "kind": "table",
+     "disposition": "corrected",
+     "label": "Selection rules for simple, body and face centered cubic lattices",
+     "targets": [
+      "theory:SS12-t12",
+      "theory:SS12-t13",
+      "theory:SS12-t14",
+      "quiz:4",
+      "quiz:5"
+     ],
+     "rationale": "Simple cubic has no centering extinction. N = 7 is not representable, rather than structurally extinct."
+    }
+   ]
+  },
+  {
+   "page": 14,
+   "imageSha256": "5badf8ff9f036725a2ed3bfe4512708968790bdcb9e47076158fef29edb622f3",
+   "units": [
+    {
+     "id": "p14.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "Nine reflections: indexing, cell, radius and changed wavelength",
+     "targets": [
+      "worked:1"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 15,
+   "imageSha256": "8faa9b0b1aba0dce9695721e1b5349e0ce600c09c7edee5328efa0c354b7898b",
+   "units": [
+    {
+     "id": "p15.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "First three reflection assignments and common ratio",
+     "targets": [
+      "worked:1"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 16,
+   "imageSha256": "6a46f16637cca86d904c53ee950dfce9719b691a5d2b5576d152e4e437c8329e",
+   "units": [
+    {
+     "id": "p16.u1",
+     "kind": "exercise",
+     "disposition": "corrected",
+     "label": "Nine-peak indexing and BCC assignment",
+     "targets": [
+      "worked:1"
+     ],
+     "rationale": "Use p23 complete angle series (66.956° for the seventh peak); recompute N = 2,4,…,18 and avoid the duplicate assignment in the draft table."
+    }
+   ]
+  },
+  {
+   "page": 17,
+   "imageSha256": "bbc8f14ccfc893f5d14b2ab0094764748ae0434fa9a4d592d130fe21fcfaca06",
+   "units": [
+    {
+     "id": "p17.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "BCC lattice parameter and atomic radius",
+     "targets": [
+      "worked:1"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 18,
+   "imageSha256": "6f68dc11ae80fed55ab3e329dea097966d34e3a90807981c64342a81dc915c2a",
+   "units": [
+    {
+     "id": "p18.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "Cubic cell-radius relations",
+     "targets": [
+      "worked:1",
+      "worked:3",
+      "SS10/theory:SS10-t11",
+      "SS10/theory:SS10-t12",
+      "SS10/theory:SS10-t13"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 19,
+   "imageSha256": "a60f532028bd426424bd226f025f80e59bd75e138c05002745af236243272e82",
+   "units": [
+    {
+     "id": "p19.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "Cu Lα wavelength and lack of an accessible (110) reflection",
+     "targets": [
+      "worked:1"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 20,
+   "imageSha256": "3601169d9f330edec4784893a2cb5d39fa05adb1dca097a16b5e92a397e8c614",
+   "units": [
+    {
+     "id": "p20.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "Model Mo tube spectrum at 30 kV",
+     "targets": [
+      "worked:2",
+      "quiz:2"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 21,
+   "imageSha256": "69fe290d2a17702765a6a7294ebedc513cdbf820b2f049a58ce58d49fdbe7491",
+   "units": [
+    {
+     "id": "p21.u1",
+     "kind": "exercise",
+     "disposition": "corrected",
+     "label": "Ordering and estimating the four characteristic Mo lines",
+     "targets": [
+      "worked:2"
+     ],
+     "rationale": "Recompute wavelengths using the stated effective charges and transitions; the displayed Kβ and Lα intermediate numbers disagree with the final ordered values."
+    }
+   ]
+  },
+  {
+   "page": 22,
+   "imageSha256": "cc8c86624f80abf4506deb2f2489e6d4a358821322e62da3c3e7377259e5e131",
+   "units": [
+    {
+     "id": "p22.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "Angle-scanned diffractometry and fixed-crystal Laue",
+     "targets": [
+      "theory:SS12-t16",
+      "theory:SS12-t17",
+      "quiz:8"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 23,
+   "imageSha256": "e6f82998b0ee4061a19705bc39b8f3247fc3bf1e56931685ec672c47d3e52fdc",
+   "units": [
+    {
+     "id": "p23.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "Consistent nine-peak BCC indexing and equal-N ambiguity",
+     "targets": [
+      "worked:1"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 24,
+   "imageSha256": "fb6edd924237774dd74bb8a91a67b53157bbbe62ea05d8764982014faf62310b",
+   "units": [
+    {
+     "id": "p24.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "Five-peak FCC indexing, mean lattice parameter and radius",
+     "targets": [
+      "worked:3",
+      "quiz:6"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 25,
+   "imageSha256": "593dff60ba11c062c17b427a8484e5e943c3854f5ec5e80b993ffacc213dface",
+   "units": [
+    {
+     "id": "p25.u1",
+     "kind": "claim",
+     "disposition": "corrected",
+     "label": "How to assign the first observed peak",
+     "targets": [
+      "theory:SS12-t11",
+      "theory:SS12-t15",
+      "worked:3"
+     ],
+     "rationale": "Peak intensity alone cannot identify a reflection. Use the angle sequence, selection rules and a shared lattice parameter."
+    }
+   ]
+  },
+  {
+   "page": 26,
+   "imageSha256": "a463f88d49a9157b171a78941c63e9c4d9543c952dc78691ba801ae010a46500",
+   "units": [
+    {
+     "id": "p26.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Debug inconsistent lattice parameters",
+     "targets": [
+      "theory:SS12-t15",
+      "quiz:7"
+     ]
+    }
+   ]
+  }
+ ]
+}

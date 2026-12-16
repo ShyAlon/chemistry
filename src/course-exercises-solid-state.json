@@ -688,6 +688,83 @@
    ]
   },
   {
+   "id": "ta10",
+   "title": "תרגול 10: עקיפת קרני X",
+   "rows": [
+    {
+     "ref": "Q1",
+     "label": "תרגיל 1: זיהוי סוג תא מתשע פסגות ושינוי אורך גל",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "SS12",
+       "kind": "worked",
+       "id": "1"
+      },
+      {
+       "topic": "SS12",
+       "kind": "quiz",
+       "id": "4"
+      },
+      {
+       "topic": "SS12",
+       "kind": "quiz",
+       "id": "5"
+      }
+     ]
+    },
+    {
+     "ref": "mo-tube",
+     "label": "ספקטרום שפופרת מוליבדן במתח 30 קילו־וולט",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "SS12",
+       "kind": "worked",
+       "id": "2"
+      },
+      {
+       "topic": "SS12",
+       "kind": "quiz",
+       "id": "1"
+      },
+      {
+       "topic": "SS12",
+       "kind": "quiz",
+       "id": "2"
+      },
+      {
+       "topic": "SS12",
+       "kind": "quiz",
+       "id": "3"
+      }
+     ]
+    },
+    {
+     "ref": "fcc-five-peaks",
+     "label": "חישוב נוסף: זיהוי תא מחמש פסגות",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "SS12",
+       "kind": "worked",
+       "id": "3"
+      },
+      {
+       "topic": "SS12",
+       "kind": "quiz",
+       "id": "6"
+      },
+      {
+       "topic": "SS12",
+       "kind": "quiz",
+       "id": "7"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "quiz1",
    "title": "בוחן 1: גרסת תרגול",
    "rows": [

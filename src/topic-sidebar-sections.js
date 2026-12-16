@@ -11,3 +11,10 @@ export function topicSections(topic, hasFormulas){
   {tab:'formulas',label:'נוסחאות',rows:hasFormulas?[{id:'topic-formulas-start',label:'נוסחאות הנושא'}]:[]},
  ].filter(group=>group.rows.length);
 }
+
+const fold=text=>String(text||'').normalize('NFKC').toLowerCase().replace(/[\u0591-\u05c7]/g,'').replace(/\s+/g,' ').trim();
+export function filterTopicSections(groups, query){
+ const words=fold(query).split(' ').filter(Boolean);
+ if(!words.length)return groups.map(group=>({...group,rows:group.rows.map((row,index)=>({...row,number:index+1}))}));
+ return groups.map(group=>({...group,rows:group.rows.map((row,index)=>({...row,number:index+1})).filter(row=>{const label=fold(row.label);return words.every(word=>label.includes(word));})})).filter(group=>group.rows.length);
+}

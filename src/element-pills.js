@@ -279,6 +279,34 @@ function joinedLists(flat){
  }
  return forced;
 }
+// Give short RTL asides and parenthesized symbol lists their own visual unit.
+// A symbol list may wrap between items, but a bracket or comma cannot be stranded.
+const bracketedCommas=new RegExp(`(?<![A-Za-z0-9₀-₉_/·.=(\\[])\\((\\s*${SYM}(?:\\s*,\\s*${SYM})+\\s*)\\)(?![A-Za-z0-9₀-₉¹²³⁰-⁹⁺⁻_/·=(\\[])`,'gu');
+function parenthesizedLists(text,previous,renderText){
+ const hits=[...text.matchAll(bracketedCommas)].filter(m=>listOk(m[1],false));
+ if(hits.length!==1)return null;
+ // Only split a lead token when the preceding Hebrew words identify a prose label.
+ // A letter before a list can be a function name; a number can be part of a quantity.
+ const hit=hits[0],prefix=text.slice(0,hit.index).trim(),suffix=text.slice(hit.index+hit[0].length).trim();
+ const blockLabel=/^[spdf]$/u.test(prefix)&&/(?:^|[^\u0590-\u05ff])בלוק$/u.test(previous);
+ const groupLabel=/^[0-9]{1,3}$/u.test(prefix)&&/(?:^|[^\u0590-\u05ff])קבוצה$/u.test(previous);
+ if(suffix||prefix&&!blockLabel&&!groupLabel)return null;
+ const out=[];let offset=0;
+ for(const m of hits){
+  if(m.index>offset)out.push(...renderText(text.slice(offset,m.index)));
+  const items=symbolItems(m[1]);
+  out.push(h('bdi',{key:'paren-'+m.index,dir:'ltr',className:'el-paren-list'+(items.length===2?' el-paren-short':'')},items.map(({sym,i},j)=>{
+   const left=j===0?'('+m[1].slice(0,i):'';
+   const right=j===items.length-1?m[1].slice(i+sym.length)+')':m[1].slice(i+sym.length,items[j+1].i);
+   return h('span',{key:j,className:'el-paren-item'},left,h(FormulaPill,{formula:sym},sym),right);
+  })));
+  offset=m.index+m[0].length;
+ }
+ if(offset<text.length)out.push(...renderText(text.slice(offset)));
+ return out;
+}
+const runPlain=c=>typeof c==='string'?c:React.isValidElement(c)&&c.type==='bdi'?kids(c).map(runPlain).join(''):'\uFFFC';
+const shortRtlParen=text=>text.length<=22&&(/^\(\d{1,3} [\u05d0-\u05ea]+(?: [\u05d0-\u05ea]+)?\)$/u.test(text)||[...text.matchAll(LIST_R1)].some(m=>m[0]===text&&/[\u05d0-\u05ea]/u.test(m[1])&&listOk(m[1],false)&&symbolItems(m[1]).length===2));
 const asNodes=pieces=>pieces.map(f=>typeof f==='string'?f:h(FormulaPill,{formula:f.formula},f.text));
 export function pillify(children){
  const flat=[].concat(children??[]).flat(Infinity);const forced=joinedLists(flat);
@@ -286,7 +314,7 @@ export function pillify(children){
   // mathNotation turns a charge into a <sup> element after the text, so the string itself ends right before it: a list whose
   // last item carries that charge (Na, Mg, Al³⁺) must be ruled out the way the plain-text guard rules it out.
   const supNext=React.isValidElement(flat[idx+1])&&flat[idx+1].type==='sup';
-  if(typeof c==='string')return splitIsotopes(c).flatMap((p,pi,all)=>{
+  const textNodes=t=>splitIsotopes(t).flatMap((p,pi,all)=>{
    if(typeof p!=='string')return [pill(p)];
    if(supNext&&pi===all.length-1){const ps=formulaPieces(p+'\u00B3');const last=ps.at(-1);
     if(typeof last==='string'&&last.endsWith('\u00B3')){ps[ps.length-1]=last.slice(0,-1);return asNodes(ps.filter(x=>x!==''))}}
@@ -294,7 +322,17 @@ export function pillify(children){
    // tap-to-open. Isotope pieces were carved out above and never reach the formula tokenizer.
    return asNodes(formulaPieces(p));
   });
+  if(typeof c==='string')return textNodes(c);
   if(React.isValidElement(c)&&typeof c.props?.className==='string'&&c.props.className.includes('bidi-run')){
+   // Don't cross a superscript or separate a list used as a quantity. Runs with nested
+   // math nodes fail isRun; split superscripts are also checked at the sibling boundary.
+   const next=runPlain(flat[idx+1]).trimStart();
+   const previous=runPlain(flat[idx-1]).trimEnd();
+   const mathNeighbor=supNext||flat[idx+1]?.type==='sub'||/^[₀-₉¹²³⁰-⁹⁺⁻=≈<>≤≥+−*×÷/⁄→←↔\-]/u.test(next)||/[=≈<>≤≥+−*×÷/⁄→←↔\-]$/u.test(previous);
+   if(isRun(c)&&!forced.has(idx)&&!mathNeighbor){
+    const grouped=parenthesizedLists(runText(c),previous,text=>text.trim()?[React.cloneElement(c,undefined,...pillify(text))]:[text]);
+    if(grouped)return grouped;
+   }
    // "2, Q" in a Hebrew sentence arrives as one left-to-right run, which a reader scanning right to left meets as "Q, 2".
    // A run that is only short tokens joined by commas is cut into one isolate per token; the commas stay in the Hebrew flow.
    if(c.props.dir==='ltr'&&!forced.has(idx)&&!/bidi-eq/.test(c.props.className)&&kids(c).length>0&&kids(c).every(k=>typeof k==='string')){
@@ -307,6 +345,7 @@ export function pillify(children){
    const inner=forced.has(idx)?asNodes(forced.get(idx)):pillify(c.props.children);
    // An equation block (arrows, =) is one left-to-right unit: its pills stay inside it. Any other run is split around its pills,
    // so a pill sits in the surrounding right-to-left flow and the text next to it cannot be reordered against it.
+   if(c.props.dir==='rtl'&&!mathNeighbor&&shortRtlParen(runPlain(c)))return [React.cloneElement(c,{className:c.props.className+' el-paren-short'},...inner)];
    if(!inner.some(isPill)||c.props.className.includes('bidi-eq')||c.props.dir!=='ltr')return [React.cloneElement(c,undefined,...inner)];
    const out=[];let group=[];
    const flush=()=>{if(group.length){let tail='';const last=group[group.length-1];if(typeof last==='string'){const m=last.match(/[\s,;:.]+$/);if(m&&m[0].length<last.length){tail=m[0];group[group.length-1]=last.slice(0,-tail.length)}}

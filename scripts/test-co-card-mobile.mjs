@@ -36,10 +36,39 @@ try{
  const poll=async expr=>{try{return await js(expr)}catch(e){if(/-32000|navigated or closed|Execution context/.test(String(e.message)))return false;throw e}};
  const wait=ms=>new Promise(r=>setTimeout(r,ms));
  const baseline=process.env.CO_CAPTURE_BASELINE==='1';
- for(const [width,height] of [[390,844],[320,700],[320,568],[430,932],[1280,800]]){
+ for(const [width,height] of [[390,844],[375,812],[320,700],[320,568],[430,932],[1280,800]]){
   await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<700});
   await call('Emulation.setTouchEmulationEnabled',{enabled:width<700});
   await call('Page.navigate',{url:origin+'/chemistry/#/course/84102/P15'});await ready('.theory .el-pill-formula');
+  const octet=await js(`(()=>{const rows=[...document.querySelectorAll('.theory p,.theory li')];
+   const short=rows.find(e=>e.textContent.startsWith('אטומים של יסודות קבוצה 13'));
+   const count=rows.find(e=>e.textContent.includes('לבורון 6 אלקטרונים סביבו'));
+   const long=rows.find(e=>e.textContent.startsWith('אטומי בלוק s'));
+   if(!short||!count||!long)return null;
+   const describe=box=>[...box.querySelectorAll('.el-paren-list')].map(list=>{
+    const items=[...list.children],rects=items.map(e=>e.getBoundingClientRect());const lines=new Set(rects.map(r=>Math.round(r.top)));
+    return {text:list.textContent,dir:getComputedStyle(list).direction,chips:items.map(e=>e.querySelector('.el-pill-formula')?.textContent),lines:lines.size,
+     punct:items.every((e,i)=>(i>0||e.textContent.startsWith('('))&&(i===items.length-1?e.textContent.endsWith(')'):e.textContent.trimEnd().endsWith(','))),
+     order:rects.every((r,i)=>!i||r.top>rects[i-1].top+2||Math.abs(r.top-rects[i-1].top)<=2&&r.left>rects[i-1].left)};
+   });
+   const qty=[...count.querySelectorAll('bdi')].find(b=>b.textContent==='(3 קשרים)');
+   const lines=qty&&[...qty.getClientRects()].map(r=>r.y);
+   return {short:describe(short),long:describe(long),qty:qty&&{dir:getComputedStyle(qty).direction,wrap:getComputedStyle(qty).whiteSpace,split:Math.max(...lines)-Math.min(...lines)>=12},
+     bfChip:!![...count.querySelectorAll('.el-pill-formula')].find(e=>e.textContent==='BF₃'),noOverflow:document.documentElement.scrollWidth<=innerWidth+1};})()`);
+  assert.ok(octet);assert.ok(octet.bfChip);assert.ok(octet.noOverflow);
+  if(!baseline){
+   assert.deepEqual(octet.short.map(o=>o.chips),[['B','Al']]);assert.deepEqual(octet.long.map(o=>o.chips),[['H','He','Li','Be'],['B','C','N','O','F','Ne']]);
+   assert.deepEqual(octet.short.map(o=>o.text),['(B, Al)']);assert.equal(octet.short[0].lines,1);assert.deepEqual(octet.long.map(o=>o.text),['(H, He, Li, Be)','(B, C, N, O, F, Ne)']);
+   assert.ok([...octet.short,...octet.long].every(o=>o.dir==='ltr'&&o.punct&&o.order));
+   assert.deepEqual(octet.qty,{dir:'rtl',wrap:'nowrap',split:false});
+  }
+  if(width===375||width===390||width===320&&height===700){
+   for(const [name,selector] of [['octet','אוקטט לא מלא'],['block','בלוק p:']]){
+    await js(`(()=>{const e=[...document.querySelectorAll('.theory h3')].find(e=>e.textContent.startsWith(${JSON.stringify(selector)}));if(!e)return false;e.scrollIntoView({block:'start'});window.scrollBy(0,-115);return true})()`);
+    await wait(150);await shot(name+'-'+(baseline?'before':'after')+'-'+width);
+   }
+  }
+  console.log(JSON.stringify({width,height,octet}));
   const trigger=`[...document.querySelectorAll('.theory .el-pill-formula')].find(e=>e.textContent.trim()==='CO')`;
   assert.ok(await js(`(()=>{const e=${trigger};if(!e)return false;e.scrollIntoView({block:'center'});e.click();return true})()`));
   await ready('.el-card .lewis-svg');
@@ -53,5 +82,14 @@ try{
   if(width===390||width===320)await shot('co-'+(baseline?'before':'after')+'-'+width+'x'+height);
   console.log(JSON.stringify({width,height,...m}));
   await js(`document.querySelector('.el-card-close').click()`);
+ }
+ if(!baseline){
+  await call('Emulation.setDeviceMetricsOverride',{width:320,height:700,deviceScaleFactor:1,mobile:true});
+  await call('Page.navigate',{url:origin+'/chemistry/#/course/84102/P13'});await ready('.theory .el-pill-formula');
+  for(let i=0;i<50&&!await poll(`document.querySelector('.topic-page .eyebrow bdi')?.textContent==='P13'`);i++)await wait(50);
+  assert.equal(await js(`document.querySelector('.topic-page .eyebrow bdi')?.textContent`),'P13');
+  const generic=await js(`(()=>{const box=[...document.querySelectorAll('.theory .el-paren-list')].find(e=>e.textContent==='(Li, Na, K, Rb, Cs)');
+    if(!box)return null;box.scrollIntoView({block:'center'});return {chips:[...box.querySelectorAll('.el-pill-formula')].map(x=>x.textContent),inBounds:box.getBoundingClientRect().left>=0&&box.getBoundingClientRect().right<=innerWidth}})()`);
+  assert.deepEqual(generic,{chips:['Li','Na','K','Rb','Cs'],inBounds:true});await wait(150);await shot('p13-shared-after-320');
  }
 }finally{ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}

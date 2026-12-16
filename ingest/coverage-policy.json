@@ -191,6 +191,15 @@
     "package.json",
     "package-lock.json"
    ]
+  },
+  "solid-state/SS10": {
+   "roots": [
+    "figures-ss10.jsx"
+   ],
+   "extraFiles": [
+    "package.json",
+    "package-lock.json"
+   ]
   }
  },
  "legacyUnaudited": [
@@ -272,6 +281,10 @@
     {
      "file": "TA 7 Semiconductors Devices.pdf",
      "pageCount": 13
+    },
+    {
+     "file": "TA 8 Solid State TA 8 - 2.12.26.pdf",
+     "pageCount": 19
     }
    ],
    "shared": [

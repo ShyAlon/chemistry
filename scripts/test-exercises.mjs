@@ -58,7 +58,7 @@ try{
   await navigate('#course/84102/exercises');await wait(`document.querySelectorAll('.cx-sheet').length===6`);await noOverflow();await shot('inorg-index-'+width);
   assert.ok(await js(`[...document.querySelectorAll('.cx-sheet a')].every(a=>a.getAttribute('href').startsWith('#course/84102/'))`));
   await navigate('#course/solid-state');await wait(`!!document.querySelector('a[href="#course/solid-state/exercises"]')`);
-  await navigate('#course/solid-state/exercises');await wait(`document.querySelectorAll('.cx-sheet').length===8`);await noOverflow();await shot('ss-index-'+width);
+  await navigate('#course/solid-state/exercises');await wait(`document.querySelectorAll('.cx-sheet').length===9`);await noOverflow();await shot('ss-index-'+width);
   assert.ok(await js(`[...document.querySelectorAll('.cx-sheet a')].every(a=>a.getAttribute('href').startsWith('#course/solid-state/'))`));
   await navigate('#course/general-chemistry-2');await wait(`!!document.querySelector('a[href="#course/general-chemistry-2/exercises"]')`);
   await navigate('#course/general-chemistry-2/exercises');await wait(`document.querySelectorAll('.cx-sheet').length===11`);await noOverflow();await shot('gc2-index-'+width);

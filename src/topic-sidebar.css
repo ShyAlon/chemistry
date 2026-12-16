@@ -66,3 +66,11 @@ html:has(.topic-sidebar[open]){overflow:hidden}
 }
 @media(prefers-reduced-motion:reduce){.topic-sidebar[open],.topic-sidebar::backdrop,.topic-sidebar[open] .topic-orbit-rings{animation:none}}
 @media print{.topic-sidebar-ui,.topic-sidebar-trigger{display:none!important}}
+
+.topic-sidebar-filter{flex:none;padding:10px 16px 4px;border-bottom:1px solid #243746}
+.topic-sidebar-filter-input{box-sizing:border-box;width:100%;min-height:44px;padding:6px 12px;background:#0e1925;color:#eef5fa;border:1px solid #476574;border-radius:9px;font:inherit;font-size:16px}
+.topic-sidebar-filter-input::placeholder{color:#9fb8c4}
+.topic-sidebar-filter-input:focus-visible{outline:2px solid #a7f1ee;outline-offset:1px}
+.topic-sidebar-filter-status{margin:0;min-height:0;color:#c1d2dd;font-size:14px;line-height:1.5}
+.topic-sidebar-filter-status:not(:empty){padding:6px 4px}
+@media(max-width:600px){.topic-sidebar-filter{padding-inline:12px}}

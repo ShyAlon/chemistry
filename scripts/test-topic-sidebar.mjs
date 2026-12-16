@@ -130,6 +130,67 @@ try{
    await route('84102','P17');
   }
  }
+ {
+  usingTouch=true;
+  await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+  await route('84102','P17');await click(trigger);await until(`!!document.querySelector('${drawer}[open]')`);await wait(570);
+  const filter='.topic-sidebar-filter-input';
+  const count=()=>js(`document.querySelectorAll('${drawer} [data-topic-jump]').length`);
+  const total=await count();
+  assert.ok(await js(`(()=>{const r=document.querySelector('${filter}').getBoundingClientRect();return r.height>=44&&r.left>=0&&r.right<=innerWidth})()`));
+  await click(filter);await call('Input.insertText',{text:'zzzzqqq'});
+  await until(`document.querySelectorAll('${drawer} [data-topic-jump]').length===0&&document.querySelector('.topic-sidebar-filter-status').textContent.length>0`,'no-match state');
+  await key('Escape',27);await until(`document.querySelector('${filter}').value===''`,'Escape clears the filter');
+  assert.ok(await js(`!!document.querySelector('${drawer}[open]')`),'first Escape keeps the drawer open');
+  assert.equal(await count(),total);
+  const sample=await js(`(()=>{const b=[...document.querySelectorAll('${drawer} [data-topic-jump]')].at(3);return {id:b.dataset.topicJump,word:b.querySelector('.topic-sidebar-label').textContent.trim().split(/\\s+/)[0],n:b.querySelector('.topic-sidebar-index').textContent}})()`);
+  await call('Input.insertText',{text:sample.word});
+  await until(`(()=>{const n=document.querySelectorAll('${drawer} [data-topic-jump]').length;return n>0&&n<=${total}&&!!document.querySelector('${drawer} [data-topic-jump="${sample.id}"]')})()`,'filter keeps a matching row');
+  assert.equal(await js(`document.querySelector('${drawer} [data-topic-jump="${sample.id}"] .topic-sidebar-index').textContent`),sample.n,'row numbers keep their original position');
+  await shot('phone-filter');
+  await jump(sample.id);
+  await click(trigger);await until(`!!document.querySelector('${drawer}[open]')`);
+  assert.equal(await js(`document.querySelector('${filter}').value`),'','filter resets on reopen');
+  assert.equal(await count(),total);
+  await key('Escape',27);await closed();
+ }
+ {
+  usingTouch=false;
+  await call('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceScaleFactor:1,mobile:false});
+  await route('84102','P17');await closed();
+  const hover=async x=>{await call('Input.dispatchMouseEvent',{type:'mouseMoved',x,y:400,button:'none',buttons:0,pointerType:'mouse'});};
+  const cw=await js('document.documentElement.clientWidth'),inside=Math.floor(cw*.97),edge=Math.floor(cw*.94);
+  await hover(1100);await wait(400);assert.ok(await js(`!document.querySelector('${drawer}[open]')`),'outside the edge zone nothing opens');
+  await hover(edge);await wait(300);assert.ok(await js(`!document.querySelector('${drawer}[open]')`),'just outside 5% does not open');
+  await hover(inside);await hover(1100);await wait(400);assert.ok(await js(`!document.querySelector('${drawer}[open]')`),'a fly-by through the zone does not open it');
+  await hover(inside);await until(`!!document.querySelector('${drawer}[open]')`,'hovering the rightmost 5% opens the drawer');
+  await wait(570);await key('Escape',27);await closed();
+  await hover(inside+2);await wait(500);assert.ok(await js(`!document.querySelector('${drawer}[open]')`),'no reopen while the cursor stays in the zone');
+  await hover(900);await hover(inside);await until(`!!document.querySelector('${drawer}[open]')`,'leaving and re-entering opens again');
+  await wait(570);await key('Escape',27);await closed();
+  await hover(900);await hover(inside);
+  await call('Input.dispatchMouseEvent',{type:'mousePressed',x:inside,y:400,button:'left',buttons:1,clickCount:1,pointerType:'mouse'});
+  await wait(500);assert.ok(await js(`!document.querySelector('${drawer}[open]')`),'pressing inside the zone before the dwell cancels the hover');
+  await call('Input.dispatchMouseEvent',{type:'mouseMoved',x:inside-3,y:420,button:'left',buttons:1,pointerType:'mouse'});
+  await call('Input.dispatchMouseEvent',{type:'mouseReleased',x:inside-3,y:420,button:'left',buttons:0,clickCount:1,pointerType:'mouse'});
+  await wait(500);assert.ok(await js(`!document.querySelector('${drawer}[open]')`),'releasing inside the zone does not open it');
+  assert.ok(await js(`!document.querySelector('${drawer}').contains(document.activeElement)&&!document.activeElement.matches('${close}')`),'a canceled hover never moves focus into the drawer');
+  await hover(900);await hover(inside);await until(`!!document.querySelector('${drawer}[open]')`,'leaving then re-entering after a canceled press opens again');await wait(570);await key('Escape',27);await closed();
+  await hover(900);await click('.search-trigger');await until(`!!document.querySelector('[role=dialog][aria-modal=true] input')&&document.activeElement.tagName==='INPUT'`,'global Search is open with its input focused');
+  await hover(inside);await wait(500);
+  assert.ok(await js(`!document.querySelector('${drawer}[open]')`),'hover yields to global Search');
+  assert.ok(await js(`document.activeElement.tagName==='INPUT'&&!document.querySelector('${drawer}').contains(document.activeElement)`),'Search keeps input focus');
+  await key('Escape',27);await until(`!document.querySelector('[role=dialog][aria-modal=true]')`,'Search closes');
+  await hover(900);await hover(inside);await js(`document.querySelector('.search-trigger').click()`);await wait(500);
+  assert.ok(await js(`!document.querySelector('${drawer}[open]')`),'an overlay opening during the dwell cancels the pending open');
+  await key('Escape',27);await until(`!document.querySelector('[role=dialog][aria-modal=true]')`);
+  await hover(900);await hover(inside);await js(`window.dispatchEvent(new Event('blur'))`);await wait(500);
+  assert.ok(await js(`!document.querySelector('${drawer}[open]')`),'window blur during the dwell cancels the pending open');
+  await hover(900);await hover(inside);await js(`(()=>{Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>'hidden'});document.dispatchEvent(new Event('visibilitychange'));})()`);await wait(500);
+  assert.ok(await js(`!document.querySelector('${drawer}[open]')`),'tab hide during the dwell cancels the pending open');
+  await js(`delete document.visibilityState`);
+  await hover(900);await click(trigger);await until(`!!document.querySelector('${drawer}[open]')`);await wait(570);await key('Escape',27);await closed();
+ }
  await call('Emulation.setDeviceMetricsOverride',{width:320,height:568,deviceScaleFactor:1,mobile:true});
  await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
  await route('84101','G3');await click(trigger);await until(`!!document.querySelector('${drawer}[open]')`);

@@ -83,6 +83,8 @@ const shot=async name=>{if(out)await writeFile(path.join(out,name+'.png'),Buffer
  await navigate('#references/formulas');await wait(`!!document.querySelector('#ref-P9')`);
  await js(`document.querySelector('.formula-print-tool details').open=true;document.querySelector('.formula-print-tool details .primary').click()`);await wait(`document.querySelectorAll('.fp-paper').length===2`);
  assert.equal(await js(`document.querySelector('.fp-toolbar .primary').disabled`),false);
+ assert.equal(await js(`document.querySelectorAll('.fp-paper .fp-row').length`),98,'The offline print preview must include every compact row and constant');
+ assert.ok(await js(`Array.from(document.querySelectorAll('.fp-paper h2')).some(h=>h.textContent.startsWith('P17 '))`),'P17 must be included in the default print selection');
  await js(`document.querySelectorAll('.ref-tabs button')[1].click()`);await wait(`!!document.querySelector('#ref-G16')`);
  assert.equal(await js(`localStorage.getItem('spectra-course-84102-progress-v1')`),progress);
  await openOffline();await shot('iphone-offline-status');await js(`document.querySelector('.ra-close').click();true`);

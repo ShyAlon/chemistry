@@ -121,6 +121,9 @@ test('a hung wrapper is stopped by the importer outer bound and ingest continues
  // the importer outer bound, so the outer SIGKILL is what stops it
  const stubborn=path.join(tmpdir(),'stubborn-python.mjs');
  fs.writeFileSync(stubborn,"process.on('SIGTERM',()=>{});setTimeout(()=>{},60000)");
+ // The outer bound SIGKILLs the wrapper, which orphans the SIGTERM-trapping fixture
+ // child for its full 60s sleep; reap it so the suite leaves no detached process.
+ t.after(()=>{try{spawnSync('pkill',['-9','-f',stubborn])}catch{}});
  const r=ingest(root,{PREPROCESS_PYTHON:process.execPath,PREPROCESS_SCRIPT:stubborn,
   PREPROCESS_TIMEOUT_MS:'60000',IMPORT_PREPROCESS_TIMEOUT_MS:'1500',PREPROCESS_CACHE:tmpdir()});
  assert.equal(r.status,0,r.stderr);

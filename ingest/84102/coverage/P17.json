@@ -1,0 +1,2159 @@
+{
+ "schema": 2,
+ "course": "84102",
+ "topic": "P17",
+ "source": {
+  "sha256": "6474b134559253bbe186d98259dfd23539a09b4d7315a4ecf6bb53b9c8ef12ea",
+  "kind": "single-file-deck",
+  "pageCount": 115,
+  "locatorScheme": "deck-page: page N is PDF page N of Inorganic Chemistry lesson 15.pdf, rendered by pdftoppm -png -r 100; PDF never committed.",
+  "files": [
+   {
+    "file": "Inorganic Chemistry lesson 15.pdf",
+    "sha256": "f3dac7dff7e27de2ba7e7d202d71484c6620de2371f71d23e847cc5be8a5f245",
+    "pages": "1-115",
+    "firstPage": 1
+   }
+  ]
+ },
+ "authoredBy": [
+  "chat-01M8PAM8C1VTAM6AY1CBMV50N1"
+ ],
+ "semanticReview": {
+  "status": "done",
+  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
+  "sourceSha256": "6474b134559253bbe186d98259dfd23539a09b4d7315a4ecf6bb53b9c8ef12ea",
+  "contentSha256": "926a4d6cd5b4321c5273c244459de757aafd93797f9dad211e4a41df76eea44c",
+  "unitMapSha256": "d1ff6965f78fc3f5ca630a50dba636906d9e9c93100c75bc455f7ac57c2d2343",
+  "figuresSha256": "949dbd1a0a8c80f5a8ca09f17fabdb73fd312f2e01a32e64a908ec65744959b3",
+  "adminPagesAttested": [
+   1,
+   43
+  ]
+ },
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "1e65a59e40989ff40f3fe8bdf4e30d890b645e37d94dae3559bfc61e865e4e86",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "title",
+     "disposition": "admin",
+     "label": "Lesson cover",
+     "rationale": "Only course and lecture identification, no chemistry teaching."
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "880ca43e907366f29174fb7bafe8f46988dacff89c8ab7664636882f789b5243",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Magnetism and electron pairing",
+     "targets": [
+      "P15/theory:P15-t71",
+      "P16/theory:P16-t61"
+     ],
+     "rationale": "Already taught as a magnetism concept; examples and infographic are not reproduced."
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "37504ae16f88a796767b81f82cdfa4d6b21c0a5013bcfad9c412d7af1373f8a5",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "Hydrogen MO levels",
+     "targets": [
+      "P15/theory:P15-t89",
+      "P15/theory:P15-t107"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "imageSha256": "3bd6155e6a95dd0908174a6d0ca458ef8e3c0769b6fffa67deb3c77bae4b648b",
+   "units": [
+    {
+     "id": "p04.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "MO count, filling and bond order",
+     "targets": [
+      "P15/theory:P15-t80",
+      "P15/theory:P15-t82",
+      "P15/theory:P15-t83",
+      "P15/theory:P15-t84",
+      "P15/theory:P15-t86"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "imageSha256": "421171e2e9e1c459026c0c41e9d2ca1cc97c4cae98c26e418bb21f29a89d227b",
+   "units": [
+    {
+     "id": "p05.u1",
+     "kind": "table",
+     "disposition": "adapted",
+     "label": "Second-period p-block diagrams and ordering",
+     "targets": [
+      "P15/theory:P15-t101",
+      "P15/theory:P15-t102",
+      "P15/theory:P15-t103",
+      "P15/theory:P15-t104",
+      "P15/theory:P15-t109"
+     ],
+     "rationale": "The key comparisons and filling examples are in the earlier lesson; the entire slide table is not reproduced."
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "imageSha256": "8f401e9423a3bd1d8adf4bf1edb2dcee9f361b9532503a8591c804838091cb0e",
+   "units": [
+    {
+     "id": "p06.u1",
+     "kind": "table",
+     "disposition": "adapted",
+     "label": "Second-period p-block diagrams and ordering",
+     "targets": [
+      "P15/theory:P15-t101",
+      "P15/theory:P15-t102",
+      "P15/theory:P15-t103",
+      "P15/theory:P15-t104",
+      "P15/theory:P15-t109"
+     ],
+     "rationale": "The key comparisons and filling examples are in the earlier lesson; the entire slide table is not reproduced."
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "imageSha256": "491f9cad387dcdbcc448663796804242944d7d902654bed541868481fd3c80b2",
+   "units": [
+    {
+     "id": "p07.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Why orbital order changes across the period",
+     "targets": [
+      "P15/theory:P15-t102"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "imageSha256": "ed8521cae55d3a1b2852e184cffe7ddadb087a054ad9e60b17e5dfc97bafdc34",
+   "units": [
+    {
+     "id": "p08.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Different atomic contributions to heteronuclear MO",
+     "targets": [
+      "P16/theory:P16-t03",
+      "P16/theory:P16-t22",
+      "P16/theory:P16-t56"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "imageSha256": "bde3d3c50ac267c892bc640419c79645005ea4f52f9f0e3da0f0266960886f51",
+   "units": [
+    {
+     "id": "p09.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Different atomic contributions to heteronuclear MO",
+     "targets": [
+      "P16/theory:P16-t03",
+      "P16/theory:P16-t22",
+      "P16/theory:P16-t56"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "imageSha256": "abbd9c5f2804d1c21d90e4bd82bf61eef85fe999e822dc57796946065e05484a",
+   "units": [
+    {
+     "id": "p10.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Electronegativity, relative energies and orbital character",
+     "targets": [
+      "P16/theory:P16-t03",
+      "P16/theory:P16-t22",
+      "P16/theory:P16-t56"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 11,
+   "imageSha256": "61947fa84d03dcc3b45e140b8b7b2c0eaa85c0ad0d831a506757223d8b50fe69",
+   "units": [
+    {
+     "id": "p11.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Electronegativity, relative energies and orbital character",
+     "targets": [
+      "P16/theory:P16-t03",
+      "P16/theory:P16-t22",
+      "P16/theory:P16-t56"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 12,
+   "imageSha256": "15f2e846a0205c04a63f6f05ca8e88e1d88a4478d88e1a1384bbc719a30c25b4",
+   "units": [
+    {
+     "id": "p12.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Electronegativity, relative energies and orbital character",
+     "targets": [
+      "P16/theory:P16-t03",
+      "P16/theory:P16-t22",
+      "P16/theory:P16-t56"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "imageSha256": "c07c6f6a073c289dd1ece79574efe3f47ea74b9d9ba0646e8902b9b8177c4d60",
+   "units": [
+    {
+     "id": "p13.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Electronegativity, relative energies and orbital character",
+     "targets": [
+      "P16/theory:P16-t03",
+      "P16/theory:P16-t22",
+      "P16/theory:P16-t56"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 14,
+   "imageSha256": "68d9d593b6ca9c9f1e5bb8112a5fb2b94fdd96b80c5d4ae2eb1fd1e189dc4eac",
+   "units": [
+    {
+     "id": "p14.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "CO energy levels and polar bonding",
+     "targets": [
+      "P16/theory:P16-t23",
+      "P16/theory:P16-t24",
+      "P16/theory:P16-t57"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 15,
+   "imageSha256": "bb1ff8b81673f01db51b4bee498db8885562615600d15e042ba4dab05d7b3aa9",
+   "units": [
+    {
+     "id": "p15.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "CO energy levels and polar bonding",
+     "targets": [
+      "P16/theory:P16-t23",
+      "P16/theory:P16-t24",
+      "P16/theory:P16-t57"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 16,
+   "imageSha256": "8374e82532a43cd03d0e5eb3352bbde684cda215834bcf4feaa0b4622dd51549",
+   "units": [
+    {
+     "id": "p16.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "CO energy levels and polar bonding",
+     "targets": [
+      "P16/theory:P16-t23",
+      "P16/theory:P16-t24",
+      "P16/theory:P16-t57"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 17,
+   "imageSha256": "52215963f7bf4f42a7a840b61efd576acfebbf1a1e9cad90e321ac024ec74b73",
+   "units": [
+    {
+     "id": "p17.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "CO energy levels and polar bonding",
+     "targets": [
+      "P16/theory:P16-t23",
+      "P16/theory:P16-t24",
+      "P16/theory:P16-t57"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 18,
+   "imageSha256": "c3aa29dde44de61249d84abc535a12596efda27f316f142a6f4e0a77c2877de7",
+   "units": [
+    {
+     "id": "p18.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "Fill CO, then determine bond order",
+     "targets": [
+      "P16/theory:P16-t31",
+      "P16/theory:P16-t57",
+      "P16/worked:1"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 19,
+   "imageSha256": "da2aa01a99b0eda677d56d6c973b94a587f8e52bff226f6a6e4413f7a0628c11",
+   "units": [
+    {
+     "id": "p19.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "Fill CO, then determine bond order",
+     "targets": [
+      "P16/theory:P16-t31",
+      "P16/theory:P16-t57",
+      "P16/worked:1"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 20,
+   "imageSha256": "38c107bcd55e7d5af407736127b9d428306e798a37f87926bce426369f57960f",
+   "units": [
+    {
+     "id": "p20.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "Fill CO, then determine bond order",
+     "targets": [
+      "P16/theory:P16-t31",
+      "P16/theory:P16-t57",
+      "P16/worked:1"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 21,
+   "imageSha256": "48d5f7061385ad5be1d7c3222e0d9f90e90847691b387ba422a1e8500e042a7d",
+   "units": [
+    {
+     "id": "p21.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "Fill CO, then determine bond order",
+     "targets": [
+      "P16/theory:P16-t31",
+      "P16/theory:P16-t57",
+      "P16/worked:1"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 22,
+   "imageSha256": "9f065e8cfb6fe86d4ab4cab79965c7227f6d9c882801fd5702846999411791c7",
+   "units": [
+    {
+     "id": "p22.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "Fill CO, then determine bond order",
+     "targets": [
+      "P16/theory:P16-t31",
+      "P16/theory:P16-t57",
+      "P16/worked:1"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 23,
+   "imageSha256": "6b4575d960fd21ca65524a97b8c56faef864d4b4d3d96f999899dd7ebf6e7863",
+   "units": [
+    {
+     "id": "p23.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "Fill CO, then determine bond order",
+     "targets": [
+      "P16/theory:P16-t31",
+      "P16/theory:P16-t57",
+      "P16/worked:1"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 24,
+   "imageSha256": "082d0d81e8737d2ed6f0d640456ff0950bd212e45b361ec4e837012041812dd1",
+   "units": [
+    {
+     "id": "p24.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "NO filling and unpaired electron",
+     "targets": [
+      "P16/theory:P16-t40",
+      "P16/theory:P16-t41",
+      "P16/theory:P16-t45",
+      "P16/theory:P16-t58"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 25,
+   "imageSha256": "f2549505dd7ceb0be2d537ea63ad8db5e8c658ce20bb544929f3ae4aaf41747a",
+   "units": [
+    {
+     "id": "p25.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "NO filling and unpaired electron",
+     "targets": [
+      "P16/theory:P16-t40",
+      "P16/theory:P16-t41",
+      "P16/theory:P16-t45",
+      "P16/theory:P16-t58"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 26,
+   "imageSha256": "2d33561e8da0d42964dd594bdc8a1c94e185c5f5affd7fd7833298bf7ad8dfbc",
+   "units": [
+    {
+     "id": "p26.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "NO filling and unpaired electron",
+     "targets": [
+      "P16/theory:P16-t40",
+      "P16/theory:P16-t41",
+      "P16/theory:P16-t45",
+      "P16/theory:P16-t58"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 27,
+   "imageSha256": "756abeabf35472fa53121c8ea120b9c3801c305411e4f6771162499e45cef524",
+   "units": [
+    {
+     "id": "p27.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "NO to NO⁺: bond order, length and energy",
+     "targets": [
+      "P16/theory:P16-t47",
+      "P16/theory:P16-t49",
+      "P16/theory:P16-t52"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 28,
+   "imageSha256": "ea1e6b225dce1927cd45d45f19f94b41ff3ed0dee9659226b24b77b8e79d9387",
+   "units": [
+    {
+     "id": "p28.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "NO to NO⁺: bond order, length and energy",
+     "targets": [
+      "P16/theory:P16-t47",
+      "P16/theory:P16-t49",
+      "P16/theory:P16-t52"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 29,
+   "imageSha256": "911efea22456d8a1802e6629fa47d3e9809ebb66c0454fe7bdd175e67231dfa5",
+   "units": [
+    {
+     "id": "p29.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "NO to NO⁺: bond order, length and energy",
+     "targets": [
+      "P16/theory:P16-t47",
+      "P16/theory:P16-t49",
+      "P16/theory:P16-t52"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 30,
+   "imageSha256": "cff1969818e11383cefdb011bfdcf731376b650507d4dab5b2311d914dfff517",
+   "units": [
+    {
+     "id": "p30.u1",
+     "kind": "table",
+     "disposition": "adapted",
+     "label": "Bond-energy table used for relative comparisons",
+     "targets": [
+      "P16/theory:P16-t54",
+      "P16/theory:P16-t55",
+      "theory:P17-t29"
+     ],
+     "rationale": "Retains the comparison and cautions about interpreting different molecules; the broad reference table is not duplicated."
+    }
+   ]
+  },
+  {
+   "page": 31,
+   "imageSha256": "1176d4eae4df1a5fe1659189a60014248e7d600c14f668d6bd22c1e73a6167f2",
+   "units": [
+    {
+     "id": "p31.u1",
+     "kind": "concept",
+     "disposition": "corrected",
+     "label": "HF: energy matching even when orbital labels differ",
+     "targets": [
+      "theory:P17-t01",
+      "theory:P17-t02",
+      "theory:P17-t03",
+      "theory:P17-t05",
+      "worked:1"
+     ],
+     "rationale": "Keeps the HF energy match; omits a reversed C/O inequality in the CO recap and links to the existing correct CO discussion."
+    }
+   ]
+  },
+  {
+   "page": 32,
+   "imageSha256": "150dd2ccc02bcb20580800c44e0f98db2941fdcfd55ebbfbb40a6b27d4704efd",
+   "units": [
+    {
+     "id": "p32.u1",
+     "kind": "concept",
+     "disposition": "corrected",
+     "label": "HF: energy matching even when orbital labels differ",
+     "targets": [
+      "theory:P17-t01",
+      "theory:P17-t02",
+      "theory:P17-t03",
+      "theory:P17-t05",
+      "worked:1",
+      "P16/theory:P16-t24",
+      "P16/theory:P16-t57"
+     ],
+     "rationale": "Keeps the HF energy match; omits a reversed C/O inequality in the CO recap and links to the existing correct CO discussion."
+    }
+   ]
+  },
+  {
+   "page": 33,
+   "imageSha256": "70cf897c6724a7e23c6f7e8037254992489416a3728397221ccce14173054577",
+   "units": [
+    {
+     "id": "p33.u1",
+     "kind": "concept",
+     "disposition": "corrected",
+     "label": "HF: energy matching even when orbital labels differ",
+     "targets": [
+      "theory:P17-t01",
+      "theory:P17-t02",
+      "theory:P17-t03",
+      "theory:P17-t05",
+      "worked:1"
+     ],
+     "rationale": "Keeps the HF energy match; omits a reversed C/O inequality in the CO recap and links to the existing correct CO discussion."
+    }
+   ]
+  },
+  {
+   "page": 34,
+   "imageSha256": "6b50a6aad611570e268d90cc5815a5a63bb6ffb21455de31f9c9c67de76e98be",
+   "units": [
+    {
+     "id": "p34.u1",
+     "kind": "concept",
+     "disposition": "corrected",
+     "label": "HF: energy matching even when orbital labels differ",
+     "targets": [
+      "theory:P17-t01",
+      "theory:P17-t02",
+      "theory:P17-t03",
+      "theory:P17-t05",
+      "worked:1"
+     ],
+     "rationale": "Keeps the HF energy match; omits a reversed C/O inequality in the CO recap and links to the existing correct CO discussion."
+    }
+   ]
+  },
+  {
+   "page": 35,
+   "imageSha256": "e43cf34a93a1f838efe4ea8bc1a356b717c9e20c50f552d2dbd31d6c5384325e",
+   "units": [
+    {
+     "id": "p35.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "HF: σ and σ*, three nearly nonbonding MO, and occupancy",
+     "targets": [
+      "theory:P17-t03",
+      "theory:P17-t04",
+      "theory:P17-t06",
+      "theory:P17-t07",
+      "worked:1"
+     ],
+     "rationale": "Draws the level/occupancy picture in an original style and labels the negligible 2s mixing as a first approximation."
+    }
+   ]
+  },
+  {
+   "page": 36,
+   "imageSha256": "09eb4afc921e16d3a8bb2c7ecb0892eeff87a183497585f7811092e2f5578b00",
+   "units": [
+    {
+     "id": "p36.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "HF: σ and σ*, three nearly nonbonding MO, and occupancy",
+     "targets": [
+      "theory:P17-t03",
+      "theory:P17-t04",
+      "theory:P17-t06",
+      "theory:P17-t07",
+      "worked:1"
+     ],
+     "rationale": "Draws the level/occupancy picture in an original style and labels the negligible 2s mixing as a first approximation."
+    }
+   ]
+  },
+  {
+   "page": 37,
+   "imageSha256": "dd83fa03d2e3bd8c93b43bbfc2f12b134250e3b89bd2c54d05858dcf3b386671",
+   "units": [
+    {
+     "id": "p37.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "HF: σ and σ*, three nearly nonbonding MO, and occupancy",
+     "targets": [
+      "theory:P17-t03",
+      "theory:P17-t04",
+      "theory:P17-t06",
+      "theory:P17-t07",
+      "worked:1"
+     ],
+     "rationale": "Draws the level/occupancy picture in an original style and labels the negligible 2s mixing as a first approximation."
+    }
+   ]
+  },
+  {
+   "page": 38,
+   "imageSha256": "ccfd9ac546ba6169fd7e5f4f08291b6ec884cc3e2f67a194af33ea5db83d3900",
+   "units": [
+    {
+     "id": "p38.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "HF: zero or nonzero overlap depending on orientation",
+     "targets": [
+      "theory:P17-t02",
+      "theory:P17-t04",
+      "theory:P17-t05",
+      "worked:1"
+     ],
+     "rationale": "Original interactive comparison of the orbitals and separate treatment of symmetry and energy."
+    }
+   ]
+  },
+  {
+   "page": 39,
+   "imageSha256": "c596211c1ea4d3eef22898ef0f66313fa0bd0d4e7262ea210b9bb34ef5d3e56c",
+   "units": [
+    {
+     "id": "p39.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "HF: zero or nonzero overlap depending on orientation",
+     "targets": [
+      "theory:P17-t02",
+      "theory:P17-t04",
+      "theory:P17-t05",
+      "worked:1"
+     ],
+     "rationale": "Original interactive comparison of the orbitals and separate treatment of symmetry and energy."
+    }
+   ]
+  },
+  {
+   "page": 40,
+   "imageSha256": "e12c6d49334e70dc1778870c9ac407335275830e3cc45282b1e94c5454e739ff",
+   "units": [
+    {
+     "id": "p40.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "HF: zero or nonzero overlap depending on orientation",
+     "targets": [
+      "theory:P17-t02",
+      "theory:P17-t04",
+      "theory:P17-t05",
+      "worked:1"
+     ],
+     "rationale": "Original interactive comparison of the orbitals and separate treatment of symmetry and energy."
+    }
+   ]
+  },
+  {
+   "page": 41,
+   "imageSha256": "ffe6c85971f66899c1336397410b165285e2482c2172782b00557df089f7ab32",
+   "units": [
+    {
+     "id": "p41.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Bond order, length and energy",
+     "targets": [
+      "P14/theory:P14-t12",
+      "P16/theory:P16-t54"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 42,
+   "imageSha256": "d1aad48a9c612b67a0b60a1311e6bf38ff5605f3c7d480d148abd49111612a2d",
+   "units": [
+    {
+     "id": "p42.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Bond order, length and energy",
+     "targets": [
+      "P14/theory:P14-t12",
+      "P16/theory:P16-t54"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 43,
+   "imageSha256": "7ecac0571977717d867cf7f7e7dd4aa2c2d05eb82efbf66d7a0d35e072e57633",
+   "units": [
+    {
+     "id": "p43.u1",
+     "kind": "divider",
+     "disposition": "admin",
+     "label": "Valence bond section divider",
+     "rationale": "Decorative section opener only; substantive valence bond model begins on page 44."
+    }
+   ]
+  },
+  {
+   "page": 44,
+   "imageSha256": "5952acb29f7cee5b3b4d099be8126a78f7d00584bbe24de06680d54033a14c74",
+   "units": [
+    {
+     "id": "p44.u1",
+     "kind": "concept",
+     "disposition": "corrected",
+     "label": "Valence bond model: bonding via orbital overlap",
+     "targets": [
+      "theory:P17-t08",
+      "theory:P17-t09",
+      "theory:P17-t10"
+     ],
+     "rationale": "Uses the term valence bond, not valence band; corrects the implication that only H 1s orbitals hybridize."
+    }
+   ]
+  },
+  {
+   "page": 45,
+   "imageSha256": "0fb90e04617ae1ad22dcd43e7f9151cd16edd9041d9327d51404662d5717cd93",
+   "units": [
+    {
+     "id": "p45.u1",
+     "kind": "concept",
+     "disposition": "corrected",
+     "label": "Valence bond model: bonding via orbital overlap",
+     "targets": [
+      "theory:P17-t08",
+      "theory:P17-t09",
+      "theory:P17-t10"
+     ],
+     "rationale": "Uses the term valence bond, not valence band; corrects the implication that only H 1s orbitals hybridize."
+    }
+   ]
+  },
+  {
+   "page": 46,
+   "imageSha256": "7cb2a434fdbdb7fe494ff3029b7f5de6ef4fae8f68209d3d922369876ceb0752",
+   "units": [
+    {
+     "id": "p46.u1",
+     "kind": "concept",
+     "disposition": "adapted",
+     "label": "Explaining four equivalent directions in methane",
+     "targets": [
+      "theory:P17-t10",
+      "theory:P17-t11",
+      "theory:P17-t14",
+      "theory:P17-t30"
+     ],
+     "rationale": "The orbital-box model is not presented as a mandatory physical excitation event in isolated carbon."
+    }
+   ]
+  },
+  {
+   "page": 47,
+   "imageSha256": "b9f60e7eaaa09fc3a973556fcf24faa93151a745149f3475eff833dc067365db",
+   "units": [
+    {
+     "id": "p47.u1",
+     "kind": "concept",
+     "disposition": "adapted",
+     "label": "Explaining four equivalent directions in methane",
+     "targets": [
+      "theory:P17-t10",
+      "theory:P17-t11",
+      "theory:P17-t14",
+      "theory:P17-t30"
+     ],
+     "rationale": "The orbital-box model is not presented as a mandatory physical excitation event in isolated carbon."
+    }
+   ]
+  },
+  {
+   "page": 48,
+   "imageSha256": "0269f9e559007d0498ad46e78d754e7d69ecdef954950be62f8b71818b91aaa9",
+   "units": [
+    {
+     "id": "p48.u1",
+     "kind": "concept",
+     "disposition": "adapted",
+     "label": "Explaining four equivalent directions in methane",
+     "targets": [
+      "theory:P17-t10",
+      "theory:P17-t11",
+      "theory:P17-t14",
+      "theory:P17-t30"
+     ],
+     "rationale": "The orbital-box model is not presented as a mandatory physical excitation event in isolated carbon."
+    }
+   ]
+  },
+  {
+   "page": 49,
+   "imageSha256": "c2ac8d0bac9fefd99ce7279b102a1ad9d3455b3d6654675a35e9bbe800b270d6",
+   "units": [
+    {
+     "id": "p49.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Combine one s and three p orbitals to make four sp³",
+     "targets": [
+      "theory:P17-t10",
+      "theory:P17-t14",
+      "theory:P17-t15",
+      "theory:P17-t30"
+     ],
+     "rationale": "Original geometry and orbital-counting figure instead of diagram reconstruction."
+    }
+   ]
+  },
+  {
+   "page": 50,
+   "imageSha256": "f67ac34d2c786918375d86d01a4175747a55081dd69c9dc2d2457800d839def2",
+   "units": [
+    {
+     "id": "p50.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Combine one s and three p orbitals to make four sp³",
+     "targets": [
+      "theory:P17-t10",
+      "theory:P17-t14",
+      "theory:P17-t15",
+      "theory:P17-t30"
+     ],
+     "rationale": "Original geometry and orbital-counting figure instead of diagram reconstruction."
+    }
+   ]
+  },
+  {
+   "page": 51,
+   "imageSha256": "c929d6d23253d151073f6a375eb8f3aaa7288016285370a4d21440bd198202d5",
+   "units": [
+    {
+     "id": "p51.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Combine one s and three p orbitals to make four sp³",
+     "targets": [
+      "theory:P17-t10",
+      "theory:P17-t14",
+      "theory:P17-t15",
+      "theory:P17-t30"
+     ],
+     "rationale": "Original geometry and orbital-counting figure instead of diagram reconstruction."
+    }
+   ]
+  },
+  {
+   "page": 52,
+   "imageSha256": "2892b92aca0c70433ab1e80eb6f2515f34503f065937164cbc5ab8bf0cedbc1a",
+   "units": [
+    {
+     "id": "p52.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "Methane C−H σ overlap in the local model",
+     "targets": [
+      "theory:P17-t09",
+      "theory:P17-t14",
+      "theory:P17-t30"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 53,
+   "imageSha256": "11105af94877f19989428bb7e14687f7ca3562ff3e4124d8ea541c3604f980e4",
+   "units": [
+    {
+     "id": "p53.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "Methane C−H σ overlap in the local model",
+     "targets": [
+      "theory:P17-t09",
+      "theory:P17-t14",
+      "theory:P17-t30"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 54,
+   "imageSha256": "bbbfdcaf3b5c5f0d50e59a2f836779fcc9c43b252747e5ef251b7b5fc0c3e413",
+   "units": [
+    {
+     "id": "p54.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "Methane C−H σ overlap in the local model",
+     "targets": [
+      "theory:P17-t09",
+      "theory:P17-t14",
+      "theory:P17-t30"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 55,
+   "imageSha256": "ef3c9987479c85db26ab7d271556145b3eac6c147daea31ed2c62d330f04580e",
+   "units": [
+    {
+     "id": "p55.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "Methane C−H σ overlap in the local model",
+     "targets": [
+      "theory:P17-t09",
+      "theory:P17-t14",
+      "theory:P17-t30"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 56,
+   "imageSha256": "8e529e8054fa07316c61e7b2abab5561eb0ba0adf1bdf97f4562ad0f632f5f93",
+   "units": [
+    {
+     "id": "p56.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "Methane and ammonia compared through electron groups",
+     "targets": [
+      "theory:P17-t11",
+      "theory:P17-t14",
+      "theory:P17-t30",
+      "worked:2"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 57,
+   "imageSha256": "ec73b94aa1b64971e469f2478834e21f47376a084d46912b9098a2bea3d152ec",
+   "units": [
+    {
+     "id": "p57.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "Methane and ammonia compared through electron groups",
+     "targets": [
+      "theory:P17-t11",
+      "theory:P17-t14",
+      "theory:P17-t30",
+      "worked:2"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 58,
+   "imageSha256": "ecbb02834ec621de1d3fc68868cedc6148df3529003bcf6eac76d9f0a842a546",
+   "units": [
+    {
+     "id": "p58.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Orbital count is conserved; list hybrid sets",
+     "targets": [
+      "theory:P17-t10",
+      "theory:P17-t12",
+      "theory:P17-t13",
+      "theory:P17-t14",
+      "theory:P17-t16"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 59,
+   "imageSha256": "b8a004d7693980b0b8ed96b9795ae3376ac6252a4fc5977c60db8a60d6d4572b",
+   "units": [
+    {
+     "id": "p59.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Orbital count is conserved; list hybrid sets",
+     "targets": [
+      "theory:P17-t10",
+      "theory:P17-t12",
+      "theory:P17-t13",
+      "theory:P17-t14",
+      "theory:P17-t16"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 60,
+   "imageSha256": "82e5cca214d75a3910b94dfa6fce601ee537749a865229b0312ff6952e19695a",
+   "units": [
+    {
+     "id": "p60.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "sp² orbital boxes and trigonal planar directions",
+     "targets": [
+      "theory:P17-t11",
+      "theory:P17-t13",
+      "theory:P17-t15",
+      "theory:P17-t30"
+     ],
+     "rationale": "Preserves lone-pair/occupation reasoning and BH₃ as isolated example; redraws the directions."
+    }
+   ]
+  },
+  {
+   "page": 61,
+   "imageSha256": "5bb49e2a0877d5e4b166150a52064a2a7db7c586f1f219d61c76601c978900fe",
+   "units": [
+    {
+     "id": "p61.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "sp² orbital boxes and trigonal planar directions",
+     "targets": [
+      "theory:P17-t11",
+      "theory:P17-t13",
+      "theory:P17-t15",
+      "theory:P17-t30"
+     ],
+     "rationale": "Preserves lone-pair/occupation reasoning and BH₃ as isolated example; redraws the directions."
+    }
+   ]
+  },
+  {
+   "page": 62,
+   "imageSha256": "e6174e8b774dd3ede317248d8bbdec345972e91440cb8f6e0ea507c54f5fc6f5",
+   "units": [
+    {
+     "id": "p62.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "sp² orbital boxes and trigonal planar directions",
+     "targets": [
+      "theory:P17-t11",
+      "theory:P17-t13",
+      "theory:P17-t15",
+      "theory:P17-t30"
+     ],
+     "rationale": "Preserves lone-pair/occupation reasoning and BH₃ as isolated example; redraws the directions."
+    }
+   ]
+  },
+  {
+   "page": 63,
+   "imageSha256": "ce9d1e0dc3b94bd8eda97db1183cedc3da23e66542b31cf66e464fdf4570d16d",
+   "units": [
+    {
+     "id": "p63.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "sp orbital boxes and linear isolated Be compounds",
+     "targets": [
+      "theory:P17-t11",
+      "theory:P17-t12",
+      "theory:P17-t15",
+      "theory:P17-t30"
+     ],
+     "rationale": "Covers both molecules named on these slides and the distinction between isolated molecules and condensed material."
+    }
+   ]
+  },
+  {
+   "page": 64,
+   "imageSha256": "44112fdafe7df522be0d35d80326f9bb61e0458dfbb9f0ff235c455077752d2f",
+   "units": [
+    {
+     "id": "p64.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "sp orbital boxes and linear isolated Be compounds",
+     "targets": [
+      "theory:P17-t11",
+      "theory:P17-t12",
+      "theory:P17-t15",
+      "theory:P17-t30"
+     ],
+     "rationale": "Covers both molecules named on these slides and the distinction between isolated molecules and condensed material."
+    }
+   ]
+  },
+  {
+   "page": 65,
+   "imageSha256": "a8614455a014e3d4d4cedf68a71d733e0c701621797777f134a7c8f74ad3789c",
+   "units": [
+    {
+     "id": "p65.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "sp orbital boxes and linear isolated Be compounds",
+     "targets": [
+      "theory:P17-t11",
+      "theory:P17-t12",
+      "theory:P17-t15",
+      "theory:P17-t30"
+     ],
+     "rationale": "Covers both molecules named on these slides and the distinction between isolated molecules and condensed material."
+    }
+   ]
+  },
+  {
+   "page": 66,
+   "imageSha256": "f40639f5d0e2b0264237cc1430c80ca41d7e40d1f6a6df0172c92e8d618cada8",
+   "units": [
+    {
+     "id": "p66.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "sp orbital boxes and linear isolated Be compounds",
+     "targets": [
+      "theory:P17-t11",
+      "theory:P17-t12",
+      "theory:P17-t15",
+      "theory:P17-t30"
+     ],
+     "rationale": "Covers both molecules named on these slides and the distinction between isolated molecules and condensed material."
+    }
+   ]
+  },
+  {
+   "page": 67,
+   "imageSha256": "06ba2f4879a3eb3cc49083c9d9bb01bf39646a6de0de118e1b17bb740f8c214a",
+   "units": [
+    {
+     "id": "p67.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "sp orbital boxes and linear isolated Be compounds",
+     "targets": [
+      "theory:P17-t11",
+      "theory:P17-t12",
+      "theory:P17-t15",
+      "theory:P17-t30"
+     ],
+     "rationale": "Covers both molecules named on these slides and the distinction between isolated molecules and condensed material."
+    }
+   ]
+  },
+  {
+   "page": 68,
+   "imageSha256": "f6302d8ecae924a35127c7622ecb1e6e3b2296de6f01f6d1a24659be10645710",
+   "units": [
+    {
+     "id": "p68.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "Compare sp³, sp² and sp examples",
+     "targets": [
+      "theory:P17-t10",
+      "theory:P17-t12",
+      "theory:P17-t13",
+      "theory:P17-t14",
+      "theory:P17-t15",
+      "theory:P17-t30"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 69,
+   "imageSha256": "78d88bdc8c16a3485b85c36ac4b8c8906ecf6e6d304ae02acc72317fa8f332c0",
+   "units": [
+    {
+     "id": "p69.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "BF₃, CH₄, NH₃ and H₂O; lone pairs and geometry",
+     "targets": [
+      "theory:P17-t11",
+      "theory:P17-t13",
+      "theory:P17-t14",
+      "theory:P17-t15",
+      "theory:P17-t30"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 70,
+   "imageSha256": "81e6d752496dfd1339c97c26d1bb154d398e255ad80a98df671a6573e22e56e8",
+   "units": [
+    {
+     "id": "p70.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "BF₃, CH₄, NH₃ and H₂O; lone pairs and geometry",
+     "targets": [
+      "theory:P17-t11",
+      "theory:P17-t13",
+      "theory:P17-t14",
+      "theory:P17-t15",
+      "theory:P17-t30"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 71,
+   "imageSha256": "5780e2adae1a39b96cc6b9794c96a029b89e6940860111bc665c09975c2f9819",
+   "units": [
+    {
+     "id": "p71.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "BF₃, CH₄, NH₃ and H₂O; lone pairs and geometry",
+     "targets": [
+      "theory:P17-t11",
+      "theory:P17-t13",
+      "theory:P17-t14",
+      "theory:P17-t15",
+      "theory:P17-t30"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 72,
+   "imageSha256": "556d2128e63df2dbe28156343ca74aaba5f163908bc3f8040d14c0fe31bc1a04",
+   "units": [
+    {
+     "id": "p72.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "BF₃, CH₄, NH₃ and H₂O; lone pairs and geometry",
+     "targets": [
+      "theory:P17-t11",
+      "theory:P17-t13",
+      "theory:P17-t14",
+      "theory:P17-t15",
+      "theory:P17-t30"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 73,
+   "imageSha256": "3a02be237965299fbeb2b85852ab3496765307540c664100bd262e87d4d325eb",
+   "units": [
+    {
+     "id": "p73.u1",
+     "kind": "figure",
+     "disposition": "corrected",
+     "label": "PCl₅ and SF₆ model labels for five and six directions",
+     "targets": [
+      "theory:P17-t11",
+      "theory:P17-t16"
+     ],
+     "rationale": "Retains sp³d/sp³d² as the introductory geometry labels without requiring physical central d hybridization."
+    }
+   ]
+  },
+  {
+   "page": 74,
+   "imageSha256": "c4a3ebfea8296ff81f500475375c2ddecaa4488049d54757bfa4ebd93b3d0b96",
+   "units": [
+    {
+     "id": "p74.u1",
+     "kind": "figure",
+     "disposition": "corrected",
+     "label": "PCl₅ and SF₆ model labels for five and six directions",
+     "targets": [
+      "theory:P17-t11",
+      "theory:P17-t16"
+     ],
+     "rationale": "Retains sp³d/sp³d² as the introductory geometry labels without requiring physical central d hybridization."
+    }
+   ]
+  },
+  {
+   "page": 75,
+   "imageSha256": "03f7ef240a558daebd06c8786d4f7078766cc4eedf2e34f1e2420cb710d17681",
+   "units": [
+    {
+     "id": "p75.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "Summary: group count, geometry, hybrid labels and examples",
+     "targets": [
+      "theory:P17-t11",
+      "theory:P17-t12",
+      "theory:P17-t13",
+      "theory:P17-t14",
+      "theory:P17-t15",
+      "theory:P17-t16"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 76,
+   "imageSha256": "05fd273bbc0cd55a164864ee981d39dd099f17ea4544e05cfc0642fffa29e8a3",
+   "units": [
+    {
+     "id": "p76.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "Summary: group count, geometry, hybrid labels and examples",
+     "targets": [
+      "theory:P17-t11",
+      "theory:P17-t12",
+      "theory:P17-t13",
+      "theory:P17-t14",
+      "theory:P17-t15",
+      "theory:P17-t16"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 77,
+   "imageSha256": "2d09bc8646b4ccc8d112dc4954b800c64ad07ad733c34431a0e851711501db75",
+   "units": [
+    {
+     "id": "p77.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "Lewis diagram to electron groups to local orbital description",
+     "targets": [
+      "theory:P17-t11",
+      "theory:P17-t17",
+      "theory:P17-t30",
+      "worked:2",
+      "worked:3"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 78,
+   "imageSha256": "0da689a724c63eb4100e0b7e418cf412e2efd71f8ca1478427f1505de89ef519",
+   "units": [
+    {
+     "id": "p78.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "Setup for methanol and SF₄; solve methanol groups",
+     "targets": [
+      "theory:P17-t11",
+      "theory:P17-t14",
+      "theory:P17-t17",
+      "theory:P17-t30",
+      "worked:2",
+      "worked:3"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 79,
+   "imageSha256": "3d5c71d06559cbf5e8fb6f5e9d9bb3e7867b9cd35c58f1e1e86f4ffda03f8578",
+   "units": [
+    {
+     "id": "p79.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "Setup for methanol and SF₄; solve methanol groups",
+     "targets": [
+      "theory:P17-t11",
+      "theory:P17-t14",
+      "theory:P17-t17",
+      "theory:P17-t30",
+      "worked:2",
+      "worked:3"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 80,
+   "imageSha256": "baf1d285fec08611dedae04cf759c7695e3842ce821ecd720f06ab33357094fd",
+   "units": [
+    {
+     "id": "p80.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "Setup for methanol and SF₄; solve methanol groups",
+     "targets": [
+      "theory:P17-t11",
+      "theory:P17-t14",
+      "theory:P17-t17",
+      "theory:P17-t30",
+      "worked:2",
+      "worked:3"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 81,
+   "imageSha256": "bee2184d6a5270a7544dd1c8cb9fde268ffade472485e6dd560b34f995524e3f",
+   "units": [
+    {
+     "id": "p81.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "Setup for methanol and SF₄; solve methanol groups",
+     "targets": [
+      "theory:P17-t11",
+      "theory:P17-t14",
+      "theory:P17-t17",
+      "theory:P17-t30",
+      "worked:2",
+      "worked:3"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 82,
+   "imageSha256": "c24176ff6e4fafc3caba87b23d792d83807677ad953e25792c9dae1e3196c252",
+   "units": [
+    {
+     "id": "p82.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "Setup for methanol and SF₄; solve methanol groups",
+     "targets": [
+      "theory:P17-t11",
+      "theory:P17-t14",
+      "theory:P17-t17",
+      "theory:P17-t30",
+      "worked:2",
+      "worked:3"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 83,
+   "imageSha256": "f51a593038226f50b0e54e8e9dce02288dcf4db6fa0259fbd84033c37e26a47f",
+   "units": [
+    {
+     "id": "p83.u1",
+     "kind": "exercise",
+     "disposition": "adapted",
+     "label": "Methanol orbital occupation and initial SF₄ geometry",
+     "targets": [
+      "theory:P17-t14",
+      "theory:P17-t17",
+      "theory:P17-t30",
+      "worked:2",
+      "worked:3"
+     ],
+     "rationale": "Uses compact orbital-box notation and explicitly distinguishes oxygen geometry of groups from shape."
+    }
+   ]
+  },
+  {
+   "page": 84,
+   "imageSha256": "ccf42df626dcde631a1dd9db9e52e0624f569766aff54c7adc3f05f0062cf174",
+   "units": [
+    {
+     "id": "p84.u1",
+     "kind": "exercise",
+     "disposition": "adapted",
+     "label": "Methanol orbital occupation and initial SF₄ geometry",
+     "targets": [
+      "theory:P17-t14",
+      "theory:P17-t17",
+      "theory:P17-t30",
+      "worked:2",
+      "worked:3"
+     ],
+     "rationale": "Uses compact orbital-box notation and explicitly distinguishes oxygen geometry of groups from shape."
+    }
+   ]
+  },
+  {
+   "page": 85,
+   "imageSha256": "a05f62ff5ab03b4228b678d6c44bf106ade333cc3e9b84926219bc4333b51841",
+   "units": [
+    {
+     "id": "p85.u1",
+     "kind": "exercise",
+     "disposition": "adapted",
+     "label": "Methanol orbital occupation and initial SF₄ geometry",
+     "targets": [
+      "theory:P17-t14",
+      "theory:P17-t17",
+      "theory:P17-t30",
+      "worked:2",
+      "worked:3"
+     ],
+     "rationale": "Uses compact orbital-box notation and explicitly distinguishes oxygen geometry of groups from shape."
+    }
+   ]
+  },
+  {
+   "page": 86,
+   "imageSha256": "06145c760777f51126527fbfa5edf0384c7bb9a44169b4598b3834e999933c93",
+   "units": [
+    {
+     "id": "p86.u1",
+     "kind": "exercise",
+     "disposition": "adapted",
+     "label": "Methanol orbital occupation and initial SF₄ geometry",
+     "targets": [
+      "theory:P17-t14",
+      "theory:P17-t17",
+      "theory:P17-t30",
+      "worked:2",
+      "worked:3"
+     ],
+     "rationale": "Uses compact orbital-box notation and explicitly distinguishes oxygen geometry of groups from shape."
+    }
+   ]
+  },
+  {
+   "page": 87,
+   "imageSha256": "c83ceda78bc13386e6dcf02f28d9509e029d672aee73f3a085cf1ea84a4e6e95",
+   "units": [
+    {
+     "id": "p87.u1",
+     "kind": "exercise",
+     "disposition": "adapted",
+     "label": "Methanol orbital occupation and initial SF₄ geometry",
+     "targets": [
+      "theory:P17-t14",
+      "theory:P17-t17",
+      "theory:P17-t30",
+      "worked:2",
+      "worked:3"
+     ],
+     "rationale": "Uses compact orbital-box notation and explicitly distinguishes oxygen geometry of groups from shape."
+    }
+   ]
+  },
+  {
+   "page": 88,
+   "imageSha256": "82856e3ae9d0ad9b2b90b0121ff6dcaf3ce5804989fc6708ec8752d835c68788",
+   "units": [
+    {
+     "id": "p88.u1",
+     "kind": "exercise",
+     "disposition": "adapted",
+     "label": "Methanol orbital occupation and initial SF₄ geometry",
+     "targets": [
+      "theory:P17-t14",
+      "theory:P17-t17",
+      "theory:P17-t30",
+      "worked:2",
+      "worked:3"
+     ],
+     "rationale": "Uses compact orbital-box notation and explicitly distinguishes oxygen geometry of groups from shape."
+    }
+   ]
+  },
+  {
+   "page": 89,
+   "imageSha256": "2ee6a2fd6f5a5b1367e6cc0b118553507b0547bca180070af2bebd82af12ecc0",
+   "units": [
+    {
+     "id": "p89.u1",
+     "kind": "exercise",
+     "disposition": "adapted",
+     "label": "Methanol orbital occupation and initial SF₄ geometry",
+     "targets": [
+      "theory:P17-t14",
+      "theory:P17-t17",
+      "theory:P17-t30",
+      "worked:2",
+      "worked:3"
+     ],
+     "rationale": "Uses compact orbital-box notation and explicitly distinguishes oxygen geometry of groups from shape."
+    }
+   ]
+  },
+  {
+   "page": 90,
+   "imageSha256": "1d2118acc99358708f4fe1d8ab17527ecb716f8edfe26909d261e190c8773e2b",
+   "units": [
+    {
+     "id": "p90.u1",
+     "kind": "exercise",
+     "disposition": "corrected",
+     "label": "SF₄ seesaw and qualitative orbital-box model",
+     "targets": [
+      "theory:P17-t16",
+      "theory:P17-t17",
+      "theory:P17-t30",
+      "worked:3"
+     ],
+     "rationale": "Preserves the geometry and occupied directions; limits the d notation to the course model."
+    }
+   ]
+  },
+  {
+   "page": 91,
+   "imageSha256": "5b0fecc499028f13893440165d27431b5525592a496f8df34069fe5c121d3b0c",
+   "units": [
+    {
+     "id": "p91.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Ethene p overlap and planar sp² framework",
+     "targets": [
+      "theory:P17-t18",
+      "theory:P17-t19",
+      "theory:P17-t20",
+      "theory:P17-t22"
+     ],
+     "rationale": "Separates the sigma and pi descriptions in an original schematic."
+    }
+   ]
+  },
+  {
+   "page": 92,
+   "imageSha256": "75dbe63828504cb1426892d0003ead6df36f0e6a70ab11afa2103a1b4620ac64",
+   "units": [
+    {
+     "id": "p92.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Ethene p overlap and planar sp² framework",
+     "targets": [
+      "theory:P17-t18",
+      "theory:P17-t19",
+      "theory:P17-t20",
+      "theory:P17-t22"
+     ],
+     "rationale": "Separates the sigma and pi descriptions in an original schematic."
+    }
+   ]
+  },
+  {
+   "page": 93,
+   "imageSha256": "73000ae78ad8a06b6b110de09128385deaeac00585808c5fbac110f4ea566bff",
+   "units": [
+    {
+     "id": "p93.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Ethene p overlap and planar sp² framework",
+     "targets": [
+      "theory:P17-t18",
+      "theory:P17-t19",
+      "theory:P17-t20",
+      "theory:P17-t22"
+     ],
+     "rationale": "Separates the sigma and pi descriptions in an original schematic."
+    }
+   ]
+  },
+  {
+   "page": 94,
+   "imageSha256": "8e0b7eb1634dc301ef08db2cb5c4cec3e2f91b77935a39e35ec6a97d3691363b",
+   "units": [
+    {
+     "id": "p94.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Ethene p overlap and planar sp² framework",
+     "targets": [
+      "theory:P17-t18",
+      "theory:P17-t19",
+      "theory:P17-t20",
+      "theory:P17-t22"
+     ],
+     "rationale": "Separates the sigma and pi descriptions in an original schematic."
+    }
+   ]
+  },
+  {
+   "page": 95,
+   "imageSha256": "7594f0c130ac855618dd24f2e98b7d7fe4a70714026dd7514dd8bf75e5ab0b34",
+   "units": [
+    {
+     "id": "p95.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Ethane: local σ framework",
+     "targets": [
+      "theory:P17-t19",
+      "theory:P17-t20",
+      "theory:P17-t22"
+     ],
+     "rationale": "This image-only slide shows ethane, not ethene; includes its σ framework."
+    }
+   ]
+  },
+  {
+   "page": 96,
+   "imageSha256": "7502782a59359e28dab1197d44b013c92fd8749ff94871bedc4e654d5ae79739",
+   "units": [
+    {
+     "id": "p96.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Ethene p overlap and planar sp² framework",
+     "targets": [
+      "theory:P17-t18",
+      "theory:P17-t19",
+      "theory:P17-t20",
+      "theory:P17-t22"
+     ],
+     "rationale": "Separates the sigma and pi descriptions in an original schematic."
+    }
+   ]
+  },
+  {
+   "page": 97,
+   "imageSha256": "6689476f685b8bcd2881f319740e0a264c269cd96f0132b471370b35e7bfb78e",
+   "units": [
+    {
+     "id": "p97.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Ethynyl structure: one σ and two perpendicular π bonds",
+     "targets": [
+      "theory:P17-t18",
+      "theory:P17-t19",
+      "theory:P17-t21",
+      "theory:P17-t22"
+     ],
+     "rationale": "Draws the perpendicular second π system with a separately marked projection."
+    }
+   ]
+  },
+  {
+   "page": 98,
+   "imageSha256": "9e5e9d71c736e1ac05411cbe79b7fe5d640788464a48d0926081f02872d572f4",
+   "units": [
+    {
+     "id": "p98.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Ethynyl structure: one σ and two perpendicular π bonds",
+     "targets": [
+      "theory:P17-t18",
+      "theory:P17-t19",
+      "theory:P17-t21",
+      "theory:P17-t22"
+     ],
+     "rationale": "Draws the perpendicular second π system with a separately marked projection."
+    }
+   ]
+  },
+  {
+   "page": 99,
+   "imageSha256": "c1ea4517822198fbe9dd306e368419427d2821be5e3cdf32b10216b90e517919",
+   "units": [
+    {
+     "id": "p99.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Ethynyl structure: one σ and two perpendicular π bonds",
+     "targets": [
+      "theory:P17-t18",
+      "theory:P17-t19",
+      "theory:P17-t21",
+      "theory:P17-t22"
+     ],
+     "rationale": "Draws the perpendicular second π system with a separately marked projection."
+    }
+   ]
+  },
+  {
+   "page": 100,
+   "imageSha256": "3014e1d56630aea8ddcf4f55cbb6c6b212b34710c556a2428d1611d4c11c6db8",
+   "units": [
+    {
+     "id": "p100.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Ethynyl structure: one σ and two perpendicular π bonds",
+     "targets": [
+      "theory:P17-t18",
+      "theory:P17-t19",
+      "theory:P17-t21",
+      "theory:P17-t22"
+     ],
+     "rationale": "Draws the perpendicular second π system with a separately marked projection."
+    }
+   ]
+  },
+  {
+   "page": 101,
+   "imageSha256": "95eaab521cc8def0b6678dbe86f5ef42b667ebfa013efaa4f3b77c5f99df6228",
+   "units": [
+    {
+     "id": "p101.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Ethynyl structure: one σ and two perpendicular π bonds",
+     "targets": [
+      "theory:P17-t18",
+      "theory:P17-t19",
+      "theory:P17-t21",
+      "theory:P17-t22"
+     ],
+     "rationale": "Draws the perpendicular second π system with a separately marked projection."
+    }
+   ]
+  },
+  {
+   "page": 102,
+   "imageSha256": "70f9d1b2e48e34f41b45cf98e703f7ea2916d62d655c34236a53b9f3da8df36d",
+   "units": [
+    {
+     "id": "p102.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Rotation: compare σ-only with σ+π and barrier sizes",
+     "targets": [
+      "theory:P17-t23",
+      "theory:P17-t24"
+     ],
+     "rationale": "Gives example barrier scales and a separate overlap animation; the animation is not an energy curve."
+    }
+   ]
+  },
+  {
+   "page": 103,
+   "imageSha256": "77766211dc8364b1248137196d26837fe60e9d675171b131ae7220d34a9229e9",
+   "units": [
+    {
+     "id": "p103.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Rotation: compare σ-only with σ+π and barrier sizes",
+     "targets": [
+      "theory:P17-t23",
+      "theory:P17-t24"
+     ],
+     "rationale": "Gives example barrier scales and a separate overlap animation; the animation is not an energy curve."
+    }
+   ]
+  },
+  {
+   "page": 104,
+   "imageSha256": "1fd7effb4517aca1f7b3e76c6751f980723a11716569dcf0c5cad3d27fb83cf5",
+   "units": [
+    {
+     "id": "p104.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Rotation: compare σ-only with σ+π and barrier sizes",
+     "targets": [
+      "theory:P17-t23",
+      "theory:P17-t24"
+     ],
+     "rationale": "Gives example barrier scales and a separate overlap animation; the animation is not an energy curve."
+    }
+   ]
+  },
+  {
+   "page": 105,
+   "imageSha256": "c29219891fd59177144d45675a90ecfe21a8d09ef73cb186755529d5b4ee1dca",
+   "units": [
+    {
+     "id": "p105.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Rotation: compare σ-only with σ+π and barrier sizes",
+     "targets": [
+      "theory:P17-t23",
+      "theory:P17-t24"
+     ],
+     "rationale": "Gives example barrier scales and a separate overlap animation; the animation is not an energy curve."
+    }
+   ]
+  },
+  {
+   "page": 106,
+   "imageSha256": "ca7119aa65f8f3c044a72b450e671088112e48d2521bbe62df61b48d1267f37d",
+   "units": [
+    {
+     "id": "p106.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Rotation: compare σ-only with σ+π and barrier sizes",
+     "targets": [
+      "theory:P17-t23",
+      "theory:P17-t24"
+     ],
+     "rationale": "Gives example barrier scales and a separate overlap animation; the animation is not an energy curve."
+    }
+   ]
+  },
+  {
+   "page": 107,
+   "imageSha256": "f68035eecbfc3eb4abf3145be565bc9acf60e1c66951f7a3a349bedb06b68584",
+   "units": [
+    {
+     "id": "p107.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Rotation: compare σ-only with σ+π and barrier sizes",
+     "targets": [
+      "theory:P17-t23",
+      "theory:P17-t24"
+     ],
+     "rationale": "Gives example barrier scales and a separate overlap animation; the animation is not an energy curve."
+    }
+   ]
+  },
+  {
+   "page": 108,
+   "imageSha256": "6eb859ec3b701b1af049cee7f95ef066051e37057cc7f9554383a55e97e77d58",
+   "units": [
+    {
+     "id": "p108.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Rotation: compare σ-only with σ+π and barrier sizes",
+     "targets": [
+      "theory:P17-t23",
+      "theory:P17-t24"
+     ],
+     "rationale": "Gives example barrier scales and a separate overlap animation; the animation is not an energy curve."
+    }
+   ]
+  },
+  {
+   "page": 109,
+   "imageSha256": "f58eaa874232e02c6cd7b540112c58d1203a6df049adaae9fd1638ee94fa3ce0",
+   "units": [
+    {
+     "id": "p109.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Cis/trans geometry of 1,2-dichloroethene",
+     "targets": [
+      "theory:P17-t25",
+      "theory:P17-t31",
+      "worked:4"
+     ],
+     "rationale": "Original diagrams plus a solved classification, including when cis/trans cannot occur."
+    }
+   ]
+  },
+  {
+   "page": 110,
+   "imageSha256": "6b0dabc8012296c4d822e7d447455049fc350368ed64b3ede4effb7cf049a8cc",
+   "units": [
+    {
+     "id": "p110.u1",
+     "kind": "table",
+     "disposition": "adapted",
+     "label": "C−H lengths and strengths with different hybridization",
+     "targets": [
+      "theory:P17-t26",
+      "theory:P17-t28",
+      "worked:6"
+     ],
+     "rationale": "Keeps the comparable molecular series rather than treating the unhybridized intermediate as directly equivalent."
+    }
+   ]
+  },
+  {
+   "page": 111,
+   "imageSha256": "276a0dec017f558377327643840616e361664f80f8361b3d8e724255d016d58a",
+   "units": [
+    {
+     "id": "p111.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "s and p character and hybrid-orbital trends",
+     "targets": [
+      "theory:P17-t26",
+      "theory:P17-t27"
+     ],
+     "rationale": "Original comparison shows fractions, not a fabricated electron density surface."
+    }
+   ]
+  },
+  {
+   "page": 112,
+   "imageSha256": "47da617973a275204090219b3fb37573f3b3e60851de1783bf31dbe88f7b4d43",
+   "units": [
+    {
+     "id": "p112.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "s and p character and hybrid-orbital trends",
+     "targets": [
+      "theory:P17-t26",
+      "theory:P17-t27"
+     ],
+     "rationale": "Original comparison shows fractions, not a fabricated electron density surface."
+    }
+   ]
+  },
+  {
+   "page": 113,
+   "imageSha256": "7d999c58bfbb795e11afd6214bcf6c5cfc2ac72bd340ce4a432141a623f8e1fa",
+   "units": [
+    {
+     "id": "p113.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "s and p character and hybrid-orbital trends",
+     "targets": [
+      "theory:P17-t26",
+      "theory:P17-t27"
+     ],
+     "rationale": "Original comparison shows fractions, not a fabricated electron density surface."
+    }
+   ]
+  },
+  {
+   "page": 114,
+   "imageSha256": "c9addb78ef622d44254a2a4154dfa612545cf4c785077d78440c71aea49bed6c",
+   "units": [
+    {
+     "id": "p114.u1",
+     "kind": "table",
+     "disposition": "adapted",
+     "label": "C−C lengths across hybridization types",
+     "targets": [
+      "theory:P17-t26",
+      "theory:P17-t28"
+     ],
+     "rationale": "Restates representative values as an example and avoids claiming they are universal."
+    }
+   ]
+  },
+  {
+   "page": 115,
+   "imageSha256": "3c32a4fd3a2275e8ed55a2ca66cc3b1640a27b354012ea37730c3c44c1a3891a",
+   "units": [
+    {
+     "id": "p115.u1",
+     "kind": "table",
+     "disposition": "adapted",
+     "label": "Compare single, double and triple bonds; σ/π distinction",
+     "targets": [
+      "theory:P17-t21",
+      "theory:P17-t28",
+      "theory:P17-t29"
+     ],
+     "rationale": "Separates full bond strength from a putative isolated π increment."
+    }
+   ]
+  }
+ ],
+ "lessonAdditions": [
+  {
+   "id": "a01",
+   "targets": [
+    "worked:5"
+   ],
+   "rationale": "Independent transfer example that combines σ/π counting and identifying hybridization at more than one carbon."
+  },
+  {
+   "id": "a02",
+   "targets": [
+    "quiz:1",
+    "quiz:2",
+    "quiz:3",
+    "quiz:4",
+    "quiz:5",
+    "quiz:6",
+    "quiz:7",
+    "quiz:8"
+   ],
+   "rationale": "Independent variants for transferring orbital symmetry, geometry, σ/π counting, restricted rotation and s character to other cases."
+  }
+ ]
+}

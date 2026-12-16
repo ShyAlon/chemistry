@@ -188,3 +188,9 @@ test('every result route resolves to a real page and snippets stay short',()=>{
   assert.ok(results.length<=12);
  }
 });
+
+test('E11 is the first site search result for elementary reaction or step',()=>{
+ for(const q of ['תגובה אלמנטרית','צעד אלמנטרי','elementary reaction','elementary step']){
+  assert.equal(searchSite(q)[0]?.route,'course/general-chemistry-2/E11',q);
+ }
+});

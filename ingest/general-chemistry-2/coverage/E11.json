@@ -24,8 +24,8 @@
   "status": "done",
   "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
   "sourceSha256": "21c5d274a428c7a32abcf8db2fe6aad50284fc60f4efb93a3b4edeb7a63cf720",
-  "contentSha256": "b72048d1180927d64e5b10278df189a39b1811ec99441b50b59734cc28668194",
-  "unitMapSha256": "e1d5d407a0c00227bfad26aa2c4c8d506dbec97bc75db30be95c76c26145cdcc",
+  "contentSha256": "c4858cac0249793e8f60b9da7cb374c88df6e53083518bc7487df85ece9f767b",
+  "unitMapSha256": "a90ae8590d082b88133ea4e00e9a3e8de67f0d89a99335b92a1a3562a05d92e5",
   "figuresSha256": "d39a7678e317ab582b4c10e309200e220c8db8a8d5a7c180fd2c6710f49ea39c",
   "adminPagesAttested": [
    28,
@@ -203,6 +203,8 @@
      "label": "reaction mechanism, elementary steps; a mechanism cannot be proved",
      "targets": [
       "theory:E11-t12",
+      "theory:E11-t35",
+      "theory:E11-t36",
       "theory:E11-t17"
      ]
     }

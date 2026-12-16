@@ -41,7 +41,7 @@ window.__setField=(el,v)=>{const proto=el.tagName==='TEXTAREA'?HTMLTextAreaEleme
  const rect=sel=>js(`(()=>{const e=document.querySelector(${JSON.stringify(sel)});if(!e)return null;const r=e.getBoundingClientRect();return {l:r.left,t:r.top,r:r.right,b:r.bottom,w:r.width,h:r.height}})()`);
  const overlap=(a,b)=>!(a.r<=b.l||b.r<=a.l||a.b<=b.t||b.b<=a.t);
 
- for(const width of [390,1280]){
+ for(const width of [320,390,1280]){
   await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:false});
   await call('Page.navigate',{url:origin+'/chemistry/index.html#course/84101'});await ready('.action-bar').catch(async e=>{console.log('ERRS',JSON.stringify(globalThis.__errs||0));console.log('BODY',(await js('document.body.innerText')).slice(0,300));throw e});
   await js(`localStorage.removeItem(${JSON.stringify(KEY)})`);
@@ -134,5 +134,29 @@ window.__setField=(el,v)=>{const proto=el.tagName==='TEXTAREA'?HTMLTextAreaEleme
   assert.equal(done.today.count,1,'round counted once');assert.equal(done.mode,'rest');assert.equal(done.running,false,'break waits for the user');
   await shot('pomodoro-done-'+width);
  }
- console.log('Pomodoro browser PASSED: default-on chip, no overlap with chat, 390+1280 layouts, countdown, reload by end time, pause, settings, end-of-round message and count.');
+ // Exercise the actual Web Audio scheduling path with an activated document.
+ await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false});
+ await call('Page.navigate',{url:origin+'/chemistry/?alarm-proof=1#course/84101'});await ready('.pomo-chip');
+ await js(`localStorage.removeItem(${JSON.stringify(KEY)});dispatchEvent(new Event('pomodoro-sync'))`);
+ await js(`(()=>{window.__toneStarts=[];const start=OscillatorNode.prototype.start;OscillatorNode.prototype.start=function(at){window.__toneStarts.push({wall:Date.now(),at});return start.call(this,at)};})()`);
+ await js("document.querySelector('.pomo-chip').click()");await ready('.pomo-settings summary');await js("document.querySelector('.pomo-settings summary').click()");
+ await call('Runtime.evaluate',{expression:"document.querySelector('.pomo-check input').click()",userGesture:true});
+ assert.equal(await js("document.querySelector('#pomo-alarm-plays').value"),'4');
+ assert.equal(await js("document.querySelector('#pomo-alarm-gap').value"),'5');
+ await js("window.__setField(document.querySelector('#pomo-alarm-plays'),'3');const gap=document.querySelector('#pomo-alarm-gap');gap.value='3';gap.dispatchEvent(new Event('change',{bubbles:true}));const tone=document.querySelector('#pomo-kind');tone.value='tap';tone.dispatchEvent(new Event('change',{bubbles:true}));gap.scrollIntoView({block:'center'});");
+ await wait(400);await shot('pomodoro-repeat-settings-390');
+ const configured=JSON.parse(await js(`localStorage.getItem(${JSON.stringify(KEY)})`)).settings;
+ assert.equal(configured.alarmPlays,3);assert.equal(configured.alarmGap,3);
+ await js(`(()=>{window.__toneStarts=[];const o=JSON.parse(localStorage.getItem(${JSON.stringify(KEY)}));o.running=true;o.endsAt=Date.now()+500;localStorage.setItem(${JSON.stringify(KEY)},JSON.stringify(o));dispatchEvent(new Event('pomodoro-sync'))})()`);
+ await ready('.pomo-stop');await shot('pomodoro-alert-stop-390');
+ for(let i=0;i<100&&await js('window.__toneStarts.length')<4;i++)await wait(50);
+ const notes=await js('window.__toneStarts');assert.equal(notes.length,4,'two two-note cues are scheduled');
+ assert.ok(Math.abs(notes[2].wall-notes[0].wall-3000)<450,'selected 3s cadence is reflected in Web Audio scheduling: '+JSON.stringify(notes));
+ await js("document.querySelector('.pomo-stop').click()");await wait(3250);
+ assert.equal(await js('window.__toneStarts.length'),4,'Stop cancels the remaining cue');
+ assert.ok(await js("!!document.querySelector('.pomo-toast [role=status]')&&!document.querySelector('.pomo-stop')&&document.activeElement.matches('.pomo-x')"),'completion stays visible and focus moves to dismiss');
+ await js(`(()=>{document.querySelector('.pomo-x').click();const o=JSON.parse(localStorage.getItem(${JSON.stringify(KEY)}));o.running=true;o.endsAt=Date.now()-120000;o.mode='focus';localStorage.setItem(${JSON.stringify(KEY)},JSON.stringify(o));dispatchEvent(new Event('pomodoro-sync'))})()`);
+ await ready('.pomo-toast [role=status]');assert.equal(await js('window.__toneStarts.length'),4,'stale expiration does not sound');
+ assert.equal(await js("!!document.querySelector('.pomo-stop')"),false,'no Stop button for stale silent completion');
+ console.log('Pomodoro browser PASSED: default-on chip, no overlap with chat, 320/390/1280 layouts, countdown, reload by end time, pause, settings, actual repeat cadence and Stop, stale silent completion and round count.');
 }finally{ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}

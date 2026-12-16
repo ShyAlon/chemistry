@@ -5,7 +5,7 @@ import {createState,start,pause,reset,skip,tick,remaining,setSettings,parseStore
 const T0=new Date('2026-11-30T10:00:00').getTime(),MIN=60000;
 
 test('defaults are 25/5, long 15 after 4, sound off',()=>{
- assert.deepEqual(DEFAULT_SETTINGS,{focus:25,rest:5,long:15,every:4,sound:false,soundKind:'bell',volume:60,ambient:'off',ambientVolume:30});
+ assert.deepEqual(DEFAULT_SETTINGS,{focus:25,rest:5,long:15,every:4,sound:false,soundKind:'bell',volume:60,alarmPlays:4,alarmGap:5,ambient:'off',ambientVolume:30});
  const s=createState(T0);
  assert.equal(s.mode,'focus');assert.equal(s.running,false);assert.equal(remaining(s,T0),25*MIN);
 });
@@ -65,12 +65,16 @@ test('today count rolls over at midnight',()=>{
 });
 
 test('settings are clamped; unknown values fall back to defaults',()=>{
- assert.deepEqual(sanitizeSettings({focus:0,rest:'x',long:999,every:1,sound:'yes'}),{focus:1,rest:5,long:90,every:2,sound:false,soundKind:'bell',volume:60,ambient:'off',ambientVolume:30});
- assert.deepEqual(sanitizeSettings({focus:50,rest:10,long:20,every:3,sound:true}),{focus:50,rest:10,long:20,every:3,sound:true,soundKind:'bell',volume:60,ambient:'off',ambientVolume:30});
+ assert.deepEqual(sanitizeSettings({focus:0,rest:'x',long:999,every:1,sound:'yes'}),{focus:1,rest:5,long:90,every:2,sound:false,soundKind:'bell',volume:60,alarmPlays:4,alarmGap:5,ambient:'off',ambientVolume:30});
+ assert.deepEqual(sanitizeSettings({focus:50,rest:10,long:20,every:3,sound:true}),{focus:50,rest:10,long:20,every:3,sound:true,soundKind:'bell',volume:60,alarmPlays:4,alarmGap:5,ambient:'off',ambientVolume:30});
  assert.deepEqual(sanitizeSettings({soundKind:'tap',volume:250}).volume,100);
  assert.equal(sanitizeSettings({soundKind:'tap',volume:-5}).volume,0);
  assert.equal(sanitizeSettings({soundKind:'laser'}).soundKind,'bell');
  assert.equal(sanitizeSettings({volume:'x'}).volume,60);
+ assert.equal(sanitizeSettings({alarmPlays:9}).alarmPlays,6);
+ assert.equal(sanitizeSettings({alarmPlays:0}).alarmPlays,1);
+ assert.equal(sanitizeSettings({alarmGap:4}).alarmGap,5);
+ assert.equal(sanitizeSettings({alarmGap:10}).alarmGap,10);
 });
 
 test('changing lengths re-arms an idle phase but never touches a running one',()=>{

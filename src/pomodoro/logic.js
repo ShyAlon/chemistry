@@ -2,10 +2,11 @@
 // timestamp, so a locked phone, a throttled background tab or a reload never loses
 // time. Nothing here touches the network or an account.
 export const STORAGE_KEY='spectra-pomodoro-v1';
-export const DEFAULT_SETTINGS={focus:25,rest:5,long:15,every:4,sound:false,soundKind:'bell',volume:60,ambient:'off',ambientVolume:30};
+export const DEFAULT_SETTINGS={focus:25,rest:5,long:15,every:4,sound:false,soundKind:'bell',volume:60,alarmPlays:4,alarmGap:5,ambient:'off',ambientVolume:30};
+export const ALARM_GAPS=[3,5,10];
 export const SOUND_KINDS=['bell','tap','tone'];
 export const AMBIENT_SCENES=['off','rain','spring','shore'];
-export const LIMITS={focus:[1,180],rest:[1,60],long:[1,90],every:[2,10]};
+export const LIMITS={focus:[1,180],rest:[1,60],long:[1,90],every:[2,10],alarmPlays:[1,6]};
 const MIN=60000;
 
 const clampInt=(v,[lo,hi],fallback)=>{
@@ -21,6 +22,8 @@ export function sanitizeSettings(s={}){
   sound:s.sound===true,
   soundKind:SOUND_KINDS.includes(s.soundKind)?s.soundKind:DEFAULT_SETTINGS.soundKind,
   volume:clampInt(s.volume,[0,100],DEFAULT_SETTINGS.volume),
+  alarmPlays:clampInt(s.alarmPlays,LIMITS.alarmPlays,DEFAULT_SETTINGS.alarmPlays),
+  alarmGap:ALARM_GAPS.includes(s.alarmGap)?s.alarmGap:DEFAULT_SETTINGS.alarmGap,
   ambient:AMBIENT_SCENES.includes(s.ambient)?s.ambient:'off',
   ambientVolume:clampInt(s.ambientVolume,[0,100],DEFAULT_SETTINGS.ambientVolume),
  };

@@ -209,6 +209,15 @@
     "package.json",
     "package-lock.json"
    ]
+  },
+  "solid-state/SS12": {
+   "roots": [
+    "figures-ss12.jsx"
+   ],
+   "extraFiles": [
+    "package.json",
+    "package-lock.json"
+   ]
   }
  },
  "legacyUnaudited": [
@@ -298,6 +307,10 @@
     {
      "file": "TA 9 Solid State TA 9 8.12.26.pdf",
      "pageCount": 17
+    },
+    {
+     "file": "TA 10 - XRD.pdf",
+     "pageCount": 26
     }
    ],
    "shared": [

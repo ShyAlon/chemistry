@@ -91,11 +91,11 @@ test('GC2 index: every link resolves, every row has a link or a stated reason, n
  }
 });
 
-// Solid State exercise index: written by hand from the TA assignment and the practice quiz.
+// Solid State exercise index: written by hand from the six recitation (TA) sheets and the practice quiz.
 const ss=JSON.parse(fs.readFileSync(new URL('../src/course-exercises-solid-state.json',import.meta.url),'utf8'));
 const sscourse=catalogue.courses.find(c=>c.id==='solid-state');
 test('Solid State index: sheets, questions, every link resolves, no locators or topic codes in display text',()=>{
- const expected={ta1:['Q1','Q2'],quiz1:['Q1א','Q1ב','Q2','Q3א','Q3ב','Q3ג']};
+ const expected={ta1:['Q1','Q2'],ta2:['Q1','Q2','Q3','Q4','Q5','Q6'],ta3:['Q1','Q2','Q3'],ta4:['Q1','Q2','Q3'],ta5:['Q1','Q2','Q3'],ta6:['Q1','Q2'],quiz1:['Q1א','Q1ב','Q2','Q3א','Q3ב','Q3ג']};
  assert.deepEqual(ss.sheets.map(s=>s.id),Object.keys(expected));
  const check=l=>{const t=sscourse.topics.find(x=>x.id===l.topic);assert.ok(t,'topic '+l.topic);const c=t.content||t;
   if(l.kind==='worked')assert.ok(/^\d+$/.test(l.id)&&Number(l.id)>=1&&Number(l.id)<=c.worked.length,'worked '+l.topic+'/'+l.id);

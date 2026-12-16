@@ -212,5 +212,29 @@ window.__setField=(el,v)=>{const proto=el.tagName==='TEXTAREA'?HTMLTextAreaEleme
    assert.equal(await js("!!document.querySelector('.pomo-toast [role=status]')"),false,'skip in another tab shows no completion notice');
   }finally{ws2.close();await fetch(`http://127.0.0.1:${port}/json/close/${t2.id}`)}
  }
- console.log('Pomodoro browser PASSED: default-on chip, no overlap with chat, 320/390/1280 layouts, countdown, reload by end time, pause, settings, actual repeat cadence and Stop, stale silent completion, two-tab completion with one sound train and round count.');
+ // On a short phone lesson, the modal sidebar temporarily owns input;
+ // after closing it the timer's Stop control must again be reachable.
+ {
+  await call('Emulation.setDeviceMetricsOverride',{width:320,height:568,deviceScaleFactor:1,mobile:true});
+  await call('Page.navigate',{url:origin+'/chemistry/?timer-sidebar=1#/course/84102/P17'});
+  await ready('.topic-sidebar-trigger');await ready('.pomo-chip');
+  const tap=async sel=>{
+   const r=await rect(sel),x=r.l+r.w/2,y=r.t+r.h/2;
+   assert.ok(await js(`document.elementFromPoint(${x},${y})?.closest(${JSON.stringify(sel)})!==null`),sel+' can be reached');
+   await call('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',clickCount:1,x,y});
+   await call('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',clickCount:1,x,y});
+  };
+  await tap('.topic-sidebar-trigger');await ready('.topic-sidebar[open]');
+  await js(`(()=>{const o=JSON.parse(localStorage.getItem(${JSON.stringify(KEY)}));o.settings={...o.settings,sound:true,alarmPlays:4,alarmGap:5};o.mode='focus';o.running=true;o.endsAt=Date.now()+300;o.completion=null;localStorage.setItem(${JSON.stringify(KEY)},JSON.stringify(o));dispatchEvent(new Event('pomodoro-sync'))})()`);
+  await ready('.pomo-stop');await shot('pomodoro-sidebar-modal-320');
+  await tap('.topic-sidebar-close');
+  for(let i=0;i<70&&await js("!!document.querySelector('.topic-sidebar[open]')");i++)await wait(40);
+  assert.equal(await js("!!document.querySelector('.topic-sidebar[open]')"),false,'sidebar closes');
+  const notice=await rect('.pomo-toast'),header=await rect('.header'),chip=await rect('.pomo-chip'),chat=await rect('.chat-fab');
+  assert.ok(notice.t>=header.b&&!overlap(notice,chip)&&(!chat||!overlap(notice,chat)),'notice fits between header and bottom controls');
+  await shot('pomodoro-sidebar-stop-320');await tap('.pomo-stop');
+  assert.equal(await js("!!document.querySelector('.pomo-stop')"),false,'Stop works after closing sidebar');
+  assert.equal(await js("!!document.querySelector('.pomo-toast [role=status]')"),true,'notice remains after Stop');
+ }
+ console.log('Pomodoro browser PASSED: default-on chip, no overlap with chat, 320/390/1280 layouts, countdown, reload by end time, pause, settings, actual repeat cadence and Stop, stale silent completion, two-tab completion with one sound train, round count and sidebar coexistence.');
 }finally{ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}

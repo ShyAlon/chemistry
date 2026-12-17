@@ -61,6 +61,24 @@ source: the correct value is stated quietly. Keep such references in the
 new course while any remain. The same rules (`scripts/course-refs.mjs`) power the
 repo-wide report: `node scripts/check-course-refs.mjs` (add `--list` for every hit).
 
+## Preserve source tables
+
+When a source table is used to teach a topic, keep its comparisons in a real
+HTML table instead of turning rows into paragraphs or a list. Author the table in
+Spectra's own words and style. Keep the units, qualifiers, exceptions and blank
+cells meaningful; do not fill gaps or silently reconcile conflicting sources.
+Map the table to its original source location for review. Keep the source PDF,
+slide image and layout private; do not embed or copy them into the lesson.
+
+Give the table a short caption and descriptive column headers, and use row
+headers for the row labels. Keep Hebrew right-to-left and isolate formulas,
+units and numeric ranges left-to-right. Inspect the rendered lesson at 320 px,
+390 px and desktop widths: headings and cells must stay legible and nothing
+should get cut off or make the page scroll sideways. If a wide table cannot fit,
+use a clearly labelled and keyboard-accessible table-only scroll region. Keep any
+caveat next to the table and have the independent reviewer compare the values,
+units and row/column relationships against the original before release.
+
 ## Guarantees and limits
 
 - No build/test/CI step may modify `src/content`: `scripts/content-freeze.mjs`

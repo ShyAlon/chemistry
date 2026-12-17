@@ -1,0 +1,79 @@
+{
+ "P14": {
+  "baseSha256": "3c9b34c5787f5e54ddc5f65c8c6a7deeef0df64b0fa450c83871a6b1b1d31571",
+  "additions": [
+   {
+    "i": 5,
+    "title": "תרגול: סריג יוני וקשרים בתוך יון",
+    "sha256": "a39ec4c63465b61aa02bbd7b21a807861164f18aadf90c323fe352c31b1c2c58",
+    "promptPills": [
+     "NaHCO₃",
+     "HCO₃⁻"
+    ],
+    "answerPills": [
+     "NaHCO₃"
+    ]
+   },
+   {
+    "i": 6,
+    "title": "תרגול: המטען בקצה של מערכת מצומדת",
+    "sha256": "1ff2bc82601c3bd9d87761848227f23b270d3f53032d4899cb461b3d0e5f6305",
+    "promptPills": [],
+    "answerPills": []
+   }
+  ]
+ },
+ "P15": {
+  "baseSha256": "9244a92b4f085fa797979587611385dd2549364be8be4de08a74f526f7956615",
+  "additions": [
+   {
+    "i": 8,
+    "title": "תרגול: מצורת הקשר למומנט הדיפול הכולל",
+    "sha256": "d0dbc4442270bc9de19fb5af2c23f51a4c6b9dd5f907ec50c36104fcf604cb36",
+    "promptPills": [
+     "CHF=CHF"
+    ],
+    "answerPills": []
+   },
+   {
+    "i": 9,
+    "title": "תרגול: דיאגרמת ערכיות של ברום והקטיון שלו",
+    "sha256": "06c2fd801cf4ea9ff20679e697cf27dc5a5893cab846af9e8f6b059bc79dd721",
+    "promptPills": [
+     "Br₂",
+     "Br₂⁺"
+    ],
+    "answerPills": [
+     "Br₂",
+     "Br₂⁺"
+    ]
+   }
+  ]
+ },
+ "P16": {
+  "baseSha256": "55395fc05090d2ba365b83b9511c6eb29a5afb4d089df9748ee107e64efcbbeb",
+  "additions": [
+   {
+    "i": 5,
+    "title": "תרגול: הוספת אלקטרון לזוג אטומים שונים",
+    "sha256": "6a7d5539d41d197f4891f78f8266c303c929536c0b92fa0e8825d17a62dfa826",
+    "promptPills": [],
+    "answerPills": []
+   }
+  ]
+ },
+ "P17": {
+  "baseSha256": "926a4d6cd5b4321c5273c244459de757aafd93797f9dad211e4a41df76eea44c",
+  "additions": [
+   {
+    "i": 7,
+    "title": "תרגול: מה משתנה כשמוציאים אלקטרון לא קושר?",
+    "sha256": "516ab7276649a4684b275d9b8a1bb80d139f8b9469a1800f077d872e340c0562",
+    "promptPills": [
+     "HBr"
+    ],
+    "answerPills": []
+   }
+  ]
+ }
+}

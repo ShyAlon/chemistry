@@ -6,9 +6,13 @@ import {renderToStaticMarkup as html} from 'react-dom/server';
 import {formulaPieces,formulaMolarMass,pillify} from '../src/element-pills.js';
 import {ScientificText} from '../src/scientific-text.js';
 import {elements} from '../src/reference-data.js';
+import {bidiElement} from '../src/bidi-display.js';
+import inorganicPractice from './fixtures/inorganic-six-practice.json' with {type:'json'};
 
 // What the page shows: ScientificText cuts the text into bidi runs first, then pillify sees the runs.
-const rendered=t=>[...html(React.createElement(ScientificText,{runs:[t]})).matchAll(/class="el-pill el-pill-formula"[^>]*>([^<]*)</g)].map(m=>m[1]);
+const pillsIn=markup=>[...markup.matchAll(/class="el-pill el-pill-formula"[^>]*>([^<]*)</g)].map(m=>m[1]);
+const rendered=t=>pillsIn(html(React.createElement(ScientificText,{runs:[t]})));
+const renderedAnswerParagraph=t=>pillsIn(html(bidiElement('p',null,t))); // Vite's JSX factory for FinalPrepSolution
 const found=t=>formulaPieces(t).filter(x=>typeof x!=='string').map(x=>x.formula);
 const SYMBOLS=new Set(elements.map(e=>e.s));
 
@@ -100,13 +104,48 @@ test('corpus: the set of distinct pill tokens equals the reviewed snapshot',()=>
   if(typeof v==='string'){if(/[A-Z]/.test(v))for(const t of rendered(v))seen.add(t);return}
   if(Array.isArray(v))v.forEach(walk);else if(v&&typeof v==='object')Object.values(v).forEach(walk);
  };
- for(const f of fs.readdirSync(new URL('../src/content/',import.meta.url),{recursive:true}).filter(f=>f.endsWith('.json')))walk(JSON.parse(fs.readFileSync(new URL('../src/content/'+f,import.meta.url),'utf8')));
+ for(const f of fs.readdirSync(new URL('../src/content/',import.meta.url),{recursive:true}).filter(f=>f.endsWith('.json'))){
+  const lesson=JSON.parse(fs.readFileSync(new URL('../src/content/'+f,import.meta.url),'utf8'));
+  const topic=f.match(/^84102\/topics\/(P1[4-7])\.json$/)?.[1];
+  if(!topic){walk(lesson);continue;}
+  // These six pinned exercises separate rendered prose from display equations.
+  // The JSX renderer pillifies answer paragraphs, but not a Formula display.
+  // A structured prompt likewise renders its formula as a display, not prose.
+  // Keep the historical corpus walk for every other exercise and field.
+  const {additions}=inorganicPractice[topic];
+  const worked=lesson.content.worked;
+  const ids=new Set(additions.map(({i,title})=>{assert.equal(worked[i-1].title,title);return i-1;}));
+  for(const {i,title,promptPills,answerPills} of additions){
+   const w=worked[i-1];walk(w.title);
+   const prompt=w.recitationPrompt?w.recitationPrompt.filter(b=>b.type==='text').flatMap(b=>rendered(b.text)):rendered(w.content[0]);
+   const answer=w.solutionBlocks.filter(b=>b.text).flatMap(b=>renderedAnswerParagraph(b.text));
+   assert.deepEqual(prompt,promptPills,title+': prompt pills');
+   assert.deepEqual(answer,answerPills,title+': answer paragraph pills');
+   for(const t of [...prompt,...answer])seen.add(t);
+  }
+  lesson.content.worked=worked.filter((_,i)=>!ids.has(i));
+  walk(lesson);
+ }
  const now=[...seen].sort();
  const file=new URL('./formula-pills.snapshot.json',import.meta.url);
  if(process.env.UPDATE_PILL_SNAPSHOT){fs.writeFileSync(file,JSON.stringify(now,null,1)+'\n');return}
  const ref=JSON.parse(fs.readFileSync(file,'utf8'));
  assert.deepEqual(now.filter(x=>!ref.includes(x)),[],'new pill tokens need review');
  assert.deepEqual(ref.filter(x=>!now.includes(x)),[],'snapshot tokens no longer pill');
+});
+
+test('Inorganic practice distinguishes complete species from a display-only carbon chain',()=>{
+ for(const [shown,composition] of [['Br₂⁺','Br₂'],['CHF=CHF','C₂H₂F₂']]){
+  assert.deepEqual(rendered(shown),[shown]);
+  assert.equal(formulaMolarMass(shown),formulaMolarMass(composition));
+ }
+ const p14=JSON.parse(fs.readFileSync(new URL('../src/content/84102/topics/P14.json',import.meta.url),'utf8'));
+ const w=p14.content.worked[5], b=w.recitationPrompt;
+ assert.equal(w.title,inorganicPractice.P14.additions[1].title);
+ assert.deepEqual(b.map(x=>x.type),['text','formula','text']);
+ assert.equal(b[1].text,'CH₂=CH–CH⁺–CH₃');
+ assert.equal(w.content[0],`${b[0].text.slice(0,-1)} ${b[1].text}. ${b[2].text}`);
+ assert.deepEqual(b.filter(x=>x.type==='text').flatMap(x=>rendered(x.text)),[]);
 });
 
 test('parenthesised formulas pill whole, with the group multiplier in the molar mass',()=>{

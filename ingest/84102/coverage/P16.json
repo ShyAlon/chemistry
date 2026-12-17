@@ -23,8 +23,8 @@
   "status": "done",
   "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "ee123dfba52afb1b3c8d9404b96de46621c24cb07b1b76daa0f368ee688d44bf",
-  "contentSha256": "55395fc05090d2ba365b83b9511c6eb29a5afb4d089df9748ee107e64efcbbeb",
-  "unitMapSha256": "178d59e9c849b8b06d64452c41b6e1d1596fb95cff9d3f8c69f7f3360d23be50",
+  "contentSha256": "7363a77c6e79d3894c9211ffa9d7e76eb70b3709abc3cfb93f7b65639c3f4b87",
+  "unitMapSha256": "db825e3d2d1147fc9433f7ea625ad5be289dd130fe1b67486e871a38a4204bff",
   "figuresSha256": "486b9b656087af9e50544fcded941dbbeaea89f139cf955940441b304884904a",
   "adminPagesAttested": [
    1,
@@ -1125,6 +1125,41 @@
     "theory:P16-t56"
    ],
    "rationale": "סיכום השיעור נכתב לאתר; בדק אין שקופית סיכום."
+  },
+  {
+   "id": "a4",
+   "targets": [
+    "worked:5"
+   ],
+   "rationale": "Original hypothetical same-shell heteronuclear occupancy exercise under specified assumptions. Recitation 10 Q1 is partial, the order is not claimed as universal."
+  }
+ ],
+ "supportingSources": [
+  {
+   "file": "Inorganic Homework 10.pdf",
+   "sha256": "cb210738c6c5e334d2bc8a70307de37bd99457d262fdbdf7d658488b52ad65b4",
+   "items": [
+    {
+     "ref": "Q3א-ג",
+     "use": "method-only",
+     "targets": [
+      "worked:5"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "Inorganic Recitation 10.pdf",
+   "sha256": "85b2a47adf0ed942492732e65a921c79eb894e4bf5dc88b1f41f9d3c82fb60f9",
+   "items": [
+    {
+     "ref": "Q1",
+     "use": "method-only",
+     "targets": [
+      "worked:5"
+     ]
+    }
+   ]
   }
  ]
 }

@@ -9697,6 +9697,314 @@
    ],
    "allowedSymbols": [],
    "note": "Verbal rule or reaction in words; no algebraic quantity outside the explanation. Added with the lesson 10 coverage of P14; not independently reviewed."
+  },
+  "תרגול: סריג יוני וקשרים בתוך יון/0": {
+   "expression": "Na⁺ + HCO₃⁻",
+   "contextDigest": "1c7fef870357cf6984f91c4f059a3ac1a7c990b503a5c506a59d6dd88607bd63",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "Na⁺",
+     "kind": "label"
+    },
+    {
+     "text": "HCO₃⁻",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": []
+  },
+  "תרגול: סריג יוני וקשרים בתוך יון/1": {
+   "expression": "HO–C(=O₁)–O₂⁻ ↔ HO–C(–O₁⁻)=O₂",
+   "contextDigest": "1c7fef870357cf6984f91c4f059a3ac1a7c990b503a5c506a59d6dd88607bd63",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "HO",
+     "kind": "label"
+    },
+    {
+     "text": "C",
+     "kind": "label"
+    },
+    {
+     "text": "O₁",
+     "kind": "label"
+    },
+    {
+     "text": "O₂",
+     "kind": "label"
+    },
+    {
+     "text": "–",
+     "kind": "label"
+    },
+    {
+     "text": "↔",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": []
+  },
+  "תרגול: המטען בקצה של מערכת מצומדת/0": {
+   "expression": "CH₂=CH–CH⁺–CH₃ ↔ ⁺CH₂–CH=CH–CH₃",
+   "contextDigest": "9f37f953eceb8d0334bc826cc6b3339a227f54badbd974386b61dfd78e595024",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "CH₂",
+     "kind": "label"
+    },
+    {
+     "text": "CH₃",
+     "kind": "label"
+    },
+    {
+     "text": "CH",
+     "kind": "label"
+    },
+    {
+     "text": "–",
+     "kind": "label"
+    },
+    {
+     "text": "↔",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": []
+  },
+  "תרגול: מצורת הקשר למומנט הדיפול הכולל/0": {
+   "expression": "2 × 1.20 D × cos(60°) = 1.20 D",
+   "contextDigest": "216571f3b6356c844022c2c270dba564234f928259bc6c902d3598edaa63e8e2",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "D",
+     "kind": "unit"
+    },
+    {
+     "text": "°",
+     "kind": "unit"
+    },
+    {
+     "text": "cos",
+     "kind": "function"
+    }
+   ],
+   "allowedSymbols": []
+  },
+  "תרגול: דיאגרמת ערכיות של ברום והקטיון שלו/0": {
+   "expression": "σ4s²  σ*4s²  σ4p²",
+   "contextDigest": "a4b4a3d7f18650f68523292c8fa919c1a35e45a380cc007e6042b58be8e184af",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "σ4s",
+     "kind": "label"
+    },
+    {
+     "text": "σ*4s",
+     "kind": "label"
+    },
+    {
+     "text": "σ4p",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": []
+  },
+  "תרגול: דיאגרמת ערכיות של ברום והקטיון שלו/1": {
+   "expression": "π4p: [↑↓] [↑↓]",
+   "contextDigest": "a4b4a3d7f18650f68523292c8fa919c1a35e45a380cc007e6042b58be8e184af",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "π4p",
+     "kind": "label"
+    },
+    {
+     "text": "↑",
+     "kind": "label"
+    },
+    {
+     "text": "↓",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": []
+  },
+  "תרגול: דיאגרמת ערכיות של ברום והקטיון שלו/2": {
+   "expression": "π*4p: [↑↓] [↑↓]",
+   "contextDigest": "a4b4a3d7f18650f68523292c8fa919c1a35e45a380cc007e6042b58be8e184af",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "π*4p",
+     "kind": "label"
+    },
+    {
+     "text": "↑",
+     "kind": "label"
+    },
+    {
+     "text": "↓",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": []
+  },
+  "תרגול: דיאגרמת ערכיות של ברום והקטיון שלו/3": {
+   "expression": "σ*4p: [ ]",
+   "contextDigest": "a4b4a3d7f18650f68523292c8fa919c1a35e45a380cc007e6042b58be8e184af",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "σ*4p",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": []
+  },
+  "תרגול: דיאגרמת ערכיות של ברום והקטיון שלו/4": {
+   "expression": "π*4p: [↑↓] [↑]",
+   "contextDigest": "a4b4a3d7f18650f68523292c8fa919c1a35e45a380cc007e6042b58be8e184af",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "π*4p",
+     "kind": "label"
+    },
+    {
+     "text": "↑",
+     "kind": "label"
+    },
+    {
+     "text": "↓",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": []
+  },
+  "תרגול: הוספת אלקטרון לזוג אטומים שונים/0": {
+   "expression": "σ(s)²  σ*(s)²  π(p): [↑↓] [↑]",
+   "contextDigest": "2551c3ff2f30cc822a4130d56404836e6d7a46465928030fabb08f0c788a0acd",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "σ(s)",
+     "kind": "label"
+    },
+    {
+     "text": "σ*(s)",
+     "kind": "label"
+    },
+    {
+     "text": "π(p)",
+     "kind": "label"
+    },
+    {
+     "text": "↑",
+     "kind": "label"
+    },
+    {
+     "text": "↓",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": []
+  },
+  "תרגול: הוספת אלקטרון לזוג אטומים שונים/1": {
+   "expression": "σ(s)²  σ*(s)²  π(p): [↑↓] [↑↓]",
+   "contextDigest": "2551c3ff2f30cc822a4130d56404836e6d7a46465928030fabb08f0c788a0acd",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "σ(s)",
+     "kind": "label"
+    },
+    {
+     "text": "σ*(s)",
+     "kind": "label"
+    },
+    {
+     "text": "π(p)",
+     "kind": "label"
+    },
+    {
+     "text": "↑",
+     "kind": "label"
+    },
+    {
+     "text": "↓",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": []
+  },
+  "תרגול: מה משתנה כשמוציאים אלקטרון לא קושר?/0": {
+   "expression": "n(4s)²  σ²  n(4p): [↑↓] [↑↓]  σ*⁰",
+   "contextDigest": "921a3d9db42cbba916ec542a411d710a502f6c09e2ee37b8d9f5aa45fcd86adf",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "n(4s)",
+     "kind": "label"
+    },
+    {
+     "text": "σ*",
+     "kind": "label"
+    },
+    {
+     "text": "σ",
+     "kind": "label"
+    },
+    {
+     "text": "n(4p)",
+     "kind": "label"
+    },
+    {
+     "text": "↑",
+     "kind": "label"
+    },
+    {
+     "text": "↓",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": []
+  },
+  "תרגול: מה משתנה כשמוציאים אלקטרון לא קושר?/1": {
+   "expression": "n(4s)²  σ²  n(4p): [↑↓] [↑]  σ*⁰",
+   "contextDigest": "921a3d9db42cbba916ec542a411d710a502f6c09e2ee37b8d9f5aa45fcd86adf",
+   "bindings": {},
+   "literals": [
+    {
+     "text": "n(4s)",
+     "kind": "label"
+    },
+    {
+     "text": "σ*",
+     "kind": "label"
+    },
+    {
+     "text": "σ",
+     "kind": "label"
+    },
+    {
+     "text": "n(4p)",
+     "kind": "label"
+    },
+    {
+     "text": "↑",
+     "kind": "label"
+    },
+    {
+     "text": "↓",
+     "kind": "label"
+    }
+   ],
+   "allowedSymbols": []
   }
  },
  "legacyUnreviewed": {

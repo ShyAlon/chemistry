@@ -24,11 +24,10 @@
   "status": "done",
   "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
   "sourceSha256": "a43fe54aab62870dc693946fd1322066b02e085161e609c37c885c325c7a15d2",
-  "contentSha256": "b3211054e350ae7b5b0015bd6447ae8fa0ba495cc42c89973a87e5885ec00b73",
-  "unitMapSha256": "a42c13925aacd512613d9349da7d39546c9384281a0a17792cbd4e11e8941554",
+  "contentSha256": "da256dda56293670d8b1bf8c70d55616bc3555e8c923a8729c6fa2e76d166bab",
+  "unitMapSha256": "f18a8105b4ef4541d0f694039b2ca08f2657f09ac47921fcd2a2a14d762f3e24",
   "figuresSha256": "d39a7678e317ab582b4c10e309200e220c8db8a8d5a7c180fd2c6710f49ea39c",
   "adminPagesAttested": [
-   1,
    13,
    47
   ]
@@ -43,7 +42,18 @@
      "kind": "title",
      "disposition": "admin",
      "label": "title page of the kinetics deck",
-     "rationale": "No teachable content; reviewer attests this page."
+     "rationale": "Title lettering is administrative. The concept in the image is covered separately."
+    },
+    {
+     "id": "p01.u2",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Boulder over a hill: barrier and lower final state",
+     "targets": [
+      "E11/theory:E11-t05",
+      "E11/theory:E11-t06"
+     ],
+     "rationale": "The energy barrier and lower final state are taught in E11 transition-state and forward/reverse profile theory. The analogy image is not reproduced."
     }
    ]
   },
@@ -1027,11 +1037,16 @@
      "id": "p64.u1",
      "kind": "concept",
      "disposition": "covered",
-     "label": "summary: finding the order by tangent, initial rates, graphs, half-life",
+     "label": "Summary: calculating rates and determining order from data",
      "targets": [
       "theory:E10-t14",
-      "theory:E10-t21"
-     ]
+      "theory:E10-t21",
+      "theory:E10-t04",
+      "theory:E10-t36",
+      "theory:E10-t37",
+      "theory:E10-t38"
+     ],
+     "rationale": "Initial rates, integrated-law fit, half-life and consistent k are method coverage. Original exercises are separate lesson additions."
     }
    ]
   },
@@ -1045,8 +1060,21 @@
      "disposition": "covered",
      "label": "summary: finding k from slope, integrated law or half-life",
      "targets": [
-      "theory:E10-t21"
+      "theory:E10-t21",
+      "theory:E10-t37",
+      "theory:E10-t19"
      ]
+    },
+    {
+     "id": "p65.u2",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "Comparison table: zero, first and second order rate laws, plot, slope and units",
+     "targets": [
+      "theory:E10-t33",
+      "theory:E10-t34"
+     ],
+     "rationale": "The lesson adapts the source log plot to ln([A]/[A]₀), giving a zero intercept. Intercepts, doubling response and half-life are authored companions."
     }
    ]
   }
@@ -1121,6 +1149,17 @@
     "theory:E10-t31"
    ],
    "rationale": "Own computed chart of the effect of doubling a concentration from the lesson rule; not from the slides."
+  },
+  {
+   "id": "a07",
+   "targets": [
+    "theory:E10-t32",
+    "theory:E10-t35",
+    "worked:27",
+    "worked:28",
+    "worked:29"
+   ],
+   "rationale": "Original comparison and method headings and three fully authored data-to-order exercises. The data and prompts are not copied from the deck or recitations."
   }
  ],
  "supportingSources": [

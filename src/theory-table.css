@@ -7,6 +7,7 @@
 .theory-table th, .theory-table td { padding: .48rem clamp(.27rem, 1.25vw, .75rem); border-block-end: 1px solid #607088; text-align: center; }
 .theory-table thead { background: #203049; }
 .theory-table th { white-space: nowrap; }
+.theory-table-wrap-row-labels tbody th { white-space: normal; overflow-wrap: normal; word-break: normal; }
 .theory-table td bdi[dir='ltr'] { white-space: nowrap; }
 
 .theory-table td .theory-table-note { display: block; font-size: .82em; color: var(--muted, #aebad0); white-space: normal; }

@@ -740,6 +740,18 @@
        "id": "18"
       }
      ]
+    },
+    {
+     "ref": "Q4",
+     "label": "תרגיל 4",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "E9",
+       "kind": "worked",
+       "id": "19"
+      }
+     ]
     }
    ]
   },

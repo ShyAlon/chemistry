@@ -11,6 +11,10 @@ test("Shy's Raoult example is spoken with composition pointing",()=>{
  assert.ok(!/(?<![א-ת])הרכב(?![א-ת])/.test(out),'no unpointed הרכב remains');
 });
 
+test('E9 mixture-composition phrase keeps its prefix and points the composition stem',()=>{
+ assert.equal(applyPronunciation('בהרכב התערובת באותו רגע'), 'בהֶרְכֵּב התערובת באותו רגע');
+});
+
 test('every reviewed phrase maps exactly, in isolation',()=>{
  for(const e of pronunciationEntries)assert.equal(applyPronunciation(e.written),e.spoken,e.written);
 });

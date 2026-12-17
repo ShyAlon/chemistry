@@ -185,7 +185,19 @@
       "note": "typos found on 2026-12-04 and fixed",
       "source": "Shy, 2026-12-04"
     },
-    {"id": "topic-codes", "preferred": "name the topic in words", "banned": [{"pattern": "(?<=[א-ת]-|[א-ת] |[א-ת]\\()(?:P|G|E|SS)\\d{1,2}(?![A-Za-z0-9_\\-°⁰-₉⁺⁻])", "note": "internal topic code in student text; name the topic instead"}], "note": "Topic codes are internal ids. Student text names the topic.", "source": "Reviewer ruling, 2026-12-04"}
+    {"id": "topic-codes", "preferred": "name the topic in words", "banned": [{"pattern": "(?<=[א-ת]-|[א-ת] |[א-ת]\\()(?:P|G|E|SS)\\d{1,2}(?![A-Za-z0-9_\\-°⁰-₉⁺⁻])", "note": "internal topic code in student text; name the topic instead"}], "note": "Topic codes are internal ids. Student text names the topic.", "source": "Reviewer ruling, 2026-12-04"},
+    {
+      "id": "clausius-clapeyron",
+      "preferred": "קלאוזיוס־קלפיירון",
+      "banned": [
+        {
+          "pattern": "קלאוזיוס[־–\\- ]קלפרון",
+          "note": "use the same displayed compound name as the app glossary"
+        }
+      ],
+      "note": "קלפרון remains a valid lookup alias and may appear in exact attribution. The written lesson uses the glossary form.",
+      "source": "Spectra unit glossary and General Chemistry II Recitation 4 handout"
+    }
   ],
   "pillRules": {
     "about": "How element symbols and formulas become pills (src/element-pills.js, tests/formula-pills.test.js). Recorded here so a text change does not break them.",

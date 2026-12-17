@@ -38,6 +38,13 @@ try{
  const errors=[];ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.method==='Runtime.exceptionThrown')errors.push(m.params)});
  const geometry=async()=>{const g=await js(`({w:innerWidth,scroll:document.documentElement.scrollWidth,footer:document.querySelector('.site-footer').getBoundingClientRect().bottom,height:innerHeight})`);assert.ok(g.scroll<=g.w+1,JSON.stringify(g));assert.ok(Math.abs(g.footer-g.height)<2,JSON.stringify(g))};
  const clickTab=async n=>{await js(`document.querySelectorAll('.paper-tabs button')[${n}].click();true`);await wait(`document.querySelectorAll('.paper-tabs button')[${n}].getAttribute('aria-current')==='step'`)};
+ const nuclearRoute='course/nuclear/papers/co2-to-co';
+ const center=async selector=>{
+  const sel=JSON.stringify(selector);
+  await js(`document.querySelector(${sel}).scrollIntoView({block:'center',behavior:'instant'});true`);
+  return js(`const r=document.querySelector(${sel}).getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}`);
+ };
+ const tap=async selector=>{const point=await center(selector);await call('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]});await call('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});};
  const stored='{"N3":{"answers":{},"complete":true,"score":7}}';
  for(const width of [320,390,1280]){
   await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
@@ -53,6 +60,8 @@ try{
    assert.ok(await js(`document.querySelector('.source-popover a').href.startsWith('https://')`));
    await js(`document.querySelector('.source-close').click();true`);
    await clickTab(1);await wait(`document.querySelectorAll('.paper-evidence').length===4`);await geometry();await shot(id+'-evidence-'+width);
+   assert.ok(await js(`!!document.querySelector('.paper-comparison')`));
+   assert.equal(await js(`document.querySelector('.paper-next .secondary').getAttribute('href')`),'#course/nano/papers/'+(id==='pbse-2017'?'shape-2026':'pbse-2017'));
    const details=await js(`document.querySelectorAll('.paper-example-list details').length`);assert.ok(details>=3);
    for(let i=0;i<details;i++){await js(`document.querySelectorAll('.paper-example-list details')[${i}].open=true;true`);assert.ok(await js(`document.querySelectorAll('.paper-example-list details')[${i}].textContent.length>100`))}
    await clickTab(2);await wait(`!!document.querySelector('.paper-oral')`);await geometry();
@@ -65,14 +74,79 @@ try{
    await js(`document.querySelector('.paper-question').scrollIntoView({block:'start'});true`);await shot(id+'-oral-'+width);
    assert.equal(await js(`localStorage.getItem('spectra-course-nano-progress-v1')`),stored);
   }
+  // Nuclear course card, entry and return path are isolated from the Nano pair.
+  await navigate('#course/nuclear');await wait(`!!document.querySelector('.paper-entry')`);
+  assert.deepEqual(await js(`[...document.querySelectorAll('.paper-entry a')].map(a=>a.getAttribute('href'))`),['#'+nuclearRoute]);
+  assert.equal(await js(`document.querySelectorAll('.topic-card').length`),10);
+  const progress=await js(`localStorage.getItem('spectra-course-nuclear-progress-v1')`);
+  await js(`document.querySelector('.paper-entry a').click();true`);
+  await wait(`document.querySelector('.app')?.dataset.route==='${nuclearRoute}'&&!!document.querySelector('.nuclear-cell')`);
+  await geometry();
+  assert.equal(await js(`document.querySelector('.paper-next a').getAttribute('href')`),'#course/nuclear');
+  assert.equal(await js(`!!document.querySelector('.paper-next .secondary')`),false);
+  assert.deepEqual(await js(`[...document.querySelectorAll('.paper-reading h2')].slice(0,3).map(h=>h.textContent.trim().replace('ⓘ',''))`),['תקציר','מוטיבציה','מה לוקחים מהמאמר']);
+  const noOverflow=async()=>assert.ok(await js(`document.documentElement.scrollWidth<=innerWidth+1`));
+  await center('.nuclear-cell');await noOverflow();await shot('nuclear-cell-'+width);
+  assert.equal(await js(`document.querySelector('.nuclear-radical')?.textContent`),'CO₂•−');
+  await center('.nuclear-hypothesis');await noOverflow();await shot('nuclear-mechanism-'+width);
+  const term='.nuclear-pills .nuclear-term-trigger';
+  if(width<600){await tap(term)}else{
+   const pos=await center(term);await call('Input.dispatchMouseEvent',{type:'mouseMoved',...pos});
+  }
+  await wait(`document.querySelector('.source-popover a')?.getAttribute('href')==='#course/nuclear/glossary/gamma'`);
+  await shot('nuclear-pill-'+width);
+  await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+  await wait(`!document.querySelector('.source-popover')`);
+  await js(`document.querySelector('${term}').blur();document.querySelector('${term}').focus();true`);
+  await wait(`document.querySelector('${term}').getAttribute('aria-expanded')==='true'`);
+  await js(`document.querySelector('.source-close').click();true`);await wait(`!document.querySelector('.source-popover')`);
+  await clickTab(1);await wait(`!!document.querySelector('.nuclear-experiment')`);
+  assert.equal(await js(`!!document.querySelector('.paper-comparison')`),false);
+  assert.equal(await js(`document.querySelectorAll('.paper-evidence').length`),4);
+  for(const [i,stage] of ['baseline','first','off','late'].entries()){
+   const sel='.nuclear-stages button:nth-child('+(i+1)+')';
+   if(width<600)await tap(sel);else await js(`document.querySelector('${sel}').click();true`);
+   await wait(`document.querySelector('.nuclear-experiment [data-stage]')?.dataset.stage==='${stage}'`);
+   assert.equal(await js(`document.querySelectorAll('.nuclear-stages [aria-pressed=true]').length`),1);
+   await noOverflow();
+   if(stage==='first'){
+    assert.match(await js(`document.querySelector('.nuclear-experiment [data-stage]').innerText`),/1\.10 A/);
+    assert.match(await js(`document.querySelector('.nuclear-experiment [data-stage]').innerText`),/25%/);
+    await center('.nuclear-stages');await shot('nuclear-evidence-'+width);
+   }
+  }
+  await center('.nuclear-droplet');await shot('nuclear-wetting-'+width);
+  await js(`document.querySelector('.nuclear-predict summary').click();true`);
+  assert.ok(await js(`document.querySelector('.nuclear-predict').open`));
+  for(let i=0;i<3;i++){
+   await js(`document.querySelectorAll('.paper-example-list summary')[${i}].click();true`);
+   assert.ok(await js(`document.querySelectorAll('.paper-example-list details')[${i}].open`));
+  }
+  await clickTab(2);await wait(`!!document.querySelector('.paper-oral')`);
+  for(let i=0;i<4;i++){
+   await js(`document.querySelectorAll('.paper-oral .question-steps button')[${i}].click();true`);
+   assert.equal(await js(`document.querySelector('.paper-reveal').getAttribute('aria-expanded')`),'false');
+   await js(`document.querySelector('.paper-reveal').click();true`);
+   await wait(`!!document.querySelector('[aria-label="נקודות בדיקה"]')`);
+  }
+  await noOverflow();await center('.paper-question');await shot('nuclear-oral-'+width);
+  assert.equal(await js(`localStorage.getItem('spectra-course-nuclear-progress-v1')`),progress);
+  await js(`document.querySelector('.paper-next a').click();true`);
+  await wait(`document.querySelector('.app')?.dataset.route==='course/nuclear'&&!!document.querySelector('.topic-card')`);
+  await js(`document.querySelector('.search-trigger').click();true`);
+  await wait(`document.activeElement===document.querySelector('.search-row input')`);
+  await call('Input.insertText',{text:'Radiation-assisted electrochemical reduction'});
+  await wait(`document.querySelector('.search-result')?.textContent.includes('קרינת גמא ואלקטרוליזה')`);
+  await js(`document.querySelector('.search-result').click();true`);
+  await wait(`document.querySelector('.app')?.dataset.route==='${nuclearRoute}'&&!!document.querySelector('.nuclear-cell')`);
  }
  // A genuine service worker precache and network-offline reload, not structural inference.
  await wait(`!!navigator.serviceWorker.controller`);await wait(`!!document.querySelector('.avatar-trigger')`);await js(`document.querySelector('.avatar-trigger').click();true`);await wait(`!!document.querySelector('.avatar-offline')`);await js(`document.querySelector('.avatar-offline').click();true`);await wait(`document.querySelector('.pwa-status')?.textContent.includes('מוכן')`);await js(`document.querySelector('.ra-close').click();true`);
  offline=true;await call('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
- for(const id of ['shape-2026','pbse-2017']){
-  await navigate('#course/nano/papers/'+id);await wait(`!!document.querySelector('.paper-reading')`);await clickTab(1);await wait(`document.querySelectorAll('.paper-evidence').length===4`);await clickTab(2);await js(`document.querySelector('.paper-reveal').click();true`);await wait(`!!document.querySelector('[aria-label="נקודות בדיקה"]')`);
+ for(const route of ['course/nano/papers/shape-2026','course/nano/papers/pbse-2017',nuclearRoute]){
+  await navigate('#'+route);await wait(`!!document.querySelector('.paper-reading')`);await clickTab(1);await wait(`document.querySelectorAll('.paper-evidence').length===4`);await clickTab(2);await js(`document.querySelector('.paper-reveal').click();true`);await wait(`!!document.querySelector('[aria-label="נקודות בדיקה"]')`);
   assert.equal(await js(`localStorage.getItem('spectra-course-nano-progress-v1')`),stored);
  }
  assert.deepEqual(errors,[],'No runtime exceptions on paper journeys');
- console.log('PAPERS PASSED: both selected routes; mobile+desktop; all 20 oral reveals; all figure stations and worked answers; source tooltips; unchanged 13-topic progress; no overflow; real service-worker offline reloads and oral flow.');
+ console.log('PAPERS PASSED: Nuclear and both Nano routes; 320/390/1280; Nuclear search, back link, figures, disclosures and controls; 24 oral reveals per viewport; figure stations and worked answers; unchanged progress; no overflow; real service-worker offline reloads.');
 }finally{ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}

@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {normalizeText,tokenize,buildSearchIndex,searchSite,suggestCompletion} from '../src/search.js';
-import {papers} from '../src/paper-discussions.js';
+import {papers,paperRoute} from '../src/paper-discussions.js';
 import {pages as referencePages} from '../src/reference-pages.js';
 import {glossaryDocs} from '../src/glossary-data.js';
 
@@ -34,7 +34,7 @@ test('index covers every course, topic, glossary term, paper, practice and refer
   assert.ok(routes.has('course/'+c.id));
   for(const t of c.topics)assert.ok(routes.has('course/'+c.id+'/'+t.id));
  }
- for(const p of papers)assert.ok(routes.has('course/nano/papers/'+p.id));
+ for(const p of papers)assert.ok(routes.has(paperRoute(p)));
  for(const r of PRACTICE_ROUTES)assert.ok(routes.has(r));
  for(const p of referencePages)assert.ok(routes.has('references/'+p.id));
  for(const g of terms)assert.ok(routes.has(g.route),'glossary term indexed: '+g.route);
@@ -66,6 +66,9 @@ test('representative queries rank the expected page first',()=>{
  assert.equal(top('טבלה מחזורית'),'references/periodic');
  assert.equal(top('Aufbau'),'references/aufbau');
  assert.equal(top('PbSe'),'course/nano/papers/pbse-2017');
+ assert.equal(top('Radiation-assisted electrochemical reduction'),'course/nuclear/papers/co2-to-co');
+ assert.equal(top('קרינת גמא ואלקטרוליזה'),'course/nuclear/papers/co2-to-co');
+ assert.equal(searchSite('Radiation-assisted electrochemical reduction')[0]?.context,'מבוא לאנרגיה גרעינית');
  assert.equal(top('ביקוע'),'course/nuclear/E7');
 });
 

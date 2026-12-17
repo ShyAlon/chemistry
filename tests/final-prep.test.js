@@ -10,6 +10,21 @@ import {finalPrep84101 as layer,finalPrepExam as exam} from '../src/final-prep-8
 import {numericCorrect} from '../src/logic.js';
 import {undoNotation,undoFormulaReview} from './notation-baseline.js';
 import inorganicPractice from './fixtures/inorganic-six-practice.json' with {type:'json'};
+import inorganicLegacy from './fixtures/inorganic-legacy-reviewed-delta.json' with {type:'json'};
+// Hash every scoped new string before restoring just those fields in physical test copies.
+// This preserves the original catalogue and #291 baselines without allowing drift elsewhere.
+function revertReviewedInorganicLegacy(topic){
+ const rows=inorganicLegacy.topics[topic.id];assert.ok(rows?.length,topic.id);
+ const seen=new Set();
+ for(const {path,before,approvedSha256} of rows){
+  const ref=JSON.stringify(path);assert.ok(path[0]==='content'&&!seen.has(ref),topic.id+ref);seen.add(ref);
+  const parent=path.slice(0,-1).reduce((object,key)=>object[key],topic),key=path.at(-1);
+  assert.ok(typeof parent[key]==='string' || (Array.isArray(before) && Array.isArray(parent[key]) && path.at(-1)==='answerLines'),topic.id+ref);
+  assert.equal(createHash('sha256').update(JSON.stringify(parent[key])).digest('hex'),approvedSha256,topic.id+ref+': reviewed legacy wording changed');
+  parent[key]=before;
+ }
+}
+
 const catalogue=structuredClone(catalogueSource);
 const course=catalogue.courses.find(c=>c.id==='84101');
 const topic=id=>course.topics.find(t=>t.id===id);
@@ -46,12 +61,15 @@ test('the Inorganic practice batch adds only the exact six worked examples to P1
   assert.deepEqual(additions.map(a=>a.i),additions.map((_,j)=>previous+j+1),id+': additions must be at the end');
   for(const {i,title,sha256} of additions){const w=topic.content.worked[i-1];assert.equal(w.title,title);assert.equal(digest(w),sha256,id+'/worked/'+i);}
   topic.content.worked.splice(previous);
+  revertReviewedInorganicLegacy(topic);
   assert.equal(digest(topic),baseSha256,id+': every pre-existing lesson field must match');
  }
 });
 
 test('final preparation is append-only on exact reviewed main; every other byte of the parsed catalogue is retained',()=>{
  const original=structuredClone(catalogue);
+ // Only P16 survives this older global fixture. Revert its exact later text edits before position-based historical substitutions.
+ revertReviewedInorganicLegacy(original.courses.find(c=>c.id==='84102').topics.find(t=>t.id==='P16'));
  // 84102/P16 gained three additive blocks (P16-t59, P16-t60 stepped MO figures, P16-t61 paramagnetic/diamagnetic definition) after this snapshot. They are additive and sit mid-lesson, and the
  // content-text revert below is index-based, so they are dropped first; every other P16 byte is still pinned.
  {const p=original.courses.find(c=>c.id==='84102').topics.find(t=>t.id==='P16');p.content.theory=p.content.theory.filter(b=>!['P16-t59','P16-t60','P16-t61'].includes(b.id));}

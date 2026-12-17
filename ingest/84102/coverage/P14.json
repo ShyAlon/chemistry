@@ -35,8 +35,8 @@
   "status": "done",
   "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "1a3ab35cedb9fca723d7679bb5d541d67a666d0ae3bfadb4b26eb65c73803a68",
-  "contentSha256": "0fec5de9bf231730dfb25f711a7cac571158558463afc47644c2e8bed6c6a7d3",
-  "unitMapSha256": "6525deeb2c1d67375efc392913f4194b267ae1155f0de059299c43e101b3894c",
+  "contentSha256": "158841ca7a71f1c64ae77e2e81fff6e459cedaa6ebbdf14c020a59c5ac785b4c",
+  "unitMapSha256": "6bbab3baf6a53e2003cc5029eb676bdf62fb5d0b033af4e02005c2c0d0ac026b",
   "figuresSha256": "62c89759d8d9fbfa0c6e73c8aa1dacedd2b463fe44957434d38ac9ba56b409f3",
   "adminPagesAttested": [
    1,
@@ -1933,14 +1933,9 @@
      "id": "p112.u1",
      "kind": "concept",
      "disposition": "covered",
-     "label": "מטען פורמלי: הגדרה ונוסחה (שקופית 1 מתוך 4)",
+     "label": "מטען פורמלי: מבוא לשימוש במושג",
      "targets": [
-      "theory:P14-t44",
-      "theory:P14-t45",
-      "theory:P14-t46",
-      "theory:P14-t47",
-      "theory:P14-t48",
-      "theory:P14-t49"
+      "theory:P14-t44"
      ]
     }
    ]
@@ -1952,7 +1947,7 @@
     {
      "id": "p113.u1",
      "kind": "concept",
-     "disposition": "covered",
+     "disposition": "corrected",
      "label": "מטען פורמלי: הגדרה ונוסחה (שקופית 2 מתוך 4)",
      "targets": [
       "theory:P14-t44",
@@ -1961,7 +1956,8 @@
       "theory:P14-t47",
       "theory:P14-t48",
       "theory:P14-t49"
-     ]
+     ],
+     "rationale": "The slide counts lone pairs; the lesson generalizes the count to all nonbonding electrons, including unpaired ones."
     }
    ]
   },
@@ -1972,7 +1968,7 @@
     {
      "id": "p114.u1",
      "kind": "concept",
-     "disposition": "covered",
+     "disposition": "corrected",
      "label": "מטען פורמלי: הגדרה ונוסחה (שקופית 3 מתוך 4)",
      "targets": [
       "theory:P14-t44",
@@ -1981,7 +1977,8 @@
       "theory:P14-t47",
       "theory:P14-t48",
       "theory:P14-t49"
-     ]
+     ],
+     "rationale": "Assigned-electron expression retained; connect it to the count of all nonbonding electrons and the sum of bond orders."
     }
    ]
   },
@@ -1992,7 +1989,7 @@
     {
      "id": "p115.u1",
      "kind": "concept",
-     "disposition": "covered",
+     "disposition": "corrected",
      "label": "מטען פורמלי: הגדרה ונוסחה (שקופית 4 מתוך 4)",
      "targets": [
       "theory:P14-t44",
@@ -2001,7 +1998,8 @@
       "theory:P14-t47",
       "theory:P14-t48",
       "theory:P14-t49"
-     ]
+     ],
+     "rationale": "Generalize the calculation to V minus all nonbonding electrons minus the sum of bond orders."
     }
    ]
   },

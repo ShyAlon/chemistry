@@ -23,8 +23,8 @@
   "status": "done",
   "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "fba4aa9cb117c1f82408fa44877879527f80356690266ff30db4cf94b929a6f4",
-  "contentSha256": "c372605bbde771c26735eec74cbb97a6cb32958b8c9687dcfc9a9e8c2b0e1968",
-  "unitMapSha256": "e3e1a8c3407b67d799dc338fd5aa3b7a94caef6b71e3279fa68931a582c79dd6",
+  "contentSha256": "6fe4afb26bf37fbcc965e627041d39dd18af6045d85381e829678a4684021c3c",
+  "unitMapSha256": "d98595b0eca53f12246b7c495b44e89ed328bb60e9f718a56b77597e6439c93e",
   "figuresSha256": "fc8750c82d38f5c1934f3a35181e7229aa86d9cb89d76f1509b782c84530463b",
   "adminPagesAttested": [
    1,
@@ -524,11 +524,12 @@
     {
      "id": "p30.u1",
      "kind": "figure",
-     "disposition": "covered",
+     "disposition": "corrected",
      "label": "וקטור הדיפול והסימון δ",
      "targets": [
       "theory:P15-t50"
-     ]
+     ],
+     "rationale": "Lesson correction: distinguish the chemical polarity arrow from the physical dipole vector used in field energy."
     }
    ]
   },

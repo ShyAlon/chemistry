@@ -93,3 +93,13 @@ test('existing entries that cover a person carry the how-to-say line',()=>{
   assert.ok(e&&e.say,course+'/'+slug+' covers '+t.slug+' and shows how to say it');
  }
 });
+
+test('E9 uses the Clausius–Clapeyron glossary spelling; the worksheet spelling is a lookup alias',()=>{
+ const term=glossary['general-chemistry-2'].find(e=>e.slug==='person-clausius-clapeyron');
+ assert.equal(term?.topic,'E9');
+ assert.ok(term.aliases.includes('קלפרון')&&term.aliases.includes('קלפיירון'));
+ const lesson=topicFiles.find(t=>t.course==='general-chemistry-2'&&t.topic==='E9');
+ const block=JSON.parse(lesson.text).content.theory.find(b=>b.id==='E9-t42');
+ assert.match(block.text,/קלאוזיוס־קלפיירון/u);
+ assert.doesNotMatch(block.text,/קלאוזיוס־קלפרון/u);
+});

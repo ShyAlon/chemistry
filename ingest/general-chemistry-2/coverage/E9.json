@@ -24,14 +24,15 @@
  },
  "authoredBy": [
   "chat-01M877TRRM1K3AAJ49C7A13K0A",
-  "agent-01M8PAM8CJHSTG6R35CGBNGH39"
+  "agent-01M8PAM8CJHSTG6R35CGBNGH39",
+  "agent-01M89RY0MXDEQWC4Q42F62CKET"
  ],
  "semanticReview": {
   "status": "done",
-  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
+  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "53a8179eac7d216ee2cc912ccbc5c32884771b32621fa7fa989724dd0f0aff20",
-  "contentSha256": "38a8d4afd909ef409a1cfcad78645c5815cb1b2daabf55e7414a1953296c7967",
-  "unitMapSha256": "9a0385afb0e33272e9f3cc77d601c4aff0c30fbd99ebb596fb4cace1960f4c64",
+  "contentSha256": "bb125d45e26826d5265dbfe13d8d395340fd2dea7747d16e38ceb7cf63e69f7d",
+  "unitMapSha256": "0914990ab43b681161e0990fe96b2d8e53d1fa25b29eccbf56d8130adfaeb403",
   "figuresSha256": "1da9e14b6f30e5a865ec18a50fe6a0a85f06207d8bf1056cdb0dbf78985d17b3",
   "adminPagesAttested": []
  },
@@ -798,6 +799,27 @@
     "theory:E9-t40"
    ],
    "rationale": "סימולטור של המחבר לכיוון התגובה לפי Q מול K כש-ΔG° חיובי (שורת +10 מהטבלה של הנושא). אינו שקופית."
+  },
+  {
+   "id": "a08",
+   "targets": [
+    "theory:E9-t41",
+    "theory:E9-t42",
+    "theory:E9-t43",
+    "theory:E9-t44",
+    "theory:E9-t45",
+    "theory:E9-t46",
+    "theory:E9-t47",
+    "worked:19"
+   ],
+   "rationale": "Authored explanations and calculation for the visible Recitation 4 questions, checked against both rendered pages of the handout."
+  },
+  {
+   "id": "a09",
+   "targets": [
+    "theory:E9-t48"
+   ],
+   "rationale": "Q5(b)(4) is present in the PDF text layer but not visible in the page 2 render. Theory t48 and the final part of worked 17 are an explicitly labelled adaptation."
   }
  ],
  "supportingSources": [
@@ -838,6 +860,68 @@
      "use": "adapted-source",
      "targets": [
       "worked:18"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "תרגיל כיתה 4 - תרמודינמיקה.pdf",
+   "sha256": "7291e0755a9d16ae398c64aa7a8733319c32c3ac42d2f2c092639ae7046be568",
+   "items": [
+    {
+     "ref": "Q1",
+     "use": "data-and-method",
+     "targets": [
+      "worked:14"
+     ]
+    },
+    {
+     "ref": "Q2",
+     "use": "adapted-source",
+     "targets": [
+      "worked:15",
+      "theory:E9-t25"
+     ]
+    },
+    {
+     "ref": "Q3",
+     "use": "adapted-source",
+     "targets": [
+      "worked:18"
+     ]
+    },
+    {
+     "ref": "Q4",
+     "use": "data-and-method",
+     "targets": [
+      "worked:19",
+      "theory:E9-t42",
+      "theory:E9-t43",
+      "theory:E9-t44",
+      "theory:E9-t45"
+     ]
+    },
+    {
+     "ref": "Q5א",
+     "use": "data-and-method",
+     "targets": [
+      "worked:16"
+     ]
+    },
+    {
+     "ref": "Q5ב",
+     "use": "data-and-method",
+     "targets": [
+      "worked:17",
+      "theory:E9-t47"
+     ]
+    },
+    {
+     "ref": "Q5ב",
+     "use": "adapted-source",
+     "targets": [
+      "theory:E9-t48",
+      "worked:17"
      ]
     }
    ]

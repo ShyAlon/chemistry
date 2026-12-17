@@ -222,9 +222,10 @@ position, so an insert, delete or reorder no longer shifts every later block.
   examples use their `title` (key `t:<title>`); an untitled worked example
   falls back to a hash of its content (`h:<hash>`), so editing an untitled
   worked example reads as one removed plus one added block.
-- **Fail closed.** If any block in an array lacks a key while others have one
-  (mixed), or a key appears twice on either side, `diff` aborts before any
-  write. Arrays where no block has a key use the legacy positional rules.
+- **Fail closed.** If a changed array mixes blocks with and without keys,
+  `diff` aborts before any write. An unchanged mixed array needs no alignment
+  and is skipped. Duplicate explicit keys still abort on either side, even
+  in an unchanged array. Arrays with no keys use the legacy positional rules.
 - **Consent per decision.** Each report entry is decided on its own (decision
   identity includes the block key), so a local-only conflict and a staged
   conflict at the same index never overwrite each other. `skip` is honored.

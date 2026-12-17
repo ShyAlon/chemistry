@@ -34,7 +34,8 @@ node scripts/import-course.mjs accept   <course> --staged DIR --report report.js
   unlisted or blocklisted files, replays `corrections.json` (a correction whose
   target no longer matches fails the import), validates the whole catalogue,
   and writes only the new course's files plus its ledger.
-- `diff` writes nothing. It classifies every differing block as
+- `diff` changes no course files. With `--report`, it writes a review report. It
+  classifies every differing block as
   `source-changed` (staged update over an untouched block), `conflict` (a local
   edit collides with the staged change), `added`, `removed`, `topic-added` or
   `topic-removed`.
@@ -48,6 +49,74 @@ The Cartoon Guide to Chemistry is on a hard blocklist inside
 admit it. Adding or replacing sources otherwise requires a reviewed manifest
 revision with fresh hashes.
 
+## Prepare and verify an exercise update
+
+1. **Identify the worksheet from the printed page.** Hash each private source,
+   pin it in the course manifest, and open the rendered pages. Record the printed
+   heading, visible question numbers and any subparts you use. A filename, shared
+   exercise number or matching topic is a clue, not proof that two files belong
+   together. Compare the title, overlapping questions and givens. When a slide
+   deck and a handout are companions for one worksheet, keep one student-facing
+   section but map each exercise to the exact file and hash that supplies it.
+   When they are separate sheets, use separate sections. If the relationship is
+   unclear, keep the disputed item out of the index until it is verified.
+2. **Separate what the source shows from what you add.** Compare extracted text
+   against the rendered page, including the bottom of the last page. Text-layer
+   or OCR-only material is not visually verified, even when it looks plausible.
+   In `supportingSources`, use `data-and-method` for source-backed givens and
+   methods, `adapted-source` for a substantive adaptation, `method-only` when
+   only the method matches, and `not-covered` with a reason when nothing uses a
+   source question. Record independently authored explanation in
+   `lessonAdditions`. If a worked example includes an optional or adapted
+   subpart, label it as an extension in the prompt and solution. In the map and
+   review note, distinguish that portion from the visibly verified questions;
+   do not give the whole worked example one blanket source claim.
+3. **Keep the links honest.** Check that each indexed row opens the intended
+   exercise, quiz or worked solution and matches the actual source question and
+   coverage type. Keep existing IDs and order unless the change is explicit.
+   Test the exact link in the rendered app. Check that every table, question
+   option, unit and solution step is visible in the student-facing view. A text
+   extraction that skips data or answer choices is not proof that they are
+   missing in the app. Keep all private source files, extracted text and page
+   images outside the repository.
+
+### Hebrew and glossary checks
+
+For every change to student-facing Hebrew, complete all steps in the
+[Hebrew verification gate](../docs/hebrew-verification-gate.md). Run the automatic
+terminology test **and** a local Hebrew dictionary pass (for example, Hspell via
+Hunspell) over the changed text. Record the dictionary and version, which fields
+were scanned, and how unrecognized words were handled. Check technical terms,
+names and accepted variants rather than treating every flag as a typo. A passing
+terminology test does not count as a dictionary pass.
+
+Use the same preferred spelling in the lesson and the app glossary. If a source
+uses a valid alternate spelling, keep it as a glossary lookup alias when useful;
+check that both searches find the same entry without changing an exact citation.
+Have an independent reviewer read the full changed topic without the diff,
+glossary or author notes. Register real spelling errors in the terminology
+rules. Leave unresolved language or meaning questions for review rather than
+silently guessing. After corrections, get the final source/coverage review
+bound to the exact content and record only the reviewer and pages actually
+attested.
+
+### Release evidence for the exact candidate
+
+From a clean checkout with the repository's required Node version, run `npm ci`
+with lifecycle scripts and `npm run setup:rules`. Refresh the recovery snapshot
+with `python3 scripts/release-output.py refresh-snapshot`, then commit the resulting
+recovery files with the candidate. Run `node scripts/gate.mjs` on that exact clean
+head, plus the focused browser check for the changed content. Record the tested
+commit, which checks completed and passed, coverage and snapshot counts, and
+which checks were interrupted or remain unverified. When long suites are split
+into smaller runs, use the same head and build and account for every case; record
+the content-freeze result around the checks. A timeout, a partial run, or a build
+without browser checks is not a pass. If the head or base changes, regenerate the
+snapshot as needed and re-run the gate on the actual release candidate. Before
+asking the owner to merge, verify the exact GitHub head's checks and mergeability.
+After merge, verify the matching Pages deployment and live files before calling
+it live.
+
 ## Wording rule for authored text
 
 Student-facing text (theory, worked solutions, quiz questions, answers and
@@ -57,9 +126,11 @@ gives a page, slide or lecture locator, and it never points out a mistake in a
 source: the correct value is stated quietly. Keep such references in the
 `provenance` block only, which is not shown to students.
 
-`check` lists every offending string with its file and path. `ingest` refuses a
-new course while any remain. The same rules (`scripts/course-refs.mjs`) power the
-repo-wide report: `node scripts/check-course-refs.mjs` (add `--list` for every hit).
+`check` reports the count and sample matches with file paths. `ingest` refuses a
+new course with definite matches. The same rules (`scripts/course-refs.mjs`)
+power the repo-wide report: `node scripts/check-course-refs.mjs --list` lists
+every hit. Review the matches before editing; retain real citations and
+legitimate practice labels.
 
 ## Preserve source tables
 
@@ -86,9 +157,8 @@ units and row/column relationships against the original before release.
 - Existing courses were baselined (zero content change). The retired
   strip-and-reappend codemods (`apply-enrichment`, `apply-final-prep`) were
   deleted; the layer data files remain as live app data only.
-- Block alignment is positional within each topic array; a heavily reordered
-  re-import shows up as many added/removed entries for review, not as silent
-  merges.
+- Re-import aligns blocks by stable key wherever keys are available. Unkeyed
+  legacy arrays still use positional alignment. See [Re-import alignment](#re-import-alignment-stable-keys-order-consent-ledger-v2).
 
 ## Advisory source preprocessing (default during preparation)
 

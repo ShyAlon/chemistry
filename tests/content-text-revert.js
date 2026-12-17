@@ -26,6 +26,22 @@ export function revertContentText(topic,courseId){
   const i=t.content.theory.findIndex(b=>b.id==='SS3-t05'&&b.style==='Table'&&b.table);
   if(i>=0)t.content.theory.splice(i,1,...JSON.parse(readFileSync(new URL('./fixtures/solid-state-SS3-before-table.json',import.meta.url))));
  }
+ // Remove only the two additive TA_2 tables in the historical baseline view.
+ // SS2 also shortened the prose immediately below its table; put back the exact prior block.
+ if((!courseId||courseId==='solid-state')&&t.content?.theory&&['SS2','SS4'].includes(t.id)){
+  const id=t.id==='SS2'?'SS2-ta2-melting-table':'SS4-ta2-intermolecular-table';
+  const i=t.content.theory.findIndex(b=>b.id===id&&b.style==='Table'&&b.table);
+  if(i>=0){
+   t.content.theory.splice(i,1);
+   if(t.id==='SS2'){
+    const prior=t.content.theory.findIndex(b=>b.id==='SS2-t13');
+    if(prior>=0)t.content.theory[prior]=JSON.parse(readFileSync(new URL('./fixtures/solid-state-SS2-before-ta2-table.json',import.meta.url)));
+   }else{
+    const original=JSON.parse(readFileSync(new URL('./fixtures/solid-state-SS4-before-ta2-table.json',import.meta.url)));
+    t.content.theory=t.content.theory.map(block=>original.find(b=>b.id===block.id)||block);
+   }
+  }
+ }
  const keys=Object.keys(before.topics).filter(k=>k.split('|')[0].endsWith('/'+t.id)&&k.split('|')[1]===t.title&&(!courseId||k.startsWith(courseId+'/')));
  for(const k of keys)apply(t,before.topics[k]);
  restoreP8Quiz4(t,courseId);

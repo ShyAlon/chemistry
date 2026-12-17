@@ -36,15 +36,14 @@
     "status": "done",
     "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
     "sourceSha256": "1162057157d371aa51d52df6d169e6775fbd95bf1dac1b25fc06eb255f1fc130",
-    "contentSha256": "8edb951f52959477ba5377f7ed4137405cf33be81e28cba52de2a4e7ed1271de",
-    "unitMapSha256": "c61543bc54c7fe763ffc4bb87cc02c8dff3d242f4769b782f56197d63b0432a4",
+    "contentSha256": "c832fb72e3bfd6826638bb29fc6f658aca0f97a2461f831385f47d937778f43b",
+    "unitMapSha256": "be6b0ff8588574eb79e22d9433536ecffb45a4d3e25e066b8f429530678c5954",
     "figuresSha256": "09f76981aba86a78888f8a2105db1fbd29f7c6e2a34faf8beb1ca49c67eb78d1",
     "adminPagesAttested": [
       1,
       6,
       15,
-      31,
-      34
+      31
     ]
   },
   "pages": [
@@ -285,8 +284,8 @@
           "id": "p15.u1",
           "kind": "marker",
           "disposition": "admin",
-          "label": "תמונת מפעל Solvay",
-          "rationale": "תמונת קרדיט בלבד, ללא תוכן"
+          "label": "תצלום משתתפי ועידת סולווה משנת 1927",
+          "rationale": "תצלום היסטורי של המשתתפים, ללא תוכן כימי לימודי"
         }
       ]
     },
@@ -351,6 +350,7 @@
           "disposition": "covered",
           "label": "טבלת כוחות משניים: סוג, מנגנון, דוגמה",
           "targets": [
+            "theory:SS4-ta2-intermolecular-table",
             "theory:SS4-t10",
             "theory:SS4-t11",
             "theory:SS4-t12",
@@ -585,10 +585,14 @@
       "units": [
         {
           "id": "p34.u1",
-          "kind": "title",
-          "disposition": "admin",
-          "label": "שקף כותרת תרגול 3",
-          "rationale": "שקופית ניהולית בלבד, ללא תוכן לקצר"
+          "kind": "figure",
+          "disposition": "adapted",
+          "label": "HCl: הקשר התוך־מולקולרי והמשיכה הבין־מולקולרית החלשה ממנו",
+          "rationale": "ההבחנה והדוגמה מוסברות בטקסט; התרשים משקף הכותרת אינו משוכפל",
+          "targets": [
+            "theory:SS4-t02",
+            "theory:SS4-t11"
+          ]
         }
       ]
     },

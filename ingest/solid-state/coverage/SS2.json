@@ -42,8 +42,8 @@
     "status": "done",
     "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
     "sourceSha256": "03f14999f617b1bb1865337bf03655753940d14c3e08fcfd0f168853af4ec334",
-    "contentSha256": "7b0a6eac548cfe2e481a50402e82a8c56d7d909cd19cf32c9a6e38753e876877",
-    "unitMapSha256": "ca7da808d7ea856c997a88d604540bc332b2eda95d52960668fc859b772d1661",
+    "contentSha256": "8279c0c01d2eba1827f258cbc2e0200a7395d8f6baf197bf597ba2cc3d06cf1b",
+    "unitMapSha256": "0fbf6624446d0f075efa135c698ebcd2777b96e6e0e2f33a919a5fe46413d8d2",
     "figuresSha256": "09f76981aba86a78888f8a2105db1fbd29f7c6e2a34faf8beb1ca49c67eb78d1",
     "adminPagesAttested": [
       4,
@@ -488,6 +488,7 @@
           "disposition": "covered",
           "label": "NaCl מול MgO: מטענים 1 מול 4, מרחקים 283/212 pm, התכה 2852 מול 801",
           "targets": [
+            "theory:SS2-ta2-melting-table",
             "theory:SS2-t13",
             "theory:SS2-t15",
             "worked:3"

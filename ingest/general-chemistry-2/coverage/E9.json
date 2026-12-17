@@ -29,11 +29,11 @@
  ],
  "semanticReview": {
   "status": "done",
-  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
+  "reviewer": "root.kinetics_science",
   "sourceSha256": "53a8179eac7d216ee2cc912ccbc5c32884771b32621fa7fa989724dd0f0aff20",
   "contentSha256": "bb125d45e26826d5265dbfe13d8d395340fd2dea7747d16e38ceb7cf63e69f7d",
   "unitMapSha256": "0914990ab43b681161e0990fe96b2d8e53d1fa25b29eccbf56d8130adfaeb403",
-  "figuresSha256": "1da9e14b6f30e5a865ec18a50fe6a0a85f06207d8bf1056cdb0dbf78985d17b3",
+  "figuresSha256": "699b54e1e46ac760600174a49e3237fa01f51177671febf65939f420a4cae191",
   "adminPagesAttested": []
  },
  "pages": [

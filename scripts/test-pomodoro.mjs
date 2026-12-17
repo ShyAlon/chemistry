@@ -320,13 +320,16 @@ window.__setField=(el,v)=>{const proto=el.tagName==='TEXTAREA'?HTMLTextAreaEleme
   // Now hover may open the drawer on top of settings; it gets Escape first.
   await move(640,180);
   await js(`document.querySelector('.pomo-chip').focus()`);
-  await move(1255,180);await ready('.topic-sidebar[open]');
+  await move(1255,180);await ready('.topic-sidebar[open]');await ready('.topic-sidebar-trigger[aria-expanded="true"]');
   assert.equal(await js("!!document.querySelector('.pomo-panel')"),true,'hover did not click outside timer settings');
   await key('Escape',27);
-  for(let i=0;i<70&&await js("!!document.querySelector('.topic-sidebar[open]')");i++)await wait(40);
+  // dialog.close() clears [open] before the close event restores focus to the
+  // sidebar trigger. Wait for React's close-handler update before pressing Escape again.
+  await ready('.topic-sidebar-trigger[aria-expanded="false"]');
   assert.equal(await js("!!document.querySelector('.topic-sidebar[open]')"),false,'first Escape closes the drawer');
   assert.equal(await js("!!document.querySelector('.pomo-panel')"),true,'first Escape leaves timer settings open');
   await key('Escape',27);
+  await ready('.pomo-chip[aria-expanded="false"]:focus');
   assert.equal(await js("!!document.querySelector('.pomo-panel')"),false,'next Escape closes timer settings');
   assert.equal(await js("document.activeElement?.matches('.pomo-chip')"),true,'focus returns to the timer button');
   assert.equal(await js(`JSON.parse(localStorage.getItem(${JSON.stringify(KEY)})).endsAt`),deadline,'the hover and Escape sequence preserves the deadline');

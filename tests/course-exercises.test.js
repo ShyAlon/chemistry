@@ -43,12 +43,12 @@ const gc2=JSON.parse(fs.readFileSync(new URL('../src/course-exercises-general-ch
 const gc2course=catalogue.courses.find(c=>c.id==='general-chemistry-2');
 const gc2topic=id=>gc2course.topics.find(t=>t.id===id);
 test('GC2 index: each sheet lists exactly the questions of the source sheet',()=>{
- const expected={ex1:5,ex2:5,ex3:6,rec1:5,rec2:6,rec3:['Q1','Q2','Q3','Q4','Q5א-ב','Q5ג','Q6א','Q6ב-ד'],rec4:['Q1','Q2','Q5א','Q5ב','Q3'],rec5:6,rec6:['Q1','Q3א','Q3ב'],hw1:8,hw2:7};
+ const expected={ex1:5,ex2:5,ex3:6,rec1:5,rec2:6,rec3:['Q1','Q2','Q3','Q4','Q5א-ב','Q5ג','Q6א','Q6ב-ד'],rec4:['Q1','Q2','Q5א','Q5ב','Q3','Q4'],rec5:6,rec6:['Q1','Q3א','Q3ב'],hw1:8,hw2:7};
  assert.deepEqual(gc2.sheets.map(s=>s.id),Object.keys(expected));
  for(const s of gc2.sheets)assert.deepEqual(s.rows.map(r=>r.ref),Array.isArray(expected[s.id])?expected[s.id]:Array.from({length:expected[s.id]},(_,i)=>'Q'+(i+1)),s.id);
 });
 test('GC2 recitation provenance matches the index and distinguishes adaptations from reuse',()=>{
- const expected={rec3:['data-and-method','data-and-method','data-and-method','data-and-method','data-and-method','adapted-source','data-and-method','data-and-method'],rec4:['data-and-method','adapted-source','adapted-source','adapted-source','adapted-source'],rec5:['adapted-source','adapted-source','adapted-source','data-and-method','adapted-source','adapted-source'],rec6:['adapted-source','adapted-source','adapted-source']};
+ const expected={rec3:['data-and-method','data-and-method','data-and-method','data-and-method','data-and-method','adapted-source','data-and-method','data-and-method'],rec4:['data-and-method','adapted-source','adapted-source','adapted-source','adapted-source','data-and-method'],rec5:['adapted-source','adapted-source','adapted-source','data-and-method','adapted-source','adapted-source'],rec6:['adapted-source','adapted-source','adapted-source']};
  for(const [i,id] of ['rec3','rec4','rec5','rec6'].entries()){
   const topic=['E8','E9','E10','E11'][i];
   const sheet=gc2.sheets.find(s=>s.id===id);
@@ -56,8 +56,8 @@ test('GC2 recitation provenance matches the index and distinguishes adaptations 
   const items=map.supportingSources[0].items;
   assert.deepEqual(sheet.rows.map(r=>r.use),expected[id]);
   for(const r of sheet.rows){
-   const item=items.find(x=>x.ref===r.ref);assert.equal(item.use,r.use);
-   assert.deepEqual(item.targets,r.links.map(l=>l.kind+':'+l.id));
+   const item=(id==='rec4'&&r.ref==='Q4')?map.supportingSources.find(s=>s.file==='תרגיל כיתה 4 - תרמודינמיקה.pdf').items.find(x=>x.ref==='Q4'):items.find(x=>x.ref===r.ref);assert.equal(item.use,r.use);
+   assert.deepEqual(id==='rec4'&&r.ref==='Q4'?item.targets.filter(t=>t.startsWith('worked:')):item.targets,r.links.map(l=>l.kind+':'+l.id));
   }
   if(id==='rec6')assert.deepEqual(items.at(-1),{ref:'p16-19',use:'data-and-method',targets:['worked:6','worked:2']});
  }

@@ -4,7 +4,7 @@ import {createPortal} from 'react-dom';
 
 // A compact source disclosure, styled as a tooltip. Unlike a native title it
 // works with touch, keyboard and links, without taking space in the reading flow.
-export function SourceTooltip({label='מקורות',children}){
+export function SourceTooltip({label='מקורות',triggerText,triggerClass='',children}){
  const id=useId(),trigger=useRef(null),panel=useRef(null),timer=useRef(null),opening=useRef(null);
  const pinned=useRef(false);const [open,setOpen]=useState(false),[position,setPosition]=useState({left:12,top:12});
  const clear=()=>clearTimeout(timer.current);
@@ -24,10 +24,10 @@ export function SourceTooltip({label='מקורות',children}){
  },[open,children]);
  useEffect(()=>{const other=e=>{if(e.detail!==id)dismiss()};document.addEventListener('source-tooltip-open',other);return()=>{clearTimeout(timer.current);clearTimeout(opening.current);document.removeEventListener('source-tooltip-open',other)}},[id]);
  const blur=e=>{if(!panel.current?.contains(e.relatedTarget)&&e.relatedTarget!==trigger.current&&!pinned.current)dismiss()};
- return <span className="source-tooltip"><button ref={trigger} type="button" className="source-trigger" aria-label={label} aria-haspopup="dialog" aria-expanded={open} aria-controls={open?id:undefined}
+ return <span className="source-tooltip"><button ref={trigger} type="button" className={'source-trigger'+(triggerClass?' '+triggerClass:'')} aria-label={label} aria-haspopup="dialog" aria-expanded={open} aria-controls={open?id:undefined}
   onPointerEnter={e=>{if(e.pointerType==='mouse')enter()}} onPointerLeave={leave} onFocus={enter} onBlur={blur}
   onClick={()=>{clear();if(pinned.current)dismiss();else{show();pinned.current=true}}}
-  onKeyDown={e=>{if(e.key==='Escape'){dismiss();return}if(open&&(e.key==='ArrowDown'||(e.key==='Tab'&&!e.shiftKey))){e.preventDefault();panel.current?.querySelector('a,button')?.focus()}}}><span aria-hidden="true">ⓘ</span></button>
+  onKeyDown={e=>{if(e.key==='Escape'){dismiss();return}if(open&&(e.key==='ArrowDown'||(e.key==='Tab'&&!e.shiftKey))){e.preventDefault();panel.current?.querySelector('a,button')?.focus()}}}><span aria-hidden="true">{triggerText||'ⓘ'}</span></button>
  {open&&createPortal(<section ref={panel} id={id} role="dialog" aria-modal="false" aria-label={label} className="source-popover" dir="rtl" style={position}
   onPointerEnter={clear} onPointerLeave={leave} onBlur={blur}>
   <div className="source-popover-head"><strong>{label}</strong><button type="button" className="source-close" aria-label="סגירת המקור" onClick={()=>dismiss(true)}>×</button></div>

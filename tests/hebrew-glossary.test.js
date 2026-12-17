@@ -10,7 +10,14 @@ const exempt=new Set(Object.keys(glossary.exemptFiles));
 const files=fs.readdirSync(root+'src',{recursive:true}).map(f=>'src/'+f).filter(f=>/\.(json|js|jsx)$/.test(f)&&!exempt.has(f)&&!f.endsWith('.tmp.js'));
 const rules=glossary.terms.flatMap(t=>t.banned.map(b=>({term:t.id,preferred:t.preferred,re:new RegExp(b.pattern,'u'),note:b.note||''})));
 const hits=[];
-const check=(text,where)=>{if(!/[\u0590-\u05ff]/.test(text))return;for(const r of rules){const m=r.re.exec(text);if(m)hits.push(`${where}: [${r.term}] "${m[0]}" (use ${r.preferred}) ...${text.slice(Math.max(0,m.index-25),m.index+m[0].length+25).replace(/\n/g,' ')}`)}};
+// This original study guide cites the published journal article, not course slides.
+// Only the known journal folios get a pass; Hebrew spelling and course references
+// continue to be checked throughout those same files.
+const nuclearPaperCitationFiles=new Set(['src/paper-nuclear-co2.js','src/PaperNuclearFigures.jsx','src/PaperDiscussion.jsx']);
+const check=(text,where)=>{if(!/[\u0590-\u05ff]/.test(text))return;for(const r of rules){
+ const candidate=r.term==='slide'&&nuclearPaperCitationFiles.has(where.split(':')[0])?text.replace(/עמ׳ 42[4-9](?!\d)/g,''):text;
+ const m=r.re.exec(candidate);if(m)hits.push(`${where}: [${r.term}] "${m[0]}" (use ${r.preferred}) ...${candidate.slice(Math.max(0,m.index-25),m.index+m[0].length+25).replace(/\n/g,' ')}`);
+}};
 const walk=(v,where)=>{if(typeof v==='string')return check(v,where);if(Array.isArray(v))v.forEach((x,i)=>walk(x,where+'/'+i));else if(v&&typeof v==='object')for(const [k,x]of Object.entries(v)){if(skipKeys.has(k))continue;walk(x,where+'/'+k)}};
 test('no banned Hebrew variant appears in any content or source string',()=>{
  for(const f of files){

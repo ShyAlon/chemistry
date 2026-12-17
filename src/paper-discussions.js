@@ -1,4 +1,7 @@
+import {nuclearCo2Paper} from './paper-nuclear-co2.js';
+
 export const paperSources={
+ nuclearCo2:{label:'Morco, Diaz & Ramirez-Corredores · Sustainable Energy & Fuels 9 (2025), 424–431',url:'https://pubs.rsc.org/en/Content/ArticleLanding/2025/SE/D4SE00484A'},
  shape:{label:'Rozenberg, Perez & Zitoun (2026)',url:'https://link.springer.com/article/10.1007/s11051-026-06778-9'},
  pbse:{label:'Campos et al., JACS 139, 2296-2305 (2017)',url:'https://pubs.acs.org/doi/10.1021/jacs.6b11021'},
  manuscript:{label:'PbSe: כתב-יד מלא, OSTI',url:'https://www.osti.gov/servlets/purl/1437942'},
@@ -6,7 +9,7 @@ export const paperSources={
  linewidth:{label:'Cui et al. (2013): single-nanocrystal linewidths',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC3843964/'},
  growth:{label:'המשך מחקר, Chemical Science (2022)',url:'https://pubs.rsc.org/en/content/articlepdf/2022/SC/D1SC06098H'}
 };
-export const papers=[{
+const nanoPapers=[{
  id:'shape-2026',short:'Plasmon Shape 2026',title:'לא רק איזו צורה, אלא למה היא נוצרת',subtitle:'Au / Pd · בקרת צורה, מנגנון ושחזור',kind:'סקירת ספרות',source:'shape',
  opener:'הסקירה שואלת כיצד שולטים בצורה של ננו-גבישי זהב ופלדיום באופן שאפשר לשחזר. הרעיון המחבר הוא שצורת הזרע, הכימיה של פני השטח וקצב אספקת האטומים פועלים יחד. לכן החלפת הליד או אצוות חומר יכולה לשנות את המוצר, גם כשנדמה ששמרנו על אותו מתכון. אני אבחין בין תוצאה שנצפתה לבין מנגנון שמוצע להסביר אותה, ואשתמש במוטות זהב ובפלטות פלדיום כדי להראות שאותו תוסף לא חייב לפעול באותו אופן בשתי מערכות.',
  sections:[
@@ -87,4 +90,15 @@ export const papers=[{
  ['מה הייתם מבקרים בלי לבטל את התוצאות?', 'מבקשים הצלבה עצמאית לגודל ולפיזור, בוחנים הנחות כדוריות וכיול, ובודקים רגישות למודל פירוק הקו. מפרידים התאמה לפוטו-וולטאיקה מהדגמת ביצוע תא בפועל.','איזו תוצאה תשכנע אתכם שהפיזור הוערך בחסר?']
  ]
 }];
-export function paperFromRoute(route){return papers.find(p=>route.replace(/^\//,'')==='course/nano/papers/'+p.id)||null;}
+const papersByCourse={
+ nano:nanoPapers.map(paper=>({...paper,courseId:'nano'})),
+ nuclear:[nuclearCo2Paper],
+};
+export const papers=Object.values(papersByCourse).flat();
+export const papersForCourse=courseId=>Object.hasOwn(papersByCourse,courseId)?papersByCourse[courseId]:[];
+export const paperRoute=({courseId,id})=>`course/${courseId}/papers/${id}`;
+const paperByRoute=new Map(papers.map(paper=>[paperRoute(paper),paper]));
+export function paperFromRoute(route){return paperByRoute.get(route.replace(/^\//,''))||null;}
+const nanoComparisonIds=new Set(['shape-2026','pbse-2017']);
+export const hasNanoComparison=paper=>paper.courseId==='nano'&&nanoComparisonIds.has(paper.id);
+export const nanoComparisonPeer=paper=>hasNanoComparison(paper)?papersForCourse('nano').find(p=>p.id!==paper.id&&hasNanoComparison(p)):null;

@@ -1,5 +1,5 @@
 import defaultCatalogue from '#catalogue';
-import {papers} from './paper-discussions.js';
+import {papers,paperRoute} from './paper-discussions.js';
 import {resolveConstants} from './constants.js';
 import {sessions} from './practice-sessions.js';
 import {pages as referencePages} from './reference-pages.js';
@@ -48,16 +48,19 @@ export function collectDocs(catalogue=defaultCatalogue){
   }));
  }
  for(const paper of papers){
+  const nuclear=paper.courseId==='nuclear';
   docs.push(makeDoc({
-   route:'course/nano/papers/'+paper.id,kind:'מאמר',context:'ננו-חומרים',
+   route:paperRoute(paper),kind:'מאמר',context:courseNames[paper.courseId],
    title:paper.title,
-   head:[paper.short||'',paper.subtitle||'',paper.kind||'',...(paper.sections||[]).map(s=>s.title||'')],
+   head:[paper.short||'',paper.subtitle||'',paper.kind||'',...(paper.sections||[]).map(s=>s.title||''),...(paper.englishTitle?[paper.englishTitle]:[])],
    body:[
     paper.opener||'',
     ...(paper.sections||[]).flatMap(s=>s.paragraphs||[]),
     ...(paper.figures||[]).flatMap(f=>[f.title||'',f.caption||'']),
     ...(paper.examples||[]).flatMap(e=>[e.title||'',...(e.steps||[])]),
     ...(paper.oral||[]).map(q=>typeof q==='string'?q:(q.q||q.prompt||'')),
+    ...(nuclear?paper.figures.flatMap(f=>[f.observe,f.claim,f.limit]):[]),
+    ...(nuclear?paper.examples.flatMap(e=>[e.prompt,e.answer]):[]),
    ],
   }));
  }

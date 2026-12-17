@@ -22,10 +22,10 @@
  ],
  "semanticReview": {
   "status": "done",
-  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
+  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "a43fe54aab62870dc693946fd1322066b02e085161e609c37c885c325c7a15d2",
-  "contentSha256": "da256dda56293670d8b1bf8c70d55616bc3555e8c923a8729c6fa2e76d166bab",
-  "unitMapSha256": "f18a8105b4ef4541d0f694039b2ca08f2657f09ac47921fcd2a2a14d762f3e24",
+  "contentSha256": "d6240791baf5ba7db9301e0cdeac82c4ce8db7e1efcd4591aa729bbe88af1486",
+  "unitMapSha256": "e2b3e6022ce12c6d7ed628d45148da26c5d39a03dbb68143e9ca1c7483c97e1e",
   "figuresSha256": "d39a7678e317ab582b4c10e309200e220c8db8a8d5a7c180fd2c6710f49ea39c",
   "adminPagesAttested": [
    13,
@@ -1160,6 +1160,18 @@
     "worked:29"
    ],
    "rationale": "Original comparison and method headings and three fully authored data-to-order exercises. The data and prompts are not copied from the deck or recitations."
+  },
+  {
+   "id": "a08",
+   "targets": [
+    "theory:E10-t39",
+    "theory:E10-t40",
+    "theory:E10-t41",
+    "theory:E10-t42",
+    "theory:E10-t43",
+    "theory:E10-t44"
+   ],
+   "rationale": "Authored fraction/interval and multi-concentration rate methods; Q3 endpoint check is an optional authored extension, not a worksheet subpart."
   }
  ],
  "supportingSources": [
@@ -1205,6 +1217,54 @@
     {
      "ref": "Q6",
      "use": "adapted-source",
+     "targets": [
+      "worked:26"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "תרגיל כיתה 5 - קינטיקה.pdf",
+   "sha256": "5395314ff05756f43b7abf82f97478625de0dd0343d1f2b225e763591a6fb1e5",
+   "items": [
+    {
+     "ref": "Q1",
+     "use": "adapted-source",
+     "targets": [
+      "worked:21"
+     ]
+    },
+    {
+     "ref": "Q2",
+     "use": "adapted-source",
+     "targets": [
+      "worked:22"
+     ]
+    },
+    {
+     "ref": "Q3",
+     "use": "adapted-source",
+     "targets": [
+      "worked:23"
+     ]
+    },
+    {
+     "ref": "Q4",
+     "use": "data-and-method",
+     "targets": [
+      "worked:24"
+     ]
+    },
+    {
+     "ref": "Q5",
+     "use": "adapted-source",
+     "targets": [
+      "worked:25"
+     ]
+    },
+    {
+     "ref": "Q6",
+     "use": "data-and-method",
      "targets": [
       "worked:26"
      ]

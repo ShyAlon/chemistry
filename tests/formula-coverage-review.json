@@ -4088,30 +4088,36 @@
    "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
   },
   "84102/P14/theory/108": {
-   "expression": "FC = V − 2·LP − B",
-   "contextDigest": "2c11821cc7cee8075180cd38b98628a380880c082a0627c596dfb2b879bcb769",
-   "bindings": {},
-   "literals": [
-    {
-     "text": "FC = V − 2·LP − B",
-     "kind": "label"
-    }
+   "expression": "FC = V − N_nb − B",
+   "contextDigest": "ed0c231cf1f8dedac8a9c5efcb4b43b2b0f68cca028beaa108e7d2db8df47f10",
+   "bindings": {
+    "FC": "p14:formal-charge",
+    "V": "p14:free-valence",
+    "N_nb": "p14:nonbonding-electrons",
+    "B": "p14:bond-order-sum"
+   },
+   "literals": [],
+   "allowedSymbols": [
+    "p14:formal-charge",
+    "p14:free-valence",
+    "p14:nonbonding-electrons",
+    "p14:bond-order-sum"
    ],
-   "allowedSymbols": [],
-   "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
+   "note": "Formal charge counts every nonbonding electron, including any unpaired electron."
   },
   "84102/P14/theory/110": {
    "expression": "ΣFC = q",
-   "contextDigest": "2c11821cc7cee8075180cd38b98628a380880c082a0627c596dfb2b879bcb769",
-   "bindings": {},
-   "literals": [
-    {
-     "text": "ΣFC = q",
-     "kind": "label"
-    }
+   "contextDigest": "472d22d2dbc179e941aab2516ad0c021e1bc3d362c31f45e41c7276f46941238",
+   "bindings": {
+    "ΣFC": "p14:formal-charge",
+    "q": "p14:species-charge"
+   },
+   "literals": [],
+   "allowedSymbols": [
+    "p14:formal-charge",
+    "p14:species-charge"
    ],
-   "allowedSymbols": [],
-   "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
+   "note": "Sum of formal charges equals the species charge."
   },
   "84102/P14/theory/113": {
    "expression": "Cl−N=O",
@@ -6775,82 +6781,160 @@
    "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
   },
   "פירוק מומנט הדיפול של מים לשני קשרים/0": {
-   "expression": "μ(מולקולה) = 2 × μ(O−H) × cos(104.5° ÷ 2) = 2 × μ(O−H) × cos 52°",
-   "contextDigest": "13e38c3116fd8ad52d135f54e3542b42445f8dee4c2e84b428ef58d702391134",
-   "bindings": {},
+   "expression": "μ(מולקולה) = 2 × μ(O−H) × cos(104.5° ÷ 2) = 2 × μ(O−H) × cos 52.25°",
+   "contextDigest": "aa23c3f0c4e4f3bffda64325eb834dd7807d691af9c6cc18bb0488530da4fd44",
+   "bindings": {
+    "μ(מולקולה)": "p15:mu-molecule",
+    "μ(O−H)": "p15:mu-bond"
+   },
    "literals": [
     {
-     "text": "μ(מולקולה) = 2 × μ(O−H) × cos(104.5° ÷ 2) = 2 × μ(O−H) × cos 52°",
-     "kind": "label"
+     "text": "cos",
+     "kind": "function"
+    },
+    {
+     "text": "°",
+     "kind": "unit"
+    },
+    {
+     "text": "÷",
+     "kind": "function"
     }
    ],
-   "allowedSymbols": [],
-   "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
+   "allowedSymbols": [
+    "p15:mu-molecule",
+    "p15:mu-bond",
+    "p15:delta",
+    "p15:e-charge"
+   ],
+   "note": "Given geometry and a point-charge estimate for two equivalent O−H bonds."
   },
   "פירוק מומנט הדיפול של מים לשני קשרים/1": {
-   "expression": "2 × cos 52° = 1.23",
-   "contextDigest": "13e38c3116fd8ad52d135f54e3542b42445f8dee4c2e84b428ef58d702391134",
+   "expression": "2 × cos 52.25° ≈ 1.2244",
+   "contextDigest": "aa23c3f0c4e4f3bffda64325eb834dd7807d691af9c6cc18bb0488530da4fd44",
    "bindings": {},
    "literals": [
     {
-     "text": "2 × cos 52° = 1.23",
-     "kind": "label"
+     "text": "cos",
+     "kind": "function"
+    },
+    {
+     "text": "°",
+     "kind": "unit"
     }
    ],
-   "allowedSymbols": [],
-   "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
+   "allowedSymbols": [
+    "p15:mu-molecule",
+    "p15:mu-bond",
+    "p15:delta",
+    "p15:e-charge"
+   ],
+   "note": "Given geometry and a point-charge estimate for two equivalent O−H bonds."
   },
   "פירוק מומנט הדיפול של מים לשני קשרים/2": {
-   "expression": "μ(O−H) = 1.85 D ÷ 1.23 = 1.50 D",
-   "contextDigest": "13e38c3116fd8ad52d135f54e3542b42445f8dee4c2e84b428ef58d702391134",
-   "bindings": {},
+   "expression": "μ(O−H) = 1.85 D ÷ 1.2244 ≈ 1.51 D",
+   "contextDigest": "aa23c3f0c4e4f3bffda64325eb834dd7807d691af9c6cc18bb0488530da4fd44",
+   "bindings": {
+    "μ(O−H)": "p15:mu-bond"
+   },
    "literals": [
     {
-     "text": "μ(O−H) = 1.85 D ÷ 1.23 = 1.50 D",
-     "kind": "label"
+     "text": "D",
+     "kind": "unit"
+    },
+    {
+     "text": "÷",
+     "kind": "function"
     }
    ],
-   "allowedSymbols": [],
-   "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
+   "allowedSymbols": [
+    "p15:mu-molecule",
+    "p15:mu-bond",
+    "p15:delta",
+    "p15:e-charge"
+   ],
+   "note": "Given geometry and a point-charge estimate for two equivalent O−H bonds."
   },
   "פירוק מומנט הדיפול של מים לשני קשרים/3": {
-   "expression": "μ = 1.50 D × 3.34×10⁻³⁰ = 5.02×10⁻³⁰ C·m",
-   "contextDigest": "13e38c3116fd8ad52d135f54e3542b42445f8dee4c2e84b428ef58d702391134",
-   "bindings": {},
+   "expression": "μ(O−H) ≈ 1.51 D × 3.34×10⁻³⁰ C·m/D ≈ 5.05×10⁻³⁰ C·m",
+   "contextDigest": "aa23c3f0c4e4f3bffda64325eb834dd7807d691af9c6cc18bb0488530da4fd44",
+   "bindings": {
+    "μ(O−H)": "p15:mu-bond"
+   },
    "literals": [
     {
-     "text": "μ = 1.50 D × 3.34×10⁻³⁰ = 5.02×10⁻³⁰ C·m",
-     "kind": "label"
+     "text": "D",
+     "kind": "unit"
+    },
+    {
+     "text": "C·m/D",
+     "kind": "unit"
+    },
+    {
+     "text": "C·m",
+     "kind": "unit"
     }
    ],
-   "allowedSymbols": [],
-   "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
+   "allowedSymbols": [
+    "p15:mu-molecule",
+    "p15:mu-bond",
+    "p15:delta",
+    "p15:e-charge"
+   ],
+   "note": "Given geometry and a point-charge estimate for two equivalent O−H bonds."
   },
   "פירוק מומנט הדיפול של מים לשני קשרים/4": {
-   "expression": "δ = 5.02×10⁻³⁰ ÷ 97×10⁻¹² = 5.18×10⁻²⁰ C",
-   "contextDigest": "13e38c3116fd8ad52d135f54e3542b42445f8dee4c2e84b428ef58d702391134",
-   "bindings": {},
+   "expression": "δ ≈ 5.05×10⁻³⁰ C·m ÷ 97×10⁻¹² m ≈ 5.20×10⁻²⁰ C",
+   "contextDigest": "aa23c3f0c4e4f3bffda64325eb834dd7807d691af9c6cc18bb0488530da4fd44",
+   "bindings": {
+    "δ": "p15:delta"
+   },
    "literals": [
     {
-     "text": "δ = 5.02×10⁻³⁰ ÷ 97×10⁻¹² = 5.18×10⁻²⁰ C",
-     "kind": "label"
+     "text": "C·m",
+     "kind": "unit"
+    },
+    {
+     "text": "m",
+     "kind": "unit"
+    },
+    {
+     "text": "C",
+     "kind": "unit"
+    },
+    {
+     "text": "÷",
+     "kind": "function"
     }
    ],
-   "allowedSymbols": [],
-   "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
+   "allowedSymbols": [
+    "p15:mu-molecule",
+    "p15:mu-bond",
+    "p15:delta",
+    "p15:e-charge"
+   ],
+   "note": "Given geometry and a point-charge estimate for two equivalent O−H bonds."
   },
   "פירוק מומנט הדיפול של מים לשני קשרים/5": {
-   "expression": "δ ÷ e = 5.18×10⁻²⁰ ÷ 1.602×10⁻¹⁹ = 0.32",
-   "contextDigest": "13e38c3116fd8ad52d135f54e3542b42445f8dee4c2e84b428ef58d702391134",
-   "bindings": {},
+   "expression": "δ ÷ e ≈ 5.20×10⁻²⁰ ÷ 1.602×10⁻¹⁹ ≈ 0.32",
+   "contextDigest": "aa23c3f0c4e4f3bffda64325eb834dd7807d691af9c6cc18bb0488530da4fd44",
+   "bindings": {
+    "δ": "p15:delta",
+    "e": "p15:e-charge"
+   },
    "literals": [
     {
-     "text": "δ ÷ e = 5.18×10⁻²⁰ ÷ 1.602×10⁻¹⁹ = 0.32",
-     "kind": "label"
+     "text": "÷",
+     "kind": "function"
     }
    ],
-   "allowedSymbols": [],
-   "note": "Worked step in words and numbers; no algebraic quantity. Added with P15; not yet independently reviewed."
+   "allowedSymbols": [
+    "p15:mu-molecule",
+    "p15:mu-bond",
+    "p15:delta",
+    "p15:e-charge"
+   ],
+   "note": "Given geometry and a point-charge estimate for two equivalent O−H bonds."
   },
   "דיאגרמת MO של O₂ ופתרון חידת המגנטיות/0": {
    "expression": "Ve = 2×6 = 12",
@@ -6956,31 +7040,47 @@
    "allowedSymbols": [],
    "note": "Worked step in words and numbers; no algebraic quantity. Added with P16; not yet independently reviewed."
   },
-  "CO מול CO⁺ ו־CO⁻: מי היציב ביותר?/0": {
+  "CO מול CO⁺ ו-CO⁻: סדר קשר ומגנטיות במודל/0": {
    "expression": "CO⁺: BO = (7 − 2) ÷ 2 = 2.5",
-   "contextDigest": "ebdab8210eeba2a329ae40a8ef0c9ffcc1012656cec309cccac2a03e309f0f7e",
-   "bindings": {},
+   "contextDigest": "3e12c817a63dca03c61420a9ad7cbaee7dbcac3ff70e9549856aee20f3e2cdc6",
+   "bindings": {
+    "BO": "p16:model-bond-order"
+   },
    "literals": [
     {
-     "text": "CO⁺: BO = (7 − 2) ÷ 2 = 2.5",
+     "text": "CO⁺",
      "kind": "label"
+    },
+    {
+     "text": "÷",
+     "kind": "function"
     }
    ],
-   "allowedSymbols": [],
-   "note": "Worked step in words and numbers; no algebraic quantity. Added with P16; not yet independently reviewed."
+   "allowedSymbols": [
+    "p16:model-bond-order"
+   ],
+   "note": "Bond order based on the stipulated diagram, not an absolute stability ranking."
   },
-  "CO מול CO⁺ ו־CO⁻: מי היציב ביותר?/1": {
+  "CO מול CO⁺ ו-CO⁻: סדר קשר ומגנטיות במודל/1": {
    "expression": "CO⁻: BO = (8 − 3) ÷ 2 = 2.5",
-   "contextDigest": "ebdab8210eeba2a329ae40a8ef0c9ffcc1012656cec309cccac2a03e309f0f7e",
-   "bindings": {},
+   "contextDigest": "3e12c817a63dca03c61420a9ad7cbaee7dbcac3ff70e9549856aee20f3e2cdc6",
+   "bindings": {
+    "BO": "p16:model-bond-order"
+   },
    "literals": [
     {
-     "text": "CO⁻: BO = (8 − 3) ÷ 2 = 2.5",
+     "text": "CO⁻",
      "kind": "label"
+    },
+    {
+     "text": "÷",
+     "kind": "function"
     }
    ],
-   "allowedSymbols": [],
-   "note": "Worked step in words and numbers; no algebraic quantity. Added with P16; not yet independently reviewed."
+   "allowedSymbols": [
+    "p16:model-bond-order"
+   ],
+   "note": "Bond order based on the stipulated diagram, not an absolute stability ranking."
   },
   "NO ו־NO⁺: ניבוי ובדיקה ניסיונית/0": {
    "expression": "Ve = 5 + 6 = 11",
@@ -7035,57 +7135,77 @@
    "note": "Worked step in words and numbers; no algebraic quantity. Added with P16; not yet independently reviewed."
   },
   "קריאת מקדמים: מי תורם יותר לקשר/0": {
-   "expression": "P(F) = (0.94)² = 0.8836 ≈ 88%",
-   "contextDigest": "cd12e04b822b5ca4bbaec0f20b20da752982a7053c81ef3420329abdd1926ce6",
-   "bindings": {},
+   "expression": "w(F) = (0.94)² = 0.8836 ≈ 88%",
+   "contextDigest": "1373686088a09114325a12def4b59ca20e469ad88ff9afb3d17b39bd4f4a5a6f",
+   "bindings": {
+    "w(F)": "p16:orbital-weight"
+   },
    "literals": [
     {
-     "text": "P(F) = (0.94)² = 0.8836 ≈ 88%",
-     "kind": "label"
+     "text": "%",
+     "kind": "unit"
     }
    ],
-   "allowedSymbols": [],
-   "note": "Worked step in words and numbers; no algebraic quantity. Added with P16; not yet independently reviewed."
+   "allowedSymbols": [
+    "p16:orbital-weight"
+   ],
+   "note": "Squared coefficient gives an orbital basis weight, not a spatial probability."
   },
   "קריאת מקדמים: מי תורם יותר לקשר/1": {
-   "expression": "P(H) = (0.33)² = 0.1089 ≈ 11%",
-   "contextDigest": "cd12e04b822b5ca4bbaec0f20b20da752982a7053c81ef3420329abdd1926ce6",
-   "bindings": {},
+   "expression": "w(H) = (0.33)² = 0.1089 ≈ 11%",
+   "contextDigest": "1373686088a09114325a12def4b59ca20e469ad88ff9afb3d17b39bd4f4a5a6f",
+   "bindings": {
+    "w(H)": "p16:orbital-weight"
+   },
    "literals": [
     {
-     "text": "P(H) = (0.33)² = 0.1089 ≈ 11%",
-     "kind": "label"
+     "text": "%",
+     "kind": "unit"
     }
    ],
-   "allowedSymbols": [],
-   "note": "Worked step in words and numbers; no algebraic quantity. Added with P16; not yet independently reviewed."
+   "allowedSymbols": [
+    "p16:orbital-weight"
+   ],
+   "note": "Squared coefficient gives an orbital basis weight, not a spatial probability."
   },
   "84102/P16/בחירת סדר האורביטלים": {
-   "expression": "O, F או Ne בזוג: סדר O₂",
-   "contextDigest": "e719726ed3c149777ec3f52da07cd0d28e50278cf9bcf3a1c9d8710a65ce596e",
+   "expression": "בדיאגרמה הנתונה: σ2p < π2p או π2p < σ2p",
+   "contextDigest": "6cf3bbc8cbd9ba436f3574a27aa19368a092fed8ed17934067eea5d759bad9f8",
    "bindings": {},
    "literals": [
     {
-     "text": "O, F או Ne בזוג: סדר O₂",
+     "text": "בדיאגרמה הנתונה",
+     "kind": "label"
+    },
+    {
+     "text": "σ2p",
+     "kind": "label"
+    },
+    {
+     "text": "π2p",
+     "kind": "label"
+    },
+    {
+     "text": "או",
      "kind": "label"
     }
    ],
    "allowedSymbols": [],
-   "note": "Verbal rule in words; no algebraic quantity. Added with P16 (heteronuclear MO)."
+   "note": "Stipulated alternative level orders, not a prediction for all species."
   },
   "84102/P16/תרומת אטום לאורביטל": {
-   "expression": "P = Cᵢ²",
-   "contextDigest": "8025a0996309ced43f239f1bdcb1248498727a8b617e3496c80d040b268b702c",
+   "expression": "wᵢ = |Cᵢ|²",
+   "contextDigest": "7e17007bbf504020eefa48388057e279ab2ce6a0e3c17b2a7950a7942d6115e4",
    "bindings": {
-    "P": "p16:P-prob",
+    "wᵢ": "p16:orbital-weight",
     "Cᵢ": "p16:Ci-coef"
    },
    "literals": [],
    "allowedSymbols": [
-    "p16:P-prob",
+    "p16:orbital-weight",
     "p16:Ci-coef"
    ],
-   "note": "Atomic-orbital contribution to a molecular orbital; added with P16 (heteronuclear MO)."
+   "note": "Orthonormal basis weight, not a spatial probability."
   },
   "84102/P13/רדיוס קוולנטי": {
    "expression": "רדיוס קוולנטי = חצי המרחק בין גרעינים זהים קשורים",
@@ -7114,17 +7234,22 @@
    "note": "Verbal rule in words; no algebraic quantity. Added with P13 (radii)."
   },
   "84102/P14/מטען פורמלי": {
-   "expression": "מטען פורמלי = ערכיות חופשי − זוגות לא קושרים − קשרים",
-   "contextDigest": "e706f6ea9fe9ccfa66a158ae0169673c48cbb4dbbfc22fe9a00087e5506f4e3f",
-   "bindings": {},
-   "literals": [
-    {
-     "text": "מטען פורמלי = ערכיות חופשי − זוגות לא קושרים − קשרים",
-     "kind": "label"
-    }
+   "expression": "FC = V − N_nb − B",
+   "contextDigest": "ed0c231cf1f8dedac8a9c5efcb4b43b2b0f68cca028beaa108e7d2db8df47f10",
+   "bindings": {
+    "FC": "p14:formal-charge",
+    "V": "p14:free-valence",
+    "N_nb": "p14:nonbonding-electrons",
+    "B": "p14:bond-order-sum"
+   },
+   "literals": [],
+   "allowedSymbols": [
+    "p14:formal-charge",
+    "p14:free-valence",
+    "p14:nonbonding-electrons",
+    "p14:bond-order-sum"
    ],
-   "allowedSymbols": [],
-   "note": "Verbal rule in words; no algebraic quantity. Added with P14 (Lewis); not yet independently reviewed."
+   "note": "Reference copy of the general formal-charge expression."
   },
   "ממשיים 8: ואן דר ואלס הפוך — מוצאים n מהלחץ/0": {
    "allowedSymbols": [
@@ -10814,8 +10939,16 @@
   "ρ#4": "50d05ceb5b232f328177fda6c21a9197a3c0219932c415487fa10817805d50b8",
   "p15:delta": "5cfbce26f491c8fcd6bcb8ab00cabd75a9d91af193e91880c13deb2617c6cc47",
   "p15:e-charge": "ddea73447b282f4dbb5e3bf4c5e1783678e40448ebdb5f0b727edeb459337892",
-  "p16:P-prob": "a7b2ea7bcd81313709ea5470efe2785aa14481ab0a7120f50d8430dbd08fb956",
-  "p16:Ci-coef": "d801ed19bac4be520a2dd756f2e91225ccc3bdccf3571b2eaae50efd90fe6ab7"
+  "p16:Ci-coef": "d801ed19bac4be520a2dd756f2e91225ccc3bdccf3571b2eaae50efd90fe6ab7",
+  "p14:formal-charge": "c7b85bc20d61ff20c727591d16c26cf0642d4ab78391b0e5525809669644e774",
+  "p14:free-valence": "fac54169a9287890bbb0ec893fc19f6a3e43d95b096dcdde9042a96e1ae3b41e",
+  "p14:nonbonding-electrons": "59dc22a17b642ce4a01e4e71ffcaf037eb0543f69c680789d156757a4556742a",
+  "p14:bond-order-sum": "d109a86c42b4354111a989dbd229c412b1d2ef647e3f4a03756d35416924ec63",
+  "p14:species-charge": "e809b900240b5085672948aaf6b4ca5f212ce521a17b013e8c2b6b9bae5a28bc",
+  "p15:mu-molecule": "d954f06fad3da86488a79f36516b1aa0b2ac0a9255ef5eb268bb047e2f645c46",
+  "p15:mu-bond": "5d15432381f796f54afa8add76774d4605841e164e83583566f585697f289527",
+  "p16:model-bond-order": "769c3fe768795e1194697ad3a0b31ad5fd41b534411bc9def463601c5bd72a43",
+  "p16:orbital-weight": "748f5e61196d33348ed3e3c25017d4cc4964e92a609414b9ca248f21f8bb6fac"
  },
  "legacyRekeys": {
   "84101/G13/theory/16": {

@@ -23,8 +23,8 @@
   "status": "done",
   "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "ee123dfba52afb1b3c8d9404b96de46621c24cb07b1b76daa0f368ee688d44bf",
-  "contentSha256": "7363a77c6e79d3894c9211ffa9d7e76eb70b3709abc3cfb93f7b65639c3f4b87",
-  "unitMapSha256": "db825e3d2d1147fc9433f7ea625ad5be289dd130fe1b67486e871a38a4204bff",
+  "contentSha256": "2989af6bf159ab6c99f3cb51bec9016d8a43447cb431f9526727bd62855102b4",
+  "unitMapSha256": "975c28d52c14356e62c0486f3295f227085096f1b887631ece362c909f1ac61b",
   "figuresSha256": "486b9b656087af9e50544fcded941dbbeaea89f139cf955940441b304884904a",
   "adminPagesAttested": [
    1,
@@ -847,12 +847,13 @@
     {
      "id": "p53.u1",
      "kind": "claim",
-     "disposition": "covered",
+     "disposition": "corrected",
      "label": "עם אטום ממשפחת O,F,Ne — סדר משפחת החמצן",
      "targets": [
       "theory:P16-t20",
       "theory:P16-t21"
-     ]
+     ],
+     "rationale": "Oxygen-family and no-mixing rules are the stipulated exercise model, not universal heteronuclear rules."
     }
    ]
   },
@@ -943,13 +944,14 @@
     {
      "id": "p59.u1",
      "kind": "claim",
-     "disposition": "covered",
+     "disposition": "corrected",
      "label": "CO: סדר קשר 3 ודיאמגנטי",
      "targets": [
       "theory:P16-t29",
       "theory:P16-t30",
       "theory:P16-t31"
-     ]
+     ],
+     "rationale": "Separate the stipulated diagram from real CO; the physical HOMO is sigma. See supplementary review evidence, Frenking et al., doi:10.1002/jcc.20477."
     }
    ]
   },
@@ -1108,7 +1110,7 @@
     "theory:P16-t18",
     "theory:P16-t19"
    ],
-   "rationale": "פיתוח הריבוע (Ψ_MO)² והמעבר מהסתברות למקדמים נכתב פדגוגית; בשקופית מופיעות רק נוסחאות LCAO עצמן."
+   "rationale": "Authored density expansion and orbital basis weights; squared coefficients are not probabilities in atomic spatial regions."
   },
   {
    "id": "a2",
@@ -1117,7 +1119,7 @@
     "theory:P16-t38",
     "theory:P16-t52"
    ],
-   "rationale": "הערות האיזו־אלקטרוניות CO/N2 וסיכומי השרשרת CO+/CO- ו־NO/NO+ נכתבו כגיבוב הוראה; אין להן שקופית ייעודית."
+   "rationale": "Authored model comparisons: isoelectronicity need not imply the same level ordering; model bond orders do not rank absolute ion stability."
   },
   {
    "id": "a3",
@@ -1132,6 +1134,13 @@
     "worked:5"
    ],
    "rationale": "Original hypothetical same-shell heteronuclear occupancy exercise under specified assumptions. Recitation 10 Q1 is partial, the order is not claimed as universal."
+  },
+  {
+   "id": "a5",
+   "targets": [
+    "quiz:19"
+   ],
+   "rationale": "Authored CO dipole contrast. Experimental magnitude and sign checked against NIST WebBook, ground-state diatomic constants, note 85."
   }
  ],
  "supportingSources": [

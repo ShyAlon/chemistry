@@ -20,7 +20,7 @@ export function revertContentText(topic,courseId){
  // Figure blocks added after the baseline list was frozen sit mid-array; the fixture paths address the array without them. Every figure id not in the frozen baseline list is therefore removed, so later additive figures need no registration here.
  if(t.content?.theory)t.content.theory=t.content.theory.filter(b=>!(b.style==='Figure'&&!baselineFigures.has(b.figure)));
  // SS3's four prose blocks became one table; older fixture paths still address the prose array.
- if(courseId==='solid-state'&&t.id==='SS3'){
+ if((!courseId||courseId==='solid-state')&&t.id==='SS3'){
   const i=t.content.theory.findIndex(b=>b.id==='SS3-t05'&&b.style==='Table'&&b.table);
   if(i>=0)t.content.theory.splice(i,1,...JSON.parse(readFileSync(new URL('./fixtures/solid-state-SS3-before-table.json',import.meta.url))));
  }

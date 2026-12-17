@@ -21,10 +21,10 @@
  ],
  "semanticReview": {
   "status": "done",
-  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
+  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "6474b134559253bbe186d98259dfd23539a09b4d7315a4ecf6bb53b9c8ef12ea",
-  "contentSha256": "926a4d6cd5b4321c5273c244459de757aafd93797f9dad211e4a41df76eea44c",
-  "unitMapSha256": "d1ff6965f78fc3f5ca630a50dba636906d9e9c93100c75bc455f7ac57c2d2343",
+  "contentSha256": "a1e735bad95ec65673a974c117b555153da6c4044ec4eb4875ae3eae8b0da60b",
+  "unitMapSha256": "368542282b7ef706f88d15a99366e2c4bab2af0853ddd7b5c0dfe92705c76c8e",
   "figuresSha256": "949dbd1a0a8c80f5a8ca09f17fabdb73fd312f2e01a32e64a908ec65744959b3",
   "adminPagesAttested": [
    1,
@@ -2154,6 +2154,35 @@
     "quiz:8"
    ],
    "rationale": "Independent variants for transferring orbital symmetry, geometry, σ/π counting, restricted rotation and s character to other cases."
+  },
+  {
+   "id": "a03",
+   "targets": [
+    "worked:7"
+   ],
+   "rationale": "Original HBr valence model. Recitation 10 Q1 is partial; Q3 is an ionization analogy. Explicit nonbonding labels are part of the independently authored model."
+  }
+ ],
+ "supportingSources": [
+  {
+   "file": "Inorganic Recitation 10.pdf",
+   "sha256": "85b2a47adf0ed942492732e65a921c79eb894e4bf5dc88b1f41f9d3c82fb60f9",
+   "items": [
+    {
+     "ref": "Q1",
+     "use": "method-only",
+     "targets": [
+      "worked:7"
+     ]
+    },
+    {
+     "ref": "Q3",
+     "use": "method-only",
+     "targets": [
+      "worked:7"
+     ]
+    }
+   ]
   }
  ]
 }

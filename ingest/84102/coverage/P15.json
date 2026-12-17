@@ -23,8 +23,8 @@
   "status": "done",
   "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "fba4aa9cb117c1f82408fa44877879527f80356690266ff30db4cf94b929a6f4",
-  "contentSha256": "9244a92b4f085fa797979587611385dd2549364be8be4de08a74f526f7956615",
-  "unitMapSha256": "e6fae5375c795f12089f1b2c3ad351637d4d794690e34072c5a83e79f766b807",
+  "contentSha256": "c372605bbde771c26735eec74cbb97a6cb32958b8c9687dcfc9a9e8c2b0e1968",
+  "unitMapSha256": "e3e1a8c3407b67d799dc338fd5aa3b7a94caef6b71e3279fa68931a582c79dd6",
   "figuresSha256": "fc8750c82d38f5c1934f3a35181e7229aa86d9cb89d76f1509b782c84530463b",
   "adminPagesAttested": [
    1,
@@ -1419,6 +1419,109 @@
     "theory:P15-t40"
    ],
    "rationale": "משפחת X+E=5 אינה בדק השיעור; נבדקה מול OpenStax Chemistry 2e."
+  },
+  {
+   "id": "a2",
+   "targets": [
+    "worked:8"
+   ],
+   "rationale": "Original fixed-geometry vector and cis/trans exercise. Numerical vector assumptions are author-provided, not givens from recitation 9 Q2."
+  },
+  {
+   "id": "a3",
+   "targets": [
+    "worked:9"
+   ],
+   "rationale": "Original Br₂/Br₂⁺ worked comparison under a stipulated level order. Recitation 10 Q1 is selected method transfer, not full-list coverage."
+  }
+ ],
+ "supportingSources": [
+  {
+   "file": "Inorganic Homework 9.pdf",
+   "sha256": "5c3cced60671c345e465f6c4759c9389eaf43beef9f504d78b5b9331b2cbc8dc",
+   "items": [
+    {
+     "ref": "Q1",
+     "use": "method-only",
+     "targets": [
+      "worked:8"
+     ]
+    },
+    {
+     "ref": "Q5",
+     "use": "method-only",
+     "targets": [
+      "worked:8"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "Inorganic Recitation 9.pdf",
+   "sha256": "b76636d634cc7df3de42d098ec29e501ae6ca5a428444fc1b0b7169f426abc1c",
+   "items": [
+    {
+     "ref": "Q1ב",
+     "use": "method-only",
+     "targets": [
+      "worked:8"
+     ]
+    },
+    {
+     "ref": "Q2",
+     "use": "method-only",
+     "targets": [
+      "worked:8"
+     ]
+    },
+    {
+     "ref": "Q3",
+     "use": "method-only",
+     "targets": [
+      "worked:8"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "Inorganic Homework 10.pdf",
+   "sha256": "cb210738c6c5e334d2bc8a70307de37bd99457d262fdbdf7d658488b52ad65b4",
+   "items": [
+    {
+     "ref": "Q1א-ג",
+     "use": "method-only",
+     "targets": [
+      "worked:9"
+     ]
+    },
+    {
+     "ref": "Q4א-ב",
+     "use": "method-only",
+     "targets": [
+      "worked:9"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "Inorganic Recitation 10.pdf",
+   "sha256": "85b2a47adf0ed942492732e65a921c79eb894e4bf5dc88b1f41f9d3c82fb60f9",
+   "items": [
+    {
+     "ref": "Q1",
+     "use": "method-only",
+     "targets": [
+      "worked:9"
+     ]
+    },
+    {
+     "ref": "Q2",
+     "use": "method-only",
+     "targets": [
+      "worked:9"
+     ]
+    }
+   ]
   }
  ]
 }

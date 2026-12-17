@@ -9,6 +9,7 @@ import {createHash} from 'node:crypto';
 import {finalPrep84101 as layer,finalPrepExam as exam} from '../src/final-prep-84101.js';
 import {numericCorrect} from '../src/logic.js';
 import {undoNotation,undoFormulaReview} from './notation-baseline.js';
+import inorganicPractice from './fixtures/inorganic-six-practice.json' with {type:'json'};
 const catalogue=structuredClone(catalogueSource);
 const course=catalogue.courses.find(c=>c.id==='84101');
 const topic=id=>course.topics.find(t=>t.id===id);
@@ -36,11 +37,26 @@ test('Solid State SS5-SS8 repair additions and corrections are present in the li
  assert.ok(tp('SS7').content.theory.some(b=>b.id==='SS7-t05'&&b.text.includes('e^(-Eg/(2k_B·T))')&&b.text.includes('במונה של המעריכון')),'SS7-t05 exponent grouping missing');
 });
 
+test('the Inorganic practice batch adds only the exact six worked examples to P14–P17',()=>{
+ const digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
+ assert.deepEqual(Object.values(inorganicPractice).map(t=>t.additions.length),[2,2,1,1]);
+ for(const [id,{baseSha256,additions}] of Object.entries(inorganicPractice)){
+  const topic=JSON.parse(readFileSync(new URL(`../src/content/84102/topics/${id}.json`,import.meta.url),'utf8'));
+  const previous=topic.content.worked.length-additions.length;
+  assert.deepEqual(additions.map(a=>a.i),additions.map((_,j)=>previous+j+1),id+': additions must be at the end');
+  for(const {i,title,sha256} of additions){const w=topic.content.worked[i-1];assert.equal(w.title,title);assert.equal(digest(w),sha256,id+'/worked/'+i);}
+  topic.content.worked.splice(previous);
+  assert.equal(digest(topic),baseSha256,id+': every pre-existing lesson field must match');
+ }
+});
+
 test('final preparation is append-only on exact reviewed main; every other byte of the parsed catalogue is retained',()=>{
  const original=structuredClone(catalogue);
  // 84102/P16 gained three additive blocks (P16-t59, P16-t60 stepped MO figures, P16-t61 paramagnetic/diamagnetic definition) after this snapshot. They are additive and sit mid-lesson, and the
  // content-text revert below is index-based, so they are dropped first; every other P16 byte is still pinned.
  {const p=original.courses.find(c=>c.id==='84102').topics.find(t=>t.id==='P16');p.content.theory=p.content.theory.filter(b=>!['P16-t59','P16-t60','P16-t61'].includes(b.id));}
+ // The historical hash still sees P16; strip only the new, independently pinned tail entry above.
+ {const p=original.courses.find(c=>c.id==='84102').topics.find(t=>t.id==='P16');const [w]=inorganicPractice.P16.additions;assert.equal(p.content.worked.length,w.i);assert.equal(p.content.worked.at(-1).title,w.title);p.content.worked.pop();}
  original.courses=original.courses.map(revertCourseText); // the content-text sweep is pinned in fixtures/content-text-before.json
  // Nuclear E5 was intentionally repaired (source coverage). Its pre-repair topic is kept verbatim as a fixture so the
  // original hash still proves every OTHER topic is byte-identical; E5 itself is pinned by the nuclear snapshot test.

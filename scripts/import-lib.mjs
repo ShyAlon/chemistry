@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import {isDeepStrictEqual} from 'node:util';
 import {assembleCatalogue} from '../src/catalogue-contract.js';
 
 export const ARRAYS=['theory','worked','quiz'];
@@ -126,8 +127,9 @@ export function buildWriteSet(currentDocs,nextDocs,course){
 // each staged block to the position of the block with the same key (staged
 // order is authoritative) instead of a stale numeric index.
 // Arrays with no ids at all on either side keep the legacy positional
-// behaviour. Mixed arrays (some blocks keyed, some not, on either side) or
-// duplicate keys abort the run before anything is written.
+// behaviour. Mixed arrays (some blocks keyed, some not, on either side) cannot
+// be aligned; the classifier skips them only when their content is identical.
+// Duplicate keys abort the run before anything is written.
 export function blockKey(array,block){
  if(!block||typeof block!=='object')return undefined;
  if(array==='worked'){
@@ -179,6 +181,12 @@ export function classifyReimport(ledger,currentCourse,staged){
   const lb=(ledgerBlocks[id])||{};
   for(const a of ARRAYS){
    const curArr=cur.content[a]||[],stArr=st.content[a]||[],lArr=lb[a]||[];
+   // An unchanged array needs no alignment, even if it has legacy headings
+   // without ids beside keyed blocks. Still reject repeated explicit keys.
+   if(isDeepStrictEqual(curArr,stArr)){
+    dupCheck(a,curArr.filter(b=>blockKey(a,b)!==undefined),'current',id);
+    continue;
+   }
    const mode=arrayMode(a,curArr,stArr,id);
    if(mode==='keyed'){
     // Stable-key alignment: match blocks by id/title, not by position.

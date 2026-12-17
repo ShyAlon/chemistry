@@ -346,6 +346,59 @@ test('mixed stable keys (some blocks with ids, some without) abort the run with 
  assert.equal(fs.readFileSync(path.join(root,'src/content/demo/topics/T1.json'),'utf8'),before);
 });
 
+test('unchanged mixed theory does not block review and accept of a worked addition',t=>{
+ const root=fixture();t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+ editStaged(root,topic=>{topic.content.theory[0].id='T1-t0'});
+ ingestOk(root);
+ const current=path.join(root,'src/content/demo/topics/T1.json');
+ const before=readTopic(root,'T1');
+ const report=path.join(root,'report.json');
+ const args=['demo','--root',root,'--staged',path.join(root,'staged/demo'),'--report',report];
+ editStaged(root,topic=>{topic.content.worked.push({title:'W2',content:'worked two'})});
+ const r=cli('diff',...args);assert.equal(r.status,0,r.stderr);
+ const rep=JSON.parse(fs.readFileSync(report,'utf8'));
+ assert.deepEqual(rep.entries.map(({array,status,key})=>({array,status,key})),[{array:'worked',status:'added',key:'t:W2'}]);
+ rep.entries[0].decision='accept';writeJson(report,rep);
+ const accepted=cli('accept',...args);assert.equal(accepted.status,0,accepted.stderr);
+ const w2={title:'W2',content:'worked two'};
+ assert.deepEqual(readTopic(root,'T1'),{...before,content:{...before.content,worked:[...before.content.worked,w2]}});
+ const untouched=fs.readFileSync(current,'utf8');
+ const ledger=path.join(root,'ingest/demo/ledger.json');const oldLedger=fs.readFileSync(ledger,'utf8');
+ editStaged(root,topic=>{topic.content.theory[1].text='now a different heading'});
+ const rejected=cli('accept',...args);assert.notEqual(rejected.status,0);assert.match(rejected.stderr,/mixed stable keys in T1\/theory/);
+ assert.equal(fs.readFileSync(current,'utf8'),untouched);
+ assert.equal(fs.readFileSync(ledger,'utf8'),oldLedger);
+});
+
+test('unchanged mixed theory with duplicate explicit ids still fails closed',t=>{
+ const root=fixture();t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+ editStaged(root,topic=>{
+  topic.content.theory[0].id='T1-t0';
+  topic.content.theory.push({id:'T1-t0',text:'duplicate explicit id'});
+ });
+ ingestOk(root);
+ const current=path.join(root,'src/content/demo/topics/T1.json');const before=fs.readFileSync(current,'utf8');
+ const r=cli('diff','demo','--root',root,'--staged',path.join(root,'staged/demo'));
+ assert.notEqual(r.status,0);assert.match(r.stderr,/duplicate stable key i:T1-t0 in current T1\/theory/);
+ assert.equal(fs.readFileSync(current,'utf8'),before);
+});
+
+test('overflow numbers do not make a changed mixed array look unchanged',t=>{
+ const root=fixture();t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+ editStaged(root,topic=>{topic.content.theory[0].id='T1-t0';topic.content.theory[1].enrich=null});
+ ingestOk(root);
+ const current=path.join(root,'src/content/demo/topics/T1.json');
+ const before=fs.readFileSync(current,'utf8');
+ const st=stagedTopic(root);
+ const raw=fs.readFileSync(st,'utf8');
+ assert.ok(raw.includes('"enrich": null'));
+ fs.writeFileSync(st,raw.replace('"enrich": null','"enrich": 1e400'));
+ assert.equal(JSON.parse(fs.readFileSync(st,'utf8')).content.theory[1].enrich,Infinity);
+ const r=cli('diff','demo','--root',root,'--staged',path.join(root,'staged/demo'));
+ assert.notEqual(r.status,0);assert.match(r.stderr,/mixed stable keys in T1\/theory/);
+ assert.equal(fs.readFileSync(current,'utf8'),before);
+});
+
 test('legacy positional behaviour is unchanged when no blocks carry keys',t=>{
  const root=fixture();t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
  ingestOk(root);

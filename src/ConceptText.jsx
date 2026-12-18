@@ -2,13 +2,22 @@ import React from 'react';
 import {bidiElement} from './bidi-display.js';
 import {ElementPill} from './element-pills.js';
 import {Formula} from './Formula.js';
+import {FormulaExplanationBody} from './FormulaExplanationBody.jsx';
+import {symbolRow} from './symbols.js';
 import {conceptRecord,conceptPillMatches} from './concept-terms.js';
 import {resolveConstants} from './constants.js';
 import './concept-pills.css';
 
 function ConceptPill({course,slug,form}){
  const {entry,course:owner}=conceptRecord(course,slug);
- const card=<div className="concept-card">
+ const detail=entry.pillExplanation;
+ const rows=detail?.terms.map(({symbol,label,runs})=>{
+  const [name,meaning]=symbol?symbolRow(symbol):[label,[]];return [name,[...meaning,...runs]];
+ });
+ const card=detail?<div className="concept-card concept-card-expanded">
+  <div className="el-card-title">{entry.he}</div>
+  <FormulaExplanationBody display={detail.display} lead={detail.intro} rows={rows} note={detail.note}/>
+ </div>:<div className="concept-card">
   <div className="el-card-title">{entry.he}</div>
   <p className="concept-definition">{entry.def}</p>
   {entry.eq&&<Formula expr={entry.eq} symbols={entry.eqSymbols}/>}

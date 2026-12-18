@@ -63,8 +63,13 @@ try{
  const trig=`[role=button].concept-pill`;
  const gibbs='האנרגיה החופשית של גיבס';
  const selectGibbs=`Array.from(document.querySelectorAll('.theory ${trig}')).find(e=>e.textContent===${JSON.stringify(gibbs)})`;
- const placetrigger=()=>js(`window.__pill=${selectGibbs};window.__pill.scrollIntoView({block:'center'});new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))`);
- const xy=()=>js(`(()=>{const r=window.__pill.getClientRects()[0];return {x:r.x+r.width/2,y:r.y+r.height/2}})()`);
+ const placetrigger=async()=>{
+  await js(`window.__pill=${selectGibbs};window.__pill.scrollIntoView({block:'center',behavior:'instant'})`);
+  // Sidebar collapse and lazy figures can reflow the lesson after scrolling.
+  // Wait for a stable, hittable trigger rather than dispatching at stale pixels.
+  await wait(`(()=>{const p=window.__pill;if(!p?.isConnected)return false;const r=p.getClientRects()[0];if(!r)return false;const x=r.x+r.width/2,y=r.y+r.height/2;const middle=y>innerHeight*.23&&y<innerHeight*.72;if(!middle||!p.contains(document.elementFromPoint(x,y))){window.__pillPoint=null;window.scrollBy({top:y-innerHeight*.45,behavior:'instant'});return false}const old=window.__pillPoint;window.__pillPoint={x,y};return !!old&&Math.abs(old.x-x)<1&&Math.abs(old.y-y)<1})()`);
+ };
+ const xy=()=>js(`(()=>{const r=window.__pill.getClientRects()[0];const x=r.x+r.width/2,y=r.y+r.height/2;if(!window.__pill.contains(document.elementFromPoint(x,y)))throw Error('Gibbs trigger no longer hittable');return {x,y}})()`);
  const checkCard=()=>js(`(()=>{const c=document.querySelector(${JSON.stringify(card)}),r=c.getBoundingClientRect();return r.x>=0&&r.y>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&c.scrollWidth<=c.clientWidth+1&&c.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))})()`);
  for(const d of ['Network','Runtime','Page'])await call(d+'.enable');
  await call('Fetch.enable',{patterns:[{urlPattern:'*'}]});
@@ -99,24 +104,28 @@ try{
   await shot('e9-prose-'+width);
   if(width>=700){
    await call('Input.dispatchMouseEvent',{type:'mouseMoved',...(await xy())});await wait(`!!document.querySelector(${JSON.stringify(card)})`);
-   assert.ok(await checkCard());await call('Input.dispatchMouseEvent',{type:'mouseMoved',x:1,y:1});
+   assert.ok(await checkCard());await shot('e9-gibbs-card-'+width);await call('Input.dispatchMouseEvent',{type:'mouseMoved',x:1,y:1});
    await wait(`!document.querySelector(${JSON.stringify(card)})`);
   }else{
    await call('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
    await call('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[await xy()]});await call('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-   await wait(`!!document.querySelector(${JSON.stringify(card)})`);assert.ok(await checkCard());
+   await wait(`!!document.querySelector(${JSON.stringify(card)})`);assert.ok(await checkCard());await shot('e9-gibbs-card-'+width);
    await click('.el-card:has(.concept-card) > .el-card-close');
    await call('Emulation.setTouchEmulationEnabled',{enabled:false});
   }
-  await js('window.__pill.focus({preventScroll:true})');assert.ok(await js('document.activeElement===window.__pill&&window.__pill.isConnected'),'focus trigger before Enter');await key('Enter');await wait(`!!document.querySelector(${JSON.stringify(card)})`);
+  await js('window.getSelection()?.removeAllRanges();window.__pill.focus({preventScroll:true})');assert.ok(await js('document.activeElement===window.__pill&&window.__pill.isConnected'),'focus trigger before Enter');await key('Enter');await wait(`!!document.querySelector(${JSON.stringify(card)})`);
   assert.ok(await js(`document.activeElement===document.querySelector(${JSON.stringify(card)})`),'keyboard focus moves into card');
-  assert.ok(await checkCard(),'card visible and in bounds '+width);await shot('e9-gibbs-card-'+width);
+  assert.ok(await checkCard(),'card visible and in bounds '+width);
   await js('scrollBy(0,170)');await wait(`!!document.querySelector(${JSON.stringify(card)})`);assert.ok(await checkCard(),'open card follows scroll or stays docked');
-  const [fromCard]=await text('.concept-card .concept-definition');
+  assert.deepEqual(await text('.concept-card-expanded dt'),['G','H','T','S'],'Gibbs state quantities, not reaction changes');
+  assert.deepEqual(await text('.concept-card-expanded .formula-pop-eq'),['G = H − T·S']);
+  assert.deepEqual(await text('.concept-card-expanded dd'),['אנרגיה חופשית של גיבס, ב־J','אנתלפיה של המערכת, ב־J','טמפרטורה מוחלטת, בקלווין (K)','האנטרופיה של המערכת, ב־J/K']);
+  assert.ok(await js("!!document.querySelector('.concept-card-expanded .concept-definition')&&document.querySelector('.concept-card-expanded .inline-formula-note').textContent.includes('J/(mol·K)')&&!document.querySelector('.concept-card-expanded :is(a,mark,button,[role=button])')"),'expanded Gibbs has no citations, highlights or nested controls');
   await key('Escape');assert.ok(await js(`!document.querySelector(${JSON.stringify(card)})&&document.activeElement===window.__pill`),'Escape restores focus');
   await key(' ','Space');await wait(`!!document.querySelector(${JSON.stringify(card)})`);
-  await click('.concept-card a');await wait(`location.hash.endsWith('/glossary/gibbs-energy')&&!!document.querySelector('#g-gibbs-energy')`);
-  const [fromGlossary]=await text('#g-gibbs-energy dd p:not(.g-say)');assert.equal(fromCard,fromGlossary,'exact glossary definition at card deep link');
+  await js(`location.hash='#course/${gc2}/glossary/gibbs-energy'`);
+  await wait(`!!document.querySelector('#g-gibbs-energy')`);
+  assert.match((await text('#g-gibbs-energy dd p:not(.g-say)'))[0],/G = H − TS/,'Gibbs glossary remains available');
   await go('SS2','.theory','solid-state');
   const overlap=`.theory figcaption:has(${trig}):has(.el-pill-formula)`;
   assert.deepEqual(await text(overlap+' .el-pill-formula'),['NaCl','Cl₂'],'Solid State caption keeps both molecule spans');
@@ -138,10 +147,15 @@ try{
   await click('.concept-card a');await wait(`location.hash==='#course/${gc2}/glossary/arrhenius'&&!!document.querySelector('#g-arrhenius')`);
   assert.deepEqual(await text('#g-arrhenius dd p:not(.g-say)'),[arrheniusDef],'same definition in the card and its own course glossary');
  }
+ await go('N3','.theory','nano');
+ const nanoGibbs=await js(`(()=>{const b=[...document.querySelectorAll('.theory ${trig}')].find(e=>e.textContent==='באנרגיה החופשית של גיבס');b?.click();return !!b;})()`);
+ assert.ok(nanoGibbs);await wait(`!!document.querySelector('.concept-card-expanded')`);
+ assert.deepEqual(await text('.concept-card-expanded dt'),['G','H','T','S'],'shared Gibbs definition on another course');
  await wait('!!navigator.serviceWorker.controller');
  offline=true;await call('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
  await reloadDocument(call,js);await go('E9');await placetrigger();await js('window.__pill.click()');await wait(`!!document.querySelector(${JSON.stringify(card)})`);
- await click('.concept-card a');await wait(`location.hash.endsWith('/glossary/gibbs-energy')&&!!document.querySelector('#g-gibbs-energy')`);
+ assert.deepEqual(await text('.concept-card-expanded dt'),['G','H','T','S']);
+ await js(`location.hash='#course/${gc2}/glossary/gibbs-energy'`);await wait(`!!document.querySelector('#g-gibbs-energy')`);
  await go('E11');await click(`.theory h3 ${trig}`);await wait(`!!document.querySelector(${JSON.stringify(card)})`);
  await click('.concept-card a');await wait(`location.hash==='#course/${gc2}/glossary/arrhenius'&&!!document.querySelector('#g-arrhenius')`);
  assert.deepEqual(exceptions,[]);

@@ -50,6 +50,8 @@ try{
    assert.deepEqual(state.clipped,[],where+' clipped SVG labels');
    assert.equal(state.figures,topic.content.theory.filter(b=>b.style==='Figure').length,where+' figure coverage');
    assert.ok(state.links.length,where+' references');
+   if(topic.id==='N9')assert.ok(state.links.some(l=>l.url==='https://doi.org/10.1021/jacs.6b11021'),where+' Campos source');
+   if(topic.id==='N25')assert.ok(state.links.some(l=>l.url==='https://doi.org/10.1038/s41586-025-09773-7'),where+' Lin and JET evidence');
    for(const link of state.links){assert.match(link.url,/^https:\/\//);assert.equal(link.target,'_blank');assert.ok(link.text.length>20)}
    for(const table of state.tables){assert.ok(table.caption);assert.equal(table.rows,table.headers)}
    if(['N5','N18','N24','N27'].includes(topic.id)){

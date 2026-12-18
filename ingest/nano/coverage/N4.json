@@ -33,7 +33,7 @@
           "disposition": "adapted",
           "label": "דוגמאות למסלולי ייצור מלמעלה ומלמטה",
           "targets": [
-            "theory:N4-c1-explain"
+            "theory:N4-c4-explain"
           ],
           "rationale": "מציג מסלולים להמחשה, לא את כל קריטריוני ההשוואה."
         }
@@ -95,11 +95,11 @@
           "id": "p05.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "דוגמה נוספת למסלול ייצור ומיקום",
+          "label": "סדרי גודל והבחנה בין מסלולי ייצור",
           "targets": [
-            "theory:N4-c2-explain"
+            "theory:N4-c4-explain"
           ],
-          "rationale": "העמוד מדגים מסלול; הבחירה בין יעדי הייצור היא השוואה לימודית."
+          "rationale": "הבחנה בין מסלולים כלליים וסקלות; אינו עמוד על ליתוגרפיה או מיקום חיישנים."
         }
       ]
     },
@@ -146,13 +146,6 @@
         "quiz:10"
       ],
       "rationale": "Original examples, checks, diagrams, table adaptations and explanations supported by the topic bibliography. Independent full-topic review remains pending."
-    },
-    {
-      "id": "a2",
-      "targets": [
-        "theory:N4-c4-explain"
-      ],
-      "rationale": "השוואת תפוקה, ניקיון, פיזור גדלים ומיקום בין שיטות. הרחבה לימודית עצמאית; אינה נספרת ככיסוי של העמודים שבמפה."
     }
   ]
 }

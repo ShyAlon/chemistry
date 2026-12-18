@@ -52,16 +52,6 @@
             "theory:N14-c4-explain"
           ],
           "rationale": "העמוד מספק הקשר היסטורי להשוואת טכנולוגיות; אינו מזהה את מסלולי ההפסד."
-        },
-        {
-          "id": "p02.u2",
-          "kind": "concept",
-          "disposition": "adapted",
-          "label": "מנתון תא למערכת",
-          "targets": [
-            "theory:N14-c4-explain"
-          ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
         }
       ]
     },

@@ -67,11 +67,11 @@
           "id": "p02.u3",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "לכידת אור מאריכה מסלול",
+          "label": "מבנה פרוסה וציפוי להפחתת החזרה",
           "targets": [
             "theory:N19-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "תרשים מבנה וציפוי. מעבר כפול והארכת המסלול בדוגמה הם מודל הוראתי, לא תצפית בעמוד."
         },
         {
           "id": "p02.u4",
@@ -95,9 +95,9 @@
           "disposition": "adapted",
           "label": "עקומות זרם–מתח והספק של תאים מסחריים",
           "targets": [
-            "theory:N19-c1-explain"
+            "theory:N19-c1-example"
           ],
-          "rationale": "דוגמת תאים שלמים וביצועיהם. התרשים אינו מוכיח לכידת אור או מסלול אופטי ארוך יותר."
+          "rationale": "עקומות מדודות של התקנים גמורים, לא ראיה ללכידת אור, אורך מסלול או טוהר."
         }
       ]
     },
@@ -180,7 +180,6 @@
     {
       "id": "a1",
       "targets": [
-        "theory:N19-c1-example",
         "theory:N19-t03",
         "theory:N19-c2-example",
         "theory:N19-t04",

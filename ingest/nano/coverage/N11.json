@@ -158,16 +158,6 @@
             "theory:N11-c1-explain"
           ],
           "rationale": "רשימת מחלקות מייצבים בלבד; לא מדידה של איכות ממס."
-        },
-        {
-          "id": "p07.u3",
-          "kind": "concept",
-          "disposition": "adapted",
-          "label": "מייצבים שונים לפני השטח",
-          "targets": [
-            "theory:N11-c4-explain"
-          ],
-          "rationale": "העמוד אינו בדיקת ביצועים של החלפת ליגנדים."
         }
       ]
     },
@@ -216,6 +206,13 @@
         "quiz:10"
       ],
       "rationale": "Original examples, checks, diagrams, table adaptations and explanations supported by the topic bibliography. Independent full-topic review remains pending."
+    },
+    {
+      "id": "a2",
+      "targets": [
+        "theory:N11-c4-explain"
+      ],
+      "rationale": "השוואה לימודית של החלפת ליגנדים, מגבלותיה והבדיקות הנדרשות; אינה תוצאה שנמדדה בעמוד המפרט סוגי מייצבים."
     }
   ]
 }

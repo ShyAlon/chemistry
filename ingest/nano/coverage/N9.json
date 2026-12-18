@@ -229,7 +229,7 @@
           "disposition": "adapted",
           "label": "דוגמאות לפאזות גבישיות ומורפולוגיה של CdSe",
           "targets": [
-            "theory:N9-c1-explain"
+            "theory:N9-c3-explain"
           ],
           "rationale": "אפיון פאזות וצורות, לא הוכחה להפחתת מלכודות או לפסיבציה."
         }
@@ -245,7 +245,7 @@
           "disposition": "adapted",
           "label": "דוגמאות לפאזות גבישיות ומורפולוגיה של CdSe",
           "targets": [
-            "theory:N9-c1-explain"
+            "theory:N9-c3-explain"
           ],
           "rationale": "אפיון פאזות וצורות, לא הוכחה להפחתת מלכודות או לפסיבציה."
         }

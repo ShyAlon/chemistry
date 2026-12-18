@@ -52,7 +52,7 @@ function cdseFrame(t,{params}){
 }
 export const cdseSpec={
   id:'cdse-size-color',duration:5,viewBox:'0 -26 560 290',
-  label:o=>{const d=cdsePick(o.k);return `גביש CdSe בקוטר ${d.d} ננומטר פולט ב-${d.nm} ננומטר, ${d.name}.`},
+  label:o=>{const d=cdsePick(o.k);return `המחשה סכמטית של גביש CdSe בקוטר ${d.d} ננומטר עם פליטה ב-${d.nm} ננומטר, ${d.name}.`},
   stages:[{at:0,label:'1. הגביש'},{at:0.1,label:'2. הגודל'},{at:0.6,label:'3. הצבע'}],
   params:[{id:'k',label:'גודל (1 קטן, 2 גדול)',min:1,max:2,step:1,value:1}],
   frame:(t,o)=>cdseFrame(t,o)

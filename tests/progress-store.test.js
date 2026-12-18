@@ -16,3 +16,23 @@ test('accepted proposal limitation: older offline pending answer can restore aft
 test('answer drafts and unknown fields are not accepted',async()=>{const f=fixture();assert.throws(()=>f.store.enqueue('c~t','q',{...value(),text:'draft'}));assert.throws(()=>f.store.enqueue('c~t','unknown',value()));f.store.close();});
 test('repeat practice replaces latest result, keeps original score and approximate attempts',async()=>{const f=fixture();await f.store.start();const v={choices:Array(10).fill(0),score:7,at:value().at};f.store.enqueue('c~s','result',v);await settle();f.store.enqueue('c~s','result',v);await settle();assert.equal(f.shared['c~s'].value.attempts,2);assert.equal(f.shared['c~s'].value.score,7);f.store.close();});
 test('account cache carries UID and a bounded latest pending entry per answer',async()=>{const f=fixture();await f.store.start();f.offline(true);f.store.enqueue('c~t','q',value());f.store.enqueue('c~t','q',value(false));await settle();const c=JSON.parse(f.storage.getItem(progressPrefix('a')+'cache'));assert.equal(c.uid,'a');assert.equal(Object.keys(c.pending).length,1);f.store.close();});
+
+test('Nano clean start ignores retired offline answers without clearing another course',async()=>{
+ const storage=new Storage(),old='nano~N1',now='nano~N1~v2',kept='c~t',key=progressPrefix('a')+'cache';
+ const nano={course:'nano',topic:'N1',kind:'topic',questions:{q:'mcq'}},m={...manifest,[now]:nano};
+ const record=meta=>({schema:1,course:meta.course,topic:meta.topic,kind:'topic',answers:{q:value()}});
+ storage.setItem(key,JSON.stringify({schema:1,uid:'a',records:{[old]:record(nano),[kept]:record(manifest[kept])},pending:{
+  [old+'/q']:{id:'old',record:old,item:'q',value:value()},[kept+'/q']:{id:'kept',record:kept,item:'q',value:value(false)}
+ }}));
+ let online=false;const sent=[];
+ const gateway={load:async()=>({[kept]:record(manifest[kept])}),commit:async o=>sent.push(o.record)};
+ const store=createProgressStore({uid:'a',storage,manifest:m,gateway,online:()=>online,id:()=>crypto.randomUUID()});
+ await store.start();
+ assert.equal(store.snapshot().progress.nano,undefined);
+ assert.equal(store.snapshot().progress.c.t.answers.q.correct,false);
+ assert.equal(store.snapshot().pending,1);
+ online=true;await store.sync();assert.deepEqual(sent,[kept]);
+ assert.ok(!Object.hasOwn(JSON.parse(storage.getItem(key)).records,old));
+ store.enqueue(now,'q',value());await settle();assert.deepEqual(sent,[kept,now]);assert.equal(store.snapshot().progress.nano.N1.answers.q.correct,true);
+ store.close();
+});

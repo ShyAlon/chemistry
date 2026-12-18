@@ -1,0 +1,291 @@
+{
+  "schema": 2,
+  "course": "nano",
+  "topic": "N9",
+  "source": {
+    "sha256": "cabfc268b72924619383e9322be7c994e60332040e2ebdb991ec5fea5719a07c",
+    "kind": "multi-file-deck",
+    "pageCount": 13,
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. PNG digests use the author-provided evidence-100dpi cache. Selected source evidence; no whole-page completeness claim.",
+    "files": [
+      {
+        "file": "Chapter2.pdf",
+        "sha256": "2fdba37f34367256fddf89c89d29e3cc0e3d058f5a8b2fb7892a7e3980d7a845",
+        "pages": "83,84,85,86,87,88,90,91,92,93,94,95,96",
+        "firstPage": 1
+      }
+    ]
+  },
+  "authoredBy": [
+    "codex-nano-expansion-20261217"
+  ],
+  "semanticReview": {
+    "status": "done",
+    "reviewer": "01M8GEVBDSEA5PPXE7N970KQYF",
+    "sourceSha256": "cabfc268b72924619383e9322be7c994e60332040e2ebdb991ec5fea5719a07c",
+    "contentSha256": "400ab4ca768965beea31a81ddba95297bc4f94b9afd03196aecd762a16cf0927",
+    "unitMapSha256": "f745cab260d870c4c9f9e7e0131f1d789e6da4fd4b0cf0be715091215adab829",
+    "figuresSha256": "1b18e95a7a36bc28dbe22bad2346b54cf46bd9e3932015802afbc8e2aa533725",
+    "adminPagesAttested": []
+  },
+  "pages": [
+    {
+      "page": 1,
+      "imageSha256": "a30c399f39c2ec600c6f55eb7fd69ed8965bb5dd584e0e6ef0b83a528355f8f6",
+      "units": [
+        {
+          "id": "p01.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "ערכי פערי פסים של חומרים בתפזורת",
+          "targets": [
+            "theory:N9-c1-explain"
+          ],
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
+        },
+        {
+          "id": "p01.u2",
+          "kind": "table",
+          "disposition": "corrected",
+          "label": "טבלת ייחוס לפערים בתפזורת; ערך GaSb מהמקור הנוסף",
+          "targets": [
+            "theory:N9-bulk-table"
+          ],
+          "rationale": "הטבלה מעגנת את השוואת החומרים. 0.73 eV ל־GaSb סביב 300 K נשען על המקור החיצוני שסומן בשיעור, לא תעתיק העמוד."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "imageSha256": "b2e77cfcf883801da85191a90d3ee2ac3f16e35489625cf1ebf995c2e62ce1e5",
+      "units": [
+        {
+          "id": "p02.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "דוגמה לסינתזה בתמיסה או לשיקוע",
+          "targets": [
+            "theory:N9-c2-explain"
+          ],
+          "rationale": "דוגמת סינתזה, לא השוואה מבוקרת של הזרקה חמה מול חימום הדרגתי."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "imageSha256": "b96ef93c545434d96c4a490a2cfd94cc81706c18f0c4eb100e92abe1c5fea1d2",
+      "units": [
+        {
+          "id": "p03.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "דוגמה לתנאים המשפיעים על דרך היווצרות החלקיק",
+          "targets": [
+            "theory:N9-c2-explain"
+          ],
+          "rationale": "דוגמת סינתזה, לא השוואה מבוקרת של הזרקה חמה מול חימום הדרגתי."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "imageSha256": "da33ffd4aa86023647555ec1cbec740344ec26c6ad8949603299f03d4e353d6e",
+      "units": [
+        {
+          "id": "p04.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "הזרקה חמה לעומת חימום הדרגתי",
+          "targets": [
+            "theory:N9-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "imageSha256": "90887b4e90bb701ef56596f4de281477b2f96dfd30f121847ae3eb8fd5729c2e",
+      "units": [
+        {
+          "id": "p05.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "הזרקה חמה לעומת חימום הדרגתי",
+          "targets": [
+            "theory:N9-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "imageSha256": "c467c2c5fafae8238fe51a383d8f7a7498c76872bd680c0b3e646afd644f2a31",
+      "units": [
+        {
+          "id": "p06.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "המחשה של מסלולי היווצרות בחימום או בהזרקה",
+          "targets": [
+            "theory:N9-c2-explain"
+          ],
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "imageSha256": "76f0db5c8520d74883643a639c30cf08b78aa3358077157c14a8e22335a0fe87",
+      "units": [
+        {
+          "id": "p07.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "כימיית חומר המוצא ותנאים בתחילת התגובה",
+          "targets": [
+            "theory:N9-c2-explain"
+          ],
+          "rationale": "עמוד על חומרי מוצא; מעקב אופטי בפועל מופיע בעמוד 91."
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "imageSha256": "4cdf13cc3315fc36ffa384321a47422b1dd4ba790d80fba5029cfff8fb4e46b8",
+      "units": [
+        {
+          "id": "p08.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מדידת התפתחות ספקטרלית עם התגובה",
+          "targets": [
+            "theory:N9-c4-explain"
+          ],
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "imageSha256": "07b56028e66c86a767f44b44a18879aafa9075e47de82955a1013c7260825971",
+      "units": [
+        {
+          "id": "p09.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "התאמת הגודל לחומר",
+          "targets": [
+            "theory:N9-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p09.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מעקב אופטי ומגבלותיו",
+          "targets": [
+            "theory:N9-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "imageSha256": "004f044d93531d5d4d416e698404638a4f9a3f9ec903b838672a780a06125279",
+      "units": [
+        {
+          "id": "p10.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "התאמת הגודל לחומר",
+          "targets": [
+            "theory:N9-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "imageSha256": "d65da0c9acae062b1ade10d0c8aaade09642209f039f691b97002c8cdbc61efa",
+      "units": [
+        {
+          "id": "p11.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "השוואת מבני ליבה ומעטפת",
+          "targets": [
+            "theory:N9-c3-explain"
+          ],
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "imageSha256": "4cde7a3a7982ff0e01e0290c6505541da4d2160e3dad3d3f6440340cb34ec079",
+      "units": [
+        {
+          "id": "p12.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "דוגמאות לפאזות גבישיות ומורפולוגיה של CdSe",
+          "targets": [
+            "theory:N9-c3-explain"
+          ],
+          "rationale": "אפיון פאזות וצורות, לא הוכחה להפחתת מלכודות או לפסיבציה."
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "imageSha256": "0f3f20b69a5690838699f709762e5e68fe0c2c75a4d234afa13d1142215f6a02",
+      "units": [
+        {
+          "id": "p13.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "דוגמאות לפאזות גבישיות ומורפולוגיה של CdSe",
+          "targets": [
+            "theory:N9-c3-explain"
+          ],
+          "rationale": "אפיון פאזות וצורות, לא הוכחה להפחתת מלכודות או לפסיבציה."
+        }
+      ]
+    }
+  ],
+  "lessonAdditions": [
+    {
+      "id": "a1",
+      "targets": [
+        "theory:N9-c1-example",
+        "theory:N9-t12",
+        "theory:N9-c2-example",
+        "theory:N9-c3-example",
+        "theory:N9-c4-example",
+        "theory:N9-bulk-table-note",
+        "theory:N9-takeaway",
+        "worked:1",
+        "worked:2",
+        "worked:3",
+        "worked:4",
+        "quiz:1",
+        "quiz:2",
+        "quiz:3",
+        "quiz:4",
+        "quiz:5",
+        "quiz:6",
+        "quiz:7",
+        "quiz:8",
+        "quiz:9",
+        "quiz:10",
+        "quiz:11"
+      ],
+      "rationale": "Original examples, checks, diagrams, table adaptations and explanations supported by the topic bibliography. Independent full-topic review remains pending."
+    }
+  ]
+}

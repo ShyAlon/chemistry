@@ -3,29 +3,29 @@
   "course": "nano",
   "topic": "N18",
   "source": {
-    "sha256": "9023c2e8198f2e589f3ab39082c6341e616eb4727c38e2fd1d4690a3e032f4ac",
+    "sha256": "2b6a38335a9a07c0c7627c0c261fb651ef7ddb1a49aea89423515503b77af906",
     "kind": "multi-file-deck",
-    "pageCount": 2,
-    "locatorScheme": "Local page indexes enumerate source.files.pages in order, using physical PDF pages. Image hashes are Poppler 100-dpi PNG renders. Only the listed units are claimed.",
+    "pageCount": 3,
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. PNG digests use the author-provided evidence-100dpi cache. Selected source evidence; no whole-page completeness claim.",
     "files": [
       {
         "file": "Chapter3_PV.pdf",
         "sha256": "c0803bf49dadcc8d76254f7eeb4a4cc805ae7fe60dead89c9ece8e5e5a1ffa5b",
-        "pages": "21,22",
+        "pages": "21,22,25",
         "firstPage": 1
       }
     ]
   },
   "authoredBy": [
-    "agent-01M89RY0MXDEQWC4Q42F62CKET"
+    "codex-nano-expansion-20261217"
   ],
   "semanticReview": {
     "status": "done",
-    "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
-    "sourceSha256": "9023c2e8198f2e589f3ab39082c6341e616eb4727c38e2fd1d4690a3e032f4ac",
-    "contentSha256": "37f8ad352742b84972171021c39ff0052bc7a704d52da3f9062e8e3cc2d56f2e",
-    "unitMapSha256": "057722dbefbbfd774895a9f6ec42b243a7a3311df7eea14c6c6e5b159b9c6a50",
-    "figuresSha256": "902f16f924e13554a52e078d3a4bd1953188fcd639baeb75856fedecd69520f7",
+    "reviewer": "01M8GEVBDSEA5PPXE7N970KQYF",
+    "sourceSha256": "2b6a38335a9a07c0c7627c0c261fb651ef7ddb1a49aea89423515503b77af906",
+    "contentSha256": "453b0cfceb214e4d8664a56a71619995033e88ecf50ea9e988f5c5d2cd6b7385",
+    "unitMapSha256": "16d34a5ed7b79fe2c3b1bc342678fb2193efd3e68cf2913d2b3dd304ebd3bb6b",
+    "figuresSha256": "1b18e95a7a36bc28dbe22bad2346b54cf46bd9e3932015802afbc8e2aa533725",
     "adminPagesAttested": []
   },
   "pages": [
@@ -37,11 +37,41 @@
           "id": "p01.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "בליעה ויכולת איסוף לפני התאחות",
+          "label": "פער אנרגיה הוא פשרה אופטית",
           "targets": [
-            "theory:N18-t01"
+            "theory:N18-c1-explain"
           ],
-          "rationale": "Adapted concept only; private source artwork is not reproduced."
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p01.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מקדם בליעה ועובי",
+          "targets": [
+            "theory:N18-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p01.u3",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אורך דיפוזיה ואיכות החומר",
+          "targets": [
+            "theory:N18-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p01.u4",
+          "kind": "table",
+          "disposition": "adapted",
+          "label": "שיקולי תכנון של בולע וממשקים",
+          "targets": [
+            "theory:N18-device-table"
+          ],
+          "rationale": "Original comparison rewritten as an HTML table; original private page and layout remain outside the repository."
         }
       ]
     },
@@ -53,11 +83,37 @@
           "id": "p02.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "זמינות, יציבות, בטיחות ויכולת ייצור",
+          "label": "זמינות, יציבות וייצור",
           "targets": [
-            "theory:N18-t04"
+            "theory:N18-c4-explain"
           ],
-          "rationale": "Adapted concept only; private source artwork is not reproduced."
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p02.u2",
+          "kind": "table",
+          "disposition": "adapted",
+          "label": "שיקולי זמינות, יציבות וייצור",
+          "targets": [
+            "theory:N18-practical-table"
+          ],
+          "rationale": "Original comparison rewritten as an HTML table; original private page and layout remain outside the repository."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "imageSha256": "f1f7e3e5c61c14a29613319f495514706226d354effa3a0774b07c37b32fc62d",
+      "units": [
+        {
+          "id": "p03.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "עובי ושכבות בדוגמה של מבנה תא",
+          "targets": [
+            "theory:N18-c2-explain"
+          ],
+          "rationale": "העמוד ממחיש בחירת עובי ומבנה, ואינו גוזר את חוק הבליעה או קובע את מקדמיו."
         }
       ]
     }
@@ -66,18 +122,25 @@
     {
       "id": "a1",
       "targets": [
-        "theory:N18-t02",
-        "theory:N18-t03"
-      ],
-      "rationale": "Original equal-absorption prediction, schematic redraw and conditional explanation."
-    },
-    {
-      "id": "a2",
-      "targets": [
+        "theory:N18-c1-example",
+        "theory:N18-t03",
+        "theory:N18-c2-example",
+        "theory:N18-c3-example",
+        "theory:N18-c4-example",
+        "theory:N18-device-table-note",
+        "theory:N18-practical-table-note",
+        "theory:N18-takeaway",
         "worked:1",
-        "quiz:1"
+        "worked:2",
+        "worked:3",
+        "worked:4",
+        "quiz:1",
+        "quiz:2",
+        "quiz:3",
+        "quiz:4",
+        "quiz:5"
       ],
-      "rationale": "Original application and qualitative knowledge check."
+      "rationale": "Original examples, checks, diagrams, table adaptations and explanations supported by the topic bibliography. Independent full-topic review remains pending."
     }
   ]
 }

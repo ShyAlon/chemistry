@@ -1,6 +1,12 @@
 // Existing outcomes only. No visits, drafts or analytics.
-export const SCHEMA=1,MAX_RECORDS=96,clone=x=>structuredClone(x);
-export const recordId=(course,topic)=>`${course}~${topic}`;
+export const SCHEMA=1,MAX_RECORDS=104,clone=x=>structuredClone(x);
+// Nano's rewritten quizzes start a new storage generation, without changing
+// lesson IDs, question IDs, or the keys and records of any other course.
+export const NANO_PROGRESS_SUFFIX='~v2';
+export const LEGACY_NANO_PROGRESS_LIMIT=20;
+export const retiredNanoProgress=id=>/^nano~N(?:[1-9]|1[0-9]|20)$/.test(id);
+export const MAX_STORED_RECORDS=MAX_RECORDS+LEGACY_NANO_PROGRESS_LIMIT;
+export const recordId=(course,topic)=>`${course}~${topic}${course==='nano'?NANO_PROGRESS_SUFFIX:''}`;
 export function buildManifest(courses,sessions){
  const out={};for(const c of courses)for(const t of c.topics)out[recordId(c.id,t.id)]={course:c.id,topic:t.id,kind:'topic',questions:Object.fromEntries(t.quiz.map(q=>[q.id,q.type]))};
  for(const s of sessions)out[recordId('84102',s.id)]={course:'84102',topic:s.id,kind:'practice',questions:Object.fromEntries(s.questions.map(q=>[q.id,'mcq'])),correct:s.questions.map(q=>q.correct)};

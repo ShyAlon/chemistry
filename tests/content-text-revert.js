@@ -3,6 +3,7 @@ import {restoreInorganicWording} from './inorganic-wording-fixture.js';
 // Content-text sweep (page, recitation, lecture and slide names, period wording, typo fixes) rewrote
 // strings in audited topics. The fixture holds the exact reviewed wording of every string that sweep changed,
 // keyed by course, topic and JSON path, so the older baselines can still be reconstructed byte for byte.
+const nanoBefore=JSON.parse(readFileSync(new URL('./fixtures/nano-before-expansion.json',import.meta.url)));
 const before=JSON.parse(readFileSync(new URL('./fixtures/content-text-before.json',import.meta.url)));
 const baselineFigures=new Set(JSON.parse(readFileSync(new URL('./fixtures/content-text-baseline-figures.json',import.meta.url))));
 // A removed topic-level source line comes back right after the title, where it sat in the reviewed baseline.
@@ -17,7 +18,10 @@ export function restoreP8Quiz4(t,courseId){
  return t;
 }
 export function revertContentText(topic,courseId){
- const t=structuredClone(topic);
+ // Nano was intentionally rewritten in December 2026. Restore only that
+ // course for historical baseline proofs; nano-lessons.test.js checks live content.
+ const historical=(/^N\d+$/.test(topic.id)&&(!courseId||courseId==='nano'))?nanoBefore.topics.find(t=>t.id===topic.id):null;
+ const t=structuredClone(historical||topic);
  restoreInorganicWording(t,courseId);
  // Figure blocks added after the baseline list was frozen sit mid-array; the fixture paths address the array without them. Every figure id not in the frozen baseline list is therefore removed, so later additive figures need no registration here.
  if(t.content?.theory)t.content.theory=t.content.theory.filter(b=>!(b.style==='Figure'&&!baselineFigures.has(b.figure)));
@@ -48,6 +52,6 @@ export function revertContentText(topic,courseId){
  return t;
 }
 export function revertCourseText(course){
- const c=structuredClone(course);const list=before.courses[c.id];if(list)apply(c,list);
+ const c=structuredClone(course.id==='nano'?nanoBefore:course);const list=before.courses[c.id];if(list)apply(c,list);
  c.topics=c.topics.map(t=>revertContentText(t,c.id));return c;
 }

@@ -20,6 +20,22 @@
     "package.json",
     "package-lock.json"
    ]
+  },
+  "nano": {
+   "roots": [
+    "figures-nano.jsx",
+    "figures-nano-visual.jsx",
+    "figures-nano-pv.jsx",
+    "figures-nano-pv-materials.jsx",
+    "figures-nano-concepts.jsx",
+    "style.css",
+    "NanoReferences.jsx",
+    "nano-references.css"
+   ],
+   "extraFiles": [
+    "package.json",
+    "package-lock.json"
+   ]
   }
  },
  "topicFigureNote": "Per-topic figure binding for GC1 topics whose figures render through figures-gc1.jsx (a wrapper over figures.jsx plus figures-gc1-extra.jsx). Closure rules as figureBinding. Other 84101 topics keep the legacy two-file hash. 84102/P13 renders its figure through figures-radii.jsx (wired in main.jsx), outside figures.jsx.",
@@ -83,76 +99,6 @@
   "84102/P17": {
    "roots": [
     "figures-inorg15.jsx"
-   ],
-   "extraFiles": [
-    "package.json",
-    "package-lock.json"
-   ]
-  },
-  "nano/N14": {
-   "roots": [
-    "figures-nano-pv.jsx",
-    "style.css"
-   ],
-   "extraFiles": [
-    "package.json",
-    "package-lock.json"
-   ]
-  },
-  "nano/N15": {
-   "roots": [
-    "figures-nano-pv.jsx",
-    "style.css"
-   ],
-   "extraFiles": [
-    "package.json",
-    "package-lock.json"
-   ]
-  },
-  "nano/N16": {
-   "roots": [
-    "figures-nano-pv.jsx",
-    "style.css"
-   ],
-   "extraFiles": [
-    "package.json",
-    "package-lock.json"
-   ]
-  },
-  "nano/N17": {
-   "roots": [
-    "figures-nano-pv.jsx",
-    "style.css"
-   ],
-   "extraFiles": [
-    "package.json",
-    "package-lock.json"
-   ]
-  },
-  "nano/N18": {
-   "roots": [
-    "figures-nano-pv-materials.jsx",
-    "style.css"
-   ],
-   "extraFiles": [
-    "package.json",
-    "package-lock.json"
-   ]
-  },
-  "nano/N19": {
-   "roots": [
-    "figures-nano-pv-materials.jsx",
-    "style.css"
-   ],
-   "extraFiles": [
-    "package.json",
-    "package-lock.json"
-   ]
-  },
-  "nano/N20": {
-   "roots": [
-    "figures-nano-pv-materials.jsx",
-    "style.css"
    ],
    "extraFiles": [
     "package.json",
@@ -241,20 +187,7 @@
   "84102/P1",
   "84102/P4",
   "84102/P11",
-  "84102/P12",
-  "nano/N1",
-  "nano/N2",
-  "nano/N3",
-  "nano/N4",
-  "nano/N5",
-  "nano/N6",
-  "nano/N7",
-  "nano/N8",
-  "nano/N9",
-  "nano/N10",
-  "nano/N11",
-  "nano/N12",
-  "nano/N13"
+  "84102/P12"
  ],
  "authorAliases": [
   [

@@ -1,0 +1,517 @@
+{
+  "schema": 2,
+  "course": "nano",
+  "topic": "N24",
+  "source": {
+    "sha256": "6219884fa30d1fdc36e883ca819879419e6066822e35abd6a42cc523cf2b8904",
+    "kind": "multi-file-deck",
+    "pageCount": 27,
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. PNG digests use the author-provided evidence-100dpi cache. Selected source evidence; no whole-page completeness claim.",
+    "files": [
+      {
+        "file": "Chapter3_PV.pdf",
+        "sha256": "c0803bf49dadcc8d76254f7eeb4a4cc805ae7fe60dead89c9ece8e5e5a1ffa5b",
+        "pages": "84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,114,7",
+        "firstPage": 1
+      }
+    ]
+  },
+  "authoredBy": [
+    "codex-nano-expansion-20261217"
+  ],
+  "semanticReview": {
+    "status": "done",
+    "reviewer": "01M8GEVBDSEA5PPXE7N970KQYF",
+    "sourceSha256": "6219884fa30d1fdc36e883ca819879419e6066822e35abd6a42cc523cf2b8904",
+    "contentSha256": "dc73e1f7de3bcba5546c9e9c015a702b239aadef0ac120558240e47714d2ef9b",
+    "unitMapSha256": "bc743561b375cd9406890c115a995aafdae9334928c87917ef6acb59eba64caa",
+    "figuresSha256": "1b18e95a7a36bc28dbe22bad2346b54cf46bd9e3932015802afbc8e2aa533725",
+    "adminPagesAttested": []
+  },
+  "pages": [
+    {
+      "page": 1,
+      "imageSha256": "691c2fb56b011054fa79503a2a089e7b2ffdc4940dcdbdca0c07d0bc753fd711",
+      "units": [
+        {
+          "id": "p01.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "הצבע בולע והתחמוצת מוליכה",
+          "targets": [
+            "theory:N24-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "imageSha256": "45828b915b71230aedce3323af0b4a89f585edd0f1692462f2392486db98ba5e",
+      "units": [
+        {
+          "id": "p02.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "הצבע בולע והתחמוצת מוליכה",
+          "targets": [
+            "theory:N24-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "imageSha256": "576e9138102d0b53b98dd89e2d5cd55d8b4d85ab7a822f5474b2c7cc529ba477",
+      "units": [
+        {
+          "id": "p03.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "הצבע בולע והתחמוצת מוליכה",
+          "targets": [
+            "theory:N24-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "imageSha256": "08a05e27e94b6b60595d8db262e225eafe76b135844397db789f4f539ec14b49",
+      "units": [
+        {
+          "id": "p04.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "הצבע בולע והתחמוצת מוליכה",
+          "targets": [
+            "theory:N24-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "imageSha256": "aa50faf441b29ebb6fd3ac8b9ba8ea22498340268488c32d33ec8b4fa8a85e6f",
+      "units": [
+        {
+          "id": "p05.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "הצבע בולע והתחמוצת מוליכה",
+          "targets": [
+            "theory:N24-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p05.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "דוגמת תכנון צבע לתא רגיש לצבע",
+          "targets": [
+            "theory:N24-c1-explain"
+          ],
+          "rationale": "העמוד עוסק בצבע ובקישור שלו, לא במעגל החידוש המלא."
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "imageSha256": "2534f90874d39d812200e00b11e740d1e9fc0f60b9789ae00e54d27b512d34fa",
+      "units": [
+        {
+          "id": "p06.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "הצבע בולע והתחמוצת מוליכה",
+          "targets": [
+            "theory:N24-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p06.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מבנה אלקטרוני של מולקולות צבע",
+          "targets": [
+            "theory:N24-c1-explain"
+          ],
+          "rationale": "העמוד עוסק בצבע ובקישור שלו, לא במעגל החידוש המלא."
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "imageSha256": "55c9d5f4e27f04bda2fc21d217e414ac1425e56bbea3752ac8f7c19ea6930686",
+      "units": [
+        {
+          "id": "p07.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "הצבע בולע והתחמוצת מוליכה",
+          "targets": [
+            "theory:N24-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p07.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "קשירת צבע לפני שטח תחמוצת",
+          "targets": [
+            "theory:N24-c1-explain"
+          ],
+          "rationale": "העמוד עוסק בצבע ובקישור שלו, לא במעגל החידוש המלא."
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "imageSha256": "866ab2809831079108a7979b4aaa0a6f585a07868d64df57421d786ece2bd088",
+      "units": [
+        {
+          "id": "p08.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "דוגמת ספקטרום IPCE נמדד",
+          "targets": [
+            "theory:N24-c4-explain"
+          ],
+          "rationale": "תוצאה ספקטרלית לדוגמה; הפירוק לגורמים מופיע בעמוד 7."
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "imageSha256": "948d7670f9c2f4c96cb0e4f973b2deb8c3239833561cf5342249502a43693018",
+      "units": [
+        {
+          "id": "p09.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "טבלת ביצועי התקנים בתנאי AM1.5",
+          "targets": [
+            "theory:N24-c4-explain"
+          ],
+          "rationale": "מדדי ביצוע לדוגמה, לא ספקטרום IPCE או גזירת הנוסחה."
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "imageSha256": "384aef6a0e3716bc2e2b718d095642bc2fd8c8a08384093ed7ef63d588f74c48",
+      "units": [
+        {
+          "id": "p10.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מעגל הזרקה וחידוש צבע בעזרת מתווך",
+          "targets": [
+            "theory:N24-c2-explain"
+          ],
+          "rationale": "איור ישיר של העברת מטען במעגל החידוש; ההסבר מבדיל בין התמיסה והמגע הנגדי."
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "imageSha256": "664c8239884ae87ea3739fba5ab3c1d6b397019f30656999c0f295165cc1b4ee",
+      "units": [
+        {
+          "id": "p11.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תחרות בין זמנים",
+          "targets": [
+            "theory:N24-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "imageSha256": "efbbf38e40dff6be2e92ee3cdbff56c1395e67418e626280a57b1efbc2408bd7",
+      "units": [
+        {
+          "id": "p12.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תחרות בין זמנים",
+          "targets": [
+            "theory:N24-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "imageSha256": "dce59c0de67b12bdcc96e78c348ed78342a6de4a7dc6fcbfeeead6f055c74a30",
+      "units": [
+        {
+          "id": "p13.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "דוגמאות למולקולות צבע אורגניות",
+          "targets": [
+            "theory:N24-c4-explain"
+          ],
+          "rationale": "דוגמה למרכיב או לארכיטקטורה מסוימת; אינה מקור לנוסחת IPCE או הוכחה להשפעה של משתנה יחיד."
+        }
+      ]
+    },
+    {
+      "page": 14,
+      "imageSha256": "f4f16f81d5e86fb0d64f2338dcc546795477fc779b0c076c171ab6df0e373e7f",
+      "units": [
+        {
+          "id": "p14.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "טבלת ביצועים של צבעים אורגניים לפי מבנה",
+          "targets": [
+            "theory:N24-c4-explain"
+          ],
+          "rationale": "דוגמה למרכיב או לארכיטקטורה מסוימת; אינה מקור לנוסחת IPCE או הוכחה להשפעה של משתנה יחיד."
+        }
+      ]
+    },
+    {
+      "page": 15,
+      "imageSha256": "894481b01bd4c67e33ca84fe7b6b873368648d2efc4a854fb10f47560334bf6c",
+      "units": [
+        {
+          "id": "p15.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "שילוב צבעים בעלי בליעה משלימה",
+          "targets": [
+            "theory:N24-c4-explain"
+          ],
+          "rationale": "דוגמה למרכיב או לארכיטקטורה מסוימת; אינה מקור לנוסחת IPCE או הוכחה להשפעה של משתנה יחיד."
+        }
+      ]
+    },
+    {
+      "page": 16,
+      "imageSha256": "78ada3b1dcfa03f73f43a3f751169e14ab1837787af1020495c57bcd006d932a",
+      "units": [
+        {
+          "id": "p16.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "השוואת תחמוצות בתאים רגישים לצבע",
+          "targets": [
+            "theory:N24-c4-explain"
+          ],
+          "rationale": "דוגמה למרכיב או לארכיטקטורה מסוימת; אינה מקור לנוסחת IPCE או הוכחה להשפעה של משתנה יחיד."
+        }
+      ]
+    },
+    {
+      "page": 17,
+      "imageSha256": "9b19fbfb65d88613ecdcdb210f45d0a01445cbe476650ee7cba073f72485b932",
+      "units": [
+        {
+          "id": "p17.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "יישור אנרגטי בהחלפת התחמוצת",
+          "targets": [
+            "theory:N24-c4-explain"
+          ],
+          "rationale": "דוגמה למרכיב או לארכיטקטורה מסוימת; אינה מקור לנוסחת IPCE או הוכחה להשפעה של משתנה יחיד."
+        }
+      ]
+    },
+    {
+      "page": 18,
+      "imageSha256": "5eb1ff6e7b7ca32de2432fb53b8ceaf691ee7deaf32dc5ad912bc88f74b60f60",
+      "units": [
+        {
+          "id": "p18.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "דוגמת תחמוצת ליבה–מעטפת",
+          "targets": [
+            "theory:N24-c4-explain"
+          ],
+          "rationale": "דוגמה למרכיב או לארכיטקטורה מסוימת; אינה מקור לנוסחת IPCE או הוכחה להשפעה של משתנה יחיד."
+        }
+      ]
+    },
+    {
+      "page": 19,
+      "imageSha256": "f069c5d7a0e8c81b1f5f84431dfffcabdbc47844268f0b224eba5f796ad59c89",
+      "units": [
+        {
+          "id": "p19.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "דוגמאות לתאים עם אלקטרוליט כמעט מוצק",
+          "targets": [
+            "theory:N24-c4-explain"
+          ],
+          "rationale": "דוגמה למרכיב או לארכיטקטורה מסוימת; אינה מקור לנוסחת IPCE או הוכחה להשפעה של משתנה יחיד."
+        }
+      ]
+    },
+    {
+      "page": 20,
+      "imageSha256": "a2b93a445ed239ec781f2720b624143db38be989686cabad807b29f3e767d04f",
+      "units": [
+        {
+          "id": "p20.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "השוואת מוליכי חורים ואלקטרוליטים מוצקים",
+          "targets": [
+            "theory:N24-c4-explain"
+          ],
+          "rationale": "דוגמה למרכיב או לארכיטקטורה מסוימת; אינה מקור לנוסחת IPCE או הוכחה להשפעה של משתנה יחיד."
+        }
+      ]
+    },
+    {
+      "page": 21,
+      "imageSha256": "a91941d46752d4503ff4d32cec64a367d6e10766037fa989ce9b319c8e8c61a8",
+      "units": [
+        {
+          "id": "p21.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "דוגמת מבנה תא עם שכבות מוצקות",
+          "targets": [
+            "theory:N24-c4-explain"
+          ],
+          "rationale": "דוגמה למרכיב או לארכיטקטורה מסוימת; אינה מקור לנוסחת IPCE או הוכחה להשפעה של משתנה יחיד."
+        }
+      ]
+    },
+    {
+      "page": 22,
+      "imageSha256": "16cfaca250f2f17fed381dc4be3ffc86f4887de80551eb75c49ee137c9a28fd2",
+      "units": [
+        {
+          "id": "p22.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "דוגמת חומרים ומגעים בתא מוצק",
+          "targets": [
+            "theory:N24-c4-explain"
+          ],
+          "rationale": "דוגמה למרכיב או לארכיטקטורה מסוימת; אינה מקור לנוסחת IPCE או הוכחה להשפעה של משתנה יחיד."
+        }
+      ]
+    },
+    {
+      "page": 23,
+      "imageSha256": "3a872cd9c8064e916f9793df9ee235ee1a8b4198e1ab35967da5bd63635d6368",
+      "units": [
+        {
+          "id": "p23.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מגבלות עובי וחדירה בתאים מוצקים",
+          "targets": [
+            "theory:N24-c4-explain"
+          ],
+          "rationale": "דוגמה למרכיב או לארכיטקטורה מסוימת; אינה מקור לנוסחת IPCE או הוכחה להשפעה של משתנה יחיד."
+        }
+      ]
+    },
+    {
+      "page": 24,
+      "imageSha256": "89ad9dd68f14ed8b3a4e9bebdf18975e5128bd1528a7b66e04b90668049128dc",
+      "units": [
+        {
+          "id": "p24.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "ביצועי תאים עם תחמוצות ומתווכים שונים",
+          "targets": [
+            "theory:N24-c4-explain"
+          ],
+          "rationale": "דוגמה למרכיב או לארכיטקטורה מסוימת; אינה מקור לנוסחת IPCE או הוכחה להשפעה של משתנה יחיד."
+        }
+      ]
+    },
+    {
+      "page": 25,
+      "imageSha256": "0b2a81798f84b2bf12685fbf5f059d2f77abc52b3ac69b404f9945d10569e1c9",
+      "units": [
+        {
+          "id": "p25.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "דוגמאות לתאים רגישים לצבע על מצע גמיש",
+          "targets": [
+            "theory:N24-c4-explain"
+          ],
+          "rationale": "דוגמה למרכיב או לארכיטקטורה מסוימת; אינה מקור לנוסחת IPCE או הוכחה להשפעה של משתנה יחיד."
+        }
+      ]
+    },
+    {
+      "page": 26,
+      "imageSha256": "7ce3beb5cab5f399bfbb7b7c36c772fe2f10f91d25f02494eb8d3ac28dc3ebf3",
+      "units": [
+        {
+          "id": "p26.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "התפתחות היסטורית של מבני תאים רגישים לצבע",
+          "targets": [
+            "theory:N24-c1-explain"
+          ],
+          "rationale": "דוגמה למרכיב או לארכיטקטורה מסוימת; אינה מקור לנוסחת IPCE או הוכחה להשפעה של משתנה יחיד."
+        }
+      ]
+    },
+    {
+      "page": 27,
+      "imageSha256": "1c1e5e4194a471d31459792244c736150193f8f4a1f8ae0a180f70cda5b9b859",
+      "units": [
+        {
+          "id": "p27.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "פירוק IPCE לבליעה, הזרקה ואיסוף",
+          "targets": [
+            "theory:N24-c4-explain"
+          ],
+          "rationale": "העמוד מציג במפורש את הפירוק. ההתניה בין השלבים והנחת ההפסדים בתרגיל מסבירות את השימוש במודל."
+        }
+      ]
+    }
+  ],
+  "lessonAdditions": [
+    {
+      "id": "a1",
+      "targets": [
+        "theory:N24-c1-example",
+        "theory:N24-c2-example",
+        "theory:N24-diagram",
+        "theory:N24-c3-example",
+        "theory:N24-c4-example",
+        "theory:N24-takeaway",
+        "worked:1",
+        "worked:2",
+        "worked:3",
+        "worked:4",
+        "quiz:1",
+        "quiz:2",
+        "quiz:3",
+        "quiz:4"
+      ],
+      "rationale": "Original examples, checks, diagrams, table adaptations and explanations supported by the topic bibliography. Independent full-topic review remains pending."
+    }
+  ]
+}

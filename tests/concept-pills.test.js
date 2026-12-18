@@ -64,7 +64,7 @@ test('automatic concepts cover exactly the reviewed topic IDs without changing l
  assert.deepEqual(seen,{
   '84101/G10':[1,0],'84101/G11':[1,1],'84101/G12':[9,2],'84101/G13':[6,1],'84101/G14':[5,0],
   'nano/N3':[2,2],'solid-state/SS2':[3,0],
-  'general-chemistry-2/E2':[1,0],'general-chemistry-2/E3':[2,0],'general-chemistry-2/E8':[10,5],'general-chemistry-2/E9':[33,14],'general-chemistry-2/E11':[2,0],
+  'general-chemistry-2/E2':[1,0],'general-chemistry-2/E3':[2,0],'general-chemistry-2/E8':[13,10],'general-chemistry-2/E9':[25,14],'general-chemistry-2/E11':[2,0],
  });
 });
 

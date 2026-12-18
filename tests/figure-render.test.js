@@ -29,7 +29,7 @@ const {gc2VisualFigures,qLeft,lcSolve,eqExtent,abDirectionK,abDirectionGap,fmtK,
 const {gc2E45Figures,weakAcidExact,weakAcidExactW,weakAcidApprox,hhPh,bufferRatioAfter,fmtSci,phCalcSpec,bufferSpec}=await import(path.join(tmp,'figures-gc2-visual-e45.js'));
 const {gc2E6Figures,titStrongStrong,titWeakStrong,titWeakBaseAcid,titPolyProtic,exactTitPh}=await import(path.join(tmp,'figures-gc2-visual-e6.js'));
 const {gc2E7Figures,kspS,kspSCommonAB,kspToolSpec}=await import(path.join(tmp,'figures-gc2-visual-e7.js'));
-const {gc2E8Figures,heatQ,pvWorkConst,pvWorkIso,calToolSpec}=await import(path.join(tmp,'figures-gc2-visual-e8.js'));
+const {gc2E8Figures,heatQ,pvWorkConst,pvWorkIso,calToolSpec,WATER_HEATING_CURVE}=await import(path.join(tmp,'figures-gc2-visual-e8.js'));
 const {gc2E9Figures,choose,oneSideFraction,gibbs,crossoverT,kFromG,fmtSci:fmtSci9,microSpec,gibbsSpec}=await import(path.join(tmp,'figures-gc2-visual-e9.js'));
 const {gc2E10Figures,conc,halfLife,successiveHalfLives,linearQuantity,rateFactor,linesSpec,halvesSpec,K_LESSON}=await import(path.join(tmp,'figures-gc2-visual-e10.js'));
 const {gc2E11Figures,kRatio,barrier,deltaH,mmFraction,arrSpec,catSpec,mmSpec}=await import(path.join(tmp,'figures-gc2-visual-e11.js'));
@@ -597,4 +597,15 @@ test('Sulphate formal charge agrees for both Lewis drawings without showing the 
    assert.equal(svg.includes('ΣFC = ?'),t<.56);assert.equal(svg.includes('ΣFC = −2 = q'),t>=.56);
   }
  }
+});
+
+
+test('GC2 E8 one-atmosphere heating curve uses consistent phase-change geometry and labels',()=>{
+ const b=WATER_HEATING_CURVE;
+ assert.deepEqual(b,[[0,-10],[0.38,0],[6.39,0],[13.92,100],[54.62,100],[55.34,120]]);
+ assert.equal((b[2][0]-b[1][0]).toFixed(2),'6.01');
+ assert.equal((b[4][0]-b[3][0]).toFixed(1),'40.7');
+ assert.equal((b[5][0]-b[4][0]).toFixed(2),'0.72');
+ const html=render(React.createElement(gc2E8Figures['thermo-heating-curve'],{}));
+ assert.match(html,/40[.]7/);assert.match(html,/6[.]01/);assert.match(html,/אטמוספרי אחד/);assert.doesNotMatch(html,/44[.]0|שובר/);
 });

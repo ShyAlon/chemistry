@@ -29,10 +29,10 @@
  ],
  "semanticReview": {
   "status": "done",
-  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
+  "reviewer": "01M8GEVBDSEA5PPXE7N970KQYF",
   "sourceSha256": "53a8179eac7d216ee2cc912ccbc5c32884771b32621fa7fa989724dd0f0aff20",
-  "contentSha256": "9be9f7a2eb8ea99758603ab63b5f993504d5b73f22db91bddb5502494e67e33a",
-  "unitMapSha256": "0914990ab43b681161e0990fe96b2d8e53d1fa25b29eccbf56d8130adfaeb403",
+  "contentSha256": "02ca2b03125de7211838f2d04981900ba44f29e8f1135792aa0f1eb05aa4ec81",
+  "unitMapSha256": "df961f5217112d1a867c37e8b221de91150da4a3aa3ccae9aa3e60f8943fa950",
   "figuresSha256": "7130606b44754c144921ae6dc9888c9b32a4c868f21854cdfadb6d78ca397a48",
   "adminPagesAttested": []
  },
@@ -584,7 +584,7 @@
       "theory:E9-t26",
       "theory:E9-t30"
      ],
-     "rationale": "Slide anomaly: the printed substitution drops the minus sign on dGf Mg(OH)2 (833.5, should be -833.5); the slide result -95.5 matches -833.5. Worked 12 uses -833.5."
+     "rationale": "Slide drops the minus sign on Mg(OH)₂ formation energy; −833.5 yields −95.5 kJ/mol. Source K rounds to 5e16; recomputed learner K is 5.4e16."
     }
    ]
   },

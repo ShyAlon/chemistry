@@ -89,26 +89,27 @@ export function ThermoFirstLaw({accent}){
   </Fig>;
 }
 
-// Heating curve of one mole of water with the lesson's transition enthalpies on the plateaus.
+// Heating curve of one mole at 1 atm. Cumulative heat in kJ/mol, temperature in °C.
+export const WATER_HEATING_CURVE=[[0,-10],[0.38,0],[6.39,0],[13.92,100],[54.62,100],[55.34,120]];
 export function ThermoHeatingCurve({accent}){
-  const segs=[[0,0.38],[0.38,6.39],[6.39,13.92],[13.92,57.92],[57.92,58.64]];
-  const Ts=[-10,0,0,100,100,120];
   const X=q=>80+q/60*380,Y=Tq=>240-(Tq+20)/150*180;
-  const pts=[[X(0),Y(-10)],[X(0.38),Y(0)],[X(6.39),Y(0)],[X(13.92),Y(100)],[X(57.92),Y(100)],[X(58.64),Y(120)]];
-  const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join('');
-  return <Fig viewBox="0 -26 560 320" label="עקומת חימום של מול מים: קרח מתחמם, מישור ההתכה ב-6.01 קילוג'ול למול, מים מתחממים, מישור האידוי ב-44 קילוג'ול למול, וקיטור מתחמם. במישורים הטמפרטורה קבועה">
-    <T x={280} y={8} size={13} fill={C.ink}>עקומת חימום של מול מים</T>
+  const [[,t0],[qFusionStart,tFusion],[qFusionEnd],[qVapStart,tVap],[qVapEnd],[qEnd]]=WATER_HEATING_CURVE;
+  const fusion=(qFusionEnd-qFusionStart).toFixed(2), vaporization=(qVapEnd-qVapStart).toFixed(1);
+  const d=WATER_HEATING_CURVE.map(([q,t],i)=>(i?'L':'M')+X(q).toFixed(1)+','+Y(t).toFixed(1)).join('');
+  const title=`עקומת החימום של מול מים בלחץ אטמוספרי אחד: קרח מתחמם מ־${t0} מעלות צלזיוס, התכה ב־0 מעלות דורשת ${fusion} קילוג׳ול למול, ואיוד בסביבות 100 מעלות דורש ${vaporization} קילוג׳ול למול. הטמפרטורה קבועה במעברי הפאזה; לאחר האיוד הקיטור מתחמם עד 120 מעלות.`;
+  return <Fig viewBox="0 -26 560 320" label={title}>
+    <T x={202} y={24} size={13} fill={C.ink}>עקומת חימום של מול מים בלחץ אטמוספרי אחד</T>
     <L x1={80} y1={240} x2={460} y2={240} stroke={C.line}/><L x1={80} y1={60} x2={80} y2={240} stroke={C.line}/>
-    {[0,100].map(Tq=><g key={Tq}><T x={70} y={Y(Tq)+4} anchor="end" ltr size={10} fill={C.mut}>{Tq}</T></g>)}
+    {[tFusion,tVap].map(Tq=><g key={Tq}><T x={70} y={Y(Tq)+4} anchor="end" ltr size={10} fill={C.mut}>{Tq}</T></g>)}
     <T x={44} y={54} ltr size={11} fill={C.mut}>°C</T>
     <T x={270} y={258} ltr size={11} fill={C.mut}>kJ/mol</T>
     <Curve d={d} stroke={accent||BLUE} w={2.5}/>
-    <T x={X(7.2)} y={Y(0)+14} anchor="start" ltr size={10} fill={GREEN}>ΔH_fus = 6.01</T>
-    <T x={(X(13.92)+X(57.92))/2} y={Y(100)-10} ltr size={10} fill={C.warn}>ΔH_vap = 44.0</T>
+    <T x={X(qFusionEnd)+4} y={Y(tFusion)+14} anchor="start" ltr size={10} fill={GREEN}>{`ΔH_fus = ${fusion}`}</T>
+    <T x={X((qVapStart+qVapEnd)/2)} y={Y(tVap)-10} ltr size={10} fill={C.warn}>{`ΔH_vap = ${vaporization}`}</T>
     <T x={X(3.2)} y={Y(-13)} size={10} fill={C.ink}>קרח</T>
     <T x={X(8.5)} y={Y(75)} size={10} fill={C.ink}>מים</T>
-    <T x={X(57.5)} y={Y(112)} anchor="end" size={10} fill={C.ink}>קיטור</T>
-    <T x={280} y={286} size={11} fill={C.mut}>במישורים הטמפרטורה קבועה והחום שובר או בונה קשרים</T>
+    <T x={X(qEnd)-4} y={Y(117)} anchor="end" size={10} fill={C.ink}>קיטור</T>
+    <T x={280} y={286} size={11} fill={C.mut}>במקטעים האופקיים הפאזה משתנה והטמפרטורה קבועה</T>
   </Fig>;
 }
 

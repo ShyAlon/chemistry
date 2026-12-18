@@ -28,11 +28,11 @@
  ],
  "semanticReview": {
   "status": "done",
-  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
+  "reviewer": "01M8GEVBDSEA5PPXE7N970KQYF",
   "sourceSha256": "c20933f5d5a38663503baf32a085a30696310db8fe7a6a5237e820151cafd569",
-  "contentSha256": "2744dc8b2a36bfe26e9e2cb3e7ebfa40acaf3db06d6c06502cab7c291dd04ba1",
-  "unitMapSha256": "837c87338b1b286531deed0816e444f747ebf07287e79596b31f78c0f1fbd844",
-  "figuresSha256": "d39a7678e317ab582b4c10e309200e220c8db8a8d5a7c180fd2c6710f49ea39c",
+  "contentSha256": "bb324d2715b760c655bf1cebe783696838d652dabda6d62ecf7929e6dab435e8",
+  "unitMapSha256": "9c65741b7bef49190ad55e76d5c0d145a332ec5ec687e3292494f9e8c9b19769",
+  "figuresSha256": "ff1a8a6f20caba77cdcb6ae1a5688d257f55fee02bef0273235b8d2e9f20ca83",
   "adminPagesAttested": [
    1
   ]
@@ -728,7 +728,8 @@
      "targets": [
       "theory:E8-t27",
       "theory:E8-t28"
-     ]
+     ],
+     "rationale": "Source: 44.0 kJ/mol at standard temperature and 6.01 for fusion. The 1 atm curve separately uses 40.7 at boiling and is authored."
     }
    ]
   },
@@ -1233,7 +1234,7 @@
    "targets": [
     "theory:E8-t47"
    ],
-   "rationale": "Own water heating curve with the lesson transition enthalpies; not from the slides."
+   "rationale": "Authored constant-1-atm heating curve. The 40.7 kJ/mol normal-boiling interval is distinct from the 25 °C reference-state example; the diagram is not an additional source p44 claim."
   },
   {
    "id": "a08",

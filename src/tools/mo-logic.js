@@ -1,7 +1,8 @@
 // Molecular orbital tool logic: diatomic molecules and ions of period 1 and 2 atoms (course 84102, topics P15 and P16).
-// Course rules used: valence electrons only (the 1s core pair cancels), 2s mixes with 2s and 2p with 2p, sigma2p is below
-// pi2p when an atom is O, F or Ne (O2 family), otherwise pi2p is below sigma2p (N2 family, also CN and BN type pairs),
-// the more electronegative atom has the lower atomic orbitals, bond order = (bonding - antibonding) / 2.
+// Simplified teaching models: valence electrons only (the 1s core pair cancels), 2s mixes with 2s and 2p with 2p.
+// The calculator uses one of two 2p orderings; their labels refer to the homonuclear teaching diagrams.
+// For heteronuclear pairs the ordering shown is a model assumption, not a rule for real molecules.
+// The more electronegative atom is drawn with lower atomic orbitals. Bond order = (bonding - antibonding) / 2.
 export const VALENCE={H:1,He:2,Li:1,Be:2,B:3,C:4,N:5,O:6,F:7,Ne:8};
 const PERIOD={H:1,He:1,Li:2,Be:2,B:2,C:2,N:2,O:2,F:2,Ne:2};
 // Pauling electronegativity for the atoms that can differ in a pair. He and Ne have none, so only He2 and Ne2 are supported.
@@ -85,9 +86,10 @@ export function moResult(raw){
  const order=filled.map(l=>l.label).join(' < ');
  const chargeTerm=charge>0?` − ${charge}`:charge<0?` + ${-charge}`:'';
  const why2=period===1?'באטומים של מחזור 1 יש רק אורביטל 1s, ולכן נוצרים רק σ1s קושר ו־σ*1s אנטי־קושר.'
-  :oFamily?`${homo?`${a} הוא O, F או Ne`:'לפחות אחד מהאטומים הוא O, F או Ne'}, לכן σ2p מתחת ל־π2p (משפחת O₂).`
-  :(homo&&['Li','Be'].includes(a)?`ב־${a}₂ ממלאים רק את σ2s ואת σ*2s, והסדר של σ2p ו־π2p לא משנה. משתמשים בסדר של משפחת N₂.`
-   :`אין O, F או Ne בזוג, לכן π2p מתחת ל־σ2p (משפחת N₂, בגלל ערבוב s−p). זה נכון גם לזוגות כמו CN ו־BN.`);
+  :!homo?`בדיאגרמה הפשוטה שמציג הכלי, ${oFamily?'σ2p מתחת ל־π2p (סדר משפחת O₂)':'π2p מתחת ל־σ2p (סדר משפחת N₂)'}. זהו סדר הרמות שנבחר למודל, לא כלל למולקולות הטרו־גרעיניות.`
+  :oFamily?'בדיאגרמות ההומו־גרעיניות הנלמדות כאן עבור O₂, F₂ ו־Ne₂, אורביטל σ2p נמצא מתחת לאורביטלי π2p (סדר משפחת O₂).'
+  :['Li','Be'].includes(a)?`ב־${a}₂ ממלאים רק את σ2s ואת σ*2s, והסדר של σ2p ו־π2p לא משנה. משתמשים בסדר של משפחת N₂.`
+  :'בדיאגרמות ההומו־גרעיניות הנלמדות כאן עבור B₂, C₂ ו־N₂, אורביטלי π2p נמצאים מתחת לאורביטל σ2p (סדר משפחת N₂, בגלל ערבוב s−p).';
  const steps=[
   {title:'סופרים אלקטרוני ערכיות',lines:[`${a} ${VALENCE[a]} + ${b} ${VALENCE[b]}${chargeTerm} = ${total}`],
    why:`כל אטום תורם את אלקטרוני הערכיות שלו. יון שלילי מוסיף אלקטרונים, יון חיובי מוריד. אלקטרוני הליבה (1s) לא נספרים, כי הם ממלאים זוג קושר ואנטי־קושר שמבטלים זה את זה.`},

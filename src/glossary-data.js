@@ -14,8 +14,8 @@
 //   topic   id of the topic that teaches the term
 //   aliases extra lookup strings (optional; used by filter and search)
 //   say     how an English speaker says the term, as a respelling (optional)
-//   pillAuto   enable automatic pills for eligible lesson prose (default off)
-//   pillForms  reviewed written phrases, independent of lookup aliases
+//   pillAuto   legacy metadata; every glossary entry is now eligible automatically
+//   pillForms  additional reviewed written phrases beyond he/en/aliases
 //   pillTopicForms  shorter forms reviewed only for a course/topic route
 //   pillShared  allow other courses to use this entry unless they own its slug
 

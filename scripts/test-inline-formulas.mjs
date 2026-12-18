@@ -70,6 +70,7 @@ try{
   await setView(width,touch);await go('E9');await until(`!!${button}`);
   const text=await js(`(()=>{const b=${button},p=b.closest('p'),c=p.querySelector('.concept-pill');return {count:document.querySelectorAll('article.theory .inline-formula').length,face:b.querySelector('bdi').textContent,subs:[...b.querySelectorAll('sub')].map(s=>s.textContent),p:p.innerText,neighbor:b.parentElement.nextSibling?.textContent?.startsWith(' ('),isolated:getComputedStyle(b.parentElement).direction,rtl:getComputedStyle(p).direction,concept:c?.textContent,overflow:document.documentElement.scrollWidth>innerWidth+1}})()`);
   assert.deepEqual(text,{count:1,face:'ΔS = ΔHtr / Ttr',subs:['tr','tr'],p:E9.text.replace(/_(tr|fus|vap)/g,'$1'),neighbor:true,isolated:'ltr',rtl:'rtl',concept:'האנטרופיה',overflow:false},'the entire paragraph and its other decorations remain in order at '+width);
+  assert.ok(await js(`!${button}.closest('.concept-pill')&&!${button}.querySelector('.concept-pill')`),'registered equation takes precedence over concept pills');
   await js(`${button}.scrollIntoView({block:'center'});new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))`);
   await shot('inline-formula-closed-'+width);
   if(touch)await tap(await pos(button));

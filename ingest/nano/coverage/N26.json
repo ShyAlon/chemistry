@@ -1,0 +1,631 @@
+{
+  "schema": 2,
+  "course": "nano",
+  "topic": "N26",
+  "source": {
+    "sha256": "60d1991aa95057dc2d0ff1dc6e0c09164c4af0f875629113e89e47bef039a3bf",
+    "kind": "multi-file-deck",
+    "pageCount": 30,
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. PNG digests use the author-provided evidence-100dpi cache. Selected source evidence; no whole-page completeness claim.",
+    "files": [
+      {
+        "file": "Chapter4_Batteries.pdf",
+        "sha256": "c9bb14f828e65af241068366036c0311fd30a846348cba6b4adec4ff5945a584",
+        "pages": "8,9,10,11,12,14,15,16,17,18,19,20,22,23,24,25,26,27,28,29,30,31,32,33,34,37,38,40,42,44",
+        "firstPage": 1
+      }
+    ]
+  },
+  "authoredBy": [
+    "codex-nano-expansion-20261217"
+  ],
+  "semanticReview": {
+    "status": "done",
+    "reviewer": "01M8GEVBDSEA5PPXE7N970KQYF",
+    "sourceSha256": "60d1991aa95057dc2d0ff1dc6e0c09164c4af0f875629113e89e47bef039a3bf",
+    "contentSha256": "ce3c44fc9e4cde59652452f566c7bd6bc50a43de442eb10bd2777c29ce79b3db",
+    "unitMapSha256": "1590a0fbd2e5cf662b13fe857b5ca9737d45a938fea3f8ade797ebfed56977ae",
+    "figuresSha256": "1b18e95a7a36bc28dbe22bad2346b54cf46bd9e3932015802afbc8e2aa533725",
+    "adminPagesAttested": []
+  },
+  "pages": [
+    {
+      "page": 1,
+      "imageSha256": "499b0e76666d241a48e76781777b9b514d5e0d08de3d4249e4e41c3e4bbbe923",
+      "units": [
+        {
+          "id": "p01.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "הגדרות תא ראשוני ותא נטען",
+          "targets": [
+            "theory:N26-c3-explain"
+          ],
+          "rationale": "מציג את ההבחנה בין סוגי תאים לפי האפשרות לטעון מחדש."
+        },
+        {
+          "id": "p01.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תרשים לחיבור תאים בטור ובמקביל",
+          "targets": [
+            "theory:N26-c4-explain"
+          ],
+          "rationale": "ראיה ישירה לדפוסי החיבור. מספרי הזרם בתרשים הם להמחשה, לא נתוני דירוג כלליים."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "imageSha256": "360978f73a966030b1f678a7b4ff38b0d7d1be7a6d6ea3d77f6ed570a957f0be",
+      "units": [
+        {
+          "id": "p02.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "פריקה וטעינה",
+          "targets": [
+            "theory:N26-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p02.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מתח הפיך והקשר לאנרגיה חופשית",
+          "targets": [
+            "theory:N26-c5-explain"
+          ],
+          "rationale": "מגדיר קשר בין אנרגיה חופשית לכוח אלקטרו־מניע. אינו מדידת מתח תחת עומס."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "imageSha256": "1c2c6ae3e87a8b873474c227b9f0f761c1cf76b42537c75c2136f9747f46e428",
+      "units": [
+        {
+          "id": "p03.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מטען זמין מוגבל בכמות החומר הפעיל",
+          "targets": [
+            "theory:N26-c2-explain"
+          ],
+          "rationale": "ההשוואה בין סוגי מחוללים אינה נלמדת. היחידה המותאמת היא קיבול המטען הסופי בלבד."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "imageSha256": "4499131e1fbee9d71320135526b5f8e44b048639262794b11227081007d79bde",
+      "units": [
+        {
+          "id": "p04.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מבנה תא ומסלולי המטענים",
+          "targets": [
+            "theory:N26-c1-explain"
+          ],
+          "rationale": "איור התא נותן הקשר למסלולי המטענים; תרשים הליתיום בשיעור הוא עיבוד לימודי."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "imageSha256": "4610a0d8529c6dd8d9f19b0e288fa2e1e7995a44b98d051cc41ebbe3aff85d25",
+      "units": [
+        {
+          "id": "p05.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "קיבול, אנרגיה והספק בתנאי ייחוס",
+          "targets": [
+            "theory:N26-c2-explain"
+          ],
+          "rationale": "העמוד מסכם מדדים בסיסיים. אינטגרציית מתח משתנה היא הרחבה לימודית."
+        },
+        {
+          "id": "p05.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תגובה כימית והמתח",
+          "targets": [
+            "theory:N26-c5-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p05.u3",
+          "kind": "table",
+          "disposition": "adapted",
+          "label": "יחידות מדדי תא במודל של מתח קבוע",
+          "targets": [
+            "theory:N26-metrics-table"
+          ],
+          "rationale": "תומך ביחידות ובדוגמת מתח קבוע. אינטגרציית המתח המשתנה והמדדים הסגוליים המורחבים אינם תוצאות שנמדדו בעמוד."
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "imageSha256": "677137d862f4f85216eed7a8cf1f3112ea101e78b936c75cec4a40778d2cbefb",
+      "units": [
+        {
+          "id": "p06.u1",
+          "kind": "concept",
+          "disposition": "excluded",
+          "label": "פתיחת סעיף אריזות ומינוח במקור",
+          "targets": [],
+          "rationale": "עמוד פתיחה ואיור להקשר בלבד. אינו מקור לכלל חיבור; העוגן הטורי והמקבילי מופיע בעמוד 8.",
+          "approval": "imessage:phonemsg-01MA4ARTXDFZQFQP8KTDPSX55V"
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "imageSha256": "05651aae1f96d63a8ef685d2b4c561e12f3fa9b43310a35beb894191e9a765c6",
+      "units": [
+        {
+          "id": "p07.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מבנה ואריזה בדוגמה נבחרת של תא",
+          "targets": [
+            "theory:N26-c4-explain"
+          ],
+          "rationale": "תמונת פתיחה או דוגמת אריזה בלבד; כללי חיבור טורי ומקבילי מופיעים בעמוד פיזי 8 ולא נגזרים מהצורה."
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "imageSha256": "a3323506c7e6b2fdb5fc8a0362a7f1650cfa7d692e31fe3beac99e9eb87f05a8",
+      "units": [
+        {
+          "id": "p08.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מבנה ואריזה בדוגמה נבחרת של תא",
+          "targets": [
+            "theory:N26-c4-explain"
+          ],
+          "rationale": "תמונת פתיחה או דוגמת אריזה בלבד; כללי חיבור טורי ומקבילי מופיעים בעמוד פיזי 8 ולא נגזרים מהצורה."
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "imageSha256": "649adc1d7dd3e0190265fe087ad161fd29a7d7af642ab9a761992e90c987440c",
+      "units": [
+        {
+          "id": "p09.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מבנה ואריזה בדוגמה נבחרת של תא",
+          "targets": [
+            "theory:N26-c4-explain"
+          ],
+          "rationale": "תמונת פתיחה או דוגמת אריזה בלבד; כללי חיבור טורי ומקבילי מופיעים בעמוד פיזי 8 ולא נגזרים מהצורה."
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "imageSha256": "2861f06e200e2f469415a5153fd3ca32543d4834e7d607cc9c97b038942ae647",
+      "units": [
+        {
+          "id": "p10.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מבנה ואריזה בדוגמה נבחרת של תא",
+          "targets": [
+            "theory:N26-c4-explain"
+          ],
+          "rationale": "תמונת פתיחה או דוגמת אריזה בלבד; כללי חיבור טורי ומקבילי מופיעים בעמוד פיזי 8 ולא נגזרים מהצורה."
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "imageSha256": "fefc1054ce788852f60948af4fbe000c29e3b848eddab2090dbf426ddd97a1b5",
+      "units": [
+        {
+          "id": "p11.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מבנה ואריזה בדוגמה נבחרת של תא",
+          "targets": [
+            "theory:N26-c4-explain"
+          ],
+          "rationale": "תמונת פתיחה או דוגמת אריזה בלבד; כללי חיבור טורי ומקבילי מופיעים בעמוד פיזי 8 ולא נגזרים מהצורה."
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "imageSha256": "baf35e524a42b9def28fc4b860ecfe40586d2fa377188f8a5c29e0515362c5d0",
+      "units": [
+        {
+          "id": "p12.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מבנה ואריזה בדוגמה נבחרת של תא",
+          "targets": [
+            "theory:N26-c4-explain"
+          ],
+          "rationale": "תמונת פתיחה או דוגמת אריזה בלבד; כללי חיבור טורי ומקבילי מופיעים בעמוד פיזי 8 ולא נגזרים מהצורה."
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "imageSha256": "c04e2e79c2cddfb7303bb22e1db4f4ed2154f81a4562767a5c82eb6235650b6f",
+      "units": [
+        {
+          "id": "p13.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "קיבול, הספק ואנרגיה",
+          "targets": [
+            "theory:N26-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 14,
+      "imageSha256": "f128eab2dae5ba02f21bda393f579e914fc1dacecb5cdf733594df0b4e69f49c",
+      "units": [
+        {
+          "id": "p14.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "קיבול, הספק ואנרגיה",
+          "targets": [
+            "theory:N26-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 15,
+      "imageSha256": "e73d3e3d5c5be13a6e7d9b4fa9e3ba015e5e3ed31a4b650099bfe0df3ac83a65",
+      "units": [
+        {
+          "id": "p15.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תאים ראשוניים וכימיות שונות",
+          "targets": [
+            "theory:N26-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p15.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מאפייני תאי עופרת–חומצה בדוגמאות",
+          "targets": [
+            "theory:N26-c3-explain"
+          ],
+          "rationale": "דוגמת כימיה או תנאי פעולה. חצאי התגובה נתמכים בנפרד, ואין להסיק שכל סוללה תרמית נטענת."
+        }
+      ]
+    },
+    {
+      "page": 16,
+      "imageSha256": "c1a09f632fa06c056ac063a5b24fd9ebc5b11f3746090c10fb446970d403e979",
+      "units": [
+        {
+          "id": "p16.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תאים ראשוניים וכימיות שונות",
+          "targets": [
+            "theory:N26-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p16.u2",
+          "kind": "concept",
+          "disposition": "excluded",
+          "label": "תתי־סוגים של עופרת–חומצה ועומק פריקה",
+          "targets": [],
+          "rationale": "הקשר למקרים שאינם נלמדים בשיעור; לא נדרש לשם ההבחנה הכללית בין הכימיות.",
+          "approval": "imessage:phonemsg-01MA4ARTXDFZQFQP8KTDPSX55V"
+        }
+      ]
+    },
+    {
+      "page": 17,
+      "imageSha256": "88c21ac1ad803ba32f17a3e23df008ee4d0219a242f45814baae664a96a6e765",
+      "units": [
+        {
+          "id": "p17.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תאים ראשוניים וכימיות שונות",
+          "targets": [
+            "theory:N26-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p17.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תגובה בין שתי אלקטרודות בתא עופרת–חומצה",
+          "targets": [
+            "theory:N26-c5-explain"
+          ],
+          "rationale": "מתוך הדוגמה נלמד הקשר הכללי בין תגובות האלקטרודות למתח; חצאי התגובות המסוימים אינם מובאים בשיעור."
+        }
+      ]
+    },
+    {
+      "page": 18,
+      "imageSha256": "6225dbdd774da444ae8b0efaefc35b22707359c8783aa470c189599ddc7c47a4",
+      "units": [
+        {
+          "id": "p18.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תאים ראשוניים וכימיות שונות",
+          "targets": [
+            "theory:N26-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p18.u2",
+          "kind": "concept",
+          "disposition": "excluded",
+          "label": "רקע על סוללות תרמיות ונתרן–גופרית",
+          "targets": [],
+          "rationale": "ההיסטוריה ודוגמאות של תאים תרמיים ראשוניים אינן נלמדות; לא ראיה לסיווג כל תא נתרן–גופרית.",
+          "approval": "imessage:phonemsg-01MA4ARTXDFZQFQP8KTDPSX55V"
+        }
+      ]
+    },
+    {
+      "page": 19,
+      "imageSha256": "45ac8dbfbc564b33c8d1e0c891aec4be366ce9cc7f2664f3b08869ec954faef1",
+      "units": [
+        {
+          "id": "p19.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תאים ראשוניים וכימיות שונות",
+          "targets": [
+            "theory:N26-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p19.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תגובה כימית בשתי אלקטרודות בתא נתרן–גופרית",
+          "targets": [
+            "theory:N26-c5-explain"
+          ],
+          "rationale": "הקשר הכללי בין תגובות האלקטרודות למתח הוא היחידה הנלמדת, לא משוואות חצאי התגובה של הדוגמה."
+        }
+      ]
+    },
+    {
+      "page": 20,
+      "imageSha256": "e7e460724bfb9f75899a21d07971c402a957e6278be6564c3439f69244706e7b",
+      "units": [
+        {
+          "id": "p20.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תאים ראשוניים וכימיות שונות",
+          "targets": [
+            "theory:N26-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p20.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "הובלת יוני נתרן באלקטרוליט קרמי",
+          "targets": [
+            "theory:N26-c1-explain"
+          ],
+          "rationale": "ממחיש מסלול יונים בכימיית נתרן–גופרית. אין להחליף נתרן בליתיום או להכליל לכל אלקטרוליט."
+        }
+      ]
+    },
+    {
+      "page": 21,
+      "imageSha256": "83e92a2f09870bdcc47d2e186ad8fca5d8efaa924ae8255ccf942342e9f801e7",
+      "units": [
+        {
+          "id": "p21.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תאים ראשוניים וכימיות שונות",
+          "targets": [
+            "theory:N26-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 22,
+      "imageSha256": "58c1eed984172de14b3ee2bc0550b874f382667ffd7c8e58d92f2781da5b327e",
+      "units": [
+        {
+          "id": "p22.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תאים ראשוניים וכימיות שונות",
+          "targets": [
+            "theory:N26-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 23,
+      "imageSha256": "cf8f180a0a1bee2bebe4c23372f545c4752cf74397465b1111d3c2a5b5655610",
+      "units": [
+        {
+          "id": "p23.u1",
+          "kind": "concept",
+          "disposition": "excluded",
+          "label": "דוגמאות היסטוריות לפריסה ברשת",
+          "targets": [],
+          "rationale": "חומר הקשר שאינו מותאם לשיעור. השיעור מזכיר שיקולי בחירה כלליים אך אינו מציג דוגמאות פריסה או אומדני מחיר.",
+          "approval": "imessage:phonemsg-01MA4ARTXDFZQFQP8KTDPSX55V"
+        }
+      ]
+    },
+    {
+      "page": 24,
+      "imageSha256": "e41e9f180b50ab7c639717423f1e46208c8b8351415e5cbd14708ce6ef83d0c1",
+      "units": [
+        {
+          "id": "p24.u1",
+          "kind": "concept",
+          "disposition": "excluded",
+          "label": "טכנולוגיות נלוות לאגירה ברשת",
+          "targets": [],
+          "rationale": "חומר הקשר שאינו מותאם לשיעור. השיעור מזכיר שיקולי בחירה כלליים אך אינו מציג דוגמאות פריסה או אומדני מחיר.",
+          "approval": "imessage:phonemsg-01MA4ARTXDFZQFQP8KTDPSX55V"
+        }
+      ]
+    },
+    {
+      "page": 25,
+      "imageSha256": "477cc915a905e3bef9b8ce2abafcf0884c0a3cad1914284d462e6882721894ef",
+      "units": [
+        {
+          "id": "p25.u1",
+          "kind": "concept",
+          "disposition": "excluded",
+          "label": "תחזית עלויות היסטורית",
+          "targets": [],
+          "rationale": "חומר הקשר שאינו מותאם לשיעור. השיעור מזכיר שיקולי בחירה כלליים אך אינו מציג דוגמאות פריסה או אומדני מחיר.",
+          "approval": "imessage:phonemsg-01MA4ARTXDFZQFQP8KTDPSX55V"
+        }
+      ]
+    },
+    {
+      "page": 26,
+      "imageSha256": "6bfe7defac942f11b68e6fce633fec90a39646a5bcbd606212d767274866d60e",
+      "units": [
+        {
+          "id": "p26.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "דוגמאות לתא ליתיום ראשוני ולתא ליתיום נטען",
+          "targets": [
+            "theory:N26-c3-explain"
+          ],
+          "rationale": "מציג שתי דוגמאות להבחנה ראשוני–משני; לא כלל לגבי כל תא המכיל ליתיום מתכתי."
+        }
+      ]
+    },
+    {
+      "page": 27,
+      "imageSha256": "4af909b71004f509342e8d350073436c2796f482d1699a3601d47cf1f6648f47",
+      "units": [
+        {
+          "id": "p27.u1",
+          "kind": "concept",
+          "disposition": "excluded",
+          "label": "מבנה תא ליתיום־מתכתי פולימרי",
+          "targets": [],
+          "rationale": "המבנה הפולימרי המסוים אינו נלמד. אין להסיק ממנו כלל על תאים ראשוניים מול נטענים.",
+          "approval": "imessage:phonemsg-01MA4ARTXDFZQFQP8KTDPSX55V"
+        }
+      ]
+    },
+    {
+      "page": 28,
+      "imageSha256": "0c4faec28f639c7a2b982919478b34204a86a57e637b85694583d515b5cb6d21",
+      "units": [
+        {
+          "id": "p28.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "פריקה וטעינה",
+          "targets": [
+            "theory:N26-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 29,
+      "imageSha256": "9fa04cc2a7a81af345bfcf0579109ce5ec1eccd56b14da93325310d2f54493ba",
+      "units": [
+        {
+          "id": "p29.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "קיבול סגולי: הכמות מחולקת במסה מוגדרת",
+          "targets": [
+            "theory:N26-c2-explain"
+          ],
+          "rationale": "העמוד ממחיש מכנה ברמת חומר אלקטרודה. השיעור מבחין בינו לבין ערך של תא שלם."
+        }
+      ]
+    },
+    {
+      "page": 30,
+      "imageSha256": "b56d3a997f3f833ba01a02fed964436004db1d1cfde189f6de1b18dfa28f80d8",
+      "units": [
+        {
+          "id": "p30.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "שינוי הפוטנציאל במהלך פריקה בדוגמה",
+          "targets": [
+            "theory:N26-c2-explain"
+          ],
+          "rationale": "המקור מציג פוטנציאל אלקטרודה, לא מתח מארז. היחידה הנלמדת היא השינוי במהלך פריקה, לא ערכים של תא שלם."
+        }
+      ]
+    }
+  ],
+  "lessonAdditions": [
+    {
+      "id": "a1",
+      "targets": [
+        "theory:N26-c1-example",
+        "theory:N26-c2-example",
+        "theory:N26-diagram",
+        "theory:N26-c3-example",
+        "theory:N26-c4-example",
+        "theory:N26-c5-example",
+        "theory:N26-metrics-table-note",
+        "theory:N26-takeaway",
+        "worked:1",
+        "worked:2",
+        "worked:3",
+        "worked:4",
+        "worked:5",
+        "quiz:1",
+        "quiz:2",
+        "quiz:3",
+        "quiz:4"
+      ],
+      "rationale": "Original examples, checks, diagrams, table adaptations and explanations supported by the topic bibliography. Independent full-topic review remains pending."
+    }
+  ]
+}

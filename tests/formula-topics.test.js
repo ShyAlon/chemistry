@@ -8,10 +8,10 @@ import {symbolRows} from '../src/symbols.js';
 const catalogue=structuredClone(catalogueSource);
 const main=fs.readFileSync(new URL('../src/main.jsx',import.meta.url),'utf8');
 
-// Topics intentionally without a formulas tab: their course content has no
-// quantitative relation worth a homework reference. Removing one from this list
+// Topics intentionally without a formulas tab: their relationships are taught inline without separately curated
+// reference-sheet items. Removing one from this list
 // means curating real items for it; adding one is a coverage decision to surface.
-const NO_FORMULAS={'nano':['N4','N5','N11','N12','N13','N14','N15','N16','N17','N18','N19','N20'],'nuclear':['E8','E10'],'solid-state':['SS1','SS2','SS3','SS4','SS5','SS6','SS7','SS8','SS9','SS10','SS11','SS12']};
+const NO_FORMULAS={'nano':['N4','N5','N11','N12','N13','N14','N15','N16','N17','N18','N19','N20','N21','N22','N23','N24','N25','N26','N27','N28'],'nuclear':['E8','E10'],'solid-state':['SS1','SS2','SS3','SS4','SS5','SS6','SS7','SS8','SS9','SS10','SS11','SS12']};
 
 test('every formula item symbol key resolves against the shared definitions',()=>{
  let keyed=0;

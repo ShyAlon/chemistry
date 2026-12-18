@@ -1,135 +1,221 @@
 {
- "schema": 2,
- "course": "nano",
- "topic": "N14",
- "source": {
-  "sha256": "e36ba386708ba6e24c2c7222ca030eb8dcaaec44681a98d0c0da44ced44429fc",
-  "kind": "multi-file-deck",
-  "pageCount": 5,
-  "locatorScheme": "Local page indexes enumerate source.files.pages in order, using physical PDF pages. Image hashes are from Poppler pdftoppm 100-dpi PNG renders. Coverage is the mapped units only, not whole-deck completion.",
-  "files": [
-   {
-    "file": "Chapter3_PV.pdf",
-    "sha256": "c0803bf49dadcc8d76254f7eeb4a4cc805ae7fe60dead89c9ece8e5e5a1ffa5b",
-    "pages": "3,4,5,6,11",
-    "firstPage": 1
-   }
-  ]
- },
- "authoredBy": [
-  "agent-01M89RY0MXDEQWC4Q42F62CKET"
- ],
- "semanticReview": {
-  "status": "done",
-  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
-  "sourceSha256": "e36ba386708ba6e24c2c7222ca030eb8dcaaec44681a98d0c0da44ced44429fc",
-  "contentSha256": "78d3980d431d9002abd26cea9c21b644e26df398c71cdc294cb262fa9b7ba132",
-  "unitMapSha256": "1e41f30591d2891fec2f068eaab936381caa9782cce184a5d8daa018192e2b31",
-  "figuresSha256": "00c94aae4dec9ef96f33361ab9f7e1a499474638ebcc88b447758b41e7b115d3",
-  "adminPagesAttested": []
- },
- "pages": [
-  {
-   "page": 1,
-   "imageSha256": "c6a605e6efaf106957081990bbc9c9453e8183ce853b50f0261b7f08f3c2c474",
-   "units": [
-    {
-     "id": "p01.u1",
-     "kind": "claim",
-     "disposition": "adapted",
-     "label": "ההקשר הסביבתי להפקת חשמל סולארי",
-     "targets": [
-      "theory:N14-t09"
-     ],
-     "rationale": "Original beginner-level explanation or diagram; source artwork not reproduced."
-    }
-   ]
+  "schema": 2,
+  "course": "nano",
+  "topic": "N14",
+  "source": {
+    "sha256": "c35af0559df5c341031cd12b233cfeb59a902c9f6cce82774c6fe883063ac88a",
+    "kind": "multi-file-deck",
+    "pageCount": 9,
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. PNG digests use the author-provided evidence-100dpi cache. Selected source evidence; no whole-page completeness claim.",
+    "files": [
+      {
+        "file": "Chapter3_PV.pdf",
+        "sha256": "c0803bf49dadcc8d76254f7eeb4a4cc805ae7fe60dead89c9ece8e5e5a1ffa5b",
+        "pages": "5,6,7,8,9,10,11,12,18",
+        "firstPage": 1
+      }
+    ]
   },
-  {
-   "page": 2,
-   "imageSha256": "600a7d8f3aae5edd2ec3b25438f32a026f3ca6039570112940285574b8e3b508",
-   "units": [
-    {
-     "id": "p02.u1",
-     "kind": "figure",
-     "disposition": "adapted",
-     "label": "משאב שמש לעומת צריכה; המרה ואגירה",
-     "targets": [
-      "theory:N14-t01",
-      "theory:N14-t03",
-      "theory:N14-t09"
-     ],
-     "rationale": "Original beginner-level explanation or diagram; source artwork not reproduced."
-    }
-   ]
+  "authoredBy": [
+    "codex-nano-expansion-20261217"
+  ],
+  "semanticReview": {
+    "status": "done",
+    "reviewer": "01M8GEVBDSEA5PPXE7N970KQYF",
+    "sourceSha256": "c35af0559df5c341031cd12b233cfeb59a902c9f6cce82774c6fe883063ac88a",
+    "contentSha256": "bf2b13af484b8249e5d588597a2d49ac142597d75c49eed80c73c1d50e9d1606",
+    "unitMapSha256": "d16e5c22be90ab2063c27aa45fc79e4bfbe38116a397d7c418d33432067ea185",
+    "figuresSha256": "1b18e95a7a36bc28dbe22bad2346b54cf46bd9e3932015802afbc8e2aa533725",
+    "adminPagesAttested": []
   },
-  {
-   "page": 3,
-   "imageSha256": "3c403901f41102a9a02c220354dfa2a7ab6cf730deefe2265ae3d8d6a4ab7d87",
-   "units": [
+  "pages": [
     {
-     "id": "p03.u1",
-     "kind": "concept",
-     "disposition": "adapted",
-     "label": "מניע למעבר לדלקים פחות מזהמים בהפקת חשמל",
-     "targets": [
-      "theory:N14-t09"
-     ],
-     "rationale": "Original beginner-level explanation or diagram; source artwork not reproduced."
-    }
-   ]
-  },
-  {
-   "page": 4,
-   "imageSha256": "63e2230fafc3a88dc765358f8c319762a1c24d4368472af7137ea40221a2cbe7",
-   "units": [
-    {
-     "id": "p04.u1",
-     "kind": "claim",
-     "disposition": "adapted",
-     "label": "אבני דרך והשוואת שיאים בתנאים תלויי מדידה",
-     "targets": [
-      "theory:N14-t09"
-     ],
-     "rationale": "Original beginner-level explanation or diagram; source artwork not reproduced."
-    }
-   ]
-  },
-  {
-   "page": 5,
-   "imageSha256": "c94cdd1cead4f8768cf772c6ebcd974a7f747fd43da4bd68cb9bcf27bf30674b",
-   "units": [
-    {
-     "id": "p05.u1",
-     "kind": "figure",
-     "disposition": "adapted",
-     "label": "תחומי ספקטרום וסף סיליקון",
-     "targets": [
-      "theory:N14-t05",
-      "theory:N14-t06"
-     ],
-     "rationale": "Original beginner-level explanation or diagram; source artwork not reproduced."
+      "page": 1,
+      "imageSha256": "3c403901f41102a9a02c220354dfa2a7ab6cf730deefe2265ae3d8d6a4ab7d87",
+      "units": [
+        {
+          "id": "p01.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "המרה פוטו־וולטאית ונתיבי הפסד",
+          "targets": [
+            "theory:N14-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
     },
     {
-     "id": "p05.u2",
-     "kind": "concept",
-     "disposition": "adapted",
-     "label": "תנאי ייחוס ומסת אוויר",
-     "targets": [
-      "theory:N14-t08"
-     ],
-     "rationale": "Original beginner-level explanation or diagram; source artwork not reproduced."
+      "page": 2,
+      "imageSha256": "63e2230fafc3a88dc765358f8c319762a1c24d4368472af7137ea40221a2cbe7",
+      "units": [
+        {
+          "id": "p02.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "השוואת ביצועים היסטורית של סוגי תאים",
+          "targets": [
+            "theory:N14-c4-explain"
+          ],
+          "rationale": "העמוד מספק הקשר היסטורי להשוואת טכנולוגיות; אינו מזהה את מסלולי ההפסד."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "imageSha256": "1c1e5e4194a471d31459792244c736150193f8f4a1f8ae0a180f70cda5b9b859",
+      "units": [
+        {
+          "id": "p03.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תנאי ייחוס להשוואה",
+          "targets": [
+            "theory:N14-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p03.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מנתון תא למערכת",
+          "targets": [
+            "theory:N14-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "imageSha256": "4df567e0e1a8442b7eecadfdf1589e927881f3fcee6df6bcbf8728cffca5e592",
+      "units": [
+        {
+          "id": "p04.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מנתון תא למערכת",
+          "targets": [
+            "theory:N14-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "imageSha256": "54ffe746be13243722c8109f69328721e0e301efecc8234750c63128a5b735eb",
+      "units": [
+        {
+          "id": "p05.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "דוגמה היסטורית לנתחי שוק של טכנולוגיות",
+          "targets": [
+            "theory:N14-c4-explain"
+          ],
+          "rationale": "נתוני שוק היסטוריים בלבד; לא נתחי שוק, ביצועים או כללי נרמול עכשוויים."
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "imageSha256": "4025e04519f39876c8b5a54e201725aeab75f782b5a0775d1ffdce03ded2e69b",
+      "units": [
+        {
+          "id": "p06.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תחזית היסטורית לגבי התפתחות השוק",
+          "targets": [
+            "theory:N14-c4-explain"
+          ],
+          "rationale": "תחזית מתקופה מסוימת, לא נתוני שוק עכשוויים ולא תנאי השוואת מערכות."
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "imageSha256": "c94cdd1cead4f8768cf772c6ebcd974a7f747fd43da4bd68cb9bcf27bf30674b",
+      "units": [
+        {
+          "id": "p07.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תנאי ייחוס להשוואה",
+          "targets": [
+            "theory:N14-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p07.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מנתון תא למערכת",
+          "targets": [
+            "theory:N14-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "imageSha256": "b07b523643eb59e8ff1305359d09cf0961c4b970ac79cecf220d12031cbf1653",
+      "units": [
+        {
+          "id": "p08.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "ספקטרום השמש וסף אנרגיה",
+          "targets": [
+            "theory:N14-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "imageSha256": "c8bcf43cf8aea94f839ab3625a3bdb117c5a47f0ba98453dae5eea1e0d86de9f",
+      "units": [
+        {
+          "id": "p09.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "ספקטרום השמש וסף אנרגיה",
+          "targets": [
+            "theory:N14-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
     }
-   ]
-  }
- ],
- "lessonAdditions": [
-  {
-   "id": "a1",
-   "targets": [
-    "theory:N14-t02"
-   ],
-   "rationale": "Original 100 W prediction prompt to elicit an energy-loss path before the reveal; the number is illustrative and not a source claim."
-  }
- ]
+  ],
+  "lessonAdditions": [
+    {
+      "id": "a1",
+      "targets": [
+        "theory:N14-c1-example",
+        "theory:N14-t03",
+        "theory:N14-c2-example",
+        "theory:N14-t06",
+        "theory:N14-c3-example",
+        "theory:N14-c4-example",
+        "theory:N14-takeaway",
+        "worked:1",
+        "worked:2",
+        "worked:3",
+        "worked:4",
+        "quiz:1",
+        "quiz:2",
+        "quiz:3",
+        "quiz:4",
+        "quiz:5"
+      ],
+      "rationale": "Original examples, checks, diagrams, table adaptations and explanations supported by the topic bibliography. Independent full-topic review remains pending."
+    }
+  ]
 }

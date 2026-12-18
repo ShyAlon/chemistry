@@ -117,6 +117,10 @@ export function searchSite(query,{limit=12}={}){
  // glossary entries. Term pages lead only when no page title matches.
  const titleHit=doc=>terms.some(t=>queryForms(t).some(f=>f.weight>=0.9&&doc.titleTokens.includes(f.form)));
  scored.sort((a,b)=>{
+  // An exact multiword term beats pages matching only a broad word such as ננו.
+  const da=!aliasPhrase&&terms.length>1&&a.doc.titleCore.replace(/[־‐–—-]/g,' ')===normalizedQuery;
+  const db=!aliasPhrase&&terms.length>1&&b.doc.titleCore.replace(/[־‐–—-]/g,' ')===normalizedQuery;
+  if(da!==db)return da?-1:1;
   const ta=a.doc.kind!=='מונח'&&titleHit(a.doc),tb=b.doc.kind!=='מונח'&&titleHit(b.doc);
   if(ta!==tb)return ta?-1:1;
   // Exact completed-title relevance beats a longer compound-term match when

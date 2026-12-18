@@ -1,5 +1,10 @@
 # Optional batteries: selected introductory concepts
 
+The three short cards below remain available independently. The December 17
+expansion also provides fuller optional lessons N26–N28, with their own worked
+examples, self-assessment and pending source-review maps. The card-specific
+coverage limits below do not describe those longer lessons.
+
 This optional study unit is separate from the scored Nanomaterials topic sequence. Its predict-and-check cards do not save attempts or count toward account progress. This is selected teaching coverage, not a complete chapter or slide-by-slide attestation. All drawings and Hebrew explanations are original. No private deck content or artwork is packaged as an asset.
 
 | Card | Course source (physical PDF pages) | Explanation |

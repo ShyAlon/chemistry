@@ -14,7 +14,7 @@ test('paper routes, entries, and peers stay within their registered course',()=>
  for(const r of ['course/84101/papers/pbse-2017','course/nano/N8','course/nano/papers/turkevich','course/nano/papers/pbse-2017/extra','course/nano/papers/co2-to-co','course/nuclear/papers/shape-2026','course/nuclear/papers/co2-to-co/extra'])assert.equal(paperFromRoute(r),null);
  assert.ok(nano.every(hasNanoComparison));assert.equal(nanoComparisonPeer(nano[0]),nano[1]);assert.equal(nanoComparisonPeer(nano[1]),nano[0]);
  assert.equal(hasNanoComparison(nuclear[0]),false);assert.equal(nanoComparisonPeer(nuclear[0]),null);
- assert.equal(catalogue.courses.find(c=>c.id==='nano').topics.length,20);
+ assert.equal(catalogue.courses.find(c=>c.id==='nano').topics.length,28);
  assert.equal(catalogue.courses.find(c=>c.id==='nuclear').topics.length,10);
 });
 test('paper guides include sourced argument, figure analysis, worked reasoning and oral checkpoints',()=>{

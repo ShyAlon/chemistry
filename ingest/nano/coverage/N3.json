@@ -1,0 +1,157 @@
+{
+  "schema": 2,
+  "course": "nano",
+  "topic": "N3",
+  "source": {
+    "sha256": "a4ffb43bffe553946eb991949bb7a0d8666b3e5a9871c11ace337641cbe5b97a",
+    "kind": "multi-file-deck",
+    "pageCount": 4,
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. PNG digests use the author-provided evidence-100dpi cache. Selected source evidence; no whole-page completeness claim.",
+    "files": [
+      {
+        "file": "Chapter2.pdf",
+        "sha256": "2fdba37f34367256fddf89c89d29e3cc0e3d058f5a8b2fb7892a7e3980d7a845",
+        "pages": "11,13,14,22",
+        "firstPage": 1
+      }
+    ]
+  },
+  "authoredBy": [
+    "codex-nano-expansion-20261217"
+  ],
+  "semanticReview": {
+    "status": "done",
+    "reviewer": "01M8GEVBDSEA5PPXE7N970KQYF",
+    "sourceSha256": "a4ffb43bffe553946eb991949bb7a0d8666b3e5a9871c11ace337641cbe5b97a",
+    "contentSha256": "4ea9217962189d29f5a6750434477744a2d080e152e7eda2471ec487b406eafe",
+    "unitMapSha256": "c857a525abb28335fad4150df58a8f78b364c94f7a464f72838048484527e47b",
+    "figuresSha256": "1b18e95a7a36bc28dbe22bad2346b54cf46bd9e3932015802afbc8e2aa533725",
+    "adminPagesAttested": []
+  },
+  "pages": [
+    {
+      "page": 1,
+      "imageSha256": "473057574ffdc229b43f4471ee98cdfa548ac87b6632632d43be474ddf0592c8",
+      "units": [
+        {
+          "id": "p01.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "רוויית יתר ברצף גרעינות אידאלי",
+          "targets": [
+            "theory:N3-c1-explain"
+          ],
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
+        },
+        {
+          "id": "p01.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "הפרדה בזמן במודל אידאלי, לא רצף מחייב",
+          "targets": [
+            "theory:N3-c2-explain"
+          ],
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
+        },
+        {
+          "id": "p01.u3",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "דוגמה לגדילה הנשלטת בידי דיפוזיה",
+          "targets": [
+            "theory:N3-c3-explain"
+          ],
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "imageSha256": "7116702b22a504caa4148c05427baf101bb9a688a94f5b4cac3b6b42ba3f44aa",
+      "units": [
+        {
+          "id": "p02.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "רוויית יתר ומחסום גרעינות",
+          "targets": [
+            "theory:N3-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "imageSha256": "574576f38df5f5ce82b2e9671887c2bfc1258771f9d4c90adb5c692f397652ae",
+      "units": [
+        {
+          "id": "p03.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "רוויית יתר ומחסום גרעינות",
+          "targets": [
+            "theory:N3-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "imageSha256": "8b1be1e1e560bc58db01617738a5e2760977aa0828073f50cc93970e5531356c",
+      "units": [
+        {
+          "id": "p04.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "הפסקת גדילה והעברת חומר בדוגמה המסוימת",
+          "targets": [
+            "theory:N3-c3-explain"
+          ],
+          "rationale": "דיון כללי על קינטיקת שטח הוא הרחבה מעבר לדוגמה."
+        },
+        {
+          "id": "p04.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "התמוססות ושיקוע מחדש, לא צבירה",
+          "targets": [
+            "theory:N3-c4-explain"
+          ],
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
+        }
+      ]
+    }
+  ],
+  "lessonAdditions": [
+    {
+      "id": "a1",
+      "targets": [
+        "theory:N3-c1-example",
+        "theory:N3-figure-3",
+        "theory:N3-c2-example",
+        "theory:N3-c3-example",
+        "theory:N3-c4-example",
+        "theory:N3-takeaway",
+        "worked:1",
+        "worked:2",
+        "worked:3",
+        "worked:4",
+        "quiz:1",
+        "quiz:2",
+        "quiz:3",
+        "quiz:4",
+        "quiz:5",
+        "quiz:6",
+        "quiz:7",
+        "quiz:8",
+        "quiz:9",
+        "quiz:10",
+        "quiz:11",
+        "quiz:12"
+      ],
+      "rationale": "Original examples, checks, diagrams, table adaptations and explanations supported by the topic bibliography. Independent full-topic review remains pending."
+    }
+  ]
+}

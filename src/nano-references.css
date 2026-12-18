@@ -1,0 +1,5 @@
+.nano-references { margin-block: 1.5rem; padding: 1rem; border: 1px solid #607088; border-radius: .6rem; min-width: 0; }
+.nano-references ul { padding-inline-start: 1.4rem; }
+.nano-references li { margin-block: 1rem; }
+.nano-references a { overflow-wrap: anywhere; line-height: 1.6; }
+.nano-references li p { margin-block: .35rem; color: #bdd6e9; }

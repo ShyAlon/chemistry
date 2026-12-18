@@ -1,0 +1,224 @@
+{
+  "schema": 2,
+  "course": "nano",
+  "topic": "N11",
+  "source": {
+    "sha256": "a556c626380a5471d2b715d88c7284bba153a440b5cf1b7c87ec28a0e060d32b",
+    "kind": "multi-file-deck",
+    "pageCount": 8,
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. PNG digests use the author-provided evidence-100dpi cache. Selected source evidence; no whole-page completeness claim.",
+    "files": [
+      {
+        "file": "Chapter2.pdf",
+        "sha256": "2fdba37f34367256fddf89c89d29e3cc0e3d058f5a8b2fb7892a7e3980d7a845",
+        "pages": "23,24,25,26,27,28,29",
+        "firstPage": 1
+      },
+      {
+        "file": "Ligands_Nanoparticles.pdf",
+        "sha256": "c805a4ce706b4b55b8edfcb11a4dc3ec1c8a09513a1e0ba1bbc1203460714013",
+        "pages": "17",
+        "firstPage": 8
+      }
+    ]
+  },
+  "authoredBy": [
+    "codex-nano-expansion-20261217"
+  ],
+  "semanticReview": {
+    "status": "done",
+    "reviewer": "01M8GEVBDSEA5PPXE7N970KQYF",
+    "sourceSha256": "a556c626380a5471d2b715d88c7284bba153a440b5cf1b7c87ec28a0e060d32b",
+    "contentSha256": "a28884afdb42856dc8cca1fb4c6703da4b7d88d40f517561a916fc4b68b3a25e",
+    "unitMapSha256": "cab85a0ab191a99328f326bc0d1445c421334e9b06ef38ca0a47c2cb3dc22e85",
+    "figuresSha256": "1b18e95a7a36bc28dbe22bad2346b54cf46bd9e3932015802afbc8e2aa533725",
+    "adminPagesAttested": []
+  },
+  "pages": [
+    {
+      "page": 1,
+      "imageSha256": "b836a92f972e0d494ae616f0003bc40030c2fb92cd579dfd8c47147b0db8fb28",
+      "units": [
+        {
+          "id": "p01.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "קישור ליגנד לפני השטח",
+          "targets": [
+            "theory:N11-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p01.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "ייצוב סטרי ואיכות הממס",
+          "targets": [
+            "theory:N11-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "imageSha256": "bf5d48136568d59bc4cf9858016de45cf4060c4b1510456ff29ebd8beef30cf0",
+      "units": [
+        {
+          "id": "p02.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "ייצוב אלקטרוסטטי וסיכוך",
+          "targets": [
+            "theory:N11-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "imageSha256": "66bef29845d05b640ab2fdc6998c76a1b080381e1ad868f535d542d5f91f0851",
+      "units": [
+        {
+          "id": "p03.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "ייצוב אלקטרוסטטי וסיכוך",
+          "targets": [
+            "theory:N11-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "imageSha256": "24a087d26d32f0338b47baa0a958439bcc822b40f5a7c69ef4d5090bbef7b2c0",
+      "units": [
+        {
+          "id": "p04.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "ייצוב אלקטרוסטטי וסיכוך",
+          "targets": [
+            "theory:N11-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "imageSha256": "8dd408adbdef9573c9c7d36ffbb0a3373d3f1276cdbde66f17d9e319c6672046",
+      "units": [
+        {
+          "id": "p05.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "ייצוב אלקטרוסטטי וסיכוך",
+          "targets": [
+            "theory:N11-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "imageSha256": "e29c688db5808a9a3c7221ffb8fe88598816274436696336eddb289b6ec51708",
+      "units": [
+        {
+          "id": "p06.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "ייצוב אלקטרוסטטי וסיכוך",
+          "targets": [
+            "theory:N11-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "imageSha256": "d80d31c14b431d44c4041ef25ae7ffc6123b69303ee6b488276056afc0e303a7",
+      "units": [
+        {
+          "id": "p07.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "קישור ליגנד לפני השטח",
+          "targets": [
+            "theory:N11-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p07.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "סוגים של חומרים מייצבים",
+          "targets": [
+            "theory:N11-c1-explain"
+          ],
+          "rationale": "רשימת מחלקות מייצבים בלבד; לא מדידה של איכות ממס."
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "imageSha256": "fff282880db9a17b417fe65a408e1dc3e199a6533a3f42ce0bdccf7498154647",
+      "units": [
+        {
+          "id": "p08.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "דוגמאות לאפיון מעטפת וליגנדים ב־NMR",
+          "targets": [
+            "theory:N11-c5-explain"
+          ],
+          "rationale": "המקור הזה תומך באפיון NMR בלבד. ההשוואה ל־FTIR ול־TGA היא השלמה לימודית."
+        }
+      ]
+    }
+  ],
+  "lessonAdditions": [
+    {
+      "id": "a1",
+      "targets": [
+        "theory:N11-c1-example",
+        "theory:N11-c2-example",
+        "theory:N11-diagram",
+        "theory:N11-c3-example",
+        "theory:N11-c4-example",
+        "theory:N11-c5-example",
+        "theory:N11-takeaway",
+        "worked:1",
+        "worked:2",
+        "worked:3",
+        "worked:4",
+        "worked:5",
+        "quiz:1",
+        "quiz:2",
+        "quiz:3",
+        "quiz:4",
+        "quiz:5",
+        "quiz:6",
+        "quiz:7",
+        "quiz:8",
+        "quiz:9",
+        "quiz:10"
+      ],
+      "rationale": "Original examples, checks, diagrams, table adaptations and explanations supported by the topic bibliography. Independent full-topic review remains pending."
+    },
+    {
+      "id": "a2",
+      "targets": [
+        "theory:N11-c4-explain"
+      ],
+      "rationale": "השוואה לימודית של החלפת ליגנדים, מגבלותיה והבדיקות הנדרשות; אינה תוצאה שנמדדה בעמוד המפרט סוגי מייצבים."
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "schema": 2,
+  "course": "nano",
+  "topic": "N2",
+  "source": {
+    "sha256": "833a4e248a709c4a9b1b51f826219d3c998f509ea13a9ac718bd6547284e6b95",
+    "kind": "multi-file-deck",
+    "pageCount": 6,
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. PNG digests use the author-provided evidence-100dpi cache. Selected source evidence; no whole-page completeness claim.",
+    "files": [
+      {
+        "file": "Chapter2.pdf",
+        "sha256": "2fdba37f34367256fddf89c89d29e3cc0e3d058f5a8b2fb7892a7e3980d7a845",
+        "pages": "61,62,83,91,92,93",
+        "firstPage": 1
+      }
+    ]
+  },
+  "authoredBy": [
+    "codex-nano-expansion-20261217"
+  ],
+  "semanticReview": {
+    "status": "done",
+    "reviewer": "01M8GEVBDSEA5PPXE7N970KQYF",
+    "sourceSha256": "833a4e248a709c4a9b1b51f826219d3c998f509ea13a9ac718bd6547284e6b95",
+    "contentSha256": "30b0bdb189f58fd77db194fa12941465af528dff3c54275d9a50d107533c21f3",
+    "unitMapSha256": "9aba5f2a4c093b2ad4c24bc71a93994c1d9ea20f17d54c6fb80bb5cb0cc11d1e",
+    "figuresSha256": "1b18e95a7a36bc28dbe22bad2346b54cf46bd9e3932015802afbc8e2aa533725",
+    "adminPagesAttested": []
+  },
+  "pages": [
+    {
+      "page": 1,
+      "imageSha256": "014b74bbf4ef3661d31d0b5fce7af576bf49aca91db879d6082ee6b9acec5504",
+      "units": [
+        {
+          "id": "p01.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "צבעים נראים בדגימות, לא מדידה ספקטרלית",
+          "targets": [
+            "theory:N2-c4-explain"
+          ],
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "imageSha256": "6cc941c9a6ffd12de674ecd91cb4d3afad32e762196a9f2792c323b22c26b90d",
+      "units": [
+        {
+          "id": "p02.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תגובת מוטות ביחסי ממדים שונים",
+          "targets": [
+            "theory:N2-c2-explain"
+          ],
+          "rationale": "ספקטרום תלוי גאומטריה; המודל של תנודת האלקטרונים הוא הרחבה הסברית."
+        },
+        {
+          "id": "p02.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "השוואת ספקטרומי צפיפות אופטית לפי יחס ממדים",
+          "targets": [
+            "theory:N2-c4-explain"
+          ],
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "imageSha256": "a30c399f39c2ec600c6f55eb7fd69ed8965bb5dd584e0e6ef0b83a528355f8f6",
+      "units": [
+        {
+          "id": "p03.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "השוואת חומר בתפזורת כקו ייחוס לכליאה",
+          "targets": [
+            "theory:N2-c1-explain"
+          ],
+          "rationale": "ערכים בתפזורת הם קו ייחוס בלבד; סקלת הכליאה מעוגנת בעמודים 92–93."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "imageSha256": "4cdf13cc3315fc36ffa384321a47422b1dd4ba790d80fba5029cfff8fb4e46b8",
+      "units": [
+        {
+          "id": "p04.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "ספקטרופוטומטריה כדוגמת מדידה אופטית",
+          "targets": [
+            "theory:N2-c4-explain"
+          ],
+          "rationale": "אינו מוכיח שבליעה, פיזור ופליטה ניתנים להחלפה."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "imageSha256": "07b56028e66c86a767f44b44a18879aafa9075e47de82955a1013c7260825971",
+      "units": [
+        {
+          "id": "p05.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "כליאה קוונטית ואנרגיית מעבר",
+          "targets": [
+            "theory:N2-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "imageSha256": "004f044d93531d5d4d416e698404638a4f9a3f9ec903b838672a780a06125279",
+      "units": [
+        {
+          "id": "p06.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "כליאה קוונטית ואנרגיית מעבר",
+          "targets": [
+            "theory:N2-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    }
+  ],
+  "lessonAdditions": [
+    {
+      "id": "a1",
+      "targets": [
+        "theory:N2-c1-example",
+        "theory:N2-t16",
+        "theory:N2-c2-example",
+        "theory:N2-c3-example",
+        "theory:N2-c4-example",
+        "theory:N2-cdse-demo",
+        "theory:N2-brus-model-detail",
+        "theory:N2-brus-model-application",
+        "theory:N2-takeaway",
+        "worked:1",
+        "worked:2",
+        "worked:3",
+        "worked:4",
+        "worked:5",
+        "quiz:1",
+        "quiz:2",
+        "quiz:3",
+        "quiz:4",
+        "quiz:5",
+        "quiz:6",
+        "quiz:7",
+        "quiz:8",
+        "quiz:9",
+        "quiz:10",
+        "quiz:11",
+        "quiz:12"
+      ],
+      "rationale": "Original examples, checks, diagrams, table adaptations and explanations supported by the topic bibliography. Independent full-topic review remains pending."
+    },
+    {
+      "id": "a2",
+      "targets": [
+        "theory:N2-c3-explain"
+      ],
+      "rationale": "הבחנה לימודית בין בליעה, פיזור ופליטה. הרחבה לימודית עצמאית; אינה נספרת ככיסוי של העמודים שבמפה."
+    }
+  ]
+}

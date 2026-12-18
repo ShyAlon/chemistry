@@ -1,4 +1,4 @@
-import {readFile,writeFile} from 'node:fs/promises';import catalogue from '#catalogue';import {sessions} from '../src/practice-sessions.js';import {buildManifest} from '../src/progress-model.js';
+import {readFile,writeFile} from 'node:fs/promises';import catalogue from '#catalogue';import {sessions} from '../src/practice-sessions.js';import {buildManifest,NANO_PROGRESS_SUFFIX} from '../src/progress-model.js';
 const courses=catalogue.courses.map(c=>({...c,topics:c.topics.map(t=>({...t,...t.content}))})),manifest=buildManifest(courses,sessions),spec=Object.fromEntries(Object.entries(manifest).map(([id,m])=>[id,m.kind==='practice'?{'@practice':true}:m.questions]));
 // Firestore evaluates a request's rules with a per-request expression budget. One flat
 // ternary chain over every record makes a late-chain id evaluate nearly the whole chain,
@@ -33,7 +33,7 @@ ${lookupFns}
         && v.score is int && v.score>=0 && v.score<=10 && v.attempts is int && v.attempts>0 && time(v);
     }
     function validProgress(id,d) { let q=questions(id);
-      return q.size()>0 && d.schema==1 && id==d.course+'~'+d.topic && d.updatedAt==request.time
+      return q.size()>0 && d.schema==1 && id==d.course+'~'+d.topic+(d.course=='nano'?${JSON.stringify(NANO_PROGRESS_SUFFIX)}:'') && d.updatedAt==request.time
         && (('@practice' in q)?practiceData(d):topicData(d,q));
     }
     match /users/{uid}/studyProgress/{id} {

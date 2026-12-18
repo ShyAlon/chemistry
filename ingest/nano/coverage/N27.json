@@ -1,0 +1,468 @@
+{
+  "schema": 2,
+  "course": "nano",
+  "topic": "N27",
+  "source": {
+    "sha256": "c1be0bb43f5a7ccc4e3f5a67cd9a0c1433ea85d0614fc18e0f2197a5c99197d2",
+    "kind": "multi-file-deck",
+    "pageCount": 22,
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. PNG digests use the author-provided evidence-100dpi cache. Selected source evidence; no whole-page completeness claim.",
+    "files": [
+      {
+        "file": "Chapter4_Batteries.pdf",
+        "sha256": "c9bb14f828e65af241068366036c0311fd30a846348cba6b4adec4ff5945a584",
+        "pages": "40,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,60,61,63,64",
+        "firstPage": 1
+      }
+    ]
+  },
+  "authoredBy": [
+    "codex-nano-expansion-20261217"
+  ],
+  "semanticReview": {
+    "status": "done",
+    "reviewer": "01M8GEVBDSEA5PPXE7N970KQYF",
+    "sourceSha256": "c1be0bb43f5a7ccc4e3f5a67cd9a0c1433ea85d0614fc18e0f2197a5c99197d2",
+    "contentSha256": "283fa8fd0700511140ac75176ce98fdb8fb2bc59c800d9c5750b1629296f2f75",
+    "unitMapSha256": "fb9e2e3c1a62caf19762e17da2269c531d073458f689340a477a5506f34e2c96",
+    "figuresSha256": "1b18e95a7a36bc28dbe22bad2346b54cf46bd9e3932015802afbc8e2aa533725",
+    "adminPagesAttested": []
+  },
+  "pages": [
+    {
+      "page": 1,
+      "imageSha256": "0c4faec28f639c7a2b982919478b34204a86a57e637b85694583d515b5cb6d21",
+      "units": [
+        {
+          "id": "p01.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אינטרקלציה ומבנה מארח",
+          "targets": [
+            "theory:N27-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "imageSha256": "9fa04cc2a7a81af345bfcf0579109ce5ec1eccd56b14da93325310d2f54493ba",
+      "units": [
+        {
+          "id": "p02.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "בחירת חומר אלקטרודה",
+          "targets": [
+            "theory:N27-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p02.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "חישוב קיבול תאורטי לפי ספירת אלקטרונים",
+          "targets": [
+            "theory:N27-c5-explain"
+          ],
+          "rationale": "השקף מחשב כ־177 mAh/g לפי מסת FePO₄. בשיעור כ־170 mAh/g מחושב במכנה שונה: מסת LiFePO₄. אין להעתיק את המכנה השגוי שבדוגמה האחרת בשקף."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "imageSha256": "1e450ab34a4bca2176f0df7beda7385d0154f5598ce55e2be50147723a5f6e4e",
+      "units": [
+        {
+          "id": "p03.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "בחירת חומר אלקטרודה",
+          "targets": [
+            "theory:N27-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p03.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "ערכי קיבול להשוואה בתנאים ובבסיסי מסה שונים",
+          "targets": [
+            "theory:N27-c2-explain"
+          ],
+          "rationale": "טבלת השוואה היסטורית, לא מקור למאזן ליתיום בתא מלא או לסדרת מדידות בתנאים שווים."
+        },
+        {
+          "id": "p03.u3",
+          "kind": "table",
+          "disposition": "adapted",
+          "label": "טבלה היסטורית של חומרי אלקטרודה",
+          "targets": [
+            "theory:N27-materials-table"
+          ],
+          "rationale": "עוגן להשוואת החומרים; שורת החישוב התאורטי והערכים המייצגים אינם שקולים למדידות זהות."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "imageSha256": "b56d3a997f3f833ba01a02fed964436004db1d1cfde189f6de1b18dfa28f80d8",
+      "units": [
+        {
+          "id": "p04.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "בחירת חומר אלקטרודה",
+          "targets": [
+            "theory:N27-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "imageSha256": "8dab94dff52439bca7fecc0ebab732146405979f291ea9e5d75d387264cd5bd0",
+      "units": [
+        {
+          "id": "p05.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "טווחי פוטנציאל שבהם האלקטרוליט פועל",
+          "targets": [
+            "theory:N27-c3-explain"
+          ],
+          "rationale": "תומך בצורך בטווח עבודה מתאים, לא בעיבוד הבדלים כמותיים ברגישות ללחות שאינם נלמדים."
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "imageSha256": "5d1a3476a51249a4305e3a5cdcc2075fa01895a65dd3c6868b5aaca6bc0f2b84",
+      "units": [
+        {
+          "id": "p06.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מנגנוני פעולה ופירוק באלקטרוליט",
+          "targets": [
+            "theory:N27-c3-explain"
+          ],
+          "rationale": "תומך בדיון באלקטרוליט ובשכבת ביניים; שכבת SEI אינה מפריד בין האלקטרודות."
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "imageSha256": "84023a9bbab7e84cd8288a3f6e752f372d7503453a448d27a029a511c6d225e4",
+      "units": [
+        {
+          "id": "p07.u1",
+          "kind": "concept",
+          "disposition": "excluded",
+          "label": "זהויות ומבנים של ממסים באלקטרוליט",
+          "targets": [],
+          "rationale": "הרכב הממסים המסוימים אינו נלמד. עמודים 46 ו־48 הם עוגנים ישירים לאלקטרוליט ולשכבת הביניים.",
+          "approval": "imessage:phonemsg-01MA4ARTXDFZQFQP8KTDPSX55V"
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "imageSha256": "09228dcecca891c4ce1ccc6e7d199fb49cda41ee0cbfb41cd5752972c07c31a6",
+      "units": [
+        {
+          "id": "p08.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "דוגמה להיווצרות שכבת ביניים באלקטרודה השלילית",
+          "targets": [
+            "theory:N27-c3-explain"
+          ],
+          "rationale": "תומך בהבחנה בין אלקטרוליט בתפזורת לשכבת תוצרי הפירוק באלקטרודה."
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "imageSha256": "ab3fe585571adee8fd9215f50e1a9eec79f83252b673ddcbd83303e65aa1e2de",
+      "units": [
+        {
+          "id": "p09.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "רכיבים של אלקטרודה מרוכבת וקולט הזרם",
+          "targets": [
+            "theory:N27-c4-explain"
+          ],
+          "rationale": "מקור ישיר להבחנה בין חומר פעיל, תוסף, מקשר וקולט הזרם."
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "imageSha256": "4c0a1b555e8d3380a0c247baddfca290ec43ac8377f490008cccc7e1b9b2d7a9",
+      "units": [
+        {
+          "id": "p10.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "החדרה כאחד ממסלולי אחסון מטען",
+          "targets": [
+            "theory:N27-c1-explain"
+          ],
+          "rationale": "ההתאמה היא לכניסת יונים למבנה מארח. השיעור אינו מלמד המרה או סגסוגות מתוך טבלה זו, ושיקוע מתכת אינו סגסוגת."
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "imageSha256": "219ed16abb76f2d364f566013a27bee11b0493d0de45f07bdbbd2a1310a415cf",
+      "units": [
+        {
+          "id": "p11.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אינטרקלציה ומבנה מארח",
+          "targets": [
+            "theory:N27-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "imageSha256": "efad002b7b17b8d4b26f18acefdb0586cb0b4cc2f531a0a441643fc29cc751d6",
+      "units": [
+        {
+          "id": "p12.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אינטרקלציה ומבנה מארח",
+          "targets": [
+            "theory:N27-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "imageSha256": "0c4faec28f639c7a2b982919478b34204a86a57e637b85694583d515b5cb6d21",
+      "units": [
+        {
+          "id": "p13.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "איור מבנה והחדרה, זהה לאיור בעמוד פיזי 40",
+          "targets": [
+            "theory:N27-c1-explain"
+          ],
+          "rationale": "מופיע פעמיים במקור עם אותו רינדור; אינו ראיה ניסויית בלתי תלויה נוספת."
+        }
+      ]
+    },
+    {
+      "page": 14,
+      "imageSha256": "1784ddd6529c1e7e9b3dfd62f1c181c63b5c0176bec213496e67b7d60181aeef",
+      "units": [
+        {
+          "id": "p14.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "בחירת חומר אלקטרודה",
+          "targets": [
+            "theory:N27-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p14.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מגמות הרכב במשפחת תחמוצות NMC",
+          "targets": [
+            "theory:N27-c2-explain"
+          ],
+          "rationale": "מציג מגמות הרכב, לא חישוב קיבול תאורטי או מאזן ליתיום בתא מלא."
+        }
+      ]
+    },
+    {
+      "page": 15,
+      "imageSha256": "a637d291f7fe230966824b1ac6e5e6636e4a49720228f2260e22a638a2366485",
+      "units": [
+        {
+          "id": "p15.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "דוגמאות של משפחות מבנים מארחים",
+          "targets": [
+            "theory:N27-c1-explain"
+          ],
+          "rationale": "הקשר למנגנון ולחומר. העמוד אינו מדידה כמותית של אורך חיים או בסיס לבחירת חומר לבדו."
+        }
+      ]
+    },
+    {
+      "page": 16,
+      "imageSha256": "09bfe8a4d5cf11cf7f85a31e3068a3be998d7f2da57e65177fb642261f43bb24",
+      "units": [
+        {
+          "id": "p16.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "הבדלים בהולכה ובפוטנציאל בין חומרים",
+          "targets": [
+            "theory:N27-c2-explain"
+          ],
+          "rationale": "עוגן להשוואת תכונות כללית. המודל האלקטרוני המפורט שבעמוד אינו מותאם לשיעור."
+        }
+      ]
+    },
+    {
+      "page": 17,
+      "imageSha256": "83dca64c016eadb661518d06acbbdfe531730f6923b9dad553a5e70a162828d6",
+      "units": [
+        {
+          "id": "p17.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "זוגות תגובה בתהליך החדרה",
+          "targets": [
+            "theory:N27-c1-explain"
+          ],
+          "rationale": "הקשר למנגנון ולחומר. העמוד אינו מדידה כמותית של אורך חיים או בסיס לבחירת חומר לבדו."
+        },
+        {
+          "id": "p17.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מבנים וזוגות החדרה בתרשים",
+          "targets": [
+            "theory:N27-c1-explain"
+          ],
+          "rationale": "אין להסיק מצב חמצון כללי לכל הרכב או מלאי ליתיום בתא מלא מתוך הסכמה."
+        }
+      ]
+    },
+    {
+      "page": 18,
+      "imageSha256": "0b5ba98e7ae32be0a48ad65fccc1d39ae7ee18803f614542d2ddbab827780d35",
+      "units": [
+        {
+          "id": "p18.u1",
+          "kind": "concept",
+          "disposition": "excluded",
+          "label": "סיווג מפורט של סוגי קשרים בחומר",
+          "targets": [],
+          "rationale": "סיווג הקשרים הוא הקשר שאינו מופיע בשיעור, ולכן אין לייחס לו כיסוי.",
+          "approval": "imessage:phonemsg-01MA4ARTXDFZQFQP8KTDPSX55V"
+        }
+      ]
+    },
+    {
+      "page": 19,
+      "imageSha256": "717bc8bd9b143609e72ec34587c73f3e9f818331d883c82df84e3cdcf78a4d40",
+      "units": [
+        {
+          "id": "p19.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "בחירת חומר אלקטרודה",
+          "targets": [
+            "theory:N27-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 20,
+      "imageSha256": "b1be45dc1f200b6bcaa06836c5a03db2e2b3b5d7daa8cc0e2958f205ee194404",
+      "units": [
+        {
+          "id": "p20.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "בחירת חומר אלקטרודה",
+          "targets": [
+            "theory:N27-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p20.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מבנה ופרופילים של LiFePO₄ ושל FePO₄",
+          "targets": [
+            "theory:N27-c1-explain"
+          ],
+          "rationale": "תומך במבנה ובתגובה; אינו קובע שיווי משקל בין האלקטרודות או מלאי ליתיום בתא מלא."
+        }
+      ]
+    },
+    {
+      "page": 21,
+      "imageSha256": "ce185531d45034e2638ecd0a3433ac1d2e23866caca76d51ead6411d2e9b98cb",
+      "units": [
+        {
+          "id": "p21.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "דוגמת חומר אלקטרודה ננומטרי",
+          "targets": [
+            "theory:N27-c2-explain"
+          ],
+          "rationale": "אינו מראה את הרכבת האלקטרודה, לחץ או נקבוביות. עמוד 49 הוא העוגן להרכב המרוכב."
+        }
+      ]
+    },
+    {
+      "page": 22,
+      "imageSha256": "14af4321a98e6b2cacb1d0b6ab7fae661cf9c790bfe77ced985c58a1613831fa",
+      "units": [
+        {
+          "id": "p22.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "דוגמת חומר אלקטרודה ננומטרי",
+          "targets": [
+            "theory:N27-c2-explain"
+          ],
+          "rationale": "אינו מראה את הרכבת האלקטרודה, לחץ או נקבוביות. עמוד 49 הוא העוגן להרכב המרוכב."
+        }
+      ]
+    }
+  ],
+  "lessonAdditions": [
+    {
+      "id": "a1",
+      "targets": [
+        "theory:N27-c1-example",
+        "theory:N27-c2-example",
+        "theory:N27-diagram",
+        "theory:N27-c3-example",
+        "theory:N27-c4-example",
+        "theory:N27-c5-example",
+        "theory:N27-materials-table-note",
+        "theory:N27-takeaway",
+        "worked:1",
+        "worked:2",
+        "worked:3",
+        "worked:4",
+        "worked:5",
+        "quiz:1",
+        "quiz:2",
+        "quiz:3",
+        "quiz:4"
+      ],
+      "rationale": "Original examples, checks, diagrams, table adaptations and explanations supported by the topic bibliography. Independent full-topic review remains pending."
+    }
+  ]
+}

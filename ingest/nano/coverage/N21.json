@@ -1,0 +1,265 @@
+{
+  "schema": 2,
+  "course": "nano",
+  "topic": "N21",
+  "source": {
+    "sha256": "16fb175259330785a6237da4d37d63767b29465807c3f00a6e718880f90bb41b",
+    "kind": "multi-file-deck",
+    "pageCount": 10,
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. PNG digests use the author-provided evidence-100dpi cache. Selected source evidence; no whole-page completeness claim.",
+    "files": [
+      {
+        "file": "Chapter3_PV.pdf",
+        "sha256": "c0803bf49dadcc8d76254f7eeb4a4cc805ae7fe60dead89c9ece8e5e5a1ffa5b",
+        "pages": "6,8,23,34,36,37,38,39,40,59",
+        "firstPage": 1
+      }
+    ]
+  },
+  "authoredBy": [
+    "codex-nano-expansion-20261217"
+  ],
+  "semanticReview": {
+    "status": "done",
+    "reviewer": "01M8GEVBDSEA5PPXE7N970KQYF",
+    "sourceSha256": "16fb175259330785a6237da4d37d63767b29465807c3f00a6e718880f90bb41b",
+    "contentSha256": "6f6eac99d9ba67a210614aba90552a2e93aac430c93acd971c19d72d4023845b",
+    "unitMapSha256": "3f65b219d7a2584d5a734680dd515a1ceb0a8d55eeb4a50cbdcebe531838f5a8",
+    "figuresSha256": "1b18e95a7a36bc28dbe22bad2346b54cf46bd9e3932015802afbc8e2aa533725",
+    "adminPagesAttested": []
+  },
+  "pages": [
+    {
+      "page": 1,
+      "imageSha256": "63e2230fafc3a88dc765358f8c319762a1c24d4368472af7137ea40221a2cbe7",
+      "units": [
+        {
+          "id": "p01.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "איך משווים טכנולוגיות",
+          "targets": [
+            "theory:N21-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "imageSha256": "4df567e0e1a8442b7eecadfdf1589e927881f3fcee6df6bcbf8728cffca5e592",
+      "units": [
+        {
+          "id": "p02.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "איך משווים טכנולוגיות",
+          "targets": [
+            "theory:N21-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "imageSha256": "a0a4a1361189811d4f890e566e6c7247763d04a61f6d0d49619909ffdd16c463",
+      "units": [
+        {
+          "id": "p03.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "איך משווים טכנולוגיות",
+          "targets": [
+            "theory:N21-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "imageSha256": "b5c6d96f4c8a75420630dabb4b84afc0f39866c585c090a47d183b02c3891925",
+      "units": [
+        {
+          "id": "p04.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "חלוקת הספקטרום בין פערים",
+          "targets": [
+            "theory:N21-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p04.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "חיבור תאי משנה ותרומת המתחים",
+          "targets": [
+            "theory:N21-c2-explain"
+          ],
+          "rationale": "האיור מדגים מבנה מחובר וסכימת מתחים; אין למדוד ממנו כלל התאמת זרמים."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "imageSha256": "6bb0ae80d112c067791d076eeb2d3e854241ecf24eb32f8baa125a887ebc890e",
+      "units": [
+        {
+          "id": "p05.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "חלוקת הספקטרום בין פערים",
+          "targets": [
+            "theory:N21-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p05.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "ריכוז אור וגבולות מערכת",
+          "targets": [
+            "theory:N21-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "imageSha256": "396236147908f1a953bee81c5efbf50d623afb18bf967e4d2152ddbe11f98bca",
+      "units": [
+        {
+          "id": "p06.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "חלוקת הספקטרום בין פערים",
+          "targets": [
+            "theory:N21-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p06.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "דרך חיבור במבנה מרובה צמתים",
+          "targets": [
+            "theory:N21-c2-explain"
+          ],
+          "rationale": "דוגמת מבנה מחובר, לא מדידת זרמי משנה או הוכחת כלל התאמת זרמים."
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "imageSha256": "8e8f8e0cc180ff0b1aec7ad24f478404404332f511a835035b83822446051dae",
+      "units": [
+        {
+          "id": "p07.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "ריכוז אור וגבולות מערכת",
+          "targets": [
+            "theory:N21-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p07.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "איך משווים טכנולוגיות",
+          "targets": [
+            "theory:N21-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "imageSha256": "4f7e08e2b942fe68bec3c466d2b11a9b93071ded96790f9ef43fd4dad45b5d0e",
+      "units": [
+        {
+          "id": "p08.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "ריכוז אור וגבולות מערכת",
+          "targets": [
+            "theory:N21-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p08.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "איך משווים טכנולוגיות",
+          "targets": [
+            "theory:N21-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "imageSha256": "096b0ea5739563ff667d071809d09542e898c00ebd2ffbc23124077f285d45b5",
+      "units": [
+        {
+          "id": "p09.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "השוואת חומרים וגבול קרינתי של בולע בעל פער יחיד",
+          "targets": [
+            "theory:N21-c4-explain"
+          ],
+          "rationale": "דוגמה לחשיבות הנחות ההשוואה, לא חלוקת הספקטרום בתוך טנדם."
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "imageSha256": "158cc7c07e1ceb4bc41a5b99474a0c3517f730114bcd8837ecf5876d56208b03",
+      "units": [
+        {
+          "id": "p10.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "התאמת זרם בחיבור תאי משנה בטנדם אורגני",
+          "targets": [
+            "theory:N21-c2-explain"
+          ],
+          "rationale": "העמוד מציג במפורש את מגבלת התאמת הזרמים. המספרים בתרגיל הם דוגמה הוראתית, לא מדידת ההתקן שבמקור."
+        }
+      ]
+    }
+  ],
+  "lessonAdditions": [
+    {
+      "id": "a1",
+      "targets": [
+        "theory:N21-c1-example",
+        "theory:N21-c2-example",
+        "theory:N21-diagram",
+        "theory:N21-c3-example",
+        "theory:N21-c4-example",
+        "theory:N21-takeaway",
+        "worked:1",
+        "worked:2",
+        "worked:3",
+        "worked:4",
+        "quiz:1",
+        "quiz:2",
+        "quiz:3",
+        "quiz:4"
+      ],
+      "rationale": "Original examples, checks, diagrams, table adaptations and explanations supported by the topic bibliography. Independent full-topic review remains pending."
+    }
+  ]
+}

@@ -25,6 +25,6 @@ export function TheoryReader({topic,renderBlock}){
  const index=state?.index||0,select=i=>player.current?.jump(i);
  return <section className="theory-reader" ref={root} aria-label="הקראת התיאוריה בעברית">
   {state&&!state.available&&<div className="reader-notice" role="status"><p>לא נמצא כרגע קול עברי מקומי בדפדפן. אפשר להמשיך לקרוא כרגיל. לא נעבור לאנגלית או לשירות הקראה מרוחק.</p><button className="secondary" type="button" onClick={()=>player.current.refreshVoices()}>בדיקת קולות מחדש</button></div>}
-  <article className="theory panel reader-content">{topic.theory.map((block,i)=><div key={chunks[i].id} data-reading-id={chunks[i].id} data-reading-style={block.style} className={'theory-reading-block'+(state?.active===i?' reading-active':'')+(index===i?' reading-selected':'')} aria-current={state?.active===i?'true':undefined} onClick={e=>{if(!e.target.closest('button,a,input,select,summary')&&!window.getSelection()?.toString())select(i);}}>{renderBlock(block,i)}</div>)}</article>
+  <article className="theory panel reader-content">{topic.theory.map((block,i)=><div key={chunks[i].id} data-reading-id={chunks[i].id} data-reading-style={block.style} className={'theory-reading-block'+(state?.active===i?' reading-active':'')+(index===i?' reading-selected':'')} aria-current={state?.active===i?'true':undefined} onClick={e=>{if(!e.target.closest('button,[role=button],a,input,select,summary')&&!window.getSelection()?.toString())select(i);}}>{renderBlock(block,i)}</div>)}</article>
  </section>;
 }

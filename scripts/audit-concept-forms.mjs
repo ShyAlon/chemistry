@@ -14,7 +14,7 @@ if(!before)throw Error('previous module must export glossary');
 const rows=[];
 for(const course of assembleCatalogue(readDocuments()).courses)for(const topic of course.topics){
  for(const array of ['theory','worked'])for(const [index,block] of (topic.content[array]??[]).entries()){
-  const old=scanConceptBlock(course.id,array,block,before),next=scanConceptBlock(course.id,array,block,glossary);
+  const old=scanConceptBlock(course.id,array,block,before,topic.id),next=scanConceptBlock(course.id,array,block,glossary,topic.id);
   if(canonical(old)!==canonical(next))rows.push({course:course.id,topic:topic.id,array,index,block:block.id??block.title??null,liveRefs:block.conceptRefs??null,before:old,after:next});
  }
 }

@@ -1,4 +1,4 @@
-import fs from 'node:fs';import assert from 'node:assert/strict';import {initializeTestEnvironment,assertFails} from '@firebase/rules-unit-testing';import {doc,setDoc,getDoc,getDocs,collection,deleteDoc,serverTimestamp,writeBatch} from 'firebase/firestore';import catalogue from '#catalogue';import {sessions} from '../../src/practice-sessions.js';import {buildManifest} from '../../src/progress-model.js';import {firebaseProgressGateway} from '../../src/progress-firebase.js';import {firebaseMockExamGateway} from '../../src/mock-exam/firebase.js';import {templates84101} from '../../src/mock-exam/templates-84101.js';import {createAttempt,submitAttempt} from '../../src/mock-exam/attempt.js';import {firebaseCalibrationGateway} from '../../src/calibration/firebase.js';import {studyDayGateway} from '../../src/study-day/store.js';
+import fs from 'node:fs';import assert from 'node:assert/strict';import {initializeTestEnvironment,assertFails} from '@firebase/rules-unit-testing';import {doc,setDoc,getDoc,getDocs,collection,deleteDoc,serverTimestamp,writeBatch} from 'firebase/firestore';import catalogue from '#catalogue';import {sessions} from '../../src/practice-sessions.js';import {buildManifest,recordId,LEGACY_NANO_PROGRESS_LIMIT} from '../../src/progress-model.js';import {firebaseProgressGateway} from '../../src/progress-firebase.js';import {firebaseMockExamGateway} from '../../src/mock-exam/firebase.js';import {templates84101} from '../../src/mock-exam/templates-84101.js';import {createAttempt,submitAttempt} from '../../src/mock-exam/attempt.js';import {firebaseCalibrationGateway} from '../../src/calibration/firebase.js';import {studyDayGateway} from '../../src/study-day/store.js';
 const projectId='demo-chem-progress',host=process.env.FIRESTORE_EMULATOR_HOST;if(!/^127\.0\.0\.1:\d+$/.test(host))throw Error('Loopback emulator required');const [hostname,port]=host.split(':'),env=await initializeTestEnvironment({projectId,firestore:{host:hostname,port:Number(port),rules:fs.readFileSync('operations/firestore/progress.rules','utf8')}}),manifest=buildManifest(catalogue.courses.map(c=>({...c,topics:c.topics.map(t=>({...t,...t.content}))})),sessions),A=env.authenticatedContext('progress-a').firestore(),B=env.authenticatedContext('progress-b').firestore(),N=env.unauthenticatedContext().firestore();let account={uid:'progress-a'},checks=0;const ga=firebaseProgressGateway('progress-a',manifest,{db:A,account:()=>account}),[rid,m]=Object.entries(manifest).find(([,m])=>m.kind==='topic'),q=Object.keys(m.questions)[0],q2=Object.keys(m.questions)[1],at='2026-11-22T16:00:00.000Z',op=(item=q,correct=true)=>({record:rid,item,value:{correct,kind:m.questions[item],at}}),ref=doc(A,`users/progress-a/studyProgress/${rid}`),check=async(label,fn)=>{await fn();checks++;console.log('PASS '+label);};
 try{await env.clearFirestore();
  await check('real adapter saves and loads owned progress',async()=>{await ga.commit(op(),m);assert.equal((await ga.load())[rid].answers[q].correct,true);});
@@ -7,13 +7,26 @@ try{await env.clearFirestore();
  await check('exact uncertain acknowledgement retry does not add metadata',async()=>{await ga.commit(op(q,false),m);const d=(await ga.load())[rid];assert.equal(d.answers[q].revision,undefined);assert.equal(d.answers[q].operationId,undefined);});
  await check('typed fields, unknown questions, unknown records and activity paths denied',async()=>{await assertFails(ga.commit({...op(),value:{...op().value,text:'private'}},m));await assertFails(ga.commit({...op(),item:'unknown'},m));await assertFails(ga.commit({...op(),record:'unknown'},m));await assertFails(setDoc(doc(A,'users/progress-a/activity/today'),{visits:1}));});
  await check('server timestamps, schema and answer kinds enforced',async()=>{const d=(await getDoc(ref)).data();await assertFails(setDoc(ref,{...d,updatedAt:'client'}));await assertFails(setDoc(ref,{...d,schema:99,updatedAt:serverTimestamp()}));await assertFails(ga.commit({...op(),value:{...op().value,kind:'wrong'}},m));});
+ await check('old Nano progress is retired without touching other courses or allowing legacy writes',async()=>{
+  const oldId='nano~N1',old=doc(A,'users/progress-a/studyProgress/'+oldId);
+  const value={schema:1,course:'nano',topic:'N1',kind:'topic',answers:{'1':{correct:true,kind:'mcq',at}},updatedAt:serverTimestamp()};
+  await env.withSecurityRulesDisabled(async context=>{
+   const db=context.firestore(),b=writeBatch(db);
+   for(let n=1;n<=LEGACY_NANO_PROGRESS_LIMIT;n++)b.set(doc(db,'users/progress-a/studyProgress/nano~N'+n),{...value,topic:'N'+n});
+   await b.commit();
+  });
+  const active=await ga.load();
+  assert.ok(active[rid].answers[q]);assert.ok(!active[oldId]);assert.ok(!active[recordId('nano','N1')]);
+  assert.ok((await getDoc(old)).exists(),'rollout does not silently delete stored records');
+  await assertFails(setDoc(old,{...value,changedQuestion:'1'}));
+ });
  await check('all 104 catalogue records fit Rules validation limits',async()=>{for(const [id,meta] of Object.entries(manifest)){const item=meta.kind==='topic'?Object.keys(meta.questions)[0]:'result',value=meta.kind==='topic'?{correct:true,kind:meta.questions[item],at}:{choices:Array(10).fill(0),score:7,at,attempts:1};await ga.commit({record:id,item,value},meta);}assert.equal(Object.keys(await ga.load()).length,104);});
  await check('new Nano N21–N28 save self-assessed answers and reject unlisted questions',async()=>{
-  for(let n=21;n<=28;n++){const id='nano~N'+n,meta=manifest[id];assert.equal(meta.questions['1'],'written');const value={correct:true,kind:'written',at};await ga.commit({record:id,item:'1',value},meta);assert.equal((await getDoc(doc(A,'users/progress-a/studyProgress/'+id))).data().answers['1'].kind,'written');await assertFails(ga.commit({record:id,item:'999',value},meta));}
+  for(let n=21;n<=28;n++){const id=recordId('nano','N'+n),meta=manifest[id];assert.equal(meta.questions['1'],'written');const value={correct:true,kind:'written',at};await ga.commit({record:id,item:'1',value},meta);assert.equal((await getDoc(doc(A,'users/progress-a/studyProgress/'+id))).data().answers['1'].kind,'written');await assertFails(ga.commit({record:id,item:'999',value},meta));}
  });
  await check('Nano PV N14–N20 accept owner quiz 1 and deny all foreign access',async()=>{
   for(const topic of ['N14','N15','N16','N17','N18','N19','N20']){
-   const id=`nano~${topic}`,meta=manifest[id],value={correct:true,kind:'mcq',at};
+   const id=recordId('nano',topic),meta=manifest[id],value={correct:true,kind:'mcq',at};
    assert.equal(meta.questions['1'],'mcq');
    assert.equal(Object.keys(meta.questions).length,5);
    const own=doc(A,`users/progress-a/studyProgress/${id}`);
@@ -33,7 +46,7 @@ try{await env.clearFirestore();
  });
  await check('practice invalid choices or unapproved fields denied',async()=>{const [id,meta]=Object.entries(manifest).find(([,m])=>m.kind==='practice'),v={choices:Array(10).fill(4),score:7,at,attempts:1};await assertFails(ga.commit({record:id,item:'result',value:v},meta));await assertFails(ga.commit({record:id,item:'result',value:{...v,choices:Array(10).fill(0),draft:'private'}},meta));});
  await check('topic reset deletes target, retains other records and creates no history',async()=>{await ga.reset(`topic.${m.course}.${m.topic}`);assert.equal((await getDoc(ref)).exists(),false);assert.equal(Object.keys(await ga.load()).length,103);await env.withSecurityRulesDisabled(async c=>assert.equal((await getDocs(collection(c.firestore(),'users/progress-a/studyEpochs'))).size,0));});
- await check('reset batch verifies all progress physically removed',async()=>{await ga.reset('all');assert.deepEqual(await ga.load(),{});});
+ await check('reset batch verifies all active and retired progress physically removed',async()=>{await ga.reset('all');assert.deepEqual(await ga.load(),{});assert.equal((await getDocs(collection(A,'users/progress-a/studyProgress'))).size,0);});
  await check('existing adult declaration and write-only reports unchanged',async()=>{await setDoc(doc(A,'users/progress-a'),{adultConfirmed:true});await getDoc(doc(A,'users/progress-a'));await assertFails(getDoc(doc(B,'users/progress-a')));await setDoc(doc(A,'misses/progress-fixture'),{question:'synthetic',uid:'progress-a'});await assertFails(getDoc(doc(A,'misses/progress-fixture')));});
  await check('account switch fences old gateway',async()=>{account={uid:'progress-b'};await assert.rejects(ga.commit(op(),m),e=>e.code==='progress/account-changed');account={uid:'progress-a'};});
  const mg=firebaseMockExamGateway('progress-a',{db:A,account:()=>account}),attempt=createAttempt(templates84101,{seed:'rules-demo',id:'mock-1'});

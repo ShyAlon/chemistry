@@ -10,7 +10,7 @@ export const BLOCK_COOLDOWN_MS=10*60*1000;
 export const coolingDown=(at,t)=>{const d=t-at;return d>=0&&d<BLOCK_COOLDOWN_MS;};
 export function createProgressStore({uid,storage,gateway,manifest,changed=()=>{},id=()=>crypto.randomUUID(),online=()=>true,now=()=>Date.now()}){
  const key=progressPrefix(uid)+'cache';let closed=false,busy=false,resetting=false,again=false,records={},pending={},state={phase:'loading',storageFailed:false,error:''};
- try{const c=JSON.parse(storage.getItem(key));if(c?.schema===SCHEMA&&c.uid===uid){records=c.records||{};for(const [k,o] of Object.entries(c.pending||{}))if(validValue(manifest[o.record],o.item,o.value))pending[k]={id:o.id,record:o.record,item:o.item,value:o.value};}}catch{state.storageFailed=true;}
+ try{const c=JSON.parse(storage.getItem(key));if(c?.schema===SCHEMA&&c.uid===uid){records=Object.fromEntries(Object.entries(c.records||{}).filter(([record])=>Object.hasOwn(manifest,record)));for(const [k,o] of Object.entries(c.pending||{}))if(validValue(manifest[o.record],o.item,o.value))pending[k]={id:o.id,record:o.record,item:o.item,value:o.value};}}catch{state.storageFailed=true;}
  function persist(){try{storage.setItem(key,JSON.stringify({schema:SCHEMA,uid,records,pending}));state.storageFailed=false;}catch{state.storageFailed=true;}}
  function snapshot(){const visible=clone(records);for(const o of Object.values(pending))visible[o.record]=apply(visible[o.record],o,manifest[o.record]);return {...state,pending:Object.keys(pending).length,blocked:Object.values(pending).filter(o=>o.blocked).length,volatile:state.storageFailed&&Object.keys(pending).length>0,progress:toView(visible,manifest)};}
  const emit=()=>{if(!closed)changed(snapshot());};

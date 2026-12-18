@@ -6,7 +6,7 @@
     "sha256": "c1be0bb43f5a7ccc4e3f5a67cd9a0c1433ea85d0614fc18e0f2197a5c99197d2",
     "kind": "multi-file-deck",
     "pageCount": 22,
-    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. Digests: Poppler 100-dpi PNG. Authored verification is separate from pending independent review; no whole-page completeness claim.",
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. PNG digests use the author-provided evidence-100dpi cache. Selected source evidence; no whole-page completeness claim.",
     "files": [
       {
         "file": "Chapter4_Batteries.pdf",
@@ -57,11 +57,11 @@
           "id": "p02.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "קיבול תאורטי ומאגר ליתיום",
+          "label": "חישוב קיבול תאורטי לפי ספירת אלקטרונים",
           "targets": [
             "theory:N27-c5-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "השקף מחשב כ־177 mAh/g לפי מסת FePO₄. בשיעור כ־170 mAh/g מחושב במכנה שונה: מסת LiFePO₄. אין להעתיק את המכנה השגוי שבדוגמה האחרת בשקף."
         }
       ]
     },
@@ -83,21 +83,21 @@
           "id": "p03.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "קיבול תאורטי ומאגר ליתיום",
+          "label": "ערכי קיבול להשוואה בתנאים ובבסיסי מסה שונים",
           "targets": [
-            "theory:N27-c5-explain"
+            "theory:N27-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "טבלת השוואה היסטורית, לא מקור למאזן ליתיום בתא מלא או לסדרת מדידות בתנאים שווים."
         },
         {
           "id": "p03.u3",
           "kind": "table",
           "disposition": "adapted",
-          "label": "השוואת חומרי אלקטרודה ומגבלות",
+          "label": "טבלה היסטורית של חומרי אלקטרודה",
           "targets": [
             "theory:N27-materials-table"
           ],
-          "rationale": "Original comparison rewritten as an HTML table; original private page and layout remain outside the repository."
+          "rationale": "עוגן להשוואת החומרים; שורת החישוב התאורטי והערכים המייצגים אינם שקולים למדידות זהות."
         }
       ]
     },
@@ -125,11 +125,11 @@
           "id": "p05.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "אלקטרוליט ו־SEI",
+          "label": "דוגמת טווח פוטנציאלים ורגישות ללחות",
           "targets": [
             "theory:N27-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "עוסק בתכונות האלקטרוליט המסוים. אינו מדידת היווצרות שכבת הביניים."
         }
       ]
     },
@@ -141,11 +141,11 @@
           "id": "p06.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "אלקטרוליט ו־SEI",
+          "label": "מנגנוני פעולה ופירוק באלקטרוליט",
           "targets": [
             "theory:N27-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "תומך בדיון באלקטרוליט ובשכבת ביניים; שכבת SEI אינה מפריד בין האלקטרודות."
         }
       ]
     },
@@ -157,11 +157,11 @@
           "id": "p07.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "אלקטרוליט ו־SEI",
+          "label": "השוואת ממסים לאלקטרוליט",
           "targets": [
             "theory:N27-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "טבלת ממסים, לא מדידה ישירה של היווצרות SEI או השפעתו על ביצועים."
         }
       ]
     },
@@ -173,11 +173,11 @@
           "id": "p08.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "אלקטרוליט ו־SEI",
+          "label": "דוגמה להיווצרות שכבת ביניים באלקטרודה השלילית",
           "targets": [
             "theory:N27-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "תומך בהבחנה בין אלקטרוליט בתפזורת לשכבת תוצרי הפירוק באלקטרודה."
         }
       ]
     },
@@ -189,11 +189,11 @@
           "id": "p09.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "אלקטרודה מרוכבת",
+          "label": "רכיבים של אלקטרודה מרוכבת וקולט הזרם",
           "targets": [
             "theory:N27-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "מקור ישיר להבחנה בין חומר פעיל, תוסף, מקשר וקולט הזרם."
         }
       ]
     },
@@ -205,11 +205,11 @@
           "id": "p10.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "אלקטרודה מרוכבת",
+          "label": "השוואת החדרה, היווצרות סגסוגת והמרה",
           "targets": [
-            "theory:N27-c4-explain"
+            "theory:N27-c1-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "מדגים מנגנוני אחסון שונים. ההשוואה לשיקוע ליתיום מתכתי בשאלה היא הסבר נפרד, לא מסקנה מלוח הסגסוגות."
         }
       ]
     },
@@ -253,11 +253,11 @@
           "id": "p13.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "אינטרקלציה ומבנה מארח",
+          "label": "איור מבנה והחדרה, זהה לאיור בעמוד פיזי 40",
           "targets": [
             "theory:N27-c1-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "מופיע פעמיים במקור עם אותו רינדור; אינו ראיה ניסויית בלתי תלויה נוספת."
         }
       ]
     },
@@ -279,11 +279,11 @@
           "id": "p14.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "קיבול תאורטי ומאגר ליתיום",
+          "label": "מגמות הרכב במשפחת תחמוצות NMC",
           "targets": [
-            "theory:N27-c5-explain"
+            "theory:N27-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "מציג מגמות הרכב, לא חישוב קיבול תאורטי או מאזן ליתיום בתא מלא."
         }
       ]
     },
@@ -295,11 +295,11 @@
           "id": "p15.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "בחירת חומר אלקטרודה",
+          "label": "דוגמאות של משפחות מבנים מארחים",
           "targets": [
-            "theory:N27-c2-explain"
+            "theory:N27-c1-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "הקשר למנגנון ולחומר. העמוד אינו מדידה כמותית של אורך חיים או בסיס לבחירת חומר לבדו."
         }
       ]
     },
@@ -311,11 +311,11 @@
           "id": "p16.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "בחירת חומר אלקטרודה",
+          "label": "דוגמה לרמות אנרגיה והולכה בחומר מארח",
           "targets": [
             "theory:N27-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "הקשר למנגנון ולחומר. העמוד אינו מדידה כמותית של אורך חיים או בסיס לבחירת חומר לבדו."
         }
       ]
     },
@@ -327,21 +327,21 @@
           "id": "p17.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "אינטרקלציה ומבנה מארח",
+          "label": "זוגות תגובה בתהליך החדרה",
           "targets": [
             "theory:N27-c1-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "הקשר למנגנון ולחומר. העמוד אינו מדידה כמותית של אורך חיים או בסיס לבחירת חומר לבדו."
         },
         {
           "id": "p17.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "קיבול תאורטי ומאגר ליתיום",
+          "label": "מבנים וזוגות החדרה בתרשים",
           "targets": [
-            "theory:N27-c5-explain"
+            "theory:N27-c1-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "אין להסיק מצב חמצון כללי לכל הרכב או מלאי ליתיום בתא מלא מתוך הסכמה."
         }
       ]
     },
@@ -353,11 +353,11 @@
           "id": "p18.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "בחירת חומר אלקטרודה",
+          "label": "דוגמת קשרים בחומרי אלקטרודה",
           "targets": [
             "theory:N27-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "הקשר למנגנון ולחומר. העמוד אינו מדידה כמותית של אורך חיים או בסיס לבחירת חומר לבדו."
         }
       ]
     },
@@ -395,11 +395,11 @@
           "id": "p20.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "קיבול תאורטי ומאגר ליתיום",
+          "label": "מבנה ופרופילים של LiFePO₄ ושל FePO₄",
           "targets": [
-            "theory:N27-c5-explain"
+            "theory:N27-c1-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "תומך במבנה ובתגובה; אינו קובע שיווי משקל בין האלקטרודות או מלאי ליתיום בתא מלא."
         }
       ]
     },
@@ -411,11 +411,11 @@
           "id": "p21.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "אלקטרודה מרוכבת",
+          "label": "דוגמת חומר אלקטרודה ננומטרי",
           "targets": [
-            "theory:N27-c4-explain"
+            "theory:N27-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "אינו מראה את הרכבת האלקטרודה, לחץ או נקבוביות. עמוד 49 הוא העוגן להרכב המרוכב."
         }
       ]
     },
@@ -427,11 +427,11 @@
           "id": "p22.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "אלקטרודה מרוכבת",
+          "label": "דוגמת חומר אלקטרודה ננומטרי",
           "targets": [
-            "theory:N27-c4-explain"
+            "theory:N27-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "אינו מראה את הרכבת האלקטרודה, לחץ או נקבוביות. עמוד 49 הוא העוגן להרכב המרוכב."
         }
       ]
     }

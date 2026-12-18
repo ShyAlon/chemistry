@@ -54,7 +54,11 @@ try{
    if(topic.id==='N25')assert.ok(state.links.some(l=>l.url==='https://doi.org/10.1038/s41586-025-09773-7'),where+' Lin and JET evidence');
    for(const link of state.links){assert.match(link.url,/^https:\/\//);assert.equal(link.target,'_blank');assert.ok(link.text.length>20)}
    for(const table of state.tables){assert.ok(table.caption);assert.equal(table.rows,table.headers)}
-   if(['N5','N18','N24','N27'].includes(topic.id)){
+   if(topic.id==='N26'){
+    const metrics=await js(`return [...document.querySelectorAll('.theory-table tbody tr')].filter(r=>['קיבול מטען','אנרגיה'].includes(r.cells[0].textContent)).map(r=>{const note=r.querySelector('.theory-table-note');return [note?.textContent,note?.dir]})`);
+    assert.deepEqual(metrics,[['Q = ∫I dt','ltr'],['E = ∫V dQ','ltr']],where+' isolated battery integrals');
+   }
+   if(['N5','N18','N24','N26','N27'].includes(topic.id)){
     await js("document.querySelector('.figure-block').scrollIntoView({block:'center'});return true");await shot(topic.id+'-diagram-'+width);
     if(state.tables.length){await js("document.querySelector('.theory-table-block').scrollIntoView({block:'start'});return true");await shot(topic.id+'-table-'+width)}
    }

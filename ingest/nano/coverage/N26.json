@@ -6,7 +6,7 @@
     "sha256": "60d1991aa95057dc2d0ff1dc6e0c09164c4af0f875629113e89e47bef039a3bf",
     "kind": "multi-file-deck",
     "pageCount": 30,
-    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. Digests: Poppler 100-dpi PNG. Authored verification is separate from pending independent review; no whole-page completeness claim.",
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. PNG digests use the author-provided evidence-100dpi cache. Selected source evidence; no whole-page completeness claim.",
     "files": [
       {
         "file": "Chapter4_Batteries.pdf",
@@ -31,21 +31,21 @@
           "id": "p01.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "פריקה וטעינה",
+          "label": "הגדרות תא ראשוני ותא נטען",
           "targets": [
-            "theory:N26-c1-explain"
+            "theory:N26-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "מציג את ההבחנה בין סוגי תאים לפי האפשרות לטעון מחדש."
         },
         {
           "id": "p01.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "תאים ראשוניים וכימיות שונות",
+          "label": "תרשים לחיבור תאים בטור ובמקביל",
           "targets": [
-            "theory:N26-c3-explain"
+            "theory:N26-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "ראיה ישירה לדפוסי החיבור. מספרי הזרם בתרשים הם להמחשה, לא נתוני דירוג כלליים."
         }
       ]
     },
@@ -67,11 +67,11 @@
           "id": "p02.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "תגובה כימית והמתח",
+          "label": "מתח הפיך והקשר לאנרגיה חופשית",
           "targets": [
             "theory:N26-c5-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "מגדיר קשר בין אנרגיה חופשית לכוח אלקטרו־מניע. אינו מדידת מתח תחת עומס."
         }
       ]
     },
@@ -83,11 +83,11 @@
           "id": "p03.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "פריקה וטעינה",
+          "label": "דוגמאות למחולל עצמאי ולמחולל מוזן",
           "targets": [
-            "theory:N26-c1-explain"
+            "theory:N26-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "תומך בהבחנה ובקשר בין כמות החומר הפעיל למטען זמין. לא ראיה למסלולי האלקטרונים והיונים."
         }
       ]
     },
@@ -99,11 +99,11 @@
           "id": "p04.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "פריקה וטעינה",
+          "label": "מבנה תא ומסלולי המטענים",
           "targets": [
             "theory:N26-c1-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "איור התא נותן הקשר למסלולי המטענים; תרשים הליתיום בשיעור הוא עיבוד לימודי."
         }
       ]
     },
@@ -115,11 +115,11 @@
           "id": "p05.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "קיבול, הספק ואנרגיה",
+          "label": "קיבול, אנרגיה והספק בתנאי ייחוס",
           "targets": [
             "theory:N26-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "העמוד מסכם מדדים בסיסיים. אינטגרציית מתח משתנה היא הרחבה לימודית."
         },
         {
           "id": "p05.u2",
@@ -135,11 +135,11 @@
           "id": "p05.u3",
           "kind": "table",
           "disposition": "adapted",
-          "label": "השוואת מדדי מתח, מטען, אנרגיה והספק",
+          "label": "יחידות מדדי תא במודל של מתח קבוע",
           "targets": [
             "theory:N26-metrics-table"
           ],
-          "rationale": "Original comparison rewritten as an HTML table; original private page and layout remain outside the repository."
+          "rationale": "תומך ביחידות ובדוגמת מתח קבוע. אינטגרציית המתח המשתנה והמדדים הסגוליים המורחבים אינם תוצאות שנמדדו בעמוד."
         }
       ]
     },
@@ -151,11 +151,11 @@
           "id": "p06.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "אריזה וחיבור תאים",
+          "label": "מעבר לחלק העוסק בצורות התא",
           "targets": [
             "theory:N26-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "תמונת פתיחה או דוגמת אריזה בלבד; כללי חיבור טורי ומקבילי מופיעים בעמוד פיזי 8 ולא נגזרים מהצורה."
         }
       ]
     },
@@ -167,11 +167,11 @@
           "id": "p07.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "אריזה וחיבור תאים",
+          "label": "מבנה ואריזה בדוגמה נבחרת של תא",
           "targets": [
             "theory:N26-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "תמונת פתיחה או דוגמת אריזה בלבד; כללי חיבור טורי ומקבילי מופיעים בעמוד פיזי 8 ולא נגזרים מהצורה."
         }
       ]
     },
@@ -183,11 +183,11 @@
           "id": "p08.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "אריזה וחיבור תאים",
+          "label": "מבנה ואריזה בדוגמה נבחרת של תא",
           "targets": [
             "theory:N26-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "תמונת פתיחה או דוגמת אריזה בלבד; כללי חיבור טורי ומקבילי מופיעים בעמוד פיזי 8 ולא נגזרים מהצורה."
         }
       ]
     },
@@ -199,11 +199,11 @@
           "id": "p09.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "אריזה וחיבור תאים",
+          "label": "מבנה ואריזה בדוגמה נבחרת של תא",
           "targets": [
             "theory:N26-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "תמונת פתיחה או דוגמת אריזה בלבד; כללי חיבור טורי ומקבילי מופיעים בעמוד פיזי 8 ולא נגזרים מהצורה."
         }
       ]
     },
@@ -215,11 +215,11 @@
           "id": "p10.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "אריזה וחיבור תאים",
+          "label": "מבנה ואריזה בדוגמה נבחרת של תא",
           "targets": [
             "theory:N26-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "תמונת פתיחה או דוגמת אריזה בלבד; כללי חיבור טורי ומקבילי מופיעים בעמוד פיזי 8 ולא נגזרים מהצורה."
         }
       ]
     },
@@ -231,11 +231,11 @@
           "id": "p11.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "אריזה וחיבור תאים",
+          "label": "מבנה ואריזה בדוגמה נבחרת של תא",
           "targets": [
             "theory:N26-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "תמונת פתיחה או דוגמת אריזה בלבד; כללי חיבור טורי ומקבילי מופיעים בעמוד פיזי 8 ולא נגזרים מהצורה."
         }
       ]
     },
@@ -247,11 +247,11 @@
           "id": "p12.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "אריזה וחיבור תאים",
+          "label": "מבנה ואריזה בדוגמה נבחרת של תא",
           "targets": [
             "theory:N26-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "תמונת פתיחה או דוגמת אריזה בלבד; כללי חיבור טורי ומקבילי מופיעים בעמוד פיזי 8 ולא נגזרים מהצורה."
         }
       ]
     },
@@ -305,11 +305,11 @@
           "id": "p15.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "תגובה כימית והמתח",
+          "label": "מאפייני תאי עופרת–חומצה בדוגמאות",
           "targets": [
-            "theory:N26-c5-explain"
+            "theory:N26-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמת כימיה או תנאי פעולה. חצאי התגובה נתמכים בנפרד, ואין להסיק שכל סוללה תרמית נטענת."
         }
       ]
     },
@@ -331,11 +331,11 @@
           "id": "p16.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "תגובה כימית והמתח",
+          "label": "גרסאות של תאי עופרת–חומצה ועומק פריקה",
           "targets": [
-            "theory:N26-c5-explain"
+            "theory:N26-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמת כימיה או תנאי פעולה. חצאי התגובה נתמכים בנפרד, ואין להסיק שכל סוללה תרמית נטענת."
         }
       ]
     },
@@ -357,11 +357,11 @@
           "id": "p17.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "תגובה כימית והמתח",
+          "label": "חצאי התגובה בתא עופרת–חומצה",
           "targets": [
             "theory:N26-c5-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "עוגן ישיר לתגובות בתא המסוים; המתח תלוי במערכת ובתנאים."
         }
       ]
     },
@@ -383,11 +383,11 @@
           "id": "p18.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "תגובה כימית והמתח",
+          "label": "סקירה של נתרן–גופרית וסוללות תרמיות",
           "targets": [
-            "theory:N26-c5-explain"
+            "theory:N26-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמת כימיה או תנאי פעולה. חצאי התגובה נתמכים בנפרד, ואין להסיק שכל סוללה תרמית נטענת."
         }
       ]
     },
@@ -409,11 +409,11 @@
           "id": "p19.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "תגובה כימית והמתח",
+          "label": "חצאי התגובה בתא נתרן–גופרית",
           "targets": [
             "theory:N26-c5-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "עוגן ישיר לתגובות בכימיה המסוימת, לא לכל סוללה תרמית."
         }
       ]
     },
@@ -435,11 +435,11 @@
           "id": "p20.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "תגובה כימית והמתח",
+          "label": "הובלת יוני נתרן באלקטרוליט קרמי",
           "targets": [
-            "theory:N26-c5-explain"
+            "theory:N26-c1-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "ממחיש מסלול יונים בכימיית נתרן–גופרית. אין להחליף נתרן בליתיום או להכליל לכל אלקטרוליט."
         }
       ]
     },
@@ -483,11 +483,11 @@
           "id": "p23.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "תאים ראשוניים וכימיות שונות",
+          "label": "דוגמאות היסטוריות למערכות אגירת אנרגיה",
           "targets": [
             "theory:N26-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "הקשר היסטורי או השוואתי בלבד. אינו מקור למחיר עכשווי, מנגנון תגובה או תכנון תא."
         }
       ]
     },
@@ -499,11 +499,11 @@
           "id": "p24.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "תאים ראשוניים וכימיות שונות",
+          "label": "סקירת טכנולוגיות סמוכות ויישומי רשת",
           "targets": [
             "theory:N26-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "הקשר היסטורי או השוואתי בלבד. אינו מקור למחיר עכשווי, מנגנון תגובה או תכנון תא."
         }
       ]
     },
@@ -515,11 +515,11 @@
           "id": "p25.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "תאים ראשוניים וכימיות שונות",
+          "label": "תחזית היסטורית לעלות במערכות אגירה",
           "targets": [
             "theory:N26-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "הקשר היסטורי או השוואתי בלבד. אינו מקור למחיר עכשווי, מנגנון תגובה או תכנון תא."
         }
       ]
     },
@@ -531,11 +531,11 @@
           "id": "p26.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "תאים ראשוניים וכימיות שונות",
+          "label": "השוואת דוגמאות: ליתיום מתכתי ותאי ליתיום־יון",
           "targets": [
             "theory:N26-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "הראשוני והמשני כאן הם דוגמאות, לא כלל שלפיו כל תא עם ליתיום מתכתי הוא ראשוני."
         }
       ]
     },
@@ -547,11 +547,11 @@
           "id": "p27.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "תאים ראשוניים וכימיות שונות",
+          "label": "מבנה של תא עם ליתיום מתכתי ואלקטרוליט פולימרי",
           "targets": [
             "theory:N26-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמה של כימיה ומבנה, לא כלל כולל על האפשרות לטעון תאי ליתיום מתכתי."
         }
       ]
     },
@@ -579,11 +579,11 @@
           "id": "p29.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "קיבול, הספק ואנרגיה",
+          "label": "קיבול סגולי ופוטנציאל ברמת האלקטרודה",
           "targets": [
             "theory:N26-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "ערכי חומר או אלקטרודה עם מכנה מוגדר, לא מדידת מארז תא שלם."
         }
       ]
     },
@@ -595,11 +595,11 @@
           "id": "p30.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "קיבול, הספק ואנרגיה",
+          "label": "קיבול סגולי ופוטנציאל ברמת האלקטרודה",
           "targets": [
             "theory:N26-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "ערכי חומר או אלקטרודה עם מכנה מוגדר, לא מדידת מארז תא שלם."
         }
       ]
     }

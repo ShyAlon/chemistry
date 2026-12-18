@@ -6,7 +6,7 @@
     "sha256": "e20499ec918873bcd2f0d4f77e6f90b39429f6eb09ed598b15073284c0817b15",
     "kind": "multi-file-deck",
     "pageCount": 10,
-    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. Digests: Poppler 100-dpi PNG. Authored verification is separate from pending independent review; no whole-page completeness claim.",
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. PNG digests use the author-provided evidence-100dpi cache. Selected source evidence; no whole-page completeness claim.",
     "files": [
       {
         "file": "Chapter4_Batteries.pdf",
@@ -31,11 +31,11 @@
           "id": "p01.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "פשרת ביצועים ועמידות",
+          "label": "מרחב בחירה לפי פוטנציאל וקיבול",
           "targets": [
             "theory:N28-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "השוואה בין ערכי חומרים, לא מדידת עמידות לאורך זמן."
         }
       ]
     },
@@ -47,11 +47,11 @@
           "id": "p02.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "פשרת ביצועים ועמידות",
+          "label": "דוגמת מימוש של אלקטרודה מרוכבת",
           "targets": [
             "theory:N28-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "ממחיש יישום והרכב של אלקטרודה, לא מבחן עמידות או ביצועים לאורך מחזורים."
         }
       ]
     },
@@ -63,11 +63,11 @@
           "id": "p03.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "ציפוי פחמן והולכה",
+          "label": "מבנה ופרופילים של החומר המארח",
           "targets": [
-            "theory:N28-c2-explain"
+            "theory:N28-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "תומך בדיון במבנה ובשינוי פאזה, לא בציפוי פחמן."
         }
       ]
     },
@@ -79,11 +79,11 @@
           "id": "p04.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "ציפוי פחמן והולכה",
+          "label": "דוגמת ציפוי פחמן ותנאי בדיקה שונים",
           "targets": [
             "theory:N28-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "העקומות נמדדו בתנאים שונים, לרבות קצב וטמפרטורה או תווך. אין להשוות אותן כמדידה מבוקרת של השפעת הציפוי בלבד."
         }
       ]
     },
@@ -95,31 +95,31 @@
           "id": "p05.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "קיצור מרחק דיפוזיה",
+          "label": "דוגמת חומר ננומטרי",
           "targets": [
             "theory:N28-c1-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "העמוד תומך בדוגמה המתוארת בלבד. הוא אינו מדידה מבוקרת של חוק זמנים, מוליכות מבודדת או עמידות."
         },
         {
           "id": "p05.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "ציפוי פחמן והולכה",
+          "label": "חומר לא מצופה עם קיבול הפיך מדווח",
           "targets": [
             "theory:N28-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "העמוד תומך בדוגמה המתוארת בלבד. הוא אינו מדידה מבוקרת של חוק זמנים, מוליכות מבודדת או עמידות."
         },
         {
           "id": "p05.u3",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "פשרת ביצועים ועמידות",
+          "label": "תוצאת דגימה מסוימת, לא השוואת עמידות",
           "targets": [
             "theory:N28-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "העמוד תומך בדוגמה המתוארת בלבד. הוא אינו מדידה מבוקרת של חוק זמנים, מוליכות מבודדת או עמידות."
         }
       ]
     },
@@ -131,31 +131,31 @@
           "id": "p06.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "קיצור מרחק דיפוזיה",
+          "label": "אפיון גודל חלקיקים",
           "targets": [
             "theory:N28-c1-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "העמוד תומך בדוגמה המתוארת בלבד. הוא אינו מדידה מבוקרת של חוק זמנים, מוליכות מבודדת או עמידות."
         },
         {
           "id": "p06.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "ציפוי פחמן והולכה",
+          "label": "תצלומי מיקרוסקופיה של דוגמה ננומטרית",
           "targets": [
             "theory:N28-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "העמוד תומך בדוגמה המתוארת בלבד. הוא אינו מדידה מבוקרת של חוק זמנים, מוליכות מבודדת או עמידות."
         },
         {
           "id": "p06.u3",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "פשרת ביצועים ועמידות",
+          "label": "אפיון מבנה ומורפולוגיה, לא דעיכת קיבול",
           "targets": [
             "theory:N28-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "העמוד תומך בדוגמה המתוארת בלבד. הוא אינו מדידה מבוקרת של חוק זמנים, מוליכות מבודדת או עמידות."
         }
       ]
     },
@@ -167,31 +167,31 @@
           "id": "p07.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "קיצור מרחק דיפוזיה",
+          "label": "התפתחות מבנית בהרכבים או במצבי ליתיאציה",
           "targets": [
-            "theory:N28-c1-explain"
+            "theory:N28-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "הנתונים תומכים בשינויי מבנה או פאזה. אינם דימות של חזית נעה, מדידת זמן דיפוזיה מבוקרת או הוכחת עמידות."
         },
         {
           "id": "p07.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "חזית תגובה ושינוי פאזה",
+          "label": "התפתחות מבנית בהרכבים או במצבי ליתיאציה",
           "targets": [
             "theory:N28-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "הנתונים תומכים בשינויי מבנה או פאזה. אינם דימות של חזית נעה, מדידת זמן דיפוזיה מבוקרת או הוכחת עמידות."
         },
         {
           "id": "p07.u3",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "פשרת ביצועים ועמידות",
+          "label": "מדד מבני להקשר, לא מדידת עמידות לאורך זמן",
           "targets": [
             "theory:N28-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "הנתונים תומכים בשינויי מבנה או פאזה. אינם דימות של חזית נעה, מדידת זמן דיפוזיה מבוקרת או הוכחת עמידות."
         }
       ]
     },
@@ -203,31 +203,31 @@
           "id": "p08.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "קיצור מרחק דיפוזיה",
+          "label": "התפתחות מבנית בהרכבים או במצבי ליתיאציה",
           "targets": [
-            "theory:N28-c1-explain"
+            "theory:N28-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "הנתונים תומכים בשינויי מבנה או פאזה. אינם דימות של חזית נעה, מדידת זמן דיפוזיה מבוקרת או הוכחת עמידות."
         },
         {
           "id": "p08.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "חזית תגובה ושינוי פאזה",
+          "label": "התפתחות מבנית בהרכבים או במצבי ליתיאציה",
           "targets": [
             "theory:N28-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "הנתונים תומכים בשינויי מבנה או פאזה. אינם דימות של חזית נעה, מדידת זמן דיפוזיה מבוקרת או הוכחת עמידות."
         },
         {
           "id": "p08.u3",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "פשרת ביצועים ועמידות",
+          "label": "מדד מבני להקשר, לא מדידת עמידות לאורך זמן",
           "targets": [
             "theory:N28-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "הנתונים תומכים בשינויי מבנה או פאזה. אינם דימות של חזית נעה, מדידת זמן דיפוזיה מבוקרת או הוכחת עמידות."
         }
       ]
     },
@@ -239,11 +239,11 @@
           "id": "p09.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "חזית תגובה ושינוי פאזה",
+          "label": "אפשרות לשינוי התנהגות פאזות עם הגודל",
           "targets": [
             "theory:N28-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "הסקה אפשרית מתוך הנתונים; לא מדידת חזית מרחבית או כלל לכל חומר."
         }
       ]
     },
@@ -255,11 +255,11 @@
           "id": "p10.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "פשרת ביצועים ועמידות",
+          "label": "סיכום היסטורי של טכנולוגיות ומגמות",
           "targets": [
             "theory:N28-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "הקשר בלבד, לא ראיה לתגובות צד בננו־חלקיקים או לשימור קיבול לאורך זמן."
         }
       ]
     }

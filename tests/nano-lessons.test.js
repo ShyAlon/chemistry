@@ -67,7 +67,8 @@ test('thin-film key agrees with the marked absorber and battery energy is not ch
  assert.match(n20.answer,/שכבה שנוצרת על המצע היא החומר הבולע/);
  const table=topics.find(t=>t.id==='N26').content.theory.find(b=>b.id==='N26-metrics-table').table;
  const row=key=>table.rows.find(r=>r[0]===key)[1];
- assert.match(row('קיבול מטען'),/Q = ∫I dt/);
- assert.match(row('אנרגיה'),/E = ∫V dQ.*Wh.*J/);
- assert.doesNotMatch(row('אנרגיה'),/∫I dt/);
+ assert.deepEqual([row('קיבול מטען').note,row('קיבול מטען').noteDir],['Q = ∫I dt','ltr']);
+ assert.deepEqual([row('אנרגיה').note,row('אנרגיה').noteDir],['E = ∫V dQ','ltr']);
+ assert.match(row('קיבול מטען').text,/אמפר־שעה.*קולונים/);
+ assert.match(row('אנרגיה').text,/וואט־שעה.*ג׳ול/);
 });

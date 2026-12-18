@@ -26,7 +26,13 @@
     "codex-nano-expansion-20261217"
   ],
   "semanticReview": {
-    "status": "pending"
+    "status": "done",
+    "reviewer": "01M8GEVBDSEA5PPXE7N970KQYF",
+    "sourceSha256": "9b176ecf3cf19dd5125b0472f266384352935a47834503e3d851cd0d8f628aae",
+    "contentSha256": "437cf13c7de0103d9d09c59f5ef26b8052e9b3e95ef303c489fbe7db63f82de8",
+    "unitMapSha256": "b54956ed34d32ca4420bf722db324e8ea1ab4df35af80a4e677235eb8408be57",
+    "figuresSha256": "1b18e95a7a36bc28dbe22bad2346b54cf46bd9e3932015802afbc8e2aa533725",
+    "adminPagesAttested": []
   },
   "pages": [
     {

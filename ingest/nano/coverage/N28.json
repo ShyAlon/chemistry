@@ -30,12 +30,11 @@
         {
           "id": "p01.u1",
           "kind": "concept",
-          "disposition": "adapted",
-          "label": "מרחב בחירה לפי פוטנציאל וקיבול",
-          "targets": [
-            "theory:N28-c4-explain"
-          ],
-          "rationale": "השוואה בין ערכי חומרים, לא מדידת עמידות לאורך זמן."
+          "disposition": "excluded",
+          "label": "תרשים מרחב הבחירה לפי פוטנציאל וקיבול",
+          "targets": [],
+          "rationale": "התרשים להשוואת חומרים אינו מותאם לדיון הכללי בהערכת ביצועי תא ובעמידות.",
+          "approval": "imessage:phonemsg-01MA4ARTXDFZQFQP8KTDPSX55V"
         }
       ]
     },
@@ -46,12 +45,11 @@
         {
           "id": "p02.u1",
           "kind": "concept",
-          "disposition": "adapted",
-          "label": "דוגמת מימוש של אלקטרודה מרוכבת",
-          "targets": [
-            "theory:N28-c4-explain"
-          ],
-          "rationale": "ממחיש יישום והרכב של אלקטרודה, לא מבחן עמידות או ביצועים לאורך מחזורים."
+          "disposition": "excluded",
+          "label": "מתכון הרכבה לאלקטרודה מרוכבת",
+          "targets": [],
+          "rationale": "המימוש המסוים אינו נלמד כאן. עמוד זה משמש באופן ישיר בשיעור N27, לא ראיית עמידות ב־N28.",
+          "approval": "imessage:phonemsg-01MA4ARTXDFZQFQP8KTDPSX55V"
         }
       ]
     },
@@ -79,11 +77,11 @@
           "id": "p04.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "דוגמת ציפוי פחמן ותנאי בדיקה שונים",
+          "label": "ציפוי פחמן כדוגמה ליצירת מסלול מוליך",
           "targets": [
             "theory:N28-c2-explain"
           ],
-          "rationale": "העקומות נמדדו בתנאים שונים, לרבות קצב וטמפרטורה או תווך. אין להשוות אותן כמדידה מבוקרת של השפעת הציפוי בלבד."
+          "rationale": "זהו עוגן לציפוי כדוגמה. תנאי הניסוי השונים אינם מאפשרים לבודד השפעה כמותית של הציפוי."
         }
       ]
     },
@@ -94,32 +92,29 @@
         {
           "id": "p05.u1",
           "kind": "concept",
-          "disposition": "adapted",
-          "label": "דוגמת חומר ננומטרי",
-          "targets": [
-            "theory:N28-c1-explain"
-          ],
-          "rationale": "העמוד תומך בדוגמה המתוארת בלבד. הוא אינו מדידה מבוקרת של חוק זמנים, מוליכות מבודדת או עמידות."
+          "disposition": "excluded",
+          "label": "דוגמת חומר ננומטרי ללא נתון על זמן הדיפוזיה",
+          "targets": [],
+          "rationale": "דוגמה נבחרת להקשר בלבד; המדידות המפורטות אינן נלמדות בשיעור ואינן ראיה ישירה למודל ההובלה או לעמידות.",
+          "approval": "imessage:phonemsg-01MA4ARTXDFZQFQP8KTDPSX55V"
         },
         {
           "id": "p05.u2",
           "kind": "concept",
-          "disposition": "adapted",
-          "label": "חומר לא מצופה עם קיבול הפיך מדווח",
-          "targets": [
-            "theory:N28-c2-explain"
-          ],
-          "rationale": "העמוד תומך בדוגמה המתוארת בלבד. הוא אינו מדידה מבוקרת של חוק זמנים, מוליכות מבודדת או עמידות."
+          "disposition": "excluded",
+          "label": "קיבול הפיך מדווח לדוגמה לא מצופה",
+          "targets": [],
+          "rationale": "דוגמה נבחרת להקשר בלבד; המדידות המפורטות אינן נלמדות בשיעור ואינן ראיה ישירה למודל ההובלה או לעמידות.",
+          "approval": "imessage:phonemsg-01MA4ARTXDFZQFQP8KTDPSX55V"
         },
         {
           "id": "p05.u3",
           "kind": "concept",
-          "disposition": "adapted",
-          "label": "תוצאת דגימה מסוימת, לא השוואת עמידות",
-          "targets": [
-            "theory:N28-c4-explain"
-          ],
-          "rationale": "העמוד תומך בדוגמה המתוארת בלבד. הוא אינו מדידה מבוקרת של חוק זמנים, מוליכות מבודדת או עמידות."
+          "disposition": "excluded",
+          "label": "נתוני דגימה בודדת ללא מבחן עמידות",
+          "targets": [],
+          "rationale": "דוגמה נבחרת להקשר בלבד; המדידות המפורטות אינן נלמדות בשיעור ואינן ראיה ישירה למודל ההובלה או לעמידות.",
+          "approval": "imessage:phonemsg-01MA4ARTXDFZQFQP8KTDPSX55V"
         }
       ]
     },
@@ -130,32 +125,29 @@
         {
           "id": "p06.u1",
           "kind": "concept",
-          "disposition": "adapted",
-          "label": "אפיון גודל חלקיקים",
-          "targets": [
-            "theory:N28-c1-explain"
-          ],
-          "rationale": "העמוד תומך בדוגמה המתוארת בלבד. הוא אינו מדידה מבוקרת של חוק זמנים, מוליכות מבודדת או עמידות."
+          "disposition": "excluded",
+          "label": "אפיון ממדי חלקיקים ללא מדידת זמן דיפוזיה",
+          "targets": [],
+          "rationale": "דוגמה נבחרת להקשר בלבד; המדידות המפורטות אינן נלמדות בשיעור ואינן ראיה ישירה למודל ההובלה או לעמידות.",
+          "approval": "imessage:phonemsg-01MA4ARTXDFZQFQP8KTDPSX55V"
         },
         {
           "id": "p06.u2",
           "kind": "concept",
-          "disposition": "adapted",
-          "label": "תצלומי מיקרוסקופיה של דוגמה ננומטרית",
-          "targets": [
-            "theory:N28-c2-explain"
-          ],
-          "rationale": "העמוד תומך בדוגמה המתוארת בלבד. הוא אינו מדידה מבוקרת של חוק זמנים, מוליכות מבודדת או עמידות."
+          "disposition": "excluded",
+          "label": "תצלומי מיקרוסקופיה של חומר ננומטרי",
+          "targets": [],
+          "rationale": "דוגמה נבחרת להקשר בלבד; המדידות המפורטות אינן נלמדות בשיעור ואינן ראיה ישירה למודל ההובלה או לעמידות.",
+          "approval": "imessage:phonemsg-01MA4ARTXDFZQFQP8KTDPSX55V"
         },
         {
           "id": "p06.u3",
           "kind": "concept",
-          "disposition": "adapted",
-          "label": "אפיון מבנה ומורפולוגיה, לא דעיכת קיבול",
-          "targets": [
-            "theory:N28-c4-explain"
-          ],
-          "rationale": "העמוד תומך בדוגמה המתוארת בלבד. הוא אינו מדידה מבוקרת של חוק זמנים, מוליכות מבודדת או עמידות."
+          "disposition": "excluded",
+          "label": "אפיון מורפולוגיה ללא מעקב עמידות",
+          "targets": [],
+          "rationale": "דוגמה נבחרת להקשר בלבד; המדידות המפורטות אינן נלמדות בשיעור ואינן ראיה ישירה למודל ההובלה או לעמידות.",
+          "approval": "imessage:phonemsg-01MA4ARTXDFZQFQP8KTDPSX55V"
         }
       ]
     },
@@ -167,31 +159,30 @@
           "id": "p07.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "התפתחות מבנית בהרכבים או במצבי ליתיאציה",
+          "label": "התפתחות מבנה ופאזה בעת החדרת ליתיום",
           "targets": [
             "theory:N28-c3-explain"
           ],
-          "rationale": "הנתונים תומכים בשינויי מבנה או פאזה. אינם דימות של חזית נעה, מדידת זמן דיפוזיה מבוקרת או הוכחת עמידות."
+          "rationale": "נבחרו רק שינויי המבנה והפאזה. חזית מרחבית וזמן דיפוזיה אינם נמדדים כאן והם הרחבות לימודיות."
         },
         {
           "id": "p07.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "התפתחות מבנית בהרכבים או במצבי ליתיאציה",
+          "label": "התפתחות מבנה ופאזה בעת החדרת ליתיום",
           "targets": [
             "theory:N28-c3-explain"
           ],
-          "rationale": "הנתונים תומכים בשינויי מבנה או פאזה. אינם דימות של חזית נעה, מדידת זמן דיפוזיה מבוקרת או הוכחת עמידות."
+          "rationale": "נבחרו רק שינויי המבנה והפאזה. חזית מרחבית וזמן דיפוזיה אינם נמדדים כאן והם הרחבות לימודיות."
         },
         {
           "id": "p07.u3",
           "kind": "concept",
-          "disposition": "adapted",
-          "label": "מדד מבני להקשר, לא מדידת עמידות לאורך זמן",
-          "targets": [
-            "theory:N28-c4-explain"
-          ],
-          "rationale": "הנתונים תומכים בשינויי מבנה או פאזה. אינם דימות של חזית נעה, מדידת זמן דיפוזיה מבוקרת או הוכחת עמידות."
+          "disposition": "excluded",
+          "label": "נתונים מבניים שאינם מדידת שימור קיבול",
+          "targets": [],
+          "rationale": "דוגמה נבחרת להקשר בלבד; המדידות המפורטות אינן נלמדות בשיעור ואינן ראיה ישירה למודל ההובלה או לעמידות.",
+          "approval": "imessage:phonemsg-01MA4ARTXDFZQFQP8KTDPSX55V"
         }
       ]
     },
@@ -203,31 +194,30 @@
           "id": "p08.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "התפתחות מבנית בהרכבים או במצבי ליתיאציה",
+          "label": "התפתחות מבנה ופאזה בעת החדרת ליתיום",
           "targets": [
             "theory:N28-c3-explain"
           ],
-          "rationale": "הנתונים תומכים בשינויי מבנה או פאזה. אינם דימות של חזית נעה, מדידת זמן דיפוזיה מבוקרת או הוכחת עמידות."
+          "rationale": "נבחרו רק שינויי המבנה והפאזה. חזית מרחבית וזמן דיפוזיה אינם נמדדים כאן והם הרחבות לימודיות."
         },
         {
           "id": "p08.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "התפתחות מבנית בהרכבים או במצבי ליתיאציה",
+          "label": "התפתחות מבנה ופאזה בעת החדרת ליתיום",
           "targets": [
             "theory:N28-c3-explain"
           ],
-          "rationale": "הנתונים תומכים בשינויי מבנה או פאזה. אינם דימות של חזית נעה, מדידת זמן דיפוזיה מבוקרת או הוכחת עמידות."
+          "rationale": "נבחרו רק שינויי המבנה והפאזה. חזית מרחבית וזמן דיפוזיה אינם נמדדים כאן והם הרחבות לימודיות."
         },
         {
           "id": "p08.u3",
           "kind": "concept",
-          "disposition": "adapted",
-          "label": "מדד מבני להקשר, לא מדידת עמידות לאורך זמן",
-          "targets": [
-            "theory:N28-c4-explain"
-          ],
-          "rationale": "הנתונים תומכים בשינויי מבנה או פאזה. אינם דימות של חזית נעה, מדידת זמן דיפוזיה מבוקרת או הוכחת עמידות."
+          "disposition": "excluded",
+          "label": "נתוני פאזה שאינם מעקב דעיכה",
+          "targets": [],
+          "rationale": "דוגמה נבחרת להקשר בלבד; המדידות המפורטות אינן נלמדות בשיעור ואינן ראיה ישירה למודל ההובלה או לעמידות.",
+          "approval": "imessage:phonemsg-01MA4ARTXDFZQFQP8KTDPSX55V"
         }
       ]
     },
@@ -254,12 +244,11 @@
         {
           "id": "p10.u1",
           "kind": "concept",
-          "disposition": "adapted",
-          "label": "סיכום היסטורי של טכנולוגיות ומגמות",
-          "targets": [
-            "theory:N28-c4-explain"
-          ],
-          "rationale": "הקשר בלבד, לא ראיה לתגובות צד בננו־חלקיקים או לשימור קיבול לאורך זמן."
+          "disposition": "excluded",
+          "label": "סיכום היסטורי של טכנולוגיות אגירה",
+          "targets": [],
+          "rationale": "חומר הקשר. השיעור אינו מציג את הסיכום או מסיק ממנו מדידות של שימור קיבול.",
+          "approval": "imessage:phonemsg-01MA4ARTXDFZQFQP8KTDPSX55V"
         }
       ]
     }
@@ -283,7 +272,15 @@
         "quiz:3",
         "quiz:4"
       ],
-      "rationale": "Original examples, checks, diagrams, table adaptations and explanations supported by the topic bibliography. Independent full-topic review remains pending."
+      "rationale": "דוגמאות והמחשות עצמאיות. דוגמת חזית ההחדרה המרחבית היא מודל הוראתי, לא תצפית מרחבית שמדווחת במקור."
+    },
+    {
+      "id": "a2",
+      "targets": [
+        "theory:N28-c1-explain",
+        "theory:N28-c4-explain"
+      ],
+      "rationale": "מקדימים מודל אופייני של זמני דיפוזיה ומסגרת להשוואת עמידות. אינם עיבוד של תוצאות מדידה מהעמודים הממופים."
     }
   ]
 }

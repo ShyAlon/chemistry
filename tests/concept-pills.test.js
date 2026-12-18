@@ -32,6 +32,9 @@ test('Hebrew מול stays plain while the mole entry and written English form re
  assert.equal(conceptEntry('84101','mole').he,'מול');
  assert.equal(conceptEntry('84101','mole').en,'Mole');
 });
+test('concept matching does not split standard-state notation',()=>{
+ assert.deepEqual(hits('ΔS°; ΔH°_rxn; ΔG°f; Enthalpy; ΔG'),[['Enthalpy','enthalpy'],['ΔG','gibbs-energy']]);
+});
 test('longest phrase wins and a course conflict remains plain even with an allow list',()=>{
  const data={[course]:[{slug:'short',pillForms:['free energy']},{slug:'long',pillForms:['Gibbs free energy']},{slug:'second',pillForms:['Gibbs free energy']}]};
  assert.deepEqual(hits('Gibbs free energy; free energy',data),[['Gibbs free energy',['long','second']],['free energy','short']]);

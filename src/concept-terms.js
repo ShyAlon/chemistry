@@ -7,7 +7,8 @@ const folded=text=>text.toLowerCase();
 // A lone letter can denote unrelated quantities; do not infer its meaning.
 const singleLetter=/^\p{L}\p{M}*$/u;
 const markup=/\[[^\]\n]+\]\[[^\]\n]*\]|!?\[[^\]\n]+\]\([^\n)]*\)|`[^`\n]*`|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\$\$[^$]*\$\$|\$[^$\n]*\$|<(?:[a-z][\w:-]*)(?:\s[^<>]*)?>[\s\S]*?<\/[a-z][\w:-]*\s*>|<\/?[a-z][\w:-]*(?:\s[^<>]*)?\/?>|(?:https?:\/\/|www\.)\S+/giu;
-const mathEdge=/[=<>≈≠≤≥^_+−×÷*/∂∑]/u;
+// Keep the standard-state marker attached to its symbol (ΔG°, ΔH°, ΔS°).
+const mathEdge=/[=<>≈≠≤≥^_+−×÷*/∂∑°]/u;
 const equationEdge=/[=<>≈≠≤≥^_+×÷*/∂∑]/u;
 const otherEntropyLeft=/(?:\b(?:information(?:[ -]theoretic)?|Shannon|Rényi|Tsallis|cross|permutation|differential|sample|spectral)|שאנון|מידע)\s*[-־]?\s*$/iu;
 const otherEntropyRight=/^\s+(?:(?:of\s+(?:a\s+)?(?:message|distribution|dataset|information))\b|(?:של\s+)?(?:שאנון|מידע)(?![\p{L}\p{M}]))/iu;

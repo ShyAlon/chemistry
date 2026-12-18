@@ -78,7 +78,8 @@ try{
   await wait(`(()=>{const p=window.__pill;if(!p?.isConnected)return false;const r=p.getClientRects()[0];if(!r)return false;const x=r.x+r.width/2,y=r.y+r.height/2;const middle=y>innerHeight*.23&&y<innerHeight*.72;if(!middle||!p.contains(document.elementFromPoint(x,y))){window.__pillPoint=null;window.scrollBy({top:y-innerHeight*.45,behavior:'instant'});return false}const old=window.__pillPoint;window.__pillPoint={x,y};return !!old&&Math.abs(old.x-x)<1&&Math.abs(old.y-y)<1})()`);
  };
  const xy=()=>js(`(()=>{const r=window.__pill.getClientRects()[0];const x=r.x+r.width/2,y=r.y+r.height/2;if(!window.__pill.contains(document.elementFromPoint(x,y)))throw Error('Gibbs trigger no longer hittable');return {x,y}})()`);
- const checkCard=()=>js(`(()=>{const c=document.querySelector(${JSON.stringify(card)}),r=c.getBoundingClientRect();return r.x>=0&&r.y>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&c.scrollWidth<=c.clientWidth+1&&c.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))})()`);
+ const cardFits=`(()=>{const c=document.querySelector(${JSON.stringify(card)});if(!c)return false;const r=c.getBoundingClientRect();return r.x>=0&&r.y>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1&&c.scrollWidth<=c.clientWidth+1&&c.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))})()`;
+ const checkCard=()=>js(cardFits);
  for(const d of ['Network','Runtime','Page'])await call(d+'.enable');
  await call('Fetch.enable',{patterns:[{urlPattern:'*'}]});
  for(const [width,height] of [[1280,900],[390,844],[320,844]]){
@@ -126,18 +127,25 @@ try{
   assert.ok((await text('#g-mole')).some(t=>t.includes('מול')&&t.includes('Mole')),'mole remains in the glossary');
   await go('E9','.lesson-main');await click('.tabs button:nth-child(1)');await wait("!!document.querySelector('.theory')");await placetrigger();
   assert.ok(await js(`!!document.querySelector('.theory .el-pill-formula')`),'existing molecule pills still render');
+  const standardText=`[...document.querySelectorAll('.theory p')].find(p=>p.textContent.includes('146.5')&&p.textContent.includes('NO₂'))`;
+  await wait(`!!(${standardText})`);
+  const standard=await js(`(()=>{const p=${standardText};p.scrollIntoView({block:'center'});return {notation:[...p.querySelectorAll('bdi,[dir="ltr"]')].map(e=>e.textContent),concepts:[...p.querySelectorAll('.concept-pill')].map(e=>e.textContent)}})()`);
+  assert.ok(standard.notation.some(t=>t.includes('ΔS°')),'standard-state entropy is intact in an LTR span at '+width);
+  assert.ok(!standard.concepts.includes('ΔS'),'no partial entropy pill detaches the degree marker');
+  await shot('e9-standard-state-'+width);
+  await placetrigger();
   await shot('e9-prose-'+width);
   if(width>=700){
    await call('Input.dispatchMouseEvent',{type:'mouseMoved',x:1,y:1});
    const hit=await xy();
    assert.ok(await js(`document.elementFromPoint(${hit.x},${hit.y})?.closest('.concept-pill')===window.__pill`),'desktop hover physically hits the Gibbs pill');
    await call('Input.dispatchMouseEvent',{type:'mouseMoved',...hit});await wait(`!!document.querySelector(${JSON.stringify(card)})`);
-   assert.ok(await checkCard());await shot('e9-gibbs-card-'+width);await call('Input.dispatchMouseEvent',{type:'mouseMoved',x:1,y:1});
+   await wait(cardFits);await shot('e9-gibbs-card-'+width);await call('Input.dispatchMouseEvent',{type:'mouseMoved',x:1,y:1});
    await wait(`!document.querySelector(${JSON.stringify(card)})`);
   }else{
    await call('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
    await call('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[await xy()]});await call('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-   await wait(`!!document.querySelector(${JSON.stringify(card)})`);assert.ok(await checkCard());await shot('e9-gibbs-card-'+width);
+   await wait(cardFits);await shot('e9-gibbs-card-'+width);
    await click('.el-card:has(.concept-card) > .el-card-close');
    await call('Emulation.setTouchEmulationEnabled',{enabled:false});
   }

@@ -772,3 +772,4 @@ try{
 await import('./test-planner.mjs');
 // The local matrix partitions exercise the same independent drawer suite separately.
 if(!process.env.BROWSER_MATRIX_ONLY)await import('./test-topic-sidebar.mjs');
+if(!process.env.BROWSER_MATRIX_ONLY)await import('./test-inline-formulas.mjs');

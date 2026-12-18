@@ -20,17 +20,18 @@ const ConceptContext=React.createContext(null);
 export function ConceptScope({course,topic,allowed,children}){
  return <ConceptContext.Provider value={{course,topic,allowed}}>{children}</ConceptContext.Provider>;
 }
-export function ConceptText({text}){
+export function ConceptText({text,renderPlain}){
  const {course,topic,allowed}=React.useContext(ConceptContext)??{};
  const shown=resolveConstants(text);
  const matches=conceptPillMatches(shown,course,allowed,topic);
- if(!matches.length)return <>{shown}</>;
+ if(!matches.length)return renderPlain?<>{renderPlain(shown,0)}</>:<>{shown}</>;
+ const plain=(start,end)=>{const slice=shown.slice(start,end);return bidiElement(React.Fragment,{key:'plain-'+start},renderPlain?renderPlain(slice,start):slice)};
  const parts=[];let start=0;
  for(const m of matches){
-  if(start<m.start)parts.push(bidiElement(React.Fragment,{key:'plain-'+start},shown.slice(start,m.start)));
+  if(start<m.start)parts.push(plain(start,m.start));
   parts.push(<ConceptPill key={m.start} course={course} slug={m.slug} form={m.form}/>);
   start=m.end;
  }
- if(start<shown.length)parts.push(bidiElement(React.Fragment,{key:'plain-'+start},shown.slice(start)));
+ if(start<shown.length)parts.push(plain(start,shown.length));
  return <>{parts}</>;
 }

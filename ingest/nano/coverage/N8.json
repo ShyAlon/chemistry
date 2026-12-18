@@ -1,0 +1,314 @@
+{
+  "schema": 2,
+  "course": "nano",
+  "topic": "N8",
+  "source": {
+    "sha256": "f550bd63e670020e43440babd88e69251482752b404c52f1086ab8575d032053",
+    "kind": "multi-file-deck",
+    "pageCount": 11,
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. Digests: Poppler 100-dpi PNG. Authored verification is separate from pending independent review; no whole-page completeness claim.",
+    "files": [
+      {
+        "file": "Chapter2.pdf",
+        "sha256": "2fdba37f34367256fddf89c89d29e3cc0e3d058f5a8b2fb7892a7e3980d7a845",
+        "pages": "59,60,61,62,67",
+        "firstPage": 1
+      },
+      {
+        "file": "Plasmon_Shape_2026.pdf",
+        "sha256": "12e27e25f3ed1876e4afb5ba3f5203df2489b38b3098853297924727c5caa2c0",
+        "pages": "1,2,3",
+        "firstPage": 6
+      },
+      {
+        "file": "Article_AgRodsAu_2020.pdf",
+        "sha256": "2c71ded39ce3e0942ad81b88110556aec0b5fd68384cc8a39ecb8900a85fadd7",
+        "pages": "1,2,3",
+        "firstPage": 9
+      }
+    ]
+  },
+  "authoredBy": [
+    "codex-nano-expansion-20261217"
+  ],
+  "semanticReview": {
+    "status": "pending"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "imageSha256": "5a66e21c858366d64b5db607f56e0fd2843f6f7f1a041331909f7ea6ed8c9ff8",
+      "units": [
+        {
+          "id": "p01.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "למה חלקיק גדל כמוט",
+          "targets": [
+            "theory:N8-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p01.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "זרעים והמשך גדילה",
+          "targets": [
+            "theory:N8-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "imageSha256": "67fe735143fb9afdf5e2954bbbbbaddafc814c94e6fe1aa3f04248fb2e405cb1",
+      "units": [
+        {
+          "id": "p02.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "למה חלקיק גדל כמוט",
+          "targets": [
+            "theory:N8-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p02.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "זרעים והמשך גדילה",
+          "targets": [
+            "theory:N8-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p02.u3",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "איך בודקים צורה ושחזור",
+          "targets": [
+            "theory:N8-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "imageSha256": "014b74bbf4ef3661d31d0b5fce7af576bf49aca91db879d6082ee6b9acec5504",
+      "units": [
+        {
+          "id": "p03.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "יחס ממדים והתגובה האופטית",
+          "targets": [
+            "theory:N8-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p03.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "איך בודקים צורה ושחזור",
+          "targets": [
+            "theory:N8-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "imageSha256": "6cc941c9a6ffd12de674ecd91cb4d3afad32e762196a9f2792c323b22c26b90d",
+      "units": [
+        {
+          "id": "p04.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "יחס ממדים והתגובה האופטית",
+          "targets": [
+            "theory:N8-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "imageSha256": "3713edad1b67aebd42a905051d331c026562a75ea208e261a172e2dce12e58ad",
+      "units": [
+        {
+          "id": "p05.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "איך בודקים צורה ושחזור",
+          "targets": [
+            "theory:N8-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "imageSha256": "fed1f2624c8f73e49777d023e417f455319df981babdd7ce1fc114356e2ab836",
+      "units": [
+        {
+          "id": "p06.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "למה חלקיק גדל כמוט",
+          "targets": [
+            "theory:N8-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p06.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "איך בודקים צורה ושחזור",
+          "targets": [
+            "theory:N8-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "imageSha256": "9f10bda7907fedd1f5041468d60febdcb299b7320af828d40511387bda4d4bb0",
+      "units": [
+        {
+          "id": "p07.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "למה חלקיק גדל כמוט",
+          "targets": [
+            "theory:N8-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p07.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "איך בודקים צורה ושחזור",
+          "targets": [
+            "theory:N8-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "imageSha256": "b3500880a5b51ef9a8bf60d84930b68328703dee7b2edb35fb211d8a77956142",
+      "units": [
+        {
+          "id": "p08.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "למה חלקיק גדל כמוט",
+          "targets": [
+            "theory:N8-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p08.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "איך בודקים צורה ושחזור",
+          "targets": [
+            "theory:N8-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "imageSha256": "1fae574ce04b074c36159ff4bd92bba229267df8865d29500bda0af1499c4d1d",
+      "units": [
+        {
+          "id": "p09.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "זרעים והמשך גדילה",
+          "targets": [
+            "theory:N8-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "imageSha256": "10e3cadc147468a097f5486539541ef450b41d9b959c41c439df8de6d5ff55b7",
+      "units": [
+        {
+          "id": "p10.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "זרעים והמשך גדילה",
+          "targets": [
+            "theory:N8-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "imageSha256": "96d1b0c141c391c581350dd8689df6e9acb3a1209437ce422c4f669d283e6e0b",
+      "units": [
+        {
+          "id": "p11.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "זרעים והמשך גדילה",
+          "targets": [
+            "theory:N8-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    }
+  ],
+  "lessonAdditions": [
+    {
+      "id": "a1",
+      "targets": [
+        "theory:N8-c1-example",
+        "theory:N8-c2-example",
+        "theory:N8-diagram",
+        "theory:N8-c3-example",
+        "theory:N8-c4-example",
+        "theory:N8-takeaway",
+        "worked:1",
+        "worked:2",
+        "worked:3",
+        "worked:4",
+        "quiz:1",
+        "quiz:2",
+        "quiz:3",
+        "quiz:4",
+        "quiz:5",
+        "quiz:6",
+        "quiz:7",
+        "quiz:8",
+        "quiz:9",
+        "quiz:10",
+        "quiz:11"
+      ],
+      "rationale": "Original examples, checks, diagrams, table adaptations and explanations supported by the topic bibliography. Independent full-topic review remains pending."
+    }
+  ]
+}

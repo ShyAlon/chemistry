@@ -1,0 +1,186 @@
+{
+  "schema": 2,
+  "course": "nano",
+  "topic": "N25",
+  "source": {
+    "sha256": "9b176ecf3cf19dd5125b0472f266384352935a47834503e3d851cd0d8f628aae",
+    "kind": "multi-file-deck",
+    "pageCount": 5,
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. Digests: Poppler 100-dpi PNG. Authored verification is separate from pending independent review; no whole-page completeness claim.",
+    "files": [
+      {
+        "file": "Chapter3_PV.pdf",
+        "sha256": "c0803bf49dadcc8d76254f7eeb4a4cc805ae7fe60dead89c9ece8e5e5a1ffa5b",
+        "pages": "112,113,115,116",
+        "firstPage": 1
+      },
+      {
+        "file": "Perovskite_tandem_2025.pdf",
+        "sha256": "42d2542ce9accb567cf43b31632858794bf431ae8893e80425f098662241073f",
+        "pages": "1",
+        "firstPage": 5
+      }
+    ]
+  },
+  "authoredBy": [
+    "codex-nano-expansion-20261217"
+  ],
+  "semanticReview": {
+    "status": "pending"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "imageSha256": "846e4502e8f391ff4e8ac9babdf4eb150ce3f1a5a9540b99342b102187445017",
+      "units": [
+        {
+          "id": "p01.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מבנה פרובסקיט וכיוונון פער",
+          "targets": [
+            "theory:N25-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p01.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "ממשקים, יציבות וטנדם",
+          "targets": [
+            "theory:N25-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "imageSha256": "58675c285dfac4dd024542ef3abfc4b41edb0cb769e23ffb413a8bf5b0afc654",
+      "units": [
+        {
+          "id": "p02.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מבנה פרובסקיט וכיוונון פער",
+          "targets": [
+            "theory:N25-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p02.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "ממשקים, יציבות וטנדם",
+          "targets": [
+            "theory:N25-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "imageSha256": "e39ebc89448b888bc378920cffe69ebeb4cb1a053f89c4468388718f5bc1c166",
+      "units": [
+        {
+          "id": "p03.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "פיצול מים שונה מייצור חשמל",
+          "targets": [
+            "theory:N25-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p03.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "התאמת רמות ומתחי יתר",
+          "targets": [
+            "theory:N25-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "imageSha256": "ede801995f2faa6201b02028338b3a81be81b23805b653c83ebf35aa2998ca95",
+      "units": [
+        {
+          "id": "p04.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "פיצול מים שונה מייצור חשמל",
+          "targets": [
+            "theory:N25-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p04.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "התאמת רמות ומתחי יתר",
+          "targets": [
+            "theory:N25-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "imageSha256": "d41f9a6e12bbddd6aafe8727cf1ae14bb165779b8db18fd7bdb03b8d0d2aecde",
+      "units": [
+        {
+          "id": "p05.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "ממשקים, יציבות וטנדם",
+          "targets": [
+            "theory:N25-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p05.u2",
+          "kind": "claim",
+          "disposition": "adapted",
+          "label": "פסיבציה דיפולרית ומדדי תת־תא לעומת טנדם",
+          "targets": [
+            "theory:N25-dipolar-case"
+          ],
+          "rationale": "Dated 2025 case; single-subcell metrics and certified stabilized tandem efficiency are distinguished. The worked calculation is independently authored."
+        }
+      ]
+    }
+  ],
+  "lessonAdditions": [
+    {
+      "id": "a1",
+      "targets": [
+        "theory:N25-c1-example",
+        "theory:N25-c2-example",
+        "theory:N25-diagram",
+        "theory:N25-c3-example",
+        "theory:N25-c4-example",
+        "theory:N25-takeaway",
+        "worked:1",
+        "worked:2",
+        "worked:3",
+        "worked:4",
+        "worked:5",
+        "quiz:1",
+        "quiz:2",
+        "quiz:3",
+        "quiz:4"
+      ],
+      "rationale": "Original examples, checks, diagrams, table adaptations and explanations supported by the topic bibliography. Independent full-topic review remains pending."
+    }
+  ]
+}

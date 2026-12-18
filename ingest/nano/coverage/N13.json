@@ -1,0 +1,474 @@
+{
+  "schema": 2,
+  "course": "nano",
+  "topic": "N13",
+  "source": {
+    "sha256": "b2a13dcc27b06943d60d2f7515b0385ff7a2f36f209c2e9c3146af67fed143a9",
+    "kind": "multi-file-deck",
+    "pageCount": 25,
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. Digests: Poppler 100-dpi PNG. Authored verification is separate from pending independent review; no whole-page completeness claim.",
+    "files": [
+      {
+        "file": "PbSe_2017.pdf",
+        "sha256": "2e0e2edca317387a0b28a2f957eae8f7b711406e7d3aaefe14ad87cdb273ed0d",
+        "pages": "1,2,3,4,5",
+        "firstPage": 1
+      },
+      {
+        "file": "Chapter2.pdf",
+        "sha256": "2fdba37f34367256fddf89c89d29e3cc0e3d058f5a8b2fb7892a7e3980d7a845",
+        "pages": "117,118,119,120,122,123,124,125,128,131,132,133,134,135,136,137,138,139,140,141",
+        "firstPage": 6
+      }
+    ]
+  },
+  "authoredBy": [
+    "codex-nano-expansion-20261217"
+  ],
+  "semanticReview": {
+    "status": "pending"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "imageSha256": "267b2dc477994fe0379039dad0a2407649e51d4a8a51ae623ebf7a0384223004",
+      "units": [
+        {
+          "id": "p01.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תגובתיות חומר המוצא קובעת אספקת מונומר",
+          "targets": [
+            "theory:N13-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "imageSha256": "c89404be4f9bbfdacc02642f992b00870984ef3c87d2e8f6079706bb515a3906",
+      "units": [
+        {
+          "id": "p02.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תגובתיות חומר המוצא קובעת אספקת מונומר",
+          "targets": [
+            "theory:N13-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "imageSha256": "7d12cd686d9d675fb150560bd2dc4b134a6b790804cb77f2a61a7f0155b33eb9",
+      "units": [
+        {
+          "id": "p03.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תגובתיות חומר המוצא קובעת אספקת מונומר",
+          "targets": [
+            "theory:N13-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "imageSha256": "f507071f54d8937283be5ffd2d77942afa39551c4f074badf9a70b72f9526333",
+      "units": [
+        {
+          "id": "p04.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תגובתיות חומר המוצא קובעת אספקת מונומר",
+          "targets": [
+            "theory:N13-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "imageSha256": "f008741dae107b766a67d49b0eb591010bba4f41552477ccdbe30bf52e56191f",
+      "units": [
+        {
+          "id": "p05.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תגובתיות חומר המוצא קובעת אספקת מונומר",
+          "targets": [
+            "theory:N13-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "imageSha256": "9206d335887a47de295fa4b1640ab90c495f6c2886265e89f286f0689a27a663",
+      "units": [
+        {
+          "id": "p06.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "סול־ג׳ל לא מימי ומקור החמצן",
+          "targets": [
+            "theory:N13-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "imageSha256": "8b573eb396c1e80e6c5f8120b786a4e680a813e862a14abcf35b79dccbad37d2",
+      "units": [
+        {
+          "id": "p07.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "בחירת פאזה וכיסוי פאות",
+          "targets": [
+            "theory:N13-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "imageSha256": "9470865355b0b8c9705a5f76103b388a282788697497c811be06bbf8d621fb33",
+      "units": [
+        {
+          "id": "p08.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "סול־ג׳ל לא מימי ומקור החמצן",
+          "targets": [
+            "theory:N13-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "imageSha256": "1d90e8a8d9ba7970cadc8686e69669a626a90844985ad96113829753ee3c4e14",
+      "units": [
+        {
+          "id": "p09.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "סול־ג׳ל לא מימי ומקור החמצן",
+          "targets": [
+            "theory:N13-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "imageSha256": "99cd079c812c3dcbeb81d7186c0bf4f5eb870827a1f3793eb3971317db286a37",
+      "units": [
+        {
+          "id": "p10.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "בחירת פאזה וכיסוי פאות",
+          "targets": [
+            "theory:N13-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "imageSha256": "2d08f7a83297caf16341a3d2b6a8eb67b6a3b32853fd204d560ef47ef7d826ce",
+      "units": [
+        {
+          "id": "p11.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "בחירת פאזה וכיסוי פאות",
+          "targets": [
+            "theory:N13-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "imageSha256": "8971f72f7e31512a4f10181c19a8b9f2db71b0e6830fc4b4c49951214d3d2220",
+      "units": [
+        {
+          "id": "p12.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "בחירת פאזה וכיסוי פאות",
+          "targets": [
+            "theory:N13-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "imageSha256": "7c8d8a74d936d9e03ae6661c81290948ad6eff0901d3f64471f58cd3ffa29159",
+      "units": [
+        {
+          "id": "p13.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "בחירת פאזה וכיסוי פאות",
+          "targets": [
+            "theory:N13-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 14,
+      "imageSha256": "1a0110da595f8dae5b1e41bb4951cba2ae18a4cbb7f1fd084edde9c989ec7fb5",
+      "units": [
+        {
+          "id": "p14.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "סול־ג׳ל לא מימי ומקור החמצן",
+          "targets": [
+            "theory:N13-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 15,
+      "imageSha256": "4c4048a825dcb3828cf5db41a8d232c7a31a1c76c1458f438d4d5c449e9b0a1d",
+      "units": [
+        {
+          "id": "p15.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מיקרוגל ושחזור סינתזה",
+          "targets": [
+            "theory:N13-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 16,
+      "imageSha256": "821228813ccd4af3f342947247fd872d9b4027ff3f42c1530a53484a46b29f99",
+      "units": [
+        {
+          "id": "p16.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מיקרוגל ושחזור סינתזה",
+          "targets": [
+            "theory:N13-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 17,
+      "imageSha256": "0ad7a9cb341d49d99067ba32c4abfbedda9043602d59f01a619b9b9e6654dd43",
+      "units": [
+        {
+          "id": "p17.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "סול־ג׳ל לא מימי ומקור החמצן",
+          "targets": [
+            "theory:N13-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 18,
+      "imageSha256": "c77874d26aa81142de5fd69e5c1e824760eb27fafd265fd4a418a94eaa5b1d06",
+      "units": [
+        {
+          "id": "p18.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "סול־ג׳ל לא מימי ומקור החמצן",
+          "targets": [
+            "theory:N13-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 19,
+      "imageSha256": "b6bff49000f6760772c4a2f49783bc9c697f06e36598dd1340d7dedfcc067f04",
+      "units": [
+        {
+          "id": "p19.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "סול־ג׳ל לא מימי ומקור החמצן",
+          "targets": [
+            "theory:N13-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 20,
+      "imageSha256": "acbb66ad1cca0f693d85c88b2bb608c7ac2add798847d4627c137867e0a848cd",
+      "units": [
+        {
+          "id": "p20.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "סול־ג׳ל לא מימי ומקור החמצן",
+          "targets": [
+            "theory:N13-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 21,
+      "imageSha256": "de60a9d42817df4dbcda1b16b266a2ebc6a0c188830aa5b2e3c47665f7c40847",
+      "units": [
+        {
+          "id": "p21.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "סול־ג׳ל לא מימי ומקור החמצן",
+          "targets": [
+            "theory:N13-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 22,
+      "imageSha256": "466501a3e4bd13500d315b8fac5019cf208960400ea113d6d2c807ef21788078",
+      "units": [
+        {
+          "id": "p22.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מיקרוגל ושחזור סינתזה",
+          "targets": [
+            "theory:N13-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 23,
+      "imageSha256": "9f5eb4b69cb7186c8a641c4cc0454a6a04aeb5868209452b622bba4665eed238",
+      "units": [
+        {
+          "id": "p23.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מיקרוגל ושחזור סינתזה",
+          "targets": [
+            "theory:N13-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 24,
+      "imageSha256": "3eb7ea00f67db7851cf19f06e5b8c6332f399cbb2d7669e5154b96e36e7d663a",
+      "units": [
+        {
+          "id": "p24.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מיקרוגל ושחזור סינתזה",
+          "targets": [
+            "theory:N13-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 25,
+      "imageSha256": "3707c28f44a2283ee9b1303802903ade0ca2b6d9a78d18f03cd40e5dd6559611",
+      "units": [
+        {
+          "id": "p25.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מיקרוגל ושחזור סינתזה",
+          "targets": [
+            "theory:N13-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    }
+  ],
+  "lessonAdditions": [
+    {
+      "id": "a1",
+      "targets": [
+        "theory:N13-c1-example",
+        "theory:N13-c2-example",
+        "theory:N13-diagram",
+        "theory:N13-c3-example",
+        "theory:N13-c4-example",
+        "theory:N13-precursor-kinetics-detail",
+        "theory:N13-precursor-kinetics-application",
+        "theory:N13-oxide-pathway-detail",
+        "theory:N13-oxide-pathway-application",
+        "theory:N13-facets-detail",
+        "theory:N13-facets-application",
+        "theory:N13-microwave-energy-detail",
+        "theory:N13-microwave-energy-application",
+        "theory:N13-takeaway",
+        "worked:1",
+        "worked:2",
+        "worked:3",
+        "worked:4",
+        "worked:5",
+        "worked:6",
+        "worked:7",
+        "worked:8",
+        "quiz:1",
+        "quiz:2",
+        "quiz:3",
+        "quiz:4",
+        "quiz:5",
+        "quiz:6",
+        "quiz:7",
+        "quiz:8",
+        "quiz:9",
+        "quiz:10",
+        "quiz:11"
+      ],
+      "rationale": "Original examples, checks, diagrams, table adaptations and explanations supported by the topic bibliography. Independent full-topic review remains pending."
+    }
+  ]
+}

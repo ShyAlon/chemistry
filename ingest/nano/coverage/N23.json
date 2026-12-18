@@ -1,0 +1,211 @@
+{
+  "schema": 2,
+  "course": "nano",
+  "topic": "N23",
+  "source": {
+    "sha256": "bcc8741c9ccdee0356beea934d8c396490369b407bfee12c8bdfced0a5c29e20",
+    "kind": "multi-file-deck",
+    "pageCount": 7,
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. Digests: Poppler 100-dpi PNG. Authored verification is separate from pending independent review; no whole-page completeness claim.",
+    "files": [
+      {
+        "file": "Chapter3_PV.pdf",
+        "sha256": "c0803bf49dadcc8d76254f7eeb4a4cc805ae7fe60dead89c9ece8e5e5a1ffa5b",
+        "pages": "79,80,81,82,109,110,111",
+        "firstPage": 1
+      }
+    ]
+  },
+  "authoredBy": [
+    "codex-nano-expansion-20261217"
+  ],
+  "semanticReview": {
+    "status": "pending"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "imageSha256": "62f51f59012563249eb16c69996f37eaa23fed805cb4f2849fb9096b4c968d69",
+      "units": [
+        {
+          "id": "p01.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "ננו־גבישים כדיו",
+          "targets": [
+            "theory:N23-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p01.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "פשרת שטח פנים והובלה",
+          "targets": [
+            "theory:N23-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "imageSha256": "0f9451922d54dc234a52accaae43071157ea89738be7259780092636dbb56a2b",
+      "units": [
+        {
+          "id": "p02.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "ננו־גבישים כדיו",
+          "targets": [
+            "theory:N23-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p02.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "פשרת שטח פנים והובלה",
+          "targets": [
+            "theory:N23-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "imageSha256": "d3c88dddb8bb1984061199a9f1cf6d16504f42775773a9569351534856193acd",
+      "units": [
+        {
+          "id": "p03.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "ננו־גבישים כדיו",
+          "targets": [
+            "theory:N23-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p03.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "פשרת שטח פנים והובלה",
+          "targets": [
+            "theory:N23-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "imageSha256": "40216611185c7d6cb293cb403503de185ef6fbd23c6804f63f0d1bd7831202ca",
+      "units": [
+        {
+          "id": "p04.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מחסום שוטקי ומגעים בררניים",
+          "targets": [
+            "theory:N23-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p04.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "פשרת שטח פנים והובלה",
+          "targets": [
+            "theory:N23-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "imageSha256": "eec55c6418bf04b6939732088a40e41da1229a4205a81858b86419a02ea38d3f",
+      "units": [
+        {
+          "id": "p05.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "רגישות באמצעות נקודות קוונטיות",
+          "targets": [
+            "theory:N23-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p05.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "פשרת שטח פנים והובלה",
+          "targets": [
+            "theory:N23-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "imageSha256": "18f5ac74cfbb58e22cc8243b4b060137660bee98c2daf516f4fd976a2567da25",
+      "units": [
+        {
+          "id": "p06.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "רגישות באמצעות נקודות קוונטיות",
+          "targets": [
+            "theory:N23-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "imageSha256": "53e92a93493218d81f2d0cb3adee060489c600e02b339b31c809639af4d14108",
+      "units": [
+        {
+          "id": "p07.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "רגישות באמצעות נקודות קוונטיות",
+          "targets": [
+            "theory:N23-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    }
+  ],
+  "lessonAdditions": [
+    {
+      "id": "a1",
+      "targets": [
+        "theory:N23-c1-example",
+        "theory:N23-c2-example",
+        "theory:N23-diagram",
+        "theory:N23-c3-example",
+        "theory:N23-c4-example",
+        "theory:N23-takeaway",
+        "worked:1",
+        "worked:2",
+        "worked:3",
+        "worked:4",
+        "quiz:1",
+        "quiz:2",
+        "quiz:3",
+        "quiz:4"
+      ],
+      "rationale": "Original examples, checks, diagrams, table adaptations and explanations supported by the topic bibliography. Independent full-topic review remains pending."
+    }
+  ]
+}

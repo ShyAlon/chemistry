@@ -1,0 +1,243 @@
+{
+  "schema": 2,
+  "course": "nano",
+  "topic": "N21",
+  "source": {
+    "sha256": "3501d3493a14f86784dc667f92779b09351b48d0d64c361a903ad1937a83dee5",
+    "kind": "multi-file-deck",
+    "pageCount": 9,
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. Digests: Poppler 100-dpi PNG. Authored verification is separate from pending independent review; no whole-page completeness claim.",
+    "files": [
+      {
+        "file": "Chapter3_PV.pdf",
+        "sha256": "c0803bf49dadcc8d76254f7eeb4a4cc805ae7fe60dead89c9ece8e5e5a1ffa5b",
+        "pages": "6,8,23,34,36,37,38,39,40",
+        "firstPage": 1
+      }
+    ]
+  },
+  "authoredBy": [
+    "codex-nano-expansion-20261217"
+  ],
+  "semanticReview": {
+    "status": "pending"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "imageSha256": "63e2230fafc3a88dc765358f8c319762a1c24d4368472af7137ea40221a2cbe7",
+      "units": [
+        {
+          "id": "p01.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "איך משווים טכנולוגיות",
+          "targets": [
+            "theory:N21-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "imageSha256": "4df567e0e1a8442b7eecadfdf1589e927881f3fcee6df6bcbf8728cffca5e592",
+      "units": [
+        {
+          "id": "p02.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "איך משווים טכנולוגיות",
+          "targets": [
+            "theory:N21-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "imageSha256": "a0a4a1361189811d4f890e566e6c7247763d04a61f6d0d49619909ffdd16c463",
+      "units": [
+        {
+          "id": "p03.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "איך משווים טכנולוגיות",
+          "targets": [
+            "theory:N21-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "imageSha256": "b5c6d96f4c8a75420630dabb4b84afc0f39866c585c090a47d183b02c3891925",
+      "units": [
+        {
+          "id": "p04.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "חלוקת הספקטרום בין פערים",
+          "targets": [
+            "theory:N21-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p04.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "חיבור טורי והתאמת זרמים",
+          "targets": [
+            "theory:N21-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "imageSha256": "6bb0ae80d112c067791d076eeb2d3e854241ecf24eb32f8baa125a887ebc890e",
+      "units": [
+        {
+          "id": "p05.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "חלוקת הספקטרום בין פערים",
+          "targets": [
+            "theory:N21-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p05.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "ריכוז אור וגבולות מערכת",
+          "targets": [
+            "theory:N21-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "imageSha256": "396236147908f1a953bee81c5efbf50d623afb18bf967e4d2152ddbe11f98bca",
+      "units": [
+        {
+          "id": "p06.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "חלוקת הספקטרום בין פערים",
+          "targets": [
+            "theory:N21-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p06.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "חיבור טורי והתאמת זרמים",
+          "targets": [
+            "theory:N21-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "imageSha256": "8e8f8e0cc180ff0b1aec7ad24f478404404332f511a835035b83822446051dae",
+      "units": [
+        {
+          "id": "p07.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "ריכוז אור וגבולות מערכת",
+          "targets": [
+            "theory:N21-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p07.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "איך משווים טכנולוגיות",
+          "targets": [
+            "theory:N21-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "imageSha256": "4f7e08e2b942fe68bec3c466d2b11a9b93071ded96790f9ef43fd4dad45b5d0e",
+      "units": [
+        {
+          "id": "p08.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "ריכוז אור וגבולות מערכת",
+          "targets": [
+            "theory:N21-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p08.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "איך משווים טכנולוגיות",
+          "targets": [
+            "theory:N21-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "imageSha256": "096b0ea5739563ff667d071809d09542e898c00ebd2ffbc23124077f285d45b5",
+      "units": [
+        {
+          "id": "p09.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "חלוקת הספקטרום בין פערים",
+          "targets": [
+            "theory:N21-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    }
+  ],
+  "lessonAdditions": [
+    {
+      "id": "a1",
+      "targets": [
+        "theory:N21-c1-example",
+        "theory:N21-c2-example",
+        "theory:N21-diagram",
+        "theory:N21-c3-example",
+        "theory:N21-c4-example",
+        "theory:N21-takeaway",
+        "worked:1",
+        "worked:2",
+        "worked:3",
+        "worked:4",
+        "quiz:1",
+        "quiz:2",
+        "quiz:3",
+        "quiz:4"
+      ],
+      "rationale": "Original examples, checks, diagrams, table adaptations and explanations supported by the topic bibliography. Independent full-topic review remains pending."
+    }
+  ]
+}

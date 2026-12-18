@@ -1,0 +1,806 @@
+{
+  "schema": 1,
+  "note": "Author-prepared concept inventory; independent review pending. Every concept has original explanation and application. Source pages are selected-unit evidence, not a full-deck attestation.",
+  "topics": {
+    "N1": [
+      {
+        "heading": "גודל, מבנה ותכונה הם שלושה תיאורים שונים",
+        "explanation": "N1-c1-explain",
+        "example": "N1-c1-example",
+        "worked": 1
+      },
+      {
+        "heading": "שטח פנים לעומת כמות החומר",
+        "explanation": "N1-c2-explain",
+        "example": "N1-c2-example",
+        "worked": 2
+      },
+      {
+        "heading": "אטומי שטח משנים את התרמודינמיקה",
+        "explanation": "N1-c3-explain",
+        "example": "N1-c3-example",
+        "worked": 3
+      },
+      {
+        "heading": "מהחלקיק אל התקן אנרגיה",
+        "explanation": "N1-c4-explain",
+        "example": "N1-c4-example",
+        "worked": 4
+      },
+      {
+        "heading": "אשכולות ושתי גישות בנייה",
+        "explanation": "N1-c5-explain",
+        "example": "N1-c5-example",
+        "worked": 5
+      }
+    ],
+    "N2": [
+      {
+        "heading": "כליאה קוונטית ואנרגיית מעבר",
+        "explanation": "N2-c1-explain",
+        "example": "N2-c1-example",
+        "worked": 1
+      },
+      {
+        "heading": "פלסמון הוא תנודה קולקטיבית",
+        "explanation": "N2-c2-explain",
+        "example": "N2-c2-example",
+        "worked": 2
+      },
+      {
+        "heading": "בליעה, פיזור ופליטה אינם אותו מדד",
+        "explanation": "N2-c3-explain",
+        "example": "N2-c3-example",
+        "worked": 3
+      },
+      {
+        "heading": "איך מסיקים מספקטרום",
+        "explanation": "N2-c4-explain",
+        "example": "N2-c4-example",
+        "worked": 4
+      },
+      {
+        "heading": "קריאה כמותית של קירוב הכליאה",
+        "explanation": "N2-brus-model-detail",
+        "example": "N2-brus-model-application",
+        "worked": 5
+      }
+    ],
+    "N3": [
+      {
+        "heading": "רוויית יתר ומחסום גרעינות",
+        "explanation": "N3-c1-explain",
+        "example": "N3-c1-example",
+        "worked": 1
+      },
+      {
+        "heading": "הפרדת גרעינות מגדילה",
+        "explanation": "N3-c2-explain",
+        "example": "N3-c2-example",
+        "worked": 2
+      },
+      {
+        "heading": "מה מגביל את קצב הגדילה",
+        "explanation": "N3-c3-explain",
+        "example": "N3-c3-example",
+        "worked": 3
+      },
+      {
+        "heading": "הבשלה אינה צבירה",
+        "explanation": "N3-c4-explain",
+        "example": "N3-c4-example",
+        "worked": 4
+      }
+    ],
+    "N4": [
+      {
+        "heading": "כרסום: תחרות בין פירוק להתחברות",
+        "explanation": "N4-c1-explain",
+        "example": "N4-c1-example",
+        "worked": 1
+      },
+      {
+        "heading": "ליתוגרפיה שולטת במיקום",
+        "explanation": "N4-c2-explain",
+        "example": "N4-c2-example",
+        "worked": 2
+      },
+      {
+        "heading": "תרסיס ופירוליזה בריסוס",
+        "explanation": "N4-c3-explain",
+        "example": "N4-c3-example",
+        "worked": 3
+      },
+      {
+        "heading": "בחירת שיטת ייצור לפי היעד",
+        "explanation": "N4-c4-explain",
+        "example": "N4-c4-example",
+        "worked": 4
+      }
+    ],
+    "N5": [
+      {
+        "heading": "תבנית קשה מגדירה חלל",
+        "explanation": "N5-c1-explain",
+        "example": "N5-c1-example",
+        "worked": 1
+      },
+      {
+        "heading": "מילוי והמרה בתוך התעלות",
+        "explanation": "N5-c2-explain",
+        "example": "N5-c2-example",
+        "worked": 2
+      },
+      {
+        "heading": "השקעה אלקטרוכימית ומטען",
+        "explanation": "N5-c3-explain",
+        "example": "N5-c3-example",
+        "worked": 3
+      },
+      {
+        "heading": "הסרת התבנית והוכחת התוצר",
+        "explanation": "N5-c4-explain",
+        "example": "N5-c4-example",
+        "worked": 4
+      }
+    ],
+    "N6": [
+      {
+        "heading": "מבנה אמפיפילי ויצירת מיצלות",
+        "explanation": "N6-c1-explain",
+        "example": "N6-c1-example",
+        "worked": 1
+      },
+      {
+        "heading": "כדורים, גלילים ושכבות",
+        "explanation": "N6-c2-explain",
+        "example": "N6-c2-example",
+        "worked": 2
+      },
+      {
+        "heading": "מיצלות הפוכות ומיקרו־אמולסיה",
+        "explanation": "N6-c3-explain",
+        "example": "N6-c3-example",
+        "worked": 3
+      },
+      {
+        "heading": "תבנית רכה לעומת ייצוב בלבד",
+        "explanation": "N6-c4-explain",
+        "example": "N6-c4-example",
+        "worked": 4
+      }
+    ],
+    "N7": [
+      {
+        "heading": "חיזור, יצירת זרעים וגדילה",
+        "explanation": "N7-c1-explain",
+        "example": "N7-c1-example",
+        "worked": 1
+      },
+      {
+        "heading": "ציטרט ושיטת טורקביץ׳",
+        "explanation": "N7-c2-explain",
+        "example": "N7-c2-example",
+        "worked": 2
+      },
+      {
+        "heading": "סונוכימיה וסוג המחזר",
+        "explanation": "N7-c3-explain",
+        "example": "N7-c3-example",
+        "worked": 3
+      },
+      {
+        "heading": "שחזור דורש יותר ממתכון מספרי",
+        "explanation": "N7-c4-explain",
+        "example": "N7-c4-example",
+        "worked": 4
+      },
+      {
+        "heading": "מעבר פאזה ומיקרו־נוזלים",
+        "explanation": "N7-c5-explain",
+        "example": "N7-c5-example",
+        "worked": 5
+      },
+      {
+        "heading": "חומרי מוצא מולקולריים ופירוק",
+        "explanation": "N7-c6-explain",
+        "example": "N7-c6-example",
+        "worked": 6
+      }
+    ],
+    "N8": [
+      {
+        "heading": "למה חלקיק גדל כמוט",
+        "explanation": "N8-c1-explain",
+        "example": "N8-c1-example",
+        "worked": 1
+      },
+      {
+        "heading": "זרעים והמשך גדילה",
+        "explanation": "N8-c2-explain",
+        "example": "N8-c2-example",
+        "worked": 2
+      },
+      {
+        "heading": "יחס ממדים והתגובה האופטית",
+        "explanation": "N8-c3-explain",
+        "example": "N8-c3-example",
+        "worked": 3
+      },
+      {
+        "heading": "איך בודקים צורה ושחזור",
+        "explanation": "N8-c4-explain",
+        "example": "N8-c4-example",
+        "worked": 4
+      }
+    ],
+    "N9": [
+      {
+        "heading": "התאמת הגודל לחומר",
+        "explanation": "N9-c1-explain",
+        "example": "N9-c1-example",
+        "worked": 1
+      },
+      {
+        "heading": "הזרקה חמה לעומת חימום הדרגתי",
+        "explanation": "N9-c2-explain",
+        "example": "N9-c2-example",
+        "worked": 2
+      },
+      {
+        "heading": "ליבה, מעטפת ומלכודות שטח",
+        "explanation": "N9-c3-explain",
+        "example": "N9-c3-example",
+        "worked": 3
+      },
+      {
+        "heading": "מעקב אופטי ומגבלותיו",
+        "explanation": "N9-c4-explain",
+        "example": "N9-c4-example",
+        "worked": 4
+      }
+    ],
+    "N10": [
+      {
+        "heading": "הידרוליזה: יצירת קבוצות הידרוקסיל",
+        "explanation": "N10-c1-explain",
+        "example": "N10-c1-example",
+        "worked": 1
+      },
+      {
+        "heading": "עיבוי: יצירת רשת מתכת–חמצן",
+        "explanation": "N10-c2-explain",
+        "example": "N10-c2-example",
+        "worked": 2
+      },
+      {
+        "heading": "סול, ג׳ל, משקע ואבקה",
+        "explanation": "N10-c3-explain",
+        "example": "N10-c3-example",
+        "worked": 3
+      },
+      {
+        "heading": "שליטה בגודל ובצורה",
+        "explanation": "N10-c4-explain",
+        "example": "N10-c4-example",
+        "worked": 4
+      },
+      {
+        "heading": "מלחי מתכת במים וקבוצות אקווה, הידרוקסו ואוקסו",
+        "explanation": "N10-c5-explain",
+        "example": "N10-c5-example",
+        "worked": 5
+      }
+    ],
+    "N11": [
+      {
+        "heading": "קישור ליגנד לפני השטח",
+        "explanation": "N11-c1-explain",
+        "example": "N11-c1-example",
+        "worked": 1
+      },
+      {
+        "heading": "ייצוב אלקטרוסטטי וסיכוך",
+        "explanation": "N11-c2-explain",
+        "example": "N11-c2-example",
+        "worked": 2
+      },
+      {
+        "heading": "ייצוב סטרי ואיכות הממס",
+        "explanation": "N11-c3-explain",
+        "example": "N11-c3-example",
+        "worked": 3
+      },
+      {
+        "heading": "החלפת ליגנדים ופשרת היישום",
+        "explanation": "N11-c4-explain",
+        "example": "N11-c4-example",
+        "worked": 4
+      },
+      {
+        "heading": "אפיון מעטפת ולא רק ליבה",
+        "explanation": "N11-c5-explain",
+        "example": "N11-c5-example",
+        "worked": 5
+      }
+    ],
+    "N12": [
+      {
+        "heading": "שכבה חד־מולקולרית בהרכבה עצמית",
+        "explanation": "N12-c1-explain",
+        "example": "N12-c1-example",
+        "worked": 1
+      },
+      {
+        "heading": "דפוס והרכבה על מצע",
+        "explanation": "N12-c2-explain",
+        "example": "N12-c2-example",
+        "worked": 2
+      },
+      {
+        "heading": "VLS וצינוריות פחמן",
+        "explanation": "N12-c3-explain",
+        "example": "N12-c3-example",
+        "worked": 3
+      },
+      {
+        "heading": "אפיטקסיה, מאמץ וממשקים",
+        "explanation": "N12-c4-explain",
+        "example": "N12-c4-example",
+        "worked": 4
+      }
+    ],
+    "N13": [
+      {
+        "heading": "תגובתיות חומר המוצא קובעת אספקת מונומר",
+        "explanation": "N13-c1-explain",
+        "example": "N13-c1-example",
+        "worked": 1
+      },
+      {
+        "heading": "סול־ג׳ל לא מימי ומקור החמצן",
+        "explanation": "N13-c2-explain",
+        "example": "N13-c2-example",
+        "worked": 2
+      },
+      {
+        "heading": "בחירת פאזה וכיסוי פאות",
+        "explanation": "N13-c3-explain",
+        "example": "N13-c3-example",
+        "worked": 3
+      },
+      {
+        "heading": "מיקרוגל ושחזור סינתזה",
+        "explanation": "N13-c4-explain",
+        "example": "N13-c4-example",
+        "worked": 4
+      },
+      {
+        "heading": "להפריד קינטיקת המרה מהתפלגות גדלים",
+        "explanation": "N13-precursor-kinetics-detail",
+        "example": "N13-precursor-kinetics-application",
+        "worked": 5
+      },
+      {
+        "heading": "תגובות לא מימיות אינן מנגנון יחיד",
+        "explanation": "N13-oxide-pathway-detail",
+        "example": "N13-oxide-pathway-application",
+        "worked": 6
+      },
+      {
+        "heading": "סימטריית סריג לעומת צורת החלקיק",
+        "explanation": "N13-facets-detail",
+        "example": "N13-facets-application",
+        "worked": 7
+      },
+      {
+        "heading": "מאזן אנרגיה בחימום ובשינוי קנה מידה",
+        "explanation": "N13-microwave-energy-detail",
+        "example": "N13-microwave-energy-application",
+        "worked": 8
+      }
+    ],
+    "N14": [
+      {
+        "heading": "המרה פוטו־וולטאית ונתיבי הפסד",
+        "explanation": "N14-c1-explain",
+        "example": "N14-c1-example",
+        "worked": 1
+      },
+      {
+        "heading": "ספקטרום השמש וסף אנרגיה",
+        "explanation": "N14-c2-explain",
+        "example": "N14-c2-example",
+        "worked": 2
+      },
+      {
+        "heading": "תנאי ייחוס להשוואה",
+        "explanation": "N14-c3-explain",
+        "example": "N14-c3-example",
+        "worked": 3
+      },
+      {
+        "heading": "מנתון תא למערכת",
+        "explanation": "N14-c4-explain",
+        "example": "N14-c4-example",
+        "worked": 4
+      }
+    ],
+    "N15": [
+      {
+        "heading": "פסים, פער וחור",
+        "explanation": "N15-c1-explain",
+        "example": "N15-c1-example",
+        "worked": 1
+      },
+      {
+        "heading": "בליעה תלויה באנרגיה ובמבנה הפסים",
+        "explanation": "N15-c2-explain",
+        "example": "N15-c2-example",
+        "worked": 2
+      },
+      {
+        "heading": "נשאים תרמיים ורמת פרמי",
+        "explanation": "N15-c3-explain",
+        "example": "N15-c3-example",
+        "worked": 3
+      },
+      {
+        "heading": "יצירת זוג לעומת חייו בחומר",
+        "explanation": "N15-c4-explain",
+        "example": "N15-c4-example",
+        "worked": 4
+      }
+    ],
+    "N16": [
+      {
+        "heading": "אילוח ותורמים ומקבלים",
+        "explanation": "N16-c1-explain",
+        "example": "N16-c1-example",
+        "worked": 1
+      },
+      {
+        "heading": "איך נוצר אזור המחסור",
+        "explanation": "N16-c2-explain",
+        "example": "N16-c2-example",
+        "worked": 2
+      },
+      {
+        "heading": "סחיפה ודיפוזיה באיסוף נשאים",
+        "explanation": "N16-c3-explain",
+        "example": "N16-c3-example",
+        "worked": 3
+      },
+      {
+        "heading": "מתח והעומס החיצוני",
+        "explanation": "N16-c4-explain",
+        "example": "N16-c4-example",
+        "worked": 4
+      }
+    ],
+    "N17": [
+      {
+        "heading": "עקומת זרם–מתח ונקודת עבודה",
+        "explanation": "N17-c1-explain",
+        "example": "N17-c1-example",
+        "worked": 1
+      },
+      {
+        "heading": "מקדם מילוי ונצילות",
+        "explanation": "N17-c2-explain",
+        "example": "N17-c2-example",
+        "worked": 2
+      },
+      {
+        "heading": "IPCE הוא יחס ספירות פוטונים ואלקטרונים",
+        "explanation": "N17-c3-explain",
+        "example": "N17-c3-example",
+        "worked": 3
+      },
+      {
+        "heading": "איך מזהים הפסד בלי לנחש",
+        "explanation": "N17-c4-explain",
+        "example": "N17-c4-example",
+        "worked": 4
+      }
+    ],
+    "N18": [
+      {
+        "heading": "פער אנרגיה הוא פשרה אופטית",
+        "explanation": "N18-c1-explain",
+        "example": "N18-c1-example",
+        "worked": 1
+      },
+      {
+        "heading": "מקדם בליעה ועובי",
+        "explanation": "N18-c2-explain",
+        "example": "N18-c2-example",
+        "worked": 2
+      },
+      {
+        "heading": "אורך דיפוזיה ואיכות החומר",
+        "explanation": "N18-c3-explain",
+        "example": "N18-c3-example",
+        "worked": 3
+      },
+      {
+        "heading": "זמינות, יציבות וייצור",
+        "explanation": "N18-c4-explain",
+        "example": "N18-c4-example",
+        "worked": 4
+      }
+    ],
+    "N19": [
+      {
+        "heading": "מחומר גלם לפרוסה פעילה",
+        "explanation": "N19-c1-explain",
+        "example": "N19-c1-example",
+        "worked": 1
+      },
+      {
+        "heading": "עובי חוסך חומר ומשנה בליעה",
+        "explanation": "N19-c2-explain",
+        "example": "N19-c2-example",
+        "worked": 2
+      },
+      {
+        "heading": "לכידת אור מאריכה מסלול",
+        "explanation": "N19-c3-explain",
+        "example": "N19-c3-example",
+        "worked": 3
+      },
+      {
+        "heading": "טוהר ופסיבציה משלימים גאומטריה",
+        "explanation": "N19-c4-explain",
+        "example": "N19-c4-example",
+        "worked": 4
+      }
+    ],
+    "N20": [
+      {
+        "heading": "שכבה דקה לעומת פרוסה",
+        "explanation": "N20-c1-explain",
+        "example": "N20-c1-example",
+        "worked": 1
+      },
+      {
+        "heading": "משפחות חומרים שונות",
+        "explanation": "N20-c2-explain",
+        "example": "N20-c2-example",
+        "worked": 2
+      },
+      {
+        "heading": "מגע קדמי, בולע ומגע אחורי",
+        "explanation": "N20-c3-explain",
+        "example": "N20-c3-example",
+        "worked": 3
+      },
+      {
+        "heading": "ממשקים ויציבות בתא שלם",
+        "explanation": "N20-c4-explain",
+        "example": "N20-c4-example",
+        "worked": 4
+      }
+    ],
+    "N21": [
+      {
+        "heading": "חלוקת הספקטרום בין פערים",
+        "explanation": "N21-c1-explain",
+        "example": "N21-c1-example",
+        "worked": 1
+      },
+      {
+        "heading": "חיבור טורי והתאמת זרמים",
+        "explanation": "N21-c2-explain",
+        "example": "N21-c2-example",
+        "worked": 2
+      },
+      {
+        "heading": "ריכוז אור וגבולות מערכת",
+        "explanation": "N21-c3-explain",
+        "example": "N21-c3-example",
+        "worked": 3
+      },
+      {
+        "heading": "איך משווים טכנולוגיות",
+        "explanation": "N21-c4-explain",
+        "example": "N21-c4-example",
+        "worked": 4
+      }
+    ],
+    "N22": [
+      {
+        "heading": "אור יוצר אקסיטון",
+        "explanation": "N22-c1-explain",
+        "example": "N22-c1-example",
+        "worked": 1
+      },
+      {
+        "heading": "תורם, מקבל ומורפולוגיה",
+        "explanation": "N22-c2-explain",
+        "example": "N22-c2-example",
+        "worked": 2
+      },
+      {
+        "heading": "היבריד אורגני–אי־אורגני",
+        "explanation": "N22-c3-explain",
+        "example": "N22-c3-example",
+        "worked": 3
+      },
+      {
+        "heading": "טנדם ויציבות",
+        "explanation": "N22-c4-explain",
+        "example": "N22-c4-example",
+        "worked": 4
+      }
+    ],
+    "N23": [
+      {
+        "heading": "ננו־גבישים כדיו",
+        "explanation": "N23-c1-explain",
+        "example": "N23-c1-example",
+        "worked": 1
+      },
+      {
+        "heading": "מחסום שוטקי ומגעים בררניים",
+        "explanation": "N23-c2-explain",
+        "example": "N23-c2-example",
+        "worked": 2
+      },
+      {
+        "heading": "רגישות באמצעות נקודות קוונטיות",
+        "explanation": "N23-c3-explain",
+        "example": "N23-c3-example",
+        "worked": 3
+      },
+      {
+        "heading": "פשרת שטח פנים והובלה",
+        "explanation": "N23-c4-explain",
+        "example": "N23-c4-example",
+        "worked": 4
+      }
+    ],
+    "N24": [
+      {
+        "heading": "הצבע בולע והתחמוצת מוליכה",
+        "explanation": "N24-c1-explain",
+        "example": "N24-c1-example",
+        "worked": 1
+      },
+      {
+        "heading": "מעגל כימי סגור",
+        "explanation": "N24-c2-explain",
+        "example": "N24-c2-example",
+        "worked": 2
+      },
+      {
+        "heading": "תחרות בין זמנים",
+        "explanation": "N24-c3-explain",
+        "example": "N24-c3-example",
+        "worked": 3
+      },
+      {
+        "heading": "IPCE ומרכיבי התא",
+        "explanation": "N24-c4-explain",
+        "example": "N24-c4-example",
+        "worked": 4
+      }
+    ],
+    "N25": [
+      {
+        "heading": "מבנה פרובסקיט וכיוונון פער",
+        "explanation": "N25-c1-explain",
+        "example": "N25-c1-example",
+        "worked": 1
+      },
+      {
+        "heading": "ממשקים, יציבות וטנדם",
+        "explanation": "N25-c2-explain",
+        "example": "N25-c2-example",
+        "worked": 2
+      },
+      {
+        "heading": "פיצול מים שונה מייצור חשמל",
+        "explanation": "N25-c3-explain",
+        "example": "N25-c3-example",
+        "worked": 3
+      },
+      {
+        "heading": "התאמת רמות ומתחי יתר",
+        "explanation": "N25-c4-explain",
+        "example": "N25-c4-example",
+        "worked": 4
+      }
+    ],
+    "N26": [
+      {
+        "heading": "פריקה וטעינה",
+        "explanation": "N26-c1-explain",
+        "example": "N26-c1-example",
+        "worked": 1
+      },
+      {
+        "heading": "קיבול, הספק ואנרגיה",
+        "explanation": "N26-c2-explain",
+        "example": "N26-c2-example",
+        "worked": 2
+      },
+      {
+        "heading": "תאים ראשוניים וכימיות שונות",
+        "explanation": "N26-c3-explain",
+        "example": "N26-c3-example",
+        "worked": 3
+      },
+      {
+        "heading": "אריזה וחיבור תאים",
+        "explanation": "N26-c4-explain",
+        "example": "N26-c4-example",
+        "worked": 4
+      },
+      {
+        "heading": "תגובה כימית והמתח",
+        "explanation": "N26-c5-explain",
+        "example": "N26-c5-example",
+        "worked": 5
+      }
+    ],
+    "N27": [
+      {
+        "heading": "אינטרקלציה ומבנה מארח",
+        "explanation": "N27-c1-explain",
+        "example": "N27-c1-example",
+        "worked": 1
+      },
+      {
+        "heading": "בחירת חומר אלקטרודה",
+        "explanation": "N27-c2-explain",
+        "example": "N27-c2-example",
+        "worked": 2
+      },
+      {
+        "heading": "אלקטרוליט ו־SEI",
+        "explanation": "N27-c3-explain",
+        "example": "N27-c3-example",
+        "worked": 3
+      },
+      {
+        "heading": "אלקטרודה מרוכבת",
+        "explanation": "N27-c4-explain",
+        "example": "N27-c4-example",
+        "worked": 4
+      },
+      {
+        "heading": "קיבול תאורטי ומאגר ליתיום",
+        "explanation": "N27-c5-explain",
+        "example": "N27-c5-example",
+        "worked": 5
+      }
+    ],
+    "N28": [
+      {
+        "heading": "קיצור מרחק דיפוזיה",
+        "explanation": "N28-c1-explain",
+        "example": "N28-c1-example",
+        "worked": 1
+      },
+      {
+        "heading": "ציפוי פחמן והולכה",
+        "explanation": "N28-c2-explain",
+        "example": "N28-c2-example",
+        "worked": 2
+      },
+      {
+        "heading": "חזית תגובה ושינוי פאזה",
+        "explanation": "N28-c3-explain",
+        "example": "N28-c3-example",
+        "worked": 3
+      },
+      {
+        "heading": "פשרת ביצועים ועמידות",
+        "explanation": "N28-c4-explain",
+        "example": "N28-c4-example",
+        "worked": 4
+      }
+    ]
+  }
+}

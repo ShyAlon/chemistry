@@ -1,0 +1,289 @@
+{
+  "schema": 2,
+  "course": "nano",
+  "topic": "N28",
+  "source": {
+    "sha256": "e20499ec918873bcd2f0d4f77e6f90b39429f6eb09ed598b15073284c0817b15",
+    "kind": "multi-file-deck",
+    "pageCount": 10,
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. Digests: Poppler 100-dpi PNG. Authored verification is separate from pending independent review; no whole-page completeness claim.",
+    "files": [
+      {
+        "file": "Chapter4_Batteries.pdf",
+        "sha256": "c9bb14f828e65af241068366036c0311fd30a846348cba6b4adec4ff5945a584",
+        "pages": "41,49,61,62,63,64,65,66,67,68",
+        "firstPage": 1
+      }
+    ]
+  },
+  "authoredBy": [
+    "codex-nano-expansion-20261217"
+  ],
+  "semanticReview": {
+    "status": "pending"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "imageSha256": "d745c2e7963fd11f6e4e6933f73ac412ce1c69335feab6e51559fe8a17c66a32",
+      "units": [
+        {
+          "id": "p01.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "פשרת ביצועים ועמידות",
+          "targets": [
+            "theory:N28-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "imageSha256": "ab3fe585571adee8fd9215f50e1a9eec79f83252b673ddcbd83303e65aa1e2de",
+      "units": [
+        {
+          "id": "p02.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "פשרת ביצועים ועמידות",
+          "targets": [
+            "theory:N28-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "imageSha256": "b1be45dc1f200b6bcaa06836c5a03db2e2b3b5d7daa8cc0e2958f205ee194404",
+      "units": [
+        {
+          "id": "p03.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "ציפוי פחמן והולכה",
+          "targets": [
+            "theory:N28-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "imageSha256": "7700fa8047d9d2704aed29abd3f2a19816f7554ab077560eb756d0f1441cc69e",
+      "units": [
+        {
+          "id": "p04.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "ציפוי פחמן והולכה",
+          "targets": [
+            "theory:N28-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "imageSha256": "ce185531d45034e2638ecd0a3433ac1d2e23866caca76d51ead6411d2e9b98cb",
+      "units": [
+        {
+          "id": "p05.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "קיצור מרחק דיפוזיה",
+          "targets": [
+            "theory:N28-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p05.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "ציפוי פחמן והולכה",
+          "targets": [
+            "theory:N28-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p05.u3",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "פשרת ביצועים ועמידות",
+          "targets": [
+            "theory:N28-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "imageSha256": "14af4321a98e6b2cacb1d0b6ab7fae661cf9c790bfe77ced985c58a1613831fa",
+      "units": [
+        {
+          "id": "p06.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "קיצור מרחק דיפוזיה",
+          "targets": [
+            "theory:N28-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p06.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "ציפוי פחמן והולכה",
+          "targets": [
+            "theory:N28-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p06.u3",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "פשרת ביצועים ועמידות",
+          "targets": [
+            "theory:N28-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "imageSha256": "992af3cf1be74a87f3be7f3b59884aff04ecb652fd069ba7fbd4d8e87345dc79",
+      "units": [
+        {
+          "id": "p07.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "קיצור מרחק דיפוזיה",
+          "targets": [
+            "theory:N28-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p07.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "חזית תגובה ושינוי פאזה",
+          "targets": [
+            "theory:N28-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p07.u3",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "פשרת ביצועים ועמידות",
+          "targets": [
+            "theory:N28-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "imageSha256": "81fb26b17c18f0de4dd39f129bd43de05ba93f6b9070c2eefa07a19081b98afc",
+      "units": [
+        {
+          "id": "p08.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "קיצור מרחק דיפוזיה",
+          "targets": [
+            "theory:N28-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p08.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "חזית תגובה ושינוי פאזה",
+          "targets": [
+            "theory:N28-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p08.u3",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "פשרת ביצועים ועמידות",
+          "targets": [
+            "theory:N28-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "imageSha256": "9debe1e7daeeef1f76c21df281d73e9fee6bd34bcd6ea8db14e054fe66110bc3",
+      "units": [
+        {
+          "id": "p09.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "חזית תגובה ושינוי פאזה",
+          "targets": [
+            "theory:N28-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "imageSha256": "d20f2fd92bd45f0101e16ec4893630c23d532add3813aa6f576147530963697a",
+      "units": [
+        {
+          "id": "p10.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "פשרת ביצועים ועמידות",
+          "targets": [
+            "theory:N28-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    }
+  ],
+  "lessonAdditions": [
+    {
+      "id": "a1",
+      "targets": [
+        "theory:N28-c1-example",
+        "theory:N28-c2-example",
+        "theory:N28-diagram",
+        "theory:N28-c3-example",
+        "theory:N28-c4-example",
+        "theory:N28-takeaway",
+        "worked:1",
+        "worked:2",
+        "worked:3",
+        "worked:4",
+        "quiz:1",
+        "quiz:2",
+        "quiz:3",
+        "quiz:4"
+      ],
+      "rationale": "Original examples, checks, diagrams, table adaptations and explanations supported by the topic bibliography. Independent full-topic review remains pending."
+    }
+  ]
+}

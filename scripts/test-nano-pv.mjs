@@ -51,7 +51,9 @@ try{
    const status=`${fig}.querySelector('.pv-step-result')`;
    const neutral=async()=>{
     // Check user-facing text plus the browser's computed accessible image name.
-    const surface=await js(`document.querySelector('.theory').innerText`);
+    // Expanded prose teaches the answers explicitly; the initial figure itself
+    // must still withhold its prediction result until the learner reveals it.
+    const surface=await js(`${fig}.innerText`);
     assert.doesNotMatch(surface,spec.absent,`${id} ${width}: prediction text`);
     assert.equal(await js(`${status}.textContent`),'');
     assert.equal(await js(`${status}.getAttribute('role')`),'status');

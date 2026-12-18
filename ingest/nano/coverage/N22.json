@@ -1,0 +1,587 @@
+{
+  "schema": 2,
+  "course": "nano",
+  "topic": "N22",
+  "source": {
+    "sha256": "8d6f30f94dfbd9a19dd743bd07b874ea09f2efc0b79becb7cb8e595e79469ca7",
+    "kind": "multi-file-deck",
+    "pageCount": 33,
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. Digests: Poppler 100-dpi PNG. Authored verification is separate from pending independent review; no whole-page completeness claim.",
+    "files": [
+      {
+        "file": "Chapter3_PV.pdf",
+        "sha256": "c0803bf49dadcc8d76254f7eeb4a4cc805ae7fe60dead89c9ece8e5e5a1ffa5b",
+        "pages": "45,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,83",
+        "firstPage": 1
+      }
+    ]
+  },
+  "authoredBy": [
+    "codex-nano-expansion-20261217"
+  ],
+  "semanticReview": {
+    "status": "pending"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "imageSha256": "aad6a1a470b46d2085ff9babf31b4084b2fce68a94780adbe26e996c551e8360",
+      "units": [
+        {
+          "id": "p01.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אור יוצר אקסיטון",
+          "targets": [
+            "theory:N22-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "imageSha256": "30514c07c7f57a5b95b0e9d9a8a5e3926cc5ea6288d3155b089e679fc25fa04f",
+      "units": [
+        {
+          "id": "p02.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אור יוצר אקסיטון",
+          "targets": [
+            "theory:N22-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "imageSha256": "4e247d49dc268b371aab7abea47e5b5b13e0ae76fed3636c4ea25eadd32afc0d",
+      "units": [
+        {
+          "id": "p03.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אור יוצר אקסיטון",
+          "targets": [
+            "theory:N22-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "imageSha256": "be792e81b34821eaec709842be0b746e936cd1665f20150ccd772597bbac866a",
+      "units": [
+        {
+          "id": "p04.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אור יוצר אקסיטון",
+          "targets": [
+            "theory:N22-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p04.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תורם, מקבל ומורפולוגיה",
+          "targets": [
+            "theory:N22-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "imageSha256": "567152ceeab72dfc4de8e0912bad41327a7d69c20fcd49a705486285bfa95574",
+      "units": [
+        {
+          "id": "p05.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תורם, מקבל ומורפולוגיה",
+          "targets": [
+            "theory:N22-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "imageSha256": "f3d756fab706bbc12cc0ac213cef23797bc774c9a72f1b4894dae7bffc2a87d4",
+      "units": [
+        {
+          "id": "p06.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תורם, מקבל ומורפולוגיה",
+          "targets": [
+            "theory:N22-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "imageSha256": "41978dc8be9171a4c6c8f071e0af9a182f2b72a56afd01d22b7871cc42850aeb",
+      "units": [
+        {
+          "id": "p07.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תורם, מקבל ומורפולוגיה",
+          "targets": [
+            "theory:N22-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "imageSha256": "af9acd230a8b3869e00aecceffa56d37ba8aab531d463eef0f92aabba4664f38",
+      "units": [
+        {
+          "id": "p08.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תורם, מקבל ומורפולוגיה",
+          "targets": [
+            "theory:N22-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "imageSha256": "b48b3f0b45fb521c5dae9d8978cc0b437338b7cfdba87ecf21a10b8ce5379967",
+      "units": [
+        {
+          "id": "p09.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תורם, מקבל ומורפולוגיה",
+          "targets": [
+            "theory:N22-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "imageSha256": "e75cc70b3fcc17505f2c05b83647a2b683f61c3f23332747d4b7ae1933d72141",
+      "units": [
+        {
+          "id": "p10.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תורם, מקבל ומורפולוגיה",
+          "targets": [
+            "theory:N22-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "imageSha256": "2cf30fa62b07a28fc2e2989a52cba8c9ce4250c43147beb39cf2aa49d08763bb",
+      "units": [
+        {
+          "id": "p11.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תורם, מקבל ומורפולוגיה",
+          "targets": [
+            "theory:N22-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "imageSha256": "0de0b0817659673bd5aa617016283d8f9e4c62fe56b3fa42415b61e708cc962d",
+      "units": [
+        {
+          "id": "p12.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תורם, מקבל ומורפולוגיה",
+          "targets": [
+            "theory:N22-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "imageSha256": "aee58aabd979ca831ac108e6e53c0e124a39d5ff5871d50856b1a92e46ddfeef",
+      "units": [
+        {
+          "id": "p13.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תורם, מקבל ומורפולוגיה",
+          "targets": [
+            "theory:N22-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 14,
+      "imageSha256": "158cc7c07e1ceb4bc41a5b99474a0c3517f730114bcd8837ecf5876d56208b03",
+      "units": [
+        {
+          "id": "p14.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "טנדם ויציבות",
+          "targets": [
+            "theory:N22-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 15,
+      "imageSha256": "1029edf7e068c3ec3ffc820236e363b2057ad2fa80a5a4e8919b5d34de9d6824",
+      "units": [
+        {
+          "id": "p15.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "טנדם ויציבות",
+          "targets": [
+            "theory:N22-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 16,
+      "imageSha256": "419855b7053fa6391e726e046fef90f081bceb18ec3536a0c76ea0920cf0454b",
+      "units": [
+        {
+          "id": "p16.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "טנדם ויציבות",
+          "targets": [
+            "theory:N22-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 17,
+      "imageSha256": "bbfa4f2e892c7539f8d16512e52ab85fcb84a983ffbf941796cdb3ee9b571209",
+      "units": [
+        {
+          "id": "p17.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "טנדם ויציבות",
+          "targets": [
+            "theory:N22-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 18,
+      "imageSha256": "c967db750c11c8b8e8498ea952a058aadd8810daef1c38af24d4b3c33ec80875",
+      "units": [
+        {
+          "id": "p18.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "היבריד אורגני–אי־אורגני",
+          "targets": [
+            "theory:N22-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 19,
+      "imageSha256": "ea2078ba2c282bd27a36a10e1f92dcc1c3a4fa055a603ca47bb361907feb8f11",
+      "units": [
+        {
+          "id": "p19.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "היבריד אורגני–אי־אורגני",
+          "targets": [
+            "theory:N22-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 20,
+      "imageSha256": "46a06744797fbbaf49d989e137c03ebb4d1d007b314c6fa1ddcdb60faf9b88a1",
+      "units": [
+        {
+          "id": "p20.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "היבריד אורגני–אי־אורגני",
+          "targets": [
+            "theory:N22-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 21,
+      "imageSha256": "153e686ab31ccc18e8ad0c93321495f7e07be026516ec329f645437918cd5b23",
+      "units": [
+        {
+          "id": "p21.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "היבריד אורגני–אי־אורגני",
+          "targets": [
+            "theory:N22-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 22,
+      "imageSha256": "09b849743cb6659d6da4db34cfff7ef15642f5686240d50fabe069dd2fd598a0",
+      "units": [
+        {
+          "id": "p22.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "היבריד אורגני–אי־אורגני",
+          "targets": [
+            "theory:N22-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 23,
+      "imageSha256": "49b6541a4890c698de317eda74f8533e8471f17d544fbfccb016f18422d6d6b0",
+      "units": [
+        {
+          "id": "p23.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "היבריד אורגני–אי־אורגני",
+          "targets": [
+            "theory:N22-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 24,
+      "imageSha256": "276b8960f4313ee1fc7f88f5253007fd82a5b69626b23db9a11ea368601dea6e",
+      "units": [
+        {
+          "id": "p24.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "היבריד אורגני–אי־אורגני",
+          "targets": [
+            "theory:N22-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 25,
+      "imageSha256": "ac27db7fe93cf220aa26877ba6d52ead397eddb7aa3c937d8361c7775e979123",
+      "units": [
+        {
+          "id": "p25.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "היבריד אורגני–אי־אורגני",
+          "targets": [
+            "theory:N22-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 26,
+      "imageSha256": "54edccdb83cf8d07e605c1957ad94d9eb4533d8457c4d8058a3920d9db800492",
+      "units": [
+        {
+          "id": "p26.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "היבריד אורגני–אי־אורגני",
+          "targets": [
+            "theory:N22-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 27,
+      "imageSha256": "ec0dc125b8d00f9fa9cc44eaf2179ec3de8c9d05fd6a12ac2dbc64fc9c1fd64a",
+      "units": [
+        {
+          "id": "p27.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "היבריד אורגני–אי־אורגני",
+          "targets": [
+            "theory:N22-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 28,
+      "imageSha256": "2ebaeac208415791d3b068456c467f9f4fb9a66c1c4025793434c70e5f68bd09",
+      "units": [
+        {
+          "id": "p28.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "היבריד אורגני–אי־אורגני",
+          "targets": [
+            "theory:N22-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 29,
+      "imageSha256": "611c474991df0258fc6ecc2d13eff3e484b6260f10de93c1d6e1c7b9c2aadcf4",
+      "units": [
+        {
+          "id": "p29.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "היבריד אורגני–אי־אורגני",
+          "targets": [
+            "theory:N22-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 30,
+      "imageSha256": "fc5942fe28837496cd19129ea9dfb600430d83d3a17e678c0abc542673fc5e69",
+      "units": [
+        {
+          "id": "p30.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "היבריד אורגני–אי־אורגני",
+          "targets": [
+            "theory:N22-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 31,
+      "imageSha256": "dd97f237e9d7faf10cd76aee94b6b09f6ae82929867158de52a53f6c49951b09",
+      "units": [
+        {
+          "id": "p31.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "היבריד אורגני–אי־אורגני",
+          "targets": [
+            "theory:N22-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 32,
+      "imageSha256": "b27938d77e2bb00867f4a84fd8ab64257a39ffa488ff60bfcadc21e2a90a553a",
+      "units": [
+        {
+          "id": "p32.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "היבריד אורגני–אי־אורגני",
+          "targets": [
+            "theory:N22-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 33,
+      "imageSha256": "351cb80dcd085ba1ac523587954d3ea4ea28f46d0e9e50790d43a23d371c1099",
+      "units": [
+        {
+          "id": "p33.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "טנדם ויציבות",
+          "targets": [
+            "theory:N22-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    }
+  ],
+  "lessonAdditions": [
+    {
+      "id": "a1",
+      "targets": [
+        "theory:N22-c1-example",
+        "theory:N22-c2-example",
+        "theory:N22-diagram",
+        "theory:N22-c3-example",
+        "theory:N22-c4-example",
+        "theory:N22-takeaway",
+        "worked:1",
+        "worked:2",
+        "worked:3",
+        "worked:4",
+        "quiz:1",
+        "quiz:2",
+        "quiz:3",
+        "quiz:4"
+      ],
+      "rationale": "Original examples, checks, diagrams, table adaptations and explanations supported by the topic bibliography. Independent full-topic review remains pending."
+    }
+  ]
+}

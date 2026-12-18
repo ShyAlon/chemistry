@@ -1,0 +1,175 @@
+{
+  "schema": 2,
+  "course": "nano",
+  "topic": "N5",
+  "source": {
+    "sha256": "9b03d2bb2101a4768f5bbcaba5e53405f7e92d2bc57416f2044a345d14d549cb",
+    "kind": "multi-file-deck",
+    "pageCount": 5,
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. Digests: Poppler 100-dpi PNG. Authored verification is separate from pending independent review; no whole-page completeness claim.",
+    "files": [
+      {
+        "file": "Chapter2.pdf",
+        "sha256": "2fdba37f34367256fddf89c89d29e3cc0e3d058f5a8b2fb7892a7e3980d7a845",
+        "pages": "30,32,33,37,38",
+        "firstPage": 1
+      }
+    ]
+  },
+  "authoredBy": [
+    "codex-nano-expansion-20261217"
+  ],
+  "semanticReview": {
+    "status": "pending"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "imageSha256": "1299c7be82d1f0036081f244b8d4887ac86f3b34affc988f3cfd25986fbdf71b",
+      "units": [
+        {
+          "id": "p01.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תבנית קשה מגדירה חלל",
+          "targets": [
+            "theory:N5-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "imageSha256": "a6f8dbb1ef58cf068dc156a9655e324c1489eb1cd7808b74a5ca48dc8483dd48",
+      "units": [
+        {
+          "id": "p02.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תבנית קשה מגדירה חלל",
+          "targets": [
+            "theory:N5-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p02.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מילוי והמרה בתוך התעלות",
+          "targets": [
+            "theory:N5-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "imageSha256": "8a19ab804ea9f7bc74519a70071a9d209f73441c441bca4610a4542cf0182ba4",
+      "units": [
+        {
+          "id": "p03.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מילוי והמרה בתוך התעלות",
+          "targets": [
+            "theory:N5-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p03.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "השקעה אלקטרוכימית ומטען",
+          "targets": [
+            "theory:N5-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "imageSha256": "2ff2272cb32d61fae3131bd7b94e17522dd9e7786580b5ffe40f06f03db8fd09",
+      "units": [
+        {
+          "id": "p04.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תבנית קשה מגדירה חלל",
+          "targets": [
+            "theory:N5-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p04.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "הסרת התבנית והוכחת התוצר",
+          "targets": [
+            "theory:N5-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "imageSha256": "8594d038936186bbecac1ac288bbb3936e2ee7f66655762daeadba1150512ca8",
+      "units": [
+        {
+          "id": "p05.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "השקעה אלקטרוכימית ומטען",
+          "targets": [
+            "theory:N5-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p05.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "הסרת התבנית והוכחת התוצר",
+          "targets": [
+            "theory:N5-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    }
+  ],
+  "lessonAdditions": [
+    {
+      "id": "a1",
+      "targets": [
+        "theory:N5-c1-example",
+        "theory:N5-c2-example",
+        "theory:N5-diagram",
+        "theory:N5-c3-example",
+        "theory:N5-c4-example",
+        "theory:N5-takeaway",
+        "worked:1",
+        "worked:2",
+        "worked:3",
+        "worked:4",
+        "quiz:1",
+        "quiz:2",
+        "quiz:3",
+        "quiz:4",
+        "quiz:5",
+        "quiz:6",
+        "quiz:7",
+        "quiz:8",
+        "quiz:9",
+        "quiz:10"
+      ],
+      "rationale": "Original examples, checks, diagrams, table adaptations and explanations supported by the topic bibliography. Independent full-topic review remains pending."
+    }
+  ]
+}

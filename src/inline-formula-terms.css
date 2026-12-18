@@ -1,0 +1,32 @@
+/* The trigger takes the baseline and type size of the paragraph, not a row. */
+.source-tooltip.inline-formula{display:inline-block;font:inherit;vertical-align:baseline;direction:ltr;unicode-bidi:isolate}
+.inline-formula .source-trigger{display:inline-block;width:auto;height:auto;min-width:0;min-height:0;padding:0 .25em;position:relative;white-space:nowrap;vertical-align:baseline;font:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;border-radius:.4em;cursor:help;background:var(--inline-formula-tint,#517b9422);box-shadow:inset 0 -1px 0 #91c7db96}
+.inline-formula .source-trigger:is(:hover,[aria-expanded=true]){background:#39566c;color:#e7faff}
+.inline-formula-print{display:none}
+/* Use the standing formula palette, legend rows and fraction styling. The
+   portal is the same disclosure infrastructure as other page overlays. */
+.source-popover.inline-formula-pop{position:fixed;z-index:1000;visibility:visible;opacity:1;inset-inline:auto;max-height:min(60dvh,540px);padding:10px 16px 15px;animation:inline-formula-show 1s ease;color:#e8edf6}
+@keyframes inline-formula-show{from{opacity:0}to{opacity:1}}
+.inline-formula-pop .source-popover-head{margin-bottom:4px;min-height:24px;position:relative;color:#9ce5ee}
+.inline-formula-pop .source-close{position:absolute;inset-inline-end:0;top:0;opacity:0;pointer-events:none}
+.inline-formula-pop .source-close:focus-visible{opacity:1;pointer-events:auto;z-index:1}
+.inline-formula-pop .formula-pop-eq{padding-top:4px;padding-bottom:8px;margin-bottom:8px}
+.source-popover.inline-formula-pop dl>div{grid-template-columns:3.25rem minmax(0,1fr);gap:10px}
+.inline-formula-pop .inline-formula-note{margin-top:10px;color:#b7c8d9;font-size:15px}
+@media (pointer:coarse),(max-width:700px) and (hover:none){
+ .inline-formula .source-trigger{cursor:pointer}
+ .inline-formula .source-trigger:after{content:'ⓘ';margin-inline-start:.35em;color:#b8dfeb;font-size:.68em;vertical-align:.13em}
+ .inline-formula-pop .source-close{position:static;opacity:1;pointer-events:auto}
+}
+@media(max-width:700px){
+ .source-popover.inline-formula-pop{inset:auto 8px max(8px,env(safe-area-inset-bottom));width:auto;max-height:min(45dvh,480px)!important;padding:7px 12px 12px}
+ .source-popover.inline-formula-pop dl{gap:5px}
+ .source-popover.inline-formula-pop :is(dt,dd){font-size:16px;line-height:1.45}
+ .source-popover.inline-formula-pop .formula-pop-eq{font-size:20px;line-height:1.65;padding-top:0}
+ .source-popover.inline-formula-pop .inline-formula-note{font-size:14px;line-height:1.45;margin-top:8px}
+}
+@media print{
+ .inline-formula .source-trigger{padding:0;background:none!important;box-shadow:none}
+ .inline-formula .source-trigger:after{content:none!important}
+ .inline-formula-print{display:inline;font-size:.84em;color:#000}
+}

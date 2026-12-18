@@ -6,3 +6,9 @@
 .concept-card .concept-definition{clear:both;margin:.25em 0 .6em}
 .concept-card a{color:#9fdbd4}
 @media print{.el-pill.concept-pill{background:none}}
+/* A glossary item can opt into the shared static legend, without introducing
+   formula trigger nesting or changing the standard pill and its link. */
+.concept-card-expanded .formula-pop-eq{font-size:21px;line-height:1.5;padding-bottom:7px;margin-bottom:7px}
+.concept-card-expanded .formula-explanation-body dl>div{display:grid;grid-template-columns:2.1rem minmax(0,1fr);gap:7px;align-items:baseline;padding:4px 0}
+.concept-card-expanded .formula-explanation-body dt{color:#e8edf6;text-align:left;font-weight:700}
+.concept-card-expanded .inline-formula-note{color:#bdcadd;font-size:14px;margin:.65em 0 0}

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readDocuments} from '../scripts/content-store.mjs';
 import {assembleCatalogue} from '../src/catalogue-contract.js';
-import {conceptEntry,conceptGlossaryCourse,conceptMatches,conceptPillMatches,conceptTextFields,planTopicConcepts} from '../src/concept-terms.js';
+import {conceptEntry,conceptRecord,conceptMatches,conceptPillMatches,conceptTextFields,planTopicConcepts} from '../src/concept-terms.js';
 import {bindConceptReview,stageConceptRefs} from '../scripts/concept-staging.mjs';
 
 const course='general-chemistry-2';
@@ -15,8 +15,8 @@ test('concept terms match exact Unicode words and written forms, not aliases or 
  assert.equal(t.slice(first.start,first.end),first.form);
  assert.equal(conceptEntry(course,first.slug).he,'אנרגיה חופשית של גיבס');
  assert.equal(conceptMatches(t,'84102')[0].slug,'gibbs-energy');
- assert.equal(conceptGlossaryCourse('84102','gibbs-energy'),course);
- assert.equal(conceptGlossaryCourse('84102','bohr-model'),'84102');
+ assert.equal(conceptRecord('84102','gibbs-energy').course,course);
+ assert.equal(conceptRecord('84102','bohr-model').course,'84102');
 });
 test('longest phrase wins and a course conflict remains plain even with an allow list',()=>{
  const data={[course]:[{slug:'short',pillForms:['free energy']},{slug:'long',pillForms:['Gibbs free energy']},{slug:'second',pillForms:['Gibbs free energy']}]};
@@ -54,7 +54,7 @@ test('concept review digest pins bytes and spans rather than just block id',()=>
  assert.match(digest('אנטרופיה'),/^[0-9a-f]{64}$/);
  assert.notEqual(digest('אנטרופיה'),digest('האנטרופיה'));
 });
-test('the three shared concepts cover all reviewed topic IDs without changing lesson data',()=>{
+test('automatic concepts cover exactly the reviewed topic IDs without changing lesson data',()=>{
  const seen={};
  for(const c of assembleCatalogue(readDocuments()).courses)for(const t of c.topics){
   const plan=planTopicConcepts(c.id,t.content,t.id);
@@ -64,7 +64,7 @@ test('the three shared concepts cover all reviewed topic IDs without changing le
  assert.deepEqual(seen,{
   '84101/G10':[1,0],'84101/G11':[1,1],'84101/G12':[9,2],'84101/G13':[6,1],'84101/G14':[5,0],
   'nano/N3':[2,2],'solid-state/SS2':[3,0],
-  'general-chemistry-2/E2':[1,0],'general-chemistry-2/E3':[2,0],'general-chemistry-2/E8':[10,5],'general-chemistry-2/E9':[33,14],
+  'general-chemistry-2/E2':[1,0],'general-chemistry-2/E3':[2,0],'general-chemistry-2/E8':[10,5],'general-chemistry-2/E9':[33,14],'general-chemistry-2/E11':[2,0],
  });
 });
 
@@ -79,4 +79,30 @@ test('other kinds of entropy and free energy, Gibbs-Thomson, URLs and math stay 
  assert.deepEqual(hits(String.raw`Entropy = 0; Gibbs–Thomson; Shannon entropy; אנטרופיית מידע; cross-entropy; ΔS; \( Enthalpy \); <code>entropy</code>; https://example.test/Gibbs-free-energy; entropy of mixing.`,course,'E9'),['entropy']);
  assert.deepEqual(hits('Helmholtz free energy; free energy of the reaction; אנרגיה חופשית של הלמהולץ; האנרגיה החופשית של גיבס',course,'E9'),['free energy','האנרגיה החופשית של גיבס']);
  assert.deepEqual(hits('Gibbs–Thomson; שינוי באנרגיה החופשית; Gibbs energy','84101','G11'),['Gibbs energy']);
+});
+
+
+test('automatic scope is glossary-owned; sharing is explicit and local ownership wins',()=>{
+ const local={slug:'local',pillAuto:true,pillForms:['Local only']};
+ const shared={slug:'shared',pillAuto:true,pillShared:true,pillForms:['Shared phrase']};
+ const manual={slug:'manual',pillForms:['Manual phrase']};
+ const shadow={slug:'shared',pillForms:['Local meaning']};
+ const data={alice:[local,shared,manual],bob:[],carol:[shadow],dave:[{...shared}]};
+ const {content}=doc(normal('Local only; Shared phrase; Manual phrase; Local meaning'),normal('Manual phrase',{conceptRefs:['manual']}));
+ assert.deepEqual(planTopicConcepts('alice',content,'T',data).theory,[['local','shared'],['manual']]);
+ assert.deepEqual(planTopicConcepts('bob',content,'T',{alice:data.alice,bob:[]}).theory,[['shared'],[]]);
+ assert.deepEqual(planTopicConcepts('bob',content,'T',data).theory,[[],[]]);
+ assert.deepEqual(conceptMatches('Shared phrase','bob',{data})[0].ambiguous,['shared']);
+ assert.equal(conceptRecord('bob','shared',data),null);
+ assert.equal(conceptRecord('bob','shared',{alice:data.alice,bob:[]}).course,'alice');
+ assert.equal(conceptRecord('carol','shared',data).entry,shadow);
+ assert.deepEqual(planTopicConcepts('carol',content,'T',data).theory,[[],[]]);
+});
+
+test('Arrhenius pill matches the equation in GC2, not the surname, bare symbols or other courses',()=>{
+ const raw='Arrhenius equation; משוואת ארניוס; במשוואת ארניוס; ארניוס; Arrhenius; E_a; k';
+ assert.deepEqual(conceptPillMatches(raw,course,['arrhenius'],'E11').map(m=>m.form),['Arrhenius equation','משוואת ארניוס','במשוואת ארניוס']);
+ assert.deepEqual(conceptMatches(raw,'84101'),[]);
+ assert.equal(conceptRecord('84101','arrhenius'),null);
+ assert.equal(conceptRecord(course,'arrhenius').course,course);
 });

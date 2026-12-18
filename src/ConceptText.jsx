@@ -2,7 +2,7 @@ import React from 'react';
 import {bidiElement} from './bidi-display.js';
 import {ElementPill} from './element-pills.js';
 import {Formula} from './Formula.js';
-import {conceptEntry,conceptPillMatches} from './concept-terms.js';
+import {conceptEntry,conceptGlossaryCourse,conceptPillMatches} from './concept-terms.js';
 import {resolveConstants} from './constants.js';
 import './concept-pills.css';
 
@@ -12,18 +12,18 @@ function ConceptPill({course,slug,form}){
   <div className="el-card-title">{entry.he}</div>
   <p className="concept-definition">{entry.def}</p>
   {entry.eq&&<Formula expr={entry.eq} symbols={entry.eqSymbols}/>}
-  <a href={'#course/'+course+'/glossary/'+entry.slug}>למונח במילון</a>
+  <a href={'#course/'+conceptGlossaryCourse(course,slug)+'/glossary/'+entry.slug}>למונח במילון</a>
  </div>;
  return <ElementPill cls="concept-pill" dir={/[\u0590-\u05ff]/u.test(form)?'rtl':'ltr'} ariaLabel={'הגדרה: '+entry.he} cardContent={card}>{form}</ElementPill>;
 }
 const ConceptContext=React.createContext(null);
-export function ConceptScope({course,allowed,children}){
- return <ConceptContext.Provider value={{course,allowed}}>{children}</ConceptContext.Provider>;
+export function ConceptScope({course,topic,allowed,children}){
+ return <ConceptContext.Provider value={{course,topic,allowed}}>{children}</ConceptContext.Provider>;
 }
 export function ConceptText({text}){
- const {course,allowed}=React.useContext(ConceptContext)??{};
+ const {course,topic,allowed}=React.useContext(ConceptContext)??{};
  const shown=resolveConstants(text);
- const matches=conceptPillMatches(shown,course,allowed);
+ const matches=conceptPillMatches(shown,course,allowed,topic);
  if(!matches.length)return <>{shown}</>;
  const parts=[];let start=0;
  for(const m of matches){

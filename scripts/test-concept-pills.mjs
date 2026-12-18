@@ -78,6 +78,7 @@ try{
    assert.equal(await js(`!!document.querySelector('.theory :is(a, table, .fig-scroll, .display-math) ${trig}')`),false,'no pills in excluded theory elements');
    await click('.tabs button:nth-child(2)');await wait("!!document.querySelector('.worked')");
    assert.deepEqual(await text(`.worked ${trig}`),[],'no pills in unrevealed worked pages or prompts');
+   if(course===gc2&&t==='E11')assert.ok((await text('.worked .recitation-blocks')).some(p=>p.includes('משוואת ארניוס')),'the Arrhenius problem statement stays plain');
    for(const [i,b] of content.worked.entries()){
     const want=expected(course,t,'worked',b,i);if(!want.length)continue;
     const selector='#worked-'+(i+1);await click(selector+' > button');
@@ -88,7 +89,7 @@ try{
    await click('.tabs button:nth-child(3)');
    await wait("!!document.querySelector('.question-steps')");
    assert.deepEqual(await text(`.lesson-main ${trig}`),[],'no quiz pills');
-   if(['E8','E9','G12'].includes(t))for(let i=1;i<=content.quiz.length;i++){
+   if(['E8','E9','E11','G12'].includes(t))for(let i=1;i<=content.quiz.length;i++){
     await click(`.question-steps button:nth-child(${i})`);
     assert.deepEqual(await text(`.lesson-main ${trig}`),[],`${t} quiz ${i} remains plain`);
    }
@@ -125,11 +126,24 @@ try{
   assert.ok(await checkCard(),'overlap card fits '+width);
   await click('.concept-card a');await wait(`location.hash==='#course/${gc2}/glossary/enthalpy'`);
   await wait(`!!document.querySelector('#g-enthalpy')`);
+  await go('E11');
+  assert.deepEqual(await text(`.theory ${trig}`),['במשוואת ארניוס','משוואת ארניוס'],'exact reviewed Arrhenius spans');
+  const arrhenius=`.theory h3 ${trig}`;
+  await js(`window.__pill=document.querySelector(${JSON.stringify(arrhenius)});window.__pill.scrollIntoView({block:'center'});window.__pill.focus({preventScroll:true})`);
+  await key('Enter');await wait(`!!document.querySelector(${JSON.stringify(card)})`);
+  assert.ok(await checkCard(),'Arrhenius card fits '+width);
+  await shot('e11-arrhenius-card-'+width);
+  const [arrheniusDef]=await text('.concept-card .concept-definition');
+  assert.equal(await js("document.querySelector('.concept-card a').getAttribute('href')"),`#course/${gc2}/glossary/arrhenius`);
+  await click('.concept-card a');await wait(`location.hash==='#course/${gc2}/glossary/arrhenius'&&!!document.querySelector('#g-arrhenius')`);
+  assert.deepEqual(await text('#g-arrhenius dd p:not(.g-say)'),[arrheniusDef],'same definition in the card and its own course glossary');
  }
  await wait('!!navigator.serviceWorker.controller');
  offline=true;await call('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
  await reloadDocument(call,js);await go('E9');await placetrigger();await js('window.__pill.click()');await wait(`!!document.querySelector(${JSON.stringify(card)})`);
  await click('.concept-card a');await wait(`location.hash.endsWith('/glossary/gibbs-energy')&&!!document.querySelector('#g-gibbs-energy')`);
+ await go('E11');await click(`.theory h3 ${trig}`);await wait(`!!document.querySelector(${JSON.stringify(card)})`);
+ await click('.concept-card a');await wait(`location.hash==='#course/${gc2}/glossary/arrhenius'&&!!document.querySelector('#g-arrhenius')`);
  assert.deepEqual(exceptions,[]);
  console.log('Concept pills Chromium passed: exact spans across all affected topics, assessment and nonmatch exclusions, same-caption molecule coexistence, cross-course glossary route, mouse/touch/keyboard, focus/scroll/geometry at 320/390/1280, glossary equality and offline reload + navigation');
 }finally{

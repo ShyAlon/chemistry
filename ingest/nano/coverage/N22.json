@@ -31,11 +31,11 @@
           "id": "p01.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "אור יוצר אקסיטון",
+          "label": "הקשר וארכיטקטורות של פוטו־וולטאיקה אורגנית",
           "targets": [
             "theory:N22-c1-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמת רקע לתאים אורגניים; לא ראיה ישירה להיווצרות אקסיטון."
         }
       ]
     },
@@ -79,21 +79,21 @@
           "id": "p04.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "אור יוצר אקסיטון",
+          "label": "השוואת חומרים אורגניים המשמשים כבולעים",
           "targets": [
             "theory:N22-c1-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "טבלת חומרים להקשר, לא תיאור יצירת אקסיטון."
         },
         {
           "id": "p04.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "תורם, מקבל ומורפולוגיה",
+          "label": "חומרים לדוגמה בשכבות אורגניות",
           "targets": [
             "theory:N22-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "טבלת חומרים בלבד; לא ראיה למורפולוגיה רציפה."
         }
       ]
     },
@@ -137,11 +137,11 @@
           "id": "p07.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "תורם, מקבל ומורפולוגיה",
+          "label": "רשת חודרת של תורם ומקבל בהטרו־צומת נפחית",
           "targets": [
             "theory:N22-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "הייחוס חל על הנקודה המסוימת שמופיעה בעמוד, ולא על כל ההסבר או על הדוגמה ההוראתית."
         }
       ]
     },
@@ -153,11 +153,11 @@
           "id": "p08.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "תורם, מקבל ומורפולוגיה",
+          "label": "יתרונות ומגבלות של מבנה הטרו־צומת נפחית",
           "targets": [
             "theory:N22-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "הייחוס חל על הנקודה המסוימת שמופיעה בעמוד, ולא על כל ההסבר או על הדוגמה ההוראתית."
         }
       ]
     },
@@ -169,27 +169,27 @@
           "id": "p09.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "תורם, מקבל ומורפולוגיה",
+          "label": "תלות ננו־מבנה ההטרו־צומת בתנאי הממס",
           "targets": [
             "theory:N22-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "הייחוס חל על הנקודה המסוימת שמופיעה בעמוד, ולא על כל ההסבר או על הדוגמה ההוראתית."
         }
       ]
     },
     {
       "page": 10,
-      "imageSha256": "e75cc70b3fcc17505f2c05b83647a2b683f61c3f23332747d4b7ae1933d72141",
+      "imageSha256": "a99f935672930935247aa325fe0690a7ba44a8375870aeda58e3564f9f3c4443",
       "units": [
         {
           "id": "p10.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "תורם, מקבל ומורפולוגיה",
+          "label": "השוואת בליעת סיליקון ופולימר מצומד",
           "targets": [
-            "theory:N22-c2-explain"
+            "theory:N22-c1-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "עמודי הבליעה והאנרגטיקה אינם ראיה למורפולוגיה; ראיות המורפולוגיה מופיעות בעמודים הפיזיים 50–54."
         }
       ]
     },
@@ -201,11 +201,11 @@
           "id": "p11.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "תורם, מקבל ומורפולוגיה",
+          "label": "שיקולי יישור אנרגטי בבחירת תורם ומקבל",
           "targets": [
             "theory:N22-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "עמודי הבליעה והאנרגטיקה אינם ראיה למורפולוגיה; ראיות המורפולוגיה מופיעות בעמודים הפיזיים 50–54."
         }
       ]
     },
@@ -217,11 +217,11 @@
           "id": "p12.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "תורם, מקבל ומורפולוגיה",
+          "label": "תלות תכונות התורם והמקבל במבנה האלקטרוני",
           "targets": [
             "theory:N22-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "עמודי הבליעה והאנרגטיקה אינם ראיה למורפולוגיה; ראיות המורפולוגיה מופיעות בעמודים הפיזיים 50–54."
         }
       ]
     },
@@ -233,11 +233,11 @@
           "id": "p13.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "תורם, מקבל ומורפולוגיה",
+          "label": "דוגמה לשיקולי תכנון אנרגטי בתא אורגני",
           "targets": [
             "theory:N22-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "עמודי הבליעה והאנרגטיקה אינם ראיה למורפולוגיה; ראיות המורפולוגיה מופיעות בעמודים הפיזיים 50–54."
         }
       ]
     },
@@ -297,11 +297,11 @@
           "id": "p17.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "טנדם ויציבות",
+          "label": "דוגמת תכנון חומרים וננו־מבנה לתאים אורגניים",
           "targets": [
             "theory:N22-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "הקשר לתכנון חומר; לא ראיה ישירה למדידת יציבות של טנדם."
         }
       ]
     },
@@ -393,11 +393,11 @@
           "id": "p23.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "היבריד אורגני–אי־אורגני",
+          "label": "תצפית בגדילת ננו־חוטים",
           "targets": [
             "theory:N22-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמת גדילה, צורה או אפיון בלבד. אינה מוכיחה הרטבה, מילוי חללים או מעבר מטען בהתקן."
         }
       ]
     },
@@ -409,11 +409,11 @@
           "id": "p24.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "היבריד אורגני–אי־אורגני",
+          "label": "אפיון ננו־חוטי ZnO",
           "targets": [
             "theory:N22-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמת גדילה, צורה או אפיון בלבד. אינה מוכיחה הרטבה, מילוי חללים או מעבר מטען בהתקן."
         }
       ]
     },
@@ -425,11 +425,11 @@
           "id": "p25.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "היבריד אורגני–אי־אורגני",
+          "label": "דוגמאות למערכי ננו־חוטים מוליכים למחצה",
           "targets": [
             "theory:N22-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמת גדילה, צורה או אפיון בלבד. אינה מוכיחה הרטבה, מילוי חללים או מעבר מטען בהתקן."
         }
       ]
     },
@@ -441,11 +441,11 @@
           "id": "p26.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "היבריד אורגני–אי־אורגני",
+          "label": "כיוון גדילת GaN על מצעים שונים",
           "targets": [
             "theory:N22-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמת גדילה, צורה או אפיון בלבד. אינה מוכיחה הרטבה, מילוי חללים או מעבר מטען בהתקן."
         }
       ]
     },
@@ -457,11 +457,11 @@
           "id": "p27.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "היבריד אורגני–אי־אורגני",
+          "label": "בחירת כיוון גדילה באפיטקסיה",
           "targets": [
             "theory:N22-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמת גדילה, צורה או אפיון בלבד. אינה מוכיחה הרטבה, מילוי חללים או מעבר מטען בהתקן."
         }
       ]
     },
@@ -473,11 +473,11 @@
           "id": "p28.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "היבריד אורגני–אי־אורגני",
+          "label": "כיוון גבישי של ננו־חוטים",
           "targets": [
             "theory:N22-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמת גדילה, צורה או אפיון בלבד. אינה מוכיחה הרטבה, מילוי חללים או מעבר מטען בהתקן."
         }
       ]
     },
@@ -489,11 +489,11 @@
           "id": "p29.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "היבריד אורגני–אי־אורגני",
+          "label": "ננו־חוטים הטרו־מבניים",
           "targets": [
             "theory:N22-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמת גדילה, צורה או אפיון בלבד. אינה מוכיחה הרטבה, מילוי חללים או מעבר מטען בהתקן."
         }
       ]
     },
@@ -505,11 +505,11 @@
           "id": "p30.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "היבריד אורגני–אי־אורגני",
+          "label": "גדילת ננו־חוטים במסלול תמיסה–נוזל–מוצק",
           "targets": [
             "theory:N22-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמת גדילה, צורה או אפיון בלבד. אינה מוכיחה הרטבה, מילוי חללים או מעבר מטען בהתקן."
         }
       ]
     },
@@ -521,11 +521,11 @@
           "id": "p31.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "היבריד אורגני–אי־אורגני",
+          "label": "דוגמת נוקלאציה וגדילה של חוטי CdSe",
           "targets": [
             "theory:N22-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמת גדילה, צורה או אפיון בלבד. אינה מוכיחה הרטבה, מילוי חללים או מעבר מטען בהתקן."
         }
       ]
     },
@@ -537,11 +537,11 @@
           "id": "p32.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "היבריד אורגני–אי־אורגני",
+          "label": "סינתזת ZnO מגרעינים",
           "targets": [
             "theory:N22-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמת גדילה, צורה או אפיון בלבד. אינה מוכיחה הרטבה, מילוי חללים או מעבר מטען בהתקן."
         }
       ]
     },
@@ -553,11 +553,11 @@
           "id": "p33.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "טנדם ויציבות",
+          "label": "תמונת מצב היסטורית של טכנולוגיות פוטו־וולטאיות",
           "targets": [
             "theory:N22-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "הקשר היסטורי בלבד, לא ראיית עמידות ניסויית."
         }
       ]
     }

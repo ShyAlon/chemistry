@@ -163,11 +163,11 @@
           "id": "p08.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "בליעה תלויה באנרגיה ובמבנה הפסים",
+          "label": "השוואת עובי ומבנה של תאי סיליקון",
           "targets": [
             "theory:N15-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמת ארכיטקטורה ועובי הנוגעת לאפשרות בליעה. לא ראיה למעברים ישירים או עקיפים או לתלות שלהם באנרגיה."
         }
       ]
     }

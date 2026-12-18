@@ -77,11 +77,11 @@
           "id": "p02.u4",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "טוהר ופסיבציה משלימים גאומטריה",
+          "label": "ציפוי להפחתת החזרה בתרשים פרוסה",
           "targets": [
-            "theory:N19-c4-explain"
+            "theory:N19-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "השרטוט מציין ציפוי אופטי להפחתת החזרה, לא הוכחת פסיבציה חשמלית."
         }
       ]
     },
@@ -93,11 +93,11 @@
           "id": "p03.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "לכידת אור מאריכה מסלול",
+          "label": "עקומות זרם–מתח והספק של תאים מסחריים",
           "targets": [
-            "theory:N19-c3-explain"
+            "theory:N19-c1-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמת תאים שלמים וביצועיהם. התרשים אינו מוכיח לכידת אור או מסלול אופטי ארוך יותר."
         }
       ]
     },
@@ -119,11 +119,11 @@
           "id": "p04.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "טוהר ופסיבציה משלימים גאומטריה",
+          "label": "טיהור חומר הגלם לסיליקון בדרגת ניקיון גבוהה",
           "targets": [
-            "theory:N19-c4-explain"
+            "theory:N19-c1-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "תהליך טיהור נפחי, לא טיפול בפגמי פני השטח ולא פסיבציה."
         }
       ]
     },

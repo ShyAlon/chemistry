@@ -63,11 +63,11 @@
           "id": "p02.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "מבנה פרובסקיט וכיוונון פער",
+          "label": "השוואת הרכב וביצועים בתנאי לחות",
           "targets": [
-            "theory:N25-c1-explain"
+            "theory:N25-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "השוואה הקשורה ליציבות והרכב, לא תיאור מבנה הגביש."
         },
         {
           "id": "p02.u2",
@@ -115,21 +115,21 @@
           "id": "p04.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "פיצול מים שונה מייצור חשמל",
+          "label": "יישור רמות האנרגיה לתגובות פיצול מים",
           "targets": [
             "theory:N25-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "התאמה אנרגטית איכותית; לא מדידה כמותית של מתח יתר."
         },
         {
           "id": "p04.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "התאמת רמות ומתחי יתר",
+          "label": "פוטנציאלי נשאים והתאמה לתגובות חמצון וחיזור",
           "targets": [
             "theory:N25-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "יישור הרמות הוא ראיה איכותית. דיון במתחי יתר כמותיים הוא הרחבה הוראתית, לא ערך שנמדד בעמוד."
         }
       ]
     },
@@ -151,11 +151,11 @@
           "id": "p05.u2",
           "kind": "claim",
           "disposition": "adapted",
-          "label": "פסיבציה דיפולרית ומדדי תת־תא לעומת טנדם",
+          "label": "תא חד־צומתי נפרד בסריקה הפוכה לעומת טנדם מיוצב",
           "targets": [
             "theory:N25-dipolar-case"
           ],
-          "rationale": "Dated 2025 case; single-subcell metrics and certified stabilized tandem efficiency are distinguished. The worked calculation is independently authored."
+          "rationale": "עמוד 1 מבדיל בין תוצאת 24.9% של תא נפרד בעל פער צר לבין 30.1% מיוצב ומאומת של התקן טנדם. איור 3d במאמר מאשר את הקשר הסריקה."
         }
       ]
     }

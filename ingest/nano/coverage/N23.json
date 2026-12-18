@@ -31,21 +31,21 @@
           "id": "p01.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "ננו־גבישים כדיו",
+          "label": "טבלת ביצועים היסטורית של התקני ננו־גבישים",
           "targets": [
             "theory:N23-c1-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "ההשוואה אינה ראיה לשיטת שיקוע רטובה; דוגמאות העיבוד מופיעות בעמודים 80–81."
         },
         {
           "id": "p01.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "פשרת שטח פנים והובלה",
+          "label": "ביצועים היסטוריים במבני התקנים שונים",
           "targets": [
             "theory:N23-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמת ממשק או התקן, לא ניסוי המבודד תלות של הובלה בשטח פנים."
         }
       ]
     },
@@ -67,11 +67,11 @@
           "id": "p02.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "פשרת שטח פנים והובלה",
+          "label": "דוגמת שכבות ותצורת התקן ננו־גבישי",
           "targets": [
             "theory:N23-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמת ממשק או התקן, לא ניסוי המבודד תלות של הובלה בשטח פנים."
         }
       ]
     },
@@ -93,11 +93,11 @@
           "id": "p03.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "פשרת שטח פנים והובלה",
+          "label": "דוגמת מבנה תא שיוצר בעיבוד מתמיסה",
           "targets": [
             "theory:N23-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמת ממשק או התקן, לא ניסוי המבודד תלות של הובלה בשטח פנים."
         }
       ]
     },
@@ -119,11 +119,11 @@
           "id": "p04.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "פשרת שטח פנים והובלה",
+          "label": "דוגמת ממשקים בהתקן שוטקי",
           "targets": [
             "theory:N23-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמת ממשק או התקן, לא ניסוי המבודד תלות של הובלה בשטח פנים."
         }
       ]
     },
@@ -145,11 +145,11 @@
           "id": "p05.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "פשרת שטח פנים והובלה",
+          "label": "דוגמת ממשק בהרגשה באמצעות נקודות קוונטיות",
           "targets": [
             "theory:N23-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמת ממשק או התקן, לא ניסוי המבודד תלות של הובלה בשטח פנים."
         }
       ]
     },
@@ -177,11 +177,11 @@
           "id": "p07.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "רגישות באמצעות נקודות קוונטיות",
+          "label": "התקן שבולעו שכבת נקודות קוונטיות רציפה",
           "targets": [
             "theory:N23-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "השוואה למבנה שבו הבולע רציף, לא ראיה ישירה להזרקה ממולקולת צבע או מנקודה מרגישה."
         }
       ]
     }

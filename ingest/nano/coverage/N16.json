@@ -141,11 +141,11 @@
           "id": "p06.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "סחיפה ודיפוזיה באיסוף נשאים",
+          "label": "אורך דיפוזיה ואיסוף נשאי מיעוט",
           "targets": [
             "theory:N16-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "העמוד נוגע לאיסוף ולרלוונטיות של אורך דיפוזיה בלבד, לא לכיוון שדה או סחיפה בצומת."
         }
       ]
     }

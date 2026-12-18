@@ -47,11 +47,11 @@
           "id": "p02.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "המרה פוטו־וולטאית ונתיבי הפסד",
+          "label": "השוואת ביצועים היסטורית של סוגי תאים",
           "targets": [
-            "theory:N14-c1-explain"
+            "theory:N14-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "העמוד מספק הקשר היסטורי להשוואת טכנולוגיות; אינו מזהה את מסלולי ההפסד."
         },
         {
           "id": "p02.u2",
@@ -115,11 +115,11 @@
           "id": "p05.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "מנתון תא למערכת",
+          "label": "דוגמה היסטורית לנתחי שוק של טכנולוגיות",
           "targets": [
             "theory:N14-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "נתוני שוק היסטוריים בלבד; לא נתחי שוק, ביצועים או כללי נרמול עכשוויים."
         }
       ]
     },
@@ -131,11 +131,11 @@
           "id": "p06.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "מנתון תא למערכת",
+          "label": "תחזית היסטורית לגבי התפתחות השוק",
           "targets": [
             "theory:N14-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "תחזית מתקופה מסוימת, לא נתוני שוק עכשוויים ולא תנאי השוואת מערכות."
         }
       ]
     },

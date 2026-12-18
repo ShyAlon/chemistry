@@ -109,11 +109,11 @@
           "id": "p04.u4",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "ממשקים ויציבות בתא שלם",
+          "label": "דוגמת ממשקים ושכבות במבנה תא שכבה דקה",
           "targets": [
             "theory:N20-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "מראה את השכבות ואת מיקומן; אינו ניסוי יציבות או הוכחה לשיפור העמידות."
         }
       ]
     },
@@ -171,11 +171,11 @@
           "id": "p06.u3",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "ממשקים ויציבות בתא שלם",
+          "label": "דוגמת ממשקים ושכבות במבנה תא שכבה דקה",
           "targets": [
             "theory:N20-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "מראה את השכבות ואת מיקומן; אינו ניסוי יציבות או הוכחה לשיפור העמידות."
         }
       ]
     },
@@ -207,11 +207,11 @@
           "id": "p07.u3",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "ממשקים ויציבות בתא שלם",
+          "label": "דוגמת ממשקים ושכבות במבנה תא שכבה דקה",
           "targets": [
             "theory:N20-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "מראה את השכבות ואת מיקומן; אינו ניסוי יציבות או הוכחה לשיפור העמידות."
         }
       ]
     }

@@ -103,11 +103,11 @@
           "id": "p03.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "איך מזהים הפסד בלי לנחש",
+          "label": "דוגמת עקומת זרם–מתח נמדדת",
           "targets": [
             "theory:N17-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "העמוד מספק דוגמה לצורת עקומה; אינו מזהה מנגנון הפסד יחיד."
         }
       ]
     },
@@ -119,11 +119,11 @@
           "id": "p04.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "IPCE הוא יחס ספירות פוטונים ואלקטרונים",
+          "label": "השוואת עקומות IPCE כתלות באורך הגל",
           "targets": [
             "theory:N17-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "הייחוס חל על הנקודה המסוימת שמופיעה בעמוד, ולא על כל ההסבר או על הדוגמה ההוראתית."
         }
       ]
     },
@@ -135,11 +135,11 @@
           "id": "p05.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "IPCE הוא יחס ספירות פוטונים ואלקטרונים",
+          "label": "טבלת ביצועי תאים בתנאי AM1.5: Jsc, Voc, FF ונצילות",
           "targets": [
-            "theory:N17-c3-explain"
+            "theory:N17-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "הטבלה מציגה מדדי ביצוע בתנאי הארה מוגדרים; אינה עקומת IPCE."
         }
       ]
     }

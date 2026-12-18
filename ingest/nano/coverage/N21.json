@@ -3,15 +3,15 @@
   "course": "nano",
   "topic": "N21",
   "source": {
-    "sha256": "3501d3493a14f86784dc667f92779b09351b48d0d64c361a903ad1937a83dee5",
+    "sha256": "16fb175259330785a6237da4d37d63767b29465807c3f00a6e718880f90bb41b",
     "kind": "multi-file-deck",
-    "pageCount": 9,
+    "pageCount": 10,
     "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. Digests: Poppler 100-dpi PNG. Authored verification is separate from pending independent review; no whole-page completeness claim.",
     "files": [
       {
         "file": "Chapter3_PV.pdf",
         "sha256": "c0803bf49dadcc8d76254f7eeb4a4cc805ae7fe60dead89c9ece8e5e5a1ffa5b",
-        "pages": "6,8,23,34,36,37,38,39,40",
+        "pages": "6,8,23,34,36,37,38,39,40,59",
         "firstPage": 1
       }
     ]
@@ -89,11 +89,11 @@
           "id": "p04.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "חיבור טורי והתאמת זרמים",
+          "label": "חיבור תאי משנה ותרומת המתחים",
           "targets": [
             "theory:N21-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "האיור מדגים מבנה מחובר וסכימת מתחים; אין למדוד ממנו כלל התאמת זרמים."
         }
       ]
     },
@@ -141,11 +141,11 @@
           "id": "p06.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "חיבור טורי והתאמת זרמים",
+          "label": "דרך חיבור במבנה מרובה צמתים",
           "targets": [
             "theory:N21-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמת מבנה מחובר, לא מדידת זרמי משנה או הוכחת כלל התאמת זרמים."
         }
       ]
     },
@@ -209,11 +209,27 @@
           "id": "p09.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "חלוקת הספקטרום בין פערים",
+          "label": "השוואת חומרים וגבול קרינתי של בולע בעל פער יחיד",
           "targets": [
-            "theory:N21-c1-explain"
+            "theory:N21-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמה לחשיבות הנחות ההשוואה, לא חלוקת הספקטרום בתוך טנדם."
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "imageSha256": "158cc7c07e1ceb4bc41a5b99474a0c3517f730114bcd8837ecf5876d56208b03",
+      "units": [
+        {
+          "id": "p10.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "התאמת זרם בחיבור תאי משנה בטנדם אורגני",
+          "targets": [
+            "theory:N21-c2-explain"
+          ],
+          "rationale": "העמוד מציג במפורש את מגבלת התאמת הזרמים. המספרים בתרגיל הם דוגמה הוראתית, לא מדידת ההתקן שבמקור."
         }
       ]
     }

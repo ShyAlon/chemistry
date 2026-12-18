@@ -103,11 +103,11 @@
           "id": "p03.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "מקדם בליעה ועובי",
+          "label": "עובי ושכבות בדוגמה של מבנה תא",
           "targets": [
             "theory:N18-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "העמוד ממחיש בחירת עובי ומבנה, ואינו גוזר את חוק הבליעה או קובע את מקדמיו."
         }
       ]
     }

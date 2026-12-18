@@ -3,15 +3,15 @@
   "course": "nano",
   "topic": "N24",
   "source": {
-    "sha256": "7040234f92add8ab34a7d272a2353850dfbb051f4f20fe2a96488ef574e315d4",
+    "sha256": "6219884fa30d1fdc36e883ca819879419e6066822e35abd6a42cc523cf2b8904",
     "kind": "multi-file-deck",
-    "pageCount": 26,
+    "pageCount": 27,
     "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. Digests: Poppler 100-dpi PNG. Authored verification is separate from pending independent review; no whole-page completeness claim.",
     "files": [
       {
         "file": "Chapter3_PV.pdf",
         "sha256": "c0803bf49dadcc8d76254f7eeb4a4cc805ae7fe60dead89c9ece8e5e5a1ffa5b",
-        "pages": "84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,114",
+        "pages": "84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,114,7",
         "firstPage": 1
       }
     ]
@@ -105,11 +105,11 @@
           "id": "p05.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "מעגל כימי סגור",
+          "label": "דוגמת תכנון צבע לתא רגיש לצבע",
           "targets": [
-            "theory:N24-c2-explain"
+            "theory:N24-c1-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "העמוד עוסק בצבע ובקישור שלו, לא במעגל החידוש המלא."
         }
       ]
     },
@@ -131,11 +131,11 @@
           "id": "p06.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "מעגל כימי סגור",
+          "label": "מבנה אלקטרוני של מולקולות צבע",
           "targets": [
-            "theory:N24-c2-explain"
+            "theory:N24-c1-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "העמוד עוסק בצבע ובקישור שלו, לא במעגל החידוש המלא."
         }
       ]
     },
@@ -157,11 +157,11 @@
           "id": "p07.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "מעגל כימי סגור",
+          "label": "קשירת צבע לפני שטח תחמוצת",
           "targets": [
-            "theory:N24-c2-explain"
+            "theory:N24-c1-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "העמוד עוסק בצבע ובקישור שלו, לא במעגל החידוש המלא."
         }
       ]
     },
@@ -173,11 +173,11 @@
           "id": "p08.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "IPCE ומרכיבי התא",
+          "label": "דוגמת ספקטרום IPCE נמדד",
           "targets": [
             "theory:N24-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "תוצאה ספקטרלית לדוגמה; הפירוק לגורמים מופיע בעמוד 7."
         }
       ]
     },
@@ -189,11 +189,11 @@
           "id": "p09.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "IPCE ומרכיבי התא",
+          "label": "טבלת ביצועי התקנים בתנאי AM1.5",
           "targets": [
             "theory:N24-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "מדדי ביצוע לדוגמה, לא ספקטרום IPCE או גזירת הנוסחה."
         }
       ]
     },
@@ -205,11 +205,11 @@
           "id": "p10.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "מעגל כימי סגור",
+          "label": "מעגל הזרקה וחידוש צבע בעזרת מתווך",
           "targets": [
             "theory:N24-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "איור ישיר של העברת מטען במעגל החידוש; ההסבר מבדיל בין התמיסה והמגע הנגדי."
         }
       ]
     },
@@ -253,11 +253,11 @@
           "id": "p13.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "IPCE ומרכיבי התא",
+          "label": "דוגמאות למולקולות צבע אורגניות",
           "targets": [
             "theory:N24-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמה למרכיב או לארכיטקטורה מסוימת; אינה מקור לנוסחת IPCE או הוכחה להשפעה של משתנה יחיד."
         }
       ]
     },
@@ -269,11 +269,11 @@
           "id": "p14.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "IPCE ומרכיבי התא",
+          "label": "טבלת ביצועים של צבעים אורגניים לפי מבנה",
           "targets": [
             "theory:N24-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמה למרכיב או לארכיטקטורה מסוימת; אינה מקור לנוסחת IPCE או הוכחה להשפעה של משתנה יחיד."
         }
       ]
     },
@@ -285,11 +285,11 @@
           "id": "p15.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "IPCE ומרכיבי התא",
+          "label": "שילוב צבעים בעלי בליעה משלימה",
           "targets": [
             "theory:N24-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמה למרכיב או לארכיטקטורה מסוימת; אינה מקור לנוסחת IPCE או הוכחה להשפעה של משתנה יחיד."
         }
       ]
     },
@@ -301,11 +301,11 @@
           "id": "p16.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "IPCE ומרכיבי התא",
+          "label": "השוואת תחמוצות בתאים רגישים לצבע",
           "targets": [
             "theory:N24-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמה למרכיב או לארכיטקטורה מסוימת; אינה מקור לנוסחת IPCE או הוכחה להשפעה של משתנה יחיד."
         }
       ]
     },
@@ -317,11 +317,11 @@
           "id": "p17.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "IPCE ומרכיבי התא",
+          "label": "יישור אנרגטי בהחלפת התחמוצת",
           "targets": [
             "theory:N24-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמה למרכיב או לארכיטקטורה מסוימת; אינה מקור לנוסחת IPCE או הוכחה להשפעה של משתנה יחיד."
         }
       ]
     },
@@ -333,11 +333,11 @@
           "id": "p18.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "IPCE ומרכיבי התא",
+          "label": "דוגמת תחמוצת ליבה–מעטפת",
           "targets": [
             "theory:N24-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמה למרכיב או לארכיטקטורה מסוימת; אינה מקור לנוסחת IPCE או הוכחה להשפעה של משתנה יחיד."
         }
       ]
     },
@@ -349,11 +349,11 @@
           "id": "p19.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "IPCE ומרכיבי התא",
+          "label": "דוגמאות לתאים עם אלקטרוליט כמעט מוצק",
           "targets": [
             "theory:N24-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמה למרכיב או לארכיטקטורה מסוימת; אינה מקור לנוסחת IPCE או הוכחה להשפעה של משתנה יחיד."
         }
       ]
     },
@@ -365,11 +365,11 @@
           "id": "p20.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "IPCE ומרכיבי התא",
+          "label": "השוואת מוליכי חורים ואלקטרוליטים מוצקים",
           "targets": [
             "theory:N24-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמה למרכיב או לארכיטקטורה מסוימת; אינה מקור לנוסחת IPCE או הוכחה להשפעה של משתנה יחיד."
         }
       ]
     },
@@ -381,11 +381,11 @@
           "id": "p21.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "IPCE ומרכיבי התא",
+          "label": "דוגמת מבנה תא עם שכבות מוצקות",
           "targets": [
             "theory:N24-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמה למרכיב או לארכיטקטורה מסוימת; אינה מקור לנוסחת IPCE או הוכחה להשפעה של משתנה יחיד."
         }
       ]
     },
@@ -397,11 +397,11 @@
           "id": "p22.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "IPCE ומרכיבי התא",
+          "label": "דוגמת חומרים ומגעים בתא מוצק",
           "targets": [
             "theory:N24-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמה למרכיב או לארכיטקטורה מסוימת; אינה מקור לנוסחת IPCE או הוכחה להשפעה של משתנה יחיד."
         }
       ]
     },
@@ -413,27 +413,27 @@
           "id": "p23.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "IPCE ומרכיבי התא",
+          "label": "מגבלות עובי וחדירה בתאים מוצקים",
           "targets": [
             "theory:N24-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמה למרכיב או לארכיטקטורה מסוימת; אינה מקור לנוסחת IPCE או הוכחה להשפעה של משתנה יחיד."
         }
       ]
     },
     {
       "page": 24,
-      "imageSha256": "89ad9dd68f14ed8b3a4e9bebdf18975e5128bd1528a7b66e04b90668049128dc",
+      "imageSha256": "5f86ed464c7d1b2645f499ba67974a0d712ad0afc4e65f523c0233e68181b5c6",
       "units": [
         {
           "id": "p24.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "IPCE ומרכיבי התא",
+          "label": "ביצועי תאים עם תחמוצות ומתווכים שונים",
           "targets": [
             "theory:N24-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמה למרכיב או לארכיטקטורה מסוימת; אינה מקור לנוסחת IPCE או הוכחה להשפעה של משתנה יחיד."
         }
       ]
     },
@@ -445,11 +445,11 @@
           "id": "p25.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "IPCE ומרכיבי התא",
+          "label": "דוגמאות לתאים רגישים לצבע על מצע גמיש",
           "targets": [
             "theory:N24-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמה למרכיב או לארכיטקטורה מסוימת; אינה מקור לנוסחת IPCE או הוכחה להשפעה של משתנה יחיד."
         }
       ]
     },
@@ -461,11 +461,27 @@
           "id": "p26.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "IPCE ומרכיבי התא",
+          "label": "התפתחות היסטורית של מבני תאים רגישים לצבע",
+          "targets": [
+            "theory:N24-c1-explain"
+          ],
+          "rationale": "דוגמה למרכיב או לארכיטקטורה מסוימת; אינה מקור לנוסחת IPCE או הוכחה להשפעה של משתנה יחיד."
+        }
+      ]
+    },
+    {
+      "page": 27,
+      "imageSha256": "1c1e5e4194a471d31459792244c736150193f8f4a1f8ae0a180f70cda5b9b859",
+      "units": [
+        {
+          "id": "p27.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "פירוק IPCE לבליעה, הזרקה ואיסוף",
           "targets": [
             "theory:N24-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "העמוד מציג במפורש את הפירוק. ההתניה בין השלבים והנחת ההפסדים בתרגיל מסבירות את השימוש במודל."
         }
       ]
     }

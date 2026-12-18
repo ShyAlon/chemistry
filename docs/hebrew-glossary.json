@@ -185,7 +185,18 @@
       "note": "typos found on 2026-12-04 and fixed",
       "source": "Shy, 2026-12-04"
     },
-    {"id": "topic-codes", "preferred": "name the topic in words", "banned": [{"pattern": "(?<=[א-ת]-|[א-ת] |[א-ת]\\()(?:P|G|E|SS)\\d{1,2}(?![A-Za-z0-9_\\-°⁰-₉⁺⁻])", "note": "internal topic code in student text; name the topic instead"}], "note": "Topic codes are internal ids. Student text names the topic.", "source": "Reviewer ruling, 2026-12-04"},
+    {
+      "id": "topic-codes",
+      "preferred": "name the topic in words",
+      "banned": [
+        {
+          "pattern": "(?<=[א-ת]-|[א-ת] |[א-ת]\\()(?:P|G|E|SS)\\d{1,2}(?![A-Za-z0-9_\\-°⁰-₉⁺⁻])",
+          "note": "internal topic code in student text; name the topic instead"
+        }
+      ],
+      "note": "Topic codes are internal ids. Student text names the topic.",
+      "source": "Reviewer ruling, 2026-12-04"
+    },
     {
       "id": "clausius-clapeyron",
       "preferred": "קלאוזיוס־קלפיירון",
@@ -197,6 +208,67 @@
       ],
       "note": "קלפרון remains a valid lookup alias and may appear in exact attribution. The written lesson uses the glossary form.",
       "source": "Spectra unit glossary and General Chemistry II Recitation 4 handout"
+    },
+    {
+      "id": "nano-carbon-nanotubes",
+      "preferred": "צינוריות פחמן",
+      "source": "Nano Materials content audit, 2026-12-17: corrupted terminology in existing authored Hebrew.",
+      "banned": [
+        {
+          "pattern": "שפכטל[יי]?ם? פחמן|שפכטלי"
+        }
+      ]
+    },
+    {
+      "id": "nano-template-corruption",
+      "preferred": "תבנית",
+      "source": "Nano Materials content audit, 2026-12-17: corrupted terminology in existing authored Hebrew.",
+      "banned": [
+        {
+          "pattern": "עובל"
+        }
+      ]
+    },
+    {
+      "id": "nano-bombardment-corruption",
+      "preferred": "הקרנה וחריטה",
+      "source": "Nano Materials content audit, 2026-12-17: corrupted terminology in existing authored Hebrew.",
+      "banned": [
+        {
+          "pattern": "בבombardment"
+        }
+      ]
+    },
+    {
+      "id": "nano-bubbling-corruption",
+      "preferred": "בעבוע",
+      "source": "Nano Materials content audit, 2026-12-17: corrupted terminology in existing authored Hebrew.",
+      "banned": [
+        {
+          "pattern": "ביעבוב"
+        }
+      ]
+    },
+    {
+      "id": "nano-faraday-spelling",
+      "preferred": "פרדיי",
+      "source": "Existing shared glossary-units.js spelling convention.",
+      "banned": [
+        {
+          "pattern": "חוק פאראדיי",
+          "note": "Scientific prose uses the shared preferred spelling; lookup aliases remain valid."
+        }
+      ]
+    },
+    {
+      "id": "nano-failures-spelling",
+      "preferred": "כישלונות",
+      "source": "Nano Hebrew dictionary review, 2026-12-17.",
+      "banned": [
+        {
+          "pattern": "כשלונות"
+        }
+      ]
     }
   ],
   "pillRules": {
@@ -211,7 +283,7 @@
     ]
   },
   "skipKeys": {
-  "title": "topic titles carry their own code ('נושא E7 - ...'); the code in titles is a separate open question for Shy",
+    "title": "topic titles carry their own code ('נושא E7 - ...'); the code in titles is a separate open question for Shy",
     "provenance": "internal bookkeeping for the maintainers, never rendered in the app; it names the original files"
   }
 }

@@ -1,0 +1,122 @@
+{
+  "schema": 2,
+  "course": "nano",
+  "topic": "N1",
+  "source": {
+    "sha256": "c96e31a34648000b751a1c2ee65da16bd709dbf3d7daaedb4052d8354ab8f89b",
+    "kind": "multi-file-deck",
+    "pageCount": 2,
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. Digests: Poppler 100-dpi PNG. Authored verification is separate from pending independent review; no whole-page completeness claim.",
+    "files": [
+      {
+        "file": "Chapter2.pdf",
+        "sha256": "2fdba37f34367256fddf89c89d29e3cc0e3d058f5a8b2fb7892a7e3980d7a845",
+        "pages": "2,3",
+        "firstPage": 1
+      }
+    ]
+  },
+  "authoredBy": [
+    "codex-nano-expansion-20261217"
+  ],
+  "semanticReview": {
+    "status": "pending"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "imageSha256": "918aecd99a5520dd4a4c5a1abd4feae91a3d8f817f01a2f35ce33cc6ce7f8289",
+      "units": [
+        {
+          "id": "p01.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "גודל, מבנה ותכונה הם שלושה תיאורים שונים",
+          "targets": [
+            "theory:N1-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p01.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אטומי שטח משנים את התרמודינמיקה",
+          "targets": [
+            "theory:N1-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p01.u3",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אשכולות ושתי גישות בנייה",
+          "targets": [
+            "theory:N1-c5-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "imageSha256": "ec0f62e8da89d9962f540dc98b57d54df8a13b1a741f3d4d8dd78bd0c6d50f2e",
+      "units": [
+        {
+          "id": "p02.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "שטח פנים לעומת כמות החומר",
+          "targets": [
+            "theory:N1-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p02.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אשכולות ושתי גישות בנייה",
+          "targets": [
+            "theory:N1-c5-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    }
+  ],
+  "lessonAdditions": [
+    {
+      "id": "a1",
+      "targets": [
+        "theory:N1-c1-example",
+        "theory:N1-figure-3",
+        "theory:N1-c2-example",
+        "theory:N1-c3-example",
+        "theory:N1-c4-explain",
+        "theory:N1-c4-example",
+        "theory:N1-c5-example",
+        "theory:N1-takeaway",
+        "worked:1",
+        "worked:2",
+        "worked:3",
+        "worked:4",
+        "worked:5",
+        "quiz:1",
+        "quiz:2",
+        "quiz:3",
+        "quiz:4",
+        "quiz:5",
+        "quiz:6",
+        "quiz:7",
+        "quiz:8",
+        "quiz:9",
+        "quiz:10",
+        "quiz:11",
+        "quiz:12"
+      ],
+      "rationale": "Original examples, checks, diagrams, table adaptations and explanations supported by the topic bibliography. Independent full-topic review remains pending."
+    }
+  ]
+}

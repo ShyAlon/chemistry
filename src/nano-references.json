@@ -1,0 +1,221 @@
+{
+ "sources": {
+  "cushing": {
+   "citation": "Cushing, B. L.; Kolesnichenko, V. L.; O’Connor, C. J. Recent Advances in the Liquid-Phase Syntheses of Inorganic Nanoparticles. Chemical Reviews 104 (2004), 3893–3946. DOI: 10.1021/cr030027b.",
+   "url": "https://doi.org/10.1021/cr030027b",
+   "scope": "סקירת יסוד של גרעינות, גדילה ושיטות הכנה בתמיסה; אינה מקור לפרוטוקול מעשי יחיד."
+  },
+  "lamer": {
+   "citation": "LaMer, V. K.; Dinegar, R. H. Theory, Production and Mechanism of Formation of Monodispersed Hydrosols. JACS 72 (1950), 4847–4854. DOI: 10.1021/ja01167a001.",
+   "url": "https://doi.org/10.1021/ja01167a001",
+   "scope": "מודל הפרדת גרעינות וגדילה. המודל הוא מסגרת הוראתית, ולא תיאור מוכח של כל סינתזה."
+  },
+  "brus": {
+   "citation": "Brus, L. E. Electron–electron and electron-hole interactions in small semiconductor crystallites: The size dependence of the lowest excited electronic state. J. Chem. Phys. 80 (1984), 4403–4409. DOI: 10.1063/1.447218.",
+   "url": "https://doi.org/10.1063/1.447218",
+   "scope": "קירוב מסה אפקטיבית לתלות אנרגיית עירור בגודל של גבישון מוליך למחצה."
+  },
+  "plasmon": {
+   "citation": "Eustis, S.; El-Sayed, M. A. Why gold nanoparticles are more precious than pretty gold. Chemical Society Reviews 35 (2006), 209–217. DOI: 10.1039/B514191E.",
+   "url": "https://doi.org/10.1039/B514191E",
+   "scope": "תהודת פלסמון והקשר בין צורה, סביבה ותכונות אופטיות."
+  },
+  "ligands": {
+   "citation": "Heuer-Jungemann, A. et al. The Role of Ligands in the Chemical Synthesis and Applications of Inorganic Nanoparticles. Chemical Reviews 119 (2019), 4819–4880. DOI: 10.1021/acs.chemrev.8b00733.",
+   "url": "https://doi.org/10.1021/acs.chemrev.8b00733",
+   "scope": "קישור ליגנדים, ייצוב, כימיית שטח ופשרות בין הכנה ליישום."
+  },
+  "gold": {
+   "citation": "Wuithschick, M. et al. Turkevich in New Robes: Key Questions Answered for the Most Common Gold Nanoparticle Synthesis. ACS Nano 9 (2015), 7052–7071. DOI: 10.1021/acsnano.5b01579.",
+   "url": "https://doi.org/10.1021/acsnano.5b01579",
+   "scope": "מנגנון יצירת זרעים וגדילה בחיזור זהב בציטרט; אין להסיק ממנו כלל גודל אוניברסלי."
+  },
+  "silver": {
+   "citation": "Sánchez-Iglesias, A. et al. Tuning Size and Seed Position in Small Silver Nanorods. ACS Materials Letters 2 (2020), 1246–1250. DOI: 10.1021/acsmaterialslett.0c00388.",
+   "url": "https://doi.org/10.1021/acsmaterialslett.0c00388",
+   "scope": "דוגמה מחקרית לבקרת מוטות כסף ומיקום הזרע; אינה תיאור זהה לכל סינתזת מוטי זהב."
+  },
+  "shape": {
+   "citation": "Rozenberg, M.; Perez, D.; Zitoun, D. Synthesis of shape-controlled gold and palladium plasmonic nanocrystals: reliable methods and good practices. J. Nanopart. Res. 28 (2026), 272. DOI: 10.1007/s11051-026-06778-9.",
+   "url": "https://doi.org/10.1007/s11051-026-06778-9",
+   "scope": "בקרת צורה, רגישות לתנאים ושחזור סינתזות. פרטי הפרסום נלקחו מהמאמר שסופק."
+  },
+  "pbse": {
+   "citation": "Campos, M. P. et al. A Library of Selenourea Precursors to PbSe Nanocrystals with Size Distributions near the Homogeneous Limit. JACS 139 (2017), 2296–2305. DOI: 10.1021/jacs.6b11021.",
+   "url": "https://doi.org/10.1021/jacs.6b11021",
+   "scope": "סלנואוראות, קינטיקת המרת חומר מוצא והבחנה בין רוחב ספקטרלי פנימי לפיזור גדלים."
+  },
+  "oxide": {
+   "citation": "Niederberger, M. Nonaqueous Sol–Gel Routes to Metal Oxide Nanoparticles. Accounts of Chemical Research 40 (2007), 793–800. DOI: 10.1021/ar600035e.",
+   "url": "https://doi.org/10.1021/ar600035e",
+   "scope": "מסלולים לא מימיים, תפקיד הממס ומקור החמצן ביצירת תחמוצות."
+  },
+  "vls": {
+   "citation": "Wu, Y.; Yang, P. Direct Observation of Vapor–Liquid–Solid Nanowire Growth. JACS 123 (2001), 3165–3166. DOI: 10.1021/ja0059084.",
+   "url": "https://doi.org/10.1021/ja0059084",
+   "scope": "שלבי יצירת סגסוגת, גרעינות וגדילה צירית במנגנון VLS."
+  },
+  "doe-cell": {
+   "citation": "U.S. Department of Energy. Solar Photovoltaic Cell Basics.",
+   "url": "https://www.energy.gov/cmei/systems/solar-photovoltaic-cell-basics",
+   "scope": "קריאה משלימה על משפחות תאים, בליעה ושילוב חומרים. נבדק ב־17 בדצמבר 2026."
+  },
+  "doe-eff": {
+   "citation": "U.S. Department of Energy. Solar Photovoltaic Performance and Efficiency Basics.",
+   "url": "https://www.energy.gov/cmei/systems/solar-photovoltaic-performance-and-efficiency-basics",
+   "scope": "הגדרת נצילות וגורמי הפסד; דוגמאות המספרים נכתבו לצורכי תרגול. נבדק ב־17 בדצמבר 2026."
+  },
+  "delft": {
+   "citation": "Delft University of Technology. Solar Cells, Chapter 4: Solar Cell Operational Principles. OpenCourseWare.",
+   "url": "https://ocw.tudelft.nl/wp-content/uploads/Solar-Cells-R4-CH4_Solar_cell_operational_principles.pdf",
+   "scope": "פסי אנרגיה, צומת, איסוף נשאים, עקומת זרם–מתח ומקדם מילוי."
+  },
+  "perovskite": {
+   "citation": "U.S. Department of Energy. Perovskite Solar Cells.",
+   "url": "https://www.energy.gov/cmei/systems/perovskite-solar-cells",
+   "scope": "מבנה משפחת החומרים, טנדם ואתגרי יציבות. ללא טענת שיא נצילות עכשווי. נבדק ב־17 בדצמבר 2026."
+  },
+  "battery": {
+   "citation": "U.S. Department of Energy. DOE Explains… Batteries.",
+   "url": "https://www.energy.gov/science/doe-explainsbatteries",
+   "scope": "מסלולי מטען, טעינה ופריקה. נבדק ב־17 בדצמבר 2026."
+  },
+  "deng": {
+   "citation": "Deng, D. Li-ion batteries: basics, progress, and challenges. Energy Science & Engineering 3 (2015), 385–418. DOI: 10.1002/ese3.95.",
+   "url": "https://doi.org/10.1002/ese3.95",
+   "scope": "מבנה תא, חומרים, ממשקים ואתגרי קצב ומחזוריות. נתוני ביצועים תלויים במערכת ובתנאי מדידה."
+  },
+  "dssc": {
+   "citation": "O’Regan, B.; Grätzel, M. A low-cost, high-efficiency solar cell based on dye-sensitized colloidal TiO₂ films. Nature 353 (1991), 737–740. DOI: 10.1038/353737a0.",
+   "url": "https://doi.org/10.1038/353737a0",
+   "scope": "הדגמת יסוד של תא רגיש לצבע, תחמוצת נקבובית ומתווך חמצון–חיזור."
+  },
+  "gasb": {
+   "citation": "Ioffe Institute. GaSb: Band structure and carrier concentration, parameters near 300 K.",
+   "url": "https://www.ioffe.ru/SVA/NSM/Semicond/GaSb/bandstr.html",
+   "scope": "פער GaSb של 0.726 eV, המעוגל כאן ל־0.73 eV. ערכי פער תלויים בטמפרטורה."
+  },
+  "dipolar-2025": {
+   "citation": "Lin, R. et al. All-perovskite tandem solar cells with dipolar passivation. Nature 648 (2025), first page 600. Published online 27 October 2025. DOI: 10.1038/s41586-025-09773-7.",
+   "url": "https://doi.org/10.1038/s41586-025-09773-7",
+   "scope": "מקרה מחקרי של פסיבציית ממשק והתאמה בין מתח, צפיפות זרם, מקדם מילוי ונצילות. תוצאות תת־תא וטנדם מוצגות בנפרד; אין טענת שיא עכשווי."
+  }
+ },
+ "topics": {
+  "N1": [
+   "cushing",
+   "ligands"
+  ],
+  "N2": [
+   "brus",
+   "plasmon"
+  ],
+  "N3": [
+   "lamer",
+   "gold"
+  ],
+  "N4": [
+   "cushing"
+  ],
+  "N5": [
+   "cushing"
+  ],
+  "N6": [
+   "cushing",
+   "ligands"
+  ],
+  "N7": [
+   "gold",
+   "cushing"
+  ],
+  "N8": [
+   "silver",
+   "shape",
+   "plasmon"
+  ],
+  "N9": [
+   "brus",
+   "pbse",
+   "ligands",
+   "gasb"
+  ],
+  "N10": [
+   "oxide",
+   "cushing"
+  ],
+  "N11": [
+   "ligands"
+  ],
+  "N12": [
+   "vls",
+   "ligands"
+  ],
+  "N13": [
+   "pbse",
+   "oxide",
+   "shape"
+  ],
+  "N14": [
+   "doe-cell",
+   "doe-eff",
+   "delft"
+  ],
+  "N15": [
+   "delft",
+   "doe-cell"
+  ],
+  "N16": [
+   "delft"
+  ],
+  "N17": [
+   "delft",
+   "doe-eff"
+  ],
+  "N18": [
+   "delft",
+   "doe-cell"
+  ],
+  "N19": [
+   "doe-cell",
+   "delft"
+  ],
+  "N20": [
+   "doe-cell",
+   "delft"
+  ],
+  "N21": [
+   "doe-cell",
+   "delft"
+  ],
+  "N22": [
+   "doe-cell",
+   "ligands"
+  ],
+  "N23": [
+   "ligands",
+   "brus",
+   "doe-cell"
+  ],
+  "N24": [
+   "dssc",
+   "delft"
+  ],
+  "N25": [
+   "dipolar-2025",
+   "perovskite",
+   "doe-cell"
+  ],
+  "N26": [
+   "battery",
+   "deng"
+  ],
+  "N27": [
+   "deng",
+   "battery"
+  ],
+  "N28": [
+   "deng",
+   "ligands"
+  ]
+ }
+}

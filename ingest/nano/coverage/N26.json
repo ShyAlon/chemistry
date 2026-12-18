@@ -1,0 +1,632 @@
+{
+  "schema": 2,
+  "course": "nano",
+  "topic": "N26",
+  "source": {
+    "sha256": "60d1991aa95057dc2d0ff1dc6e0c09164c4af0f875629113e89e47bef039a3bf",
+    "kind": "multi-file-deck",
+    "pageCount": 30,
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. Digests: Poppler 100-dpi PNG. Authored verification is separate from pending independent review; no whole-page completeness claim.",
+    "files": [
+      {
+        "file": "Chapter4_Batteries.pdf",
+        "sha256": "c9bb14f828e65af241068366036c0311fd30a846348cba6b4adec4ff5945a584",
+        "pages": "8,9,10,11,12,14,15,16,17,18,19,20,22,23,24,25,26,27,28,29,30,31,32,33,34,37,38,40,42,44",
+        "firstPage": 1
+      }
+    ]
+  },
+  "authoredBy": [
+    "codex-nano-expansion-20261217"
+  ],
+  "semanticReview": {
+    "status": "pending"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "imageSha256": "499b0e76666d241a48e76781777b9b514d5e0d08de3d4249e4e41c3e4bbbe923",
+      "units": [
+        {
+          "id": "p01.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "פריקה וטעינה",
+          "targets": [
+            "theory:N26-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p01.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תאים ראשוניים וכימיות שונות",
+          "targets": [
+            "theory:N26-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "imageSha256": "360978f73a966030b1f678a7b4ff38b0d7d1be7a6d6ea3d77f6ed570a957f0be",
+      "units": [
+        {
+          "id": "p02.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "פריקה וטעינה",
+          "targets": [
+            "theory:N26-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p02.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תגובה כימית והמתח",
+          "targets": [
+            "theory:N26-c5-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "imageSha256": "1c2c6ae3e87a8b873474c227b9f0f761c1cf76b42537c75c2136f9747f46e428",
+      "units": [
+        {
+          "id": "p03.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "פריקה וטעינה",
+          "targets": [
+            "theory:N26-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "imageSha256": "4499131e1fbee9d71320135526b5f8e44b048639262794b11227081007d79bde",
+      "units": [
+        {
+          "id": "p04.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "פריקה וטעינה",
+          "targets": [
+            "theory:N26-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "imageSha256": "4610a0d8529c6dd8d9f19b0e288fa2e1e7995a44b98d051cc41ebbe3aff85d25",
+      "units": [
+        {
+          "id": "p05.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "קיבול, הספק ואנרגיה",
+          "targets": [
+            "theory:N26-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p05.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תגובה כימית והמתח",
+          "targets": [
+            "theory:N26-c5-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p05.u3",
+          "kind": "table",
+          "disposition": "adapted",
+          "label": "השוואת מדדי מתח, מטען, אנרגיה והספק",
+          "targets": [
+            "theory:N26-metrics-table"
+          ],
+          "rationale": "Original comparison rewritten as an HTML table; original private page and layout remain outside the repository."
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "imageSha256": "677137d862f4f85216eed7a8cf1f3112ea101e78b936c75cec4a40778d2cbefb",
+      "units": [
+        {
+          "id": "p06.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אריזה וחיבור תאים",
+          "targets": [
+            "theory:N26-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "imageSha256": "05651aae1f96d63a8ef685d2b4c561e12f3fa9b43310a35beb894191e9a765c6",
+      "units": [
+        {
+          "id": "p07.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אריזה וחיבור תאים",
+          "targets": [
+            "theory:N26-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "imageSha256": "a3323506c7e6b2fdb5fc8a0362a7f1650cfa7d692e31fe3beac99e9eb87f05a8",
+      "units": [
+        {
+          "id": "p08.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אריזה וחיבור תאים",
+          "targets": [
+            "theory:N26-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "imageSha256": "649adc1d7dd3e0190265fe087ad161fd29a7d7af642ab9a761992e90c987440c",
+      "units": [
+        {
+          "id": "p09.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אריזה וחיבור תאים",
+          "targets": [
+            "theory:N26-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "imageSha256": "2861f06e200e2f469415a5153fd3ca32543d4834e7d607cc9c97b038942ae647",
+      "units": [
+        {
+          "id": "p10.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אריזה וחיבור תאים",
+          "targets": [
+            "theory:N26-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "imageSha256": "fefc1054ce788852f60948af4fbe000c29e3b848eddab2090dbf426ddd97a1b5",
+      "units": [
+        {
+          "id": "p11.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אריזה וחיבור תאים",
+          "targets": [
+            "theory:N26-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "imageSha256": "baf35e524a42b9def28fc4b860ecfe40586d2fa377188f8a5c29e0515362c5d0",
+      "units": [
+        {
+          "id": "p12.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אריזה וחיבור תאים",
+          "targets": [
+            "theory:N26-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "imageSha256": "c04e2e79c2cddfb7303bb22e1db4f4ed2154f81a4562767a5c82eb6235650b6f",
+      "units": [
+        {
+          "id": "p13.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "קיבול, הספק ואנרגיה",
+          "targets": [
+            "theory:N26-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 14,
+      "imageSha256": "f128eab2dae5ba02f21bda393f579e914fc1dacecb5cdf733594df0b4e69f49c",
+      "units": [
+        {
+          "id": "p14.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "קיבול, הספק ואנרגיה",
+          "targets": [
+            "theory:N26-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 15,
+      "imageSha256": "e73d3e3d5c5be13a6e7d9b4fa9e3ba015e5e3ed31a4b650099bfe0df3ac83a65",
+      "units": [
+        {
+          "id": "p15.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תאים ראשוניים וכימיות שונות",
+          "targets": [
+            "theory:N26-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p15.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תגובה כימית והמתח",
+          "targets": [
+            "theory:N26-c5-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 16,
+      "imageSha256": "c1a09f632fa06c056ac063a5b24fd9ebc5b11f3746090c10fb446970d403e979",
+      "units": [
+        {
+          "id": "p16.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תאים ראשוניים וכימיות שונות",
+          "targets": [
+            "theory:N26-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p16.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תגובה כימית והמתח",
+          "targets": [
+            "theory:N26-c5-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 17,
+      "imageSha256": "88c21ac1ad803ba32f17a3e23df008ee4d0219a242f45814baae664a96a6e765",
+      "units": [
+        {
+          "id": "p17.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תאים ראשוניים וכימיות שונות",
+          "targets": [
+            "theory:N26-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p17.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תגובה כימית והמתח",
+          "targets": [
+            "theory:N26-c5-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 18,
+      "imageSha256": "6225dbdd774da444ae8b0efaefc35b22707359c8783aa470c189599ddc7c47a4",
+      "units": [
+        {
+          "id": "p18.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תאים ראשוניים וכימיות שונות",
+          "targets": [
+            "theory:N26-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p18.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תגובה כימית והמתח",
+          "targets": [
+            "theory:N26-c5-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 19,
+      "imageSha256": "45ac8dbfbc564b33c8d1e0c891aec4be366ce9cc7f2664f3b08869ec954faef1",
+      "units": [
+        {
+          "id": "p19.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תאים ראשוניים וכימיות שונות",
+          "targets": [
+            "theory:N26-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p19.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תגובה כימית והמתח",
+          "targets": [
+            "theory:N26-c5-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 20,
+      "imageSha256": "e7e460724bfb9f75899a21d07971c402a957e6278be6564c3439f69244706e7b",
+      "units": [
+        {
+          "id": "p20.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תאים ראשוניים וכימיות שונות",
+          "targets": [
+            "theory:N26-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p20.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תגובה כימית והמתח",
+          "targets": [
+            "theory:N26-c5-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 21,
+      "imageSha256": "83e92a2f09870bdcc47d2e186ad8fca5d8efaa924ae8255ccf942342e9f801e7",
+      "units": [
+        {
+          "id": "p21.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תאים ראשוניים וכימיות שונות",
+          "targets": [
+            "theory:N26-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 22,
+      "imageSha256": "58c1eed984172de14b3ee2bc0550b874f382667ffd7c8e58d92f2781da5b327e",
+      "units": [
+        {
+          "id": "p22.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תאים ראשוניים וכימיות שונות",
+          "targets": [
+            "theory:N26-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 23,
+      "imageSha256": "cf8f180a0a1bee2bebe4c23372f545c4752cf74397465b1111d3c2a5b5655610",
+      "units": [
+        {
+          "id": "p23.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תאים ראשוניים וכימיות שונות",
+          "targets": [
+            "theory:N26-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 24,
+      "imageSha256": "e41e9f180b50ab7c639717423f1e46208c8b8351415e5cbd14708ce6ef83d0c1",
+      "units": [
+        {
+          "id": "p24.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תאים ראשוניים וכימיות שונות",
+          "targets": [
+            "theory:N26-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 25,
+      "imageSha256": "477cc915a905e3bef9b8ce2abafcf0884c0a3cad1914284d462e6882721894ef",
+      "units": [
+        {
+          "id": "p25.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תאים ראשוניים וכימיות שונות",
+          "targets": [
+            "theory:N26-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 26,
+      "imageSha256": "6bfe7defac942f11b68e6fce633fec90a39646a5bcbd606212d767274866d60e",
+      "units": [
+        {
+          "id": "p26.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תאים ראשוניים וכימיות שונות",
+          "targets": [
+            "theory:N26-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 27,
+      "imageSha256": "4af909b71004f509342e8d350073436c2796f482d1699a3601d47cf1f6648f47",
+      "units": [
+        {
+          "id": "p27.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תאים ראשוניים וכימיות שונות",
+          "targets": [
+            "theory:N26-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 28,
+      "imageSha256": "0c4faec28f639c7a2b982919478b34204a86a57e637b85694583d515b5cb6d21",
+      "units": [
+        {
+          "id": "p28.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "פריקה וטעינה",
+          "targets": [
+            "theory:N26-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 29,
+      "imageSha256": "9fa04cc2a7a81af345bfcf0579109ce5ec1eccd56b14da93325310d2f54493ba",
+      "units": [
+        {
+          "id": "p29.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "קיבול, הספק ואנרגיה",
+          "targets": [
+            "theory:N26-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 30,
+      "imageSha256": "b56d3a997f3f833ba01a02fed964436004db1d1cfde189f6de1b18dfa28f80d8",
+      "units": [
+        {
+          "id": "p30.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "קיבול, הספק ואנרגיה",
+          "targets": [
+            "theory:N26-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    }
+  ],
+  "lessonAdditions": [
+    {
+      "id": "a1",
+      "targets": [
+        "theory:N26-c1-example",
+        "theory:N26-c2-example",
+        "theory:N26-diagram",
+        "theory:N26-c3-example",
+        "theory:N26-c4-example",
+        "theory:N26-c5-example",
+        "theory:N26-metrics-table-note",
+        "theory:N26-takeaway",
+        "worked:1",
+        "worked:2",
+        "worked:3",
+        "worked:4",
+        "worked:5",
+        "quiz:1",
+        "quiz:2",
+        "quiz:3",
+        "quiz:4"
+      ],
+      "rationale": "Original examples, checks, diagrams, table adaptations and explanations supported by the topic bibliography. Independent full-topic review remains pending."
+    }
+  ]
+}

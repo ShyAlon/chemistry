@@ -1,0 +1,464 @@
+{
+  "schema": 2,
+  "course": "nano",
+  "topic": "N27",
+  "source": {
+    "sha256": "c1be0bb43f5a7ccc4e3f5a67cd9a0c1433ea85d0614fc18e0f2197a5c99197d2",
+    "kind": "multi-file-deck",
+    "pageCount": 22,
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. Digests: Poppler 100-dpi PNG. Authored verification is separate from pending independent review; no whole-page completeness claim.",
+    "files": [
+      {
+        "file": "Chapter4_Batteries.pdf",
+        "sha256": "c9bb14f828e65af241068366036c0311fd30a846348cba6b4adec4ff5945a584",
+        "pages": "40,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,60,61,63,64",
+        "firstPage": 1
+      }
+    ]
+  },
+  "authoredBy": [
+    "codex-nano-expansion-20261217"
+  ],
+  "semanticReview": {
+    "status": "pending"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "imageSha256": "0c4faec28f639c7a2b982919478b34204a86a57e637b85694583d515b5cb6d21",
+      "units": [
+        {
+          "id": "p01.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אינטרקלציה ומבנה מארח",
+          "targets": [
+            "theory:N27-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "imageSha256": "9fa04cc2a7a81af345bfcf0579109ce5ec1eccd56b14da93325310d2f54493ba",
+      "units": [
+        {
+          "id": "p02.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "בחירת חומר אלקטרודה",
+          "targets": [
+            "theory:N27-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p02.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "קיבול תאורטי ומאגר ליתיום",
+          "targets": [
+            "theory:N27-c5-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "imageSha256": "1e450ab34a4bca2176f0df7beda7385d0154f5598ce55e2be50147723a5f6e4e",
+      "units": [
+        {
+          "id": "p03.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "בחירת חומר אלקטרודה",
+          "targets": [
+            "theory:N27-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p03.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "קיבול תאורטי ומאגר ליתיום",
+          "targets": [
+            "theory:N27-c5-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p03.u3",
+          "kind": "table",
+          "disposition": "adapted",
+          "label": "השוואת חומרי אלקטרודה ומגבלות",
+          "targets": [
+            "theory:N27-materials-table"
+          ],
+          "rationale": "Original comparison rewritten as an HTML table; original private page and layout remain outside the repository."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "imageSha256": "b56d3a997f3f833ba01a02fed964436004db1d1cfde189f6de1b18dfa28f80d8",
+      "units": [
+        {
+          "id": "p04.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "בחירת חומר אלקטרודה",
+          "targets": [
+            "theory:N27-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "imageSha256": "8dab94dff52439bca7fecc0ebab732146405979f291ea9e5d75d387264cd5bd0",
+      "units": [
+        {
+          "id": "p05.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אלקטרוליט ו־SEI",
+          "targets": [
+            "theory:N27-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "imageSha256": "5d1a3476a51249a4305e3a5cdcc2075fa01895a65dd3c6868b5aaca6bc0f2b84",
+      "units": [
+        {
+          "id": "p06.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אלקטרוליט ו־SEI",
+          "targets": [
+            "theory:N27-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "imageSha256": "84023a9bbab7e84cd8288a3f6e752f372d7503453a448d27a029a511c6d225e4",
+      "units": [
+        {
+          "id": "p07.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אלקטרוליט ו־SEI",
+          "targets": [
+            "theory:N27-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "imageSha256": "09228dcecca891c4ce1ccc6e7d199fb49cda41ee0cbfb41cd5752972c07c31a6",
+      "units": [
+        {
+          "id": "p08.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אלקטרוליט ו־SEI",
+          "targets": [
+            "theory:N27-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "imageSha256": "ab3fe585571adee8fd9215f50e1a9eec79f83252b673ddcbd83303e65aa1e2de",
+      "units": [
+        {
+          "id": "p09.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אלקטרודה מרוכבת",
+          "targets": [
+            "theory:N27-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "imageSha256": "4c0a1b555e8d3380a0c247baddfca290ec43ac8377f490008cccc7e1b9b2d7a9",
+      "units": [
+        {
+          "id": "p10.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אלקטרודה מרוכבת",
+          "targets": [
+            "theory:N27-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "imageSha256": "219ed16abb76f2d364f566013a27bee11b0493d0de45f07bdbbd2a1310a415cf",
+      "units": [
+        {
+          "id": "p11.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אינטרקלציה ומבנה מארח",
+          "targets": [
+            "theory:N27-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "imageSha256": "efad002b7b17b8d4b26f18acefdb0586cb0b4cc2f531a0a441643fc29cc751d6",
+      "units": [
+        {
+          "id": "p12.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אינטרקלציה ומבנה מארח",
+          "targets": [
+            "theory:N27-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "imageSha256": "0c4faec28f639c7a2b982919478b34204a86a57e637b85694583d515b5cb6d21",
+      "units": [
+        {
+          "id": "p13.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אינטרקלציה ומבנה מארח",
+          "targets": [
+            "theory:N27-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 14,
+      "imageSha256": "1784ddd6529c1e7e9b3dfd62f1c181c63b5c0176bec213496e67b7d60181aeef",
+      "units": [
+        {
+          "id": "p14.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "בחירת חומר אלקטרודה",
+          "targets": [
+            "theory:N27-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p14.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "קיבול תאורטי ומאגר ליתיום",
+          "targets": [
+            "theory:N27-c5-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 15,
+      "imageSha256": "a637d291f7fe230966824b1ac6e5e6636e4a49720228f2260e22a638a2366485",
+      "units": [
+        {
+          "id": "p15.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "בחירת חומר אלקטרודה",
+          "targets": [
+            "theory:N27-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 16,
+      "imageSha256": "09bfe8a4d5cf11cf7f85a31e3068a3be998d7f2da57e65177fb642261f43bb24",
+      "units": [
+        {
+          "id": "p16.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "בחירת חומר אלקטרודה",
+          "targets": [
+            "theory:N27-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 17,
+      "imageSha256": "83dca64c016eadb661518d06acbbdfe531730f6923b9dad553a5e70a162828d6",
+      "units": [
+        {
+          "id": "p17.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אינטרקלציה ומבנה מארח",
+          "targets": [
+            "theory:N27-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p17.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "קיבול תאורטי ומאגר ליתיום",
+          "targets": [
+            "theory:N27-c5-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 18,
+      "imageSha256": "0b5ba98e7ae32be0a48ad65fccc1d39ae7ee18803f614542d2ddbab827780d35",
+      "units": [
+        {
+          "id": "p18.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "בחירת חומר אלקטרודה",
+          "targets": [
+            "theory:N27-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 19,
+      "imageSha256": "717bc8bd9b143609e72ec34587c73f3e9f818331d883c82df84e3cdcf78a4d40",
+      "units": [
+        {
+          "id": "p19.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "בחירת חומר אלקטרודה",
+          "targets": [
+            "theory:N27-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 20,
+      "imageSha256": "b1be45dc1f200b6bcaa06836c5a03db2e2b3b5d7daa8cc0e2958f205ee194404",
+      "units": [
+        {
+          "id": "p20.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "בחירת חומר אלקטרודה",
+          "targets": [
+            "theory:N27-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p20.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "קיבול תאורטי ומאגר ליתיום",
+          "targets": [
+            "theory:N27-c5-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 21,
+      "imageSha256": "ce185531d45034e2638ecd0a3433ac1d2e23866caca76d51ead6411d2e9b98cb",
+      "units": [
+        {
+          "id": "p21.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אלקטרודה מרוכבת",
+          "targets": [
+            "theory:N27-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 22,
+      "imageSha256": "14af4321a98e6b2cacb1d0b6ab7fae661cf9c790bfe77ced985c58a1613831fa",
+      "units": [
+        {
+          "id": "p22.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אלקטרודה מרוכבת",
+          "targets": [
+            "theory:N27-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    }
+  ],
+  "lessonAdditions": [
+    {
+      "id": "a1",
+      "targets": [
+        "theory:N27-c1-example",
+        "theory:N27-c2-example",
+        "theory:N27-diagram",
+        "theory:N27-c3-example",
+        "theory:N27-c4-example",
+        "theory:N27-c5-example",
+        "theory:N27-materials-table-note",
+        "theory:N27-takeaway",
+        "worked:1",
+        "worked:2",
+        "worked:3",
+        "worked:4",
+        "worked:5",
+        "quiz:1",
+        "quiz:2",
+        "quiz:3",
+        "quiz:4"
+      ],
+      "rationale": "Original examples, checks, diagrams, table adaptations and explanations supported by the topic bibliography. Independent full-topic review remains pending."
+    }
+  ]
+}

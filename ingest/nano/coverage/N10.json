@@ -1,0 +1,347 @@
+{
+  "schema": 2,
+  "course": "nano",
+  "topic": "N10",
+  "source": {
+    "sha256": "0633c5452cbef3a5ade08312e9b0e304ea0492b678de30be7c7611d16dadda3f",
+    "kind": "multi-file-deck",
+    "pageCount": 18,
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. Digests: Poppler 100-dpi PNG. Authored verification is separate from pending independent review; no whole-page completeness claim.",
+    "files": [
+      {
+        "file": "Chapter2.pdf",
+        "sha256": "2fdba37f34367256fddf89c89d29e3cc0e3d058f5a8b2fb7892a7e3980d7a845",
+        "pages": "98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,114,115,121",
+        "firstPage": 1
+      }
+    ]
+  },
+  "authoredBy": [
+    "codex-nano-expansion-20261217"
+  ],
+  "semanticReview": {
+    "status": "pending"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "imageSha256": "b95a987d8c6c55625af294ca16f0ac8f0bf7de0e7ac276bcdc47883c950566fd",
+      "units": [
+        {
+          "id": "p01.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "סול, ג׳ל, משקע ואבקה",
+          "targets": [
+            "theory:N10-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "imageSha256": "ea2ed98c4c6d46e6c2200ca8300c7071b8ad57b372296dea1b6e0c29e51ec8c7",
+      "units": [
+        {
+          "id": "p02.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "סול, ג׳ל, משקע ואבקה",
+          "targets": [
+            "theory:N10-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "imageSha256": "aeaea2d67996738b639d9013440f5560e2d4a0883396bff510e47495b211518a",
+      "units": [
+        {
+          "id": "p03.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "הידרוליזה: יצירת קבוצות הידרוקסיל",
+          "targets": [
+            "theory:N10-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "imageSha256": "f5617a0a328e4f82653e78bd89f4c2d24a4752b17cee2dddc95571b20c686f79",
+      "units": [
+        {
+          "id": "p04.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "הידרוליזה: יצירת קבוצות הידרוקסיל",
+          "targets": [
+            "theory:N10-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "imageSha256": "1a30082a0072fd694c12de24f859692233a45f02804f0480cecfce4e6737838e",
+      "units": [
+        {
+          "id": "p05.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "הידרוליזה: יצירת קבוצות הידרוקסיל",
+          "targets": [
+            "theory:N10-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "imageSha256": "4212d0650335c0155b9aa73a11ecc73e36110456c248b90c1c27107650477bd8",
+      "units": [
+        {
+          "id": "p06.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "הידרוליזה: יצירת קבוצות הידרוקסיל",
+          "targets": [
+            "theory:N10-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "imageSha256": "3ae4ba27f2ed5e0228debb68e9c85f28ead2e232cd08ad1d2e451d5070ad9536",
+      "units": [
+        {
+          "id": "p07.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "הידרוליזה: יצירת קבוצות הידרוקסיל",
+          "targets": [
+            "theory:N10-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "imageSha256": "5a296557dbed793eecdb70889a7113b56f89b81733a28948e5bef0cbb50986b8",
+      "units": [
+        {
+          "id": "p08.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "עיבוי: יצירת רשת מתכת–חמצן",
+          "targets": [
+            "theory:N10-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "imageSha256": "76336a7f965af0c500d91397fb7bd8043e770a6a344a8d0f0fdd5105638713b4",
+      "units": [
+        {
+          "id": "p09.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "עיבוי: יצירת רשת מתכת–חמצן",
+          "targets": [
+            "theory:N10-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "imageSha256": "c43ff9cea95458ebd9245f00db69a699b89ff9d82f54f93eb867266186ba7d0a",
+      "units": [
+        {
+          "id": "p10.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מלחי מתכת במים וקבוצות אקווה, הידרוקסו ואוקסו",
+          "targets": [
+            "theory:N10-c5-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "imageSha256": "19fb2af3fed920a104b7013d895f164b506d4af5f7a60039695f2f0289706b40",
+      "units": [
+        {
+          "id": "p11.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "סול, ג׳ל, משקע ואבקה",
+          "targets": [
+            "theory:N10-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "imageSha256": "5d0369b24b209cba3f040dae334568dd4c8ad2266c6f4e292b3e22a4330ddc06",
+      "units": [
+        {
+          "id": "p12.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "שליטה בגודל ובצורה",
+          "targets": [
+            "theory:N10-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "imageSha256": "1d0e894e2325a4d3c07e770fa117030305cff2a920de2610cc49f31ae2ac1891",
+      "units": [
+        {
+          "id": "p13.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "שליטה בגודל ובצורה",
+          "targets": [
+            "theory:N10-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 14,
+      "imageSha256": "9f580beb58e9c96eb9dad56677895df6f6dc403f317a8ce4c8955434a063a122",
+      "units": [
+        {
+          "id": "p14.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "שליטה בגודל ובצורה",
+          "targets": [
+            "theory:N10-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 15,
+      "imageSha256": "d98fd79819846b6c5aa033fd88477ba6ef7dce3db800ae6e749bcae4c7156fdf",
+      "units": [
+        {
+          "id": "p15.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "שליטה בגודל ובצורה",
+          "targets": [
+            "theory:N10-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 16,
+      "imageSha256": "0608b6eca3aa80cedaddbbf4c2ed4ea27b5d21d081486aa3fd38deb4d9c06b1f",
+      "units": [
+        {
+          "id": "p16.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "שליטה בגודל ובצורה",
+          "targets": [
+            "theory:N10-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 17,
+      "imageSha256": "d9320b5da0a630b518dcc53306a9bee5c593ecd90fe4ca0e8ab68246646e5254",
+      "units": [
+        {
+          "id": "p17.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "שליטה בגודל ובצורה",
+          "targets": [
+            "theory:N10-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 18,
+      "imageSha256": "48b22f3efbb2964ff7ce3eb3f5a4c8e825c814c1a00eaeb3919374da1b85e35a",
+      "units": [
+        {
+          "id": "p18.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מלחי מתכת במים וקבוצות אקווה, הידרוקסו ואוקסו",
+          "targets": [
+            "theory:N10-c5-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    }
+  ],
+  "lessonAdditions": [
+    {
+      "id": "a1",
+      "targets": [
+        "theory:N10-c1-example",
+        "theory:N10-c2-example",
+        "theory:N10-diagram",
+        "theory:N10-c3-example",
+        "theory:N10-c4-example",
+        "theory:N10-c5-example",
+        "theory:N10-takeaway",
+        "worked:1",
+        "worked:2",
+        "worked:3",
+        "worked:4",
+        "worked:5",
+        "quiz:1",
+        "quiz:2",
+        "quiz:3",
+        "quiz:4",
+        "quiz:5",
+        "quiz:6",
+        "quiz:7",
+        "quiz:8",
+        "quiz:9",
+        "quiz:10",
+        "quiz:11",
+        "quiz:12"
+      ],
+      "rationale": "Original examples, checks, diagrams, table adaptations and explanations supported by the topic bibliography. Independent full-topic review remains pending."
+    }
+  ]
+}

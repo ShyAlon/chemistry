@@ -1,0 +1,278 @@
+{
+  "schema": 2,
+  "course": "nano",
+  "topic": "N6",
+  "source": {
+    "sha256": "c4ccc2f29af15348c99a857e2426aa45e76befc7a583d0ca5bff995c69cda2db",
+    "kind": "multi-file-deck",
+    "pageCount": 12,
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. Digests: Poppler 100-dpi PNG. Authored verification is separate from pending independent review; no whole-page completeness claim.",
+    "files": [
+      {
+        "file": "Chapter2.pdf",
+        "sha256": "2fdba37f34367256fddf89c89d29e3cc0e3d058f5a8b2fb7892a7e3980d7a845",
+        "pages": "39,40,41,42,43,44,45,46,47,48,49,50",
+        "firstPage": 1
+      }
+    ]
+  },
+  "authoredBy": [
+    "codex-nano-expansion-20261217"
+  ],
+  "semanticReview": {
+    "status": "pending"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "imageSha256": "18f455ef5c0dfbcec0f31d6e42c5f2c4cb66eb10eac752e2d4ecf0411438996f",
+      "units": [
+        {
+          "id": "p01.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תבנית רכה לעומת ייצוב בלבד",
+          "targets": [
+            "theory:N6-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "imageSha256": "aa542ca5418d448854049fb02bd3486be5f9e3e96b35e31983bdc50f2da6f311",
+      "units": [
+        {
+          "id": "p02.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מבנה אמפיפילי ויצירת מיצלות",
+          "targets": [
+            "theory:N6-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "imageSha256": "505ded929df86d7280136c596552e5d660facf74f44422797f3e76ed0fe345e8",
+      "units": [
+        {
+          "id": "p03.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מבנה אמפיפילי ויצירת מיצלות",
+          "targets": [
+            "theory:N6-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "imageSha256": "0ed5ee11e964ca8c5651b6671aa1371aad7ce6c2de0010a64a7f400feecfe91f",
+      "units": [
+        {
+          "id": "p04.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "כדורים, גלילים ושכבות",
+          "targets": [
+            "theory:N6-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "imageSha256": "a02b295bfb6a5f953843f0a7c22eab598c1a81960875851c532036a938627f6b",
+      "units": [
+        {
+          "id": "p05.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "כדורים, גלילים ושכבות",
+          "targets": [
+            "theory:N6-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "imageSha256": "39142fdaa3485eaad2ac5820555283f1b5186432465b5f3c6099f974869e2088",
+      "units": [
+        {
+          "id": "p06.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "כדורים, גלילים ושכבות",
+          "targets": [
+            "theory:N6-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p06.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תבנית רכה לעומת ייצוב בלבד",
+          "targets": [
+            "theory:N6-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "imageSha256": "9b8bdb10e20b40a0b98bd3cd05ac29c797c9f79193c4ef6f603c72ff8f083da1",
+      "units": [
+        {
+          "id": "p07.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "כדורים, גלילים ושכבות",
+          "targets": [
+            "theory:N6-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p07.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תבנית רכה לעומת ייצוב בלבד",
+          "targets": [
+            "theory:N6-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "imageSha256": "5e8efa88a76b360aea6e03958f7fc53b10378958e24a187fca2c58816071f6b0",
+      "units": [
+        {
+          "id": "p08.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "כדורים, גלילים ושכבות",
+          "targets": [
+            "theory:N6-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "imageSha256": "32f0c83aba52b8f4b414f3adf455aa6a3fb525b440a3360f68a71b70a0fd79f1",
+      "units": [
+        {
+          "id": "p09.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מבנה אמפיפילי ויצירת מיצלות",
+          "targets": [
+            "theory:N6-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "imageSha256": "2853b76c81bf3a67f341ad7ba038d5910185ae35080d4f2f51c9b3f64f08210e",
+      "units": [
+        {
+          "id": "p10.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מיצלות הפוכות ומיקרו־אמולסיה",
+          "targets": [
+            "theory:N6-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "imageSha256": "01c4d5547399923ffc310d7547f0e982e6503668ef44c63539252e2727c3a95c",
+      "units": [
+        {
+          "id": "p11.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מיצלות הפוכות ומיקרו־אמולסיה",
+          "targets": [
+            "theory:N6-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "imageSha256": "0eb3162398e63204daa000a56934570fc65ebad34a7032168a9ac1d07c1cafc6",
+      "units": [
+        {
+          "id": "p12.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מיצלות הפוכות ומיקרו־אמולסיה",
+          "targets": [
+            "theory:N6-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p12.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תבנית רכה לעומת ייצוב בלבד",
+          "targets": [
+            "theory:N6-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    }
+  ],
+  "lessonAdditions": [
+    {
+      "id": "a1",
+      "targets": [
+        "theory:N6-c1-example",
+        "theory:N6-c2-example",
+        "theory:N6-diagram",
+        "theory:N6-c3-example",
+        "theory:N6-c4-example",
+        "theory:N6-takeaway",
+        "worked:1",
+        "worked:2",
+        "worked:3",
+        "worked:4",
+        "quiz:1",
+        "quiz:2",
+        "quiz:3",
+        "quiz:4",
+        "quiz:5",
+        "quiz:6",
+        "quiz:7",
+        "quiz:8",
+        "quiz:9",
+        "quiz:10",
+        "quiz:11"
+      ],
+      "rationale": "Original examples, checks, diagrams, table adaptations and explanations supported by the topic bibliography. Independent full-topic review remains pending."
+    }
+  ]
+}

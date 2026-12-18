@@ -1,0 +1,181 @@
+{
+  "schema": 2,
+  "course": "nano",
+  "topic": "N4",
+  "source": {
+    "sha256": "0a986ac20b9aa240d4ec11a302207df5ed76543049d0629dd849dd14d3e1ead2",
+    "kind": "multi-file-deck",
+    "pageCount": 6,
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. Digests: Poppler 100-dpi PNG. Authored verification is separate from pending independent review; no whole-page completeness claim.",
+    "files": [
+      {
+        "file": "Chapter2.pdf",
+        "sha256": "2fdba37f34367256fddf89c89d29e3cc0e3d058f5a8b2fb7892a7e3980d7a845",
+        "pages": "3,6,7,8,9,21",
+        "firstPage": 1
+      }
+    ]
+  },
+  "authoredBy": [
+    "codex-nano-expansion-20261217"
+  ],
+  "semanticReview": {
+    "status": "pending"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "imageSha256": "ec0f62e8da89d9962f540dc98b57d54df8a13b1a741f3d4d8dd78bd0c6d50f2e",
+      "units": [
+        {
+          "id": "p01.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "בחירת שיטת ייצור לפי היעד",
+          "targets": [
+            "theory:N4-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "imageSha256": "b4974cb4b131b9b0bd4e7250eeddf1a2944d03cafa8156fde6c063e95f51bd6c",
+      "units": [
+        {
+          "id": "p02.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "כרסום: תחרות בין פירוק להתחברות",
+          "targets": [
+            "theory:N4-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p02.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "בחירת שיטת ייצור לפי היעד",
+          "targets": [
+            "theory:N4-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "imageSha256": "220ec0010c7febd8bc6be4cb27e050f22001627ab827c4021e55b88a2fe71178",
+      "units": [
+        {
+          "id": "p03.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "כרסום: תחרות בין פירוק להתחברות",
+          "targets": [
+            "theory:N4-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "imageSha256": "d449bf8cc7585071a4a1000087aeaed60be3f9668a4adecf06d434d8e0cccc6f",
+      "units": [
+        {
+          "id": "p04.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "ליתוגרפיה שולטת במיקום",
+          "targets": [
+            "theory:N4-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p04.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "בחירת שיטת ייצור לפי היעד",
+          "targets": [
+            "theory:N4-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "imageSha256": "b97d619cf7fa548ccd7dc4febfe45cb85aa6ed4d3362ef2b4cbfe63b16735c16",
+      "units": [
+        {
+          "id": "p05.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "בחירת שיטת ייצור לפי היעד",
+          "targets": [
+            "theory:N4-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "imageSha256": "05fa01ea1658ea9a8a0c1a36152c6d83e239a0a66cd7f569bec7d22d28aed129",
+      "units": [
+        {
+          "id": "p06.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "תרסיס ופירוליזה בריסוס",
+          "targets": [
+            "theory:N4-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p06.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "בחירת שיטת ייצור לפי היעד",
+          "targets": [
+            "theory:N4-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    }
+  ],
+  "lessonAdditions": [
+    {
+      "id": "a1",
+      "targets": [
+        "theory:N4-c1-example",
+        "theory:N4-c2-example",
+        "theory:N4-diagram",
+        "theory:N4-c3-example",
+        "theory:N4-c4-example",
+        "theory:N4-takeaway",
+        "worked:1",
+        "worked:2",
+        "worked:3",
+        "worked:4",
+        "quiz:1",
+        "quiz:2",
+        "quiz:3",
+        "quiz:4",
+        "quiz:5",
+        "quiz:6",
+        "quiz:7",
+        "quiz:8",
+        "quiz:9",
+        "quiz:10"
+      ],
+      "rationale": "Original examples, checks, diagrams, table adaptations and explanations supported by the topic bibliography. Independent full-topic review remains pending."
+    }
+  ]
+}

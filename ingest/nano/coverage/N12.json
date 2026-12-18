@@ -1,0 +1,343 @@
+{
+  "schema": 2,
+  "course": "nano",
+  "topic": "N12",
+  "source": {
+    "sha256": "0744c6f067e1174a13c0ed442276bc877a4d22ee579ff965500d6aa8fa484e95",
+    "kind": "multi-file-deck",
+    "pageCount": 18,
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. Digests: Poppler 100-dpi PNG. Authored verification is separate from pending independent review; no whole-page completeness claim.",
+    "files": [
+      {
+        "file": "Chapter2.pdf",
+        "sha256": "2fdba37f34367256fddf89c89d29e3cc0e3d058f5a8b2fb7892a7e3980d7a845",
+        "pages": "143,144,145,146,147,148,149,151,152,153,154,155,156,157,158,159,160,161",
+        "firstPage": 1
+      }
+    ]
+  },
+  "authoredBy": [
+    "codex-nano-expansion-20261217"
+  ],
+  "semanticReview": {
+    "status": "pending"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "imageSha256": "1b1273d0e3d9a3130053215bd6a5db7899471e698cd7903d5064a9a9da90a921",
+      "units": [
+        {
+          "id": "p01.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "שכבה חד־מולקולרית בהרכבה עצמית",
+          "targets": [
+            "theory:N12-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "imageSha256": "d89e34eb8bab66812a5fed1aced7aa01cab51817efceb8436a8674fb9ce35107",
+      "units": [
+        {
+          "id": "p02.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "שכבה חד־מולקולרית בהרכבה עצמית",
+          "targets": [
+            "theory:N12-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "imageSha256": "186d7e4e1ceba7a806f8e0ac21c15a63c74971dd076e0a00478ff3d42f45af58",
+      "units": [
+        {
+          "id": "p03.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "שכבה חד־מולקולרית בהרכבה עצמית",
+          "targets": [
+            "theory:N12-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "imageSha256": "128204a45b9ca97ec527163db497be18b6ba8f366e193494dcaa96a5f6fd7731",
+      "units": [
+        {
+          "id": "p04.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "שכבה חד־מולקולרית בהרכבה עצמית",
+          "targets": [
+            "theory:N12-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "imageSha256": "c88588e088cc71f78e4e4195f8c468e4da75e4455bc9a6c61a07c81199092e7d",
+      "units": [
+        {
+          "id": "p05.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "שכבה חד־מולקולרית בהרכבה עצמית",
+          "targets": [
+            "theory:N12-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "imageSha256": "5fd3846c4284f3f6890d33b20aca04f99a9ec93a3e0aadee2b27ff4cc702c27a",
+      "units": [
+        {
+          "id": "p06.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "דפוס והרכבה על מצע",
+          "targets": [
+            "theory:N12-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "imageSha256": "8c7d9208e61d543dbd1d7f6121e19e70a0221143b7bf0e123d9ee747f85b9c60",
+      "units": [
+        {
+          "id": "p07.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "דפוס והרכבה על מצע",
+          "targets": [
+            "theory:N12-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "imageSha256": "075b6e34cf0dff38d7e8d4a8532c05a7fb5e3307a52df047c2f4f40210ccd8b6",
+      "units": [
+        {
+          "id": "p08.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "VLS וצינוריות פחמן",
+          "targets": [
+            "theory:N12-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "imageSha256": "6545cbfb50621d8360216036e96031eeda04222b465b8864a28b8c2ab397ef47",
+      "units": [
+        {
+          "id": "p09.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "VLS וצינוריות פחמן",
+          "targets": [
+            "theory:N12-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "imageSha256": "44dacd80843ae02b102b3c3c332549def445fef7db782fbebf6e6c0ec1993a9e",
+      "units": [
+        {
+          "id": "p10.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "VLS וצינוריות פחמן",
+          "targets": [
+            "theory:N12-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "imageSha256": "489ed4f82627e2190975936d8a8d9dcdcc3e19bb8d36cc6289d04ac5ed2ad99d",
+      "units": [
+        {
+          "id": "p11.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "VLS וצינוריות פחמן",
+          "targets": [
+            "theory:N12-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "imageSha256": "65340d612697f396a9ca75245245d704670bb4dde1b54fbb3b5559adf660ba5a",
+      "units": [
+        {
+          "id": "p12.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "VLS וצינוריות פחמן",
+          "targets": [
+            "theory:N12-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "imageSha256": "cdfff6d8b29fdee7d4938169e465d7a1202fb41cba4d6b88ff42090902d12d5e",
+      "units": [
+        {
+          "id": "p13.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "דפוס והרכבה על מצע",
+          "targets": [
+            "theory:N12-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 14,
+      "imageSha256": "40bcf721b961264be9ee12c5b1d34b5b7fe0461f6fa939162c89a3176bc7d9ff",
+      "units": [
+        {
+          "id": "p14.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "דפוס והרכבה על מצע",
+          "targets": [
+            "theory:N12-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 15,
+      "imageSha256": "9db30e18e5690abb03b48bd8d2b4c5b6558523a80444785c47b7087946d22e63",
+      "units": [
+        {
+          "id": "p15.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אפיטקסיה, מאמץ וממשקים",
+          "targets": [
+            "theory:N12-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 16,
+      "imageSha256": "4e3ebc615d822eda80c9503d9852caf28ad3bec99279afe3e124687f2872c649",
+      "units": [
+        {
+          "id": "p16.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אפיטקסיה, מאמץ וממשקים",
+          "targets": [
+            "theory:N12-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 17,
+      "imageSha256": "2bf45382b2662a1c26d7dc00576592b1dbcc769f0f2bfbcdbc816df0dea0d6f9",
+      "units": [
+        {
+          "id": "p17.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אפיטקסיה, מאמץ וממשקים",
+          "targets": [
+            "theory:N12-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 18,
+      "imageSha256": "dd54cbbf2a7140c7175376922cce92224825a7762307257925ae9b4c73a9895f",
+      "units": [
+        {
+          "id": "p18.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "אפיטקסיה, מאמץ וממשקים",
+          "targets": [
+            "theory:N12-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    }
+  ],
+  "lessonAdditions": [
+    {
+      "id": "a1",
+      "targets": [
+        "theory:N12-c1-example",
+        "theory:N12-c2-example",
+        "theory:N12-diagram",
+        "theory:N12-c3-example",
+        "theory:N12-c4-example",
+        "theory:N12-takeaway",
+        "worked:1",
+        "worked:2",
+        "worked:3",
+        "worked:4",
+        "quiz:1",
+        "quiz:2",
+        "quiz:3",
+        "quiz:4",
+        "quiz:5",
+        "quiz:6",
+        "quiz:7",
+        "quiz:8",
+        "quiz:9",
+        "quiz:10"
+      ],
+      "rationale": "Original examples, checks, diagrams, table adaptations and explanations supported by the topic bibliography. Independent full-topic review remains pending."
+    }
+  ]
+}

@@ -1,0 +1,560 @@
+{
+  "schema": 2,
+  "course": "nano",
+  "topic": "N7",
+  "source": {
+    "sha256": "f0f16c1ac34e4110f7f563b805c1a7d108f179c9a55ec6e69723e27e665d317c",
+    "kind": "multi-file-deck",
+    "pageCount": 29,
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. Digests: Poppler 100-dpi PNG. Authored verification is separate from pending independent review; no whole-page completeness claim.",
+    "files": [
+      {
+        "file": "Chapter2.pdf",
+        "sha256": "2fdba37f34367256fddf89c89d29e3cc0e3d058f5a8b2fb7892a7e3980d7a845",
+        "pages": "54,55,56,57,58,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81",
+        "firstPage": 1
+      },
+      {
+        "file": "Turkevich.pdf",
+        "sha256": "a026f8b32b0b767de1e614b5a41a87bc245fc8f41cf2a7fd4eddade6440e2fd4",
+        "pages": "1,3,6,12,18",
+        "firstPage": 25
+      }
+    ]
+  },
+  "authoredBy": [
+    "codex-nano-expansion-20261217"
+  ],
+  "semanticReview": {
+    "status": "pending"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "imageSha256": "3de21ff2b6a4b223eb7e4ccdf0c912f26713499c0656561701cd9b5af8e4d92b",
+      "units": [
+        {
+          "id": "p01.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "חיזור, יצירת זרעים וגדילה",
+          "targets": [
+            "theory:N7-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "imageSha256": "aea1f1c47bd7444e6b38e5a5d2bb9420b162e07e5bdc7eb84a7c6cedd6b57427",
+      "units": [
+        {
+          "id": "p02.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מעבר פאזה ומיקרו־נוזלים",
+          "targets": [
+            "theory:N7-c5-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "imageSha256": "1371ee413cd8f30fe82593676cfc5dcc3997bf67b23b53589ffe543f53cf8732",
+      "units": [
+        {
+          "id": "p03.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מעבר פאזה ומיקרו־נוזלים",
+          "targets": [
+            "theory:N7-c5-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "imageSha256": "4d0a09a4283c66529eff8f5b72ff13208dec25cea6da93e4bdd8c68b03336cd6",
+      "units": [
+        {
+          "id": "p04.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "סונוכימיה וסוג המחזר",
+          "targets": [
+            "theory:N7-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p04.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מעבר פאזה ומיקרו־נוזלים",
+          "targets": [
+            "theory:N7-c5-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "imageSha256": "27fe0baf7afc287a720d5ae154b7258ad33a9928e71d9fb32d471d44d4274f05",
+      "units": [
+        {
+          "id": "p05.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "חיזור, יצירת זרעים וגדילה",
+          "targets": [
+            "theory:N7-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "imageSha256": "24d74dabfd2b280d5d37123bc222fe86d4f03c611625d269ea8a676b97ff5619",
+      "units": [
+        {
+          "id": "p06.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "סונוכימיה וסוג המחזר",
+          "targets": [
+            "theory:N7-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "imageSha256": "578513e29fe7284e8280948c7bf7a3a82c5e95345f584b724ffad08fd552c27a",
+      "units": [
+        {
+          "id": "p07.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "סונוכימיה וסוג המחזר",
+          "targets": [
+            "theory:N7-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 8,
+      "imageSha256": "07f9c859473a7066694279ef562c6d34cf6949ac0d3152a766c9387cf523045f",
+      "units": [
+        {
+          "id": "p08.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "סונוכימיה וסוג המחזר",
+          "targets": [
+            "theory:N7-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 9,
+      "imageSha256": "3e88d38f484e08e5fa60ffb09bbab5e6191eaef7437fad437d40eef6ae87395a",
+      "units": [
+        {
+          "id": "p09.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "סונוכימיה וסוג המחזר",
+          "targets": [
+            "theory:N7-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 10,
+      "imageSha256": "3713edad1b67aebd42a905051d331c026562a75ea208e261a172e2dce12e58ad",
+      "units": [
+        {
+          "id": "p10.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "חיזור, יצירת זרעים וגדילה",
+          "targets": [
+            "theory:N7-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p10.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "שחזור דורש יותר ממתכון מספרי",
+          "targets": [
+            "theory:N7-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 11,
+      "imageSha256": "d67becfde73f0a057d068485b0331d8ab1861d7e3fc39b250ebe0d90a4b8a40b",
+      "units": [
+        {
+          "id": "p11.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "שחזור דורש יותר ממתכון מספרי",
+          "targets": [
+            "theory:N7-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "imageSha256": "fc39d8eb2c4cc9e8cb55bc032e743298b5461138c6f54c9afbe50ac354454e8d",
+      "units": [
+        {
+          "id": "p12.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "שחזור דורש יותר ממתכון מספרי",
+          "targets": [
+            "theory:N7-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "imageSha256": "ead5e842a5de80772e8af038976c69a8f042d883980c5ebcace140918720eb84",
+      "units": [
+        {
+          "id": "p13.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "שחזור דורש יותר ממתכון מספרי",
+          "targets": [
+            "theory:N7-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p13.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "חומרי מוצא מולקולריים ופירוק",
+          "targets": [
+            "theory:N7-c6-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 14,
+      "imageSha256": "1d415565264ca8ebd6a2ee4c745e23725cc96152410a6ca73219c84382b6d5bb",
+      "units": [
+        {
+          "id": "p14.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "חומרי מוצא מולקולריים ופירוק",
+          "targets": [
+            "theory:N7-c6-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 15,
+      "imageSha256": "42517480b65f8de4e894bded58139dc178e75c0ded2476f93940fa9980a24040",
+      "units": [
+        {
+          "id": "p15.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "חומרי מוצא מולקולריים ופירוק",
+          "targets": [
+            "theory:N7-c6-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 16,
+      "imageSha256": "0000dc9776d0ad880d939641cbc0fd0dc808f586cb574341124d61d705ae12f5",
+      "units": [
+        {
+          "id": "p16.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "חומרי מוצא מולקולריים ופירוק",
+          "targets": [
+            "theory:N7-c6-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 17,
+      "imageSha256": "88d036f89dcebd86f1ecc7ac60ec9d02c9060f39d8a6a69ccb2a5d00195ae058",
+      "units": [
+        {
+          "id": "p17.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "חומרי מוצא מולקולריים ופירוק",
+          "targets": [
+            "theory:N7-c6-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 18,
+      "imageSha256": "572f18006cde503467cf7ef8886d3274fc12fceaeec5eb65cc0bbd786cd9e1f8",
+      "units": [
+        {
+          "id": "p18.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "חומרי מוצא מולקולריים ופירוק",
+          "targets": [
+            "theory:N7-c6-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 19,
+      "imageSha256": "be12bf19aa0482ee224d7b1f8e047b9259c0ec48d38df50212414d0ed41423d5",
+      "units": [
+        {
+          "id": "p19.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מעבר פאזה ומיקרו־נוזלים",
+          "targets": [
+            "theory:N7-c5-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 20,
+      "imageSha256": "6f7d65148fc0e30347ac2f958296aa84c38752db04e9faee45f539b0023f918b",
+      "units": [
+        {
+          "id": "p20.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מעבר פאזה ומיקרו־נוזלים",
+          "targets": [
+            "theory:N7-c5-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 21,
+      "imageSha256": "e9be826fd7b7a7d33588fd0c3e4d4d9fe2057936d539f72e240c05b30a3e1c10",
+      "units": [
+        {
+          "id": "p21.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "חומרי מוצא מולקולריים ופירוק",
+          "targets": [
+            "theory:N7-c6-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 22,
+      "imageSha256": "346509dd3d57675cf63cd2c90967ca0e3801ddde8551cb0f8216227affa699a6",
+      "units": [
+        {
+          "id": "p22.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "חומרי מוצא מולקולריים ופירוק",
+          "targets": [
+            "theory:N7-c6-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 23,
+      "imageSha256": "f2f036611ae0f23359b6604f64358d80031f0e0be7a62f23fec64cbfd44ec95a",
+      "units": [
+        {
+          "id": "p23.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "חומרי מוצא מולקולריים ופירוק",
+          "targets": [
+            "theory:N7-c6-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 24,
+      "imageSha256": "8cc9aa965c2d929610c40093c5075c88fe0e150f26ed14229af5fd116713729e",
+      "units": [
+        {
+          "id": "p24.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "חומרי מוצא מולקולריים ופירוק",
+          "targets": [
+            "theory:N7-c6-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 25,
+      "imageSha256": "74b84e4f3de0b05d01cef756ff9232b523e0beeb4e9b8373a5ad189eb4949e1c",
+      "units": [
+        {
+          "id": "p25.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "ציטרט ושיטת טורקביץ׳",
+          "targets": [
+            "theory:N7-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 26,
+      "imageSha256": "83e1fe3d97097f2046458c4a6d8a9a5d63580c77c1836b8acd728553d2e41089",
+      "units": [
+        {
+          "id": "p26.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "ציטרט ושיטת טורקביץ׳",
+          "targets": [
+            "theory:N7-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 27,
+      "imageSha256": "44611620ce2b847a98ef5de5a865ea956d858074e91c7abe9cea3b58bc949eee",
+      "units": [
+        {
+          "id": "p27.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "ציטרט ושיטת טורקביץ׳",
+          "targets": [
+            "theory:N7-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 28,
+      "imageSha256": "9c2f5b7fc45fb7f3401fb882c85a27c84017bc3231985034baa09c0b7a225449",
+      "units": [
+        {
+          "id": "p28.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "ציטרט ושיטת טורקביץ׳",
+          "targets": [
+            "theory:N7-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 29,
+      "imageSha256": "b660f0c2ea95fdd2f1e09baa19eefe1a2d33a18c38b139ecb464d88ee9100907",
+      "units": [
+        {
+          "id": "p29.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "ציטרט ושיטת טורקביץ׳",
+          "targets": [
+            "theory:N7-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    }
+  ],
+  "lessonAdditions": [
+    {
+      "id": "a1",
+      "targets": [
+        "theory:N7-c1-example",
+        "theory:N7-c2-example",
+        "theory:N7-diagram",
+        "theory:N7-c3-example",
+        "theory:N7-c4-example",
+        "theory:N7-c5-example",
+        "theory:N7-c6-example",
+        "theory:N7-takeaway",
+        "worked:1",
+        "worked:2",
+        "worked:3",
+        "worked:4",
+        "worked:5",
+        "worked:6",
+        "quiz:1",
+        "quiz:2",
+        "quiz:3",
+        "quiz:4",
+        "quiz:5",
+        "quiz:6",
+        "quiz:7",
+        "quiz:8",
+        "quiz:9",
+        "quiz:10",
+        "quiz:11"
+      ],
+      "rationale": "Original examples, checks, diagrams, table adaptations and explanations supported by the topic bibliography. Independent full-topic review remains pending."
+    }
+  ]
+}

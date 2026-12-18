@@ -1,109 +1,171 @@
 {
- "schema": 2,
- "course": "nano",
- "topic": "N17",
- "source": {
-  "sha256": "77b3c58bdab36e6f39882263f64eafd0e5cbc8821e734418b99c46ab220d2595",
-  "kind": "multi-file-deck",
-  "pageCount": 3,
-  "locatorScheme": "Local page indexes enumerate source.files.pages in order, using physical PDF pages. Image hashes are from Poppler pdftoppm 100-dpi PNG renders. Coverage is the mapped units only, not whole-deck completion.",
-  "files": [
-   {
-    "file": "Chapter3_PV.pdf",
-    "sha256": "c0803bf49dadcc8d76254f7eeb4a4cc805ae7fe60dead89c9ece8e5e5a1ffa5b",
-    "pages": "7,20,26",
-    "firstPage": 1
-   }
+  "schema": 2,
+  "course": "nano",
+  "topic": "N17",
+  "source": {
+    "sha256": "901144600e2e7cd79171fde776970fe8189fe84160dc408dcd27fc2b76572c45",
+    "kind": "multi-file-deck",
+    "pageCount": 5,
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. Digests: Poppler 100-dpi PNG. Authored verification is separate from pending independent review; no whole-page completeness claim.",
+    "files": [
+      {
+        "file": "Chapter3_PV.pdf",
+        "sha256": "c0803bf49dadcc8d76254f7eeb4a4cc805ae7fe60dead89c9ece8e5e5a1ffa5b",
+        "pages": "7,20,26,91,92",
+        "firstPage": 1
+      }
+    ]
+  },
+  "authoredBy": [
+    "codex-nano-expansion-20261217"
+  ],
+  "semanticReview": {
+    "status": "pending"
+  },
+  "pages": [
+    {
+      "page": 1,
+      "imageSha256": "1c1e5e4194a471d31459792244c736150193f8f4a1f8ae0a180f70cda5b9b859",
+      "units": [
+        {
+          "id": "p01.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מקדם מילוי ונצילות",
+          "targets": [
+            "theory:N17-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p01.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "IPCE הוא יחס ספירות פוטונים ואלקטרונים",
+          "targets": [
+            "theory:N17-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "imageSha256": "49709210b5f1a02554670234585c80d1732ce50782b09d8fa473dd1537ff1833",
+      "units": [
+        {
+          "id": "p02.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "עקומת זרם–מתח ונקודת עבודה",
+          "targets": [
+            "theory:N17-c1-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p02.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מקדם מילוי ונצילות",
+          "targets": [
+            "theory:N17-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p02.u3",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "איך מזהים הפסד בלי לנחש",
+          "targets": [
+            "theory:N17-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "imageSha256": "44388894a03895c54341a7fdc727cfdb4779bd6ed99b692a659a8cda6c7e8435",
+      "units": [
+        {
+          "id": "p03.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "מקדם מילוי ונצילות",
+          "targets": [
+            "theory:N17-c2-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        },
+        {
+          "id": "p03.u2",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "איך מזהים הפסד בלי לנחש",
+          "targets": [
+            "theory:N17-c4-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "imageSha256": "866ab2809831079108a7979b4aaa0a6f585a07868d64df57421d786ece2bd088",
+      "units": [
+        {
+          "id": "p04.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "IPCE הוא יחס ספירות פוטונים ואלקטרונים",
+          "targets": [
+            "theory:N17-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "imageSha256": "948d7670f9c2f4c96cb0e4f973b2deb8c3239833561cf5342249502a43693018",
+      "units": [
+        {
+          "id": "p05.u1",
+          "kind": "concept",
+          "disposition": "adapted",
+          "label": "IPCE הוא יחס ספירות פוטונים ואלקטרונים",
+          "targets": [
+            "theory:N17-c3-explain"
+          ],
+          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+        }
+      ]
+    }
+  ],
+  "lessonAdditions": [
+    {
+      "id": "a1",
+      "targets": [
+        "theory:N17-c1-example",
+        "theory:N17-t03",
+        "theory:N17-c2-example",
+        "theory:N17-t05",
+        "theory:N17-c3-example",
+        "theory:N17-c4-example",
+        "theory:N17-takeaway",
+        "worked:1",
+        "worked:2",
+        "worked:3",
+        "worked:4",
+        "quiz:1",
+        "quiz:2",
+        "quiz:3",
+        "quiz:4",
+        "quiz:5"
+      ],
+      "rationale": "Original examples, checks, diagrams, table adaptations and explanations supported by the topic bibliography. Independent full-topic review remains pending."
+    }
   ]
- },
- "authoredBy": [
-  "agent-01M89RY0MXDEQWC4Q42F62CKET"
- ],
- "semanticReview": {
-  "status": "done",
-  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
-  "sourceSha256": "77b3c58bdab36e6f39882263f64eafd0e5cbc8821e734418b99c46ab220d2595",
-  "contentSha256": "5cbf785c94e4b76a2f8b36252fc2722b4068b0fdf2f34613ef57eddf32417d2c",
-  "unitMapSha256": "257cd25f31f924c52b0ddf332cfe6f8181aae5eaf7d086c5c50e1705c9da8e8e",
-  "figuresSha256": "00c94aae4dec9ef96f33361ab9f7e1a499474638ebcc88b447758b41e7b115d3",
-  "adminPagesAttested": []
- },
- "pages": [
-  {
-   "page": 1,
-   "imageSha256": "1c1e5e4194a471d31459792244c736150193f8f4a1f8ae0a180f70cda5b9b859",
-   "units": [
-    {
-     "id": "p01.u1",
-     "kind": "figure",
-     "disposition": "adapted",
-     "label": "עקומת זרם מתח, נקודות קצה והספק מרבי",
-     "targets": [
-      "theory:N17-t01",
-      "theory:N17-t02",
-      "theory:N17-t03",
-      "theory:N17-t04",
-      "theory:N17-t05"
-     ],
-     "rationale": "Original beginner-level explanation or diagram; source artwork not reproduced."
-    },
-    {
-     "id": "p01.u2",
-     "kind": "concept",
-     "disposition": "adapted",
-     "label": "פוטונים נכנסים ואלקטרונים נאספים באורך גל מסוים",
-     "targets": [
-      "theory:N17-t07"
-     ],
-     "rationale": "Original beginner-level explanation or diagram; source artwork not reproduced."
-    }
-   ]
-  },
-  {
-   "page": 2,
-   "imageSha256": "49709210b5f1a02554670234585c80d1732ce50782b09d8fa473dd1537ff1833",
-   "units": [
-    {
-     "id": "p02.u1",
-     "kind": "figure",
-     "disposition": "adapted",
-     "label": "קריאת העקומה ומדדי מילוי ונצילות",
-     "targets": [
-      "theory:N17-t01",
-      "theory:N17-t03",
-      "theory:N17-t04",
-      "theory:N17-t05",
-      "worked:1"
-     ],
-     "rationale": "Original beginner-level explanation or diagram; source artwork not reproduced."
-    },
-    {
-     "id": "p02.u2",
-     "kind": "concept",
-     "disposition": "adapted",
-     "label": "הבדל בין נצילות הספק ל-IPCE",
-     "targets": [
-      "theory:N17-t07"
-     ],
-     "rationale": "Original beginner-level explanation or diagram; source artwork not reproduced."
-    }
-   ]
-  },
-  {
-   "page": 3,
-   "imageSha256": "44388894a03895c54341a7fdc727cfdb4779bd6ed99b692a659a8cda6c7e8435",
-   "units": [
-    {
-     "id": "p03.u1",
-     "kind": "figure",
-     "disposition": "adapted",
-     "label": "עקומת תא מסחרי, קווי הספק שווה ונצילות היסטורית",
-     "targets": [
-      "theory:N17-t08"
-     ],
-     "rationale": "Original beginner-level explanation or diagram; source artwork not reproduced."
-    }
-   ]
-  }
- ]
 }

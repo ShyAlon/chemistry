@@ -100,6 +100,32 @@ silently guessing. After corrections, get the final source/coverage review
 bound to the exact content and record only the reviewer and pages actually
 attested.
 
+### Glossary concept pills in authored prose
+
+The course glossary is the only definition source. `pillForms` lists written
+forms reviewed for inline use. Lookup `aliases` are for search, not for pills:
+never add a bare symbol or a person's name just to increase matches. Hebrew
+attached forms need individual review. Matching is whole-word, longest first,
+within the same course. Ambiguous or unknown forms stay plain.
+
+`import-course.mjs` proposes `conceptRefs` by default on new or changed
+eligible theory prose and revealed worked-solution blocks, after corrections.
+The data holds only glossary slugs, not definitions or offsets. Prompts, quiz
+options, headings, links, equations, figures and tables do not get pills.
+Unchanged legacy blocks keep their exact previous state. Use `"conceptRefs": []`
+to explicitly opt out of a misleading block (an accepted opt-out persists); a
+reviewer can provide a nonempty subset of detected slugs if only some belong.
+`check` and `diff` show each proposed form, target and ambiguity. Review the
+corrected staged bytes and the `conceptAudit` in the normal `diff` report before
+using the importer. For existing content, `accept` requires explicit decisions
+and rejects a stale concept review. No build or validation command edits source.
+
+When changing `pillForms`, check out the reviewed base in a temporary worktree
+and run `node scripts/audit-concept-forms.mjs /path/to/old/src/glossary-data.js`.
+Review the affected topics and block spans before release. `liveRefs: null`
+marks legacy blocks without pills; the audit does not opt them in. A definition
+correction updates both the glossary and pills, without editing lesson text.
+
 ### Release evidence for the exact candidate
 
 From a clean checkout with the repository's required Node version, run `npm ci`

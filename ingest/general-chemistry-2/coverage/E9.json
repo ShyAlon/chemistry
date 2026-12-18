@@ -31,9 +31,9 @@
   "status": "done",
   "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "53a8179eac7d216ee2cc912ccbc5c32884771b32621fa7fa989724dd0f0aff20",
-  "contentSha256": "bb125d45e26826d5265dbfe13d8d395340fd2dea7747d16e38ceb7cf63e69f7d",
+  "contentSha256": "9be9f7a2eb8ea99758603ab63b5f993504d5b73f22db91bddb5502494e67e33a",
   "unitMapSha256": "0914990ab43b681161e0990fe96b2d8e53d1fa25b29eccbf56d8130adfaeb403",
-  "figuresSha256": "106ade0e34a968eedd96c78342b1d48850b611572c3d1feea4e5969c62bcfae5",
+  "figuresSha256": "7130606b44754c144921ae6dc9888c9b32a4c868f21854cdfadb6d78ca397a48",
   "adminPagesAttested": []
  },
  "pages": [

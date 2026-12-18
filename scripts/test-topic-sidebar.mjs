@@ -67,9 +67,23 @@ try{
   return {ok:r.top>=0&&r.bottom<=h.bottom+1&&r.left>=0&&r.right<=innerWidth+1&&document.documentElement.scrollWidth<=innerWidth+1&&getComputedStyle(button).position!=='fixed'&&bottomControls.every(b=>!intersect(r,b))&&!conflicts.length&&!over.length&&search.width>=44&&search.height>=44,width:innerWidth,search:[search.width,search.height],scrollWidth:document.documentElement.scrollWidth,over,header:[h.top,h.bottom],trigger:[r.left,r.right,r.top,r.bottom],conflicts};})()`);
 
  const jump=async id=>{
+  // Capture the start before clicking so a slow CDP round trip cannot miss the animation.
+  const animated=await js(`(()=>{
+   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return false;
+   const box=document.querySelector('${drawer}'), controller=new AbortController();
+   const retract=window.__testTopicSidebarRetract={started:false,controller};
+   box.addEventListener('animationstart',event=>{
+    if(event.target===box&&event.animationName==='topic-sidebar-retract')retract.started=true;
+   },{signal:controller.signal});
+   return true;
+  })()`);
   await click(`[data-topic-jump="${id}"]`);
-  if(!await js("matchMedia('(prefers-reduced-motion: reduce)').matches"))assert.ok(await js(`document.querySelector('${drawer}').getAnimations().some(a=>a.animationName==='topic-sidebar-retract')`));
   await closed();
+  if(animated)assert.ok(await js(`(()=>{
+   const {started,controller}=window.__testTopicSidebarRetract;
+   controller.abort();delete window.__testTopicSidebarRetract;
+   return started;
+  })()`),`sidebar retract animation starts for ${id}`);
   try{await until(`(()=>{const el=document.getElementById(${JSON.stringify(id)});if(el!==document.activeElement)return false;
    const chrome=(document.querySelector('.reader-strip')||document.querySelector('.header')).getBoundingClientRect().bottom;
    const top=el.getBoundingClientRect().top;return top>=chrome-1&&top<=chrome+105;})()`,`${id} is focused and visible below site chrome`);}catch(error){console.error(await js(`(()=>{const e=document.getElementById(${JSON.stringify(id)});return {focus:document.activeElement.outerHTML.slice(0,200),target:e?.getBoundingClientRect().top,chrome:document.querySelector('.header').getBoundingClientRect().bottom,y:scrollY,drawer:document.querySelector('.topic-sidebar').open};})()`));throw error;}

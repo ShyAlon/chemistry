@@ -40,7 +40,7 @@ export function collectDocs(catalogue=defaultCatalogue){
  const courseNames=Object.fromEntries(catalogue.courses.map(c=>[c.id,c.name]));
  for(const g of glossaryDocs()){
   docs.push(makeDoc({
-   route:g.route,kind:g.kind,context:courseNames[g.course]||g.course,
+   route:g.route,kind:g.kind,context:courseNames[g.course]||'קורס לא זמין',
    title:g.title,head:g.headings,body:[g.body],
    // Term names carry heading weight, not title weight: a topic whose title
    // matches the query still outranks the glossary term that names it.

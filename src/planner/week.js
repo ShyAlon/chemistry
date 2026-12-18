@@ -24,8 +24,8 @@ export const EXPORT_IDS={'84102':'inorganic','solid-state':'solid',nuclear:'nucl
 export function buildSubjects(courses){
  const byId=new Map((courses||[]).map(c=>[c?.id,c]));
  const out=[],used=new Set();
- for(const f of FOCUS){const c=byId.get(f.id);if(c){out.push({id:c.id,label:f.label||c.name||c.id,on:true,exportId:EXPORT_IDS[c.id]||c.id});used.add(c.id)}}
- for(const c of courses||[]){if(c&&typeof c.id==='string'&&c.id&&!used.has(c.id)){used.add(c.id);out.push({id:c.id,label:c.name||c.id,on:false,exportId:EXPORT_IDS[c.id]||c.id})}}
+ for(const f of FOCUS){const c=byId.get(f.id);if(c){out.push({id:c.id,label:f.label||c.name||'קורס ללא שם',on:true,exportId:EXPORT_IDS[c.id]||c.id});used.add(c.id)}}
+ for(const c of courses||[]){if(c&&typeof c.id==='string'&&c.id&&!used.has(c.id)){used.add(c.id);out.push({id:c.id,label:c.name||'קורס ללא שם',on:false,exportId:EXPORT_IDS[c.id]||c.id})}}
  return out;
 }
 export const DEFAULT_WEEK={

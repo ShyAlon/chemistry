@@ -97,7 +97,7 @@ export function StudyDay({user,gateway,courses=[],initialTasks=null,initialDays=
    <ul className="sd-pick">
     {poolWithIds.pool.map(t=><li key={t.id} className={poolWithIds.carryOvers.some(c=>c.id===t.id)?'carry':''}>
      <label><input type="checkbox" checked={chosen.includes(t.id)} onChange={()=>toggle(t.id)}/>
-      <span className="sd-pick-title">{t.title}</span><span className="muted">{courseNames.get(t.course)||t.course} · {t.minutes} דק׳ · דדליין {t.deadline}</span></label></li>)}
+      <span className="sd-pick-title">{t.title}</span><span className="muted">{courseNames.get(t.course)||'קורס לא זמין'} · {t.minutes} דק׳ · דדליין {t.deadline}</span></label></li>)}
    </ul>
    <button className="primary sd-confirm" onClick={confirmPlan} disabled={!chosen.length}>מאשרים ומסדרים את היום</button>
   </section>}
@@ -109,7 +109,7 @@ export function StudyDay({user,gateway,courses=[],initialTasks=null,initialDays=
     return <div key={def.id} className={'sd-block sd-'+st}>
      <div className="sd-block-time" dir="ltr">{def.start}–{def.end}</div>
      <div className="sd-block-main">
-      {task?<><strong>{task.title}</strong><span className="muted">{courseNames.get(task.course)||task.course} · {task.minutes} דק׳</span></>:<span className="muted">אין מטלה — בחרו מהרשימה</span>}
+      {task?<><strong>{task.title}</strong><span className="muted">{courseNames.get(task.course)||'קורס לא זמין'} · {task.minutes} דק׳</span></>:<span className="muted">אין מטלה — בחרו מהרשימה</span>}
       <label className="sd-select"><select value={r?.taskId||''} onChange={e=>onReassign(def.id,e.target.value)}>
        <option value="">— בחירת מטלה —</option>
        {taskList.filter(t=>t.status==='open').sort((a,b)=>a.deadline.localeCompare(b.deadline)).map(t=><option key={t.id} value={t.id}>{t.title}</option>)}
@@ -137,7 +137,7 @@ export function StudyDay({user,gateway,courses=[],initialTasks=null,initialDays=
      <span className="sd-stat skipped"><strong>{sum.skipped}</strong><small>דולגו</small></span>
      <span className="sd-stat pending"><strong>{sum.pending}</strong><small>ממתינים</small></span>
     </div>
-    <div className="sd-focus-row">{Object.keys(focusByCourse).length?Object.entries(focusByCourse).map(([c,s])=><span key={c} className="sd-focus-chip">{courseNames.get(c)||c} · {fmtSec(s)}</span>):<span className="sd-focus-chip">עדיין 0 דק׳ ריכוז</span>}</div>
+    <div className="sd-focus-row">{Object.keys(focusByCourse).length?Object.entries(focusByCourse).map(([c,s])=><span key={c} className="sd-focus-chip">{courseNames.get(c)||'קורס לא זמין'} · {fmtSec(s)}</span>):<span className="sd-focus-chip">עדיין 0 דק׳ ריכוז</span>}</div>
     <p className="muted">נשארו {daysTo(TARGET_DATE,now)} ימים לבוחן ולמבחן החוזר (31.12).</p>
    </section>
   </section>}
@@ -153,7 +153,7 @@ export function StudyDay({user,gateway,courses=[],initialTasks=null,initialDays=
    <ul className="sd-tasks">
     {shownTasks.sort((a,b)=>a.status.localeCompare(b.status)||a.deadline.localeCompare(b.deadline)).map(t=><li key={t.id} className={t.status==='done'?'done':''}>
      <span className="sd-pick-title">{t.title}</span>
-     <span className="muted">{courseNames.get(t.course)||t.course} · {taskType(t)} · {t.minutes} דק׳ · {t.deadline}</span>
+     <span className="muted">{courseNames.get(t.course)||'קורס לא זמין'} · {taskType(t)} · {t.minutes} דק׳ · {t.deadline}</span>
      <span className="sd-task-actions">
       {t.status==='open'?<button className="quiet" onClick={()=>markTask(t.id,'done')}>סיימתי</button>:<button className="quiet" onClick={()=>markTask(t.id,'open')}>פתיחה מחדש</button>}
       <button className="quiet" onClick={()=>{setEditId(t.id);setForm({course:t.course,title:t.title,minutes:t.minutes,deadline:t.deadline})}}>עריכה</button>

@@ -26,7 +26,7 @@ export function Glossary({course,route}){
  },[slug]);
  return <main className="topic-page ref-page glossary-page">
   <button className="back quiet" onClick={()=>{location.hash='course/'+course.id}}>→ למפת הקורס</button>
-  <div className="eyebrow"><bdi>{course.id}</bdi> / {course.name}</div>
+  <div className="eyebrow">{course.name}</div>
   <PageTitle className="ref-title">מילון מונחים</PageTitle>
   <p className="ref-lead">{entries.length} מונחים מוגדרים לקורס, מקובצים לפי נושאי הלימוד. כל מונח מעוגן בנושא שמלמד אותו, וההגדרות נכתבו ונבדקו מול חומר הקורס. המילון גדל יחד עם הקורס. במונחים עם נוסחה, ריחוף, מקלדת או הקשה על הנוסחה מציגים את מקרא הסמלים שלה.</p>
   {badSlug&&<p className="warning">המונח בקישור לא נמצא במילון. כל המונחים מופיעים כאן.</p>}

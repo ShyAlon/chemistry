@@ -12,7 +12,7 @@ test('the task form lists every site course, then the general bucket',()=>{
 });
 test('names come from the catalogue, duplicates and bad rows are dropped',()=>{
  const n=courseOptions([{id:'a',name:'א'},{id:'a',name:'ב'},{id:'',name:'x'},null,{id:'general',name:'x'},{id:'b'}]);
- assert.deepEqual(n,[['a','א'],['b','b'],['general','כללי']]);
+ assert.deepEqual(n,[['a','א'],['b','קורס ללא שם'],['general','כללי']]);
  assert.deepEqual(courseOptions(undefined),[['general','כללי']]);
 });
 test('every course id fits the stored task rule of at most 20 characters',()=>{

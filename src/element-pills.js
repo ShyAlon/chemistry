@@ -142,7 +142,7 @@ export function IsotopeCard({sym,a}){
    row('מבנה אלקטרוני',h('bdi',{dir:'ltr'},configText(e))),
    e.en?row('אלקטרושליליות (פאולינג)',h('bdi',{dir:'ltr'},String(e.en))):null));
 }
-export function ElementPill({sym,a,cardContent,ariaLabel,cls,children}){
+export function ElementPill({sym,a,cardContent,ariaLabel,cls,dir="ltr",children}){
  const [open,setOpen]=React.useState(false);const [inert,setInert]=React.useState(false);const [pos,setPos]=React.useState(null);
  const ref=React.useRef(null);const card=React.useRef(null);const id=React.useId();const timer=React.useRef(0);
  const focusCard=React.useRef(false);
@@ -172,9 +172,9 @@ export function ElementPill({sym,a,cardContent,ariaLabel,cls,children}){
  },[open]);
  const cancel=()=>clearTimeout(timer.current);
  const close=()=>{cancel();setOpen(false)};
- if(inert)return h('span',{ref,className:'el-pill el-pill-inert',dir:'ltr'},children);
+ if(inert)return h('span',{ref,className:'el-pill el-pill-inert',dir},children);
  return h(React.Fragment,null,
-  h('span',{ref,className:'el-pill'+(open?' open':'')+(cls?' '+cls:''),dir:'ltr',role:'button',tabIndex:0,'aria-haspopup':'dialog','aria-expanded':open,'aria-controls':open?id:undefined,
+  h('span',{ref,className:'el-pill'+(open?' open':'')+(cls?' '+cls:''),dir,role:'button',tabIndex:0,'aria-haspopup':'dialog','aria-expanded':open,'aria-controls':open?id:undefined,
    onClick:()=>{cancel();setOpen(o=>!o)},
    onKeyDown:e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();cancel();focusCard.current=!open;setOpen(!open)}else if(e.key==='Escape'){close()}},
    onPointerEnter:e=>{if(e.pointerType==='mouse'){cancel();timer.current=setTimeout(()=>setOpen(true),450)}},

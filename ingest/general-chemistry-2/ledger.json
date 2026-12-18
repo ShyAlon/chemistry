@@ -2,7 +2,7 @@
  "course": "general-chemistry-2",
  "kind": "ingested",
  "ledgerVersion": 2,
- "recordedAt": "2026-12-17T20:18:43.323Z",
+ "recordedAt": "2026-12-18T05:22:19.099Z",
  "note": "Post-reconciliation state of record.",
  "blocks": {
   "E1": {
@@ -2556,8 +2556,8 @@
      "final": "13a3c20827d36a5286ea61b919613cbc9a8da56f1282e7399fc1975360f2010b"
     },
     {
-     "base": "88af6dc042c329ad4c730a98f3eeec3ce2e89187e81ec91cf8d57f1819ec634d",
-     "final": "88af6dc042c329ad4c730a98f3eeec3ce2e89187e81ec91cf8d57f1819ec634d"
+     "base": "00b1833222b81a224c4adc60d351a687381d5c1fa09e4b640a56f15c057c5d29",
+     "final": "00b1833222b81a224c4adc60d351a687381d5c1fa09e4b640a56f15c057c5d29"
     },
     {
      "base": "e85a063a100e0b0497fa8ddc5e0a13dc09d89f5aa3b69359c8ba9098d263bee1",
@@ -2620,8 +2620,8 @@
      "final": "eaf8ae33474673ca3549102ab3e6d4da6a0b06703eae17d6cec4ef507cff4489"
     },
     {
-     "base": "d8f034357e328157a7c65377dc33fb7e6c1c7f93f63b799186a9ad573bb18afc",
-     "final": "d8f034357e328157a7c65377dc33fb7e6c1c7f93f63b799186a9ad573bb18afc"
+     "base": "b0f482f439dfc9f91b9b0b12ba9aa4a32db911e566dc26f6157285c4ec63bc76",
+     "final": "b0f482f439dfc9f91b9b0b12ba9aa4a32db911e566dc26f6157285c4ec63bc76"
     },
     {
      "base": "657ad4fff820a1e26c0c3b16dbee8ec0ea551f92ea51a333c47f6c2f9571cabd",
@@ -2852,8 +2852,8 @@
      "final": "fb5c127b0799e7f5fb3292b720bbdc61fc648eaea86bc411c0edf760bf3b59ad"
     },
     {
-     "base": "dea8c0f22b99cb0d75faca8155d2befc833cf477ebf9f3de33578a242d68d5d7",
-     "final": "dea8c0f22b99cb0d75faca8155d2befc833cf477ebf9f3de33578a242d68d5d7"
+     "base": "a5c3596a5f65aab596eaa78b1fd7b246074fb734b24d24e1e7137096cd83384f",
+     "final": "a5c3596a5f65aab596eaa78b1fd7b246074fb734b24d24e1e7137096cd83384f"
     },
     {
      "base": "83b51f3482f3e2285ac63b8f44e279991bcde24420c06647cbc395c8a6d510a7",
@@ -2912,8 +2912,8 @@
      "final": "6c04780ec7a4540a112d6cff152073fde67b59a8f88758ff3ef9301f6a9d6466"
     },
     {
-     "base": "eb502e39db1fb01b5c76ef62651a168aabe46a90c9e0fd1fc63cab5f23bec2ec",
-     "final": "eb502e39db1fb01b5c76ef62651a168aabe46a90c9e0fd1fc63cab5f23bec2ec"
+     "base": "932d549c408236fc6adb92f311abb7230fe1c9e665ac4a269971b39a40ae54d7",
+     "final": "932d549c408236fc6adb92f311abb7230fe1c9e665ac4a269971b39a40ae54d7"
     },
     {
      "base": "0a7b6091c0eca3474b7ad3d19026170c37160a39f58a32692622ba661ac587f4",
@@ -2924,8 +2924,8 @@
      "final": "09deea65239e70a6d52d226c4a0cffc2c7288e79ef1da3569aad57b726f2f080"
     },
     {
-     "base": "5366ba1ebdb1f459ed47a3e922521b502b802c9f34b1fa40a9f9061f412af8fb",
-     "final": "5366ba1ebdb1f459ed47a3e922521b502b802c9f34b1fa40a9f9061f412af8fb"
+     "base": "07d5018d6d1742830e64a7fa20dac9198cc13248e210520df278727f1706f341",
+     "final": "07d5018d6d1742830e64a7fa20dac9198cc13248e210520df278727f1706f341"
     },
     {
      "base": "f2e64b062c63f164f4c7ff853234818e7be671a27d795718a7c64d5c7290bb3e",
@@ -3094,8 +3094,8 @@
      "final": "fb4d5e6eb98516245133fb8f605e46a1684f7eaba66cdf45a1084260f909fcfe"
     },
     {
-     "base": "1ecd94944d53be45e9cad0018c54e7c17ff65caca0dcee8a58371b3f36830605",
-     "final": "1ecd94944d53be45e9cad0018c54e7c17ff65caca0dcee8a58371b3f36830605"
+     "base": "dbf16902ba1fab846c12204a1863dce1479505ab471b3db9f5f675877539871c",
+     "final": "dbf16902ba1fab846c12204a1863dce1479505ab471b3db9f5f675877539871c"
     },
     {
      "base": "99cd83c3c549b5f86db4a2bfe3937f67b41ce8fb491025640a3bb09a076e4e5f",

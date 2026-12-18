@@ -19,6 +19,7 @@ import {fileURLToPath} from 'node:url';
 import {readDocuments,contentRoot as defaultContentRoot} from './content-store.mjs';
 import {scanDoc} from './course-refs.mjs';
 import {assembleCatalogue} from '../src/catalogue-contract.js';
+import {bindConceptReview,stageConceptRefs} from './concept-staging.mjs';
 import {ARRAYS,readStaged,applyCorrections,verifySources,baselineLedger,ingestLedger,buildWriteSet,classifyReimport,hash,loadJson,blockKey,arrayMode} from './import-lib.mjs';
 
 const args=process.argv.slice(2);
@@ -62,7 +63,11 @@ function prepareStaged(){
  if(staged.course.id!==course)fail('staged course id '+staged.course.id+' does not match '+course);
  const correctedFiles=structuredClone(staged.files);
  const applied=applyCorrections(correctedFiles,loadCorrections());
- return {...staged,correctedFiles,applied};
+ const conceptAudit=stageConceptRefs(course,currentCourse(),correctedFiles);
+ return {...staged,correctedFiles,applied,conceptAudit};
+}
+function printConceptAudit(rows){
+ for(const a of rows)console.log('  concept '+a.topic+'/'+a.array+'['+a.index+'] '+a.mode+' '+JSON.stringify({refs:a.refs,matches:a.matches}));
 }
 function writeCourseDocuments(staged,mode){
  const docs=currentDocs();
@@ -93,6 +98,7 @@ if(command==='baseline'){
 
 }else if(command==='check'){
  const staged=prepareStaged();
+ printConceptAudit(staged.conceptAudit);
  console.log('staged content valid: '+staged.topics.topics.length+' topics; corrections applied: '+(staged.applied.join(', ')||'none'));
  {const hits=courseRefHits(staged).filter(h=>h.tier==='definite');
   if(hits.length){console.log('WARNING: '+hits.length+' student-facing string(s) refer to the course, its materials, lectures or slides; ingest will refuse them. First ones:');for(const h of hits.slice(0,10))console.log('  '+h.file+h.path+' ['+h.rule+'] '+h.excerpt)}
@@ -125,9 +131,10 @@ if(command==='baseline'){
  const ledger=readLedger();if(!ledger)fail('no ledger for '+course+'; run baseline (existing course) or ingest (new course) first');
  const current=currentCourse();if(!current)fail('no such course in content: '+course);
  const staged=prepareStaged();
- const report={...classifyReimport(ledger,current,staged),generatedAt:new Date().toISOString(),
+ const report={...bindConceptReview(classifyReimport(ledger,current,staged),staged),conceptAudit:staged.conceptAudit,generatedAt:new Date().toISOString(),
   instructions:"Set decision:'accept'|'skip' on entries to apply. Conflict entries also need resolution:'take-staged'|'keep-current'. Anything not accepted stays byte-identical."};
  const out=flag('report');if(out)writeJson(out,report);
+ printConceptAudit(staged.conceptAudit);
  console.log('re-import diff for '+course+': '+JSON.stringify(report.summary)+(out?' (report: '+out+')':''));
  for(const e of report.entries)console.log('  #'+e.n+' '+e.status+' '+e.topic+'/'+e.array+(e.index===null?'':'['+e.index+']')+' - '+e.detail);
 
@@ -136,7 +143,7 @@ if(command==='baseline'){
  const reportPath=flag('report');if(!reportPath)fail('--report FILE is required');
  const current=currentCourse();if(!current)fail('no such course in content: '+course);
  const staged=prepareStaged();
- const live=classifyReimport(ledger,current,staged);
+ const live=bindConceptReview(classifyReimport(ledger,current,staged),staged);
  const decisions=loadJson(reportPath).entries||[];
  const key=e=>[e.topic,e.array,e.index,e.status,e.key===undefined?'':e.key].join('|');
  // Only an explicit decision:'accept' applies an entry; 'skip' (or any other
@@ -151,6 +158,7 @@ if(command==='baseline'){
   if(!d){skipped++;continue}
   if(e.status==='conflict'&&!['take-staged','keep-current'].includes(d.resolution))fail('conflict entry #'+e.n+' ('+key(e)+') needs resolution take-staged|keep-current');
   if(e.status==='conflict'&&d.resolution==='keep-current'){skipped++;continue}
+  if(e.conceptReview!==d.conceptReview)fail('concept review is stale for '+key(e)+'; run diff and review the exact staged content again');
   if(e.status==='topic-added'){topics[e.topic]=structuredClone(staged.correctedFiles[e.topic]);topicRefs.push({id:e.topic,file:'topics/'+e.topic+'.json'});applied++;continue}
   if(e.status==='topic-removed'){delete topics[e.topic];const i=topicRefs.findIndex(r=>r.id===e.topic);if(i>=0)topicRefs.splice(i,1);applied++;continue}
   arraysToFix.add(e.topic+'/'+e.array);

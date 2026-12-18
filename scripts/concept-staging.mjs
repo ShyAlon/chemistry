@@ -2,7 +2,7 @@ import {isDeepStrictEqual} from 'node:util';
 import {conceptEntry,conceptMatches,conceptTextFields} from '../src/concept-terms.js';
 import {arrayMode,blockKey,hash} from './import-lib.mjs';
 
-export const scanConceptBlock=(course,array,block,data)=>conceptTextFields(array,block).flatMap(({field,text})=>conceptMatches(text,course,{data}).map(({form,start,end,slug,ambiguous})=>({field,form,start,end,...(slug?{slug}:{ambiguous})})));
+export const scanConceptBlock=(course,array,block,data,topic)=>conceptTextFields(array,block).flatMap(({field,text})=>conceptMatches(text,course,{data,topic}).map(({form,start,end,slug,ambiguous})=>({field,form,start,end,...(slug?{slug}:{ambiguous})})));
 const authored=b=>{const {conceptRefs,...other}=b;return other};
 const unique=a=>[...new Set(a)].sort();
 
@@ -25,7 +25,7 @@ export function stageConceptRefs(course,current,correctedFiles){
     const where=`${topic}/${array}[${index}]`;
     if(explicit&&(!Array.isArray(b.conceptRefs)||!b.conceptRefs.every(slug=>typeof slug==='string'&&conceptEntry(course,slug))||new Set(b.conceptRefs).size!==b.conceptRefs.length))throw Error(where+': conceptRefs needs unique known glossary slugs from this course');
     if(explicit&&!fields.length)throw Error(where+': conceptRefs is allowed only on eligible theory or solution prose');
-    const matches=fields.length?scanConceptBlock(course,array,b):[];
+    const matches=fields.length?scanConceptBlock(course,array,b,undefined,topic):[];
     const detected=unique(matches.flatMap(m=>m.slug?[m.slug]:[]));
     if(explicit&&b.conceptRefs.some(slug=>!detected.includes(slug)))throw Error(where+': a conceptRefs slug has no unambiguous written form in eligible prose');
     if(old&&isDeepStrictEqual(authored(old),authored(b))){

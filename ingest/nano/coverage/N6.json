@@ -6,7 +6,7 @@
     "sha256": "c4ccc2f29af15348c99a857e2426aa45e76befc7a583d0ca5bff995c69cda2db",
     "kind": "multi-file-deck",
     "pageCount": 12,
-    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. Digests: Poppler 100-dpi PNG. Authored verification is separate from pending independent review; no whole-page completeness claim.",
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. PNG digests use the author-provided evidence-100dpi cache. Selected source evidence; no whole-page completeness claim.",
     "files": [
       {
         "file": "Chapter2.pdf",
@@ -31,11 +31,11 @@
           "id": "p01.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "תבנית רכה לעומת ייצוב בלבד",
+          "label": "דוגמת תחום תגובה מוגבל בתבנית רכה",
           "targets": [
             "theory:N6-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     },
@@ -116,16 +116,6 @@
             "theory:N6-c2-explain"
           ],
           "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
-        },
-        {
-          "id": "p06.u2",
-          "kind": "concept",
-          "disposition": "adapted",
-          "label": "תבנית רכה לעומת ייצוב בלבד",
-          "targets": [
-            "theory:N6-c4-explain"
-          ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
         }
       ]
     },
@@ -142,16 +132,6 @@
             "theory:N6-c2-explain"
           ],
           "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
-        },
-        {
-          "id": "p07.u2",
-          "kind": "concept",
-          "disposition": "adapted",
-          "label": "תבנית רכה לעומת ייצוב בלבד",
-          "targets": [
-            "theory:N6-c4-explain"
-          ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
         }
       ]
     },
@@ -163,11 +143,11 @@
           "id": "p08.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "כדורים, גלילים ושכבות",
+          "label": "תחומי הרכב ומזו־פאזות בדוגמה המסוימת",
           "targets": [
             "theory:N6-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     },
@@ -195,11 +175,11 @@
           "id": "p10.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "מיצלות הפוכות ומיקרו־אמולסיה",
+          "label": "מודל לרדיוס ליבת המים, לא לקוטר המוצר",
           "targets": [
             "theory:N6-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     },
@@ -237,11 +217,11 @@
           "id": "p12.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "תבנית רכה לעומת ייצוב בלבד",
+          "label": "דוגמת תחום תגובה והבחנה מייצוב בלבד",
           "targets": [
             "theory:N6-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     }

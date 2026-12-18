@@ -6,7 +6,7 @@
     "sha256": "c96e31a34648000b751a1c2ee65da16bd709dbf3d7daaedb4052d8354ab8f89b",
     "kind": "multi-file-deck",
     "pageCount": 2,
-    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. Digests: Poppler 100-dpi PNG. Authored verification is separate from pending independent review; no whole-page completeness claim.",
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. PNG digests use the author-provided evidence-100dpi cache. Selected source evidence; no whole-page completeness claim.",
     "files": [
       {
         "file": "Chapter2.pdf",
@@ -31,31 +31,21 @@
           "id": "p01.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "גודל, מבנה ותכונה הם שלושה תיאורים שונים",
+          "label": "הגדרות גודל וקולואיד כמוסכמות הוראה",
           "targets": [
             "theory:N1-c1-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
-        },
-        {
-          "id": "p01.u2",
-          "kind": "concept",
-          "disposition": "adapted",
-          "label": "אטומי שטח משנים את התרמודינמיקה",
-          "targets": [
-            "theory:N1-c3-explain"
-          ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         },
         {
           "id": "p01.u3",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "אשכולות ושתי גישות בנייה",
+          "label": "אשכול קטן: מוסכמה מקורבת, לא סף פיזיקלי",
           "targets": [
             "theory:N1-c5-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     },
@@ -64,24 +54,14 @@
       "imageSha256": "ec0f62e8da89d9962f540dc98b57d54df8a13b1a741f3d4d8dd78bd0c6d50f2e",
       "units": [
         {
-          "id": "p02.u1",
-          "kind": "concept",
-          "disposition": "adapted",
-          "label": "שטח פנים לעומת כמות החומר",
-          "targets": [
-            "theory:N1-c2-explain"
-          ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
-        },
-        {
           "id": "p02.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "אשכולות ושתי גישות בנייה",
+          "label": "מסלולי בנייה והקטנה של חומרים",
           "targets": [
             "theory:N1-c5-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     }
@@ -117,6 +97,14 @@
         "quiz:12"
       ],
       "rationale": "Original examples, checks, diagrams, table adaptations and explanations supported by the topic bibliography. Independent full-topic review remains pending."
+    },
+    {
+      "id": "a2",
+      "targets": [
+        "theory:N1-c2-explain",
+        "theory:N1-c3-explain"
+      ],
+      "rationale": "גאומטריית שטח–נפח ותרמודינמיקה של פני שטח. הרחבה לימודית עצמאית; אינה נספרת ככיסוי של העמודים שבמפה."
     }
   ]
 }

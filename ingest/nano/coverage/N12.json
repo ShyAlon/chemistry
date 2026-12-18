@@ -6,7 +6,7 @@
     "sha256": "0744c6f067e1174a13c0ed442276bc877a4d22ee579ff965500d6aa8fa484e95",
     "kind": "multi-file-deck",
     "pageCount": 18,
-    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. Digests: Poppler 100-dpi PNG. Authored verification is separate from pending independent review; no whole-page completeness claim.",
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. PNG digests use the author-provided evidence-100dpi cache. Selected source evidence; no whole-page completeness claim.",
     "files": [
       {
         "file": "Chapter2.pdf",
@@ -111,11 +111,11 @@
           "id": "p06.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "דפוס והרכבה על מצע",
+          "label": "דוגמת דפוס או הרכבה עצמית על מצע",
           "targets": [
             "theory:N12-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     },
@@ -125,13 +125,10 @@
       "units": [
         {
           "id": "p07.u1",
-          "kind": "concept",
-          "disposition": "adapted",
-          "label": "דפוס והרכבה על מצע",
-          "targets": [
-            "theory:N12-c2-explain"
-          ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "kind": "title",
+          "disposition": "admin",
+          "label": "כותרת מעבר: שכבות בהרכבה עצמית על חלקיקים",
+          "rationale": "העמוד מציג כותרת ומספר עמוד בלבד, ללא ראיה לדפוס על מצע."
         }
       ]
     },
@@ -143,11 +140,11 @@
           "id": "p08.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "VLS וצינוריות פחמן",
+          "label": "דוגמת גידול צינוריות פחמן באמצעות CVD",
           "targets": [
             "theory:N12-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     },
@@ -159,11 +156,11 @@
           "id": "p09.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "VLS וצינוריות פחמן",
+          "label": "דוגמת גידול צינוריות פחמן באמצעות CVD",
           "targets": [
             "theory:N12-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     },
@@ -175,11 +172,11 @@
           "id": "p10.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "VLS וצינוריות פחמן",
+          "label": "דוגמת גידול צינוריות פחמן באמצעות CVD",
           "targets": [
             "theory:N12-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     },
@@ -191,11 +188,11 @@
           "id": "p11.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "VLS וצינוריות פחמן",
+          "label": "ראיה לטיפת זרז ולגדילת ננו־חוטים ב־VLS",
           "targets": [
             "theory:N12-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     },
@@ -207,11 +204,11 @@
           "id": "p12.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "VLS וצינוריות פחמן",
+          "label": "ראיה לטיפת זרז ולגדילת ננו־חוטים ב־VLS",
           "targets": [
             "theory:N12-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     },
@@ -223,11 +220,11 @@
           "id": "p13.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "דפוס והרכבה על מצע",
+          "label": "גדילה על מצע עם דפוס או זרז ממוקם",
           "targets": [
             "theory:N12-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמת גידול בדפוס, לא בהכרח דוגמת דפוס של SAM."
         }
       ]
     },
@@ -239,11 +236,11 @@
           "id": "p14.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "דפוס והרכבה על מצע",
+          "label": "גדילה על מצע עם דפוס או זרז ממוקם",
           "targets": [
             "theory:N12-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמת גידול בדפוס, לא בהכרח דוגמת דפוס של SAM."
         }
       ]
     },
@@ -255,11 +252,11 @@
           "id": "p15.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "אפיטקסיה, מאמץ וממשקים",
+          "label": "יצירת איים באפיטקסיה תחת מאמץ",
           "targets": [
             "theory:N12-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     },
@@ -271,11 +268,11 @@
           "id": "p16.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "אפיטקסיה, מאמץ וממשקים",
+          "label": "המחשת כיוון גדילה במבנה אפיטקסיאלי",
           "targets": [
             "theory:N12-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "הדוגמה מצביעה על כיוון הגדילה, אך אינה מוכיחה שמאמץ הוא הסיבה."
         }
       ]
     },
@@ -287,11 +284,11 @@
           "id": "p17.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "אפיטקסיה, מאמץ וממשקים",
+          "label": "המחשת כיוון גדילה במבנה אפיטקסיאלי",
           "targets": [
             "theory:N12-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "הדוגמה מצביעה על כיוון הגדילה, אך אינה מוכיחה שמאמץ הוא הסיבה."
         }
       ]
     },

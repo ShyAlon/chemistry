@@ -6,7 +6,7 @@
     "sha256": "f0f16c1ac34e4110f7f563b805c1a7d108f179c9a55ec6e69723e27e665d317c",
     "kind": "multi-file-deck",
     "pageCount": 29,
-    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. Digests: Poppler 100-dpi PNG. Authored verification is separate from pending independent review; no whole-page completeness claim.",
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. PNG digests use the author-provided evidence-100dpi cache. Selected source evidence; no whole-page completeness claim.",
     "files": [
       {
         "file": "Chapter2.pdf",
@@ -53,11 +53,11 @@
           "id": "p02.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "מעבר פאזה ומיקרו־נוזלים",
+          "label": "סדר שלבי החיזור בנוכחות ליגנד",
           "targets": [
-            "theory:N7-c5-explain"
+            "theory:N7-c1-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     },
@@ -69,11 +69,11 @@
           "id": "p03.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "מעבר פאזה ומיקרו־נוזלים",
+          "label": "סדר הוספת החומרים וייצוב",
           "targets": [
-            "theory:N7-c5-explain"
+            "theory:N7-c1-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     },
@@ -85,21 +85,21 @@
           "id": "p04.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "סונוכימיה וסוג המחזר",
+          "label": "חיזור בשתי פאזות, לא סונוכימיה",
           "targets": [
-            "theory:N7-c3-explain"
+            "theory:N7-c5-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         },
         {
           "id": "p04.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "מעבר פאזה ומיקרו־נוזלים",
+          "label": "מעביר פאזה וצורון זהב במסלול דו־פאזי",
           "targets": [
             "theory:N7-c5-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     },
@@ -127,11 +127,11 @@
           "id": "p06.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "סונוכימיה וסוג המחזר",
+          "label": "דוגמה להפעלת אולטרסאונד או לתנאיו",
           "targets": [
             "theory:N7-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     },
@@ -143,11 +143,11 @@
           "id": "p07.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "סונוכימיה וסוג המחזר",
+          "label": "דוגמה להפעלת אולטרסאונד או לתנאיו",
           "targets": [
             "theory:N7-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     },
@@ -159,11 +159,11 @@
           "id": "p08.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "סונוכימיה וסוג המחזר",
+          "label": "דוגמה להפעלת אולטרסאונד או לתנאיו",
           "targets": [
             "theory:N7-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     },
@@ -175,11 +175,11 @@
           "id": "p09.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "סונוכימיה וסוג המחזר",
+          "label": "דוגמה להפעלת אולטרסאונד או לתנאיו",
           "targets": [
             "theory:N7-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     },
@@ -201,11 +201,11 @@
           "id": "p10.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "שחזור דורש יותר ממתכון מספרי",
+          "label": "דוגמה למשתני בקרה במסלול חיזור",
           "targets": [
             "theory:N7-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     },
@@ -217,11 +217,11 @@
           "id": "p11.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "שחזור דורש יותר ממתכון מספרי",
+          "label": "דוגמת ארכיטקטורה של חלקיקים",
           "targets": [
-            "theory:N7-c4-explain"
+            "theory:N7-c6-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "איור מבני, לא השוואת חזרות ניסוי."
         }
       ]
     },
@@ -233,11 +233,11 @@
           "id": "p12.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "שחזור דורש יותר ממתכון מספרי",
+          "label": "דוגמת תפקוד של חומר וציפוי",
           "targets": [
-            "theory:N7-c4-explain"
+            "theory:N7-c6-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דוגמה לתפקוד החומר, לא נתוני שחזור."
         }
       ]
     },
@@ -355,11 +355,11 @@
           "id": "p19.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "מעבר פאזה ומיקרו־נוזלים",
+          "label": "דוגמה ישירה לתהליך מיקרו־נוזלי",
           "targets": [
             "theory:N7-c5-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     },
@@ -371,11 +371,11 @@
           "id": "p20.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "מעבר פאזה ומיקרו־נוזלים",
+          "label": "המחשת שליטה בזרימה ובזמן השהייה",
           "targets": [
             "theory:N7-c5-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     },
@@ -499,11 +499,11 @@
           "id": "p28.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "ציטרט ושיטת טורקביץ׳",
+          "label": "נתוני משתני בקרה במערכת ציטרט",
           "targets": [
             "theory:N7-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     },
@@ -515,11 +515,11 @@
           "id": "p29.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "ציטרט ושיטת טורקביץ׳",
+          "label": "גבולות מודל הציטרט בתנאים לא טיפוסיים",
           "targets": [
             "theory:N7-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     }

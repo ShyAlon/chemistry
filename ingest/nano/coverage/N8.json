@@ -6,7 +6,7 @@
     "sha256": "f550bd63e670020e43440babd88e69251482752b404c52f1086ab8575d032053",
     "kind": "multi-file-deck",
     "pageCount": 11,
-    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. Digests: Poppler 100-dpi PNG. Authored verification is separate from pending independent review; no whole-page completeness claim.",
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. PNG digests use the author-provided evidence-100dpi cache. Selected source evidence; no whole-page completeness claim.",
     "files": [
       {
         "file": "Chapter2.pdf",
@@ -89,11 +89,11 @@
           "id": "p02.u3",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "איך בודקים צורה ושחזור",
+          "label": "מיקרוסקופיית TEM לאפיון צורה",
           "targets": [
             "theory:N8-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     },
@@ -115,11 +115,11 @@
           "id": "p03.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "איך בודקים צורה ושחזור",
+          "label": "צבעים או תגובה אופטית, לא בדיקת שחזור",
           "targets": [
             "theory:N8-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     },
@@ -215,11 +215,11 @@
           "id": "p08.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "למה חלקיק גדל כמוט",
+          "label": "תרשים שבירת סימטריה ומסלולי גדילה",
           "targets": [
             "theory:N8-c1-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "איור סכמטי, לא מדידה כמותית של קצב גדילה."
         },
         {
           "id": "p08.u2",
@@ -241,11 +241,11 @@
           "id": "p09.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "זרעים והמשך גדילה",
+          "label": "מקרה נפרד: ננו־מוטות כסף על זרעי זהב",
           "targets": [
             "theory:N8-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "הראיה עוסקת בכסף שגדל על זרעי זהב; אין להעביר ממנה מתכון או ערכי פס למוטות זהב."
         }
       ]
     },
@@ -257,11 +257,11 @@
           "id": "p10.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "זרעים והמשך גדילה",
+          "label": "קשר בין מורפולוגיית מוטות כסף לפס האורכי",
           "targets": [
-            "theory:N8-c2-explain"
+            "theory:N8-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "הראיה עוסקת בכסף שגדל על זרעי זהב; אין להעביר ממנה מתכון או ערכי פס למוטות זהב."
         }
       ]
     },
@@ -273,11 +273,11 @@
           "id": "p11.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "זרעים והמשך גדילה",
+          "label": "אפיון נוסף של מערכת הכסף על זרעי זהב",
           "targets": [
             "theory:N8-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "הראיה עוסקת בכסף שגדל על זרעי זהב; אין להעביר ממנה מתכון או ערכי פס למוטות זהב."
         }
       ]
     }

@@ -36,6 +36,21 @@ was checked through its slide text; full slide rendering and embedded media
 remain visually unattested. No private source, extracted slide text or source
 artwork was added to the repository.
 
+### Image evidence baseline
+
+For this expansion, every image pin is the SHA-256 of the corresponding PNG
+in the author's private `evidence-100dpi` cache. The map supplies the source
+PDF and physical page. The cache, not a new Poppler render, is the reference
+for image identity. A fresh render of the same PDF can show the same page and
+still have different bytes. Keep the authentic PNG files and their hash list
+with the private evidence, outside the repository.
+
+For repeat checks, locate the PNG by source basename and physical page, verify
+its SHA-256 against the cache list and the map entry, and separately inspect
+whether the page supports the mapped claim. The original renderer, version and
+flags have not yet been documented. Do not claim a reproducible regeneration
+recipe until those settings have been verified against the cached output.
+
 The active source-manifest revision replaces the unavailable `Chapter2_light.pdf`
 with the actual supplied `Chapter2.pdf`; the old and new hashes are recorded in
 the source-review record. They are different originals, not renamed equivalents.

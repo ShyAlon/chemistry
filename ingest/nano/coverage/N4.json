@@ -6,7 +6,7 @@
     "sha256": "0a986ac20b9aa240d4ec11a302207df5ed76543049d0629dd849dd14d3e1ead2",
     "kind": "multi-file-deck",
     "pageCount": 6,
-    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. Digests: Poppler 100-dpi PNG. Authored verification is separate from pending independent review; no whole-page completeness claim.",
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. PNG digests use the author-provided evidence-100dpi cache. Selected source evidence; no whole-page completeness claim.",
     "files": [
       {
         "file": "Chapter2.pdf",
@@ -31,11 +31,11 @@
           "id": "p01.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "בחירת שיטת ייצור לפי היעד",
+          "label": "דוגמאות למסלולי ייצור מלמעלה ומלמטה",
           "targets": [
-            "theory:N4-c4-explain"
+            "theory:N4-c1-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "מציג מסלולים להמחשה, לא את כל קריטריוני ההשוואה."
         }
       ]
     },
@@ -50,16 +50,6 @@
           "label": "כרסום: תחרות בין פירוק להתחברות",
           "targets": [
             "theory:N4-c1-explain"
-          ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
-        },
-        {
-          "id": "p02.u2",
-          "kind": "concept",
-          "disposition": "adapted",
-          "label": "בחירת שיטת ייצור לפי היעד",
-          "targets": [
-            "theory:N4-c4-explain"
           ],
           "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
         }
@@ -94,16 +84,6 @@
             "theory:N4-c2-explain"
           ],
           "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
-        },
-        {
-          "id": "p04.u2",
-          "kind": "concept",
-          "disposition": "adapted",
-          "label": "בחירת שיטת ייצור לפי היעד",
-          "targets": [
-            "theory:N4-c4-explain"
-          ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
         }
       ]
     },
@@ -115,11 +95,11 @@
           "id": "p05.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "בחירת שיטת ייצור לפי היעד",
+          "label": "דוגמה נוספת למסלול ייצור ומיקום",
           "targets": [
-            "theory:N4-c4-explain"
+            "theory:N4-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "העמוד מדגים מסלול; הבחירה בין יעדי הייצור היא השוואה לימודית."
         }
       ]
     },
@@ -134,16 +114,6 @@
           "label": "תרסיס ופירוליזה בריסוס",
           "targets": [
             "theory:N4-c3-explain"
-          ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
-        },
-        {
-          "id": "p06.u2",
-          "kind": "concept",
-          "disposition": "adapted",
-          "label": "בחירת שיטת ייצור לפי היעד",
-          "targets": [
-            "theory:N4-c4-explain"
           ],
           "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
         }
@@ -176,6 +146,13 @@
         "quiz:10"
       ],
       "rationale": "Original examples, checks, diagrams, table adaptations and explanations supported by the topic bibliography. Independent full-topic review remains pending."
+    },
+    {
+      "id": "a2",
+      "targets": [
+        "theory:N4-c4-explain"
+      ],
+      "rationale": "השוואת תפוקה, ניקיון, פיזור גדלים ומיקום בין שיטות. הרחבה לימודית עצמאית; אינה נספרת ככיסוי של העמודים שבמפה."
     }
   ]
 }

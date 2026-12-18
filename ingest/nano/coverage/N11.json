@@ -6,7 +6,7 @@
     "sha256": "a556c626380a5471d2b715d88c7284bba153a440b5cf1b7c87ec28a0e060d32b",
     "kind": "multi-file-deck",
     "pageCount": 8,
-    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. Digests: Poppler 100-dpi PNG. Authored verification is separate from pending independent review; no whole-page completeness claim.",
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. PNG digests use the author-provided evidence-100dpi cache. Selected source evidence; no whole-page completeness claim.",
     "files": [
       {
         "file": "Chapter2.pdf",
@@ -153,21 +153,21 @@
           "id": "p07.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "ייצוב סטרי ואיכות הממס",
+          "label": "סוגים של חומרים מייצבים",
           "targets": [
-            "theory:N11-c3-explain"
+            "theory:N11-c1-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "רשימת מחלקות מייצבים בלבד; לא מדידה של איכות ממס."
         },
         {
           "id": "p07.u3",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "החלפת ליגנדים ופשרת היישום",
+          "label": "מייצבים שונים לפני השטח",
           "targets": [
             "theory:N11-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "העמוד אינו בדיקת ביצועים של החלפת ליגנדים."
         }
       ]
     },
@@ -179,11 +179,11 @@
           "id": "p08.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "אפיון מעטפת ולא רק ליבה",
+          "label": "דוגמאות לאפיון מעטפת וליגנדים ב־NMR",
           "targets": [
             "theory:N11-c5-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "המקור הזה תומך באפיון NMR בלבד. ההשוואה ל־FTIR ול־TGA היא השלמה לימודית."
         }
       ]
     }

@@ -6,7 +6,7 @@
     "sha256": "0633c5452cbef3a5ade08312e9b0e304ea0492b678de30be7c7611d16dadda3f",
     "kind": "multi-file-deck",
     "pageCount": 18,
-    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. Digests: Poppler 100-dpi PNG. Authored verification is separate from pending independent review; no whole-page completeness claim.",
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. PNG digests use the author-provided evidence-100dpi cache. Selected source evidence; no whole-page completeness claim.",
     "files": [
       {
         "file": "Chapter2.pdf",
@@ -63,11 +63,11 @@
           "id": "p03.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "הידרוליזה: יצירת קבוצות הידרוקסיל",
+          "label": "משפחות חומרי מוצא לסול־ג׳ל",
           "targets": [
             "theory:N10-c1-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "סקירת חומרי מוצא, לא משוואה להידרוליזה עצמה."
         }
       ]
     },
@@ -223,11 +223,11 @@
           "id": "p13.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "שליטה בגודל ובצורה",
+          "label": "פיגמנט כדוגמה לשימוש בתחמוצות",
           "targets": [
             "theory:N10-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "יישום לדוגמה, לא הוכחה סיבתית של בקרת גודל."
         }
       ]
     },
@@ -239,11 +239,11 @@
           "id": "p14.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "שליטה בגודל ובצורה",
+          "label": "הצגת מחקר על מורפולוגיה, להקשר בלבד",
           "targets": [
             "theory:N10-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "העמוד מציג את הנושא; הראיה הצורנית מופיעה בתצפית בעמוד 112."
         }
       ]
     },
@@ -255,11 +255,11 @@
           "id": "p15.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "שליטה בגודל ובצורה",
+          "label": "עדות חזותית להשוואת מורפולוגיות",
           "targets": [
             "theory:N10-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     },
@@ -271,11 +271,11 @@
           "id": "p16.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "שליטה בגודל ובצורה",
+          "label": "תקציר מחקר, לא תצפית מורפולוגית",
           "targets": [
             "theory:N10-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "ההמחשה החזותית בהמשך היא עוגן נפרד מן התקציר."
         }
       ]
     },
@@ -287,11 +287,11 @@
           "id": "p17.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "שליטה בגודל ובצורה",
+          "label": "המחשה ישירה של צורת תוצר",
           "targets": [
             "theory:N10-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     },
@@ -303,11 +303,11 @@
           "id": "p18.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "מלחי מתכת במים וקבוצות אקווה, הידרוקסו ואוקסו",
+          "label": "השוואה בין מסלול מימי למסלול בלתי מימי",
           "targets": [
-            "theory:N10-c5-explain"
+            "theory:N10-c1-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "תומך בהשוואת מסלולים, לא בשלבי אקווה/הידרוקסו/אוקסו."
         }
       ]
     }

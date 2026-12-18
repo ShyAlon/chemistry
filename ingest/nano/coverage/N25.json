@@ -6,7 +6,7 @@
     "sha256": "9b176ecf3cf19dd5125b0472f266384352935a47834503e3d851cd0d8f628aae",
     "kind": "multi-file-deck",
     "pageCount": 5,
-    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. Digests: Poppler 100-dpi PNG. Authored verification is separate from pending independent review; no whole-page completeness claim.",
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. PNG digests use the author-provided evidence-100dpi cache. Selected source evidence; no whole-page completeness claim.",
     "files": [
       {
         "file": "Chapter3_PV.pdf",

@@ -6,7 +6,7 @@
     "sha256": "a4ffb43bffe553946eb991949bb7a0d8666b3e5a9871c11ace337641cbe5b97a",
     "kind": "multi-file-deck",
     "pageCount": 4,
-    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. Digests: Poppler 100-dpi PNG. Authored verification is separate from pending independent review; no whole-page completeness claim.",
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. PNG digests use the author-provided evidence-100dpi cache. Selected source evidence; no whole-page completeness claim.",
     "files": [
       {
         "file": "Chapter2.pdf",
@@ -31,31 +31,31 @@
           "id": "p01.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "רוויית יתר ומחסום גרעינות",
+          "label": "רוויית יתר ברצף גרעינות אידאלי",
           "targets": [
             "theory:N3-c1-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         },
         {
           "id": "p01.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "הפרדת גרעינות מגדילה",
+          "label": "הפרדה בזמן במודל אידאלי, לא רצף מחייב",
           "targets": [
             "theory:N3-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         },
         {
           "id": "p01.u3",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "מה מגביל את קצב הגדילה",
+          "label": "דוגמה לגדילה הנשלטת בידי דיפוזיה",
           "targets": [
             "theory:N3-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     },
@@ -99,21 +99,21 @@
           "id": "p04.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "מה מגביל את קצב הגדילה",
+          "label": "הפסקת גדילה והעברת חומר בדוגמה המסוימת",
           "targets": [
             "theory:N3-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "דיון כללי על קינטיקת שטח הוא הרחבה מעבר לדוגמה."
         },
         {
           "id": "p04.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "הבשלה אינה צבירה",
+          "label": "התמוססות ושיקוע מחדש, לא צבירה",
           "targets": [
             "theory:N3-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     }

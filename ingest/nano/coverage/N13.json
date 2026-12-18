@@ -6,7 +6,7 @@
     "sha256": "b2a13dcc27b06943d60d2f7515b0385ff7a2f36f209c2e9c3146af67fed143a9",
     "kind": "multi-file-deck",
     "pageCount": 25,
-    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. Digests: Poppler 100-dpi PNG. Authored verification is separate from pending independent review; no whole-page completeness claim.",
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. PNG digests use the author-provided evidence-100dpi cache. Selected source evidence; no whole-page completeness claim.",
     "files": [
       {
         "file": "PbSe_2017.pdf",
@@ -85,11 +85,11 @@
           "id": "p04.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "תגובתיות חומר המוצא קובעת אספקת מונומר",
+          "label": "קשר בין המרת חומר המוצא לריכוז ננו־גבישים",
           "targets": [
             "theory:N13-c1-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "ניסוי בתנאים מוגדרים, לא מדידה אוניברסלית של קצב גרעינות."
         }
       ]
     },
@@ -101,11 +101,11 @@
           "id": "p05.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "תגובתיות חומר המוצא קובעת אספקת מונומר",
+          "label": "הפרדה בין רוחב אופטי פנימי לפיזור גדלים",
           "targets": [
-            "theory:N13-c1-explain"
+            "theory:N13-precursor-kinetics-detail"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "איור 3 והדיון במאמר תומכים בהבחנת רוחב הפס בלבד; ההרחבה על קצב גרעינות אינה מסקנה מן האיור."
         }
       ]
     },
@@ -133,11 +133,11 @@
           "id": "p07.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "בחירת פאזה וכיסוי פאות",
+          "label": "סדרת גודל כתלות בזמן ללא בידוד מנגנון פאות",
           "targets": [
             "theory:N13-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     },
@@ -213,11 +213,11 @@
           "id": "p12.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "בחירת פאזה וכיסוי פאות",
+          "label": "מקרה של כיסוי פאות בתנאים מדווחים",
           "targets": [
             "theory:N13-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     },
@@ -229,11 +229,11 @@
           "id": "p13.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "בחירת פאזה וכיסוי פאות",
+          "label": "דוגמת השפעת כיסוי פני השטח",
           "targets": [
             "theory:N13-c3-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     },
@@ -261,11 +261,11 @@
           "id": "p15.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "מיקרוגל ושחזור סינתזה",
+          "label": "אוטוקלב קונבנציונלי להשוואה למסלול מיקרוגל",
           "targets": [
             "theory:N13-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "מראה חימום קונבנציונלי בלבד. מקור ההשוואה למיקרוגל הוא העמוד הבא."
         }
       ]
     },
@@ -277,11 +277,11 @@
           "id": "p16.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "מיקרוגל ושחזור סינתזה",
+          "label": "המחשה ישירה של מסלול מבוסס מיקרוגל",
           "targets": [
             "theory:N13-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     },
@@ -341,11 +341,11 @@
           "id": "p20.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "סול־ג׳ל לא מימי ומקור החמצן",
+          "label": "דוגמת חמצן במסלול בנזיל אלכוהול",
           "targets": [
             "theory:N13-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "תומך במקרה מסוים, לא במנגנון בלתי מימי אוניברסלי."
         }
       ]
     },
@@ -373,11 +373,11 @@
           "id": "p22.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "מיקרוגל ושחזור סינתזה",
+          "label": "השוואת מסלולי סינתזה והקשר כללי",
           "targets": [
             "theory:N13-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "הקשר להשוואת מסלולים, לא מיפוי ישיר של מוקדים חמים, שינוי קנה מידה או שחזור."
         }
       ]
     },
@@ -389,11 +389,11 @@
           "id": "p23.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "מיקרוגל ושחזור סינתזה",
+          "label": "השוואת מסלולי סינתזה והקשר כללי",
           "targets": [
             "theory:N13-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "הקשר להשוואת מסלולים, לא מיפוי ישיר של מוקדים חמים, שינוי קנה מידה או שחזור."
         }
       ]
     },
@@ -405,11 +405,11 @@
           "id": "p24.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "מיקרוגל ושחזור סינתזה",
+          "label": "השוואת מסלולי סינתזה והקשר כללי",
           "targets": [
             "theory:N13-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "הקשר להשוואת מסלולים, לא מיפוי ישיר של מוקדים חמים, שינוי קנה מידה או שחזור."
         }
       ]
     },
@@ -421,11 +421,11 @@
           "id": "p25.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "מיקרוגל ושחזור סינתזה",
+          "label": "השוואת מסלולי סינתזה והקשר כללי",
           "targets": [
             "theory:N13-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "הקשר להשוואת מסלולים, לא מיפוי ישיר של מוקדים חמים, שינוי קנה מידה או שחזור."
         }
       ]
     }
@@ -439,7 +439,6 @@
         "theory:N13-diagram",
         "theory:N13-c3-example",
         "theory:N13-c4-example",
-        "theory:N13-precursor-kinetics-detail",
         "theory:N13-precursor-kinetics-application",
         "theory:N13-oxide-pathway-detail",
         "theory:N13-oxide-pathway-application",

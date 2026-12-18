@@ -6,7 +6,7 @@
     "sha256": "833a4e248a709c4a9b1b51f826219d3c998f509ea13a9ac718bd6547284e6b95",
     "kind": "multi-file-deck",
     "pageCount": 6,
-    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. Digests: Poppler 100-dpi PNG. Authored verification is separate from pending independent review; no whole-page completeness claim.",
+    "locatorScheme": "Selected physical PDF pages, enumerated in source.files order. PNG digests use the author-provided evidence-100dpi cache. Selected source evidence; no whole-page completeness claim.",
     "files": [
       {
         "file": "Chapter2.pdf",
@@ -31,21 +31,11 @@
           "id": "p01.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "פלסמון הוא תנודה קולקטיבית",
-          "targets": [
-            "theory:N2-c2-explain"
-          ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
-        },
-        {
-          "id": "p01.u2",
-          "kind": "concept",
-          "disposition": "adapted",
-          "label": "איך מסיקים מספקטרום",
+          "label": "צבעים נראים בדגימות, לא מדידה ספקטרלית",
           "targets": [
             "theory:N2-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     },
@@ -57,21 +47,21 @@
           "id": "p02.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "פלסמון הוא תנודה קולקטיבית",
+          "label": "תגובת מוטות ביחסי ממדים שונים",
           "targets": [
             "theory:N2-c2-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "ספקטרום תלוי גאומטריה; המודל של תנודת האלקטרונים הוא הרחבה הסברית."
         },
         {
           "id": "p02.u2",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "איך מסיקים מספקטרום",
+          "label": "השוואת ספקטרומי צפיפות אופטית לפי יחס ממדים",
           "targets": [
             "theory:N2-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "היחידה מקשרת לנקודה הספציפית שבה העמוד תומך, לא לכלל המנגנון או לכל הדוגמה ההוראתית."
         }
       ]
     },
@@ -83,11 +73,11 @@
           "id": "p03.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "כליאה קוונטית ואנרגיית מעבר",
+          "label": "השוואת חומר בתפזורת כקו ייחוס לכליאה",
           "targets": [
             "theory:N2-c1-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "ערכים בתפזורת הם קו ייחוס בלבד; סקלת הכליאה מעוגנת בעמודים 92–93."
         }
       ]
     },
@@ -99,11 +89,11 @@
           "id": "p04.u1",
           "kind": "concept",
           "disposition": "adapted",
-          "label": "איך מסיקים מספקטרום",
+          "label": "ספקטרופוטומטריה כדוגמת מדידה אופטית",
           "targets": [
             "theory:N2-c4-explain"
           ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
+          "rationale": "אינו מוכיח שבליעה, פיזור ופליטה ניתנים להחלפה."
         }
       ]
     },
@@ -118,16 +108,6 @@
           "label": "כליאה קוונטית ואנרגיית מעבר",
           "targets": [
             "theory:N2-c1-explain"
-          ],
-          "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
-        },
-        {
-          "id": "p05.u2",
-          "kind": "concept",
-          "disposition": "adapted",
-          "label": "בליעה, פיזור ופליטה אינם אותו מדד",
-          "targets": [
-            "theory:N2-c3-explain"
           ],
           "rationale": "Selected concept adapted in original wording; this does not claim complete page coverage."
         }
@@ -182,6 +162,13 @@
         "quiz:12"
       ],
       "rationale": "Original examples, checks, diagrams, table adaptations and explanations supported by the topic bibliography. Independent full-topic review remains pending."
+    },
+    {
+      "id": "a2",
+      "targets": [
+        "theory:N2-c3-explain"
+      ],
+      "rationale": "הבחנה לימודית בין בליעה, פיזור ופליטה. הרחבה לימודית עצמאית; אינה נספרת ככיסוי של העמודים שבמפה."
     }
   ]
 }

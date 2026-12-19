@@ -179,7 +179,7 @@ export function ThermoHessCarbon({accent}){
     {y:140,label:'CO(g) + ½O₂(g)',color:accent||BLUE},
     {y:300,label:'CO₂(g)',color:GREEN}];
   return <Fig viewBox="0 0 560 390" label="חוק הס בפחמן: יצירת CO מורידה את האנתלפיה ב־110.5 קילוג׳ול, ושריפת CO מורידה אותה בעוד 283.0. יחד מתקבלים 393.5 קילוג׳ול הנפלטים ביצירת CO₂ ישירות. המפלסים סכמטיים.">
-    <T x={200} y={22} size={14} fill={C.ink}>אותם מצבי קצה — אותו שינוי אנתלפיה</T>
+    <T x={200} y={40} size={14} fill={C.ink}>אותם מצבי קצה — אותו שינוי אנתלפיה</T>
     {levels.map(({y,label,color})=><g key={label}>
       <L x1={170} y1={y} x2={390} y2={y} stroke={color} w={2}/>
       <T x={280} y={y-12} ltr size={12} fill={color}>{label}</T>

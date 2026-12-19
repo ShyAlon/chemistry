@@ -31,12 +31,13 @@
     {
      "id": "p01.u1",
      "kind": "concept",
-     "disposition": "covered",
-     "label": "collision frequency about 1e30 per second; fraction of collisions reacts",
+     "disposition": "corrected",
+     "label": "Collision frequency versus the fraction that reacts",
      "targets": [
       "theory:E11-t02",
       "theory:E11-t03"
-     ]
+     ],
+     "rationale": "The slide gives collisions per second but no gas volume. The conversion to concentration per second therefore has no stated basis; the lesson keeps the qualitative comparison."
     }
    ]
   },
@@ -104,7 +105,7 @@
       "worked:10",
       "theory:E11-t39"
      ],
-     "rationale": "Original profile uses the deck example with 209 and 348 kJ/mol and keeps the endpoint difference visible."
+     "rationale": "Original profile uses the deck example with 209 and 348 kJ for the reaction as written and keeps the endpoint difference visible."
     }
    ]
   },

@@ -204,6 +204,8 @@
     "figures.jsx",
     "style.css",
     "RecitationBlocks.jsx",
+    "DenseTheoryLayout.jsx",
+    "reviewed-theory-layout.js",
     "figures-gc2-visual-e10.jsx"
    ],
    "extraFiles": [

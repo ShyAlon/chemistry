@@ -18,15 +18,15 @@ function Atoms({x,y,letters}){
   return <g>{[...letters].map((a,i)=><g key={i}><circle cx={x+i*24} cy={y} r={13} fill={a==='N'?BLUE:RED}/><T x={x+i*24} y={y+4} ltr size={12} fill="#192132">{a}</T></g>)}</g>;
 }
 function Orientation(){
-  return frame('אוריינטציה בהתנגשות של N₂O עם NO',242,<>
+  return frame('כיוון יחסי בהתנגשות של N₂O עם NO',242,<>
     {label(186,27,'N₂O + NO → N₂ + NO₂',{ltr:true})}
-    {label(223,59,'אוריינטציה מתאימה')}
+    {label(223,59,'כיוון מתאים')}
     <Atoms x={38} y={93} letters="NNO"/><Atoms x={150} y={93} letters="NO"/>
     {arrow(198,93,228,93,AMBER)}<Atoms x={267} y={93} letters="NN"/>
     <Atoms x={347} y={93} letters="ONO"/>
     {label(223,127,'העברת חמצן אפשרית',{fill:GREEN})}
     {stroke(25,144,415,144)}
-    {label(223,167,'אוריינטציה לא מתאימה')}
+    {label(223,167,'כיוון לא מתאים')}
     <Atoms x={38} y={199} letters="NNO"/><Atoms x={150} y={199} letters="ON"/>
     {arrow(198,199,228,199)}<Atoms x={259} y={199} letters="NNO"/><Atoms x={365} y={199} letters="ON"/>
     {label(223,230,'החלקיקים נפרדים בלי להגיב',{fill:RED})}
@@ -53,14 +53,14 @@ function EnergyTail(){
 function ForwardReverse(){
  const bottom=222,top=62,product=193,reactant=product-(139/348)*(product-top);
  return frame('פרופיל תגובה עם מחסום קדימה ומחסום אחורה',280,<>
-   {axes(bottom,'התקדמות התגובה','אנרגיה')}
+   {axes(bottom,'התקדמות התגובה','אנתלפיה (kJ)')}
    {stroke(149,top,364,top,C.mut,'4 5')}{stroke(77,reactant,189,reactant,C.mut,'4 5')}{stroke(279,product,377,product,C.mut,'4 5')}
    {line(`M70,${reactant} L125,${reactant} C173,${reactant} 171,${top} 224,${top} C270,${top} 260,${product} 315,${product} L390,${product}`,CYAN)}
    {label(223,46,'מצב מעבר',{size:13})}
-   {arrow(118,reactant-3,118,top+3,AMBER)}{label(115,top+19,'209',{ltr:true,fill:AMBER,anchor:'end'})}
-   {arrow(363,product-2,363,top+3,GREEN)}{label(369,top+46,'348',{ltr:true,fill:GREEN,anchor:'start'})}
+   {arrow(118,reactant-3,118,top+3,AMBER)}{label(115,top+19,'209 kJ',{ltr:true,fill:AMBER,anchor:'end'})}
+   {arrow(363,product-2,363,top+3,GREEN)}{label(369,top+46,'348 kJ',{ltr:true,fill:GREEN,anchor:'start'})}
    {label(102,reactant+22,'מגיבים',{size:12})}{label(345,product+19,'תוצרים',{size:12})}
-   {label(227,244,'ΔH = −139 kJ/mol',{ltr:true,size:13})}
+   {label(227,244,'ΔH = −139 kJ',{ltr:true,size:13})}
  </>);
 }
 

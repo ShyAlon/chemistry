@@ -169,7 +169,12 @@ try{
   await center('.nuclear-hypothesis');await noOverflow();await shot('nuclear-mechanism-'+width);
   const term='.nuclear-pills .nuclear-term-trigger';
   if(width<600){await tap(term)}else{
-   const pos=await center(term);await call('Input.dispatchMouseEvent',{type:'mouseMoved',...pos});
+   await call('Input.dispatchMouseEvent',{type:'mouseMoved',x:4,y:4});
+   await center(term);
+   await js('await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));true');
+   const pos=await js(`const b=document.querySelector('${term}'),r=b.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;return {x,y,hittable:b.contains(document.elementFromPoint(x,y)),hover:b.matches(':hover')}`);
+   assert.ok(pos.hittable&&!pos.hover,'desktop gamma pill must be hittable from outside before hover');
+   await call('Input.dispatchMouseEvent',{type:'mouseMoved',x:pos.x,y:pos.y});
   }
   await wait(`document.querySelector('.source-popover a')?.getAttribute('href')==='#course/nuclear/glossary/gamma'`);
   await shot('nuclear-pill-'+width);

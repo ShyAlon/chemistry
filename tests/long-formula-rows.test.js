@@ -34,3 +34,13 @@ test('markup, mixed RTL parentheses, unit strings, labels and small chemical fra
  for(const source of ['J/(mol·K)','P° = 1 bar','C₂H₆','ISO 9001','Google Chrome 140'])assert.equal(classifyMath(source).kind,'not-math');
  assert.equal(classifyMath('X = Y + Z + normal').kind,'ambiguous');
 });
+
+test('scientific literals are one number, simple powers stay attached, and incomplete or glued runs stay unchanged',()=>{
+ assert.equal(count('c = 3×10⁸ m/s'),3);
+ assert.equal(count('ΔL = 2d·sin θ'),7);
+ assert.equal(count('X = A² + B − C'),7);
+ assert.equal(count('X = A^2 + B − C'),7);
+ for(const source of ['1s²2s²2p⁶3s² ← 4','α ≈ 1     β ≈ 2     γ ≈ 0','2 M (E ≈ 1.51 + 0.0947·log[H₃O⁺])','25 °C E = E° − (0.0592/n) log Q','O−H/N−H/F−H','X = A + B − (C + )'])assert.equal(classifyMath(source).kind,'ambiguous',source);
+ const source='קצב(He)/קצב(N₂) = √(M_N₂/M_He) = √(28.014/4.003) = √7.0 = 2.65.';
+ assert.ok(auditLongFormulaSpans(source).every(x=>x.status==='ambiguous'));
+});

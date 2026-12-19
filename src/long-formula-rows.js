@@ -5,16 +5,19 @@ import {resolveConstants} from './constants.js';
 // Attached indices, marks and bounded operators count with their base;
 // grouping fences and implicit multiplication have no authored token.
 const digit=String.raw`(?:\d+(?:[.,]\d+)*|\.\d+)`;
+const scientific=String.raw`(?:[ \u00a0]?[×·][ \u00a0]?10[⁺⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)?`;
+const attachedUnit=String.raw`(?:[ \u00a0]+(?:J·s|C·m|[JmM]/[sKm][²³]?|°[CF]|[KJMuD]|[gL])(?=$|[ \u00a0)\]};≈=+−]))?`;
 const marks=String.raw`[\p{M}°′″'⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ᵀ₀-₉₊₋ₐₑₒₓₕₖₗₘₙₚₛₜᵢᵣᵤᵥ]*`;
 const index=String.raw`(?:_(?:\{[A-Za-z0-9]+(?:,[A-Za-z0-9]+)*\}|[a-z]+(?:,[a-z]+)*|[A-Z]|\d+))?`;
-const quantity=String.raw`(?:Δ[AHGUESTVPC]|[A-Za-zΑ-ΡΣ-Ωα-ω])${marks}${index}${marks}`;
+const quantity=String.raw`(?:Δ[A-Za-z]|[A-Za-zΑ-ΡΣ-Ωα-ω])${marks}${index}${marks}`;
 const relation=String.raw`[=≈≃≠∝≤≥<>⇌↔→←⟶⇒]`;
 const operator=String.raw`[+−*/×·÷∗^±∓]`;
-const token=new RegExp(String.raw`(?<number>${digit}${marks})|(?<function>(?:ln|log|exp|sin|cos|tan)(?![a-z])|[∫∑Σ√]${marks})|(?<differential>d[A-ZΑ-Ω]${marks})|(?<quantity>${quantity})|(?<relation>${relation})|(?<operator>[-${operator.slice(1,-1)}])|(?<fence>[()\[\]{}])|(?<space>[\t \u00a0\u202f]+)`,'uy');
+const token=new RegExp(String.raw`(?<number>${digit}${scientific}${marks}${attachedUnit})|(?<function>(?:ln|log|exp|sin|cos|tan)(?![a-z])|[∫∑Σ√]${marks})|(?<differential>d[A-ZΑ-Ω]${marks})|(?<quantity>${quantity})|(?<relation>${relation})|(?<operator>[-${operator.slice(1,-1)}])|(?<fence>[()\[\]{}])|(?<space>[\t \u00a0\u202f]+)`,'uy');
 const hasRelation=new RegExp(relation,'u');
 const hasExpression=/[+−×·÷*/∫∑Σ√]/u;
 const activity=/^[A-Za-z][°′]?(?:_[A-Za-z0-9]+)?\s*=\s*[−+-]?\d[\d.,]*(?:\s+[a-zA-Z°]+)?$/u;
 const bareUnit=/^(?:k?J|k?Pa|k?g|L|m|k?Wh|W|eV|cal|bar|atm)\s*[/·]\s*[(]?(?:mol|[Kgs]|cm|m)(?:[·/](?:mol|[Kgs]|cm|m))?[)]?$/u;
+const partial=/^(?:[+−-]?\d[^=≈<>→←]{0,28}\s+[A-Z](?:\/[a-z]+)?\s+\(|(?:[1-7][spdf][⁰¹²³⁴⁵⁶⁷⁸⁹]+){2}|[1-7][spdf]\s*[<>≤≥]\s*[1-7][spdf])/u;
 const fence={')':'(',']':'[','}':'{'};
 const blankRun=/[A-Za-z]{2,}/g;
 const knownAscii=new Set(['ln','log','exp','sin','cos','tan','dT','dx','dy','RT','PV','TS']);
@@ -23,6 +26,7 @@ export function classifyMath(source){
  if(!hasRelation.test(source)&&!hasExpression.test(source)||(activity.test(source)||bareUnit.test(source)))return {kind:'not-math'};
  // Avoid treating acronyms, English, given-value lists, units and chemical
  // spellings as sequences of variables. They can still go to manual review.
+ if(partial.test(source)||/ {3,}|\b[lnm]\s*=\s*\d+\s*\([spdf]\s*[-−]|^[+−-]?\d[\d.,]*\s*°[CF]\s+[A-Z].*[=≈]/u.test(source)||/^(?:[A-Z]−[A-Z]\/)+[A-Z]−[A-Z]$/u.test(source))return {kind:'ambiguous',reason:'orbital shorthand, list, bond labels or detached given value'};
  const words=source.replace(new RegExp(String.raw`_(?:\{[A-Za-z0-9]+(?:,[A-Za-z0-9]+)*\}|[a-z]+(?:,[a-z]+)*|[A-Z]|\d+)`,'gu'),'_').match(blankRun)??[];
  if(words.some(w=>!knownAscii.has(w)))return {kind:'ambiguous',reason:'word, unit or compound'};
  const stack=[],tokens=[];let pos=0,first,last;
@@ -32,9 +36,14 @@ export function classifyMath(source){
   pos=token.lastIndex;
   const kind=Object.keys(match.groups).find(k=>match.groups[k]!==undefined);
   if(kind==='space')continue;
+  if(kind==='operator'&&match[0]==='^'&&['quantity','fence','number'].includes(last)){
+   const power=/^[+−-]?(?:\d+|[A-Za-zΑ-Ωα-ω])(?=$|[\s[)\]{}+−×*·/=≈<>])/u.exec(source.slice(pos));
+   if(power){pos+=power[0].length;continue;}
+  }
   if(kind==='fence'){
-   if(fence[match[0]]){if(stack.pop()!==fence[match[0]])return {kind:'ambiguous',reason:'unbalanced groups'};}
+   if(fence[match[0]]){if(stack.pop()!==fence[match[0]]||last==='relation'||last==='operator')return {kind:'ambiguous',reason:'unbalanced or incomplete groups'};}
    else stack.push(match[0]);
+   if(fence[match[0]])last='fence';
    continue;
   }
   if((kind==='relation'||kind==='operator')&&(last==='relation'||last==='operator')&&!/^[+−-]$/u.test(match[0]))return {kind:'ambiguous',reason:'adjacent signs'};
@@ -79,11 +88,14 @@ export const isTheoryProse=block=>!block.runs&&!block.table&&!block.definition&&
 export function auditLongFormulaSpans(text,key){
  const displayed=resolveConstants(text);
  return isolatedMathSpans(displayed).flatMap(span=>{
-  const shape=classifyMath(span.source);
+  let shape=classifyMath(span.source);
+  const lead=displayed.slice(Math.max(0,span.start-3),span.start);
+  if(shape.kind==='math'&&shape.count>7&&/[\u0590-\u05ff](?:[-־])?$/u.test(lead))shape={kind:'ambiguous',reason:'attached Hebrew word or prefix'};
   if(shape.kind==='not-math'||shape.kind==='math'&&shape.count<=7)return [];
   const record=registry.get(key);
   const legend=shape.kind==='math'&&record?.source===span.source?record:null;
   return [{...span,...shape,status:shape.kind==='ambiguous'?'ambiguous':legend?'reviewed':'unknown',legend}];
  });
 }
+export const displayLongFormulaSpans=(text,key)=>auditLongFormulaSpans(text,key).filter(span=>span.kind==='math');
 export const reviewedLongFormulaSpans=(text,key)=>registry.has(key)?auditLongFormulaSpans(text,key).filter(span=>span.legend):[];

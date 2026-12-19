@@ -8,7 +8,8 @@ import {FormulaExplanationBody} from './FormulaExplanationBody.jsx';
 import {SourceTooltip} from './SourceTooltip.jsx';
 import {InlineFormulaText} from './InlineFormulaText.jsx';
 import {SplitBlocks} from './SplitBlocks.jsx';
-import {reviewedLongFormulaSpans} from './long-formula-rows.js';
+import {LongFormulaProse,PlainLongFormulaRow} from './LongFormulaProse.jsx';
+import {displayLongFormulaSpans} from './long-formula-rows.js';
 import './long-formula-rows.css';
 
 // A comma belongs inside the entire heat-capacity subscript. Restore it in
@@ -30,10 +31,10 @@ function MathFace({legend}){
 function LongLegend({rows}){
  return <dl>{rows.map(([symbol,runs])=><div key={symbol}><dt><bdi dir="ltr">{legendNotation(symbol)}</bdi></dt><dd><ScientificText runs={runs}/></dd></div>)}</dl>;
 }
-function LongRow({legend,count,punctuation}){
+function LongRow({legend,count,punctuation,existing}){
  const label='מקרא סמלים: '+legend.label;
- return <div className="long-formula-row" data-long-formula-count={count} dir="ltr">
-  <div className="long-formula-face"><MathFace legend={legend}/>{punctuation&&<span className="long-formula-punctuation">{punctuation}</span>}</div>
+ return <div className={existing?"long-formula-row long-formula-existing":"long-formula-row"} data-long-formula-count={count} dir="ltr">
+  {existing??<div className="long-formula-face"><MathFace legend={legend}/>{punctuation&&<span className="long-formula-punctuation">{punctuation}</span>}</div>}
   <div className="long-formula-legend" dir="rtl"><SourceTooltip variant="long-formula" label={label} triggerLabel={label} triggerText="מקרא סמלים" triggerClass="long-formula-trigger" closeLabel="סגירת המקרא" hoverMs={FORMULA_TIP_HOVER_MS}>
    <FormulaExplanationBody equation={<MathFace legend={legend}/>} legend={<LongLegend rows={legend.rows}/>}/>
   </SourceTooltip></div>
@@ -45,20 +46,22 @@ function LongRow({legend,count,punctuation}){
 // row whose exact face (minus a sentence mark) has an independently authored
 // legend. Reviewed special layouts and authored math blocks bypass this adapter.
 export function LongFormulaTheory({text,blockKey,Text,split=false,inline=true}){
- const matches=reviewedLongFormulaSpans(text,blockKey);
+ const matches=displayLongFormulaSpans(text,blockKey);
  if(split){
+  const allowed=new Set(matches.map(m=>m.source));
   function renderEquation(value){
-   const match=matches.find(({source})=>value===source||/^[.,;:!?]$/u.test(value.slice(source.length))&&value.startsWith(source));
-   return match?<LongRow {...match} punctuation={value.slice(match.source.length)}/>:null;
+   const match=matches.find(({source,legend})=>legend&&(value===source||/^[.,;:!?]+$/u.test(value.slice(source.length))&&value.startsWith(source)));
+   return match?<LongRow {...match} existing={<div className="display-math split-eq" dir="ltr" role="math" aria-label={match.source}>{value}</div>}/>:null;
   }
-  return <SplitBlocks text={text} Text={Text} renderEquation={matches.length?renderEquation:undefined}/>;
+  return <SplitBlocks text={text} Text={Text} renderProse={value=><LongFormulaProse text={value} Text={Text} blockKey={blockKey} allowed={allowed}/>} renderEquation={matches.length?renderEquation:undefined}/>;
  }
  const Prose=inline?InlineFormulaText:Text;
  if(!matches.length)return <p><Prose text={text} Text={Text}/></p>;
  const displayed=resolveConstants(text),parts=[];let offset=0;
  for(const match of matches){
   if(offset<match.start)parts.push(<p key={'prose-'+offset}><Prose text={displayed.slice(offset,match.start)} Text={Text}/></p>);
-  parts.push(<LongRow key={match.start} {...match}/>);offset=match.end;
+  const punctuation=displayed.slice(match.end).match(/^[.,;:!?]+/u)?.[0]??'';
+  parts.push(match.legend?<LongRow key={match.start} {...match} punctuation={punctuation}/>:<PlainLongFormulaRow key={match.start} {...match} punctuation={punctuation}/>);offset=match.end+punctuation.length;
  }
  if(offset<displayed.length)parts.push(<p key={'prose-'+offset}><Prose text={displayed.slice(offset)} Text={Text}/></p>);
  return <div className="long-formula-prose" dir="rtl">{parts}</div>;

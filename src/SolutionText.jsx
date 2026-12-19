@@ -2,6 +2,7 @@ import './solution-steps.css';
 import React from 'react';
 import {bidiElement} from './bidi-display.js';
 import {Formula} from './Formula.js';
+import {LongFormulaProse} from './LongFormulaProse.jsx';
 import {splitSolutionSteps,isCalculationStep,solutionDisplayText,splitSignedQuantities,splitEquationRuns,splitIslands,splitQuantities,glueCalculation,breakMath} from './solution-steps.js';
 // Same display rule as lessons: one idea per block. Calculations use the lesson equation block (Formula),
 // so a quantity and its unit never break apart; conclusions stay Hebrew text with the sign inside the number.
@@ -36,8 +37,9 @@ export const ProblemText=({text,Rich})=><ReactionText text={text} Rich={Rich} Pl
 export const PromptText=({text,Rich})=><ReactionText text={text} Rich={Rich}/>;
 export function SolutionText({text,Rich}){
  const steps=splitSolutionSteps(text);
- if(steps.length<2)return <p><Prose text={text} Rich={Rich}/></p>;
- return <div className="solution-steps">{steps.map((s,i)=>isCalculationStep(s)?<div key={i} className="solution-step solution-calc"><Formula text={glueCalculation(s.replace(/\.$/,''))}/></div>:<p key={i} className="solution-step"><Prose text={s} Rich={Rich}/></p>)}</div>;
+ const PlainStep=({text:value})=><Prose text={value} Rich={Rich}/>;
+ if(steps.length<2)return <p><LongFormulaProse text={text} Text={PlainStep}/></p>;
+ return <div className="solution-steps">{steps.map((s,i)=>isCalculationStep(s)?<div key={i} className="solution-step solution-calc"><Formula text={glueCalculation(s.replace(/\.$/,''))}/></div>:<p key={i} className="solution-step"><LongFormulaProse text={s} Text={PlainStep}/></p>)}</div>;
 }
 
 // Display glue (NBSP, zero-width break after "=") must not leak into copied text.

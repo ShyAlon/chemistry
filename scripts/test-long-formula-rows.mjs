@@ -66,13 +66,13 @@ try{
  const point=async target=>await js(`(()=>{const r=(${target}).getBoundingClientRect();return {x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2)};})()`);
  const tap=async target=>{const p=await point(target);await call('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[p]});await call('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});};
  const esc=async()=>{await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});await call('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});};
- const row="document.querySelector('article.theory .long-formula-row')";
+ const row="document.querySelector('article.theory .long-formula-row:has(.long-formula-trigger)')";
  const button=row+".querySelector('button')";
  const popup="document.querySelector('.source-popover.long-formula-pop')";
  const region=(lesson,build)=>lesson==='e9'
   ?build==='after'?row+".closest('.long-formula-prose')":"[...document.querySelectorAll('article.theory p')].find(n=>n.textContent.includes('אנטרופיה של גביש מושלם'))"
   :"[...document.querySelectorAll('.theory-reading-block')].find(n=>n.textContent.includes('צפיפות תערובת אידיאלית נותנת'))";
- const controls=`(()=>{const art=document.querySelector('article.theory');return [art.querySelector('.inline-formula .source-trigger')?.textContent,art.querySelector('.dense-equation-face bdi')?.textContent,art.querySelectorAll('.dense-theory-layout').length,art.querySelectorAll('.long-formula-row').length];})()`;
+ const controls=`(()=>{const art=document.querySelector('article.theory');return [art.querySelector('.inline-formula .source-trigger')?.textContent,art.querySelector('.dense-equation-face bdi')?.textContent,art.querySelectorAll('.dense-theory-layout').length,art.querySelectorAll('.long-formula-row:has(.long-formula-trigger)').length];})()`;
  for(const domain of ['Runtime','Page','Network'])await call(domain+'.enable');
  await call('Page.addScriptToEvaluateOnNewDocument',{source:`if(navigator.serviceWorker)navigator.serviceWorker.register=()=>Promise.reject(new Error('Workers tested by dedicated PWA suite'))`});
  await call('Fetch.enable',{patterns:[{urlPattern:'*'}]});
@@ -84,7 +84,7 @@ try{
    if(before){await go('before',lesson);await align(marker(lesson,'before'),lesson==='e9'?260:195);await shot(`${lesson}-${width}-before`);if(lesson==='e9')assert.deepEqual(await js(controls),['ΔS = ΔHtr / Ttr','ΔG° = −RT ln K',1,0]);}
    await go('after',lesson);await until(`!!${row}`);
    if(lesson==='e9')assert.deepEqual(await js(controls),['ΔS = ΔHtr / Ttr','ΔG° = −RT ln K',1,1]);
-   else assert.equal(await js(`${region(lesson,'after')}.querySelectorAll('.split-eq').length`),1,'the other existing box stays in place');
+   else assert.equal(await js(`${region(lesson,'after')}.querySelectorAll('.split-eq').length`),2,'both existing boxes retain their layout');
    await align(marker(lesson,'after'),lesson==='e9'?260:195);
    if(screens)await shot(`${lesson}-${width}-row`);
    await align(row,mobile?Math.round(height*.32):195);
@@ -113,5 +113,30 @@ try{
  for(const [tab,selector] of [[2,'.worked'],[3,'.question']]){
   await js(`document.querySelector('.tabs button:nth-child(${tab})').click()`);await until(`!!document.querySelector('${selector}')`);assert.equal(await js(`!!${row}`),false);
  }
+ const e9route=routes.e9;
+ await call('Emulation.setDeviceMetricsOverride',{width:320,height:860,deviceScaleFactor:1,mobile:true});
+ await go('after','e9');
+ const plain="[...document.querySelectorAll('.long-formula-plain')].find(row=>row.textContent.includes('ΔG = ΔH'))";
+ assert.ok(await js(`!!(${plain})&&!(${plain}).querySelector('button')`),'a real unreviewed theory formula gets a row without a pill');
+ await align(plain,260);await shot('e9-320-unreviewed-theory');
+ await js("document.querySelector('.tabs button:nth-child(2)').click()");await until("!!document.querySelector('.worked')");
+ assert.equal(await js("document.querySelectorAll('.worked .long-formula-plain').length"),0);
+ await js("document.querySelector('.worked button.secondary').click()");await until("!!document.querySelector('.worked .solution .long-formula-plain')");
+ const work="document.querySelector('.worked .solution .long-formula-plain')";
+ assert.ok(await js(`${work}.textContent.includes('385.6')&&!${work}.querySelector('button')&&document.documentElement.scrollWidth<=innerWidth+1`));
+ await align(work,260);await shot('e9-320-worked-reveal');
+ await js("document.querySelector('.worked button.secondary').click()");await until(`!${work}`);
+ const quizHash=e9route+'/quiz/4';
+ await call('Page.navigate',{url:`${builds.after.origin}${prefix}?visit=${++visits}#${quizHash}`});
+ await until(`document.querySelector('.app')?.dataset.route===${JSON.stringify(quizHash)}&&!!document.querySelector('.question .choices')`);
+ assert.equal(await js("document.querySelectorAll('.question .long-formula-row').length"),0);
+ await js("document.querySelector('.question .choices button:nth-child(2)').click()");
+ await until("!document.querySelector('.question .check-answer').disabled");
+ await js("document.querySelector('.question .check-answer').click()");
+ await until("!!document.querySelector('.question .feedback .long-formula-plain')");
+ const quiz="document.querySelector('.question .feedback .long-formula-plain')";
+ assert.ok(await js(`${quiz}.textContent.includes('RT ln(Q/K)')&&!${quiz}.querySelector('button')`));
+ await align(quiz,320);await shot('e9-320-quiz-reveal');
+ console.log('Unreviewed theory and worked/quiz reveal passed at 320px without exposing rows or pills before reveal.');
  assert.deepEqual(exceptions,[]);
 }finally{ws?.close();chrome?.kill();for(const {server} of Object.values(builds))server.close();await rm(profile,{recursive:true,force:true,maxRetries:5,retryDelay:200});}

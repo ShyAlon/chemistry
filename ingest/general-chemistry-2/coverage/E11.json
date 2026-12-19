@@ -21,16 +21,7 @@
   "agent-01M8PAM8CJHSTG6R35CGBNGH39"
  ],
  "semanticReview": {
-  "status": "done",
-  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
-  "sourceSha256": "21c5d274a428c7a32abcf8db2fe6aad50284fc60f4efb93a3b4edeb7a63cf720",
-  "contentSha256": "c4858cac0249793e8f60b9da7cb374c88df6e53083518bc7487df85ece9f767b",
-  "unitMapSha256": "a90ae8590d082b88133ea4e00e9a3e8de67f0d89a99335b92a1a3562a05d92e5",
-  "figuresSha256": "d39a7678e317ab582b4c10e309200e220c8db8a8d5a7c180fd2c6710f49ea39c",
-  "adminPagesAttested": [
-   28,
-   29
-  ]
+  "status": "pending"
  },
  "pages": [
   {
@@ -72,12 +63,13 @@
      "id": "p03.u1",
      "kind": "figure",
      "disposition": "adapted",
-     "label": "orientation: N2O + NO favorable and unfavorable collisions",
+     "label": "Orientation and oxygen transfer in N₂O + NO",
      "targets": [
       "theory:E11-t02",
-      "theory:E11-t03"
+      "theory:E11-t03",
+      "theory:E11-t37"
      ],
-     "rationale": "Figure not reproduced; t3 describes the favorable and unfavorable orientation in words."
+     "rationale": "Draws one favorable and one unfavorable approach, with oxygen transfer possible only when energy is sufficient."
     }
    ]
   },
@@ -88,11 +80,13 @@
     {
      "id": "p04.u1",
      "kind": "concept",
-     "disposition": "covered",
-     "label": "only collisions with high enough kinetic energy react",
+     "disposition": "adapted",
+     "label": "Temperature and the fraction above the activation threshold",
      "targets": [
-      "theory:E11-t02"
-     ]
+      "theory:E11-t02",
+      "theory:E11-t38"
+     ],
+     "rationale": "Two normalized schematic distributions show that the hotter sample has a larger fraction above the same threshold."
     }
    ]
   },
@@ -104,12 +98,13 @@
      "id": "p05.u1",
      "kind": "figure",
      "disposition": "adapted",
-     "label": "reaction profile with transition state, Ea 209 and 348 kJ, dH -139 kJ",
+     "label": "Forward and reverse activation barriers from one peak",
      "targets": [
       "theory:E11-t05",
-      "worked:10"
+      "worked:10",
+      "theory:E11-t39"
      ],
-     "rationale": "Figure not reproduced; W10 uses its numbers and t5 describes the transition state."
+     "rationale": "Original profile uses the deck example with 209 and 348 kJ/mol and keeps the endpoint difference visible."
     }
    ]
   },
@@ -120,12 +115,14 @@
     {
      "id": "p06.u1",
      "kind": "concept",
-     "disposition": "covered",
-     "label": "transition state, forward and reverse profile, dH = Ea fwd - Ea rev",
+     "disposition": "adapted",
+     "label": "Forward and reverse activation barriers and reaction enthalpy",
      "targets": [
       "theory:E11-t05",
-      "theory:E11-t06"
-     ]
+      "theory:E11-t06",
+      "theory:E11-t39"
+     ],
+     "rationale": "The profile labels both barriers from their own endpoint and connects their difference to the signed enthalpy change."
     }
    ]
   },
@@ -152,12 +149,13 @@
      "id": "p08.u1",
      "kind": "figure",
      "disposition": "adapted",
-     "label": "Arrhenius plot for N2O5 in CCl4: slope -1.2e4 K and Ea",
+     "label": "Arrhenius line: slope on reciprocal-temperature axes",
      "targets": [
       "theory:E11-t09",
-      "worked:11"
+      "worked:11",
+      "theory:E11-t40"
      ],
-     "rationale": "Plot not reproduced. Slide Ea 1.06e2 kJ is not consistent with the plotted slope (about 103 kJ); stated in t9 and W11."
+     "rationale": "Authored points show how to read a slope of −12000 K. They are not reported as measured deck data."
     }
    ]
   },
@@ -251,12 +249,14 @@
     {
      "id": "p14.u1",
      "kind": "concept",
-     "disposition": "covered",
-     "label": "transition state versus intermediate",
+     "disposition": "adapted",
+     "label": "Two local barriers and a reaction intermediate",
      "targets": [
       "theory:E11-t05",
-      "theory:E11-t13"
-     ]
+      "theory:E11-t13",
+      "theory:E11-t41"
+     ],
+     "rationale": "An original two-step diagram measures each barrier from the preceding minimum and places the intermediate between peaks."
     }
    ]
   },
@@ -363,12 +363,13 @@
      "id": "p21.u1",
      "kind": "figure",
      "disposition": "adapted",
-     "label": "homogeneous catalysis profile and acid-catalyzed decomposition of formic acid",
+     "label": "One uncatalyzed peak and a multi-step catalytic profile",
      "targets": [
       "theory:E11-t22",
-      "theory:E11-t27"
+      "theory:E11-t27",
+      "theory:E11-t42"
      ],
-     "rationale": "Figure not reproduced; t27 gives the steps in words."
+     "rationale": "Compares paths with the same start and end; the added intermediate minima do not change reaction enthalpy."
     }
    ]
   },
@@ -411,11 +412,12 @@
      "id": "p24.u1",
      "kind": "figure",
      "disposition": "adapted",
-     "label": "CO + NO on a Rh surface: adsorption, reaction, desorption, profile",
+     "label": "Adsorption, surface reaction and desorption on rhodium",
      "targets": [
-      "theory:E11-t24"
+      "theory:E11-t24",
+      "theory:E11-t43"
      ],
-     "rationale": "Figure not reproduced; t24 states adsorption on active sites and the Rh converter example."
+     "rationale": "An atom-balanced simplified sequence shows adsorbed species and gas products leaving the surface."
     }
    ]
   },
@@ -426,12 +428,14 @@
     {
      "id": "p25.u1",
      "kind": "concept",
-     "disposition": "covered",
-     "label": "enzyme catalysis: E + S <-> ES -> E + P",
+     "disposition": "adapted",
+     "label": "Enzyme active site, binding and product release",
      "targets": [
       "theory:E11-t25",
-      "theory:E11-t29"
-     ]
+      "theory:E11-t29",
+      "theory:E11-t44"
+     ],
+     "rationale": "An original active-site sketch connects reversible substrate binding and product release to the rate scheme."
     }
    ]
   },

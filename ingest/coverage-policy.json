@@ -198,6 +198,31 @@
     "package.json",
     "package-lock.json"
    ]
+  },
+  "general-chemistry-2/E10": {
+   "roots": [
+    "figures.jsx",
+    "style.css",
+    "RecitationBlocks.jsx",
+    "figures-gc2-visual-e10.jsx"
+   ],
+   "extraFiles": [
+    "package.json",
+    "package-lock.json"
+   ]
+  },
+  "general-chemistry-2/E11": {
+   "roots": [
+    "figures.jsx",
+    "style.css",
+    "figures-gc2-visual-e11.jsx",
+    "figures-gc2-visual-e11b.jsx",
+    "figures-gc2-visual-kinetics.jsx"
+   ],
+   "extraFiles": [
+    "package.json",
+    "package-lock.json"
+   ]
   }
  },
  "legacyUnaudited": [

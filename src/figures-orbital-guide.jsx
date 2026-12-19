@@ -22,7 +22,7 @@ export function orbitalGuideState(electrons,family){
 }
 function OrbitalDiagram({name,electrons,family}){
  const {levels,bonding,antibonding,unpaired,order}=orbitalGuideState(electrons,family);
- return <Fig viewBox="0 0 440 580" label={`דיאגרמת ערכיות של ${name}: ${electrons} אלקטרונים, ${bonding} קושרים, ${antibonding} אנטי־קושרים, סדר קשר ${order}, ${unpaired} אלקטרונים לא־מזווגים. אנרגיה עולה למעלה; מרווחי הרמות סכמטיים.`}><g transform="translate(0 80)">
+ return <Fig viewBox="0 0 440 580" label={`דיאגרמת ערכיות של ${name}: ${electrons} אלקטרונים, ${bonding} קושרים, ${antibonding} אנטי־קושרים, סדר קשר ${order}, ${unpaired===1?'אלקטרון לא־מזווג אחד':`${unpaired} אלקטרונים לא־מזווגים`}. אנרגיה עולה למעלה; מרווחי הרמות סכמטיים.`}><g transform="translate(0 80)">
   <T x={220} y={26} ltr size={20} fill={C.ink}>{name}</T>
   <T x={220} y={53} size={12} fill={C.mut}>כל קו הוא אורביטל; כל חץ הוא אלקטרון</T>
   <Arrow x1={38} y1={370} x2={38} y2={83} stroke={C.mut} id={'guide-E-'+name}/>
@@ -39,13 +39,13 @@ function OrbitalDiagram({name,electrons,family}){
   })}
   <T x={220} y={396} size={13} fill={C.ink}>{bonding} קושרים · {antibonding} אנטי־קושרים</T>
   <T x={220} y={425} ltr size={17} fill={GREEN}>BO = ({bonding} − {antibonding}) / 2 = {order}</T>
-  <T x={220} y={453} size={13} fill={C.ink}>{unpaired?`${unpaired} לא־מזווגים: פאראמגנטי`:'כל האלקטרונים מזווגים: דיאמגנטי'}</T>
-  <T x={220} y={483} size={11} fill={C.mut}>סדר רמות סכמטי; ליבה אינה מוצגת במחזור השני</T>
+  <T x={220} y={453} size={13} fill={C.ink}>{unpaired===1?'אלקטרון לא־מזווג אחד: פאראמגנטי':unpaired?`${unpaired} לא־מזווגים: פאראמגנטי`:'כל האלקטרונים מזווגים: דיאמגנטי'}</T>
+  <T x={220} y={483} size={11} fill={C.mut}>{family==='s'?'סדר הרמות סכמטי. שני האורביטלים בדיאגרמה נבנים מאורביטלי 1s של אטומי המימן.':'מרווחי האנרגיה סכמטיים; אורביטלי הליבה אינם מוצגים.'}</T>
  </g></Fig>;
 }
 function OxygenIonComparison(){
  const species=[['O₂⁺',11],['O₂',12],['O₂⁻',13],['O₂²⁻',14]];
- return <Fig viewBox="0 0 440 465" label="השוואת יוני החמצן: מספר אלקטרוני π כוכבית הוא 1, 2, 3, 4; סדר הקשר בהתאמה 2.5, 2, 1.5, 1. כלל הונד משאיר שני אלקטרונים לא־מזווגים בחמצן הניטרלי."><g transform="translate(0 80)">
+ return <Fig viewBox="0 0 440 465" label="השוואת O₂ ויוניו. בסדר O₂⁺, O₂, O₂⁻ ו־O₂²⁻ יש באורביטלי π* אלקטרון אחד, שניים, שלושה וארבעה; סדרי הקשר הם בהתאמה 2.5, 2, 1.5 ו־1. ב־O₂ הניטרלי יש שני אלקטרונים לא־מזווגים."><g transform="translate(0 80)">
   <T x={220} y={24} size={16} fill={C.ink}>אותן רמות נמוכות, מילוי π* משתנה</T>
   <T x={70} y={58} size={13}>מין</T><T x={212} y={58} ltr size={14}>π*2p</T><T x={373} y={58} ltr size={14}>BO</T>
   {species.map(([name,n],i)=>{const s=orbitalGuideState(n,'oxygen');const fill=s.levels.find(l=>l.label==='π*2p').fill,y=105+i*62;return <g key={name}>
@@ -53,13 +53,13 @@ function OxygenIonComparison(){
    {fill.map((e,j)=><g key={j}><L x1={155+j*80} y1={y+5} x2={205+j*80} y2={y+5} stroke={ANTI} w={2}/><T x={180+j*80} y={y-5} ltr size={20} fill={C.ink}>{pair(e)}</T></g>)}
    <T x={373} y={y} ltr size={19} fill={GREEN}>{s.order}</T>
   </g>})}
-  <T x={220} y={351} size={12} fill={C.mut}>כל אלקטרון נוסף ב־π* מפחית את BO בחצי</T>
+  <T x={220} y={351} size={12} fill={C.mut}>כל אלקטרון נוסף באורביטלי π* מפחית את סדר הקשר ב־0.5</T>
   <T x={220} y={375} size={11} fill={C.mut}>עשרת האלקטרונים ברמות הנמוכות אינם משתנים</T>
  </g></Fig>;
 }
 function VseprComparison(){
- return <Fig viewBox="0 0 440 535" label="השוואת VSEPR בהיטלים סכמטיים: CO₂ קווי עם שני אזורים; H₂O זוויתי עם שני קשרים ושני זוגות לא־קושרים; NH₃ פירמידלי עם שלושה קשרים וזוג לא־קושר. נקודות הן זוגות לא־קושרים."><g transform="translate(0 80)">
-  <T x={220} y={25} size={16} fill={C.ink}>סופרים אזורים, ואז מתארים אטומים</T>
+ return <Fig viewBox="0 0 440 535" label="CO₂: צורה קווית ושני אזורים. H₂O: צורה זוויתית, שני קשרים ושני זוגות לא־קושרים. NH₃: פירמידה משולשת, שלושה קשרים וזוג לא־קושר אחד. כל צמד נקודות מייצג זוג לא־קושר על האטום המרכזי."><g transform="translate(0 80)">
+  <T x={220} y={25} size={16} fill={C.ink}>סופרים אזורי אלקטרונים, ואז קובעים את הצורה המולקולרית.</T>
   <T x={57} y={93} ltr size={17} fill={C.ink}>CO₂</T>
   <T x={200} y={93} ltr size={20} fill={BOND}>O=C=O</T>
   <T x={355} y={88} ltr size={15}>AX₂</T><T x={355} y={111} size={12}>קווית</T>
@@ -74,7 +74,7 @@ function VseprComparison(){
   <T x={200} y={338} ltr size={19} fill={C.ink}>N</T><T x={137} y={392} ltr size={18}>H</T><T x={263} y={392} ltr size={18}>H</T><T x={200} y={416} ltr size={18}>H</T>
   <Dot cx={196} cy={311} r={2.5} fill={GREEN}/><Dot cx={204} cy={311} r={2.5} fill={GREEN}/>
   <T x={355} y={350} ltr size={15}>AX₃E</T><T x={355} y={374} size={12}>פירמידה משולשת</T>
-  <T x={220} y={443} size={11} fill={C.mut}>היטלים סכמטיים; הנקודות הן זוגות לא־קושרים על המרכז</T>
+  <T x={220} y={443} size={11} fill={C.mut}>היטלים סכמטיים; כל צמד נקודות מייצג זוג לא־קושר</T>
  </g></Fig>;
 }
 const diagram=(name,electrons,family)=>function GuideFigure(){return <OrbitalDiagram name={name} electrons={electrons} family={family}/>};

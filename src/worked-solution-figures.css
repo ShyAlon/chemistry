@@ -1,0 +1,22 @@
+/* In the narrower worked card, a zoom button over the SVG can hide a ligand. */
+.worked-figure-placement > .figure-block > .fig-zoom {
+  position: static;
+  display: block;
+  margin-inline-end: auto;
+  margin-block-end: 0.5rem;
+}
+
+.worked-orbital-configuration {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25em 0.6em;
+  align-items: baseline;
+  justify-content: center;
+  margin-block: 0.75em;
+  font-size: 1.125rem;
+}
+
+.worked-orbital-configuration > span {
+  white-space: nowrap;
+  unicode-bidi: isolate;
+}

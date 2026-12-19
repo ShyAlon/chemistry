@@ -21,7 +21,16 @@
   "agent-01M8PAM8CJHSTG6R35CGBNGH39"
  ],
  "semanticReview": {
-  "status": "pending"
+  "status": "done",
+  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
+  "sourceSha256": "a43fe54aab62870dc693946fd1322066b02e085161e609c37c885c325c7a15d2",
+  "contentSha256": "71186e375cb775a34a4e391a4912c594961798fa2fcae235cc185b3428d029d6",
+  "unitMapSha256": "f476ffb9530e67a36684fa915bf92178c3055d3e5952f537a3900ac3d96f0ac9",
+  "figuresSha256": "5d4cfecef33590a9de8d35b6c67c2e588337f07259418eaa90d03eb9b658dff6",
+  "adminPagesAttested": [
+   13,
+   47
+  ]
  },
  "pages": [
   {

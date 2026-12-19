@@ -1,0 +1,68 @@
+import React,{useState} from 'react';
+import {bidiElement} from './bidi-display.js';
+import {SourceTooltip} from './SourceTooltip.jsx';
+import './paper-nano-perovskite.css';
+
+export function PerovskiteProse({text}){
+ const tokens=/(\b(?:Voc|Jsc|FF) = \d+(?:[.,]\d+)*(?: V| mA\/cm²|%)|\d+(?:[.,]\d+)*(?:\s(?:mA\/cm²|mW\/cm²|cm²|µm|eV|nm|ns|V)|%)|\bPCE = Voc × Jsc × FF \/ Pin\b|\bVoc × Jsc\b|\b(?:PEDOT:PSS|TOF-SIMS|Voc|Jsc|EQE|HTL|KPFM|XPS|PCE|MPP|UPS|JET|FF|SA|Eg|J–V)\b|NH₃⁺|SO₃⁻|Pb–Sn)/gu;
+ return text.split(/(\*\*[^*]+\*\*)/u).map((part,i)=>{
+  const inline=(i%2?part.slice(2,-2):part).split(tokens).map((token,j)=>j%2?<bdi dir="ltr" className="pv-ltr-token" key={j}>{token}</bdi>:token);
+  return i%2?<strong key={i}>{inline}</strong>:<React.Fragment key={i}>{inline}</React.Fragment>;
+ });
+}
+export function PerovskiteTerm({entry}){
+ return <SourceTooltip label={entry.term} triggerText={entry.term} triggerClass="pv-term-trigger"><p><PerovskiteProse text={entry.definition}/></p></SourceTooltip>;
+}
+const photons=[
+ {wave:'500',label:'500 nm',energy:'2.48',layer:'front',answer:'האנרגיה מעל שני הפערים. האור פוגש את התא הקדמי קודם, והוא יכול לבלוע את הפוטון.'},
+ {wave:'850',label:'850 nm',energy:'1.46',layer:'back',answer:'האנרגיה מתחת לפער הקדמי ומעל לפער האחורי. התא האחורי יכול לבלוע את הפוטון.'},
+ {wave:'1100',label:'1,100 nm',energy:'1.13',layer:null,answer:'האנרגיה מתחת לשני הפערים. במודל הסף, אף אחד מתאי המשנה אינו בולע את הפוטון.'},
+];
+function PhotonFigure({term}){
+ const [index,setIndex]=useState(1),p=photons[index];
+ return <figure className="pv-figure pv-photon" aria-label="המחשת מעבר פוטון דרך שני בולעים">
+  <div className="pv-controls" role="group" aria-label="בחירת אורך גל">{photons.map((x,i)=><button type="button" key={x.wave} data-wave={x.wave} aria-pressed={i===index} onClick={()=>setIndex(i)}><bdi dir="ltr">{x.label}</bdi></button>)}</div>
+  <div className="pv-stack" data-wave={p.wave}>
+   <div className="pv-energy"><bdi dir="ltr">{p.label} ≈ {p.energy} eV</bdi><span aria-hidden="true"> ↓</span></div>
+   <div className="pv-layer pv-front" data-active={p.layer==='front'}><strong>תא קדמי · פער רחב</strong><bdi dir="ltr">≈1.78 eV</bdi></div>
+   <div className="pv-contact">שכבת חיבור · שני תאי המשנה בטור</div>
+   <div className="pv-layer pv-back" data-active={p.layer==='back'}><strong>תא אחורי · פער צר</strong><bdi dir="ltr">≈1.25 eV</bdi></div>
+  </div>
+  <p className="pv-explain" aria-live="polite">{p.answer}</p>
+  <figcaption>מודל סף אידאלי, לא עקומת בליעה מדודה. גם מעל הסף הבליעה אינה בהכרח מלאה. עמ׳ 600, 605 · איור 4a,e.</figcaption>
+  <div className="pv-terms"><PerovskiteTerm entry={term}/></div>
+ </figure>;
+}
+function InterfaceFigure({terms}){
+ const [treated,setTreated]=useState(true);
+ return <figure className="pv-figure pv-interface" aria-label="השוואת הממשק הקבור עם טיפול ובלעדיו">
+  <p className="pv-tag">הסבר סכמטי המבוסס על מדידות והדמיות, לא תצפית ישירה בתנועת נשא.</p>
+  <div className="pv-controls" role="group" aria-label="בחירת טיפול בממשק"><button type="button" aria-pressed={!treated} onClick={()=>setTreated(false)}>ללא טיפול</button><button type="button" aria-pressed={treated} onClick={()=>setTreated(true)}>עם טיפול ב־<bdi dir="ltr">SA</bdi></button></div>
+  <div className="pv-junction" data-interface={treated?'sa':'control'}>
+   <div className="pv-material"><strong>פרובסקיט אחורי</strong><bdi dir="ltr">Pb–Sn</bdi></div>
+   <div className="pv-molecule">{treated?<><div className="pv-ends" dir="ltr" aria-label="סולפונט פונה לשכבת הולכת החורים, ואמוניום פונה לפרובסקיט"><bdi>SO₃<sup>−</sup></bdi><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5 17.4 5.75 17.4 14.25 10 18.5 2.6 14.25 2.6 5.75Z"/></svg><bdi>NH₃<sup>+</sup></bdi></div><small>טבעת בנזן</small></>:<strong>פגמים בממשק</strong>}</div>
+   <div className="pv-material"><strong>הולכת חורים</strong><bdi dir="ltr">PEDOT:PSS</bdi></div>
+  </div>
+  <div className="pv-paths" aria-live="polite"><div><strong>חורים</strong><span>{treated?'עוברים ביתר קלות לשכבת הולכת החורים.':'מלכודות ויישור רמות פחות נוח עלולים להפריע לחילוץ.'}</span></div><div><strong>אלקטרונים</strong><span>{treated?'לפי המודל, פחות אלקטרונים מגיעים לממשק.':'אם יגיעו למלכודות יחד עם חורים, תיתכן רקומבינציה.'}</span></div></div>
+  <details className="pv-predict"><summary>למה חשוב שגם פחות אלקטרונים יגיעו לממשק?</summary><p>כדי שתתרחש רקומבינציה צריך גם אלקטרון וגם חור. לפי המודל, פחות אלקטרונים בממשק מפחיתים את הסיכוי לאיבוד חורים לפני שהם מחולצים.</p></details>
+  <figcaption>הסידור המועדף הוסק משילוב מדידות והדמיות. טבעת הבנזן סכמטית, לא בקנה מידה. עמ׳ 601–602 · איור 1f.</figcaption>
+  <div className="pv-terms">{terms.map(entry=><PerovskiteTerm key={entry.term} entry={entry}/>)}</div>
+ </figure>;
+}
+export const PerovskiteReadingFigure=({id,terms})=>id==='light'?<PhotonFigure term={terms[0]}/>:id==='interface'?<InterfaceFigure terms={terms.slice(1,3)}/>:null;
+
+function EfficiencyCard({value,label,area,locator}){
+ return <div className="pv-metric"><strong><bdi dir="ltr">{value}%</bdi></strong><span>{label}</span>{area&&<span>שטח מפתח <bdi dir="ltr">≈{area} cm²</bdi></span>}<small>{locator}</small></div>;
+}
+export function PerovskiteEfficiency({term}){
+ return <figure className="panel paper-section pv-figure pv-efficiency">
+  <h2>אותה כותרת, ארבע מדידות שונות</h2>
+  <h3>אותו תא מצטיין במעבדת החוקרים</h3>
+  <div className="pv-values"><EfficiencyCard value="30.6" label="סריקה בכיוון ההפוך" locator="איור 4d"/><EfficiencyCard value="30.2" label="מדידת מצב יציב" locator="איור משלים 54"/></div>
+  <h3>מדידות עצמאיות ב־<bdi dir="ltr">JET</bdi></h3>
+  <div className="pv-values pv-certified"><EfficiencyCard value="30.1" label="יעילות מיוצבת" area="0.049" locator="איור משלים 56"/><EfficiencyCard value="29.6" label="יעילות מיוצבת" area="1.07" locator="איור משלים 60"/></div>
+  <div className="pv-terms"><PerovskiteTerm entry={term}/></div>
+  <details className="pv-predict"><summary>איזו מדידה עצמאית מתייחסת לשטח של כסמ״ר?</summary><p><bdi dir="ltr">29.6%</bdi> יעילות מיוצבת שנמדדה ב־<bdi dir="ltr">JET</bdi> בשטח מפתח של כ־<bdi dir="ltr">1.07 cm²</bdi>.</p></details>
+  <figcaption>ארבעת הערכים אינם סדרת מדידות לאורך זמן. בתא גדול במעבדת החוקרים התקבלה יעילות של <bdi dir="ltr">29.6%</bdi> מעקומת צפיפות זרם–מתח (<bdi dir="ltr">J–V</bdi>), בשטח מפתח של <bdi dir="ltr">1.05 cm²</bdi> (עמ׳ 606; איור משלים 58a).</figcaption>
+ </figure>;
+}

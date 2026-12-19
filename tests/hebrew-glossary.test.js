@@ -14,8 +14,10 @@ const hits=[];
 // Only the known journal folios get a pass; Hebrew spelling and course references
 // continue to be checked throughout those same files.
 const nuclearPaperCitationFiles=new Set(['src/paper-nuclear-co2.js','src/PaperNuclearFigures.jsx','src/PaperDiscussion.jsx']);
+const perovskiteCitationFiles=new Set(['src/paper-nano-perovskite.js','src/PaperPerovskiteFigures.jsx']);
 const check=(text,where)=>{if(!/[\u0590-\u05ff]/.test(text))return;for(const r of rules){
- const candidate=r.term==='slide'&&nuclearPaperCitationFiles.has(where.split(':')[0])?text.replace(/עמ׳ 42[4-9](?!\d)/g,''):text;
+ const file=where.split(':')[0];
+ const candidate=r.term!=='slide'?text:nuclearPaperCitationFiles.has(file)?text.replace(/עמ׳ 42[4-9](?!\d)/g,''):perovskiteCitationFiles.has(file)?text.replace(/עמ׳ 60[0-6](?!\d)/g,''):text;
  const m=r.re.exec(candidate);if(m)hits.push(`${where}: [${r.term}] "${m[0]}" (use ${r.preferred}) ...${candidate.slice(Math.max(0,m.index-25),m.index+m[0].length+25).replace(/\n/g,' ')}`);
 }};
 const walk=(v,where)=>{if(typeof v==='string')return check(v,where);if(Array.isArray(v))v.forEach((x,i)=>walk(x,where+'/'+i));else if(v&&typeof v==='object')for(const [k,x]of Object.entries(v)){if(skipKeys.has(k))continue;walk(x,where+'/'+k)}};

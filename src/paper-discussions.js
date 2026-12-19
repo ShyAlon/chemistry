@@ -1,6 +1,9 @@
 import {nuclearCo2Paper} from './paper-nuclear-co2.js';
+import {perovskitePaper} from './paper-nano-perovskite.js';
 
 export const paperSources={
+ perovskite:{label:'Lin, Gao, Lou et al. · Nature 648 (2025), 600–606 · DOI 10.1038/s41586-025-09773-7',url:'https://www.nature.com/articles/s41586-025-09773-7'},
+ perovskiteSupplement:{label:'מידע משלים אצל המו״ל',url:'https://media.springernature.com/original/springer-static/esm/art%3A10.1038%2Fs41586-025-09773-7/MediaObjects/41586_2025_9773_MOESM1_ESM.pdf'},
  nuclearCo2:{label:'Morco, Diaz & Ramirez-Corredores · Sustainable Energy & Fuels 9 (2025), 424–431',url:'https://pubs.rsc.org/en/Content/ArticleLanding/2025/SE/D4SE00484A'},
  shape:{label:'Rozenberg, Perez & Zitoun (2026)',url:'https://link.springer.com/article/10.1007/s11051-026-06778-9'},
  pbse:{label:'Campos et al., JACS 139, 2296-2305 (2017)',url:'https://pubs.acs.org/doi/10.1021/jacs.6b11021'},
@@ -91,7 +94,7 @@ const nanoPapers=[{
  ]
 }];
 const papersByCourse={
- nano:nanoPapers.map(paper=>({...paper,courseId:'nano'})),
+ nano:[...nanoPapers.map(paper=>({...paper,courseId:'nano'})),perovskitePaper],
  nuclear:[nuclearCo2Paper],
 };
 export const papers=Object.values(papersByCourse).flat();

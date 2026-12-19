@@ -1,6 +1,6 @@
 import {bidiElement} from './bidi-react.js';
 import React from 'react';
-import {C,T,L,Dot,Fig,Curve} from './figures-core.jsx';
+import {C,T,L,Dot,Fig,Curve,Arrow} from './figures-core.jsx';
 import {AnimatedFigure,seg,lerp} from './anim-core.jsx';
 // Thermodynamics II visuals: counting microstates, the Gibbs line against temperature, and K from the free energy.
 // Every number is computed from the lesson's own relations (2^N divisions, G = H - TS, K = exp(-G/RT)).
@@ -111,5 +111,49 @@ export function DgKLadder({accent}){
   </Fig>;
 }
 
-export const gc2E9Figures={'ent-microstates':EntMicrostates,'gibbs-temp':GibbsTemp,'dg-k-ladder':DgKLadder};
-export const gc2E9Schematic=new Set([]);
+// Total G versus extent: slopes give reaction Gibbs energy, not activation barriers.
+export function GibbsEquilibriumMinimum({accent}){
+  return <Fig viewBox="0 0 560 370" label="גרף סכמטי של G הכולל מול התקדמות התגובה. משמאל למינימום השיפוע שלילי והכיוון הישיר מועדף; מימין השיפוע חיובי והכיוון ההפוך מועדף. במינימום ΔG של התגובה הוא אפס, אך G הכולל אינו בהכרח אפס.">
+    <T x={280} y={24} size={14} fill={C.ink}>שיווי משקל: מינימום של G הכולל</T>
+    <Arrow x1={65} y1={290} x2={510} y2={290} stroke={C.mut}/>
+    <Arrow x1={65} y1={290} x2={65} y2={55} stroke={C.mut}/>
+    <T x={40} y={65} ltr size={13} fill={C.ink}>G</T>
+    <Curve d="M95,85 Q280,415 470,85" stroke={accent||BLUE} w={3}/>
+    <Dot cx={281} cy={250} r={5} fill={GREEN}/>
+    <Arrow x1={150} y1={145} x2={220} y2={216} stroke={GREEN}/>
+    <Arrow x1={420} y1={145} x2={350} y2={216} stroke={GREEN}/>
+    <T x={157} y={105} ltr size={12} fill={accent||BLUE}>ΔG_rxn &lt; 0</T>
+    <T x={405} y={105} ltr size={12} fill={C.warn}>ΔG_rxn &gt; 0</T>
+    <T x={280} y={225} ltr size={12} fill={GREEN}>ΔG_rxn = 0</T>
+    <T x={165} y={265} size={11} fill={C.mut}>תגובה ישירה</T>
+    <T x={405} y={265} size={11} fill={C.mut}>תגובה הפוכה</T>
+    <T x={280} y={318} size={12} fill={C.ink}>מידת התקדמות התגובה →</T>
+    <T x={280} y={347} size={11} fill={C.mut}>טמפרטורה ולחץ קבועים; תרשים סכמטי</T>
+  </Fig>;
+}
+
+// All levels preserve 2 C, 6 H, 7 O atoms; diagram heights are schematic.
+export function GibbsHessEthanol({accent}){
+  const levels=[{y:75,label:'2C(s, graphite) + 3H₂(g) + 3.5O₂(g)',color:C.ink},
+    {y:160,label:'C₂H₅OH(l) + 3O₂(g)',color:accent||BLUE},
+    {y:320,label:'2CO₂(g) + 3H₂O(l)',color:GREEN}];
+  return <Fig viewBox="0 0 560 425" label="מעגל חוק הס באנרגיית גיבס ב־298 קלווין. יצירת אתנול: מינוס 174.8 קילוג׳ול; בעירתו: מינוס 1325.3. הסכום מינוס 1500.1 שווה לבעירת היסודות ישירות. גובה המפלסים סכמטי.">
+    <T x={280} y={23} size={14} fill={C.ink}>חוק הס: גם ערכי ΔG° מתחברים</T>
+    {levels.map(({y,label,color})=><g key={label}>
+      <L x1={150} y1={y} x2={410} y2={y} stroke={color} w={2}/>
+      <T x={280} y={y-13} ltr size={11} fill={color}>{label}</T>
+    </g>)}
+    <Arrow x1={138} y1={75} x2={138} y2={160} stroke={accent||BLUE}/>
+    <T x={71} y={120} ltr size={11} fill={accent||BLUE}>−174.8 kJ</T>
+    <Arrow x1={138} y1={160} x2={138} y2={320} stroke={C.warn}/>
+    <T x={71} y={242} ltr size={11} fill={C.warn}>−1325.3 kJ</T>
+    <Arrow x1={423} y1={75} x2={423} y2={320} stroke={GREEN}/>
+    <T x={490} y={202} ltr size={11} fill={GREEN}>−1500.1 kJ</T>
+    <T x={280} y={362} ltr size={12} fill={C.ink}>−174.8 + (−1325.3) = −1500.1 kJ</T>
+    <T x={280} y={390} size={11} fill={C.mut}>אותם מצבי קצה, באותה טמפרטורה</T>
+    <T x={280} y={414} size={10} fill={C.dim}>מפלסי שינוי G סטנדרטי, לא אנרגיית שפעול</T>
+  </Fig>;
+}
+
+export const gc2E9Figures={'gibbs-equilibrium-minimum':GibbsEquilibriumMinimum,'gibbs-hess-ethanol':GibbsHessEthanol,'ent-microstates':EntMicrostates,'gibbs-temp':GibbsTemp,'dg-k-ladder':DgKLadder};
+export const gc2E9Schematic=new Set(['gibbs-equilibrium-minimum','gibbs-hess-ethanol']);

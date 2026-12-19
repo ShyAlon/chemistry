@@ -1800,5 +1800,15 @@
   "labels": [],
   "allowContainment": false,
   "allowOverlaps": []
+ },
+ "gc2v:gibbs-equilibrium-minimum": {
+  "labels": [],
+  "allowContainment": false,
+  "allowOverlaps": []
+ },
+ "gc2v:gibbs-hess-ethanol": {
+  "labels": [],
+  "allowContainment": false,
+  "allowOverlaps": []
  }
 }

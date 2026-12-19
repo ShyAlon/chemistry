@@ -30,9 +30,9 @@
   "status": "done",
   "reviewer": "01M8GEVBDSEA5PPXE7N970KQYF",
   "sourceSha256": "c20933f5d5a38663503baf32a085a30696310db8fe7a6a5237e820151cafd569",
-  "contentSha256": "bb324d2715b760c655bf1cebe783696838d652dabda6d62ecf7929e6dab435e8",
-  "unitMapSha256": "9c65741b7bef49190ad55e76d5c0d145a332ec5ec687e3292494f9e8c9b19769",
-  "figuresSha256": "ff1a8a6f20caba77cdcb6ae1a5688d257f55fee02bef0273235b8d2e9f20ca83",
+  "contentSha256": "f8d3e96c1d961c318cdfc3599fde19f4b35ba7460e24a3dc45aec93785d093d1",
+  "unitMapSha256": "0e120014d14cd5f81886e3b2387b01335ad963f1fcef12feff3a1d54b2f073b9",
+  "figuresSha256": "f5ccb503bd8aa4dac643d20a030f9e516ed2a45f552283a63774f19a8f5c5962",
   "adminPagesAttested": [
    1
   ]
@@ -727,7 +727,8 @@
      "label": "enthalpy of vaporization 44.0 and of fusion 6.01 kJ/mol",
      "targets": [
       "theory:E8-t27",
-      "theory:E8-t28"
+      "theory:E8-t28",
+      "theory:E8-hess-05"
      ],
      "rationale": "Source: 44.0 kJ/mol at standard temperature and 6.01 for fusion. The 1 atm curve separately uses 40.7 at boiling and is authored."
     }
@@ -791,7 +792,8 @@
      "disposition": "covered",
      "label": "enthalpy is extensive; Hess law starts",
      "targets": [
-      "theory:E8-t35"
+      "theory:E8-t35",
+      "theory:E8-hess-01"
      ]
     }
    ]
@@ -806,7 +808,9 @@
      "disposition": "covered",
      "label": "Hess law of constant heat summation, state function",
      "targets": [
-      "theory:E8-t34"
+      "theory:E8-t34",
+      "theory:E8-hess-02",
+      "theory:E8-hess-03"
      ]
     }
    ]
@@ -856,7 +860,9 @@
      "label": "Exercise 6 solution: slide gives -104 kJ",
      "targets": [
       "worked:10",
-      "theory:E8-t36"
+      "theory:E8-t36",
+      "theory:E8-hess-02",
+      "theory:E8-hess-04"
      ],
      "rationale": "The given data (-395, -285.8, -2219) yield -109 kJ; -104 is the table-based value with CO2 -393.5. Worked 10 states this."
     }
@@ -873,7 +879,8 @@
      "label": "standard enthalpy of formation defined",
      "targets": [
       "theory:E8-t30",
-      "theory:E8-t31"
+      "theory:E8-t31",
+      "theory:E8-hess-05"
      ]
     }
    ]
@@ -904,7 +911,8 @@
      "disposition": "covered",
      "label": "absolute enthalpies unknown; formation of elements is zero",
      "targets": [
-      "theory:E8-t32"
+      "theory:E8-t32",
+      "theory:E8-hess-05"
      ]
     }
    ]
@@ -919,7 +927,8 @@
      "disposition": "covered",
      "label": "most stable forms: graphite and diamond, Br2 liquid, white and red P",
      "targets": [
-      "theory:E8-t32"
+      "theory:E8-t32",
+      "theory:E8-hess-05"
      ],
      "rationale": "Slide: P(white) to P(red) is -17.6 kJ/mol; the reference state is white P by convention although red is more stable."
     }
@@ -967,7 +976,8 @@
      "label": "standard enthalpy of reaction from formation enthalpies, NaHCO3 decomposition",
      "targets": [
       "theory:E8-t31",
-      "worked:8"
+      "worked:8",
+      "theory:E8-hess-04"
      ],
      "rationale": "Worked 8 uses table values, not slide numbers; the slide gives no numbers."
     }
@@ -1263,6 +1273,21 @@
     "theory:E8-t51"
    ],
    "rationale": "סימולטור של המחבר להפרש בין ΔH ל-ΔU: שינוי מולי הגז כפול RT, לפי הקשר של הנושא. אינו שקופית."
+  },
+  {
+   "id": "a12",
+   "targets": [
+    "theory:E8-hess-fig",
+    "worked:25"
+   ],
+   "rationale": "Original carbon enthalpy diagram and worked example. The schematic intermediate retains half a mole of oxygen; data are stated in the lesson, not taken from the source figure."
+  },
+  {
+   "id": "a13",
+   "targets": [
+    "worked:26"
+   ],
+   "rationale": "Original worked example combining water formation and vaporization at about 298 K. Phase-change context is traced to deck pp44–45; the exercise states its own given data."
   }
  ],
  "supportingSources": [

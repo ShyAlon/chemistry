@@ -27,7 +27,15 @@
   "agent-01M8PAM8CJHSTG6R35CGBNGH39"
  ],
  "semanticReview": {
-  "status": "pending"
+  "status": "done",
+  "reviewer": "01M8GEVBDSEA5PPXE7N970KQYF",
+  "sourceSha256": "c20933f5d5a38663503baf32a085a30696310db8fe7a6a5237e820151cafd569",
+  "contentSha256": "f8d3e96c1d961c318cdfc3599fde19f4b35ba7460e24a3dc45aec93785d093d1",
+  "unitMapSha256": "0e120014d14cd5f81886e3b2387b01335ad963f1fcef12feff3a1d54b2f073b9",
+  "figuresSha256": "f5ccb503bd8aa4dac643d20a030f9e516ed2a45f552283a63774f19a8f5c5962",
+  "adminPagesAttested": [
+   1
+  ]
  },
  "pages": [
   {

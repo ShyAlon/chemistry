@@ -155,7 +155,8 @@
    "roots": [
     "figures.jsx",
     "style.css",
-    "RecitationBlocks.jsx"
+    "RecitationBlocks.jsx",
+    "figures-gc2-visual-e9.jsx"
    ],
    "extraFiles": [
     "package.json",

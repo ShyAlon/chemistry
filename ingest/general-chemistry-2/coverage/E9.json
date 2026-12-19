@@ -31,9 +31,9 @@
   "status": "done",
   "reviewer": "01M8GEVBDSEA5PPXE7N970KQYF",
   "sourceSha256": "53a8179eac7d216ee2cc912ccbc5c32884771b32621fa7fa989724dd0f0aff20",
-  "contentSha256": "02ca2b03125de7211838f2d04981900ba44f29e8f1135792aa0f1eb05aa4ec81",
-  "unitMapSha256": "df961f5217112d1a867c37e8b221de91150da4a3aa3ccae9aa3e60f8943fa950",
-  "figuresSha256": "7130606b44754c144921ae6dc9888c9b32a4c868f21854cdfadb6d78ca397a48",
+  "contentSha256": "90fdd9cc14baaa51154d7c63b773a4ffaa810514175b93d366a1a98281e3d5bf",
+  "unitMapSha256": "80f240c0b415a732079559c9f2a3d08316c025b439aba1e258204e8cc73a1de5",
+  "figuresSha256": "63b057eb95a1e88e6a9a45ae7e06cc8ce5da9461dcd58514503c5c2a669c4ba1",
   "adminPagesAttested": []
  },
  "pages": [
@@ -273,7 +273,9 @@
      "disposition": "covered",
      "label": "T delta S univ = -(delta H sys - T delta S sys), G = H - TS",
      "targets": [
-      "theory:E9-t21"
+      "theory:E9-t21",
+      "theory:E9-gibbs-units",
+      "theory:E9-gibbs-signs"
      ]
     }
    ]
@@ -290,7 +292,10 @@
      "targets": [
       "theory:E9-t22",
       "theory:E9-t23",
-      "theory:E9-t24"
+      "theory:E9-t24",
+      "theory:E9-gibbs-signs",
+      "theory:E9-gibbs-sign-table",
+      "theory:E9-gibbs-extent"
      ]
     }
    ]
@@ -338,7 +343,8 @@
      "label": "standard free energy change and delta G f",
      "targets": [
       "theory:E9-t26",
-      "theory:E9-t30"
+      "theory:E9-t30",
+      "theory:E9-gibbs-hess-formation"
      ]
     }
    ]
@@ -448,7 +454,8 @@
      "disposition": "covered",
      "label": "delta G = delta G0 + RT ln Q for ammonia synthesis",
      "targets": [
-      "theory:E9-t31"
+      "theory:E9-t31",
+      "theory:E9-gibbs-roadmap"
      ]
     }
    ]
@@ -479,7 +486,8 @@
      "label": "activities and delta G0 = -RT ln K",
      "targets": [
       "theory:E9-t30",
-      "theory:E9-t32"
+      "theory:E9-t32",
+      "theory:E9-gibbs-roadmap"
      ]
     }
    ]
@@ -495,9 +503,10 @@
      "label": "forward and reverse reactions; direction of spontaneous change",
      "targets": [
       "theory:E9-t28",
-      "theory:E9-t32"
+      "theory:E9-t32",
+      "theory:E9-gibbs-extent"
      ],
-     "rationale": "G-vs-xi curves not reproduced; t28 gives the minimum-of-G wording."
+     "rationale": "The source curves are not reproduced. The direction/minimum is taught in prose; original supplementary one-curve illustration is separately recorded as a10."
     }
    ]
   },
@@ -647,7 +656,11 @@
      "targets": [
       "theory:E9-t21",
       "theory:E9-t26",
-      "theory:E9-t31"
+      "theory:E9-t31",
+      "theory:E9-gibbs-units",
+      "theory:E9-gibbs-signs",
+      "theory:E9-gibbs-sign-table",
+      "theory:E9-gibbs-roadmap"
      ]
     }
    ]
@@ -820,6 +833,40 @@
     "theory:E9-t48"
    ],
    "rationale": "Q5(b)(4) is present in the PDF text layer but not visible in the page 2 render. Theory t48 and the final part of worked 17 are an explicitly labelled adaptation."
+  },
+  {
+   "id": "a10",
+   "targets": [
+    "theory:E9-gibbs-min-fig"
+   ],
+   "rationale": "Original schematic total Gibbs energy versus reaction extent at fixed T and P; no kinetic interpretation."
+  },
+  {
+   "id": "a11",
+   "targets": [
+    "theory:E9-gibbs-hess-rules",
+    "theory:E9-gibbs-hess-hs",
+    "theory:E9-gibbs-hess-k"
+   ],
+   "rationale": "Authored extension applying state-function addition (E8 deck pp48–52) to standard Gibbs changes and dimensionless equilibrium constants."
+  },
+  {
+   "id": "a12",
+   "targets": [
+    "theory:E9-gibbs-hess-fig",
+    "worked:20",
+    "worked:21",
+    "worked:22"
+   ],
+   "rationale": "Original Gibbs/Hess examples and balanced ethanol cycle using stated exercise values. The water-gas-shift data are distinct from the values in worked 17."
+  },
+  {
+   "id": "a13",
+   "targets": [
+    "worked:23",
+    "worked:24"
+   ],
+   "rationale": "Original practice using supplied gas activity data and a model Gibbs-versus-temperature line; not verbatim source exercises."
   }
  ],
  "supportingSources": [

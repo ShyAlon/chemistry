@@ -774,3 +774,4 @@ await import('./test-planner.mjs');
 if(!process.env.BROWSER_MATRIX_ONLY)await import('./test-topic-sidebar.mjs');
 if(!process.env.BROWSER_MATRIX_ONLY)await import('./test-inline-formulas.mjs');
 if(!process.env.BROWSER_MATRIX_ONLY)await import('./test-concept-pills.mjs');
+if(!process.env.BROWSER_MATRIX_ONLY)await import('./test-dense-theory-layout.mjs');

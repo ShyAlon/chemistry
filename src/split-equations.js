@@ -75,3 +75,6 @@ export function splitEquations(text,skipped){
  flushRun();flushText();
  return segs;
 }
+
+// Existing course-specific layouts take precedence over shared prose placement.
+export const splitEnabled=(courseId,topicId)=>courseId==='84101'||courseId==='84102'&&['P15','P16'].includes(topicId);

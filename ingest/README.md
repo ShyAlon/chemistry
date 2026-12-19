@@ -100,6 +100,31 @@ silently guessing. After corrections, get the final source/coverage review
 bound to the exact content and record only the reviewer and pages actually
 attested.
 
+### Long formulas and their symbol legends
+
+Use the shared renderer for own-row formulas in all courses. In theory and
+revealed solution prose, a complete, unambiguous formula with **more than seven
+semantic math tokens** gets its own row. Seven stays inline unless an existing
+reviewed layout or an authored equation block already places it on a row.
+Count quantities and their attached indices or marks as one, numbers as one,
+and each explicit operator or named function as one. Ignore grouping fences
+and ordinary prose punctuation; count repeated tokens each time. Do not count
+characters, split a chemical symbol into letters, or move mixed runs whose
+boundaries or notation are uncertain. Preserve authored wording and existing
+boxes. Do not add rows or symbol hints to unrevealed assessment prompts.
+
+Add a context-specific legend when ingesting a long formula. Identify each
+parameter and its units or dimensionless status, and explain notation such as
+an integration variable, limits or a sum when it affects interpretation. Use
+course definitions and reviewed source material, not a symbol's meaning in
+another topic. The exact formula and block context must match its legend
+record; an unknown or ambiguous meaning never produces a pill. Until that
+legend is reviewed, a clearly parsed long formula still gets its own row without
+a pill. Record new reviewed legends in the shared formula registry, not by
+rewriting the lesson around the equation. Run
+`node scripts/audit-long-formula-rows.mjs --details` and verify the rendered
+result at phone width and desktop before release.
+
 ### Glossary concept pills in authored prose
 
 The course glossary is the definition source. Enthalpy, entropy and Gibbs

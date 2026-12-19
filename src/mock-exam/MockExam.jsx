@@ -3,6 +3,8 @@ import {bidiElement} from '../bidi-react.js';
 import {mathNotation} from '../math-notation.js';
 import {normalizeBidiText} from '../bidi.js';
 import {PageTitle} from '../PageTitle.jsx';
+import {revealedMockBlocks} from './revealed-blocks.js';
+import {LongFormulaProse} from '../LongFormulaProse.jsx';
 import {GivenLines} from '../GivenLines.jsx';
 import {templates84101,fmtHe} from './templates-84101.js';
 import {createAttempt,scoreAttempt,submitAttempt,markNumeric,PAPER_SIZE} from './attempt.js';
@@ -28,27 +30,6 @@ function useMockExam(uid){
 // split is bracket-aware: a Hebrew label inside brackets (n(אתנול), P°(מים))
 // is part of the formula and stays in the block as an RTL isolate. Each
 // top-level semicolon starts a new block, so steps wrap deliberately.
-const hebrewRun=/[\u0590-\u05ff]/u;
-function splitSmart(text){
- const segs=[];let cur='',depth=0,heMode=null;
- const push=()=>{if(cur!=='')segs.push({he:heMode,s:cur});cur='';};
- for(const ch of String(text)){
-  const he=hebrewRun.test(ch)&&depth===0;
-  if(heMode===null||he!==heMode){push();heMode=he;}
-  if('([{'.includes(ch))depth++;else if(')]}'.includes(ch))depth=Math.max(0,depth-1);
-  cur+=ch;
- }
- push();
- return segs;
-}
-function topLevelSemicolons(s){
- const out=[];let cur='',depth=0;
- for(const ch of s){
-  if('([{'.includes(ch))depth++;else if(')]}'.includes(ch))depth=Math.max(0,depth-1);
-  if(ch===';'&&depth===0){out.push(cur);cur='';}else cur+=ch;
- }
- out.push(cur);return out;
-}
 const bracketedHebrew=/[(\[{][^()\[\]{}]*[\u0590-\u05ff][^()\[\]{}]*[)\]}]/u;
 function mathChildren(s){
  const out=[];let rest=s,k=0,m;
@@ -60,28 +41,11 @@ function mathChildren(s){
  if(rest)out.push(...mathNotation(rest));
  return out;
 }
+const RevealedProse=({text})=><>{normalizeBidiText(text)}</>;
 function mixedBlocks(text,keyBase){
- const out=[];let prose='',n=0,carry='';
- const flush=()=>{const t=prose.trim();prose='';if(t)out.push(<p key={keyBase+'-p'+(n++)} dir="rtl">{normalizeBidiText(t)}</p>);};
- for(const seg of splitSmart(text)){
-  if(seg.he){prose+=carry+seg.s;carry='';continue;}
-  let math=seg.s,lead='';
-  const lm=math.match(/^[\s:;,.\u2013-]*=?[\s]*/);
-  if(lm){lead=lm[0];math=math.slice(lead.length);}
-  const tm=math.match(/[\s,;]+$/);let tail='';
-  if(tm){tail=tm[0];math=math.slice(0,math.length-tail.length);}
-  const worked=/[=\u221a\u2211\u222b]/.test(math)||math.trim().length>24;
-  if(worked){
-   prose+=carry+lead;carry='';flush();
-   for(const step of topLevelSemicolons(math)){
-    const st=step.trim();
-    if(st)out.push(<p key={keyBase+'-m'+(n++)} dir="ltr" className="mock-math">{mathChildren(st)}</p>);
-   }
-   carry=tail;
-  }else{prose+=carry+seg.s;carry='';}
- }
- flush();
- return out;
+ return revealedMockBlocks(text).map(({text:value,math},i)=>math
+  ?<p key={keyBase+'-m'+i} dir="ltr" className="mock-math">{mathChildren(value)}</p>
+  :<p key={keyBase+'-p'+i} dir="rtl"><LongFormulaProse text={value} Text={RevealedProse}/></p>);
 }
 const fmtTime=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=Math.floor(s%60);return `${h}:${String(m).padStart(2,'0')}:${String(x).padStart(2,'0')}`;};
 

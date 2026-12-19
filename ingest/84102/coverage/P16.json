@@ -17,15 +17,16 @@
   ]
  },
  "authoredBy": [
-  "chat-01M8PAM8C1VTAM6AY1CBMV50N1"
+  "chat-01M8PAM8C1VTAM6AY1CBMV50N1",
+  "codex-orbital-expansion-2026-12-19"
  ],
  "semanticReview": {
   "status": "done",
-  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
+  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
   "sourceSha256": "ee123dfba52afb1b3c8d9404b96de46621c24cb07b1b76daa0f368ee688d44bf",
-  "contentSha256": "2989af6bf159ab6c99f3cb51bec9016d8a43447cb431f9526727bd62855102b4",
-  "unitMapSha256": "975c28d52c14356e62c0486f3295f227085096f1b887631ece362c909f1ac61b",
-  "figuresSha256": "486b9b656087af9e50544fcded941dbbeaea89f139cf955940441b304884904a",
+  "contentSha256": "cbfb03bc2bade2f2d15fc06255bc9e12cae6c987b8f23eec882b6a86bb55d8ff",
+  "unitMapSha256": "0beac1ab96f8f16bba5f8f4e7cc1a0afab4d389e9495c50701ec72c7f8b6707b",
+  "figuresSha256": "6ee8dd535dbb6f689562d41246833d2bfa3d026459f2016c4e09d64582d778fa",
   "adminPagesAttested": [
    1,
    6
@@ -1141,6 +1142,22 @@
     "quiz:19"
    ],
    "rationale": "Authored CO dipole contrast. Experimental magnitude and sign checked against NIST WebBook, ground-state diatomic constants, note 85."
+  },
+  {
+   "id": "a6",
+   "targets": [
+    "theory:P16-guide-method-heading",
+    "theory:P16-guide-homo-hetero",
+    "theory:P16-guide-weights",
+    "theory:P16-guide-charge-order",
+    "theory:P16-guide-co-model",
+    "theory:P16-guide-electron-comparison",
+    "theory:P16-guide-isoelectronic-limit",
+    "worked:6",
+    "worked:7",
+    "worked:8"
+   ],
+   "rationale": "Original explanatory expansion: comparison tables, independently counted MO/VSEPR examples and schematic figures. Added teaching material, not new source-question coverage; independent review pending."
   }
  ],
  "supportingSources": [

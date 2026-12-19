@@ -29,15 +29,16 @@
   ]
  },
  "authoredBy": [
-  "chat-01M8PAM8C1VTAM6AY1CBMV50N1"
+  "chat-01M8PAM8C1VTAM6AY1CBMV50N1",
+  "codex-orbital-expansion-2026-12-19"
  ],
  "semanticReview": {
   "status": "done",
-  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
+  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
   "sourceSha256": "1a3ab35cedb9fca723d7679bb5d541d67a666d0ae3bfadb4b26eb65c73803a68",
-  "contentSha256": "158841ca7a71f1c64ae77e2e81fff6e459cedaa6ebbdf14c020a59c5ac785b4c",
-  "unitMapSha256": "6bbab3baf6a53e2003cc5029eb676bdf62fb5d0b033af4e02005c2c0d0ac026b",
-  "figuresSha256": "62c89759d8d9fbfa0c6e73c8aa1dacedd2b463fe44957434d38ac9ba56b409f3",
+  "contentSha256": "879597399efd6e8a4fc3645ff4f0a00440e50736e343d6df4932feee06ffa226",
+  "unitMapSha256": "e45a73080144aa26eca76d2c86f374cfee3001abc8fd05a002e7ec9d4cceaefd",
+  "figuresSha256": "eaae99e49b0edf1b168b3abb4facaaebd61fe1060c724afe1ce1e58e7598ef49",
   "adminPagesAttested": [
    1,
    72,
@@ -4058,6 +4059,16 @@
     "worked:6"
    ],
    "rationale": "Original allylic resonance example. Transfers the method without reproducing the three structures of HW9 Q8. HW9 Q9 is background only."
+  },
+  {
+   "id": "a8",
+   "targets": [
+    "worked:7",
+    "worked:8",
+    "worked:9",
+    "worked:10"
+   ],
+   "rationale": "Original explanatory expansion: comparison tables, independently counted MO/VSEPR examples and schematic figures. Added teaching material, not new source-question coverage; independent review pending."
   }
  ],
  "supportingSources": [

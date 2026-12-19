@@ -1,0 +1,942 @@
+{
+ "course": "84102",
+ "entries": [
+  {
+   "n": 1,
+   "topic": "P14",
+   "array": "worked",
+   "index": 6,
+   "status": "added",
+   "detail": "new block",
+   "key": "t:השוואת סוגי קשר: HCl, NaCl ו־NH₄Cl",
+   "conceptReview": "ee244b96a31f76a6a7c2447f5ab3ca765dffd3f87e051dff37c92977580006a7",
+   "decision": "accept"
+  },
+  {
+   "n": 2,
+   "topic": "P14",
+   "array": "worked",
+   "index": 7,
+   "status": "added",
+   "detail": "new block",
+   "key": "t:ממבנה לואיס לקוטביות: CO₂ מול H₂O",
+   "conceptReview": "bb0b169e97cb4dfc64ce9da62762e6024bb96b0efc6c580dd017ca7674796b77",
+   "decision": "accept"
+  },
+  {
+   "n": 3,
+   "topic": "P14",
+   "array": "worked",
+   "index": 8,
+   "status": "added",
+   "detail": "new block",
+   "key": "t:סדר קשר ברזוננס: CO₃²⁻ לעומת קשר כפול מקומי",
+   "conceptReview": "25f0220cb7067c94ce2de75f6c97248103a19f7b16a1279b3788a413d097be16",
+   "decision": "accept"
+  },
+  {
+   "n": 4,
+   "topic": "P14",
+   "array": "worked",
+   "index": 9,
+   "status": "added",
+   "detail": "new block",
+   "key": "t:קשר קואורדינטיבי: NH₃ תורמת זוג ל־BF₃",
+   "conceptReview": "b048c3557095043e8100920040331d589a2d5f7484d73a6c4ca4376b5190bb0e",
+   "decision": "accept"
+  },
+  {
+   "n": 5,
+   "topic": "P15",
+   "array": "theory",
+   "index": 109,
+   "status": "added",
+   "detail": "new block",
+   "key": "i:P15-guide-roadmap",
+   "decision": "accept"
+  },
+  {
+   "n": 6,
+   "topic": "P15",
+   "array": "theory",
+   "index": 110,
+   "status": "added",
+   "detail": "new block",
+   "key": "i:P15-guide-bond-language",
+   "decision": "accept"
+  },
+  {
+   "n": 7,
+   "topic": "P15",
+   "array": "theory",
+   "index": 111,
+   "status": "added",
+   "detail": "new block",
+   "key": "i:P15-guide-bond-language-note",
+   "decision": "accept"
+  },
+  {
+   "n": 8,
+   "topic": "P15",
+   "array": "theory",
+   "index": 112,
+   "status": "added",
+   "detail": "new block",
+   "key": "i:P15-guide-vsepr-method",
+   "decision": "accept"
+  },
+  {
+   "n": 9,
+   "topic": "P15",
+   "array": "theory",
+   "index": 113,
+   "status": "added",
+   "detail": "new block",
+   "key": "i:P15-guide-vsepr-count",
+   "conceptReview": "ff9be6bec26de53440e36b8cbb311d04acb4f95c05a7b02d946026790b3f84cc",
+   "decision": "accept"
+  },
+  {
+   "n": 10,
+   "topic": "P15",
+   "array": "theory",
+   "index": 114,
+   "status": "added",
+   "detail": "new block",
+   "key": "i:P15-guide-vsepr-compare",
+   "decision": "accept"
+  },
+  {
+   "n": 11,
+   "topic": "P15",
+   "array": "theory",
+   "index": 115,
+   "status": "added",
+   "detail": "new block",
+   "key": "i:P15-guide-vsepr-reason",
+   "decision": "accept"
+  },
+  {
+   "n": 12,
+   "topic": "P15",
+   "array": "theory",
+   "index": 116,
+   "status": "added",
+   "detail": "new block",
+   "key": "i:P15-guide-mo-recipe",
+   "decision": "accept"
+  },
+  {
+   "n": 13,
+   "topic": "P15",
+   "array": "theory",
+   "index": 117,
+   "status": "added",
+   "detail": "new block",
+   "key": "i:P15-guide-mo-number",
+   "conceptReview": "6b4be5b2563179485f835aca64e195738dcc9124db869439ce96479a96eb912e",
+   "decision": "accept"
+  },
+  {
+   "n": 14,
+   "topic": "P15",
+   "array": "theory",
+   "index": 118,
+   "status": "added",
+   "detail": "new block",
+   "key": "i:P15-guide-mo-fill",
+   "conceptReview": "b29468ba53c0e1248ec3146c9d92c7a7114a6276e18c7898aee2eb2608f47a2a",
+   "decision": "accept"
+  },
+  {
+   "n": 15,
+   "topic": "P15",
+   "array": "theory",
+   "index": 119,
+   "status": "added",
+   "detail": "new block",
+   "key": "i:P15-guide-mo-order",
+   "decision": "accept"
+  },
+  {
+   "n": 16,
+   "topic": "P15",
+   "array": "theory",
+   "index": 120,
+   "status": "added",
+   "detail": "new block",
+   "key": "i:P15-guide-mo-order-note",
+   "decision": "accept"
+  },
+  {
+   "n": 17,
+   "topic": "P15",
+   "array": "theory",
+   "index": 121,
+   "status": "added",
+   "detail": "new block",
+   "key": "i:P15-guide-bo-explain",
+   "conceptReview": "f8495303e0da009e01df9e777568b32313e5d71031099b0a7a30790d59b2ca9d",
+   "decision": "accept"
+  },
+  {
+   "n": 18,
+   "topic": "P15",
+   "array": "theory",
+   "index": 122,
+   "status": "added",
+   "detail": "new block",
+   "key": "i:P15-guide-bo-change",
+   "decision": "accept"
+  },
+  {
+   "n": 19,
+   "topic": "P15",
+   "array": "theory",
+   "index": 123,
+   "status": "added",
+   "detail": "new block",
+   "key": "i:P15-guide-bo-limits",
+   "decision": "accept"
+  },
+  {
+   "n": 20,
+   "topic": "P15",
+   "array": "theory",
+   "index": 124,
+   "status": "added",
+   "detail": "new block",
+   "key": "i:P15-guide-magnetism",
+   "decision": "accept"
+  },
+  {
+   "n": 21,
+   "topic": "P15",
+   "array": "theory",
+   "index": 125,
+   "status": "added",
+   "detail": "new block",
+   "key": "i:P15-guide-n2-figure",
+   "decision": "accept"
+  },
+  {
+   "n": 22,
+   "topic": "P15",
+   "array": "theory",
+   "index": 126,
+   "status": "added",
+   "detail": "new block",
+   "key": "i:P15-guide-o2-figure",
+   "decision": "accept"
+  },
+  {
+   "n": 23,
+   "topic": "P15",
+   "array": "worked",
+   "index": 9,
+   "status": "added",
+   "detail": "new block",
+   "key": "t:MO מן ההתחלה: H₂, H₂⁺ ו־He₂⁺",
+   "decision": "accept"
+  },
+  {
+   "n": 24,
+   "topic": "P15",
+   "array": "worked",
+   "index": 10,
+   "status": "added",
+   "detail": "new block",
+   "key": "t:דיאגרמת N₂ והקטיון N₂⁺: מוציאים אלקטרון קושר",
+   "conceptReview": "13060bdcbd54b60488879054c33246b556aa9a2319bf955d59a11c6ffdc72620",
+   "decision": "accept"
+  },
+  {
+   "n": 25,
+   "topic": "P15",
+   "array": "worked",
+   "index": 11,
+   "status": "added",
+   "detail": "new block",
+   "key": "t:דיאגרמת B₂: סדר קשר 1 ומגנטיות שאינה של H₂",
+   "conceptReview": "7e315c80c58f58cb4ada5ec1ea8770239af578841bbf15751833c1dc6c63206d",
+   "decision": "accept"
+  },
+  {
+   "n": 26,
+   "topic": "P15",
+   "array": "worked",
+   "index": 12,
+   "status": "added",
+   "detail": "new block",
+   "key": "t:משפחת O₂: חמצן, סופראוקסיד ופרוקסיד",
+   "conceptReview": "ab673bcd0fc986119a35fe19449326b679baa4c5771889ef4a9d984b4d077d3e",
+   "decision": "accept"
+  },
+  {
+   "n": 27,
+   "topic": "P15",
+   "array": "worked",
+   "index": 13,
+   "status": "added",
+   "detail": "new block",
+   "key": "t:F₂ מול Ne₂: למה סופרים גם אנטי־קושרים?",
+   "conceptReview": "474ecfd85bf52729338a8ab6c5cfe3a7d8cb07752532320e02cd49f0a6cf7e2e",
+   "decision": "accept"
+  },
+  {
+   "n": 28,
+   "topic": "P15",
+   "array": "worked",
+   "index": 14,
+   "status": "added",
+   "detail": "new block",
+   "key": "t:VSEPR מנומק: SF₄, XeF₂ ו־XeF₄",
+   "conceptReview": "5d876b4cecae08580dc4d81e2d62e45a50fb3f3b2b2aa8853d4965c0035d0964",
+   "decision": "accept"
+  },
+  {
+   "n": 29,
+   "topic": "P16",
+   "array": "theory",
+   "index": 61,
+   "status": "added",
+   "detail": "new block",
+   "key": "i:P16-guide-method-heading",
+   "decision": "accept"
+  },
+  {
+   "n": 30,
+   "topic": "P16",
+   "array": "theory",
+   "index": 62,
+   "status": "added",
+   "detail": "new block",
+   "key": "i:P16-guide-homo-hetero",
+   "decision": "accept"
+  },
+  {
+   "n": 31,
+   "topic": "P16",
+   "array": "theory",
+   "index": 63,
+   "status": "added",
+   "detail": "new block",
+   "key": "i:P16-guide-weights",
+   "decision": "accept"
+  },
+  {
+   "n": 32,
+   "topic": "P16",
+   "array": "theory",
+   "index": 64,
+   "status": "added",
+   "detail": "new block",
+   "key": "i:P16-guide-charge-order",
+   "decision": "accept"
+  },
+  {
+   "n": 33,
+   "topic": "P16",
+   "array": "theory",
+   "index": 65,
+   "status": "added",
+   "detail": "new block",
+   "key": "i:P16-guide-co-model",
+   "conceptReview": "bc7de366a0576418a7046db9bf25d39638e9fc6b1792038ef938c873b4040335",
+   "decision": "accept"
+  },
+  {
+   "n": 34,
+   "topic": "P16",
+   "array": "theory",
+   "index": 66,
+   "status": "added",
+   "detail": "new block",
+   "key": "i:P16-guide-electron-comparison",
+   "decision": "accept"
+  },
+  {
+   "n": 35,
+   "topic": "P16",
+   "array": "theory",
+   "index": 67,
+   "status": "added",
+   "detail": "new block",
+   "key": "i:P16-guide-isoelectronic-limit",
+   "decision": "accept"
+  },
+  {
+   "n": 36,
+   "topic": "P16",
+   "array": "worked",
+   "index": 5,
+   "status": "added",
+   "detail": "new block",
+   "key": "t:NO, NO⁺ ו־NO⁻: מה עושה האלקטרון ב־π*?",
+   "conceptReview": "e2dc2642f3d644aaa9797d80e92720722c910226f78ac401d9ac87106526c029",
+   "decision": "accept"
+  },
+  {
+   "n": 37,
+   "topic": "P16",
+   "array": "worked",
+   "index": 6,
+   "status": "added",
+   "detail": "new block",
+   "key": "t:ארבעה מינים עם 10 אלקטרוני ערכיות: מה אפשר להסיק?",
+   "decision": "accept"
+  },
+  {
+   "n": 38,
+   "topic": "P16",
+   "array": "worked",
+   "index": 7,
+   "status": "added",
+   "detail": "new block",
+   "key": "t:משווים שני מסלולי יינון: קושר מול לא־קושר",
+   "decision": "accept"
+  },
+  {
+   "n": 39,
+   "topic": "P17",
+   "array": "theory",
+   "index": 31,
+   "status": "added",
+   "detail": "new block",
+   "key": "i:P17-guide-local-heading",
+   "decision": "accept"
+  },
+  {
+   "n": 40,
+   "topic": "P17",
+   "array": "theory",
+   "index": 32,
+   "status": "added",
+   "detail": "new block",
+   "key": "i:P17-guide-sigma-pi",
+   "decision": "accept"
+  },
+  {
+   "n": 41,
+   "topic": "P17",
+   "array": "theory",
+   "index": 33,
+   "status": "added",
+   "detail": "new block",
+   "key": "i:P17-guide-sigma-pi-note",
+   "decision": "accept"
+  },
+  {
+   "n": 42,
+   "topic": "P17",
+   "array": "theory",
+   "index": 34,
+   "status": "added",
+   "detail": "new block",
+   "key": "i:P17-guide-hybrid-compare",
+   "decision": "accept"
+  },
+  {
+   "n": 43,
+   "topic": "P17",
+   "array": "theory",
+   "index": 35,
+   "status": "added",
+   "detail": "new block",
+   "key": "i:P17-guide-hybrid-limit",
+   "decision": "accept"
+  },
+  {
+   "n": 44,
+   "topic": "P17",
+   "array": "theory",
+   "index": 36,
+   "status": "added",
+   "detail": "new block",
+   "key": "i:P17-guide-rotation",
+   "decision": "accept"
+  },
+  {
+   "n": 45,
+   "topic": "P17",
+   "array": "theory",
+   "index": 37,
+   "status": "added",
+   "detail": "new block",
+   "key": "i:P17-guide-full-answer",
+   "decision": "accept"
+  },
+  {
+   "n": 46,
+   "topic": "P17",
+   "array": "worked",
+   "index": 7,
+   "status": "added",
+   "detail": "new block",
+   "key": "t:פורמלדהיד H₂CO: צורה, הכלאה וספירת σ ו־π",
+   "conceptReview": "0cbf136f9495b4755cbfe2215854dcfa010227683ee294b4abb4509e529e03ae",
+   "decision": "accept"
+  },
+  {
+   "n": 47,
+   "topic": "P17",
+   "array": "worked",
+   "index": 8,
+   "status": "added",
+   "detail": "new block",
+   "key": "t:HCN מול C₂H₂: אותו קשר משולש, ספירת σ שונה",
+   "conceptReview": "85a758404c21abe47cd434b2cb6b215f1a2d150c6a12b5cc02e9ea01d7935175",
+   "decision": "accept"
+  },
+  {
+   "n": 48,
+   "topic": "P17",
+   "array": "worked",
+   "index": 9,
+   "status": "added",
+   "detail": "new block",
+   "key": "t:CH₄, C₂H₄ ו־C₂H₂: מה נשאר מן p?",
+   "decision": "accept"
+  }
+ ],
+ "summary": {
+  "unchangedIgnored": true,
+  "added": 48,
+  "sourceChanged": 0,
+  "conflicts": 0,
+  "removed": 0,
+  "reordered": 0
+ },
+ "conceptAudit": [
+  {
+   "topic": "P14",
+   "array": "worked",
+   "index": 6,
+   "key": "t:השוואת סוגי קשר: HCl, NaCl ו־NH₄Cl",
+   "refs": [
+    "valence"
+   ],
+   "mode": "default",
+   "matches": [
+    {
+     "field": "recitationSolution[4].text",
+     "form": "אלקטרוני ערכיות",
+     "start": 42,
+     "end": 57,
+     "slug": "valence"
+    }
+   ]
+  },
+  {
+   "topic": "P14",
+   "array": "worked",
+   "index": 7,
+   "key": "t:ממבנה לואיס לקוטביות: CO₂ מול H₂O",
+   "refs": [
+    "valence"
+   ],
+   "mode": "default",
+   "matches": [
+    {
+     "field": "recitationSolution[0].text",
+     "form": "אלקטרוני ערכיות",
+     "start": 32,
+     "end": 47,
+     "slug": "valence"
+    },
+    {
+     "field": "recitationSolution[4].text",
+     "form": "אלקטרוני ערכיות",
+     "start": 27,
+     "end": 42,
+     "slug": "valence"
+    }
+   ]
+  },
+  {
+   "topic": "P14",
+   "array": "worked",
+   "index": 8,
+   "key": "t:סדר קשר ברזוננס: CO₃²⁻ לעומת קשר כפול מקומי",
+   "refs": [
+    "valence"
+   ],
+   "mode": "default",
+   "matches": [
+    {
+     "field": "content[1]",
+     "form": "אלקטרוני הערכיות",
+     "start": 13,
+     "end": 29,
+     "slug": "valence"
+    }
+   ]
+  },
+  {
+   "topic": "P14",
+   "array": "worked",
+   "index": 9,
+   "key": "t:קשר קואורדינטיבי: NH₃ תורמת זוג ל־BF₃",
+   "refs": [
+    "person-lewis"
+   ],
+   "mode": "default",
+   "matches": [
+    {
+     "field": "content[1]",
+     "form": "לואיס",
+     "start": 89,
+     "end": 94,
+     "slug": "person-lewis"
+    },
+    {
+     "field": "content[2]",
+     "form": "לואיס",
+     "start": 63,
+     "end": 68,
+     "slug": "person-lewis"
+    },
+    {
+     "field": "content[2]",
+     "form": "לואיס",
+     "start": 96,
+     "end": 101,
+     "slug": "person-lewis"
+    },
+    {
+     "field": "content[5]",
+     "form": "לואיס",
+     "start": 14,
+     "end": 19,
+     "slug": "person-lewis"
+    }
+   ]
+  },
+  {
+   "topic": "P15",
+   "array": "theory",
+   "index": 113,
+   "key": "i:P15-guide-vsepr-count",
+   "refs": [
+    "person-lewis",
+    "valence"
+   ],
+   "mode": "default",
+   "matches": [
+    {
+     "field": "text",
+     "form": "לואיס",
+     "start": 18,
+     "end": 23,
+     "slug": "person-lewis"
+    },
+    {
+     "field": "text",
+     "form": "אלקטרוני ערכיות",
+     "start": 32,
+     "end": 47,
+     "slug": "valence"
+    }
+   ]
+  },
+  {
+   "topic": "P15",
+   "array": "theory",
+   "index": 117,
+   "key": "i:P15-guide-mo-number",
+   "refs": [
+    "valence"
+   ],
+   "mode": "default",
+   "matches": [
+    {
+     "field": "text",
+     "form": "אלקטרוני ערכיות",
+     "start": 163,
+     "end": 178,
+     "slug": "valence"
+    }
+   ]
+  },
+  {
+   "topic": "P15",
+   "array": "theory",
+   "index": 118,
+   "key": "i:P15-guide-mo-fill",
+   "refs": [
+    "orbital"
+   ],
+   "mode": "default",
+   "matches": [
+    {
+     "field": "text",
+     "form": "אורביטל",
+     "start": 43,
+     "end": 50,
+     "slug": "orbital"
+    },
+    {
+     "field": "text",
+     "form": "אורביטל",
+     "start": 242,
+     "end": 249,
+     "slug": "orbital"
+    }
+   ]
+  },
+  {
+   "topic": "P15",
+   "array": "theory",
+   "index": 121,
+   "key": "i:P15-guide-bo-explain",
+   "refs": [
+    "orbital"
+   ],
+   "mode": "default",
+   "matches": [
+    {
+     "field": "text",
+     "form": "אורביטל",
+     "start": 245,
+     "end": 252,
+     "slug": "orbital"
+    }
+   ]
+  },
+  {
+   "topic": "P15",
+   "array": "worked",
+   "index": 10,
+   "key": "t:דיאגרמת N₂ והקטיון N₂⁺: מוציאים אלקטרון קושר",
+   "refs": [
+    "valence"
+   ],
+   "mode": "default",
+   "matches": [
+    {
+     "field": "recitationSolution[0].text",
+     "form": "אלקטרוני ערכיות",
+     "start": 20,
+     "end": 35,
+     "slug": "valence"
+    }
+   ]
+  },
+  {
+   "topic": "P15",
+   "array": "worked",
+   "index": 11,
+   "key": "t:דיאגרמת B₂: סדר קשר 1 ומגנטיות שאינה של H₂",
+   "refs": [
+    "orbital",
+    "valence"
+   ],
+   "mode": "default",
+   "matches": [
+    {
+     "field": "recitationSolution[0].text",
+     "form": "אלקטרוני ערכיות",
+     "start": 20,
+     "end": 35,
+     "slug": "valence"
+    },
+    {
+     "field": "recitationSolution[1].text",
+     "form": "אורביטל",
+     "start": 70,
+     "end": 77,
+     "slug": "orbital"
+    }
+   ]
+  },
+  {
+   "topic": "P15",
+   "array": "worked",
+   "index": 12,
+   "key": "t:משפחת O₂: חמצן, סופראוקסיד ופרוקסיד",
+   "refs": [
+    "orbital",
+    "valence"
+   ],
+   "mode": "default",
+   "matches": [
+    {
+     "field": "recitationSolution[0].text",
+     "form": "אלקטרוני הערכיות",
+     "start": 14,
+     "end": 30,
+     "slug": "valence"
+    },
+    {
+     "field": "recitationSolution[1].text",
+     "form": "אורביטל",
+     "start": 120,
+     "end": 127,
+     "slug": "orbital"
+    }
+   ]
+  },
+  {
+   "topic": "P15",
+   "array": "worked",
+   "index": 13,
+   "key": "t:F₂ מול Ne₂: למה סופרים גם אנטי־קושרים?",
+   "refs": [
+    "valence"
+   ],
+   "mode": "default",
+   "matches": [
+    {
+     "field": "recitationSolution[0].text",
+     "form": "אלקטרוני ערכיות",
+     "start": 19,
+     "end": 34,
+     "slug": "valence"
+    },
+    {
+     "field": "recitationSolution[3].text",
+     "form": "אלקטרוני ערכיות",
+     "start": 20,
+     "end": 35,
+     "slug": "valence"
+    }
+   ]
+  },
+  {
+   "topic": "P15",
+   "array": "worked",
+   "index": 14,
+   "key": "t:VSEPR מנומק: SF₄, XeF₂ ו־XeF₄",
+   "refs": [
+    "valence"
+   ],
+   "mode": "default",
+   "matches": [
+    {
+     "field": "recitationSolution[0].text",
+     "form": "אלקטרוני ערכיות",
+     "start": 32,
+     "end": 47,
+     "slug": "valence"
+    },
+    {
+     "field": "recitationSolution[2].text",
+     "form": "אלקטרוני ערכיות",
+     "start": 33,
+     "end": 48,
+     "slug": "valence"
+    },
+    {
+     "field": "recitationSolution[5].text",
+     "form": "אלקטרוני ערכיות",
+     "start": 33,
+     "end": 48,
+     "slug": "valence"
+    }
+   ]
+  },
+  {
+   "topic": "P16",
+   "array": "theory",
+   "index": 65,
+   "key": "i:P16-guide-co-model",
+   "refs": [
+    "valence"
+   ],
+   "mode": "default",
+   "matches": [
+    {
+     "field": "text",
+     "form": "אלקטרוני ערכיות",
+     "start": 262,
+     "end": 277,
+     "slug": "valence"
+    }
+   ]
+  },
+  {
+   "topic": "P16",
+   "array": "worked",
+   "index": 5,
+   "key": "t:NO, NO⁺ ו־NO⁻: מה עושה האלקטרון ב־π*?",
+   "refs": [
+    "ground-state",
+    "orbital",
+    "valence"
+   ],
+   "mode": "default",
+   "matches": [
+    {
+     "field": "recitationSolution[0].text",
+     "form": "אלקטרוני ערכיות",
+     "start": 40,
+     "end": 55,
+     "slug": "valence"
+    },
+    {
+     "field": "recitationSolution[4].text",
+     "form": "אורביטל",
+     "start": 55,
+     "end": 62,
+     "slug": "orbital"
+    },
+    {
+     "field": "recitationSolution[4].text",
+     "form": "מצב היסוד",
+     "start": 143,
+     "end": 152,
+     "slug": "ground-state"
+    }
+   ]
+  },
+  {
+   "topic": "P17",
+   "array": "worked",
+   "index": 7,
+   "key": "t:פורמלדהיד H₂CO: צורה, הכלאה וספירת σ ו־π",
+   "refs": [
+    "side-on-overlap",
+    "valence"
+   ],
+   "mode": "default",
+   "matches": [
+    {
+     "field": "recitationSolution[0].text",
+     "form": "אלקטרוני הערכיות",
+     "start": 13,
+     "end": 29,
+     "slug": "valence"
+    },
+    {
+     "field": "recitationSolution[3].text",
+     "form": "חפיפה צידית",
+     "start": 95,
+     "end": 106,
+     "slug": "side-on-overlap"
+    }
+   ]
+  },
+  {
+   "topic": "P17",
+   "array": "worked",
+   "index": 8,
+   "key": "t:HCN מול C₂H₂: אותו קשר משולש, ספירת σ שונה",
+   "refs": [
+    "valence"
+   ],
+   "mode": "default",
+   "matches": [
+    {
+     "field": "recitationSolution[0].text",
+     "form": "אלקטרוני ערכיות",
+     "start": 32,
+     "end": 47,
+     "slug": "valence"
+    }
+   ]
+  }
+ ],
+ "generatedAt": "2026-12-19T14:53:04.130Z",
+ "instructions": "Set decision:'accept'|'skip' on entries to apply. Conflict entries also need resolution:'take-staged'|'keep-current'. Anything not accepted stays byte-identical.",
+ "reviewStatus": "author-checked; independent Hebrew and semantic review pending"
+}

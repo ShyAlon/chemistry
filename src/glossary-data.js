@@ -14,8 +14,9 @@
 //   topic   id of the topic that teaches the term
 //   aliases extra lookup strings (optional; used by filter and search)
 //   say     how an English speaker says the term, as a respelling (optional)
-//   pillAuto   enable automatic pills for eligible lesson prose (default off)
-//   pillForms  reviewed written phrases, independent of lookup aliases
+//   pillAuto   legacy metadata; every glossary entry is now eligible automatically
+//   pillForms  additional reviewed written phrases beyond he/en/aliases
+//   pillExcludedForms  ambiguous spellings excluded from pills only, not lookup
 //   pillTopicForms  shorter forms reviewed only for a course/topic route
 //   pillShared  allow other courses to use this entry unless they own its slug
 
@@ -90,7 +91,7 @@ export const glossary={
 '84101':[
  {slug:'density',he:'צפיפות',en:'Density',topic:'G1',def:'מסה ליחידת נפח. קושרת מסה לנפח בחומר טהור ובתמיסות, והיא קו ההפרדה הראשון בבעיות מעבר בין נתונים.',eq:'ρ = m/V',eqSymbols:['ρ','m','V#2']},
  {slug:'kelvin',he:'קלווין',en:'Kelvin',topic:'G1',def:'סקלת הטמפרטורה המוחלטת. בחוקי הגזים ובנוסחאות קינטיות חובה קלווין; הפרש של 1 K שווה בגודלו ל־1°C.',eq:'T(K) = t(°C) + 273.15',eqSymbols:['T','t@celsius']},
- {slug:'mole',he:'מול',en:'Mole',topic:'G2',def:`יחידת הכמות הכימית: ${C('Nₐ').replace(' mol⁻¹','')} חלקיקים (מספר אבוגדרו). הגשר בין מספר אטומים למשקל במעבדה.`},
+ {slug:'mole',he:'מול',en:'Mole',topic:'G2',pillExcludedForms:['מול'],def:`יחידת הכמות הכימית: ${C('Nₐ').replace(' mol⁻¹','')} חלקיקים (מספר אבוגדרו). הגשר בין מספר אטומים למשקל במעבדה.`},
  {slug:'avogadro',he:'מספר אבוגדרו',en:'Avogadro\u2019s Number',topic:'G2',aliases:['Nₐ'],def:`Nₐ = ${C('Nₐ')} — מספר החלקיקים במול אחד.`},
  {slug:'molar-mass',he:'מסה מולרית',en:'Molar Mass',topic:'G2',def:'מסת מול אחד של חומר בגרמים (g/mol). סכום המסות האטומיות בנוסחה; לגז נגזרת גם ממשוואת המצב.',eq:'M = mRT/(PV)',eqSymbols:['M, m','R:gas','T','P','V#2']},
  {slug:'atomic-mass',he:'מסה אטומית',en:'Atomic Mass',topic:'G2',def:'מסת האטום ביחידות amu. בטבלה המחזורית מופיע משוקלל האיזוטופים הטבעיים, ולכן היא לרוב שבר.'},

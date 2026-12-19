@@ -4,8 +4,11 @@ const indices=new WeakMap();
 const ownEntries=(course,data)=>Object.hasOwn(data,course)?data[course]:[];
 const escape=text=>text.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const folded=text=>text.toLowerCase();
+// A lone letter can denote unrelated quantities; do not infer its meaning.
+const singleLetter=/^\p{L}\p{M}*$/u;
 const markup=/\[[^\]\n]+\]\[[^\]\n]*\]|!?\[[^\]\n]+\]\([^\n)]*\)|`[^`\n]*`|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\$\$[^$]*\$\$|\$[^$\n]*\$|<(?:[a-z][\w:-]*)(?:\s[^<>]*)?>[\s\S]*?<\/[a-z][\w:-]*\s*>|<\/?[a-z][\w:-]*(?:\s[^<>]*)?\/?>|(?:https?:\/\/|www\.)\S+/giu;
-const mathEdge=/[=<>≈≠≤≥^_+−×÷*/∂∑]/u;
+// Keep the standard-state marker attached to its symbol (ΔG°, ΔH°, ΔS°).
+const mathEdge=/[=<>≈≠≤≥^_+−×÷*/∂∑°]/u;
 const equationEdge=/[=<>≈≠≤≥^_+×÷*/∂∑]/u;
 const otherEntropyLeft=/(?:\b(?:information(?:[ -]theoretic)?|Shannon|Rényi|Tsallis|cross|permutation|differential|sample|spectral)|שאנון|מידע)\s*[-־]?\s*$/iu;
 const otherEntropyRight=/^\s+(?:(?:of\s+(?:a\s+)?(?:message|distribution|dataset|information))\b|(?:של\s+)?(?:שאנון|מידע)(?![\p{L}\p{M}]))/iu;
@@ -28,9 +31,10 @@ function courseIndex(course,data,topic){
  for(const record of entries){
   const {entry:e}=record;
   slugs.set(e.slug,slugs.has(e.slug)?null:record);
-  const forms=[...e.pillForms??[],...e.pillTopicForms?.[key]??[]];
+  const forms=[e.he,e.en,...e.aliases??[],...e.pillForms??[],...e.pillTopicForms?.[key]??[]].filter(form=>typeof form==='string'&&form.trim()&&!singleLetter.test(form.trim()));
   for(const form of forms){
    const k=folded(form);
+   if(e.pillExcludedForms?.some(excluded=>folded(excluded)===k))continue;
    if(!terms.has(k))terms.set(k,new Set());
    terms.get(k).add(e.slug);
   }
@@ -57,6 +61,7 @@ export function conceptMatches(text,course,{allowed,topic,data=glossary}={}){
   if(!targets.length)return [];
   if(targets.length!==1||!slugs.get(targets[0]))return [{form,start,end,ambiguous:targets}];
   const [slug]=targets;
+  if(slug==='gibbs-energy'&&folded(form)==='gibbs'&&/^[–—-]\s*Thomson\b/i.test(after))return [];
   const shortGibbs=slug==='gibbs-energy'&&slugs.get(slug).entry.pillTopicForms?.[course+'/'+topic]?.includes(folded(form));
   if(shortGibbs&&(/(?:\bHelmholtz|הלמהולץ)\s*$/iu.test(before)||/^\s+(?:של\s+)?(?:Helmholtz\b|הלמהולץ)/iu.test(after)))return [];
   if(slug==='entropy'&&(otherEntropyLeft.test(before)||otherEntropyRight.test(after)))return [];
@@ -69,11 +74,10 @@ export function conceptPillMatches(text,course,allowed,topic){
 }
 
 export const conceptTheoryText=b=>b&&!b.table&&!b.definition&&!b.runs&&!b.symbols&&
- (['Normal','List Bullet','Callout','Figure'].includes(b.style)||b.style?.startsWith('Heading'))&&
+ ['Normal','List Bullet','Callout'].includes(b.style)&&
  (!b.layout||b.layout==='prose')&&typeof b.text==='string';
 
-// Keep assessments and unrevealed problem text out. Only the authored display
-// caption of a figure is eligible, never text inside the diagram itself.
+// Keep headings, figures, assessments, and unrevealed problem text out.
 export function conceptTextFields(array,b){
  if(array==='theory')return conceptTheoryText(b)?[{field:'text',text:b.text}]:[];
  if(array!=='worked'||!b)return [];
@@ -83,16 +87,14 @@ export function conceptTextFields(array,b){
  return b.content.slice(1).map((text,i)=>({field:`content[${i+1}]`,text}));
 }
 
-// Derived per-topic wrap lists, never written into historical lesson files.
-// [] still opts a block out. Nonempty refs may add reviewed course-specific
-// terms, but do not restrict entries explicitly enabled for automatic pills.
+// Derived per-topic wrap lists, never written into lesson files. Every
+// unambiguous glossary match is automatic; [] remains an explicit block opt-out.
 export function planTopicConcepts(course,topic,topicId,data=glossary){
- const {slugs}=courseIndex(course,data,topicId);
  const plan={};
  for(const array of ['theory','worked'])plan[array]=(topic[array]??[]).map(block=>{
   if(block.conceptRefs?.length===0)return [];
   const hits=conceptTextFields(array,block).flatMap(({text})=>conceptMatches(text,course,{topic:topicId,data}));
-  return [...new Set(hits.flatMap(({slug})=>slug&&(slugs.get(slug)?.entry.pillAuto===true||block.conceptRefs?.includes(slug))?[slug]:[]))];
+  return [...new Set(hits.flatMap(({slug})=>slug?[slug]:[]))];
  });
  return plan;
 }

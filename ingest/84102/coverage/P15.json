@@ -17,7 +17,8 @@
   ]
  },
  "authoredBy": [
-  "chat-01M8PAM8C1VTAM6AY1CBMV50N1"
+  "chat-01M8PAM8C1VTAM6AY1CBMV50N1",
+  "codex-orbital-expansion-2026-12-19"
  ],
  "semanticReview": {
   "status": "done",
@@ -1434,6 +1435,36 @@
     "worked:9"
    ],
    "rationale": "Original Br₂/Br₂⁺ worked comparison under a stipulated level order. Recitation 10 Q1 is selected method transfer, not full-list coverage."
+  },
+  {
+   "id": "a4",
+   "targets": [
+    "theory:P15-guide-roadmap",
+    "theory:P15-guide-bond-language",
+    "theory:P15-guide-bond-language-note",
+    "theory:P15-guide-vsepr-method",
+    "theory:P15-guide-vsepr-count",
+    "theory:P15-guide-vsepr-compare",
+    "theory:P15-guide-vsepr-reason",
+    "theory:P15-guide-mo-recipe",
+    "theory:P15-guide-mo-number",
+    "theory:P15-guide-mo-fill",
+    "theory:P15-guide-mo-order",
+    "theory:P15-guide-mo-order-note",
+    "theory:P15-guide-bo-explain",
+    "theory:P15-guide-bo-change",
+    "theory:P15-guide-bo-limits",
+    "theory:P15-guide-magnetism",
+    "theory:P15-guide-n2-figure",
+    "theory:P15-guide-o2-figure",
+    "worked:10",
+    "worked:11",
+    "worked:12",
+    "worked:13",
+    "worked:14",
+    "worked:15"
+   ],
+   "rationale": "Original explanatory expansion: comparison tables, independently counted MO/VSEPR examples and schematic figures. Added teaching material, not new source-question coverage; independent review pending."
   }
  ],
  "supportingSources": [

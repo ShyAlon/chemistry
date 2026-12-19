@@ -1,0 +1,301 @@
+{
+ "P14": {
+  "baseSha256": "158841ca7a71f1c64ae77e2e81fff6e459cedaa6ebbdf14c020a59c5ac785b4c",
+  "arrays": {
+   "theory": {
+    "length": 273,
+    "additions": []
+   },
+   "worked": {
+    "length": 6,
+    "additions": [
+     {
+      "i": 6,
+      "key": "השוואת סוגי קשר: HCl, NaCl ו־NH₄Cl",
+      "sha256": "e97daa7c13e8a59b235d9871232f10244a0e8a5c4717ad0ac723cb9dbd2fa4f7"
+     },
+     {
+      "i": 7,
+      "key": "ממבנה לואיס לקוטביות: CO₂ מול H₂O",
+      "sha256": "e14ac66e6543b0757d82e7529e7db273bde0d487bcb20546b9f12ce13bdc5f5d"
+     },
+     {
+      "i": 8,
+      "key": "סדר קשר ברזוננס: CO₃²⁻ לעומת קשר כפול מקומי",
+      "sha256": "27858395ac5255f4ce14e19c06d6e2d26dfa2c7417d57011db5883c31ddad3f6"
+     },
+     {
+      "i": 9,
+      "key": "קשר קואורדינטיבי: NH₃ תורמת זוג ל־BF₃",
+      "sha256": "2df79620c58199a01cff32dbf182afd3f4bf77d7231bd57faa78f1ae23f00d6f"
+     }
+    ]
+   }
+  }
+ },
+ "P15": {
+  "baseSha256": "6fe4afb26bf37fbcc965e627041d39dd18af6045d85381e829678a4684021c3c",
+  "arrays": {
+   "theory": {
+    "length": 109,
+    "additions": [
+     {
+      "i": 109,
+      "key": "P15-guide-roadmap",
+      "sha256": "8e671df2f80e1e68b87eb39080884a6d036a0509ab63deed2626fd6ead1c5569"
+     },
+     {
+      "i": 110,
+      "key": "P15-guide-bond-language",
+      "sha256": "9a8c59f374424c2e4b4c2075918958272722214b6017196ef2dc99805fd43ae1"
+     },
+     {
+      "i": 111,
+      "key": "P15-guide-bond-language-note",
+      "sha256": "83884bc35b2cc2838e14a0aa111d5e73a7ec18125a9e578c6d39cad44e73d85b"
+     },
+     {
+      "i": 112,
+      "key": "P15-guide-vsepr-method",
+      "sha256": "d36d17da03bcc72e13839edd0f31427cbc0b2f901761c7e5d488c207f59d9c1d"
+     },
+     {
+      "i": 113,
+      "key": "P15-guide-vsepr-count",
+      "sha256": "bf2f018a396916338a8d64d8952520a0c39f1b072973613a82e13b95f70aa38d"
+     },
+     {
+      "i": 114,
+      "key": "P15-guide-vsepr-compare",
+      "sha256": "87a8f9b3ae19576057d8ac7ef4a7ed652977fd7d119228f47450555ec40beccc"
+     },
+     {
+      "i": 115,
+      "key": "P15-guide-vsepr-reason",
+      "sha256": "1b640c957342c6a32f249b01289c3f6b4b3e34fcd6030b52131f6e410f4fcd52"
+     },
+     {
+      "i": 116,
+      "key": "P15-guide-mo-recipe",
+      "sha256": "073899eb288bfb09323b667631f920ffe5c0fe7c6e78bf07bcea3f5028cd2c2e"
+     },
+     {
+      "i": 117,
+      "key": "P15-guide-mo-number",
+      "sha256": "a751232facd235eccf40bdfbfa68bcb6037dfcf2c985c489e3ea6ae54c2837af"
+     },
+     {
+      "i": 118,
+      "key": "P15-guide-mo-fill",
+      "sha256": "283c4e67e16da61b738a8875282d7b537c3f252eaf1fb5ed78a2391a30a87152"
+     },
+     {
+      "i": 119,
+      "key": "P15-guide-mo-order",
+      "sha256": "e2320a5e39334f0fde581835dd89f130bc3667e847efe1d668696509b8dbc61d"
+     },
+     {
+      "i": 120,
+      "key": "P15-guide-mo-order-note",
+      "sha256": "19d07dcee9c3ee05a76a720ee8fb20cd5e27565fe3cb2dc3de633cf19d832761"
+     },
+     {
+      "i": 121,
+      "key": "P15-guide-bo-explain",
+      "sha256": "1a309a912137565cec4be91224739dc3aedecdf3f04273eb0596028f6d3da764"
+     },
+     {
+      "i": 122,
+      "key": "P15-guide-bo-change",
+      "sha256": "1ce97c3e98f8afbf8b44da614a71d23d064f21da19f9ada5068bd2446d6fa8ed"
+     },
+     {
+      "i": 123,
+      "key": "P15-guide-bo-limits",
+      "sha256": "d2b24e27c916a388956526385b96d74d4b77d199ac9dbf7fdd61c415735e3bb3"
+     },
+     {
+      "i": 124,
+      "key": "P15-guide-magnetism",
+      "sha256": "cbf80e515309bcf13da43cd46cf3a1af07b9fe6b5cfa94241d578ffb720570de"
+     },
+     {
+      "i": 125,
+      "key": "P15-guide-n2-figure",
+      "sha256": "1ab027b251585038ebf977605da39d1c764a5d5cff3927fc20bca001e5ad90e4"
+     },
+     {
+      "i": 126,
+      "key": "P15-guide-o2-figure",
+      "sha256": "78d782b8e50e8837fef9bc162a100243fe18e591ec0cf2675dacf26fe745f44f"
+     }
+    ]
+   },
+   "worked": {
+    "length": 9,
+    "additions": [
+     {
+      "i": 9,
+      "key": "MO מן ההתחלה: H₂, H₂⁺ ו־He₂⁺",
+      "sha256": "05762126bc3fe3753312e856af23f9f8f26f497c9a33413ec6045ad26aa83db0"
+     },
+     {
+      "i": 10,
+      "key": "דיאגרמת N₂ והקטיון N₂⁺: מוציאים אלקטרון קושר",
+      "sha256": "c6cdb79d90b539cd76df9464779c25cabdb45d60f67ef43a137528d42d76a524"
+     },
+     {
+      "i": 11,
+      "key": "דיאגרמת B₂: סדר קשר 1 ומגנטיות שאינה של H₂",
+      "sha256": "f5e06cb5bc16dd2251267274e597c152fc9984108a2773747903492656daa580"
+     },
+     {
+      "i": 12,
+      "key": "משפחת O₂: חמצן, סופראוקסיד ופרוקסיד",
+      "sha256": "1892339b3c015daa9d21ba5ece93e63f6685fcd18808d11b9f41854db0bdbeea"
+     },
+     {
+      "i": 13,
+      "key": "F₂ מול Ne₂: למה סופרים גם אנטי־קושרים?",
+      "sha256": "0f5ce7bd459808387e712c8e0cd5cffdfc0c08b32ae17b788389146a476b631f"
+     },
+     {
+      "i": 14,
+      "key": "VSEPR מנומק: SF₄, XeF₂ ו־XeF₄",
+      "sha256": "f4cfdec6f8eb94ab51dea5eb10687da7db50795c7a83ef756251077b1542644f"
+     }
+    ]
+   }
+  }
+ },
+ "P16": {
+  "baseSha256": "2989af6bf159ab6c99f3cb51bec9016d8a43447cb431f9526727bd62855102b4",
+  "arrays": {
+   "theory": {
+    "length": 61,
+    "additions": [
+     {
+      "i": 61,
+      "key": "P16-guide-method-heading",
+      "sha256": "f9e5ae8605c2f55b2cfb313e54cf9e6ee17f6fdf84c32123f7964045131b7c9b"
+     },
+     {
+      "i": 62,
+      "key": "P16-guide-homo-hetero",
+      "sha256": "a3cf7cb29d4518a226d189aafa36156341176a519d0ec2130266738a4faa3bfe"
+     },
+     {
+      "i": 63,
+      "key": "P16-guide-weights",
+      "sha256": "37f1608318fcb6c084c8dafd89a0d0802f695b3036092e4a81b4973612f5d049"
+     },
+     {
+      "i": 64,
+      "key": "P16-guide-charge-order",
+      "sha256": "5346302e9359eefe871f165d7f645c9edaaccc218a299a7373e971082fcc5716"
+     },
+     {
+      "i": 65,
+      "key": "P16-guide-co-model",
+      "sha256": "79c7527bb4ad397a9b905612a801fba85e1376245d531907dd2306b925fe1545"
+     },
+     {
+      "i": 66,
+      "key": "P16-guide-electron-comparison",
+      "sha256": "71d8dfb2290c0bca2ba6e8d905aaa207f2e51c3fab73619d5f22812a0d7333c2"
+     },
+     {
+      "i": 67,
+      "key": "P16-guide-isoelectronic-limit",
+      "sha256": "26cd4ecc2b8daa27a90808c10c3e06d37a4551c810289fcaae5f8247ae959af6"
+     }
+    ]
+   },
+   "worked": {
+    "length": 5,
+    "additions": [
+     {
+      "i": 5,
+      "key": "NO, NO⁺ ו־NO⁻: מה עושה האלקטרון ב־π*?",
+      "sha256": "ad2abfbb6ea609ac19e54a5f29dfa476ca4d5e0df5db5b1dcc11dd701a49f577"
+     },
+     {
+      "i": 6,
+      "key": "ארבעה מינים עם 10 אלקטרוני ערכיות: מה אפשר להסיק?",
+      "sha256": "c83c33a8b84db59c419027994dbe834e2cac96448327b21c82fa498b834d1f11"
+     },
+     {
+      "i": 7,
+      "key": "משווים שני מסלולי יינון: קושר מול לא־קושר",
+      "sha256": "c513b7504ada29f1288763de189b419e8cb82459cbaaa4bc4ad5fd26936c1535"
+     }
+    ]
+   }
+  }
+ },
+ "P17": {
+  "baseSha256": "1a33f5c3eb01b553ff5a5fce5cd19060fcfb15be23ae8d815dc9a13854baad10",
+  "arrays": {
+   "theory": {
+    "length": 31,
+    "additions": [
+     {
+      "i": 31,
+      "key": "P17-guide-local-heading",
+      "sha256": "57081bba8dc8f9e4e77942782f832c33ed8c578ac4b3198b3d273aad7ae07a72"
+     },
+     {
+      "i": 32,
+      "key": "P17-guide-sigma-pi",
+      "sha256": "c8bcfc74ce73e2e666d59bfbc5e2c80de4e173abe010a28d28bf1a4768d4f0ee"
+     },
+     {
+      "i": 33,
+      "key": "P17-guide-sigma-pi-note",
+      "sha256": "524a9c513fb466fbe8db19a96b9ab35ae93f3a1adef6e08d5a772a9c933e825d"
+     },
+     {
+      "i": 34,
+      "key": "P17-guide-hybrid-compare",
+      "sha256": "a60e83bb52dcd42bbb4d2de1389ca69ce3a086d89aaf1cdec4d62170af84c5f8"
+     },
+     {
+      "i": 35,
+      "key": "P17-guide-hybrid-limit",
+      "sha256": "f5f770597ffe6ab5732372460b5880ea4a1bddd059b2805c50a363eed853a258"
+     },
+     {
+      "i": 36,
+      "key": "P17-guide-rotation",
+      "sha256": "e25067f39cd87221d612515993f1e9f245d73e15a6cc5a8b45ed795011adfc09"
+     },
+     {
+      "i": 37,
+      "key": "P17-guide-full-answer",
+      "sha256": "fa16daba4fe21f41e7140b49f242eefb7c5bbaea542c8ee9f60bb131fca01ce1"
+     }
+    ]
+   },
+   "worked": {
+    "length": 7,
+    "additions": [
+     {
+      "i": 7,
+      "key": "פורמלדהיד H₂CO: צורה, הכלאה וספירת σ ו־π",
+      "sha256": "bfe488a11e2ec208e9c75b661796efd572920fb7ed5cfa2d9c58eb02e05b5cd6"
+     },
+     {
+      "i": 8,
+      "key": "HCN מול C₂H₂: אותו קשר משולש, ספירת σ שונה",
+      "sha256": "40d797671b60ec1744bd1db8b1514cf17688cfcccad8dde232c0879bb2e0301c"
+     },
+     {
+      "i": 9,
+      "key": "CH₄, C₂H₄ ו־C₂H₂: מה נשאר מן p?",
+      "sha256": "b1f1032563d56ad67475f52866f78653d6d7958944472109fd90586f9d621041"
+     }
+    ]
+   }
+  }
+ }
+}

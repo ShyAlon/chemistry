@@ -15,7 +15,7 @@ for(const d of fs.readdirSync(process.cwd()))if(d.startsWith('.figrender-'))fs.r
 const tmp=fs.mkdtempSync(path.join(process.cwd(),'.figrender-'));
 const esbuild=await import('esbuild');
 await esbuild.build({
- entryPoints:['figures-nano-concepts.jsx','figures-gc1.jsx','figures-gc1-visual.jsx','figures-nano-visual.jsx','figures-nano-pv.jsx','figures-nano-pv-materials.jsx','figures-84102-visual.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx','figures-gc2-visual-e45.jsx','figures-gc2-visual-e6.jsx','figures-gc2-visual-e7.jsx','figures-gc2-visual-e8.jsx','figures-gc2-visual-e9.jsx','figures-gc2-visual-e10.jsx','figures-gc2-visual-e11.jsx','figures-gc2-visual-e12.jsx','figures-gc2-visual-e13.jsx','figures-gc2-visual-e1b.jsx','figures-gc2-visual-e2b.jsx','figures-gc2-visual-e3b.jsx','figures-gc2-visual-e4b.jsx','figures-gc2-visual-e5b.jsx','figures-gc2-visual-e6b.jsx','figures-gc2-visual-e7b.jsx','figures-gc2-visual-e8b.jsx','figures-gc2-visual-e9b.jsx','figures-gc2-visual-e11b.jsx','figures-gc2-visual-e12b.jsx','figures-gc2-visual-e13b.jsx','figures-ss6-visual.jsx','figures-ss9.jsx','figures-ss10.jsx','figures-ss11.jsx','figures-ss12.jsx','figures-inorg15.jsx'].map(f=>'src/'+f),
+ entryPoints:['figures-orbital-guide.jsx','figures-nano-concepts.jsx','figures-gc1.jsx','figures-gc1-visual.jsx','figures-nano-visual.jsx','figures-nano-pv.jsx','figures-nano-pv-materials.jsx','figures-84102-visual.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx','figures-gc2-visual-e45.jsx','figures-gc2-visual-e6.jsx','figures-gc2-visual-e7.jsx','figures-gc2-visual-e8.jsx','figures-gc2-visual-e9.jsx','figures-gc2-visual-e10.jsx','figures-gc2-visual-e11.jsx','figures-gc2-visual-e12.jsx','figures-gc2-visual-e13.jsx','figures-gc2-visual-e1b.jsx','figures-gc2-visual-e2b.jsx','figures-gc2-visual-e3b.jsx','figures-gc2-visual-e4b.jsx','figures-gc2-visual-e5b.jsx','figures-gc2-visual-e6b.jsx','figures-gc2-visual-e7b.jsx','figures-gc2-visual-e8b.jsx','figures-gc2-visual-e9b.jsx','figures-gc2-visual-e11b.jsx','figures-gc2-visual-e12b.jsx','figures-gc2-visual-e13b.jsx','figures-ss6-visual.jsx','figures-ss9.jsx','figures-ss10.jsx','figures-ss11.jsx','figures-ss12.jsx','figures-inorg15.jsx'].map(f=>'src/'+f),
  outdir:tmp,bundle:true,format:'esm',platform:'node',logLevel:'silent',
  jsxFactory:'bidiElement',jsxFragment:'React.Fragment',external:['react'],
 });
@@ -59,6 +59,7 @@ const {ss11Figures}=await import(path.join(tmp,'figures-ss11.js'));
 const {ss12Figures}=await import(path.join(tmp,'figures-ss12.js'));
 const {gc2E13Figures,E0:E0e13,cellE0,nernst,cdElectrode,cellSpec,nernstSpec}=await import(path.join(tmp,'figures-gc2-visual-e13.js'));
 const {inorg15Figures}=await import(path.join(tmp,'figures-inorg15.js'));
+const {orbitalGuideState,orbitalGuideFigures}=await import(path.join(tmp,'figures-orbital-guide.js'));
 fs.rmSync(tmp,{recursive:true,force:true});
 
 const mainSrc=fs.readFileSync(new URL('../src/TopicFigure.jsx',import.meta.url),'utf8');
@@ -70,7 +71,10 @@ const resolve=id=>nanoConceptFigures[id]||inorg15Figures[id]||ss12Figures[id]||s
 
 test('every topic-inline figure resolves and renders to an svg',()=>{
  const ids=[];
- for(const c of catalogue.courses)for(const t of c.topics)for(const b of t.content.theory)if(b.style==='Figure')ids.push([c.id+'/'+t.id+'/'+b.id,b.figure]);
+ for(const c of catalogue.courses)for(const t of c.topics){
+  for(const b of t.content.theory)if(b.style==='Figure')ids.push([c.id+'/'+t.id+'/'+b.id,b.figure]);
+  for(const [i,w] of t.content.worked.entries())for(const b of w.recitationSolution||[])if(b.type==='figure')ids.push([c.id+'/'+t.id+'/worked/'+(i+1),b.figure]);
+ }
  assert.ok(ids.length>20,'sanity: the catalogue has many inline figures');
  for(const [where,id] of ids){
   const R=resolve(id);
@@ -608,4 +612,16 @@ test('GC2 E8 one-atmosphere heating curve uses consistent phase-change geometry 
  assert.equal((b[5][0]-b[4][0]).toFixed(2),'0.72');
  const html=render(React.createElement(gc2E8Figures['thermo-heating-curve'],{}));
  assert.match(html,/40[.]7/);assert.match(html,/6[.]01/);assert.match(html,/אטמוספרי אחד/);assert.doesNotMatch(html,/44[.]0|שובר/);
+});
+
+// Independent expected counts guard the Hund filling used in the new diagrams.
+test('orbital examples reproduce bond order and unpaired counts for both level families',()=>{
+ for(const [n,family,bonding,antibonding,order,unpaired] of [
+  [2,'s',2,0,1,0],[1,'s',1,0,.5,1],[3,'s',2,1,.5,1],
+  [6,'nitrogen',4,2,1,2],[10,'nitrogen',8,2,3,0],[9,'nitrogen',7,2,2.5,1],
+  [11,'oxygen',8,3,2.5,1],[12,'oxygen',8,4,2,2],[13,'oxygen',8,5,1.5,1],
+  [14,'oxygen',8,6,1,0],[16,'oxygen',8,8,0,0]
+ ]){const state=orbitalGuideState(n,family);assert.deepEqual([state.bonding,state.antibonding,state.order,state.unpaired],[bonding,antibonding,order,unpaired],family+'/'+n);}
+ assert.deepEqual(orbitalGuideState(12,'oxygen').levels.find(l=>l.label==='π*2p').fill,[1,1]);
+ for(const [id,F] of Object.entries(orbitalGuideFigures))assert.ok(render(React.createElement(F)).includes('<svg'),id);
 });

@@ -29,7 +29,8 @@
   ]
  },
  "authoredBy": [
-  "chat-01M8PAM8C1VTAM6AY1CBMV50N1"
+  "chat-01M8PAM8C1VTAM6AY1CBMV50N1",
+  "codex-orbital-expansion-2026-12-19"
  ],
  "semanticReview": {
   "status": "done",
@@ -4058,6 +4059,16 @@
     "worked:6"
    ],
    "rationale": "Original allylic resonance example. Transfers the method without reproducing the three structures of HW9 Q8. HW9 Q9 is background only."
+  },
+  {
+   "id": "a8",
+   "targets": [
+    "worked:7",
+    "worked:8",
+    "worked:9",
+    "worked:10"
+   ],
+   "rationale": "Original explanatory expansion: comparison tables, independently counted MO/VSEPR examples and schematic figures. Added teaching material, not new source-question coverage; independent review pending."
   }
  ],
  "supportingSources": [

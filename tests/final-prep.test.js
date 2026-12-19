@@ -1,3 +1,4 @@
+import {revertOrbitalGuide} from './orbital-guide-revert.js';
 import {revertCourseText} from './content-text-revert.js';
 import {revertG11,revertG1} from './g11-revert.js';
 import {fixT40} from './g15-t40.js';
@@ -57,6 +58,7 @@ test('the Inorganic practice batch adds only the exact six worked examples to P1
  assert.deepEqual(Object.values(inorganicPractice).map(t=>t.additions.length),[2,2,1,1]);
  for(const [id,{baseSha256,additions}] of Object.entries(inorganicPractice)){
   const topic=JSON.parse(readFileSync(new URL(`../src/content/84102/topics/${id}.json`,import.meta.url),'utf8'));
+  revertOrbitalGuide(topic);
   const previous=topic.content.worked.length-additions.length;
   assert.deepEqual(additions.map(a=>a.i),additions.map((_,j)=>previous+j+1),id+': additions must be at the end');
   for(const {i,title,sha256} of additions){const w=topic.content.worked[i-1];assert.equal(w.title,title);assert.equal(digest(w),sha256,id+'/worked/'+i);}
@@ -68,6 +70,7 @@ test('the Inorganic practice batch adds only the exact six worked examples to P1
 
 test('final preparation is append-only on exact reviewed main; every other byte of the parsed catalogue is retained',()=>{
  const original=structuredClone(catalogue);
+ for(const t of original.courses.find(c=>c.id==='84102').topics)revertOrbitalGuide(t);
  // Only P16 survives this older global fixture. Revert its exact later text edits before position-based historical substitutions.
  revertReviewedInorganicLegacy(original.courses.find(c=>c.id==='84102').topics.find(t=>t.id==='P16'));
  // 84102/P16 gained three additive blocks (P16-t59, P16-t60 stepped MO figures, P16-t61 paramagnetic/diamagnetic definition) after this snapshot. They are additive and sit mid-lesson, and the

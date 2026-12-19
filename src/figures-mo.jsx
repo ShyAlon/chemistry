@@ -1,3 +1,4 @@
+import {orbitalGuideFigures} from './figures-orbital-guide.jsx';
 import {bidiElement} from './bidi-react.js';
 import React from 'react';
 import {C,T,L,Arrow} from './figures-core.jsx';
@@ -30,4 +31,4 @@ export function MoO2({accent}){
   <T x={390} y={148} size={15} fill={accent} ltr>2 unpaired e−</T>
  </svg>;
 }
-export const moFigures={'mo-o2':MoO2,...moSeriesFigures};
+export const moFigures={...orbitalGuideFigures,'mo-o2':MoO2,...moSeriesFigures};

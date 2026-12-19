@@ -1,6 +1,9 @@
 /* Long names wrap in prose instead of widening a narrow lesson. */
 .el-pill.concept-pill{display:inline;white-space:normal;box-decoration-break:clone;-webkit-box-decoration-break:clone;background:#172b2d;border-color:#547773}
 .el-pill.concept-pill[dir=rtl]{direction:rtl}
+/* Keep one short LTR label together in RTL prose. WebKit otherwise clones
+   the inline pill border around a second, empty bidi fragment. */
+.el-pill.concept-pill[dir=ltr]:has(> .bidi-short:only-child){display:inline-block;white-space:nowrap}
 .el-pill.concept-pill:hover,.el-pill.concept-pill.open,.el-pill.concept-pill:focus-visible{background:#1b3639;border-color:#98d8ca}
 .el-pill.concept-pill:focus-visible{outline:2px solid #98d8ca;outline-offset:2px}
 .concept-card .concept-definition{clear:both;margin:.25em 0 .6em}

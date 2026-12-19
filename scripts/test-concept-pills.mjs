@@ -115,6 +115,15 @@ try{
   assert.ok(!heat.pills.some(t=>t==='q'||t==='Q'),'heat q stays plain in E8 at '+width);
   await js(`[...document.querySelectorAll('.theory p')].find(e=>e.textContent.includes('אינם פונקציות מצב')&&e.textContent.includes('(q)')).scrollIntoView({block:'center'})`);
   await shot('e8-heat-q-plain-'+width);
+  // WebKit fragments a cloned inline pill around a nested short LTR isolate.
+  // Require an atomic pill for each complete ΔH label, not a second/partial match.
+  const hessPills=await js(`(()=>{const p=[...document.querySelectorAll('.theory p')].filter(e=>e.textContent.includes('פונקציית מצב')&&e.textContent.includes('ΔH'));return p.slice(0,2).flatMap(e=>[...e.querySelectorAll('.concept-pill')]).map(e=>({label:e.textContent,direction:e.dir,display:getComputedStyle(e).display,wrap:getComputedStyle(e).whiteSpace,rects:e.getClientRects().length,onlyShort:e.childNodes.length===1&&!!e.firstElementChild?.matches('.bidi-short')}))})()`);
+  const deltas=hessPills.filter(p=>p.label==='ΔH');
+  assert.equal(deltas.length,4,'four intact ΔH triggers at '+width);
+  assert.ok(deltas.every(p=>p.direction==='ltr'&&p.onlyShort&&p.display==='inline-block'&&p.wrap==='nowrap'&&p.rects===1),JSON.stringify(deltas));
+  assert.ok(hessPills.some(p=>p.label==='חוק הס'&&p.direction==='rtl'&&p.display==='inline'&&p.wrap==='normal'),'Hebrew concept stays wrap-capable');
+  const longConcept=await js(`(()=>{const p=document.createElement('span'),b=document.createElement('bdi');p.className='el-pill concept-pill';p.dir='ltr';b.className='bidi-run';b.dir='ltr';b.textContent='long English concept label';p.append(b);document.querySelector('.theory p').append(p);const s=getComputedStyle(p),out=[s.display,s.whiteSpace];p.remove();return out})()`);
+  assert.deepEqual(longConcept,['inline','normal'],'long LTR labels keep ordinary wrapping');
   await go('G1','.theory','84101');
   const versusText=`[...document.querySelectorAll('.theory p')].find(e=>e.textContent.includes('אינטנסיבי')&&e.textContent.includes('אקסטנסיבי')&&e.textContent.includes('לזיהוי'))`;
   await wait(`!!(${versusText})`);

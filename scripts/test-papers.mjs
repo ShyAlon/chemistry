@@ -35,10 +35,11 @@ try{
  const navigate=async hash=>{await call('Page.navigate',{url:origin+'/chemistry/'+hash});await wait(`document.readyState==='complete'&&!!document.querySelector('.header')&&document.querySelector('.app')?.dataset.route===decodeURIComponent(location.hash.slice(1))&&[...document.querySelectorAll('main')].some(el=>el.offsetParent!==null&&el.getAttribute('role')!=='status')`)};
  const shot=async name=>{if(out)await writeFile(path.join(out,name+'.png'),Buffer.from((await call('Page.captureScreenshot',{format:'png'})).data,'base64'))};
  await call('Network.enable');await call('Runtime.enable');await call('Page.enable');
- const errors=[];ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.method==='Runtime.exceptionThrown')errors.push(m.params)});
+ const errors=[];ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.method==='Runtime.exceptionThrown')errors.push(m.params);if(m.method==='Runtime.consoleAPICalled'&&m.params.type==='error')console.error('Browser:',...m.params.args.map(a=>a.description||a.value))});
  const geometry=async()=>{const g=await js(`({w:innerWidth,scroll:document.documentElement.scrollWidth,footer:document.querySelector('.site-footer').getBoundingClientRect().bottom,height:innerHeight})`);assert.ok(g.scroll<=g.w+1,JSON.stringify(g));assert.ok(Math.abs(g.footer-g.height)<2,JSON.stringify(g))};
  const clickTab=async n=>{await js(`document.querySelectorAll('.paper-tabs button')[${n}].click();true`);await wait(`document.querySelectorAll('.paper-tabs button')[${n}].getAttribute('aria-current')==='step'`)};
  const nuclearRoute='course/nuclear/papers/co2-to-co';
+ const perovskiteRoute='course/nano/papers/perovskite-tandem-2025';
  const center=async selector=>{
   const sel=JSON.stringify(selector);
   await js(`document.querySelector(${sel}).scrollIntoView({block:'center',behavior:'instant'});true`);
@@ -74,6 +75,83 @@ try{
    await js(`document.querySelector('.paper-question').scrollIntoView({block:'start'});true`);await shot(id+'-oral-'+width);
    assert.equal(await js(`localStorage.getItem('spectra-course-nano-progress-v1')`),stored);
   }
+  // The new guide appears on Nano's map, but does not join the legacy comparison pair.
+  await navigate('#course/nano');await wait(`!!document.querySelector('.paper-entry a[href="#${perovskiteRoute}"]')`);
+  await center('.paper-entry a[href="#'+perovskiteRoute+'"]');await shot('tandem-map-'+width);
+  assert.equal(await js(`document.querySelectorAll('.paper-entry').length`),3);
+  await js(`document.querySelector('.paper-entry a[href="#${perovskiteRoute}"]').click();true`);
+  await wait(`document.querySelector('.app')?.dataset.route==='${perovskiteRoute}'&&!!document.querySelector('.pv-photon')`);
+  await geometry();await shot('tandem-reading-'+width);
+  assert.ok(await js(`!document.querySelector('.paper-reading').textContent.includes('**')`));
+  assert.equal(await js(`document.querySelector('#paper-section-4 > p strong')?.textContent`),'ללא טיפול:');
+  assert.equal(await js(`document.querySelector('.paper-next a').getAttribute('href')`),'#course/nano');
+  assert.equal(await js(`!!document.querySelector('.paper-next .secondary, .paper-mechanism')`),false);
+  assert.deepEqual(await js(`[...document.querySelectorAll('.paper-reading h2')].slice(0,3).map(h=>h.textContent.trim().replace('ⓘ',''))`),['תקציר','מוטיבציה','מה לוקחים מהמאמר']);
+  await js(`document.querySelector('.paper-hero .source-trigger').click();true`);await wait(`document.querySelector('.source-popover a')?.href.includes('s41586-025-09773-7')`);
+  assert.equal(await js(`document.querySelectorAll('.source-popover a').length`),2);
+  await js(`document.querySelector('.source-close').click();document.querySelector('.paper-hero .source-trigger').blur();true`);
+  await wait(`!document.querySelector('.source-popover')`);
+  for(const [wave,layer] of [['500','pv-front'],['850','pv-back'],['1100',null]]){
+   const sel='.pv-controls button[data-wave="'+wave+'"]';
+   if(width<600)await tap(sel);else await js(`document.querySelector(${JSON.stringify(sel)}).click();true`);
+   await wait(`document.querySelector('.pv-stack')?.dataset.wave==='${wave}'`);
+   assert.equal(await js(`document.querySelectorAll('.pv-photon [aria-pressed=true]').length`),1);
+   assert.equal(await js(`document.querySelector('.pv-layer[data-active=true]')?.classList[1]||null`),layer);
+   await geometry();
+  }
+  await js(`document.querySelector('[data-wave="850"]').click();true`);
+  await center('.pv-photon');await shot('tandem-light-'+width);
+  const gapPill='.pv-photon .pv-term-trigger';
+  if(width<600)await tap(gapPill);else{
+   const pos=await center(gapPill);
+   await call('Input.dispatchMouseEvent',{type:'mouseMoved',x:4,y:4});
+   await call('Input.dispatchMouseEvent',{type:'mouseMoved',...pos});
+  }
+  await wait(`!!document.querySelector('.source-popover')&&document.querySelector('.source-popover p')?.textContent.includes('פס הערכיות')`);
+  await wait(`getComputedStyle(document.querySelector('.source-popover')).opacity==='1'`);
+  await shot('tandem-pill-'+width);
+  await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});await wait(`!document.querySelector('.source-popover')`);
+  await js(`document.querySelector('${gapPill}').blur();document.querySelector('${gapPill}').focus();true`);
+  await wait(`document.querySelector('${gapPill}').getAttribute('aria-expanded')==='true'`);await js(`document.querySelector('.source-close').click();true`);
+  for(const [i,state] of ['control','sa'].entries()){
+   const sel='.pv-interface .pv-controls button:nth-child('+(i+1)+')';
+   if(width<600)await tap(sel);else await js(`document.querySelector('${sel}').click();true`);
+   await wait(`document.querySelector('.pv-junction')?.dataset.interface==='${state}'`);
+   assert.equal(await js(`!!document.querySelector('.pv-molecule svg')`),state==='sa');
+   await geometry();await center('.pv-junction');await shot('tandem-interface-'+state+'-'+width);
+  }
+  await clickTab(1);await wait(`!!document.querySelector('.pv-efficiency')`);await geometry();
+  assert.equal(await js(`document.querySelectorAll('.paper-evidence').length`),4);
+  assert.equal(await js(`!!document.querySelector('.paper-comparison')`),false);
+  assert.deepEqual(await js(`[...document.querySelectorAll('.pv-metric strong')].map(e=>e.textContent)`),['30.6%','30.2%','30.1%','29.6%']);
+  assert.match(await js(`document.querySelector('.pv-efficiency figcaption').textContent`),/J–V.+1\.05 cm².+58a/);
+  await js(`document.querySelector('.pv-efficiency summary').click();true`);await wait(`document.querySelector('.pv-efficiency details')?.open`);
+  await center('.pv-values.pv-certified');await shot('tandem-efficiency-'+width);
+  await center('.pv-efficiency figcaption');await shot('tandem-efficiency-source-'+width);
+  for(let i=0;i<3;i++){
+   await js(`document.querySelectorAll('.paper-example-list summary')[${i}].click();true`);
+   assert.ok(await js(`document.querySelectorAll('.paper-example-list details')[${i}].open`));
+  }
+  assert.deepEqual(await js(`[...document.querySelectorAll('.paper-example-list article:first-of-type > p .pv-ltr-token')].slice(0,3).map(e=>e.textContent)`),['Voc = 2.211 V','Jsc = 16.6 mA/cm²','FF = 83.4%']);
+  await clickTab(2);await wait(`!!document.querySelector('.paper-oral')`);
+  for(let i=0;i<4;i++){
+   await js(`document.querySelectorAll('.paper-oral .question-steps button')[${i}].click();true`);
+   assert.equal(await js(`document.querySelector('.paper-reveal').getAttribute('aria-expanded')`),'false');
+   await js(`document.querySelector('.paper-reveal').click();true`);
+   await wait(`!!document.querySelector('[aria-label="נקודות בדיקה"]')`);
+   if(i===2)assert.match(await js(`document.querySelector('.paper-question h3').textContent`),/16\.6 mA\/cm²/);
+  }
+  await geometry();await center('.paper-question');await shot('tandem-oral-'+width);
+  assert.equal(await js(`localStorage.getItem('spectra-course-nano-progress-v1')`),stored);
+  await js(`document.querySelector('.paper-next a').click();true`);
+  await wait(`document.querySelector('.app')?.dataset.route==='course/nano'&&!!document.querySelector('.topic-card')`);
+  await js(`document.querySelector('.search-trigger').click();true`);
+  await wait(`document.activeElement===document.querySelector('.search-row input')`);
+  await js(`document.querySelector('.search-row input').select();true`);
+  await call('Input.insertText',{text:width===390?'איך טיפול בממשק משפר תא פרובסקיט בטנדם':'All-perovskite tandem solar cells'});
+  await wait(`document.querySelector('.search-result')?.textContent.includes('איך טיפול בממשק משפר תא פרובסקיט בטנדם')`);
+  await js(`document.querySelector('.search-result').click();true`);
+  await wait(`document.querySelector('.app')?.dataset.route==='${perovskiteRoute}'&&!!document.querySelector('.pv-photon')`);
   // Nuclear course card, entry and return path are isolated from the Nano pair.
   await navigate('#course/nuclear');await wait(`!!document.querySelector('.paper-entry')`);
   assert.deepEqual(await js(`[...document.querySelectorAll('.paper-entry a')].map(a=>a.getAttribute('href'))`),['#'+nuclearRoute]);
@@ -135,6 +213,7 @@ try{
   await wait(`document.querySelector('.app')?.dataset.route==='course/nuclear'&&!!document.querySelector('.topic-card')`);
   await js(`document.querySelector('.search-trigger').click();true`);
   await wait(`document.activeElement===document.querySelector('.search-row input')`);
+  await js(`document.querySelector('.search-row input').select();true`);
   await call('Input.insertText',{text:'Radiation-assisted electrochemical reduction'});
   await wait(`document.querySelector('.search-result')?.textContent.includes('קרינת גמא ואלקטרוליזה')`);
   await js(`document.querySelector('.search-result').click();true`);
@@ -143,10 +222,10 @@ try{
  // A genuine service worker precache and network-offline reload, not structural inference.
  await wait(`!!navigator.serviceWorker.controller`);await wait(`!!document.querySelector('.avatar-trigger')`);await js(`document.querySelector('.avatar-trigger').click();true`);await wait(`!!document.querySelector('.avatar-offline')`);await js(`document.querySelector('.avatar-offline').click();true`);await wait(`document.querySelector('.pwa-status')?.textContent.includes('מוכן')`);await js(`document.querySelector('.ra-close').click();true`);
  offline=true;await call('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
- for(const route of ['course/nano/papers/shape-2026','course/nano/papers/pbse-2017',nuclearRoute]){
+ for(const route of ['course/nano/papers/shape-2026','course/nano/papers/pbse-2017',perovskiteRoute,nuclearRoute]){
   await navigate('#'+route);await wait(`!!document.querySelector('.paper-reading')`);await clickTab(1);await wait(`document.querySelectorAll('.paper-evidence').length===4`);await clickTab(2);await js(`document.querySelector('.paper-reveal').click();true`);await wait(`!!document.querySelector('[aria-label="נקודות בדיקה"]')`);
   assert.equal(await js(`localStorage.getItem('spectra-course-nano-progress-v1')`),stored);
  }
  assert.deepEqual(errors,[],'No runtime exceptions on paper journeys');
- console.log('PAPERS PASSED: Nuclear and both Nano routes; 320/390/1280; Nuclear search, back link, figures, disclosures and controls; 24 oral reveals per viewport; figure stations and worked answers; unchanged progress; no overflow; real service-worker offline reloads.');
+ console.log('PAPERS PASSED: Nuclear and three Nano routes; 320/390/1280; Nuclear and tandem search, back links, figures, disclosures and controls; 28 oral reveals per viewport; figure stations and worked answers; unchanged progress; no overflow; real service-worker offline reloads.');
 }finally{ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}

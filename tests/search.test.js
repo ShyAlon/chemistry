@@ -66,6 +66,8 @@ test('representative queries rank the expected page first',()=>{
  assert.equal(top('טבלה מחזורית'),'references/periodic');
  assert.equal(top('Aufbau'),'references/aufbau');
  assert.equal(top('PbSe'),'course/nano/papers/pbse-2017');
+ assert.equal(top('All-perovskite tandem solar cells with dipolar passivation'),'course/nano/papers/perovskite-tandem-2025');
+ assert.equal(top('איך טיפול בממשק משפר תא פרובסקיט בטנדם'),'course/nano/papers/perovskite-tandem-2025');
  assert.equal(top('Radiation-assisted electrochemical reduction'),'course/nuclear/papers/co2-to-co');
  assert.equal(top('קרינת גמא ואלקטרוליזה'),'course/nuclear/papers/co2-to-co');
  assert.equal(searchSite('Radiation-assisted electrochemical reduction')[0]?.context,'מבוא לאנרגיה גרעינית');
@@ -176,7 +178,7 @@ test('empty and unknown queries return no results',()=>{
 test('every result route resolves to a real page and snippets stay short',()=>{
  const valid=new Set();
  for(const c of catalogue.courses){valid.add('course/'+c.id);for(const t of c.topics)valid.add('course/'+c.id+'/'+t.id)}
- for(const p of papers)valid.add('course/nano/papers/'+p.id);
+ for(const p of papers)valid.add(paperRoute(p));
  for(const r of PRACTICE_ROUTES)valid.add(r);
  for(const p of referencePages)valid.add('references/'+p.id);
  for(const g of glossaryDocs())valid.add(g.route);

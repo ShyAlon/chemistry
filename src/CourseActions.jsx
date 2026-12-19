@@ -11,7 +11,7 @@ export function CourseActions({course,glossaryCount}){
  for(const p of papersForCourse(course.id)){
   const nano=course.id==='nano';
   items.push({href:paperRoute(p),paper:true,label:<>מדריך דיון · <bdi dir="ltr">{p.short}</bdi></>,
-   title:nano?'שני מאמרים. מעבר לתקציר.':p.title,
+   title:p.title,
    body:nano?'מה הטענה, איזו ראיה תומכת בה, מה עדיין לא הוכח ואיך מסבירים את זה בקול. ניתוח איורים, חישובים ושאלות המשך לדיון.':p.subtitle,
    note:nano?'מסלולי קריאה נפרדים. מדריכי הדיון אינם משנים את ההתקדמות בנושאי הקורס.':null});
  }

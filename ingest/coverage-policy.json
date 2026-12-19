@@ -105,6 +105,26 @@
     "package-lock.json"
    ]
   },
+  "solid-state/SS2": {
+   "roots": [
+    "figures-solid-state.jsx",
+    "figures-84102-visual.jsx"
+   ],
+   "extraFiles": [
+    "package.json",
+    "package-lock.json"
+   ]
+  },
+  "solid-state/SS4": {
+   "roots": [
+    "figures-solid-state.jsx",
+    "figures-84102-visual.jsx"
+   ],
+   "extraFiles": [
+    "package.json",
+    "package-lock.json"
+   ]
+  },
   "solid-state/SS6": {
    "roots": [
     "figures-solid-state.jsx",

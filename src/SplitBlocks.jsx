@@ -11,8 +11,8 @@ export const splitEnabled=(courseId,topicId)=>SPLIT_TOPICS.some(k=>k.endsWith('/
 // Text without an equation is the same single paragraph as before. Stored text is never changed.
 // Constants such as {R} are resolved first, so the split and the box show the same text as the unsplit paragraph.
 export const splitResolved=text=>splitEquations(resolveConstants(text));
-export function SplitBlocks({text,Text}){
+export function SplitBlocks({text,Text,renderEquation}){
  const segs=splitResolved(text);
  if(!segs.some(s=>s.t==='eq'))return <p><Text text={text}/></p>;
- return <>{segs.map((s,i)=>s.t==='eq'?<div key={i} className="display-math split-eq" dir="ltr">{s.s}</div>:<p key={i} className="split-text"><Text text={s.s}/></p>)}</>;
+ return <>{segs.map((s,i)=>s.t==='eq'?<React.Fragment key={i}>{renderEquation?.(s.s)??<div className="display-math split-eq" dir="ltr">{s.s}</div>}</React.Fragment>:<p key={i} className="split-text"><Text text={s.s}/></p>)}</>;
 }

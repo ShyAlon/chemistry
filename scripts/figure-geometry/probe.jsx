@@ -1,6 +1,7 @@
 // Renders every registered figure so the geometry guard can measure real SVG
 // layout. Not part of the app bundle; built only by scripts/test-figures.mjs.
 import React from 'react';
+import {ThermoHessCarbon} from '../../src/figures-gc2-visual-e8.jsx';
 import {createRoot} from 'react-dom/client';
 import {figures} from '../../src/figures.jsx';
 import {inorgVisualFigures} from '../../src/figures-84102-visual.jsx';
@@ -33,7 +34,7 @@ const inorg=Object.fromEntries(Object.entries(inorgVisualFigures).map(([k,v])=>[
 const gc1v=Object.fromEntries(Object.entries(gc1VisualFigures).map(([k,v])=>['gc1v:'+k,v]));
 const nanov=Object.fromEntries(Object.entries({...nanoVisualFigures,...nanoPvFigures,...nanoPvMaterialsFigures,...nanoConceptFigures}).map(([k,v])=>['nanov:'+k,v]));
 const ss6v=Object.fromEntries(Object.entries(ss6VisualFigures).map(([k,v])=>['ss6v:'+k,v]));
-const all={...figures,...visual,...inorg,...gc1v,...nanov,...ss6v};
+const all={'thermo-hess-carbon':ThermoHessCarbon,...figures,...visual,...inorg,...gc1v,...nanov,...ss6v};
 window.__figureIds=Object.keys(all);
 const root=createRoot(document.getElementById('root'));
 root.render(<div>{Object.entries(all).map(([id,F])=><section key={id} data-fig={id}><F accent="#71e4f4"/></section>)}</div>);

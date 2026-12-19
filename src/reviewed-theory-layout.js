@@ -15,6 +15,16 @@ const recipes=new Map([
    ["וסימן חיובי נותן ", {math:"K < 1"}, "."],
   ]},
  ]],
+ ['general-chemistry-2/E10/E10-t52', [
+  {type:'equation',lead:"הפרש ההופכיים: ",formula:"U = 1/[A] − 1/a",punctuation:"\n"},
+  {type:'equation',lead:"לוגריתם יחס הריכוזים: ",formula:"L = ln(c[A]/(a[C]))",punctuation:"\n"},
+  {type:'equation',lead:"חוק הקצב המשולב: ",formula:"kt = U/d + L/d²",punctuation:""},
+ ]],
+ ['general-chemistry-2/E10/E10-t54', [
+  {type:'equation',lead:"הפרש ההופכיים: ",formula:"U = 1/[A] − 1/a",punctuation:"\n"},
+  {type:'equation',lead:"לוגריתם יחס הריכוזים: ",formula:"L = ln(b[A]/(a[B]))",punctuation:"\n"},
+  {type:'equation',lead:"חוק הקצב המשולב: ",formula:"kt = U/D + L/D²",punctuation:""},
+ ]],
 ]);
 export const rowSource=row=>row.map(piece=>piece.math??piece).join('');
 export const layoutSource=parts=>parts.map(p=>p.rows?p.rows.map(rowSource).join(''):p.type==='equation'?p.lead+p.formula+p.punctuation:p.text).join('');

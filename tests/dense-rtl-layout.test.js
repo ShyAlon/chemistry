@@ -53,3 +53,16 @@ test('all-topic dry run is deterministic; every offset rejoins its exact source'
   assert.equal(presentationParts(item.text,item.proposed).map(p=>p.text).join(''),item.text);
  }
 });
+
+test('E10 third-order laws render as short, separate authored equations',()=>{
+ const lesson=JSON.parse(readFileSync(new URL('../src/content/general-chemistry-2/topics/E10.json',import.meta.url),'utf8'));
+ for(const [id,log,law] of [
+  ['E10-t52','L = ln(c[A]/(a[C]))','kt = U/d + L/d²'],
+  ['E10-t54','L = ln(b[A]/(a[B]))','kt = U/D + L/D²'],
+ ]){
+  const b=lesson.content.theory.find(row=>row.id===id),parts=reviewedTheoryLayout('general-chemistry-2','E10',b);
+  assert.equal(layoutSource(parts),b.text);
+  assert.deepEqual(parts.map(p=>[p.type,p.formula]),[['equation','U = 1/[A] − 1/a'],['equation',log],['equation',law]]);
+  assert.equal(reviewedTheoryLayout('general-chemistry-2','E10',{...b,text:b.text+' '}),null);
+ }
+});

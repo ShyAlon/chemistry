@@ -24,9 +24,9 @@
   "status": "done",
   "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
   "sourceSha256": "a43fe54aab62870dc693946fd1322066b02e085161e609c37c885c325c7a15d2",
-  "contentSha256": "bace5e44bbe38bea0c486911055552d9063780a8052f651bd9353cdb8cd7f9df",
-  "unitMapSha256": "e2b3e6022ce12c6d7ed628d45148da26c5d39a03dbb68143e9ca1c7483c97e1e",
-  "figuresSha256": "d39a7678e317ab582b4c10e309200e220c8db8a8d5a7c180fd2c6710f49ea39c",
+  "contentSha256": "71186e375cb775a34a4e391a4912c594961798fa2fcae235cc185b3428d029d6",
+  "unitMapSha256": "f476ffb9530e67a36684fa915bf92178c3055d3e5952f537a3900ac3d96f0ac9",
+  "figuresSha256": "5d4cfecef33590a9de8d35b6c67c2e588337f07259418eaa90d03eb9b658dff6",
   "adminPagesAttested": [
    13,
    47
@@ -800,11 +800,13 @@
     {
      "id": "p49.u1",
      "kind": "equation",
-     "disposition": "covered",
-     "label": "second order: v = k(a-x)(b-x) for A + B -> P",
+     "disposition": "adapted",
+     "label": "1:1 second-order reactants, shared concentration change",
      "targets": [
-      "theory:E10-t22"
-     ]
+      "theory:E10-t22",
+      "theory:E10-t46"
+     ],
+     "rationale": "The shared loss gives a one-concentration rate law when the initial concentrations are equal."
     }
    ]
   },
@@ -845,13 +847,17 @@
     {
      "id": "p52.u1",
      "kind": "equation",
-     "disposition": "covered",
-     "label": "second-order half-life depends on [A]0; none for unequal a and b",
+     "disposition": "corrected",
+     "label": "Equal starts and species-specific half-life when starts differ",
      "targets": [
       "theory:E10-t20",
-      "theory:E10-t22"
+      "theory:E10-t22",
+      "theory:E10-t46",
+      "theory:E10-t47",
+      "theory:E10-t48",
+      "theory:E10-t49"
      ],
-     "rationale": "Slide numeric half-life examples are not reproduced; formula in t20."
+     "rationale": "Unlike the slide summary, an individual reactant can reach half its starting concentration. The model tests the attainable extent and explains the asymptotic boundary."
     }
    ]
   },
@@ -1005,11 +1011,16 @@
      "id": "p62.u1",
      "kind": "equation",
      "disposition": "adapted",
-     "label": "third order a = b != c and 2A + B: integrated forms",
+     "label": "Third-order unequal starts and 2A + B stoichiometry",
      "targets": [
-      "theory:E10-t25"
+      "theory:E10-t25",
+      "theory:E10-t51",
+      "theory:E10-t52",
+      "theory:E10-t53",
+      "theory:E10-t54",
+      "theory:E10-t55"
      ],
-     "rationale": "Long integrated forms are not reproduced; t25 gives the a = b = c case and the molecularity caution."
+     "rationale": "Derives the two different concentration changes and uses reciprocal differences plus logarithms. Adds the proportional-start limit rather than dividing by zero."
     }
    ]
   },
@@ -1172,6 +1183,14 @@
     "theory:E10-t44"
    ],
    "rationale": "Authored fraction/interval and multi-concentration rate methods; Q3 endpoint check is an optional authored extension, not a worksheet subpart."
+  },
+  {
+   "id": "a09",
+   "targets": [
+    "worked:30",
+    "worked:31"
+   ],
+   "rationale": "New datasets and worked checks for equal/unequal second-order half-life and two third-order cases. Neither prompt is copied from the source."
   }
  ],
  "supportingSources": [

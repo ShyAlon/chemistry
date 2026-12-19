@@ -15,7 +15,7 @@ for(const d of fs.readdirSync(process.cwd()))if(d.startsWith('.figrender-'))fs.r
 const tmp=fs.mkdtempSync(path.join(process.cwd(),'.figrender-'));
 const esbuild=await import('esbuild');
 await esbuild.build({
- entryPoints:['figures-nano-concepts.jsx','figures-gc1.jsx','figures-gc1-visual.jsx','figures-nano-visual.jsx','figures-nano-pv.jsx','figures-nano-pv-materials.jsx','figures-84102-visual.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx','figures-gc2-visual-e45.jsx','figures-gc2-visual-e6.jsx','figures-gc2-visual-e7.jsx','figures-gc2-visual-e8.jsx','figures-gc2-visual-e9.jsx','figures-gc2-visual-e10.jsx','figures-gc2-visual-e11.jsx','figures-gc2-visual-e12.jsx','figures-gc2-visual-e13.jsx','figures-gc2-visual-e1b.jsx','figures-gc2-visual-e2b.jsx','figures-gc2-visual-e3b.jsx','figures-gc2-visual-e4b.jsx','figures-gc2-visual-e5b.jsx','figures-gc2-visual-e6b.jsx','figures-gc2-visual-e7b.jsx','figures-gc2-visual-e8b.jsx','figures-gc2-visual-e9b.jsx','figures-gc2-visual-e11b.jsx','figures-gc2-visual-e12b.jsx','figures-gc2-visual-e13b.jsx','figures-ss6-visual.jsx','figures-ss9.jsx','figures-ss10.jsx','figures-ss11.jsx','figures-ss12.jsx','figures-inorg15.jsx'].map(f=>'src/'+f),
+ entryPoints:['figures-nano-concepts.jsx','figures-gc1.jsx','figures-gc1-visual.jsx','figures-nano-visual.jsx','figures-nano-pv.jsx','figures-nano-pv-materials.jsx','figures-84102-visual.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx','figures-gc2-visual-e45.jsx','figures-gc2-visual-e6.jsx','figures-gc2-visual-e7.jsx','figures-gc2-visual-e8.jsx','figures-gc2-visual-e9.jsx','figures-gc2-visual-e10.jsx','figures-gc2-visual-e11.jsx','figures-gc2-visual-kinetics.jsx','figures-gc2-visual-e12.jsx','figures-gc2-visual-e13.jsx','figures-gc2-visual-e1b.jsx','figures-gc2-visual-e2b.jsx','figures-gc2-visual-e3b.jsx','figures-gc2-visual-e4b.jsx','figures-gc2-visual-e5b.jsx','figures-gc2-visual-e6b.jsx','figures-gc2-visual-e7b.jsx','figures-gc2-visual-e8b.jsx','figures-gc2-visual-e9b.jsx','figures-gc2-visual-e11b.jsx','figures-gc2-visual-e12b.jsx','figures-gc2-visual-e13b.jsx','figures-ss6-visual.jsx','figures-ss9.jsx','figures-ss10.jsx','figures-ss11.jsx','figures-ss12.jsx','figures-inorg15.jsx'].map(f=>'src/'+f),
  outdir:tmp,bundle:true,format:'esm',platform:'node',logLevel:'silent',
  jsxFactory:'bidiElement',jsxFragment:'React.Fragment',external:['react'],
 });
@@ -33,6 +33,7 @@ const {gc2E8Figures,heatQ,pvWorkConst,pvWorkIso,calToolSpec,WATER_HEATING_CURVE}
 const {gc2E9Figures,choose,oneSideFraction,gibbs,crossoverT,kFromG,fmtSci:fmtSci9,microSpec,gibbsSpec}=await import(path.join(tmp,'figures-gc2-visual-e9.js'));
 const {gc2E10Figures,conc,halfLife,successiveHalfLives,linearQuantity,rateFactor,linesSpec,halvesSpec,K_LESSON}=await import(path.join(tmp,'figures-gc2-visual-e10.js'));
 const {gc2E11Figures,kRatio,barrier,deltaH,mmFraction,arrSpec,catSpec,mmSpec}=await import(path.join(tmp,'figures-gc2-visual-e11.js'));
+const {gc2KineticsFigures,collisionEnergyDensity,arrheniusExampleLnK}=await import(path.join(tmp,'figures-gc2-visual-kinetics.js'));
 const {gc2E12Figures,REDOX,electronsGained,chargeAtStep,STEPS,redoxSpec,stepSpec}=await import(path.join(tmp,'figures-gc2-visual-e12.js'));
 const {inorgVisualFigures,eaSign,ionPick,IONIC_RADII,eaSpec,ionSpec,slaterZeff,jumpGroup,xpsPeaks,zeffSpec,jumpSpec,xpsSpec,photoelectric,bohrE,bohrJump,deBroglie,qnPick,nodes,fillConfig,fillText,fillBoxes,HC_EV_NM,peSpec,bohrSpec,dbSpec,qnSpec,nodeSpec,fillSpec,bandClass,bandSpec,photonGap,photonSpec,niRatio,carrierSpec,dopantCount,dopeSpec,coulombPick,coulombSpec,bornHaber,bhSpec,ratioPick,ratioSpec,hydridePick,hydrideSpec,isoCount,NE_ISOTOPES,isoSpec,sulfateCharges,formalChargeSpec}=await import(path.join(tmp,'figures-84102-visual.js'));
 const {gc1VisualFigures,isotopePick,daltonPick,daltonPress,vpPick,colligPick,isotopeSpec,daltonSpec,vpSpec,colligSpec}=await import(path.join(tmp,'figures-gc1-visual.js'));
@@ -66,7 +67,7 @@ test('the test resolver mirrors the production chain in TopicFigure.jsx',()=>{
  assert.ok(mainSrc.includes('radiiFigures[props.id]||gc2VisualFigures[props.id]||lewisFigures[props.id]||vseprFigures[props.id]||moFigures[props.id]||heteroMoFigures[props.id]'),
   'TopicFigure.jsx resolver chain changed; update figure-render.test.js to match');
 });
-const resolve=id=>nanoConceptFigures[id]||inorg15Figures[id]||ss12Figures[id]||ss11Figures[id]||ss10Figures[id]||ss9Figures[id]||ss6VisualFigures[id]||inorgVisualFigures[id]||gc1VisualFigures[id]||nanoVisualFigures[id]||nanoPvFigures[id]||nanoPvMaterialsFigures[id]||radiiFigures[id]||gc2VisualFigures[id]||gc2E45Figures[id]||gc2E6Figures[id]||gc2E7Figures[id]||gc2E8Figures[id]||gc2E9Figures[id]||gc2E10Figures[id]||gc2E11Figures[id]||gc2E12Figures[id]||gc2E13Figures[id]||gc2E1bFigures[id]||gc2E2bFigures[id]||gc2E3bFigures[id]||gc2E4bFigures[id]||gc2E5bFigures[id]||gc2E6bFigures[id]||gc2E7bFigures[id]||gc2E8bFigures[id]||gc2E9bFigures[id]||gc2E11bFigures[id]||gc2E12bFigures[id]||gc2E13bFigures[id]||gc2E13Figures[id]||gc2E12Figures[id]||gc2E11Figures[id]||lewisFigures[id]||vseprFigures[id]||moFigures[id]||heteroMoFigures[id];
+const resolve=id=>nanoConceptFigures[id]||inorg15Figures[id]||ss12Figures[id]||ss11Figures[id]||ss10Figures[id]||ss9Figures[id]||ss6VisualFigures[id]||inorgVisualFigures[id]||gc1VisualFigures[id]||nanoVisualFigures[id]||nanoPvFigures[id]||nanoPvMaterialsFigures[id]||radiiFigures[id]||gc2VisualFigures[id]||gc2E45Figures[id]||gc2E6Figures[id]||gc2E7Figures[id]||gc2E8Figures[id]||gc2E9Figures[id]||gc2E10Figures[id]||gc2E11Figures[id]||gc2KineticsFigures[id]||gc2E12Figures[id]||gc2E13Figures[id]||gc2E1bFigures[id]||gc2E2bFigures[id]||gc2E3bFigures[id]||gc2E4bFigures[id]||gc2E5bFigures[id]||gc2E6bFigures[id]||gc2E7bFigures[id]||gc2E8bFigures[id]||gc2E9bFigures[id]||gc2E11bFigures[id]||gc2E12bFigures[id]||gc2E13bFigures[id]||gc2E13Figures[id]||gc2E12Figures[id]||gc2E11Figures[id]||lewisFigures[id]||vseprFigures[id]||moFigures[id]||heteroMoFigures[id];
 
 test('every topic-inline figure resolves and renders to an svg',()=>{
  const ids=[];
@@ -608,4 +609,11 @@ test('GC2 E8 one-atmosphere heating curve uses consistent phase-change geometry 
  assert.equal((b[5][0]-b[4][0]).toFixed(2),'0.72');
  const html=render(React.createElement(gc2E8Figures['thermo-heating-curve'],{}));
  assert.match(html,/40[.]7/);assert.match(html,/6[.]01/);assert.match(html,/אטמוספרי אחד/);assert.doesNotMatch(html,/44[.]0|שובר/);
+});
+
+test('kinetics visual examples show a larger hot tail and the exact Arrhenius slope',()=>{
+ const integrate=(T,from,to)=>Array.from({length:10000},(_,i)=>collisionEnergyDensity(from+(to-from)*(i+0.5)/10000,T)).reduce((a,b)=>a+b,0)*(to-from)/10000;
+ assert.ok(Math.abs(integrate(0.85,0,40)-integrate(1.7,0,40))<0.0001,'the hot curve has the same total area');
+ assert.ok(integrate(1.7,3.2,40)>integrate(0.85,3.2,40),'the hot curve has more area above the threshold');
+ assert.ok(Math.abs((arrheniusExampleLnK(0.0035)-arrheniusExampleLnK(0.003))/0.0005+12000)<1e-8);
 });

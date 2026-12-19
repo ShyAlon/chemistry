@@ -27,7 +27,7 @@ export function PlainLongFormulaRow({source,count,punctuation}){
  // ordinary line breaks, with an emergency wrap for an indivisible long term.
  // This span is safe inside existing paragraphs, bullet items and step layouts.
  return <span className="long-formula-row long-formula-plain" data-long-formula-count={count} dir="ltr">
-  <bdi dir="ltr" className="long-formula-verbatim" role="math" aria-label={source}>{verbatimMathParts(source).map((part,i)=><React.Fragment key={i}>{i>0&&<wbr/>}{renderPart(part)}</React.Fragment>)}{punctuation}</bdi>
+  <bdi dir="ltr" className="long-formula-verbatim" role="math" aria-label={source}>{verbatimMathParts(source).map((part,i)=><React.Fragment key={i}>{i>0&&<wbr/>}{renderPart(part)}</React.Fragment>)}</bdi>{punctuation&&<span className="long-formula-punctuation">{punctuation}</span>}
  </span>;
 }
 

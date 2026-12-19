@@ -1,16 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import catalogue from '../scripts/content-store.mjs';
-import {classifyMath,auditLongFormulaSpans,reviewedLongFormulaSpans} from '../src/long-formula-rows.js';
+import {classifyMath,auditLongFormulaSpans,displayLongFormulaSpans,reviewedLongFormulaSpans} from '../src/long-formula-rows.js';
 const e9key='general-chemistry-2/E9/E9-t18',g10key='84101/G10/G10-t107';
 const get=key=>{const [c,t,b]=key.split('/');return catalogue.courses.find(x=>x.id===c).topics.find(x=>x.id===t).content.theory.find(x=>x.id===b).text;};
 const count=source=>classifyMath(source).count;
 
-test('seven stays inline, while eight tokens requires review; repeats count',()=>{
+test('seven stays inline, while eight gets a row without an unreviewed legend; repeats count',()=>{
  const exact7='X = A + A − C', exact8='X = A + A − 2C';
  assert.equal(count(exact7),7);assert.equal(count(exact8),8);
  assert.deepEqual(auditLongFormulaSpans('דוגמה: '+exact7+'.',e9key),[]);
  assert.equal(auditLongFormulaSpans('דוגמה: '+exact8+'.',e9key)[0].status,'unknown');
+ assert.equal(displayLongFormulaSpans('דוגמה: '+exact8+'.',e9key).length,1);
  assert.deepEqual(reviewedLongFormulaSpans('דוגמה: '+exact8+'.',e9key),[]);
  assert.equal(count('ΔG° = −RT ln K'),7);
  assert.equal(count('G = H − TS'),6);

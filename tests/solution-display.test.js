@@ -32,7 +32,7 @@ test('content scan: every step line keeps its text, its label and its closing pu
  assert.ok(lines>1000&&runs>500,'scan covered '+lines+' lines and '+runs+' runs');
 });
 
-test('source scan: the display components take their runs from splitIslands only',()=>{
+test('source scan: inline solution and prompt runs still use the shared splitIslands pipeline',()=>{
  const src=fs.readFileSync('src/SolutionText.jsx','utf8');
  assert.ok(/splitIslands\(/.test(src));
  assert.ok(!/splitEquationRuns\(/.test(src),'SolutionText no longer splits runs itself');
@@ -53,12 +53,14 @@ const text=html=>clean(html.replace(/<[^>]*>/g,''));
 test('E1 step lines: the label stays Hebrew, the relation is one run, the period follows the run',()=>{
  const html=solution('שלב 1 - ביטוי: Kc = [N₂O₄] / [NO₂]². שלב 2 - Δn = 1 − 2 = −1. שלב 3 - Kp = Kc · (RT)⁻¹ = Kc / (RT). בטמפרטורה 298 K הערך RT = 0.08206 · 298 = 24.45 L·atm/mol. כאשר Δn ≠ 0, Kp ≠ Kc.');
  const runs=eqs(html);
- assert.ok(runs.includes('Δn = 1 − 2 = −1'),JSON.stringify(runs));
+ const long=[...html.matchAll(/<bdi dir="ltr" class="long-formula-verbatim" role="math" aria-label="([^"]+)">/g)].map(m=>m[1]);
+ assert.deepEqual(long,['Δn = 1 − 2 = −1'],'only the over-seven run moves out of the paragraph');
  assert.ok(runs.some(r=>r.startsWith('Kp = Kc')&&r.endsWith('(RT)')),JSON.stringify(runs));
  assert.ok(runs.includes('RT = 0.08206 · 298 = 24.45 L·atm/mol'));
  assert.ok(runs.includes('Δn ≠ 0, Kp ≠ Kc'));
  assert.ok(/<\/bdi>\u2060\./.test(html),'period sits after the run with a word joiner');
- assert.ok(/שלב 2 - <bdi/.test(html));
+ assert.ok(/שלב 2 - <span class="long-formula-row long-formula-plain"/.test(html));
+ assert.ok(/<\/bdi><span class="long-formula-punctuation">\.<\/span>/.test(html),'the promoted equation still ends before the sentence period');
 });
 
 test('exercise statement with 2SO₂ + O₂ ⇌ 2SO₃ and bracketed concentrations',()=>{

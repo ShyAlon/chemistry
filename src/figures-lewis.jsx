@@ -1,3 +1,4 @@
+import {orbitalGuideFigures} from './figures-orbital-guide.jsx';
 import {bidiElement} from './bidi-react.js';
 import React from 'react';
 import {C,T,L} from './figures-core.jsx';
@@ -30,4 +31,4 @@ export function LewisResonance({accent}){
   <T x={260} y={165} size={18} fill={C.ink} ltr>{'bond order O–O = 1.5'}</T>
  </svg>;
 }
-export const lewisFigures={'lewis-resonance':LewisResonance,...bondFigures};
+export const lewisFigures={...orbitalGuideFigures,'lewis-resonance':LewisResonance,...bondFigures};

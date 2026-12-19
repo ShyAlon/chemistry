@@ -71,7 +71,8 @@
   },
   "84102/P14": {
    "roots": [
-    "figures-lewis.jsx"
+    "figures-lewis.jsx",
+    "WorkedSolutionBlocks.jsx"
    ],
    "extraFiles": [
     "package.json",
@@ -80,7 +81,8 @@
   },
   "84102/P15": {
    "roots": [
-    "figures-mo.jsx"
+    "figures-mo.jsx",
+    "WorkedSolutionBlocks.jsx"
    ],
    "extraFiles": [
     "package.json",
@@ -89,7 +91,8 @@
   },
   "84102/P16": {
    "roots": [
-    "figures-mo-hetero.jsx"
+    "figures-mo-hetero.jsx",
+    "WorkedSolutionBlocks.jsx"
    ],
    "extraFiles": [
     "package.json",
@@ -98,7 +101,8 @@
   },
   "84102/P17": {
    "roots": [
-    "figures-inorg15.jsx"
+    "figures-inorg15.jsx",
+    "WorkedSolutionBlocks.jsx"
    ],
    "extraFiles": [
     "package.json",

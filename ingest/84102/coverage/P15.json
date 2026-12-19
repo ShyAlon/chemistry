@@ -17,15 +17,16 @@
   ]
  },
  "authoredBy": [
-  "chat-01M8PAM8C1VTAM6AY1CBMV50N1"
+  "chat-01M8PAM8C1VTAM6AY1CBMV50N1",
+  "codex-orbital-expansion-2026-12-19"
  ],
  "semanticReview": {
   "status": "done",
-  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
+  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
   "sourceSha256": "fba4aa9cb117c1f82408fa44877879527f80356690266ff30db4cf94b929a6f4",
-  "contentSha256": "6fe4afb26bf37fbcc965e627041d39dd18af6045d85381e829678a4684021c3c",
-  "unitMapSha256": "d98595b0eca53f12246b7c495b44e89ed328bb60e9f718a56b77597e6439c93e",
-  "figuresSha256": "fc8750c82d38f5c1934f3a35181e7229aa86d9cb89d76f1509b782c84530463b",
+  "contentSha256": "62bebccdffd5b04c4147bf42649893fef9391fe39d9e6050019afbdf20c25343",
+  "unitMapSha256": "17de5cae8681d21ac510d56fdc504fc17067d5d38c2c1e2bca1617d9ed99b520",
+  "figuresSha256": "3195ac65af3d7ef5b005578e443d641004bdef3bff563bf15ca06d5dfb880beb",
   "adminPagesAttested": [
    1,
    49
@@ -1434,6 +1435,36 @@
     "worked:9"
    ],
    "rationale": "Original Br₂/Br₂⁺ worked comparison under a stipulated level order. Recitation 10 Q1 is selected method transfer, not full-list coverage."
+  },
+  {
+   "id": "a4",
+   "targets": [
+    "theory:P15-guide-roadmap",
+    "theory:P15-guide-bond-language",
+    "theory:P15-guide-bond-language-note",
+    "theory:P15-guide-vsepr-method",
+    "theory:P15-guide-vsepr-count",
+    "theory:P15-guide-vsepr-compare",
+    "theory:P15-guide-vsepr-reason",
+    "theory:P15-guide-mo-recipe",
+    "theory:P15-guide-mo-number",
+    "theory:P15-guide-mo-fill",
+    "theory:P15-guide-mo-order",
+    "theory:P15-guide-mo-order-note",
+    "theory:P15-guide-bo-explain",
+    "theory:P15-guide-bo-change",
+    "theory:P15-guide-bo-limits",
+    "theory:P15-guide-magnetism",
+    "theory:P15-guide-n2-figure",
+    "theory:P15-guide-o2-figure",
+    "worked:10",
+    "worked:11",
+    "worked:12",
+    "worked:13",
+    "worked:14",
+    "worked:15"
+   ],
+   "rationale": "Original explanatory expansion: comparison tables, independently counted MO/VSEPR examples and schematic figures. Added teaching material, not new source-question coverage; independent review pending."
   }
  ],
  "supportingSources": [

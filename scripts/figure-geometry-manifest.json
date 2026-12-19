@@ -1810,5 +1810,45 @@
   "labels": [],
   "allowContainment": false,
   "allowOverlaps": []
+ },
+ "orbital-guide-h2": {
+  "labels": [],
+  "allowContainment": false,
+  "allowOverlaps": []
+ },
+ "orbital-guide-n2": {
+  "labels": [],
+  "allowContainment": false,
+  "allowOverlaps": []
+ },
+ "orbital-guide-b2": {
+  "labels": [],
+  "allowContainment": false,
+  "allowOverlaps": []
+ },
+ "orbital-guide-o2": {
+  "labels": [],
+  "allowContainment": false,
+  "allowOverlaps": []
+ },
+ "orbital-guide-f2": {
+  "labels": [],
+  "allowContainment": false,
+  "allowOverlaps": []
+ },
+ "orbital-guide-no": {
+  "labels": [],
+  "allowContainment": false,
+  "allowOverlaps": []
+ },
+ "orbital-guide-oxygen-ions": {
+  "labels": [],
+  "allowContainment": false,
+  "allowOverlaps": []
+ },
+ "orbital-guide-vsepr": {
+  "labels": [],
+  "allowContainment": false,
+  "allowOverlaps": []
  }
 }

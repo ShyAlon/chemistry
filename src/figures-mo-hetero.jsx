@@ -1,3 +1,4 @@
+import {orbitalGuideFigures} from './figures-orbital-guide.jsx';
 import {bidiElement} from './bidi-react.js';
 import React from 'react';
 import {C,T,L,Arrow} from './figures-core.jsx';
@@ -53,4 +54,4 @@ export function MoNO({accent}){
  return <Hetero partner="N" lastFill="up" bo="BO = (8 − 3) / 2 = 2.5" unpaired="1 unpaired e−" accent={accent}
   ariaLabel="דיאגרמת אורביטלים מולקולריים של NO: אחד עשר אלקטרוני ערכיות, אלקטרון אחד לא מזווג ב־π*2p, סדר הקשר 2.5 והמולקולה פאראמגנטית"/>;
 }
-export const heteroMoFigures={'mo-co':MoCO,'mo-no':MoNO,...heteroAnimFigures};
+export const heteroMoFigures={...orbitalGuideFigures,'mo-co':MoCO,'mo-no':MoNO,...heteroAnimFigures};

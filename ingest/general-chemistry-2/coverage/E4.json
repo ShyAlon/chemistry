@@ -344,7 +344,7 @@
      "targets": [
       "worked:10"
      ],
-     "rationale": "Worked 10 uses the slide numbers."
+     "rationale": "Worked 10 uses the original data (0.1 M, 3.7%). The condensed formula CH3CH(OH)COOH follows the earlier slide structure rather than the exercise shorthand."
     }
    ]
   },
@@ -361,7 +361,7 @@
       "worked:10",
       "theory:E4-t15"
      ],
-     "rationale": "Worked 10 gives 1.4e-4 (rounded)."
+     "rationale": "Worked 10 gives 1.42e-4, or 1.4e-4 rounded, retaining the exact depletion denominator and the original exercise inputs."
     }
    ]
   },
@@ -810,7 +810,7 @@
       "theory:E4-t31",
       "theory:E4-t36"
      ],
-     "rationale": "Slide pK1 2.12 differs from the table 2.15; both are labeled in the lesson."
+     "rationale": "Slide prints K1=7.1e-3 and pK1=2.12, though −log10(K1)≈2.15 as in the table. Keep its displayed pH 4.66 and the separately attributed table comparison 4.68; no numerical recomputation."
     }
    ]
   },

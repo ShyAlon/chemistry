@@ -140,6 +140,17 @@
     "package-lock.json"
    ]
   },
+  "general-chemistry-2/E4": {
+   "roots": [
+    "figures.jsx",
+    "style.css",
+    "figures-gc2-visual-e45.jsx"
+   ],
+   "extraFiles": [
+    "package.json",
+    "package-lock.json"
+   ]
+  },
   "general-chemistry-2/E7": {
    "roots": [
     "figures.jsx",

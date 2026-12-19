@@ -26,7 +26,7 @@ const {vseprFigures}=await import(path.join(tmp,'figures-vsepr.js'));
 const {moFigures}=await import(path.join(tmp,'figures-mo.js'));
 const {heteroMoFigures}=await import(path.join(tmp,'figures-mo-hetero.js'));
 const {gc2VisualFigures,qLeft,lcSolve,eqExtent,abDirectionK,abDirectionGap,fmtK,eqExplorerSpec,eqExtractSpec,lcSpec,abDirectionSpec}=await import(path.join(tmp,'figures-gc2-visual.js'));
-const {gc2E45Figures,weakAcidExact,weakAcidExactW,weakAcidApprox,hhPh,bufferRatioAfter,fmtSci,phCalcSpec,bufferSpec}=await import(path.join(tmp,'figures-gc2-visual-e45.js'));
+const {gc2E45Figures,weakAcidExact,weakAcidExactW,weakAcidApprox,weakAcidReadout,formatIonizedPercent,hhPh,bufferRatioAfter,fmtSci,phCalcSpec,bufferSpec}=await import(path.join(tmp,'figures-gc2-visual-e45.js'));
 const {gc2E6Figures,titStrongStrong,titWeakStrong,titWeakBaseAcid,titPolyProtic,exactTitPh}=await import(path.join(tmp,'figures-gc2-visual-e6.js'));
 const {gc2E7Figures,kspS,kspSCommonAB,kspToolSpec}=await import(path.join(tmp,'figures-gc2-visual-e7.js'));
 const {gc2E8Figures,heatQ,pvWorkConst,pvWorkIso,calToolSpec,WATER_HEATING_CURVE}=await import(path.join(tmp,'figures-gc2-visual-e8.js'));
@@ -155,6 +155,27 @@ test('GC2 pH tool: exact solution matches the quadratic root and the approximati
  assert.ok(Math.abs(-Math.log10(h7)-6.0)<0.05,'pKa 7 at 1e-5 M lands near pH 6.0 with water included');
  const resid=h=>Math.abs(((h+1e-7)*h-(1e-14+1e-7*1e-5))*h-1e-7*1e-14);
  assert.ok(resid(h7)<1e-27,'the water-aware root satisfies the full cubic');
+});
+
+test('GC2 weak-acid tool separates acid ionization, hydronium, and both approximation diagnostics',()=>{
+ const cases=[[12,-5],[12,-1],[7,-5],[4.74,-1],[1,-5],[4.74,-3]];
+ for(const [pka,logc] of cases){
+  const Ka=10**-pka,c=10**logc,d=weakAcidReadout(Ka,c),a=(d.h-1e-14/d.h)/c;
+  assert.ok(Math.abs(d.acidPercent-100*a)<1e-8);
+  assert.ok(d.acidPercent>0&&d.acidPercent<=100);
+  assert.equal(d.pH,-Math.log10(weakAcidExactW(Ka,c)));
+  assert.equal(d.waterMatters,100e-14/(d.h*d.h)>1);
+  assert.equal(d.largeDepletion,d.acidPercent>5);
+  const visible=render(React.createElement('svg',null,phCalcSpec.frame(1,{params:{pka,logc}})));
+  const aria=phCalcSpec.label({pka,logc});const percent=formatIonizedPercent(d.acidPercent);
+  assert.ok(visible.includes(percent)&&aria.includes(percent)&&aria.includes(d.pH.toFixed(2)));
+ }
+ const dilute=weakAcidReadout(1e-12,1e-5),normal=weakAcidReadout(1e-12,0.1),both=weakAcidReadout(1e-7,1e-5),depletion=weakAcidReadout(0.1,1e-5);
+ assert.ok(Math.abs(dilute.acidPercent-0.00099949)<1e-8);
+ assert.equal(formatIonizedPercent(dilute.acidPercent),'0.000999');assert.ok(dilute.waterMatters&&!dilute.largeDepletion);
+ assert.ok(normal.waterMatters&&!normal.largeDepletion&&normal.approxError>4.6);
+ assert.ok(both.waterMatters&&both.largeDepletion);
+ assert.ok(!depletion.waterMatters&&depletion.largeDepletion);
 });
 
 test('GC2 scientific formatters stay normalised over every tool slider grid',()=>{
@@ -479,7 +500,7 @@ test('Acids and bases extra visuals reproduce the lesson numbers',()=>{
  assert.ok(Math.abs(pickPair(2).pKa-3.17)<0.005);assert.ok(Math.abs(pickPair(4).pKa-9.21)<0.005);
  const th=JSON.parse(fs.readFileSync(new URL('../src/content/general-chemistry-2/topics/E3.json',import.meta.url),'utf8')).content.theory;
  const text=th.map(b=>b.text||'').join('\n');
- for(const x of ['HNO₂ ≈ 7.2·10⁻⁴','HF ≈ 6.8·10⁻⁴','HOCl ≈ 2.9·10⁻⁸','HCN ≈ 6.2·10⁻¹⁰','פנול ≈ 1.0·10⁻¹⁰'])assert.ok(text.includes(x),x);
+ for(const x of ['חומצה חנקיתית (HNO₂) ≈ 7.2·10⁻⁴','חומצה כלוריטית (HClO₂) ≈ 1.1·10⁻²','HF ≈ 6.8·10⁻⁴','HOCl ≈ 2.9·10⁻⁸','HCN ≈ 6.2·10⁻¹⁰','פנול ≈ 1.0·10⁻¹⁰'])assert.ok(text.includes(x),x);
  // electrolytes: strong splits all ten, weak few, non none; conductivity follows
  assert.equal(pickElectrolyte(1).split,10);assert.ok(pickElectrolyte(2).split>0&&pickElectrolyte(2).split<10);assert.equal(pickElectrolyte(3).split,0);
  assert.ok(pickElectrolyte(1).glow>pickElectrolyte(2).glow&&pickElectrolyte(2).glow>pickElectrolyte(3).glow);

@@ -575,24 +575,32 @@ export const RatioPick=({accent})=><AnimatedFigure spec={ratioSpec} accent={acce
 
 export const HYDRIDE_PAIRS=[{a:['H₂O',100,'קשר מימן'],b:['H₂S',-60,'דיפול-דיפול']},{a:['HF',19.5,'קשר מימן'],b:['HCl',-85,'דיפול-דיפול']}];
 export const hydridePick=k=>{const p=HYDRIDE_PAIRS[Math.max(0,Math.min(1,Math.round(k)-1))];return {...p,gap:p.a[1]-p.b[1]}};
+const hydrideLondon='בכל ארבעת החומרים פועלים כוחות פיזור של לונדון';
+const hydrideObserved=d=>[d.a,d.b].map(([name,temp,force])=>`\u2066${name} ${String(temp).replace('-', '−')} °C\u2069 (${force})`).join('; ')+'.';
 function hydrideFrame(t,{accent,params}){
-  const d=hydridePick(params.k),p=seg(t,0.1,0.6),q=seg(t,0.6,0.97),Y=v=>200-(v+100)*0.9;
+  const d=hydridePick(params.k),p=seg(t,0.1,0.6),reveal=t>=0.6,Y=v=>200-(v+100)*0.9;
   const bars=[d.a,d.b];
   return <>
-    <T x={280} y={-10} size={13} fill={C.ink}>שני חומרים מקבילים ונקודות הרתיחה שלהם</T>
-    <L x1={80} y1={Y(0)} x2={480} y2={Y(0)} stroke={C.line} w={1} dash="4 4"/><T x={70} y={Y(0)+4} anchor="end" ltr size={10} fill={C.mut}>0 °C</T>
+    <T x={63} y={-8} size={18} fill={C.ink}>רתיחה</T>
+    <T x={280} y={306} size={17} fill={C.mut}>{hydrideLondon}</T>
+    <L x1={80} y1={Y(0)} x2={480} y2={Y(0)} stroke={C.line} w={1} dash="4 4"/><T x={70} y={Y(0)+4} anchor="end" ltr size={13} fill={C.mut}>0 °C</T>
     {bars.map((b,i)=>{const x=140+i*200,y0=Y(0),y1=Y(lerp(0,b[1],p)),c=i===0?GREEN:BLUE;return <g key={i}>
       <rect x={x} y={Math.min(y0,y1)} width={70} height={Math.max(Math.abs(y1-y0),2)} fill={c} opacity={0.8} rx={3}/>
-      <T x={x+35} y={Math.min(y0,y1)-8} ltr size={12} fill={c}>{b[1]} °C</T>
-      <T x={x+35} y={228} ltr size={13} fill={C.ink}>{b[0]}</T>
-      {q>0.2&&<T x={x+35} y={248} size={11} fill={c}>{b[2]}</T>}</g>})}
-    {q>0.4&&<T x={280} y={284} size={12} fill={GREEN}>במשפחות מקבילות קשר מימן חזק מדיפול-דיפול, וההפרש כאן {Math.round(d.gap)} מעלות</T>}
+      {reveal&&<T x={x+35} y={Math.min(y0,y1)-8} ltr size={17} fill={c}>{b[1]} °C</T>}
+      <T x={x+35} y={228} ltr size={17} fill={C.ink}>{b[0]}</T>
+      {reveal&&<T x={x+35} y={252} size={17} fill={c}>{b[2]}</T>}</g>})}
+    {reveal&&<>
+      <T x={280} y={207} size={16} fill={C.mut}>כוחות שמודגשים בהשוואה</T>
+      <T x={280} y={286} size={17} fill={GREEN}>הפער בקירוב: {d.gap} מעלות צלזיוס</T>
+    </>}
   </>;
 }
+const hydrideStages=[{at:0,label:'1. הזוג'},{at:0.1,label:'2. מדידה'},{at:0.6,label:'3. השוואה'}];
 export const hydrideSpec={
-  id:'hydride-pairs',duration:5,viewBox:'0 -26 560 320',
-  label:o=>{const d=hydridePick(o.k);return `${d.a[0]} רותח ב-${d.a[1]} מעלות עם ${d.a[2]}, ו-${d.b[0]} ב-${d.b[1]} מעלות עם ${d.b[2]}.`},
-  stages:[{at:0,label:'1. הזוג'},{at:0.1,label:'2. הרתיחה'},{at:0.6,label:'3. הכוח'}],
+  id:'hydride-pairs',duration:5,poster:0,viewBox:'0 -26 560 344',
+  label:o=>{const d=hydridePick(o.k);return `השוואת רתיחה: ${d.a[0]} מול ${d.b[0]}. ${hydrideLondon}.`},
+  stages:hydrideStages,
+  stageLabel:(i,o)=>i===2?`${hydrideStages[i].label}: ${hydrideObserved(hydridePick(o.k))}`:hydrideStages[i].label,
   params:[{id:'k',label:'זוג (1 או 2)',min:1,max:2,step:1,value:1}],
   frame:(t,o)=>hydrideFrame(t,o)
 };

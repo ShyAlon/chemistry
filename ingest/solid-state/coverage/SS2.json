@@ -42,9 +42,9 @@
     "status": "done",
     "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
     "sourceSha256": "03f14999f617b1bb1865337bf03655753940d14c3e08fcfd0f168853af4ec334",
-    "contentSha256": "8279c0c01d2eba1827f258cbc2e0200a7395d8f6baf197bf597ba2cc3d06cf1b",
-    "unitMapSha256": "0fbf6624446d0f075efa135c698ebcd2777b96e6e0e2f33a919a5fe46413d8d2",
-    "figuresSha256": "09f76981aba86a78888f8a2105db1fbd29f7c6e2a34faf8beb1ca49c67eb78d1",
+    "contentSha256": "1eaee183f0951dd168f4d7387de465091942196b8d865994cb97077c0f3e74f8",
+    "unitMapSha256": "37f7c13ada156401f245aac5e5cc911179838412565d73486cfd093b37e0cae9",
+    "figuresSha256": "4a9fd43508d6ecfb5ba99e1538f3f32d66441af2b9620b07c819383bd2d2d2be",
     "adminPagesAttested": [
       4,
       12,
@@ -63,7 +63,8 @@
           "label": "קישור יוני בין יונים +/- , העברת אלקטרון, הפרש אלקטרו-שליליות, דוגמת NaCl",
           "targets": [
             "theory:SS2-t02"
-          ]
+          ],
+          "rationale": "The adaptation defines ionic bonding by electrostatic attraction. Electron transfer can explain a formation example, but is not a condition of the bond itself."
         }
       ]
     },
@@ -136,7 +137,8 @@
           "label": "עקומת אנרגיה פוטנציאלית NaCl: r0, מינימום 589- kJ/mol, משיכה ודחייה",
           "targets": [
             "theory:SS2-t03"
-          ]
+          ],
+          "rationale": "The slide illustrates 236 pm. Its −589 kJ/mol label is not derived here: bare point-charge attraction alone is already close to it, before positive repulsion. Not a bulk lattice value."
         }
       ]
     },
@@ -402,7 +404,8 @@
           "targets": [
             "theory:SS2-t19",
             "worked:1"
-          ]
+          ],
+          "rationale": "TA_1 main table and Hess sum use −349 for Cl attachment and 122 for half-dissociation; the inset EACl=122 conflicts. The separate figure uses 121/−786. Both sum to −411."
         }
       ]
     },
@@ -535,7 +538,8 @@
           "label": "U כאנרגיית הפרדת הסריג ליונים גזיים, מוסכמת סימן חיובי",
           "targets": [
             "theory:SS2-t06"
-          ]
+          ],
+          "rationale": "The source defines U as positive separation enthalpy. The lesson distinguishes this magnitude from negative lattice formation and from standard formation from the elements."
         }
       ]
     }

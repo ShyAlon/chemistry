@@ -173,9 +173,31 @@ export function ThermoBondBars({accent}){
   </Fig>;
 }
 
+// The intermediate retains oxygen: all three levels have the same atom inventory.
+export function ThermoHessCarbon({accent}){
+  const levels=[{y:65,label:'C(s, graphite) + O₂(g)',color:C.ink},
+    {y:140,label:'CO(g) + ½O₂(g)',color:accent||BLUE},
+    {y:300,label:'CO₂(g)',color:GREEN}];
+  return <Fig viewBox="0 0 560 390" label="חוק הס בפחמן: יצירת CO מורידה את האנתלפיה ב־110.5 קילוג׳ול, ושריפת CO מורידה אותה בעוד 283.0. יחד מתקבלים 393.5 קילוג׳ול הנפלטים ביצירת CO₂ ישירות. המפלסים סכמטיים.">
+    <T x={200} y={22} size={14} fill={C.ink}>אותם מצבי קצה — אותו שינוי אנתלפיה</T>
+    {levels.map(({y,label,color})=><g key={label}>
+      <L x1={170} y1={y} x2={390} y2={y} stroke={color} w={2}/>
+      <T x={280} y={y-12} ltr size={12} fill={color}>{label}</T>
+    </g>)}
+    <Arrow x1={155} y1={65} x2={155} y2={140} stroke={accent||BLUE}/>
+    <T x={85} y={105} ltr size={11} fill={accent||BLUE}>−110.5 kJ</T>
+    <Arrow x1={155} y1={140} x2={155} y2={300} stroke={C.warn}/>
+    <T x={85} y={222} ltr size={11} fill={C.warn}>−283.0 kJ</T>
+    <Arrow x1={410} y1={65} x2={410} y2={300} stroke={GREEN}/>
+    <T x={480} y={185} ltr size={11} fill={GREEN}>−393.5 kJ</T>
+    <T x={280} y={340} ltr size={13} fill={C.ink}>−110.5 + (−283.0) = −393.5 kJ</T>
+    <T x={280} y={370} size={11} fill={C.mut}>מפלסים סכמטיים; הערכים לתגובות כפי שנכתבו</T>
+  </Fig>;
+}
+
 export const gc2E8Figures={
   'thermo-pv-work':ThermoPvWork,'thermo-cal-tool':CalTool,'thermo-first-law':ThermoFirstLaw,
   'thermo-heating-curve':ThermoHeatingCurve,'thermo-formation-levels':ThermoFormationLevels,
-  'thermo-hess-cycle':ThermoHessCycle,'thermo-bond-bars':ThermoBondBars
+  'thermo-hess-carbon':ThermoHessCarbon,'thermo-hess-cycle':ThermoHessCycle,'thermo-bond-bars':ThermoBondBars
 };
 export const gc2E8Schematic=new Set(['thermo-pv-work','thermo-first-law']);

@@ -2,7 +2,7 @@
  "course": "84102",
  "kind": "baseline",
  "ledgerVersion": 2,
- "recordedAt": "2026-12-19T17:34:46.518Z",
+ "recordedAt": "2026-12-19T17:39:18.162Z",
  "note": "Post-reconciliation state of record.",
  "blocks": {
   "P7": {
@@ -3426,8 +3426,8 @@
      "final": "d1c30c9b4ed2d52cc64b124323d3ebabf7613330874c7e75f94ff8b5e370bd97"
     },
     {
-     "base": "5c69083140e23475ae538fda6d1d8e42dcf4e48c56488eea2dd959abde439c6a",
-     "final": "5c69083140e23475ae538fda6d1d8e42dcf4e48c56488eea2dd959abde439c6a"
+     "base": "340cbdf5acdf8f33bff2e046c8156375f62c89b55715d7dc4b68c2890c44e0dd",
+     "final": "340cbdf5acdf8f33bff2e046c8156375f62c89b55715d7dc4b68c2890c44e0dd"
     },
     {
      "base": "36fd340a6522fdc3c17f47ff2759a1ece9681c4bd8fcfe34941aa92ad7469668",
@@ -4456,8 +4456,8 @@
      "final": "7cdc6276b7d9b06c37867c4641f1ae639328e77e0bd19ef077b46b4dae1d2cc2"
     },
     {
-     "base": "ebf8a18d8203db1c7408d3f04e03a2691dab83842f558ffa5b3dab937956b93e",
-     "final": "ebf8a18d8203db1c7408d3f04e03a2691dab83842f558ffa5b3dab937956b93e"
+     "base": "44fcbaad9724cd5485dd96da8953380c31d349fa5c634455299ee36e049b0ff6",
+     "final": "44fcbaad9724cd5485dd96da8953380c31d349fa5c634455299ee36e049b0ff6"
     },
     {
      "base": "0ca0803e956baa5a2bccf53205174651a55ccba42b47281d17de283d62dbaf0a",

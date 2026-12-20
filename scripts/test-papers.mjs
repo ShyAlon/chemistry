@@ -46,6 +46,24 @@ try{
   return js(`const r=document.querySelector(${sel}).getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}`);
  };
  const tap=async selector=>{const point=await center(selector);await call('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]});await call('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});};
+ const checkGlossary=async (id,width,capture=false)=>{
+  const panel='.paper-glossary',summary=panel+' summary';
+  await wait(`!!document.querySelector('${summary}')`);
+  assert.ok(await js(`document.querySelectorAll('${panel} dt').length>0`));
+  assert.ok(await js(`!!(document.querySelector('${panel}').compareDocumentPosition(document.querySelector('#paper-section-0'))&Node.DOCUMENT_POSITION_FOLLOWING)`));
+  assert.equal(await js(`document.querySelector('${panel} details').open`),false);
+  assert.equal(await js(`document.querySelector('${panel} dl').getClientRects().length`),0);
+  await js(`document.querySelector('${panel}').scrollIntoView({block:'start',behavior:'instant'});true`);
+  if(capture)await shot(id+'-glossary-closed-'+width);
+  await js(`document.querySelector('${summary}').focus();document.querySelector('${summary}').click();true`);
+  await wait(`document.querySelector('${panel} details').open`);
+  assert.ok(await js(`document.querySelector('${panel} dl').getClientRects().length>0`));
+  await geometry();
+  await js(`document.querySelector('${panel}').scrollIntoView({block:'start',behavior:'instant'});true`);
+  if(capture)await shot(id+'-glossary-open-'+width);
+  await js(`document.querySelector('${summary}').click();true`);
+  await wait(`!document.querySelector('${panel} details').open`);
+ };
  const stored='{"N3":{"answers":{},"complete":true,"score":7}}';
  for(const width of [320,390,1280]){
   await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
@@ -54,6 +72,7 @@ try{
   await js(`localStorage.setItem('spectra-course-nano-progress-v1',${JSON.stringify(stored)});true`);
   for(const id of ['shape-2026','pbse-2017']){
    await navigate('#course/nano');await wait(`!!document.querySelector('.paper-entry')`);await js(`document.querySelector('.paper-entry a[href="#course/nano/papers/${id}"]').click();true`);await wait(`!!document.querySelector('.paper-reading')`);await geometry();await shot(id+'-reading-'+width);
+   await checkGlossary(id,width);
    assert.equal(await js(`document.querySelector('.paper-page').textContent.includes('פוטון נפלט')`),false);
    assert.ok(await js(`document.querySelectorAll('.paper-section').length>=11`));
    await js(`document.querySelector('.paper-mechanism').scrollIntoView({block:'center'});true`);await shot(id+'-diagram-'+width);
@@ -81,6 +100,22 @@ try{
   assert.equal(await js(`document.querySelectorAll('.paper-entry').length`),3);
   await js(`document.querySelector('.paper-entry a[href="#${perovskiteRoute}"]').click();true`);
   await wait(`document.querySelector('.app')?.dataset.route==='${perovskiteRoute}'&&!!document.querySelector('.pv-photon')`);
+  await checkGlossary('tandem',width,true);
+  assert.ok(await js(`document.querySelectorAll('.paper-reading .concept-pill').length>5`));
+  assert.ok(await js(`document.querySelector('.paper-reading .paper-concept-pill').getClientRects().length===1`));
+  await js(`const pill=[...document.querySelectorAll('.paper-reading .concept-pill')].find(el=>el.textContent==='פרובסקיט');pill.focus();true`);
+  await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+  await call('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+  await wait(`document.querySelector('.el-card .concept-card')?.textContent.includes('ABX₃')`);
+  await wait(`document.activeElement?.matches('.el-card')`);
+  await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+  await call('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+  await wait(`!document.querySelector('.el-card')&&document.activeElement?.matches('.paper-concept-pill')`);
+
+  assert.ok(await js(`document.querySelectorAll('.paper-reading .el-pill-formula').length>0`));
+  await wait(`!!document.querySelector('.paper-glossary')`);
+  assert.ok(await js(`['פרובסקיט','טנדם','PEDOT:PSS'].every(term=>[...document.querySelectorAll('.paper-glossary dt')].some(el=>el.textContent===term))`));
+  assert.ok(await js(`!!(document.querySelector('.paper-glossary').compareDocumentPosition(document.querySelector('#paper-section-0'))&Node.DOCUMENT_POSITION_FOLLOWING)`));
   await geometry();await shot('tandem-reading-'+width);
   assert.ok(await js(`!document.querySelector('.paper-reading').textContent.includes('**')`));
   assert.equal(await js(`document.querySelector('#paper-section-4 > p strong')?.textContent`),'ללא טיפול:');
@@ -132,7 +167,7 @@ try{
    await js(`document.querySelectorAll('.paper-example-list summary')[${i}].click();true`);
    assert.ok(await js(`document.querySelectorAll('.paper-example-list details')[${i}].open`));
   }
-  assert.deepEqual(await js(`[...document.querySelectorAll('.paper-example-list article:first-of-type > p .pv-ltr-token')].slice(0,3).map(e=>e.textContent)`),['Voc = 2.211 V','Jsc = 16.6 mA/cm²','FF = 83.4%']);
+  assert.deepEqual(await js(`[...document.querySelectorAll('.paper-example-list article:first-of-type > p bdi.pv-ltr-token[dir=ltr]')].slice(0,3).map(e=>e.textContent)`),['Voc = 2.211 V','Jsc = 16.6 mA/cm²','FF = 83.4%']);
   await clickTab(2);await wait(`!!document.querySelector('.paper-oral')`);
   for(let i=0;i<4;i++){
    await js(`document.querySelectorAll('.paper-oral .question-steps button')[${i}].click();true`);
@@ -160,6 +195,7 @@ try{
   await js(`document.querySelector('.paper-entry a').click();true`);
   await wait(`document.querySelector('.app')?.dataset.route==='${nuclearRoute}'&&!!document.querySelector('.nuclear-cell')`);
   await geometry();
+  await checkGlossary('nuclear',width);
   assert.equal(await js(`document.querySelector('.paper-next a').getAttribute('href')`),'#course/nuclear');
   assert.equal(await js(`!!document.querySelector('.paper-next .secondary')`),false);
   assert.deepEqual(await js(`[...document.querySelectorAll('.paper-reading h2')].slice(0,3).map(h=>h.textContent.trim().replace('ⓘ',''))`),['תקציר','מוטיבציה','מה לוקחים מהמאמר']);

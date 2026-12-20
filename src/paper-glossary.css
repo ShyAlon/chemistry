@@ -1,0 +1,10 @@
+.paper-glossary dl{margin:1.5rem 0 0}
+.paper-glossary dl>div{padding:1rem 0;border-block-start:1px solid var(--line)}
+.paper-glossary dt{color:var(--accent);margin-block-end:.4rem}
+.paper-glossary dd{margin:0;overflow-wrap:anywhere}
+/* Read the summary without scrolling through a long dictionary on a phone. */
+.paper-glossary summary{cursor:pointer;color:var(--accent);padding-block:.6rem}
+.paper-glossary summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:.2rem}
+.paper-glossary dt{overflow-wrap:anywhere}
+.paper-page .el-pill.concept-pill.paper-concept-pill{display:inline-block;max-inline-size:100%;box-sizing:border-box;vertical-align:baseline;white-space:normal;overflow-wrap:anywhere}
+.paper-glossary details:not([open])>dl{display:none}

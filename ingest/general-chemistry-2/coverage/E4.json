@@ -13,11 +13,11 @@
  ],
  "semanticReview": {
   "status": "done",
-  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
+  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
   "sourceSha256": "db242da4c0fe35fc9d0d1e3356a86373402c520d7626d66e3610f7a82f1751e1",
-  "contentSha256": "8a0ed39b9343d148b48a4a58801c24a702be17679e0cdb724523a2e82e1a940f",
-  "unitMapSha256": "09700092d86985026e57a550284ffa742058e21d92f013ae893cedba63108198",
-  "figuresSha256": "d39a7678e317ab582b4c10e309200e220c8db8a8d5a7c180fd2c6710f49ea39c",
+  "contentSha256": "05009cecce7a441e4bfa6c9b072760d31fd80bebdd2c2832bc64672056157292",
+  "unitMapSha256": "b50cac4b69f6d8ed6b75769eab6ab9a192f0359e738b97c8e7214d84e080c766",
+  "figuresSha256": "8c6d6338dd237c51eac4471fc0d9d7da122abe7e55913f0d2618fbaf1a424813",
   "adminPagesAttested": [
    16
   ]
@@ -344,7 +344,7 @@
      "targets": [
       "worked:10"
      ],
-     "rationale": "Worked 10 uses the slide numbers."
+     "rationale": "Worked 10 uses the original data (0.1 M, 3.7%). The condensed formula CH3CH(OH)COOH follows the earlier slide structure rather than the exercise shorthand."
     }
    ]
   },
@@ -361,7 +361,7 @@
       "worked:10",
       "theory:E4-t15"
      ],
-     "rationale": "Worked 10 gives 1.4e-4 (rounded)."
+     "rationale": "Worked 10 gives 1.42e-4, or 1.4e-4 rounded, retaining the exact depletion denominator and the original exercise inputs."
     }
    ]
   },
@@ -810,7 +810,7 @@
       "theory:E4-t31",
       "theory:E4-t36"
      ],
-     "rationale": "Slide pK1 2.12 differs from the table 2.15; both are labeled in the lesson."
+     "rationale": "Slide prints K1=7.1e-3 and pK1=2.12, though −log10(K1)≈2.15 as in the table. Keep its displayed pH 4.66 and the separately attributed table comparison 4.68; no numerical recomputation."
     }
    ]
   },

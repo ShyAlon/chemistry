@@ -23,30 +23,40 @@ export const weakAcidExactW=(Ka,c,Kw=1e-14)=>{
  return h;
 };
 
+// Hydronium includes water; the fraction of acid that ionized does not. Ka/(Ka+h)
+// is equivalent to (h-Kw/h)/c here, without nearly equal numbers subtracted.
+export function weakAcidReadout(Ka,c,Kw=1e-14){
+ const h=weakAcidExactW(Ka,c,Kw),approx=weakAcidApprox(Ka,c);
+ const acidPercent=100*Ka/(Ka+h),waterPercent=100*Kw/(h*h);
+ return {h,approx,pH:-Math.log10(h),acidPercent,waterPercent,approxError:100*Math.abs(approx-h)/h,
+  waterMatters:waterPercent>1,largeDepletion:acidPercent>5};
+}
+export const formatIonizedPercent=v=>v===0?'0':v<1e-6?fmtSci(v):v<0.01?v.toPrecision(3):v.toFixed(v<10?2:1);
+const phReadout=({pka,logc})=>weakAcidReadout(Math.pow(10,-pka),Math.pow(10,logc));
 function phCalcFrame(t,{accent,params}){
   const Ka=Math.pow(10,-params.pka),c=Math.pow(10,params.logc);
-  const xe=weakAcidExactW(Ka,c),xa=weakAcidApprox(Ka,c),water=Ka*c<1e-14;
-  const pH=-Math.log10(xe),alpha=100*xe/c,err=100*Math.abs(xa-xe)/xe;
-  const ok=alpha<5;
-  const p=seg(t,0.1,0.8);
-  const w=lerp(0,Math.min(alpha,100),p)*3.6;
+  const d=phReadout(params),p=seg(t,0.1,0.8);
+  const w=lerp(0,d.acidPercent,p)*3.6;
   return <>
-    <T x={280} y={16} ltr size={14} fill={C.ink}>HA ⇌ H⁺ + A⁻</T>
-    <T x={280} y={40} ltr size={12} fill={C.mut}>Ka = {fmtSci(Ka)} , c = {fmtSci(c)} M</T>
+    <T x={280} y={16} ltr size={15} fill={C.ink}>HA + H₂O ⇌ H₃O⁺ + A⁻</T>
+    <T x={280} y={40} ltr size={14} fill={C.mut}>Ka = {fmtSci(Ka)} , c = {fmtSci(c)} M</T>
     <rect x={100} y={60} width={360} height={26} fill={C.dim} opacity={0.35} rx={5}/>
-    <rect x={100} y={60} width={Math.max(w,1.5)} height={26} fill={ok?GREEN:C.warn} opacity={0.9} rx={5}/>
-    <T x={280} y={106} ltr size={12} fill={C.ink}>{(p*alpha).toFixed(alpha<10?2:1)}% ionized</T>
-    <T x={280} y={146} ltr size={15} fill={accent||C.warn}>pH = {pH.toFixed(2)}</T>
-    <T x={280} y={172} ltr size={12} fill={C.ink}>[H₃O⁺] = {fmtSci(xe)} M (exact)</T>
-    <T x={280} y={192} ltr size={12} fill={C.mut}>√(Ka·c) = {fmtSci(xa)} M  (off by {err.toFixed(1)}%)</T>
-    <T x={280} y={220} size={13} fill={water?C.mut:ok?GREEN:C.warn}>{water?'בריכוז נמוך מאוד: גם המים משפיעים והתמיסה כמעט נייטרלית':ok?'ההתפרקות קטנה מ-5%: הקירוב √(Ka·c) מתאים':'ההתפרקות גדולה מ-5%: פותרים משוואה ריבועית'}</T>
-    <T x={280} y={242} size={11} fill={C.mut}>הפס מראה אחוז ההתפרקות מתוך 100%</T>
+    <rect x={100} y={60} width={w} height={26} fill={d.largeDepletion?C.warn:GREEN} opacity={0.9} rx={5}/>
+    <T x={280} y={106} size={17} fill={C.ink}>אחוז החומצה שעברה יינון: {`⁦${formatIonizedPercent(d.acidPercent)}%⁩`}</T>
+    <T x={280} y={142} ltr size={18} fill={accent||C.warn}>pH = {d.pH.toFixed(2)}</T>
+    <T x={280} y={169} ltr size={15} fill={C.ink}>[H₃O⁺] = {fmtSci(d.h)} M</T>
+    <T x={280} y={193} ltr size={14} fill={C.mut}>√(Ka·c) = {fmtSci(d.approx)} M ({d.approxError.toFixed(1)}%)</T>
+    <T x={280} y={213} size={13} fill={C.mut}>בסוגריים: הפער היחסי מריכוז ההידרוניום הכולל</T>
+    <T x={280} y={240} size={15} fill={d.waterMatters?C.warn:C.mut}>{d.waterMatters?'מים: ריכוז ההידרוקסיד עולה על 1% מריכוז ההידרוניום':'מים: ריכוז ההידרוקסיד אינו עולה על 1% מריכוז ההידרוניום'}</T>
+    <T x={280} y={265} size={15} fill={d.largeDepletion?C.warn:C.mut}>{d.largeDepletion?'יינון: מעל 5%, לא מזניחים את הירידה בריכוז החומצה':'יינון: עד 5%, הירידה בריכוז קטנה לפי כלל האצבע'}</T>
+    <T x={280} y={292} size={13} fill={d.waterMatters||d.largeDepletion?C.warn:GREEN}>{d.waterMatters?'כוללים את היינון העצמי של המים':d.largeDepletion?'אם אפשר להזניח את היינון העצמי של המים, פותרים משוואה ריבועית':'שתי הבדיקות עברו: אפשר לשקול את קירוב השורש'}</T>
   </>;
 }
 export const phCalcSpec={
-  id:'ph-weak-acid-tool',duration:6,viewBox:'0 -26 560 290',
-  label:o=>`מחשבון pH לחומצה חלשה. pKa ${o.pka}, ריכוז 10 בחזקת ${o.logc}. הכלי משווה את הפתרון המדויק לקירוב שורש Ka כפול c`,
-  stages:[{at:0,label:'1. קבועי Ka וריכוז'},{at:0.1,label:'2. אחוז ההתפרקות'},{at:0.8,label:'3. pH ובדיקת הקירוב'}],
+  // Leave room above the readout for the figure zoom button at phone widths.
+  id:'ph-weak-acid-tool',duration:6,viewBox:'0 -96 560 408',
+  label:o=>{const d=phReadout(o);return `מחשבון pH לחומצה חלשה. pKa ${o.pka}, ריכוז החומצה: 10 בחזקת ${o.logc} מולר. אחוז החומצה שעברה יינון: ${formatIonizedPercent(d.acidPercent)}%. pH: ${d.pH.toFixed(2)}. ריכוז ההידרוניום הכולל: ${fmtSci(d.h)} מולר. קירוב השורש: ${fmtSci(d.approx)} מולר, פער יחסי ${d.approxError.toFixed(1)}% ביחס לריכוז ההידרוניום הכולל. ${d.waterMatters?'יש להביא בחשבון את היינון העצמי של המים: ריכוז ההידרוקסיד עולה על 1% מריכוז ההידרוניום.':'ריכוז ההידרוקסיד אינו עולה על 1% מריכוז ההידרוניום.'} ${d.largeDepletion?'יותר מ־5% מהחומצה עברו יינון, ולכן לא מזניחים את הירידה בריכוז החומצה.':'עד 5% מהחומצה עברו יינון, ולכן הירידה בריכוז החומצה קטנה לפי כלל האצבע.'}`},
+  stages:[{at:0,label:'1. קבוע היינון וריכוז החומצה'},{at:0.1,label:'2. אחוז החומצה שעברה יינון'},{at:0.8,label:'3. חישוב pH ובדיקת שני הקירובים'}],
   params:[
     {id:'pka',label:'pKa',min:1,max:12,step:0.01,value:4.74},
     {id:'logc',label:'log₁₀ של הריכוז c',min:-5,max:0.5,step:0.05,value:-1}
@@ -123,13 +133,13 @@ export function WeakIceLog({accent}){
   </Fig>;
 }
 
-// Percent ionization of acetic acid falls as concentration rises; computed exactly from Ka (Ostwald).
+// Percent ionization of acetic acid falls as concentration rises; computed by the quadratic in the model that omits water autoionization.
 export function PhPercentIonization({accent}){
   const Ka=1.8e-5,pts=[];
   for(let i=0;i<=40;i++){const L=-4+3*i/40,cc=Math.pow(10,L);const a=(-Ka+Math.sqrt(Ka*Ka+4*Ka*cc))/(2*cc);pts.push([L,100*a])}
   const X=l=>60+(l+4)*130,Y=a=>196-a*1.7;
   const path=pts.map(([l,a],i)=>(i?'L':'M')+X(l).toFixed(1)+' '+Y(a).toFixed(1)).join(' ');
-  return <Fig viewBox="0 -26 560 302" label="אחוז ההתפרקות של חומצה אצטית יורד ככל שהריכוז עולה: מ-34% בריכוז 10^-4 מולר ל-1.3% בריכוז 0.1 מולר. קו מקווקו ב-5% מפריד את תחום הקירוב">
+  return <Fig viewBox="0 -26 560 306" label="אחוז היינון של חומצה אצטית יורד ככל שהריכוז עולה: מ-34% בריכוז 10^-4 מולר ל-1.3% בריכוז 0.1 מולר. העקומה מבוססת על פתרון המשוואה הריבועית כשהיינון העצמי של המים זניח. 5% הוא כלל אצבע לקירוב">
     <T x={280} y={8} ltr size={13} fill={C.ink}>CH₃COOH ,  Ka = 1.8·10⁻⁵</T>
     <L x1={60} y1={196} x2={60} y2={26} stroke={C.line}/>
     <L x1={60} y1={196} x2={460} y2={196} stroke={C.line}/>
@@ -138,10 +148,10 @@ export function PhPercentIonization({accent}){
     <T x={260} y={230} ltr size={11} fill={C.mut}>c (M)</T>
     <path d={path} fill="none" stroke={accent||BLUE} strokeWidth={2.5}/>
     <L x1={60} y1={Y(5)} x2={460} y2={Y(5)} stroke={C.warn} dash="4 4"/>
-    <T x={455} y={Y(5)-6} anchor="end" size={11} fill={C.warn}>5%: גבול הקירוב</T>
+    <T x={455} y={Y(5)-6} anchor="end" size={13} fill={C.warn}>5%: כלל אצבע לקירוב</T>
     <Dot cx={X(-1)} cy={Y(1.34)} r={5} fill={GREEN}/>
     <T x={470} y={210} anchor="start" ltr size={11} fill={C.ink}>0.1 M: 1.3%</T>
-    <T x={280} y={272} size={11} fill={C.mut}>העקומה מחושבת בדיוק מ-Ka; מיהול מגדיל את אחוז ההתפרקות</T>
+    <T x={280} y={272} size={13} fill={C.mut}>פתרון המשוואה הריבועית כשהיינון העצמי של המים זניח</T>
   </Fig>;
 }
 

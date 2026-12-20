@@ -12,6 +12,7 @@
 // milononline.net); vehicle = רֶכֶב, a different word. Prefixes (ו/ב/ל/ה) are
 // left as written; only the stem carries the hint.
 const entries=[
+ ["מיד לאחר הדחיסה ההרכב טרם השתנה","מיד לאחר הדחיסה ההֶרְכֵּב טרם השתנה"],
  ["להרכב המגיבים","להֶרְכֵּב המגיבים"],
  ["והרכב. אין","והֶרְכֵּב. אין"],
  ["והרכב. סוניקציה","והֶרְכֵּב. סוניקציה"],

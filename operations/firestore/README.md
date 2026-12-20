@@ -16,7 +16,7 @@ Ordinary progress reset reads the bounded collection, deletes the selected recor
 
 Reviewed limitation: an older offline device can later upload a pending answer and restore it after a progress reset. The reset confirmation says this explicitly and calls the action progress reset, not account deletion or personal-data erasure. The owner reviewed and approved this ordinary-reset limitation. It does not authorize privacy/account-data deletion, which remains separate.
 
-The one retained privacy safeguard is `users/{uid}/studyAccess/closed`, an admin-only closure fence, denied to all clients. A separately authorized account closure must create that fence for the exact UID before deleting and verifying study records and removing Auth. Leave the fence against stale sessions. This is not a new closure UI or a promise of automatic cascades for other app data. Other devices' local copies cannot be remotely erased. No actual account is closed by tests.
+The one retained privacy safeguard is `users/{uid}/studyAccess/closed`, an admin-only closure fence, denied to all clients. A separately authorized account closure must create that fence for the exact UID before deleting and verifying study records, including any private `users/{uid}/homework` documents, and removing Auth. Leave the fence against stale sessions. This is not a new closure UI or a promise of automatic cascades for other app data. Other devices' local copies cannot be remotely erased. No actual account is closed by tests.
 
 ## Tests and deployment boundary
 

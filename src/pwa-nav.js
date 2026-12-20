@@ -1,6 +1,8 @@
 // Installed-app navigation: remember the last viewed page and offer an in-app back step.
 // The app keeps its place in the address hash, so the logic below works on hash routes only.
 const KEY = 'spectra-last-view';
+// Never persist a private homework page identifier in device-wide navigation state.
+const stripPrivateHomework=route=>String(route).replace(/^\/?course\/([a-z0-9-]+)\/homework(?:\/[^/]+)?$/u,'course/$1/exercises');
 
 export const isStandalone = () => {
   try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch { return false; }
@@ -24,14 +26,14 @@ export function stackStep(stack, route) {
 export function saveView(route, scrollY = 0, store = globalThis.localStorage) {
   try {
     if (!route) store.removeItem(KEY);
-    else store.setItem(KEY, JSON.stringify({route, y: Math.max(0, Math.round(scrollY)), at: Date.now()}));
+    else { const safe=stripPrivateHomework(route);store.setItem(KEY, JSON.stringify({route:safe, y:safe===route?Math.max(0, Math.round(scrollY)):0, at:Date.now()})); }
   } catch { /* storage unavailable: nothing to remember */ }
 }
 
 export function loadView(store = globalThis.localStorage) {
   try {
     const v = JSON.parse(store.getItem(KEY));
-    return v && typeof v.route === 'string' && v.route ? {route: v.route, y: Number(v.y) || 0} : null;
+    if(!v||typeof v.route!=='string'||!v.route)return null;const safe=stripPrivateHomework(v.route);if(safe!==v.route){saveView(safe,0,store);return {route:safe,y:0};}return {route:v.route,y:Number(v.y)||0};
   } catch { return null; }
 }
 

@@ -4,12 +4,12 @@ import {bidiElement} from './bidi-display.js';
 import {glossary,parseGlossaryRoute} from './glossary-data.js';
 import {Formula} from './Formula.js';
 
-// Per-course glossary page. Static study aid: never reads or writes saved progress.
+// Per-course glossary page. Static definitions; an optional owner-only homework disclosure is supplied by the app.
 // Data lives in glossary-data.js (plain JS) so the search index imports the same module.
 
 const norm=s=>s.toLowerCase().replace(/[’‘`׳״]/g,"'").split(/[\s־‐–—-]+/).filter(w=>!(w.length===1&&'בהולמכש'.includes(w))).join('');
 
-export function Glossary({course,route}){
+export function Glossary({course,route,homeworkRelated}){
  const entries=glossary[course.id]||[];
  const parsed=parseGlossaryRoute(route);
  const slug=parsed?.slug||'';
@@ -45,6 +45,7 @@ export function Glossary({course,route}){
        {bidiElement('p',{},e.def)}
        {e.eq&&<Formula expr={e.eq} symbols={e.eqSymbols}/>}
        {e.note&&bidiElement('p',{className:'ref-note'},'הערה על חומר הקורס: '+e.note)}
+       {e.slug===slug&&homeworkRelated}
       </dd>
      </div>)}
     </dl>

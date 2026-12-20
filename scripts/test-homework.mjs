@@ -1,0 +1,61 @@
+import {launchChrome} from './launch-chrome.mjs';
+import {createServer} from 'node:http';
+import {readFile,mkdtemp,rm,writeFile,mkdir} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+const root=path.resolve(process.env.DIST_DIR||'dist'),out=process.env.HOMEWORK_SCREENSHOTS;
+if(out)await mkdir(out,{recursive:true});
+const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/manifest+json'};
+const server=createServer(async(req,res)=>{try{const file=decodeURIComponent(req.url.split('?')[0]).replace(/^\/chemistry\//,'')||'index.html';const local=path.resolve(root,file);if(!local.startsWith(root+path.sep))throw Error('route');const body=await readFile(local);res.setHeader('Cache-Control','no-store');res.setHeader('Content-Type',types[path.extname(file)]||'application/octet-stream');res.end(body)}catch{res.statusCode=404;res.end('Not found')}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin=`http://127.0.0.1:${server.address().port}`;
+const profile=await mkdtemp(path.join(tmpdir(),'chem-cx-'));
+const {chrome,endpoint}=await launchChrome(profile);
+let ws,id=0;const pending=new Map();
+try{
+ const tabs=await(await fetch(`http://127.0.0.1:${new URL(endpoint).port}/json/list`)).json();
+ ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);await new Promise(r=>ws.addEventListener('open',r,{once:true}));
+ ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id){const [resolve,reject]=pending.get(m.id)||[];pending.delete(m.id);m.error?reject?.(Error(JSON.stringify(m.error))):resolve?.(m.result)}});
+ const call=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,[resolve,reject]);ws.send(JSON.stringify({id:n,method,params}))});
+ const js=async expression=>{if(!expression.includes(';'))expression='return ('+expression+')';const r=await call('Runtime.evaluate',{expression:'(async()=>{'+expression+'})()',returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value};
+ const wait=async condition=>{for(let i=0;i<200;i++){if(await js(condition))return;await new Promise(r=>setTimeout(r,50))}throw Error('Not ready: '+condition+' '+await js('location.href+" "+document.body.innerText.slice(0,300)'))};
+ const navigate=async hash=>{await call('Page.navigate',{url:origin+'/chemistry/'+hash});await wait(`document.readyState==='complete'&&!!document.querySelector('.header')&&document.querySelector('.app')?.dataset.route===decodeURIComponent(location.hash.slice(1))&&[...document.querySelectorAll('main')].some(el=>el.offsetParent!==null&&el.getAttribute('role')!=='status')`)};
+ const shot=async name=>{if(out)await writeFile(path.join(out,name+'.png'),Buffer.from((await call('Page.captureScreenshot',{format:'png'})).data,'base64'))};
+ await call('Runtime.enable');await call('Page.enable');
+ const course='general-chemistry-2',pathPrefix='#course/'+course+'/homework',url=pathPrefix+'/synthetic-one',saved='users/stub-learner/homework/synthetic-one';
+ const fixture={version:1,id:'synthetic-one',course,title:'תרגיל הדגמה מקומי',provider:'manual',topics:['E1'],questions:[{id:'q-1',title:'שאלה לדוגמה',prompt:'לבדיקה בלבד: חפשו מונחים כמו אנטרופיה ואת הכרטיסים למינים O₂ וגם ¹³C.',steps:[{label:'בחירת קשר',text:'מחשבים ריכוז על ידי חלוקת הכמות בנפח הליטרים.',math:'c = n / V'},{label:'הצבה עם יחידות',text:'בדיקת כרטיסי אנטרופיה, O₂ ו־¹³C גם בפתרון.',math:'c = 0.50 mol / 2.0 L',diagram:{title:'דוגמה לתרשים סכמטי',columns:[{label:'AO',levels:[{label:'1s',orbitals:[1]}]},{label:'MO',levels:[{label:'σ*',orbitals:[0]},{label:'σ',orbitals:[2]}]},{label:'AO',levels:[{label:'1s',orbitals:[1]}]}]}}],answer:'0.25 mol/L',check:'הכפלה בנפח מחזירה 0.50 מול.',uncertainties:[]}]};
+ const valid=path.join(profile,'synthetic.json'),bad=path.join(profile,'bad.json');await writeFile(valid,JSON.stringify(fixture),{mode:0o600});await writeFile(bad,JSON.stringify({...fixture,course:'84102'}),{mode:0o600});
+ const pick=async p=>{const {root}=await call('DOM.getDocument');const {nodeId}=await call('DOM.querySelector',{nodeId:root.nodeId,selector:'.hw-pick input'});assert.ok(nodeId);await call('DOM.setFileInputFiles',{nodeId,files:[p]});};
+ await call('Page.addScriptToEvaluateOnNewDocument',{source:`navigator.serviceWorker.register=()=>Promise.reject(new Error('offline worker tested separately'))`});
+ await call('Emulation.setDeviceMetricsOverride',{width:390,height:900,deviceScaleFactor:1,mobile:false});
+ await navigate('#course/'+course+'/exercises');await wait(`!!document.querySelector('a[href="${pathPrefix}"]')`);await js(`document.querySelector('a[href="${pathPrefix}"]').click();true`);
+ await wait('!!document.querySelector(".hw-import")');assert.equal(await js(`Boolean(window.__progressTest.cloud()[${JSON.stringify(saved)}])`),false);
+ await pick(bad);await wait('!!document.querySelector(".hw-page [role=alert]")');assert.equal(await js('!!document.querySelector(".hw-preview")'),false);
+ await pick(valid);await wait('!!document.querySelector(".hw-preview")');assert.equal(await js('document.querySelector(".hw-preview .primary").disabled'),true);assert.equal(await js(`Boolean(window.__progressTest.cloud()[${JSON.stringify(saved)}])`),false);
+ await js('document.querySelector(".hw-preview input[type=checkbox]").click();true');
+ await js('window.__progressTest.fail("unavailable");document.querySelector(".hw-preview .primary").click();true');await wait('!!document.querySelector(".hw-page [role=alert]")');assert.equal(await js(`Boolean(window.__progressTest.cloud()[${JSON.stringify(saved)}])`),false);
+ await js('window.__progressTest.fail(null);document.querySelector(".hw-preview .primary").click();true');await wait(`location.hash===${JSON.stringify(url)}&&!!document.querySelector('.hw-question')`);
+ assert.equal(await js(`window.__progressTest.cloud()[${JSON.stringify(saved)}].schema`),1);assert.ok(!(await js(`document.querySelector('.hw-page').innerText`)).includes('0.25 mol/L'));
+ assert.ok(await js(`!!document.querySelector('.hw-question > p .concept-pill')`));
+ assert.ok(await js(`!!document.querySelector('.hw-question > p .el-pill-formula')`));
+ assert.ok(await js(`!!document.querySelector('.hw-question > p .el-pill:not(.el-pill-formula):not(.concept-pill)')`));
+ assert.equal(await js(`document.querySelector('.hw-topic-links a').getAttribute('href')`),'#course/'+course+'/E1');
+
+ for(const width of [320,390,1280]){
+  await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
+  await js(`document.querySelector('.hw-question details').open=true;document.querySelector('.hw-question summary').scrollIntoView({block:'start'});window.scrollBy(0,-85);true`);
+  assert.ok(await js(`document.querySelector('.hw-page').innerText.includes('0.25 mol/L')`));assert.ok(await js(`!!document.querySelector('.hw-question details p .el-pill-formula')&&!!document.querySelector('.hw-question details p .concept-pill')&&document.querySelectorAll('.hw-orbital-boxes [role=img]').length===4`));assert.ok(await js(`document.documentElement.scrollWidth<=innerWidth+1`));await shot('private-homework-reveal-'+width);
+  if(width===320){await js("document.querySelector('.hw-orbitals').scrollIntoView({block:'center'});document.querySelector('.hw-orbitals-scroll').focus({preventScroll:true});true");assert.ok(await js("const r=document.activeElement;return r.matches('.hw-orbitals-scroll')&&r.scrollWidth>r.clientWidth&&r.scrollHeight<=r.clientHeight+1"));await shot('private-homework-diagram-320');}
+ }
+ await call('Page.reload');await wait(`document.readyState==='complete'&&!!document.querySelector('.hw-question')`);assert.ok(!(await js(`document.querySelector('.hw-page').innerText`)).includes('0.25 mol/L'));
+ await js("document.querySelector('.hw-question > p .concept-pill').click();true");await wait("!!document.querySelector('.el-card a[href=\"#course/general-chemistry-2/glossary/entropy\"]')");await js("document.querySelector('.el-card a[href=\"#course/general-chemistry-2/glossary/entropy\"]').click();true");
+ await wait("!!document.querySelector('#g-entropy .hw-related')");await js("document.querySelector('#g-entropy .hw-related summary').click();true");await wait("!!document.querySelector('#g-entropy .hw-related-list a')");assert.equal(await js("document.querySelector('#g-entropy .hw-related-list a').getAttribute('href')"),url);await js("document.querySelector('#g-entropy .hw-related-list a').click();true");await wait("!!document.querySelector('.hw-topic-links a')");
+ await js("document.querySelector('.hw-topic-links a').click();true");await wait("!!document.querySelector('.topic-page .hw-related')");
+ assert.equal(await js("!!document.querySelector('.hw-related-list')"),false);await js("document.querySelector('.hw-related summary').click();true");await wait("!!document.querySelector('.hw-related-list a')");assert.equal(await js("document.querySelector('.hw-related-list a').getAttribute('href')"),url);
+ await js("window.__setStubUser('different-student');true");await wait("!!document.querySelector('.topic-page .hw-related')");if(!await js("document.querySelector('.hw-related').open"))await js("document.querySelector('.hw-related summary').click();true");await wait("document.querySelector('.hw-related')?.innerText.includes('אין דפים שמקושרים')");assert.equal(await js("!!document.querySelector('.hw-related-list a')"),false);
+ await navigate('#course/'+course+'/glossary/entropy');await wait("!!document.querySelector('#g-entropy .hw-related summary')");await js("document.querySelector('#g-entropy .hw-related summary').click();true");await wait("document.querySelector('#g-entropy .hw-related')?.innerText.includes('אין דפים שמקושרים')");assert.equal(await js("!!document.querySelector('.hw-related-list a')"),false);
+ await navigate(url);
+ await wait(`document.querySelector('.hw-page')?.innerText.includes('הדף לא נמצא בחשבון הזה')`);assert.ok(!(await js(`document.querySelector('.hw-page').innerText`)).includes(fixture.title));
+ await js("window.__setStubUser('stub-learner'); true");await wait(`!!document.querySelector('.hw-question')`);await js("document.querySelector('.hw-actions button').click();true");await js("document.querySelector('.hw-actions .secondary').click();true");await wait(`location.hash===${JSON.stringify(pathPrefix)}&&!!document.querySelector('.hw-import')`);assert.equal(await js(`Boolean(window.__progressTest.cloud()[${JSON.stringify(saved)}])`),false);
+ console.log('HOMEWORK BROWSER PASSED: rejected wrong course, explicit preview, save rejects offline, exact owner reload, hidden answers, 320/390/1280 fit, private two-way lesson and glossary links, concept/element/formula pills in problem and solution, accessible orbital occupancy, other account empty, confirmed deletion.');
+}finally{ws?.close();chrome.kill();server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:200});}

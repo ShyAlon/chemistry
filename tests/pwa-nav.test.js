@@ -36,3 +36,5 @@ test('launch restores only on a bare address, in the installed app, for a page t
  assert.deepEqual(launchRoute({hash:'',search:'',view,standalone:true,isRestorable:()=>false}),{route:'',restored:false});
  assert.equal(launchRoute({hash:'',search:'',view:null,standalone:true,isRestorable:ok}).restored,false);
 });
+
+ test('PWA last view never persists or restores a private homework identifier',()=>{const m=new Map(),storage={setItem:(k,v)=>m.set(k,v),getItem:k=>m.get(k),removeItem:k=>m.delete(k)};const privateRoute='course/84102/homework/private-id';saveView(privateRoute,187,storage);assert.ok(!m.get('spectra-last-view').includes('private-id'));assert.deepEqual(loadView(storage),{route:'course/84102/exercises',y:0});m.set('spectra-last-view',JSON.stringify({route:privateRoute,y:4}));assert.deepEqual(loadView(storage),{route:'course/84102/exercises',y:0});assert.ok(!m.get('spectra-last-view').includes('private-id'));});

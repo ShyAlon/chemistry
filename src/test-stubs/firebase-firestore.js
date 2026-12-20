@@ -9,11 +9,13 @@ export function doc(...args){return {stub:true,path:pathOf(args)}}
 export function collection(...args){return {stub:true,path:pathOf(args)}}
 export function query(ref,...constraints){return {...ref,constraints}}
 export function orderBy(field,dir){return {orderBy:[field,dir]}}
+export function where(field,operator,value){return {where:[field,operator,value]}}
 export function limit(n){return {limit:n}}
 export function serverTimestamp(){return {stub:'serverTimestamp'}}
 const snap=ref=>({id:ref.path.split('/').at(-1),exists:()=>cloud.has(ref.path),data:()=>structuredClone(cloud.get(ref.path))});
 export async function getDoc(ref){return ref.path?.split('/').length===2?{exists:()=>true,data:()=>({adultConfirmed:true})}:snap(ref)}
-export async function getDocsFromServer(ref){await gate();const docs=[...cloud].filter(([p])=>p.startsWith(ref.path+'/')&&!p.slice(ref.path.length+1).includes('/')).slice(0,ref.constraints?.find(c=>c.limit)?.limit||1000).map(([path])=>snap({path}));return {docs,size:docs.length,empty:docs.length===0};}
+export async function getDocFromServer(ref){await gate();return snap(ref)}
+export async function getDocsFromServer(ref){await gate();const docs=[...cloud].filter(([p])=>p.startsWith(ref.path+'/')&&!p.slice(ref.path.length+1).includes('/')).filter(([,value])=>!(ref.constraints||[]).some(c=>c.where&&(c.where[1]!=='=='||value[c.where[0]]!==c.where[2]))).slice(0,ref.constraints?.find(c=>c.limit)?.limit||1000).map(([path])=>snap({path}));return {docs,size:docs.length,empty:docs.length===0};}
 export async function setDoc(ref,value,options={}){await gate();const merge=(a,b)=>Object.fromEntries([...new Set([...Object.keys(a||{}),...Object.keys(b)])].map(k=>[k,k in b?(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])?merge(a?.[k],b[k]):structuredClone(b[k])):a[k]]));cloud.set(ref.path,options.merge?merge(cloud.get(ref.path),value):structuredClone(value));save();}
 export function writeBatch(){const ops=[];return {set:(ref,value)=>ops.push(()=>cloud.set(ref.path,structuredClone(value))),delete:ref=>ops.push(()=>cloud.delete(ref.path)),commit:async()=>{await gate();for(const op of ops)op();save();}};}
 export function addDoc(){return Promise.resolve({id:'stub-miss'})}

@@ -109,6 +109,21 @@ ${lookupFns}
       allow update: if owned(uid) && validCalibration(id,request.resource.data) && request.resource.data.t>=resource.data.t;
     }
     // Privacy/account closure only, never used for ordinary progress reset.
+    // Private homework pages: only the owner can create, read, list or delete.
+    // No collection-group reads, shared writes, raw files, or provider credentials.
+    function validHomework(id,d) {
+      return d.keys().hasOnly(['schema','id','course','title','payload','updatedAt'])
+        && d.schema==1 && d.id==id && id.matches('^[a-z0-9][a-z0-9-]{0,59}$')
+        && d.course in ['84101','84102','general-chemistry-2','solid-state']
+        && d.title is string && d.title.size()>=1 && d.title.size()<=120
+        && d.payload is string && d.payload.size()>=2 && d.payload.size()<=160000
+        && d.updatedAt==request.time;
+    }
+    match /users/{uid}/homework/{id} {
+      allow get,delete: if owned(uid);
+      allow list: if owned(uid) && request.query.limit != null && request.query.limit<=40;
+      allow create: if owned(uid) && validHomework(id,request.resource.data);
+    }
     match /users/{uid}/studyAccess/{id} { allow read,write: if false; }
 `;
 const baseline=await readFile(new URL('../operations/firestore/baseline.rules',import.meta.url),'utf8'),output=baseline.replace('    match /{document=**}',()=>block+'    match /{document=**}'),target=new URL('../operations/firestore/progress.rules',import.meta.url);

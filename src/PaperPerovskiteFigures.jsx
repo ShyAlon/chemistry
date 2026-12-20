@@ -6,7 +6,7 @@ import './paper-nano-perovskite.css';
 export function PerovskiteProse({text}){
  const tokens=/(\b(?:Voc|Jsc|FF) = \d+(?:[.,]\d+)*(?: V| mA\/cm²|%)|\d+(?:[.,]\d+)*(?:\s(?:mA\/cm²|mW\/cm²|cm²|µm|eV|nm|ns|V)|%)|\bPCE = Voc × Jsc × FF \/ Pin\b|\bVoc × Jsc\b|\b(?:PEDOT:PSS|TOF-SIMS|Voc|Jsc|EQE|HTL|KPFM|XPS|PCE|MPP|UPS|JET|FF|SA|Eg|J–V)\b|NH₃⁺|SO₃⁻|Pb–Sn)/gu;
  return text.split(/(\*\*[^*]+\*\*)/u).map((part,i)=>{
-  const inline=(i%2?part.slice(2,-2):part).split(tokens).map((token,j)=>j%2?bidiElement('span',{dir:'ltr',className:'pv-ltr-token',key:j},token):token);
+  const inline=(i%2?part.slice(2,-2):part).split(tokens).map((token,j)=>j%2?<bdi dir="ltr" className="pv-ltr-token" key={j}>{bidiElement(React.Fragment,null,token)}</bdi>:token);
   return i%2?<strong key={i}>{inline}</strong>:<React.Fragment key={i}>{inline}</React.Fragment>;
  });
 }

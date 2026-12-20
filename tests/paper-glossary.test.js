@@ -24,3 +24,20 @@ test('paper specific definitions do not leak between papers',()=>{
  assert.equal(paperTermMatches('SA',paper).length,0);
  assert.equal(paperTermMatches('FWHM',paper).length,1);
 });
+test('a paper has precedence over a course alias without hiding the course term elsewhere',()=>{
+ const original=papers.find(p=>p.id==='shape-2026');
+ const paper={...original,subtitle:'תהודת פלסמון שטח מקומית (LSPR)'};
+ const [he,abbreviation]=paperTermMatches(paper.subtitle,paper);
+ const {bySlug}=paperGlossary(paper);
+ assert.equal(he.slug,'lspr');
+ assert.equal(abbreviation.form,'LSPR');
+ assert.equal(bySlug.get(abbreviation.slug).he,'פלזמון משטח מקומי');
+});
+test('hidden metadata and definitions do not add unrelated course terms to the glossary',()=>{
+ const paper={id:'synthetic',courseId:'nano',subtitle:'קריאה על גדילה',source:'נקודה קוונטית',
+  sections:[{title:'תוצאה',ref:'ננו־חלקיק',paragraphs:['גדילה']}],
+  terms:[{term:'מונח לדוגמה',definition:'הגדרה הכוללת ננו־גביש'}]};
+ const {entries}=paperGlossary(paper);
+ assert.ok(entries.some(entry=>entry.he==='גדילה'));
+ for(const hidden of ['נקודה קוונטית','ננו־חלקיק','ננו־גביש'])assert.ok(!entries.some(entry=>entry.he===hidden),hidden);
+});

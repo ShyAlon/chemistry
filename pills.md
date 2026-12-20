@@ -89,9 +89,11 @@ exposed through button/dialog roles and ARIA attributes.
 
 ## Paper glossaries
 
-Every paper begins its reading view with a glossary, before the summary. `paper-glossary.js` combines its authored
-`terms`, reviewed paper-specific definitions, and course glossary entries
-that occur in the paper. Paper definitions take precedence over course labels.
+Every paper begins its reading view with a glossary, before the summary. The
+full list opens on demand. `paper-glossary.js` combines its authored `terms`,
+paper-specific definitions, and course glossary entries that occur in its
+reading, evidence, or discussion text. Paper definitions take precedence over
+shared labels and aliases.
 `PaperProse` uses the shared longest-form concept matcher and `ElementPill`
 interaction for reading text, evidence, examples, and oral discussion answers.
 Plain text continues through the scientific renderer for chemical formula

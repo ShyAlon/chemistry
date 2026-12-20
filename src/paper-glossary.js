@@ -36,17 +36,32 @@ const paperTerms={
  ],
 };
 const cache=new WeakMap();
+const forms=entry=>[entry.he,entry.en,...(entry.aliases??[]),...(entry.pillForms??[])].filter(value=>typeof value==='string'&&value.trim());
+const normalized=value=>value.toLowerCase();
+// Match the reading, evidence and discussion text, not URLs, figure IDs,
+// citation metadata, or the glossary's own definitions.
+const paperProse=paper=>[
+ paper.title,paper.subtitle,paper.opener,paper.collapseNote,
+ ...(paper.sections??[]).flatMap(section=>[section.title,...(section.paragraphs??[])]),
+ ...(paper.figures??[]).flatMap(figure=>[figure.title,figure.observe,figure.claim,figure.limit,figure.question]),
+ ...(paper.examples??[]).flatMap(example=>[example.title,example.prompt,example.answer]),
+ ...(paper.oral??[]).flat(),
+].filter(text=>typeof text==='string');
 export function paperGlossary(paper){
  if(cache.has(paper))return cache.get(paper);
- const authored=[...(paper.terms??[]).map((t,i)=>({slug:'paper-'+i,he:t.term,def:t.definition,aliases:[t.term.replace(/\s*\([^)]*\)/gu,''),...(t.term.startsWith('EQE ')?['EQE']:[]),...t.term.matchAll(/\(([^)]+)\)/gu)].map(x=>typeof x==='string'?x:x[1])})),
+ const authored=[...(paper.terms??[]).map((t,i)=>({slug:'paper-'+i,he:t.term,def:t.definition,aliases:[t.term.replace(/\s*\([^)]*\)/gu,''),...(t.term.startsWith('EQE ')?['EQE']:[]),...Array.from(t.term.matchAll(/\(([^)]+)\)/gu),match=>match[1])]})),
  ...[...(paperTerms[paper.id]??[]),...(paper.id==='perovskite-tandem-2025'?perovskiteTerms:[])].map(([he,def,...aliases],i)=>({slug:'extra-'+i,he,def,aliases}))];
- const localNames=new Set(authored.flatMap(e=>[e.he,...e.aliases]).map(x=>x.toLowerCase()));
- const courseEntries=(glossary[paper.courseId]??[]).filter(e=>!localNames.has(e.he.toLowerCase()));
+ const localNames=new Set(authored.flatMap(forms).map(normalized));
+ const courseEntries=(glossary[paper.courseId]??[]).flatMap(entry=>{
+  if(localNames.has(normalized(entry.he)))return [];
+  // A course alias (for example LSPR) must not make a paper's definition
+  // ambiguous. Preserve all other names, without modifying the course data.
+  const collisions=forms(entry).filter(form=>localNames.has(normalized(form)));
+  return [collisions.length?{...entry,pillExcludedForms:[...(entry.pillExcludedForms??[]),...collisions]}:entry];
+ });
  const candidates={paper:[...authored,...courseEntries]};
- const strings=value=>typeof value==='string'?[value]:value&&typeof value==='object'?Object.values(value).flatMap(strings):[];
- const corpus=strings(paper).join('\n');
- const used=new Set(conceptMatches(corpus,'paper',{data:candidates}).map(m=>m.slug).filter(Boolean));
- const entries=[...authored,...courseEntries.filter(e=>used.has(e.slug))];
- const result={entries,data:{paper:entries}};cache.set(paper,result);return result;
+ const used=new Set(paperProse(paper).flatMap(text=>conceptMatches(text,'paper',{data:candidates})).map(match=>match.slug).filter(Boolean));
+ const entries=[...authored,...courseEntries.filter(entry=>used.has(entry.slug))];
+ const result={entries,data:{paper:entries},bySlug:new Map(entries.map(entry=>[entry.slug,entry]))};cache.set(paper,result);return result;
 }
-export const paperTermMatches=(text,paper)=>conceptMatches(text,'paper',{data:paperGlossary(paper).data}).filter(m=>m.slug);
+export const paperTermMatches=(text,paper)=>conceptMatches(text,'paper',{data:paperGlossary(paper).data}).filter(match=>match.slug);

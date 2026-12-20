@@ -1,0 +1,4 @@
+.paper-glossary dl{margin:1.5rem 0 0}
+.paper-glossary dl>div{padding:1rem 0;border-block-start:1px solid var(--line)}
+.paper-glossary dt{color:var(--accent);margin-block-end:.4rem}
+.paper-glossary dd{margin:0;overflow-wrap:anywhere}

@@ -86,3 +86,14 @@ exposed through button/dialog roles and ARIA attributes.
   `src/ConceptText.jsx`
 - Tests: `tests/element-pills.test.js`, `tests/formula-pills.test.js`,
   `tests/concept-pills.test.js`, `scripts/test-concept-pills.mjs`
+
+## Paper glossaries
+
+Every paper begins its reading view with a glossary, before the summary. `paper-glossary.js` combines its authored
+`terms`, reviewed paper-specific definitions, and course glossary entries
+that occur in the paper. Paper definitions take precedence over course labels.
+`PaperProse` uses the shared longest-form concept matcher and `ElementPill`
+interaction for reading text, evidence, examples, and oral discussion answers.
+Plain text continues through the scientific renderer for chemical formula
+cards. Perovskite emphasis and scientific tokens retain their bidi formatting.
+Paper definitions are local to the paper and do not alter course glossaries.

@@ -54,6 +54,9 @@ try{
   await js(`localStorage.setItem('spectra-course-nano-progress-v1',${JSON.stringify(stored)});true`);
   for(const id of ['shape-2026','pbse-2017']){
    await navigate('#course/nano');await wait(`!!document.querySelector('.paper-entry')`);await js(`document.querySelector('.paper-entry a[href="#course/nano/papers/${id}"]').click();true`);await wait(`!!document.querySelector('.paper-reading')`);await geometry();await shot(id+'-reading-'+width);
+   await wait(`!!document.querySelector('.paper-glossary')`);
+   assert.ok(await js(`document.querySelectorAll('.paper-glossary dt').length>0`));
+   assert.ok(await js(`!!(document.querySelector('.paper-glossary').compareDocumentPosition(document.querySelector('#paper-section-0'))&Node.DOCUMENT_POSITION_FOLLOWING)`));
    assert.equal(await js(`document.querySelector('.paper-page').textContent.includes('פוטון נפלט')`),false);
    assert.ok(await js(`document.querySelectorAll('.paper-section').length>=11`));
    await js(`document.querySelector('.paper-mechanism').scrollIntoView({block:'center'});true`);await shot(id+'-diagram-'+width);
@@ -81,6 +84,16 @@ try{
   assert.equal(await js(`document.querySelectorAll('.paper-entry').length`),3);
   await js(`document.querySelector('.paper-entry a[href="#${perovskiteRoute}"]').click();true`);
   await wait(`document.querySelector('.app')?.dataset.route==='${perovskiteRoute}'&&!!document.querySelector('.pv-photon')`);
+  assert.ok(await js(`document.querySelectorAll('.paper-reading .concept-pill').length>5`));
+  await js(`const pill=[...document.querySelectorAll('.paper-reading .concept-pill')].find(el=>el.textContent==='פרובסקיט');pill.click();true`);
+  await wait(`document.querySelector('.el-card .concept-card')?.textContent.includes('ABX₃')`);
+  await js(`document.querySelector('.el-card-close').click();true`);
+  await wait(`!document.querySelector('.el-card')`);
+
+  assert.ok(await js(`document.querySelectorAll('.paper-reading .el-pill-formula').length>0`));
+  await wait(`!!document.querySelector('.paper-glossary')`);
+  assert.ok(await js(`['פרובסקיט','טנדם','PEDOT:PSS'].every(term=>[...document.querySelectorAll('.paper-glossary dt')].some(el=>el.textContent===term))`));
+  assert.ok(await js(`!!(document.querySelector('.paper-glossary').compareDocumentPosition(document.querySelector('#paper-section-0'))&Node.DOCUMENT_POSITION_FOLLOWING)`));
   await geometry();await shot('tandem-reading-'+width);
   assert.ok(await js(`!document.querySelector('.paper-reading').textContent.includes('**')`));
   assert.equal(await js(`document.querySelector('#paper-section-4 > p strong')?.textContent`),'ללא טיפול:');

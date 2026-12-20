@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {acceptsDemoFile,appendDemo,demoPdfBytes,demoTrail,idle,nextDemoEvent,readDemo} from '../src/homework/worksheet-preview.js';
+import {acceptsDemoFile,appendDemo,demoDraft,demoPdfBytes,demoReviewStatus,demoTrail,idle,nextDemoEvent,readDemo} from '../src/homework/worksheet-preview.js';
 const sequence=(scenario,events)=>events.reduce((state,event,index)=>appendDemo(state,event,100+index),{...idle,scenario});
 const lookup=['start','loaded','checked'];
 const happy=[...lookup,'generate','generated','validated'];
@@ -14,7 +14,10 @@ test('worksheet preview timestamps all four stages in order, but requires separa
   {id:'done',status:'complete',start:105},
  ]);
  assert.equal(state.phase,'done');assert.equal(state.events.length,6);
- const saved=appendDemo(state,'save-demo',112);assert.equal(saved.phase,'saved');assert.equal(saved.events.at(-1).at,112);assert.deepEqual(demoTrail(saved),demoTrail(state));
+ const revision=demoDraft(state.scenario).revisionId;
+ assert.equal(appendDemo(state,'save-demo',106,revision),state);
+ const reviewed=appendDemo(state,'review-demo',107,revision);assert.equal(reviewed.phase,'done');
+ const saved=appendDemo(reviewed,'save-demo',112,revision);assert.equal(saved.phase,'saved');assert.equal(saved.events.at(-1).at,112);assert.deepEqual(demoTrail(saved),demoTrail(state));
 });
 
 test('disconnected and exhausted states cannot generate or mark Done, unknown credit has its own state',()=>{
@@ -45,4 +48,30 @@ test('history replay rejects fake stages and unordered or incompatible events',(
 test('fake picker reads no file outside the fixture size and accepts only exact synthetic bytes',async()=>{
  const bytes=demoPdfBytes();assert.equal(await acceptsDemoFile(new Blob([bytes])),true);bytes[15]^=1;
  assert.equal(await acceptsDemoFile(new Blob([bytes])),false);assert.equal(await acceptsDemoFile({size:1,arrayBuffer(){throw Error('must not read');}}),false);
+});
+
+test('the synthetic review records the displayed revision, and withdrawal does not replace private saving',()=>{
+ const ready=sequence('connected',happy),draft=demoDraft(ready.scenario),revision=draft.revisionId;
+ assert.equal(appendDemo(ready,'review-demo',107,'different'),ready);
+ assert.equal(appendDemo(ready,'withdraw-demo',107,revision),ready);
+ const reviewed=appendDemo(ready,'review-demo',107,revision);
+ assert.equal(appendDemo(reviewed,'review-demo',108,revision),reviewed);
+ assert.equal(appendDemo(reviewed,'save-demo',108,'different'),reviewed);
+ const withdrawn=appendDemo(reviewed,'withdraw-demo',108,revision);
+ assert.equal(appendDemo(withdrawn,'withdraw-demo',109,revision),withdrawn);
+ const saved=appendDemo(withdrawn,'save-demo',110,revision);
+ assert.deepEqual(demoTrail(saved),demoTrail(ready));assert.deepEqual(readDemo(saved),saved);
+ assert.deepEqual(Object.values(demoReviewStatus(saved)).map(x=>x.at),[107,110,108]);
+ assert.equal(draft.projection,draft.solution);assert.ok(!JSON.stringify(draft.projection).includes(draft.prompt));
+ const swapped={...saved,events:saved.events.map(e=>e.event==='review-demo'?{...e,revisionId:'different'}:e)};
+ assert.equal(readDemo(swapped),idle);
+});
+test('private-only and reused solutions can be reviewed and saved, never newly shared or withdrawn',()=>{
+ for(const scenario of ['private-only','reuse']){
+  const ready=sequence(scenario,scenario==='reuse'?[...lookup,'validated']:happy),draft=demoDraft(scenario);
+  assert.equal(draft.projection,null);
+  const reviewed=appendDemo(ready,'review-demo',110,draft.revisionId);
+  assert.equal(appendDemo(reviewed,'withdraw-demo',111,draft.revisionId),reviewed);
+  assert.equal(appendDemo(reviewed,'save-demo',112,draft.revisionId).phase,'saved');
+ }
 });

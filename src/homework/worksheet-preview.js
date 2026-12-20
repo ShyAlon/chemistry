@@ -1,6 +1,6 @@
 // Hermetic visual prototype. No provider, worksheet service, Firestore or network dependencies.
 export const stages=Object.freeze(['uploading','processing','validating','done']);
-export const scenarios=Object.freeze(['connected','disconnected','credits-before','credits-during','credit-unknown','reuse','validation-failure']);
+export const scenarios=Object.freeze(['connected','disconnected','credits-before','credits-during','credit-unknown','reuse','private-only','validation-failure']);
 export const idle=Object.freeze({phase:'idle',events:[]});
 const auto={uploading:'loaded',lookup:'checked',generating:'generated',validating:'validated'};
 export const nextDemoEvent=phase=>auto[phase]??null;
@@ -17,24 +17,49 @@ export function nextPhase(phase,event,scenario){
   case 'offer:generate':return scenario==='disconnected'?null:'generating';
   case 'generating:generated':return scenario==='credits-during'?'credits-during':'validating';
   case 'validating:validated':return scenario==='validation-failure'?'validation-failure':'done';
-  case 'done:save-demo':return 'saved';
   default:return null;
  }
 }
-export function appendDemo(state,event,at){
+const sampleSolution=Object.freeze({
+ steps:Object.freeze([Object.freeze({label:'מחברים את הכמויות',text:'מתחילים עם שלושה כדורים ומוסיפים שניים.',math:'3 + 2 = 5'})]),
+ answer:'יש חמישה כדורים בקופסה.',check:'אם מוציאים את שני הכדורים שנוספו, נשארים שלושה.',uncertainties:Object.freeze([]),
+});
+const prompt='בקופסה יש 3 כדורים. הוסיפו 2. כמה כדורים יש עכשיו?';
+const fixtures=Object.freeze({
+ share:Object.freeze({revisionId:'r-6b4d2c17a0fe85e36f11b792',mode:'share',prompt,solution:sampleSolution,projection:sampleSolution}),
+ private:Object.freeze({revisionId:'r-115d66ec4cbba59a7d332132',mode:'private',prompt,solution:sampleSolution,projection:null}),
+ reuse:Object.freeze({revisionId:'r-72b415cad610eb32fc560e46',mode:'reuse',prompt,solution:sampleSolution,projection:null}),
+});
+export function demoDraft(scenario){return scenario==='connected'?fixtures.share:scenario==='private-only'?fixtures.private:scenario==='reuse'?fixtures.reuse:null;}
+export function demoReviewStatus(state){
+ const review=state.events.find(e=>e.event==='review-demo');
+ const save=state.events.find(e=>e.event==='save-demo');
+ const withdrawal=state.events.find(e=>e.event==='withdraw-demo');
+ return {review,save,withdrawal};
+}
+const reviewEvents=new Set(['review-demo','save-demo','withdraw-demo']);
+export function appendDemo(state,event,at,revisionId){
+ if(!scenarios.includes(state.scenario)||!Number.isSafeInteger(at)||at<0||at>8640000000000000||at<(state.events.at(-1)?.at??0))return state;
+ if(reviewEvents.has(event)){
+  const draft=demoDraft(state.scenario),{review,save,withdrawal}=demoReviewStatus(state);
+  if(!draft||revisionId!==draft.revisionId||!['done','saved'].includes(state.phase))return state;
+  if(event==='review-demo'?review:event==='save-demo'?(!review||save):(!review||withdrawal||draft.mode!=='share'))return state;
+  const phase=event==='save-demo'?'saved':state.phase;
+  return {...state,phase,events:[...state.events,{event,phase,at,revisionId}]};
+ }
  const phase=nextPhase(state.phase,event,state.scenario);
- if(!phase||!scenarios.includes(state.scenario)||!Number.isSafeInteger(at)||at<0||at>8640000000000000||at<(state.events.at(-1)?.at??0))return state;
- return {...state,phase,events:[...state.events,{event,phase,at}]};
+ return phase?{...state,phase,events:[...state.events,{event,phase,at}]}:state;
 }
 export function readDemo(record){
- if(!record||!scenarios.includes(record.scenario)||!Array.isArray(record.events)||record.events.length>8)return idle;
+ if(!record||!scenarios.includes(record.scenario)||!Array.isArray(record.events)||record.events.length>9)return idle;
  let state={...idle,scenario:record.scenario};
- for(const e of record.events){const next=e&&appendDemo(state,e.event,e.at);if(!next||next===state)return idle;state=next;}
+ for(const e of record.events){const next=e&&appendDemo(state,e.event,e.at,e.revisionId);if(!next||next===state)return idle;state=next;}
  return state.events.length?state:idle;
 }
 export function demoTrail(state){
  const entries=Object.fromEntries(stages.map(id=>[id,{id,status:'pending'}]));
- for(const {phase,at} of state.events){
+ for(const {phase,at,event} of state.events){
+  if(reviewEvents.has(event))continue;
   const start={uploading:'uploading',lookup:'processing',validating:'validating',done:'done'}[phase];
   if(start){
    const prev=entries[stages[stages.indexOf(start)-1]];

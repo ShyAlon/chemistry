@@ -1,0 +1,38 @@
+    // Private result transport. Immutable staged bytes are readable only by
+    // the active owner after Ready. A review binds the revision, not comprehension.
+    function worksheetDraftPath(uid,id) { return /databases/$(database)/documents/users/$(uid)/worksheetJobs/$(id)/draft/exact; }
+    function worksheetDraftRevision(v) { return v is string && v.matches('^r-[a-f0-9]{24}$'); }
+    function worksheetDraftShape(d) {
+      return d.keys().hasOnly(['schema','revisionId','privatePacket','sharedProjection','at']) && d.schema==1
+        && worksheetDraftRevision(d.revisionId) && d.at is timestamp
+        && d.privatePacket is string && d.privatePacket.size()>=2 && d.privatePacket.size()<=160000
+        && (d.sharedProjection==null || worksheetBankPayload(d.sharedProjection));
+    }
+    function worksheetDraftMatchesProof(uid,id,d) {
+      let proof=get(worksheetBankProofPath(uid,id)).data;
+      return proof.schema==1 && d.revisionId==proof.revisionId && d.sharedProjection==proof.payload;
+    }
+    function worksheetDraftCreate(uid,id,d) {
+      let job=get(worksheetJobPath(uid,id)).data;
+      return worksheetDraftShape(d) && d.at==request.time && worksheetActive(job) && job.phase=='validating'
+        && worksheetBankRunner(uid,job.course) && worksheetBankClaim(uid,id)
+        && (d.sharedProjection==null || worksheetDraftMatchesProof(uid,id,d));
+    }
+    function worksheetDraftReady(uid,id) { return worksheetDraftShape(get(worksheetDraftPath(uid,id)).data); }
+    function worksheetDraftOwnerReview(uid,id,ack) {
+      let d=get(worksheetDraftPath(uid,id)).data;
+      return worksheetDraftShape(d) && ack is map && ack.keys().hasOnly(['revisionId','shared'])
+        && ack.revisionId==d.revisionId && ack.shared==(d.sharedProjection!=null);
+    }
+    function worksheetDraftBankReviewed(job,revision) {
+      return job.review.revisionId==revision && job.review.shared==true;
+    }
+    function worksheetDraftRead(uid,id) {
+      let job=get(worksheetJobPath(uid,id)).data;
+      return worksheetOwner(uid) && worksheetCourse(uid,job.course) && worksheetActive(job)
+        && job.phase in ['ready','reviewed'];
+    }
+    match /users/{uid}/worksheetJobs/{id}/draft/exact {
+      allow get: if request.auth!=null && worksheetDraftRead(uid,id);
+      allow create: if request.auth!=null && worksheetDraftCreate(uid,id,request.resource.data);
+    }

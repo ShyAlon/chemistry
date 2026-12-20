@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {mkdtemp,readFile,stat,rm,writeFile} from 'node:fs/promises';
+import {mkdir,mkdtemp,readFile,stat,rm,writeFile} from 'node:fs/promises';
 import {spawnSync} from 'node:child_process';
 import {join,resolve} from 'node:path';
 import {tmpdir} from 'node:os';
@@ -20,6 +20,7 @@ if(!args.includes('--disable-builtin-mcps')||!args.includes('--sync-session=off'
 console.log(JSON.stringify({version:1,id:'sample-1',course:'84102',title:'Synthetic-only',provider:'github-copilot',questions:[{id:'q-1',title:'Fixture',prompt:'Fixture',steps:[{label:'Fixture',text:'Fixture'}],answer:'Fixture',check:'Fixture',uncertainties:[]}]}));
 `,{mode:0o700});
   const env={...process.env,HOME:dir,PATH:dir+':'+process.env.PATH,GH_TOKEN:'not-real-test-only',GITHUB_TOKEN:'not-real-test-only',COPILOT_GITHUB_TOKEN:'not-real-test-only'};
+  const profile=join(dir,'.spectra-copilot');await mkdir(profile);await writeFile(join(profile,'mcp-config.json'),'{}');assert.match(invoke('github',out,['--send-to-github-copilot'],env).stderr,/extra configuration/);await rm(join(profile,'mcp-config.json'));
   const generated=invoke('github',out,['--send-to-github-copilot'],env);assert.equal(generated.status,0,generated.stderr);assert.equal(JSON.parse(await readFile(out,'utf8')).provider,'github-copilot');assert.equal((await stat(out)).mode&0o777,0o600);
  }finally{await rm(dir,{recursive:true,force:true});}
 });

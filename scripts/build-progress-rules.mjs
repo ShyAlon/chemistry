@@ -1,21 +1,14 @@
-import {readFile,writeFile} from 'node:fs/promises';import catalogue from '#catalogue';import {sessions} from '../src/practice-sessions.js';import {buildManifest,NANO_PROGRESS_SUFFIX} from '../src/progress-model.js';
-const courses=catalogue.courses.map(c=>({...c,topics:c.topics.map(t=>({...t,...t.content}))})),manifest=buildManifest(courses,sessions),spec=Object.fromEntries(Object.entries(manifest).map(([id,m])=>[id,m.kind==='practice'?{'@practice':true}:m.questions]));
-// Firestore evaluates a request's rules with a per-request expression budget. One flat
-// ternary chain over every record makes a late-chain id evaluate nearly the whole chain,
-// and the budget ran out as the catalogue grew. Split the lookup per course prefix so a
-// request evaluates only its own course's chain.
-const byPrefix={};
-for(const [id,q] of Object.entries(spec)){const p=id.split('~')[0];(byPrefix[p]??=[]).push([id,q])}
-const fn=p=>'questions_'+p.replace(/[^A-Za-z0-9]/g,'_');
-const chainOf=entries=>entries.map(([id,q])=>`id==${JSON.stringify(id)}?${JSON.stringify(q)}:`).join('')+'{}';
-const router=Object.keys(byPrefix).map(p=>`p==${JSON.stringify(p)}?${fn(p)}(id):`).join('')+'{}';
-const lookupFns=Object.entries(byPrefix).map(([p,entries])=>`    function ${fn(p)}(id) { return ${chainOf(entries)} }`).join('\n');
+import {readFile,writeFile} from 'node:fs/promises';import catalogue from '#catalogue';import {sessions} from '../src/practice-sessions.js';import {buildManifest} from '../src/progress-model.js';
+const courses=catalogue.courses.map(c=>({...c,topics:c.topics.map(t=>({...t,...t.content}))})),manifest=buildManifest(courses,sessions);
+// Production reads the publisher-owned catalogue document. Keep generation and
+// package verification byte-consistent with the live baseline's progress behavior.
 const block=`
     // Account-bound outcomes only. No activity or reset-history collections.
     function owned(uid) { return request.auth != null && request.auth.uid==uid
       && !exists(/databases/$(database)/documents/users/$(uid)/studyAccess/closed); }
-    function questions(id) { let p=id.split('~')[0]; return ${router} }
-${lookupFns}
+    function questions(id) {
+      let r=get(/databases/$(database)/documents/quizCatalogue/published).data;
+      return (r.schema==1 && r.questions is map && r.questions[id] is map)?r.questions[id]:{}; }
     function time(v) { return v.at is string && v.at.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\\\.[0-9]{3}Z$'); }
     function topicData(d,q) {
       let key=d.changedQuestion; let old=resource==null?{}:resource.data.answers; let v=d.answers[key];
@@ -33,7 +26,7 @@ ${lookupFns}
         && v.score is int && v.score>=0 && v.score<=10 && v.attempts is int && v.attempts>0 && time(v);
     }
     function validProgress(id,d) { let q=questions(id);
-      return q.size()>0 && d.schema==1 && id==d.course+'~'+d.topic+(d.course=='nano'?${JSON.stringify(NANO_PROGRESS_SUFFIX)}:'') && d.updatedAt==request.time
+      return q.size()>0 && d.schema==1 && (id==d.course+'~'+d.topic || (d.course=='nano' && id==d.course+'~'+d.topic+'~v2')) && d.updatedAt==request.time
         && (('@practice' in q)?practiceData(d):topicData(d,q));
     }
     match /users/{uid}/studyProgress/{id} {
@@ -108,8 +101,32 @@ ${lookupFns}
       allow create: if owned(uid) && validCalibration(id,request.resource.data);
       allow update: if owned(uid) && validCalibration(id,request.resource.data) && request.resource.data.t>=resource.data.t;
     }
+    // Piloted private homework requires both ownership and a separate admin-only grant.
+    // A user can read just their own entitlement to gate the UI; no client can grant it.
+    function homeworkEntitled(uid) {
+      let p=/databases/$(database)/documents/users/$(uid)/homeworkAccess/import;
+      return owned(uid) && exists(p) && get(p).data.keys().hasOnly(['schema','mode']) && get(p).data.schema==1 && get(p).data.mode=='import';
+    }
+    match /users/{uid}/homeworkAccess/import { allow get: if owned(uid) && (resource==null || resource.data.keys().hasOnly(['schema','mode'])); }
+    // Only an entitled owner can create, read, list or delete their homework.
+    // No collection-group reads, shared writes, raw files, or provider credentials.
+    function validHomework(id,d) {
+      return d.keys().hasOnly(['schema','id','course','title','payload','updatedAt'])
+        && d.schema==1 && d.id==id && id.matches('^[a-z0-9][a-z0-9-]{0,59}$')
+        && d.course in ['84101','84102','general-chemistry-2','solid-state']
+        && d.title is string && d.title.size()>=1 && d.title.size()<=120
+        && d.payload is string && d.payload.size()>=2 && d.payload.size()<=160000
+        && d.updatedAt==request.time;
+    }
+    match /users/{uid}/homework/{id} {
+      allow get,delete: if homeworkEntitled(uid);
+      allow list: if homeworkEntitled(uid) && request.query.limit != null && request.query.limit<=40;
+      allow create: if homeworkEntitled(uid) && validHomework(id,request.resource.data);
+    }
     // Privacy/account closure only, never used for ordinary progress reset.
     match /users/{uid}/studyAccess/{id} { allow read,write: if false; }
+    // Published quiz catalogue: publisher-only through the Admin SDK; clients get nothing.
+    match /quizCatalogue/{doc} { allow read, write: if false; }
 `;
 const baseline=await readFile(new URL('../operations/firestore/baseline.rules',import.meta.url),'utf8'),output=baseline.replace('    match /{document=**}',()=>block+'    match /{document=**}'),target=new URL('../operations/firestore/progress.rules',import.meta.url);
 if(process.argv.includes('--check')){if(await readFile(target,'utf8')!==output)throw Error('Progress Rules are stale: npm run rules:generate');}else await writeFile(target,output);

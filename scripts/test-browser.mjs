@@ -777,3 +777,5 @@ if(!process.env.BROWSER_MATRIX_ONLY)await import('./test-concept-pills.mjs');
 if(!process.env.BROWSER_MATRIX_ONLY)await import('./test-dense-theory-layout.mjs');
 
 if(!process.env.BROWSER_MATRIX_ONLY)await import('./test-long-formula-rows.mjs');
+
+if(!process.env.BROWSER_MATRIX_ONLY)await import('./test-homework.mjs');

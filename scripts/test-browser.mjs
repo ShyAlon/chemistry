@@ -779,3 +779,6 @@ if(!process.env.BROWSER_MATRIX_ONLY)await import('./test-dense-theory-layout.mjs
 if(!process.env.BROWSER_MATRIX_ONLY)await import('./test-long-formula-rows.mjs');
 
 if(!process.env.BROWSER_MATRIX_ONLY)await import('./test-homework.mjs');
+
+// Keep the worksheet fixture in an isolated bundle. Normal browser and production assets never load it.
+await import('./test-worksheet-preview-ci.mjs');

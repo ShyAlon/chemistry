@@ -1,4 +1,4 @@
-import React,{useEffect,useId,useMemo,useRef,useState} from 'react';
+import React,{Suspense,useEffect,useId,useMemo,useRef,useState} from 'react';
 import {bidiElement} from '../bidi-display.js';
 import {auth,db} from '../firebase-init.js';
 import {Formula} from '../Formula.js';
@@ -7,6 +7,7 @@ import {conceptMatches} from '../concept-terms.js';
 import {homeworkHref,linkedTopics,MAX_PACKET_BYTES,parseHomework} from './contract.js';
 import {homeworkStore} from './store.js';
 import './homework.css';
+import WorksheetPreview from './worksheet-preview-entry.js';
 const err=e=>e?.message==='packet-already-exists'?'כבר קיים דף עם אותו מזהה. לא דרסנו אותו.':'לא ניתן להשלים את הפעולה. בדקו את החיבור ונסו שוב.';
 const providerLabel={manual:'פתרון שנערך ידנית', 'github-copilot':'טיוטה מ־GitHub Copilot', 'microsoft-copilot':'טיוטה מ־Microsoft Copilot'};
 function OrbitalDiagram({diagram:d}){
@@ -63,6 +64,7 @@ export function HomeworkDesk({user,course,id}){
   {state.loading?<p role="status">טוענים…</p>:state.failed?<p role="alert">לא ניתן לקרוא מהחשבון כרגע. <button type="button" className="secondary" onClick={()=>setReload(x=>x+1)}>נסה שוב</button></p>:id?(state.data?<><p className="hw-provenance" role="note">{providerLabel[state.data.provider]}</p><TopicLinks ids={linkedTopics(state.data)} course={course}/><Questions packet={state.data} course={course}/><HomeworkSources sources={state.data.sources}/><div className="hw-actions">{askDelete?<><span>למחוק את הדף מהחשבון?</span><button type="button" className="secondary" disabled={busy} onClick={remove}>מחיקת הדף</button><button type="button" className="quiet" disabled={busy} onClick={()=>setAskDelete(false)}>ביטול</button></>:<button type="button" className="quiet" onClick={()=>setAskDelete(true)}>מחיקה</button>}</div></>:<p>הדף לא נמצא בחשבון הזה.</p>):<>
   {state.data.length?<ul className="hw-list">{state.data.map(p=><li key={p.id}><a href={homeworkHref(course.id,p.id)} dir="auto">{p.title}</a></li>)}</ul>:<p>עדיין אין כאן דפי שיעורי בית.</p>}
   {state.data.length===40&&<p className="muted">בתצוגת הניסוי מוצגים עד 40 דפים לקורס.</p>}
+  {WorksheetPreview&&<Suspense fallback={null}><WorksheetPreview key={JSON.stringify([user.uid,course.id])} scope={JSON.stringify([user.uid,course.id])}/></Suspense>}
   <section className="panel hw-import"><h2>ייבוא טיוטת פתרונות</h2><p>בחרו קובץ JSON של טיוטת פתרונות שהוכנה. ההצגה כאן היא תצוגה מקדימה; רק שמירה שולחת את הטיוטה לחשבון. קובץ השאלות המקורי לא מועלה.</p>
    <label className="hw-pick">קובץ טיוטה <input type="file" accept=".json,application/json" onChange={preview} disabled={busy}/></label></section>
   {draft&&<section className="hw-preview"><h2 dir="auto">תצוגה מקדימה: {draft.title}</h2><p>בדקו שהשאלות, הערכים, היחידות והחישובים מתאימים למטלה. אם חסר מידע, בדקו את השאלה המקורית לפני השמירה.</p><p className="hw-provenance" role="note">{providerLabel[draft.provider]}</p><TopicLinks ids={linkedTopics(draft)} course={course}/><Questions packet={draft} course={course} review/><HomeworkSources sources={draft.sources}/>

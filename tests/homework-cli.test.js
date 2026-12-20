@@ -9,7 +9,7 @@ test('private homework bridge prepares locally, requires opt-in, and separates C
  const dir=await mkdtemp(join(tmpdir(),'hw-cli-test-'));try{
   const src=join(dir,'source.txt'),prompt=join(dir,'prompt.txt'),out=join(dir,'draft.json');await writeFile(src,'Synthetic isolated test input.');
   const invoke=(mode,output,extra=[],env=process.env)=>spawnSync(process.execPath,[cmd,mode,'--input',src,'--course','84102','--title','Synthetic-only','--id','sample-1','--out',output,...extra],{env,cwd:process.cwd(),encoding:'utf8',timeout:10000});
-  const prepared=invoke('prepare',prompt);assert.equal(prepared.status,0,prepared.stderr);assert.equal((await stat(prompt)).mode&0o777,0o600);assert.match(await readFile(prompt,'utf8'),/Synthetic isolated test input/);
+  const prepared=invoke('prepare',prompt);assert.equal(prepared.status,0,prepared.stderr);assert.equal((await stat(prompt)).mode&0o777,0o600);const preparedText=await readFile(prompt,'utf8');assert.match(preparedText,/Synthetic isolated test input/);for(const label of ['ORBITAL COUNT CHECK','ORBITAL ORDER CHECK','ORBITAL AXIS CHECK','EVIDENCE AND CAVEATS CHECK'])assert.ok(preparedText.indexOf(label)>=0&&preparedText.indexOf(label)<preparedText.indexOf('SOURCE_TEXT (JSON string)'));
   assert.notEqual(invoke('prepare',prompt).status,0);assert.notEqual(invoke('prepare',resolve('blocked-homework-test.txt')).status,0);
   assert.match(invoke('github',out).stderr,/--send-to-github-copilot/);
   const fake=join(dir,'copilot');await writeFile(fake,`#!${process.execPath}

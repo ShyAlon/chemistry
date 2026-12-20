@@ -14,6 +14,12 @@ This is a local simulator. It accepts no account, credential, input file, projec
 
 The simulated job commits the processing marker before calling its fake provider outside the claim. A second invocation on that same in-memory job cannot repeat the call. Interrupted or ambiguous processing is not automatically retried. The simulator uses the same basic status vocabulary as the worksheet Rules; it is not Firestore transport, a durable journal, an exactly-once claim across device restarts, or a real Mac login. Ready means local draft validation only, not reviewed, saved, or shared.
 
+## End-to-end fixture
+
+After installing the project dependencies and verifying the pinned emulator with `npm run setup:rules`, use `npm run test:worksheet-loopback`. This needs Node 24, Java and headless Chromium (`CHROME_BIN` may point to a locally installed binary, including Chrome on macOS). The dependency setup can download the emulator; the acceptance run uses a loopback demo project and requires no account or live resource. The browser renders a test page that reuses the preview's synthetic file checker. It is not the shipped Worksheet page. Browse the fixture only through the test; it starts a temporary local server, browser profile and demo Firestore.
+
+Two fake worker processes race for one Rules-enforced claim. A fresh worker process sees an earlier processing marker after an interrupted attempt and does not retry. The draft/visible-projection bridge is in test memory, separate from the existing Rules; it cannot prove production review identity, persistence, or payer/credit policy. The test covers an exact reuse hit and denial after withdrawal, not removal of copies already received. No PDFs, file names, external calls or real user data enter the test database.
+
 ## Before any real Copilot run
 
 - Verify the selected, stable GitHub account and actual billing payer independently. A GitHub login, a CLI status display, and the separate GitHub repository credential do not establish which plan or organization pays. Tie consent to the job, payer, model, allowance, expiry, and no paid overage. The pilot requires separate authorization before any credits are used.

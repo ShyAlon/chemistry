@@ -17,14 +17,14 @@ const transitionTable={queued:['claimed'],claimed:['processing','failed'],proces
 
 export function createFakeWorksheetMac({scenario='ready'}={}){
  if(!fakeScenarios.includes(scenario))throw Error('unknown-fake-scenario');
- let at=startAt,active=false,providerCalls=0,attemptCommitted=false,draftReady=false;
+ let at=startAt,active=false,providerCalls=0,attemptCommitted=false,draft=null;
  const job={id:'synthetic-mac-draft',ownerId:'synthetic-owner',course:'84102',expiresAt:at+60_000,phase:'queued'};
  const events=[{sequence:1,phase:'queued',at,reason:null}];
  const transition=(phase,reason=null)=>{
   if(!transitionTable[job.phase]?.includes(phase))throw Error('invalid-fake-transition');
   job.phase=phase;events.push({sequence:events.length+1,phase,at:++at,reason});
  };
- const summary=()=>({mode:'synthetic-only',phase:job.phase,reason:events.at(-1).reason,providerCalls,attemptCommitted,draftReady,
+ const summary=()=>({mode:'synthetic-only',phase:job.phase,reason:events.at(-1).reason,providerCalls,attemptCommitted,draftReady:draft!==null,
   events:events.map(event=>({...event}))});
  const consent={jobId:job.id,ownerId:job.ownerId,accountId:'fixture-account',payerId:'fixture-payer',modelId:'fixture-model',
   expiresAt:scenario==='expired-consent'?at:at+45_000,maxMilliCredits:1000,allowPaidOverage:false};
@@ -34,6 +34,7 @@ export function createFakeWorksheetMac({scenario='ready'}={}){
   'stale-quota':{observedAt:at-31_000},exhausted:{includedRemainingMilliCredits:0},insufficient:{includedRemainingMilliCredits:999},
   'overage-enabled':{paidOverageBlocked:false},'soft-cap':{capKind:'soft'},'cap-above-approval':{hardCapMilliCredits:1001},
  })[scenario]};
+ const previewAdmission=()=>admitWorksheetAttempt({job:{...job,phase:'claimed'},consent:scenario==='no-consent'?null:consent,evidence,now:at});
  const generate=async ({maxMilliCredits})=>{
   if(!attemptCommitted||job.phase!=='processing'||maxMilliCredits!==1000||providerCalls)throw Error('unexpected-fake-provider-call');
   providerCalls++;
@@ -50,7 +51,7 @@ export function createFakeWorksheetMac({scenario='ready'}={}){
   try{
    transition('claimed');
    if(scenario==='invalid-input'){transition('failed','invalid-input');return summary();}
-   const gate=admitWorksheetAttempt({job,consent:scenario==='no-consent'?null:consent,evidence,now:at});
+   const gate=previewAdmission();
    if(!gate.allowed){transition('failed',gate.reason);return summary();}
    transition('processing');attemptCommitted=true;
    // A stopped run can leave a marker with no proof of the external outcome.
@@ -66,10 +67,10 @@ export function createFakeWorksheetMac({scenario='ready'}={}){
    try{
     const result=parseHomework(answer.packet,job.course);
     if(result.id!==job.id||result.provider!=='manual'||result.title!==fixture.title)throw Error('unexpected fixture binding');
-    draftReady=true;
+    draft=result;
    }catch{transition('failed','validation-failed');return summary();}
    transition('ready');return summary();
   }finally{active=false;}
  }
- return Object.freeze({run,summary});
+ return Object.freeze({run,summary,previewAdmission,readDraft:()=>job.phase==='ready'?structuredClone(draft):null});
 }

@@ -6,12 +6,12 @@ import path from 'node:path';
 // start Chrome very slowly or not at all on first launch, so a slow or silent start
 // is retried with a fresh Chrome process and profile directory. A launch that
 // really cannot start still fails, after the last attempt, with sanitized stderr.
-export async function launchChrome(profile,{attempts=3,timeoutMs=20000,bin=process.env.CHROME_BIN||'google-chrome'}={}){
+export async function launchChrome(profile,{attempts=3,timeoutMs=20000,bin=process.env.CHROME_BIN||'google-chrome',loopbackOnly=false}={}){
  const failures=[];
  for(let attempt=1;attempt<=attempts;attempt++){
   const dir=path.join(profile,`launch-${attempt}`);
   await mkdir(dir,{recursive:true});
-  const chrome=spawn(bin,['--headless','--no-sandbox','--disable-gpu','--no-first-run','--no-default-browser-check','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows','--remote-allow-origins=*','--remote-debugging-port=0',`--user-data-dir=${dir}`,'about:blank'],{stdio:['ignore','ignore','pipe']});
+  const chrome=spawn(bin,['--headless','--no-sandbox','--disable-gpu','--no-first-run','--no-default-browser-check','--disable-background-timer-throttling','--disable-renderer-backgrounding','--disable-backgrounding-occluded-windows','--remote-allow-origins=*','--remote-debugging-port=0',`--user-data-dir=${dir}`,...(loopbackOnly?['--disable-background-networking','--no-proxy-server','--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost']:[]),'about:blank'],{stdio:['ignore','ignore','pipe']});
   let text='',exit='not observed';
   const clean=()=>text.replaceAll(profile,'[temporary-profile]').replace(/wss?:\/\/[^\s]+/g,'[debug-endpoint]').replace(/https?:\/\/[^\s]+/g,'[url]').slice(-3000);
   try{

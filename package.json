@@ -17,7 +17,6 @@
     "rules:generate": "node scripts/build-progress-rules.mjs",
     "setup:rules": "node scripts/setup-progress-emulator.mjs",
     "test:rules": "node scripts/build-progress-rules.mjs --check && node scripts/test-progress-rules.mjs",
-    "test:worksheet-loopback": "node scripts/build-progress-rules.mjs --check && node scripts/test-progress-rules.mjs --worksheet-loopback",
     "test:progress": "node scripts/test-progress.mjs",
     "test:mock-exam": "node scripts/test-mock-exam.mjs",
     "test:figures": "node scripts/test-figures.mjs",

@@ -18,7 +18,8 @@ try{
  ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id){const [resolve,reject]=pending.get(m.id)||[];pending.delete(m.id);m.error?reject?.(Error(JSON.stringify(m.error))):resolve?.(m.result)}});
  const call=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,[resolve,reject]);ws.send(JSON.stringify({id:n,method,params}))});
  const js=async expression=>{if(!expression.includes(';'))expression='return ('+expression+')';const r=await call('Runtime.evaluate',{expression:'(async()=>{'+expression+'})()',returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value};
- const wait=async condition=>{for(let i=0;i<200;i++){if(await js(condition))return;await new Promise(r=>setTimeout(r,50))}throw Error('Not ready: '+condition+' '+await js('location.href+" "+document.body.innerText.slice(0,300)'))};
+ let quietPrivate=false;
+ const wait=async condition=>{for(let i=0;i<200;i++){if(await js(condition))return;await new Promise(r=>setTimeout(r,50))}if(quietPrivate)throw Error('A private pilot browser check did not become ready.');throw Error('Not ready: '+condition+' '+await js('location.href+" "+document.body.innerText.slice(0,300)'))};
  const navigate=async hash=>{await call('Page.navigate',{url:origin+'/chemistry/'+hash});await wait(`document.readyState==='complete'&&!!document.querySelector('.header')&&document.querySelector('.app')?.dataset.route===decodeURIComponent(location.hash.slice(1))&&[...document.querySelectorAll('main')].some(el=>el.offsetParent!==null&&el.getAttribute('role')!=='status')`)};
  const shot=async name=>{if(out)await writeFile(path.join(out,name+'.png'),Buffer.from((await call('Page.captureScreenshot',{format:'png'})).data,'base64'))};
  await call('Runtime.enable');await call('Page.enable');
@@ -28,6 +29,12 @@ try{
  const pick=async p=>{const {root}=await call('DOM.getDocument');const {nodeId}=await call('DOM.querySelector',{nodeId:root.nodeId,selector:'.hw-pick input'});assert.ok(nodeId);await call('DOM.setFileInputFiles',{nodeId,files:[p]});};
  await call('Page.addScriptToEvaluateOnNewDocument',{source:`navigator.serviceWorker.register=()=>Promise.reject(new Error('offline worker tested separately'))`});
  await call('Emulation.setDeviceMetricsOverride',{width:390,height:900,deviceScaleFactor:1,mobile:false});
+ if(process.env.HOMEWORK_EXPECT_DISABLED==='1'){
+  await navigate('#course/'+course+'/exercises');assert.ok(await js(`!document.querySelector('a[href="${pathPrefix}"]')`));
+  await navigate(url);assert.ok(await js('!document.querySelector(".hw-page")'));
+  await navigate('#course/'+course+'/glossary/entropy');assert.ok(await js('!document.querySelector(".hw-related")'));
+  console.log('PRIVATE HOMEWORK DEFAULT-OFF PASSED: entry, deep link and glossary backlink hidden.');
+ }else{
  await navigate('#course/'+course+'/exercises');await wait(`!!document.querySelector('a[href="${pathPrefix}"]')`);await js(`document.querySelector('a[href="${pathPrefix}"]').click();true`);
  await wait('!!document.querySelector(".hw-import")');assert.equal(await js(`Boolean(window.__progressTest.cloud()[${JSON.stringify(saved)}])`),false);
  await pick(bad);await wait('!!document.querySelector(".hw-page [role=alert]")');assert.equal(await js('!!document.querySelector(".hw-preview")'),false);
@@ -57,5 +64,46 @@ try{
  await navigate(url);
  await wait(`document.querySelector('.hw-page')?.innerText.includes('הדף לא נמצא בחשבון הזה')`);assert.ok(!(await js(`document.querySelector('.hw-page').innerText`)).includes(fixture.title));
  await js("window.__setStubUser('stub-learner'); true");await wait(`!!document.querySelector('.hw-question')`);await js("document.querySelector('.hw-actions button').click();true");await js("document.querySelector('.hw-actions .secondary').click();true");await wait(`location.hash===${JSON.stringify(pathPrefix)}&&!!document.querySelector('.hw-import')`);assert.equal(await js(`Boolean(window.__progressTest.cloud()[${JSON.stringify(saved)}])`),false);
+ if(process.env.HOMEWORK_PRIVATE_PACKET){
+  quietPrivate=true;
+  const file=path.resolve(process.env.HOMEWORK_PRIVATE_PACKET);
+  if(file.startsWith(process.cwd()+path.sep))throw Error('Private packet must be outside the code worktree.');
+  const p=JSON.parse(await readFile(file,'utf8'));
+  assert.ok(p.provider==='manual'&&p.questions.length===4&&p.questions.flatMap(q=>q.steps).filter(s=>s.diagram).length===8);
+  const base='#course/'+p.course+'/homework',route=base+'/'+p.id;
+  // Hermetic local fixture bridge: the real assignment never leaves this test browser/server.
+  await call('Network.enable');await call('Network.setBlockedURLs',{urls:['https://*']});
+  await call('Emulation.setDeviceMetricsOverride',{width:390,height:900,deviceScaleFactor:1,mobile:false});
+  await navigate(base);await wait('!!document.querySelector(".hw-import")');await pick(file);
+  await wait('document.querySelectorAll(".hw-preview .hw-question").length===4');
+  assert.ok(await js(`Object.keys(window.__progressTest.cloud()).every(k=>!k.endsWith(${JSON.stringify('/'+p.id)}))`));
+  assert.ok(await js(`document.querySelectorAll('.hw-preview .hw-question-topics').length===4&&document.querySelectorAll('.hw-preview .hw-orbitals-aligned').length===8`));
+  await js(`document.querySelector('.hw-preview input[type=checkbox]').click();document.querySelector('.hw-preview .primary').click();true`);
+  await wait('document.querySelectorAll(".hw-question").length===4&&!document.querySelector(".hw-preview")');
+  assert.ok(await js(`location.hash===${JSON.stringify(route)}&&[...document.querySelectorAll('.hw-question > details')].every(d=>!d.open)`));
+  assert.ok(await js(`document.querySelector('.hw-provenance').textContent.includes('ידנית')`));
+  await js(`document.querySelector('.hw-sources summary').click();true`);assert.ok(await js(`document.querySelectorAll('.hw-sources li').length===9&&[...document.querySelectorAll('.hw-sources a')].every(a=>a.rel.includes('noreferrer'))`));await js(`document.querySelector('.hw-sources summary').click();true`);
+  await js(`document.querySelectorAll('.hw-jump button')[2].click();true`);
+  assert.ok(await js(`document.activeElement?.id==='hw-study-q-3'`));
+  await js(`document.querySelectorAll('.hw-question > details')[0].open=true;document.querySelectorAll('.hw-question > details')[2].open=true;true`);
+  function shownOrbitals(){return `const figs=[...document.querySelectorAll('.hw-orbitals-aligned')];const pt=(f,c,which)=>[...figs[f].children[c].querySelectorAll('li')].find(l=>l.textContent.startsWith(which))?.getBoundingClientRect().top;const equiv=(f)=>{const a=figs[f].children[0].querySelector('li'),b=figs[f].children[2].querySelector('li');return Math.abs(a.getBoundingClientRect().top-b.getBoundingClientRect().top)<2};return figs.length===8&&[2,4,5].every(f=>pt(f,1,'π(2p')<pt(f,1,'σ(2p'))&&pt(3,1,'σ(2p')<pt(3,1,'π(2p')&&pt(7,1,'σ(2p')<pt(7,1,'π(2p')&&equiv(4)&&!equiv(7)`;}
+  for(const width of [320,390,1280]){
+   await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
+   assert.ok(await js(shownOrbitals()),'Orbital energies must render in reviewed order.');
+   assert.ok(await js(`document.documentElement.scrollWidth<=innerWidth+1`),'Private page must not overflow.');
+   await js(`document.querySelectorAll('.hw-orbitals')[${width===390?7:4}].scrollIntoView({block:'start'});window.scrollBy(0,-100);true`);
+   if(width!==1280){await js(`document.querySelectorAll('.hw-orbitals')[${width===390?7:4}].querySelector('.hw-orbitals-steps button:nth-child(2)').click();true`);assert.ok(await js(`document.querySelectorAll('.hw-orbitals-scroll')[${width===390?7:4}].scrollLeft>0`));}
+   await shot('reviewed-private-homework-diagram-'+width);
+  }
+  await js(`document.querySelectorAll('.hw-question-topics')[2].querySelector('a').click();true`);await wait('!!document.querySelector(".topic-page .hw-related")');
+  await js(`document.querySelector('.hw-related summary').click();true`);await wait('!!document.querySelector(".hw-related-list a")');
+  assert.ok(await js(`document.querySelector('.hw-related-list a').getAttribute('href')===${JSON.stringify(route)}`));
+  await js("window.__setStubUser('private-control-learner');true");await wait('!!document.querySelector(".topic-page .hw-related")');if(!await js("document.querySelector('.hw-related').open"))await js("document.querySelector('.hw-related summary').click();true");await wait("document.querySelector('.hw-related')?.innerText.includes('אין דפים שמקושרים')");
+  await navigate(route);await wait(`document.querySelector('.hw-page')?.innerText.includes('הדף לא נמצא בחשבון הזה')`);
+  await js("window.__setStubUser('stub-learner'); true");await wait(`document.querySelectorAll('.hw-question').length===4`);
+  await js("document.querySelector('.hw-actions button').click();true");await js("document.querySelector('.hw-actions .secondary').click();true");await wait(`!!document.querySelector('.hw-import')`);
+  console.log('PRIVATE REVIEW BROWSER PASSED: reviewed manual provenance, four source questions, eight aligned diagrams, five energy orders, question jump and links, explicit save, owner-only links/direct route, deletion. No private content printed.');
+ }
  console.log('HOMEWORK BROWSER PASSED: rejected wrong course, explicit preview, save rejects offline, exact owner reload, hidden answers, 320/390/1280 fit, private two-way lesson and glossary links, concept/element/formula pills in problem and solution, accessible orbital occupancy, other account empty, confirmed deletion.');
+ }
 }finally{ws?.close();chrome.kill();server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:200});}

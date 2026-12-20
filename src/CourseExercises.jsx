@@ -22,13 +22,13 @@ function Links({links,topics,courseId}){
  if(!links.length)return null;
  return <ul className="cx-links">{links.map(l=><li key={l.topic+l.kind+l.id}><a href={linkHref(l,courseId)}>{(([name,item])=><>{bidiElement('span',{className:'cx-topic'},name)} <span className="cx-item">{item}</span></>)(linkParts(l,topics))}</a></li>)}</ul>;
 }
-export function CourseExercises({course}){
+export function CourseExercises({course,homeworkEnabled=false}){
  const topics=course.topics;const data=INDEX[course.id];
  return <main className="cx-page"><a className="back quiet" href={'#course/'+course.id}>→ חזרה לקורס</a>
   <header className="cx-head"><span className="eyebrow">תרגילי הקורס</span>
    {bidiElement('h1',null,'כל תרגיל, שאלה אחר שאלה')}
    {bidiElement('p',{className:'muted'},data.intro||'לכל שאלה בתרגילי הבית, בבוחן האמצע, בשאלות לדוגמה ובתרגולים מופיע הפריט באתר שמכסה אותה. כל קישור פותח את התרגיל הפתור או את שאלת הבוחן עצמם.')}
-   <a className="action-chip" href={homeworkHref(course.id)}>שיעורי הבית שלי ←</a>
+   {homeworkEnabled&&<a className="action-chip" href={homeworkHref(course.id)}>שיעורי הבית שלי ←</a>}
   </header>
   {data.sheets.map(sheet=>{
    const counts=Object.keys(USE).map(k=>[k,sheet.rows.filter(r=>r.use===k).length]).filter(([,n])=>n);const lessonCount=sheet.lessons?.length||0;

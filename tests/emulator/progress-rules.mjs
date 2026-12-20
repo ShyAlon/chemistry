@@ -78,6 +78,16 @@ try{await env.clearFirestore();
   account={uid:'progress-b'};await assert.rejects(h.get(p.id),/account-changed/);account={uid:'progress-a'};
   await h.remove(p.id);assert.equal(await h.get(p.id),null);
  });
+ if(process.env.HOMEWORK_PRIVATE_PACKET)await check('exact reviewed packet stays owner-only on loopback and deletes cleanly',async()=>{
+  const local=fs.realpathSync(process.env.HOMEWORK_PRIVATE_PACKET);assert.ok(!local.startsWith(process.cwd()+'/'));
+  const p=JSON.parse(fs.readFileSync(local,'utf8'));assert.ok(p.provider==='manual'&&p.questions.length===4);
+  const h=homeworkStore('progress-a',p.course,{db:A,account:()=>account});
+  await h.save(p);assert.ok(JSON.stringify(await h.get(p.id))===JSON.stringify(p),'The exact packet should round trip unchanged.');
+  assert.ok((await h.list('P16')).some(x=>x.id===p.id));
+  const own=doc(A,'users/progress-a/homework/'+p.id);
+  for(const db of [B,N]){await assertFails(getDoc(doc(db,own.path)));await assertFails(getDocs(query(collection(db,'users/progress-a/homework'),limit(40))));}
+  await h.remove(p.id);assert.ok(await h.get(p.id)===null);
+ });
  await check('privacy closure fence blocks stale sessions and cannot be removed by clients',async()=>{await ga.commit(op(),m);await env.withSecurityRulesDisabled(async context=>setDoc(doc(context.firestore(),'users/progress-a/studyAccess/closed'),{closed:true}));await assertFails(ga.commit(op(),m));await assertFails(ga.load());await assertFails(deleteDoc(doc(A,'users/progress-a/studyAccess/closed')));await env.withSecurityRulesDisabled(async context=>{const db=context.firestore(),all=await getDocs(collection(db,'users/progress-a/studyProgress')),b=writeBatch(db);for(const d of all.docs)b.delete(d.ref);await b.commit();assert.equal((await getDocs(collection(db,'users/progress-a/studyProgress'))).size,0);});});
  console.log(JSON.stringify({checks,projectId,host,liveAccess:false}));
 }finally{await env.cleanup();}

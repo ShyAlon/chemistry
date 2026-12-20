@@ -274,6 +274,119 @@ service cloud.firestore {
               || get(worksheetJobPath(uid,id)).data.phase in ['cancelled','failed','ready','reviewed'])));
       }
     }
+    // Exact shared lookup only. Safe solution projection is separate from all private provenance.
+    function worksheetSha(v) { return v is string && v.matches('^[a-f0-9]{64}$'); }
+    // Use one get per authorization document to stay within Firestore's access-call limits.
+    function worksheetBankScope(bank) {
+      let d=get(/databases/$(database)/documents/worksheetBankScopes/$(bank)).data;
+      return worksheetJobKey(bank) && d.keys().hasOnly(['schema','mode','course']) && d.schema==1 && d.mode=='worksheet-bank'
+        && d.course in ['84101','84102','general-chemistry-2','solid-state'];
+    }
+    function worksheetBankCourse(bank) { return get(/databases/$(database)/documents/worksheetBankScopes/$(bank)).data.course; }
+    function worksheetBankMember(uid,bank) {
+      let d=get(/databases/$(database)/documents/users/$(uid)/worksheetBankAccess/$(bank)).data;
+      return worksheetBankScope(bank) && d.keys().hasOnly(['schema','mode']) && d.schema==1 && d.mode=='reuse';
+    }
+    function worksheetBankViewer(bank) { return request.auth!=null && owned(request.auth.uid) && worksheetBankMember(request.auth.uid,bank); }
+    function worksheetBankRunnerGrant() {
+      return get(/databases/$(database)/documents/worksheetRunnerGrants/$(request.auth.uid)).data;
+    }
+    function worksheetBankRunner(uid,course) {
+      let g=worksheetBankRunnerGrant();
+      let p=get(/databases/$(database)/documents/users/$(uid)/worksheetAccess/pilot).data;
+      return request.auth.uid!=uid && owned(request.auth.uid)
+        && !exists(/databases/$(database)/documents/users/$(uid)/studyAccess/closed)
+        && g.keys().hasOnly(['schema','mode','ownerUid','expiresAt']) && g.schema==1 && g.mode=='worksheet-runner'
+        && g.ownerUid==uid && g.expiresAt is timestamp && g.expiresAt>request.time
+        && p.keys().hasOnly(['schema','mode','course']) && p.schema==1 && p.mode=='worksheet-jobs' && p.course==course
+        && course in ['84101','84102','general-chemistry-2','solid-state'];
+    }
+    function worksheetBankClaim(uid,id) { return get(worksheetClaimPath(uid,id)).data.runnerUid==request.auth.uid; }
+    function worksheetBankEligiblePath(bank,hash) { return /databases/$(database)/documents/worksheetBanks/$(bank)/eligible/$(hash); }
+    function worksheetBankSolutionPath(bank,hash) { return /databases/$(database)/documents/worksheetBanks/$(bank)/solutions/$(hash); }
+    function worksheetBankPublicationPath(bank,revision) { return /databases/$(database)/documents/worksheetBanks/$(bank)/publications/$(revision); }
+    function worksheetBankWithdrawalPath(bank,revision) { return /databases/$(database)/documents/worksheetBanks/$(bank)/withdrawals/$(revision); }
+    function worksheetBankProofPath(uid,id) { return /databases/$(database)/documents/users/$(uid)/worksheetJobs/$(id)/bankProof/exact; }
+    function worksheetBankEligibleDoc(d) {
+      return d.keys().hasOnly(['schema','checkedTextSha256']) && d.schema==1 && worksheetSha(d.checkedTextSha256);
+    }
+    function worksheetBankEligibleReader(bank) {
+      let owner=worksheetBankRunnerGrant().ownerUid;
+      return worksheetBankRunner(owner,worksheetBankCourse(bank)) && worksheetBankMember(owner,bank);
+    }
+    function worksheetBankProofValid(uid,id,d) {
+      let job=get(worksheetJobPath(uid,id)).data;
+      let source=get(worksheetBankEligiblePath(d.bank,d.fileSha256)).data;
+      return d.keys().hasOnly(['schema','bank','fileSha256','checkedTextSha256','revisionId','payload','at']) && d.schema==1
+        && worksheetJobKey(d.bank) && worksheetSha(d.fileSha256) && worksheetSha(d.checkedTextSha256) && worksheetJobKey(d.revisionId)
+        && worksheetBankPayload(d.payload) && d.at==request.time && worksheetActive(job) && job.phase=='validating'
+        && worksheetBankRunner(uid,job.course) && worksheetBankClaim(uid,id)
+        && worksheetBankMember(uid,d.bank) && worksheetBankCourse(d.bank)==job.course
+        && worksheetBankEligibleDoc(source) && source.checkedTextSha256==d.checkedTextSha256;
+    }
+    function worksheetBankPayload(v) { return v is string && v.size()>=2 && v.size()<=120000; }
+    function worksheetBankSolution(d) {
+      return d.keys().hasOnly(['schema','revisionId','payload']) && d.schema==1 && worksheetJobKey(d.revisionId)
+        && worksheetBankPayload(d.payload);
+    }
+    function worksheetBankPublication(bank,revision,d) {
+      let job=get(worksheetJobPath(d.ownerUid,d.jobId)).data;
+      let proof=get(worksheetBankProofPath(d.ownerUid,d.jobId)).data;
+      let p=worksheetBankSolutionPath(bank,d.fileSha256);
+      return d.keys().hasOnly(['schema','ownerUid','jobId','fileSha256','checkedTextSha256','course','at']) && d.schema==1
+        && worksheetJobKey(revision) && worksheetJobKey(d.jobId) && worksheetSha(d.fileSha256) && d.ownerUid is string
+        && d.at==request.time && worksheetBankRunner(d.ownerUid,job.course) && worksheetBankClaim(d.ownerUid,d.jobId)
+        && worksheetActive(job) && job.phase=='reviewed' && d.course==job.course
+        && proof.schema==1 && proof.bank==bank && proof.fileSha256==d.fileSha256 && proof.revisionId==revision
+        && d.checkedTextSha256==proof.checkedTextSha256
+        && !exists(p) && getAfter(p).data.revisionId==revision;
+    }
+    function worksheetBankPublishSolution(bank,hash,d) {
+      let p=worksheetBankPublicationPath(bank,d.revisionId);
+      let publication=getAfter(p).data;
+      let proof=get(worksheetBankProofPath(publication.ownerUid,publication.jobId)).data;
+      let eligible=get(worksheetBankEligiblePath(bank,hash)).data;
+      return worksheetBankSolution(d) && worksheetSha(hash) && !exists(p)
+        && publication.schema==1 && publication.fileSha256==hash && publication.at==request.time
+        && !exists(worksheetBankWithdrawalPath(bank,d.revisionId))
+        && worksheetBankMember(publication.ownerUid,bank) && publication.course==worksheetBankCourse(bank)
+        && worksheetCourse(publication.ownerUid,publication.course) && d.payload==proof.payload
+        && worksheetBankEligibleDoc(eligible) && eligible.checkedTextSha256==proof.checkedTextSha256;
+    }
+    function worksheetBankServed(bank,hash,d) {
+      let publication=get(worksheetBankPublicationPath(bank,d.revisionId)).data;
+      let eligible=get(worksheetBankEligiblePath(bank,hash)).data;
+      return worksheetBankSolution(d) && publication.schema==1 && publication.fileSha256==hash
+        && publication.course==worksheetBankCourse(bank) && worksheetBankEligibleDoc(eligible)
+        && eligible.checkedTextSha256==publication.checkedTextSha256
+        && !exists(worksheetBankWithdrawalPath(bank,d.revisionId));
+    }
+    match /worksheetBankScopes/{bank} { allow read,write: if false; }
+    match /users/{uid}/worksheetBankAccess/{bank} { allow read,write: if false; }
+    match /users/{uid}/worksheetJobs/{id}/bankProof/exact {
+      allow get: if request.auth!=null && worksheetBankRunner(uid,get(worksheetJobPath(uid,id)).data.course)
+        && worksheetBankClaim(uid,id) && worksheetActive(get(worksheetJobPath(uid,id)).data)
+        && (resource==null || worksheetBankMember(uid,resource.data.bank));
+      allow create: if request.auth!=null && worksheetBankProofValid(uid,id,request.resource.data);
+    }
+    match /worksheetBanks/{bank}/eligible/{hash} {
+      allow get: if request.auth!=null && worksheetSha(hash) && worksheetBankEligibleReader(bank)
+        && (resource==null || worksheetBankEligibleDoc(resource.data));
+    }
+    match /worksheetBanks/{bank}/solutions/{hash} {
+      allow get: if worksheetSha(hash) && worksheetBankViewer(bank)
+        && (resource==null || worksheetBankServed(bank,hash,resource.data));
+      allow create: if request.auth!=null && worksheetBankPublishSolution(bank,hash,request.resource.data);
+    }
+    match /worksheetBanks/{bank}/publications/{revision} {
+      allow create: if request.auth!=null && worksheetBankPublication(bank,revision,request.resource.data);
+    }
+    match /worksheetBanks/{bank}/withdrawals/{revision} {
+      // Publisher can revoke even if the runner is offline or reuse membership was later removed.
+      allow create: if request.auth!=null && owned(request.auth.uid) && worksheetJobKey(revision)
+        && request.resource.data.keys().hasOnly(['schema','at']) && request.resource.data.schema==1 && request.resource.data.at==request.time
+        && get(worksheetBankPublicationPath(bank,revision)).data.ownerUid==request.auth.uid;
+    }
     match /{document=**} {
       allow read, write: if false;
     }

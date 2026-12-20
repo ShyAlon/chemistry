@@ -128,6 +128,6 @@ const block=`
     // Published quiz catalogue: publisher-only through the Admin SDK; clients get nothing.
     match /quizCatalogue/{doc} { allow read, write: if false; }
 `;
-const baseline=await readFile(new URL('../operations/firestore/baseline.rules',import.meta.url),'utf8'),worksheet=await readFile(new URL('../operations/firestore/worksheet-jobs.addition.rules',import.meta.url),'utf8'),output=baseline.replace('    match /{document=**}',()=>block+worksheet+'    match /{document=**}'),target=new URL('../operations/firestore/progress.rules',import.meta.url);
+const baseline=await readFile(new URL('../operations/firestore/baseline.rules',import.meta.url),'utf8'),worksheet=await readFile(new URL('../operations/firestore/worksheet-jobs.addition.rules',import.meta.url),'utf8'),bank=await readFile(new URL('../operations/firestore/worksheet-bank.addition.rules',import.meta.url),'utf8'),output=baseline.replace('    match /{document=**}',()=>block+worksheet+bank+'    match /{document=**}'),target=new URL('../operations/firestore/progress.rules',import.meta.url);
 if(process.argv.includes('--check')){if(await readFile(target,'utf8')!==output)throw Error('Progress Rules are stale: npm run rules:generate');}else await writeFile(target,output);
 console.log(`Progress Rules: ${Object.keys(manifest).length} bounded records; no epochs, activity or recovery paths`);

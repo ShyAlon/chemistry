@@ -37,6 +37,7 @@ test('fake worksheet phases are timed in order, with exactly one call and a vali
  assert.ok(result.events.every((e,i,a)=>!i||e.at>a[i-1].at));
  assert.equal(result.providerCalls,1);assert.equal(result.attemptCommitted,true);assert.equal(result.draftReady,true);
  assert.deepEqual(await mac.run(),result);
+ const output=mac.readDraft();assert.equal(output.questions[0].answer,'5');output.questions[0].answer='changed';assert.equal(mac.readDraft().questions[0].answer,'5');
  result.events[0].phase='altered';assert.equal(mac.summary().events[0].phase,'queued');
 });
 test('blocked scenarios never start an attempt or call the fake provider',async()=>{
@@ -56,7 +57,7 @@ test('validation errors, provider refusals and uncertain outcomes never silently
   'provider-error':'provider-error',ambiguous:'provider-ambiguous',
  })){
   const mac=createFakeWorksheetMac({scenario});const result=await mac.run();assert.equal(result.phase,'failed');assert.equal(result.reason,reason);
-  assert.equal(result.providerCalls,1);assert.equal(result.attemptCommitted,true);assert.equal(result.draftReady,false);assert.deepEqual(await mac.run(),result);
+  assert.equal(result.providerCalls,1);assert.equal(result.attemptCommitted,true);assert.equal(result.draftReady,false);assert.equal(mac.readDraft(),null);assert.deepEqual(await mac.run(),result);
  }
  const stopped=createFakeWorksheetMac({scenario:'interrupted'});const result=await stopped.run();
  assert.equal(result.phase,'processing');assert.equal(result.attemptCommitted,true);assert.equal(result.providerCalls,0);assert.deepEqual(await stopped.run(),result);

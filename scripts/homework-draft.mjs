@@ -37,8 +37,8 @@ async function main(){const o=args();if(o.mode==='check'){const p=parseHomework(
  const home=join(homedir(),'.spectra-copilot'),cwd=await mkdtemp(join(tmpdir(),'spectra-copilot-run-'));try{
   await mkdir(home,{recursive:true,mode:0o700});
   const env={PATH:process.env.PATH,HOME:homedir(),LANG:'C.UTF-8',TERM:'dumb',COPILOT_HOME:home,GH_CONFIG_DIR:cwd};
-  const bin=run('copilot',['--version'],{cwd,env});if(!/\b1\.0\.129\b/.test(bin))fail('Use the locally verified GitHub Copilot CLI 1.0.129 for this pilot.');
-  const raw=run('copilot',['--silent','--no-color','--no-auto-update','--no-custom-instructions','--disable-builtin-mcps','--disable-client-telemetry','--sync-session=off','--available-tools=ask_user','--no-ask-user','--deny-tool=ask_user','--disallow-temp-dir'],{cwd,env,input:text}).trim();
+  const bin=run('copilot',['--no-auto-update','--version'],{cwd,env});if(!/\b1\.0\.129\b/.test(bin))fail('Use the locally verified GitHub Copilot CLI 1.0.129 for this pilot.');
+  const raw=run('copilot',['--silent','--no-color','--no-auto-update','--no-custom-instructions','--disable-builtin-mcps','--disable-client-telemetry','--sync-session=off','--available-tools=ask_user','--no-ask-user','--deny-tool=ask_user','--disallow-temp-dir','--trust-folder','--prompt','Follow the study-draft request supplied on standard input. It contains all context. Return only the requested JSON.'],{cwd,env,input:text,timeout:360000}).trim();
   const single=raw.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/iu)?.[1]??raw;
   const packet=parseHomework(single,o.course);if(packet.id!==o.id||packet.title!==o.title||packet.provider!=='github-copilot'||JSON.stringify(packet.topics)!==JSON.stringify(o.topics))fail('The generated draft did not match this exact assignment header. Nothing was saved.');
   await writePrivate(o.out,JSON.stringify(packet)+'\n');console.log(`Created a private, unreviewed draft with ${packet.questions.length} questions. Verify against the assignment before saving.`);

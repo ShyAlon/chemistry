@@ -16,7 +16,7 @@ test('private homework bridge prepares locally, requires opt-in, and separates C
 const fs=require('node:fs');
 if(process.argv.includes('--version')){console.log('GitHub Copilot CLI 1.0.129.');process.exit(0);}
 const input=fs.readFileSync(0,'utf8'),args=process.argv.slice(2);
-if(!args.includes('--disable-builtin-mcps')||!args.includes('--sync-session=off')||!args.includes('--no-ask-user')||!args.includes('--available-tools=ask_user')||!args.includes('--prompt')||!args.includes('--trust-folder')||args.join(' ').includes('Synthetic isolated test input')||!input.includes('Synthetic isolated test input')||process.env.GH_TOKEN||process.env.GITHUB_TOKEN||process.env.COPILOT_GITHUB_TOKEN)process.exit(5);
+if(!args.includes('--disable-builtin-mcps')||!args.includes('--sync-session=off')||!args.includes('--no-ask-user')||!args.includes('--available-tools=ask_user')||args.some(a=>a==='-p'||a==='--prompt'||a.startsWith('--prompt='))||!args.includes('--trust-folder')||args.join(' ').includes('Synthetic isolated test input')||!input.includes('Synthetic isolated test input')||process.env.GH_TOKEN||process.env.GITHUB_TOKEN||process.env.COPILOT_GITHUB_TOKEN)process.exit(5);
 console.log(JSON.stringify({version:1,id:'sample-1',course:'84102',title:'Synthetic-only',provider:'github-copilot',questions:[{id:'q-1',title:'Fixture',prompt:'Fixture',steps:[{label:'Fixture',text:'Fixture'}],answer:'Fixture',check:'Fixture',uncertainties:[]}]}));
 `,{mode:0o700});
   const env={...process.env,HOME:dir,PATH:dir+':'+process.env.PATH,GH_TOKEN:'not-real-test-only',GITHUB_TOKEN:'not-real-test-only',COPILOT_GITHUB_TOKEN:'not-real-test-only'};

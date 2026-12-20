@@ -1,3 +1,4 @@
+import {removeWorksheetDraft} from '../../scripts/worksheet-draft-rule-patch.mjs';
 import {homeworkStore} from '../../src/homework/store.js';
 import {testWorksheetRules} from './worksheet-rules.mjs';
 import {testWorksheetBank} from './worksheet-bank-rules.mjs';
@@ -112,11 +113,12 @@ try{await env.clearFirestore();
  });
  await check('privacy closure fence blocks stale sessions and cannot be removed by clients',async()=>{await ga.commit(op(),m);await env.withSecurityRulesDisabled(async context=>setDoc(doc(context.firestore(),'users/progress-a/studyAccess/closed'),{closed:true}));await assertFails(ga.commit(op(),m));await assertFails(ga.load());await assertFails(getDoc(hwGrant(A,'progress-a')));await assertFails(getDocs(query(collection(A,'users/progress-a/homework'),limit(40))));await assertFails(deleteDoc(doc(A,'users/progress-a/studyAccess/closed')));await env.withSecurityRulesDisabled(async context=>{const db=context.firestore(),all=await getDocs(collection(db,'users/progress-a/studyProgress')),b=writeBatch(db);for(const d of all.docs)b.delete(d.ref);await b.commit();assert.equal((await getDocs(collection(db,'users/progress-a/studyProgress'))).size,0);});});
  const installed=fs.readFileSync('operations/firestore/progress.rules','utf8'),worksheetAddition=fs.readFileSync('operations/firestore/worksheet-jobs.addition.rules','utf8'),bankAddition=fs.readFileSync('operations/firestore/worksheet-bank.addition.rules','utf8');
- assert.equal(installed.split(worksheetAddition).length,2,'Worksheet addition must occur exactly once');
- assert.equal(installed.split(bankAddition).length,2,'Shared bank addition must occur exactly once');
+ const draftAddition=fs.readFileSync('operations/firestore/worksheet-draft.addition.rules','utf8'),prior=removeWorksheetDraft(installed,draftAddition);
+ assert.equal(prior.split(worksheetAddition).length,2,'Worksheet addition must occur exactly once');
+ assert.equal(prior.split(bankAddition).length,2,'Shared bank addition must occur exactly once');
  // Each rollback installs the next older Rules only on this demo emulator.
- const withoutBank=installed.replace(bankAddition,'');
- await testWorksheetBank({env,check,projectId,hostname,port,priorRules:withoutBank});
+ const withoutBank=prior.replace(bankAddition,'');
+ await testWorksheetBank({env,check,projectId,hostname,port,priorRules:withoutBank,priorDraftRules:prior,installed});
  await testWorksheetRules({env,check,projectId,hostname,port,priorRules:withoutBank.replace(worksheetAddition,'')});
  if(process.env.HOMEWORK_ROLLBACK_BASELINE)await check('exact rollback restores existing progress and closes homework without deleting data',async()=>{
   const baseline=fs.readFileSync(process.env.HOMEWORK_ROLLBACK_BASELINE,'utf8');

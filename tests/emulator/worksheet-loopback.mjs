@@ -9,9 +9,10 @@ import {assertFails} from '@firebase/rules-unit-testing';
 import {collection,doc,getDocFromServer,getDocsFromServer,limit,query,serverTimestamp,Timestamp,writeBatch} from 'firebase/firestore';
 import {launchChrome} from '../../scripts/launch-chrome.mjs';
 import {demoPdfBytes} from '../../src/homework/worksheet-preview.js';
+import {parseHomework} from '../../src/homework/contract.js';
 import {homeworkStore} from '../../src/homework/store.js';
 import {fixtureSha256,publishFixtureAfterReview,withdrawFixture} from './worksheet-bank-fixture.mjs';
-import {actorEvent,author,bank,bankDoc,checkedText,competitorUid,course,environment,event,input,outside,proof,reader,row,transition,workerUid} from './worksheet-loopback-transport.mjs';
+import {actorEvent,author,bank,bankDoc,checkedText,competitorUid,course,draft,environment,event,input,outside,proof,reader,row,transition,workerUid} from './worksheet-loopback-transport.mjs';
 
 const env=await environment();
 const A=env.authenticatedContext(author).firestore(),B=env.authenticatedContext(reader).firestore(),C=env.authenticatedContext(outside).firestore();
@@ -25,7 +26,7 @@ const proofJob='loopback-ready',revision=newRevision();
 const privateSave=homeworkStore(author,course,{db:A,account:()=>({uid:author})});
 const children=new Set(),requests=[],egress=[];
 const sockets=[];
-let chrome,profile,server,staged,activated=false,firstCalls=0;
+let chrome,profile,server,winner,activated=false,firstCalls=0;
 const expires=()=>Timestamp.fromMillis(Date.now()+600000);
 async function queue(id){
  const b=writeBatch(A);b.set(row(A,id),{schema:1,id,course,phase:'queued',seq:1,reason:'',lastEventId:'event-1',createdAt:serverTimestamp(),updatedAt:serverTimestamp(),expiresAt:expires()});
@@ -47,6 +48,11 @@ function worker(uid,id,rev,scenario){
   });
  });
 }
+async function privateDraft(){
+ const value=(await getDocFromServer(draft(A,proofJob))).data();
+ assert.equal(value.revisionId,revision);
+ return {revisionId:value.revisionId,packet:parseHomework(value.privatePacket,course),payload:value.sharedProjection};
+}
 async function fixture(body){
  const {op,actor,hash}=body,db=Object.hasOwn(dbFor,actor)?dbFor[actor]:null;
  const keys=(...expected)=>assert.deepEqual(Object.keys(body).sort(),['op','actor',...expected].sort());
@@ -64,19 +70,22 @@ async function fixture(body){
   await queue(proofJob);
   const outcome=await Promise.all([worker(workerUid,proofJob,revision,'ready'),worker(competitorUid,proofJob,revision,'ready')]);
   assert.deepEqual(outcome.map(x=>x.phase).sort(),['held','ready']);firstCalls=outcome.reduce((sum,x)=>sum+x.calls,0);assert.equal(firstCalls,1);
-  staged=Object.freeze(outcome.find(x=>x.phase==='ready'));
+  winner=Object.freeze(outcome.find(x=>x.phase==='ready'));
+  assert.deepEqual(Object.keys(winner).sort(),['calls','checkedTextSha256','phase','uid']);
+  const staged=await privateDraft();
   const read=async seq=>{const fields=(await getDocFromServer(event(A,proofJob,seq))).data();return {phase:fields.phase,at:fields.at.toDate().toISOString()};};
   const events=await Promise.all([1,2,3,4,5].map(read));
   assert.deepEqual(events.map(e=>e.phase),['queued','claimed','processing','validating','ready']);
   assert.ok(events.every((e,i)=>!i||e.at>=events[i-1].at));
   return {phase:'ready',revision,payload:staged.payload,answer:staged.packet.questions[0].answer,events};
  }
- assert.ok(staged,'Draft required');
+ assert.ok(winner,'Draft required');
+ const staged=await privateDraft();
  if(op==='review'){
   keys('revision','displayed');
   if(body.revision!==revision||body.displayed!==staged.payload)return {accepted:false};
-  assert.ok(await transition(A,proofJob,'ready','reviewed',{actor:'owner'}));
-  await publishFixtureAfterReview(school(staged.uid),{bank,hash:demoHash,revision,ownerUid:author,jobId:proofJob,course,payload:staged.payload,checkedTextSha256:staged.checkedTextSha256});
+  assert.ok(await transition(A,proofJob,'ready','reviewed',{actor:'owner',review:{revisionId:body.revision,shared:staged.payload!=null}}));
+  await publishFixtureAfterReview(school(winner.uid),{bank,hash:demoHash,revision,ownerUid:author,jobId:proofJob,course,payload:staged.payload,checkedTextSha256:winner.checkedTextSha256});
   return {accepted:true};
  }
  if(op==='save'){
@@ -148,6 +157,7 @@ try{
  await navigate('author');await evalJs('fixturePick({changed:true})');await phase('rejected');assert.equal(requests.length,0);
  await evalJs('fixturePick()');await phase('miss');assert.equal(activated,false);assert.equal(requests[0].hash,demoHash);
  await evalJs("document.getElementById('generate').click()");await phase('ready');
+ const staged=await privateDraft();await assertFails(getDocFromServer(draft(B,proofJob)));
  assert.equal(await evalJs("document.querySelectorAll('#trail time[datetime]').length"),5);
  assert.equal(await evalJs("document.getElementById('draft').textContent"),'5');
  assert.equal((await getDocFromServer(input(A,proofJob))).data().checkedText,checkedText);
@@ -157,6 +167,7 @@ try{
  await evalJs("document.getElementById('projection').textContent+=' ' ;document.getElementById('review').click()");await phase('review-rejected');
  assert.equal((await getDocFromServer(row(A,proofJob))).data().phase,'ready');
  await evalJs("document.getElementById('projection').textContent=document.getElementById('projection').textContent.trim();document.getElementById('review').click()");await phase('reviewed');
+ assert.deepEqual((await getDocFromServer(row(A,proofJob))).data().review,{revisionId:revision,shared:true});
  assert.equal(await privateSave.get(staged.packet.id),null);
  await evalJs("document.getElementById('save').click()");await phase('saved');assert.deepEqual(await privateSave.get(staged.packet.id),staged.packet);
  await assertFails(getDocFromServer(doc(B,'users',author,'homework',staged.packet.id)));
@@ -180,7 +191,7 @@ try{
  assert.equal((await getDocFromServer(row(A,broken))).data().phase,'processing');
  assert.deepEqual(egress,[]);
  assert.ok(!JSON.stringify(requests).includes('synthetic-local-only.pdf')&&!JSON.stringify(requests).includes('%PDF'));
- console.log('PASS synthetic worksheet loopback: real Chromium + demo Firestore; review bridge test-only; exact reuse, withdrawal, one worker, no restart retry; no off-origin page requests');
+ console.log('PASS synthetic worksheet loopback: real Chromium + demo Firestore; owner-only immutable Firestore draft and revision-bound review; exact reuse, withdrawal, one worker, no restart retry; no off-origin page requests');
 }finally{
  for(const child of children)child.kill('SIGKILL');
  for(const ws of sockets)ws.close();if(chrome&&chrome.exitCode===null){const exited=new Promise(resolve=>chrome.once('exit',resolve));chrome.kill('SIGKILL');await exited;}

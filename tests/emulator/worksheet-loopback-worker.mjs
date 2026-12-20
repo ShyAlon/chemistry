@@ -1,7 +1,7 @@
 import {getDocFromServer,setDoc,serverTimestamp} from 'firebase/firestore';
 import {createFakeWorksheetMac} from '../../operations/worksheet-mac/fake-runner.mjs';
 import {encodeGenericFixture,fixtureAttestCheckedText} from './worksheet-bank-fixture.mjs';
-import {bank,bankDoc,checkedText,competitorUid,course,environment,input,proof,row,transition,workerUid} from './worksheet-loopback-transport.mjs';
+import {bank,bankDoc,checkedText,competitorUid,course,draft,environment,input,proof,row,transition,workerUid} from './worksheet-loopback-transport.mjs';
 
 // Invoked only as a child of the test fixture. Never invokes Copilot or a shell.
 const [uid,id,hash,revision,scenario]=process.argv.slice(2);
@@ -48,8 +48,9 @@ try{
      const checkedTextSha256=await fixtureAttestCheckedText(text,source?.checkedTextSha256);
      const payload=encodeGenericFixture(packet.questions.map(({steps,answer,check,uncertainties})=>({steps,answer,check,uncertainties})),course);
      await setDoc(proof(db,id),{schema:1,bank,fileSha256:hash,checkedTextSha256,revisionId:revision,payload,at:serverTimestamp()});
+     await setDoc(draft(db,id),{schema:1,revisionId:revision,privatePacket:JSON.stringify(packet),sharedProjection:payload,at:serverTimestamp()});
      if(!await transition(db,id,'validating','ready'))throw Error('Ready transition did not land');
-     await report({phase:'ready',calls:result.providerCalls,packet,payload,checkedTextSha256,uid});
+     await report({phase:'ready',calls:result.providerCalls,checkedTextSha256,uid});
     }
    }
   }

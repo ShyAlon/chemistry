@@ -205,7 +205,8 @@ service cloud.firestore {
         && !exists(p) && worksheetInputData(getAfter(p).data) && worksheetPairedEvent(uid,id,j,'owner');
     }
     function worksheetChange(old,j) {
-      return j.diff(old).affectedKeys().hasOnly(['phase','reason','seq','lastEventId','updatedAt'])
+      return j.diff(old).affectedKeys().hasOnly(['phase','reason','seq','lastEventId','updatedAt','review'])
+        && (j.phase=='reviewed' || !j.diff(old).affectedKeys().hasAny(['review']))
         && j.seq==old.seq+1 && worksheetStep(j) && worksheetActive(old);
     }
     function worksheetOwnerStep(old,phase) {
@@ -245,8 +246,10 @@ service cloud.firestore {
       allow create: if worksheetOwner(uid) && worksheetCreate(uid,id,request.resource.data);
       allow update: if request.auth!=null && worksheetChange(resource.data,request.resource.data)
         && ((worksheetOwner(uid) && worksheetCourse(uid,resource.data.course) && worksheetOwnerStep(resource.data.phase,request.resource.data.phase)
+            && (request.resource.data.phase!='reviewed' || worksheetDraftOwnerReview(uid,id,request.resource.data.review))
             && worksheetPairedEvent(uid,id,request.resource.data,'owner'))
           || (worksheetRunner(uid) && worksheetCourse(uid,resource.data.course) && worksheetRunnerStep(uid,id,resource.data.phase,request.resource.data)
+            && (request.resource.data.phase!='ready' || worksheetDraftReady(uid,id))
             && worksheetPairedEvent(uid,id,request.resource.data,'runner')));
       match /events/{eventId} {
         allow get: if worksheetJobReader(uid,id);
@@ -337,6 +340,7 @@ service cloud.firestore {
         && worksheetJobKey(revision) && worksheetJobKey(d.jobId) && worksheetSha(d.fileSha256) && d.ownerUid is string
         && d.at==request.time && worksheetBankRunner(d.ownerUid,job.course) && worksheetBankClaim(d.ownerUid,d.jobId)
         && worksheetActive(job) && job.phase=='reviewed' && d.course==job.course
+        && worksheetDraftBankReviewed(job,revision)
         && proof.schema==1 && proof.bank==bank && proof.fileSha256==d.fileSha256 && proof.revisionId==revision
         && d.checkedTextSha256==proof.checkedTextSha256
         && !exists(p) && getAfter(p).data.revisionId==revision;
@@ -386,6 +390,44 @@ service cloud.firestore {
       allow create: if request.auth!=null && owned(request.auth.uid) && worksheetJobKey(revision)
         && request.resource.data.keys().hasOnly(['schema','at']) && request.resource.data.schema==1 && request.resource.data.at==request.time
         && get(worksheetBankPublicationPath(bank,revision)).data.ownerUid==request.auth.uid;
+    }
+    // Private result transport. Immutable staged bytes are readable only by
+    // the active owner after Ready. A review binds the revision, not comprehension.
+    function worksheetDraftPath(uid,id) { return /databases/$(database)/documents/users/$(uid)/worksheetJobs/$(id)/draft/exact; }
+    function worksheetDraftRevision(v) { return v is string && v.matches('^r-[a-f0-9]{24}$'); }
+    function worksheetDraftShape(d) {
+      return d.keys().hasOnly(['schema','revisionId','privatePacket','sharedProjection','at']) && d.schema==1
+        && worksheetDraftRevision(d.revisionId) && d.at is timestamp
+        && d.privatePacket is string && d.privatePacket.size()>=2 && d.privatePacket.size()<=160000
+        && (d.sharedProjection==null || worksheetBankPayload(d.sharedProjection));
+    }
+    function worksheetDraftMatchesProof(uid,id,d) {
+      let proof=get(worksheetBankProofPath(uid,id)).data;
+      return proof.schema==1 && d.revisionId==proof.revisionId && d.sharedProjection==proof.payload;
+    }
+    function worksheetDraftCreate(uid,id,d) {
+      let job=get(worksheetJobPath(uid,id)).data;
+      return worksheetDraftShape(d) && d.at==request.time && worksheetActive(job) && job.phase=='validating'
+        && worksheetBankRunner(uid,job.course) && worksheetBankClaim(uid,id)
+        && (d.sharedProjection==null || worksheetDraftMatchesProof(uid,id,d));
+    }
+    function worksheetDraftReady(uid,id) { return worksheetDraftShape(get(worksheetDraftPath(uid,id)).data); }
+    function worksheetDraftOwnerReview(uid,id,ack) {
+      let d=get(worksheetDraftPath(uid,id)).data;
+      return worksheetDraftShape(d) && ack is map && ack.keys().hasOnly(['revisionId','shared'])
+        && ack.revisionId==d.revisionId && ack.shared==(d.sharedProjection!=null);
+    }
+    function worksheetDraftBankReviewed(job,revision) {
+      return job.review.revisionId==revision && job.review.shared==true;
+    }
+    function worksheetDraftRead(uid,id) {
+      let job=get(worksheetJobPath(uid,id)).data;
+      return worksheetOwner(uid) && worksheetCourse(uid,job.course) && worksheetActive(job)
+        && job.phase in ['ready','reviewed'];
+    }
+    match /users/{uid}/worksheetJobs/{id}/draft/exact {
+      allow get: if request.auth!=null && worksheetDraftRead(uid,id);
+      allow create: if request.auth!=null && worksheetDraftCreate(uid,id,request.resource.data);
     }
     match /{document=**} {
       allow read, write: if false;

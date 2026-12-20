@@ -1,3 +1,4 @@
+import {applyWorksheetDraft} from './worksheet-draft-rule-patch.mjs';
 import {readFile,writeFile} from 'node:fs/promises';import catalogue from '#catalogue';import {sessions} from '../src/practice-sessions.js';import {buildManifest} from '../src/progress-model.js';
 const courses=catalogue.courses.map(c=>({...c,topics:c.topics.map(t=>({...t,...t.content}))})),manifest=buildManifest(courses,sessions);
 // Production reads the publisher-owned catalogue document. Keep generation and
@@ -128,6 +129,7 @@ const block=`
     // Published quiz catalogue: publisher-only through the Admin SDK; clients get nothing.
     match /quizCatalogue/{doc} { allow read, write: if false; }
 `;
-const baseline=await readFile(new URL('../operations/firestore/baseline.rules',import.meta.url),'utf8'),worksheet=await readFile(new URL('../operations/firestore/worksheet-jobs.addition.rules',import.meta.url),'utf8'),bank=await readFile(new URL('../operations/firestore/worksheet-bank.addition.rules',import.meta.url),'utf8'),output=baseline.replace('    match /{document=**}',()=>block+worksheet+bank+'    match /{document=**}'),target=new URL('../operations/firestore/progress.rules',import.meta.url);
+const baseline=await readFile(new URL('../operations/firestore/baseline.rules',import.meta.url),'utf8'),worksheet=await readFile(new URL('../operations/firestore/worksheet-jobs.addition.rules',import.meta.url),'utf8'),bank=await readFile(new URL('../operations/firestore/worksheet-bank.addition.rules',import.meta.url),'utf8'),draft=await readFile(new URL('../operations/firestore/worksheet-draft.addition.rules',import.meta.url),'utf8'),
+ output=applyWorksheetDraft(baseline.replace('    match /{document=**}',()=>block+worksheet+bank+'    match /{document=**}'),draft),target=new URL('../operations/firestore/progress.rules',import.meta.url);
 if(process.argv.includes('--check')){if(await readFile(target,'utf8')!==output)throw Error('Progress Rules are stale: npm run rules:generate');}else await writeFile(target,output);
 console.log(`Progress Rules: ${Object.keys(manifest).length} bounded records; no epochs, activity or recovery paths`);

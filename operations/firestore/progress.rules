@@ -148,6 +148,132 @@ service cloud.firestore {
     match /users/{uid}/studyAccess/{id} { allow read,write: if false; }
     // Published quiz catalogue: publisher-only through the Admin SDK; clients get nothing.
     match /quizCatalogue/{doc} { allow read, write: if false; }
+    // Worksheet transport only. No runner/learner grants ship with this ruleset.
+    function worksheetJobKey(v) { return v is string && v.matches('^[a-z0-9][a-z0-9-]{0,59}$'); }
+    function worksheetPilot(uid) {
+      let p=/databases/$(database)/documents/users/$(uid)/worksheetAccess/pilot;
+      return !exists(/databases/$(database)/documents/users/$(uid)/studyAccess/closed)
+        && exists(p) && get(p).data.keys().hasOnly(['schema','mode','course'])
+        && get(p).data.schema==1 && get(p).data.mode=='worksheet-jobs'
+        && get(p).data.course in ['84101','84102','general-chemistry-2','solid-state'];
+    }
+    function worksheetCourse(uid,course) {
+      return course==get(/databases/$(database)/documents/users/$(uid)/worksheetAccess/pilot).data.course;
+    }
+    function worksheetOwner(uid) { return request.auth!=null && request.auth.uid==uid && worksheetPilot(uid); }
+    function worksheetRunner(uid) {
+      let caller=request.auth.uid;
+      let p=/databases/$(database)/documents/worksheetRunnerGrants/$(caller);
+      return caller!=uid && owned(caller) && worksheetPilot(uid) && exists(p)
+        && get(p).data.keys().hasOnly(['schema','mode','ownerUid','expiresAt'])
+        && get(p).data.schema==1 && get(p).data.mode=='worksheet-runner' && get(p).data.ownerUid==uid
+        && get(p).data.expiresAt is timestamp && get(p).data.expiresAt>request.time;
+    }
+    function worksheetReader(uid) { return request.auth!=null && (worksheetOwner(uid)||worksheetRunner(uid)); }
+    function worksheetJobReader(uid,id) {
+      return worksheetReader(uid) && worksheetCourse(uid,get(worksheetJobPath(uid,id)).data.course);
+    }
+    function worksheetJobPath(uid,id) { return /databases/$(database)/documents/users/$(uid)/worksheetJobs/$(id); }
+    function worksheetEventPath(uid,id,eventId) { return /databases/$(database)/documents/users/$(uid)/worksheetJobs/$(id)/events/$(eventId); }
+    function worksheetInputPath(uid,id) { return /databases/$(database)/documents/users/$(uid)/worksheetJobs/$(id)/input/checked; }
+    function worksheetClaimPath(uid,id) { return /databases/$(database)/documents/users/$(uid)/worksheetJobs/$(id)/internal/claim; }
+    function worksheetActive(j) { return j.expiresAt is timestamp && request.time<j.expiresAt; }
+    function worksheetReason(phase,reason) {
+      return (phase=='failed' && reason in ['invalid-input','credit-exhausted','credit-unverified','provider-error','provider-ambiguous','validation-failed'])
+        || (phase!='failed' && reason=='');
+    }
+    function worksheetStep(d) {
+      return d.seq is int && d.seq>=1 && d.seq<=8 && worksheetJobKey(d.lastEventId)
+        && d.updatedAt==request.time && worksheetReason(d.phase,d.reason);
+    }
+    function worksheetPairedEvent(uid,id,j,actor) {
+      let e=worksheetEventPath(uid,id,j.lastEventId);
+      return !exists(e) && getAfter(e).data.schema==1 && getAfter(e).data.jobId==id
+        && getAfter(e).data.seq==j.seq && getAfter(e).data.phase==j.phase
+        && getAfter(e).data.reason==j.reason && getAfter(e).data.actor==actor && getAfter(e).data.at==request.time;
+    }
+    function worksheetInputData(d) {
+      return d.keys().hasOnly(['schema','checkedText','createdAt']) && d.schema==1 && d.createdAt==request.time
+        && d.checkedText is string && d.checkedText.size()>0 && d.checkedText.size()<=24000;
+    }
+    function worksheetCreate(uid,id,j) {
+      let p=worksheetInputPath(uid,id);
+      return j.keys().hasOnly(['schema','id','course','phase','reason','seq','lastEventId','createdAt','updatedAt','expiresAt'])
+        && j.schema==1 && j.id==id && worksheetJobKey(id) && worksheetCourse(uid,j.course)
+        && j.phase=='queued' && j.seq==1 && worksheetStep(j) && j.createdAt==request.time && worksheetActive(j)
+        && j.expiresAt<=request.time+duration.value(24,'h')
+        && !exists(p) && worksheetInputData(getAfter(p).data) && worksheetPairedEvent(uid,id,j,'owner');
+    }
+    function worksheetChange(old,j) {
+      return j.diff(old).affectedKeys().hasOnly(['phase','reason','seq','lastEventId','updatedAt'])
+        && j.seq==old.seq+1 && worksheetStep(j) && worksheetActive(old);
+    }
+    function worksheetOwnerStep(old,phase) {
+      return (old=='queued' && phase=='cancelled') || (old=='ready' && phase=='reviewed');
+    }
+    function worksheetClaimMatches(uid,id) {
+      let p=worksheetClaimPath(uid,id);
+      return exists(p) && get(p).data.runnerUid==request.auth.uid;
+    }
+    function worksheetRunnerStep(uid,id,old,j) {
+      let p=worksheetClaimPath(uid,id);
+      let c=getAfter(p).data;
+      return (old=='queued' && j.phase=='claimed' && exists(worksheetInputPath(uid,id)) && !exists(p) && c.schema==1 && c.runnerUid==request.auth.uid
+          && c.at==request.time)
+        || (worksheetClaimMatches(uid,id) && (
+          (old=='claimed' && ((j.phase=='processing' && exists(worksheetInputPath(uid,id))) || (j.phase=='failed' && j.reason in ['invalid-input','credit-exhausted','credit-unverified'])))
+          || (old=='processing' && (j.phase=='validating' || (j.phase=='failed' && j.reason in ['credit-exhausted','provider-error','provider-ambiguous'])))
+          || (old=='validating' && (j.phase=='ready' || (j.phase=='failed' && j.reason=='validation-failed')))));
+    }
+    function worksheetEvent(uid,id,eventId,d) {
+      let p=worksheetJobPath(uid,id);
+      let j=getAfter(p).data;
+      return d.keys().hasOnly(['schema','jobId','seq','phase','reason','actor','at']) && d.schema==1 && d.jobId==id
+        && d.seq==j.seq && d.phase==j.phase && d.reason==j.reason && d.at==request.time
+        && j.lastEventId==eventId && j.updatedAt==d.at
+        && ((!exists(p) && d.seq==1 && d.actor=='owner' && worksheetOwner(uid))
+          || (exists(p) && get(p).data.seq+1==d.seq && ((d.actor=='owner' && worksheetOwner(uid))
+            || (d.actor=='runner' && worksheetRunner(uid)))));
+    }
+    match /users/{uid}/worksheetAccess/pilot {
+      allow get: if owned(uid) && (resource==null || resource.data.keys().hasOnly(['schema','mode','course']));
+    }
+    match /worksheetRunnerGrants/{runnerUid} { allow read,write: if false; }
+    match /users/{uid}/worksheetJobs/{id} {
+      allow get: if worksheetReader(uid) && (resource==null || worksheetCourse(uid,resource.data.course));
+      allow list: if worksheetReader(uid) && worksheetCourse(uid,resource.data.course) && request.query.limit!=null && request.query.limit<=25;
+      allow create: if worksheetOwner(uid) && worksheetCreate(uid,id,request.resource.data);
+      allow update: if request.auth!=null && worksheetChange(resource.data,request.resource.data)
+        && ((worksheetOwner(uid) && worksheetCourse(uid,resource.data.course) && worksheetOwnerStep(resource.data.phase,request.resource.data.phase)
+            && worksheetPairedEvent(uid,id,request.resource.data,'owner'))
+          || (worksheetRunner(uid) && worksheetCourse(uid,resource.data.course) && worksheetRunnerStep(uid,id,resource.data.phase,request.resource.data)
+            && worksheetPairedEvent(uid,id,request.resource.data,'runner')));
+      match /events/{eventId} {
+        allow get: if worksheetJobReader(uid,id);
+        allow list: if worksheetJobReader(uid,id) && request.query.limit!=null && request.query.limit<=8;
+        allow create: if request.auth!=null && worksheetEvent(uid,id,eventId,request.resource.data);
+      }
+      match /internal/claim {
+        allow get: if request.auth!=null && worksheetRunner(uid) && worksheetCourse(uid,get(worksheetJobPath(uid,id)).data.course)
+          && (resource==null || resource.data.runnerUid==request.auth.uid);
+        allow create: if request.auth!=null && worksheetRunner(uid)
+          && request.resource.data.keys().hasOnly(['schema','runnerUid','at']) && request.resource.data.schema==1
+          && request.resource.data.runnerUid==request.auth.uid && request.resource.data.at==request.time
+          && get(worksheetJobPath(uid,id)).data.phase=='queued' && getAfter(worksheetJobPath(uid,id)).data.phase=='claimed';
+      }
+      match /input/checked {
+        allow get: if request.auth!=null && worksheetCourse(uid,get(worksheetJobPath(uid,id)).data.course)
+          && worksheetActive(get(worksheetJobPath(uid,id)).data)
+          && (worksheetOwner(uid) || (worksheetRunner(uid) && worksheetClaimMatches(uid,id)
+            && get(worksheetJobPath(uid,id)).data.phase in ['claimed','processing','validating']));
+        allow create: if worksheetOwner(uid) && worksheetInputData(request.resource.data) && !exists(worksheetJobPath(uid,id))
+          && getAfter(worksheetJobPath(uid,id)).data.phase=='queued';
+        allow delete: if ((worksheetOwner(uid) && worksheetCourse(uid,get(worksheetJobPath(uid,id)).data.course))
+          || (request.auth!=null && worksheetRunner(uid) && worksheetCourse(uid,get(worksheetJobPath(uid,id)).data.course)
+            && worksheetClaimMatches(uid,id) && (!worksheetActive(get(worksheetJobPath(uid,id)).data)
+              || get(worksheetJobPath(uid,id)).data.phase in ['cancelled','failed','ready','reviewed'])));
+      }
+    }
     match /{document=**} {
       allow read, write: if false;
     }

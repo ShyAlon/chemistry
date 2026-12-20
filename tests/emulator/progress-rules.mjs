@@ -2,6 +2,8 @@ import {homeworkStore} from '../../src/homework/store.js';
 import fs from 'node:fs';import assert from 'node:assert/strict';import {initializeTestEnvironment,assertFails} from '@firebase/rules-unit-testing';import {doc,setDoc,getDoc,getDocs,query,limit,collection,deleteDoc,serverTimestamp,writeBatch} from 'firebase/firestore';import catalogue from '#catalogue';import {sessions} from '../../src/practice-sessions.js';import {buildManifest,recordId,LEGACY_NANO_PROGRESS_LIMIT} from '../../src/progress-model.js';import {firebaseProgressGateway} from '../../src/progress-firebase.js';import {firebaseMockExamGateway} from '../../src/mock-exam/firebase.js';import {templates84101} from '../../src/mock-exam/templates-84101.js';import {createAttempt,submitAttempt} from '../../src/mock-exam/attempt.js';import {firebaseCalibrationGateway} from '../../src/calibration/firebase.js';import {studyDayGateway} from '../../src/study-day/store.js';
 const projectId='demo-chem-progress',host=process.env.FIRESTORE_EMULATOR_HOST;if(!/^127\.0\.0\.1:\d+$/.test(host))throw Error('Loopback emulator required');const [hostname,port]=host.split(':'),env=await initializeTestEnvironment({projectId,firestore:{host:hostname,port:Number(port),rules:fs.readFileSync('operations/firestore/progress.rules','utf8')}}),manifest=buildManifest(catalogue.courses.map(c=>({...c,topics:c.topics.map(t=>({...t,...t.content}))})),sessions),A=env.authenticatedContext('progress-a').firestore(),B=env.authenticatedContext('progress-b').firestore(),N=env.unauthenticatedContext().firestore();let account={uid:'progress-a'},checks=0;const ga=firebaseProgressGateway('progress-a',manifest,{db:A,account:()=>account}),[rid,m]=Object.entries(manifest).find(([,m])=>m.kind==='topic'),q=Object.keys(m.questions)[0],q2=Object.keys(m.questions)[1],at='2026-11-22T16:00:00.000Z',op=(item=q,correct=true)=>({record:rid,item,value:{correct,kind:m.questions[item],at}}),ref=doc(A,`users/progress-a/studyProgress/${rid}`),check=async(label,fn)=>{await fn();checks++;console.log('PASS '+label);};
 try{await env.clearFirestore();
+ await env.withSecurityRulesDisabled(async context=>setDoc(doc(context.firestore(),'quizCatalogue/published'),{schema:1,questions:Object.fromEntries(Object.entries(manifest).map(([id,m])=>[id,m.kind==='practice'?{'@practice':true}:m.questions]))}));
+ await check('published validation catalogue is admin-only',async()=>{await assertFails(getDoc(doc(A,'quizCatalogue/published')));await assertFails(setDoc(doc(B,'quizCatalogue/published'),{schema:1,questions:{}}));});
  await check('real adapter saves and loads owned progress',async()=>{await ga.commit(op(),m);assert.equal((await ga.load())[rid].answers[q].correct,true);});
  await check('B and anonymous reads, lists, writes and deletes are denied',async()=>{for(const db of [B,N]){const r=doc(db,ref.path);await assertFails(getDoc(r));await assertFails(getDocs(collection(db,'users/progress-a/studyProgress')));await assertFails(setDoc(r,{schema:1}));await assertFails(deleteDoc(r));}});
  await check('different question writes merge and same-answer latest write wins',async()=>{if(q2)await ga.commit(op(q2),m);await ga.commit(op(q,false),m);const d=(await ga.load())[rid];assert.equal(d.answers[q].correct,false);if(q2)assert.ok(d.answers[q2]);});
@@ -107,5 +109,22 @@ try{await env.clearFirestore();
   await h.remove(p.id);assert.ok(await h.get(p.id)===null);
  });
  await check('privacy closure fence blocks stale sessions and cannot be removed by clients',async()=>{await ga.commit(op(),m);await env.withSecurityRulesDisabled(async context=>setDoc(doc(context.firestore(),'users/progress-a/studyAccess/closed'),{closed:true}));await assertFails(ga.commit(op(),m));await assertFails(ga.load());await assertFails(getDoc(hwGrant(A,'progress-a')));await assertFails(getDocs(query(collection(A,'users/progress-a/homework'),limit(40))));await assertFails(deleteDoc(doc(A,'users/progress-a/studyAccess/closed')));await env.withSecurityRulesDisabled(async context=>{const db=context.firestore(),all=await getDocs(collection(db,'users/progress-a/studyProgress')),b=writeBatch(db);for(const d of all.docs)b.delete(d.ref);await b.commit();assert.equal((await getDocs(collection(db,'users/progress-a/studyProgress'))).size,0);});});
+ if(process.env.HOMEWORK_ROLLBACK_BASELINE)await check('exact rollback restores existing progress and closes homework without deleting data',async()=>{
+  const baseline=fs.readFileSync(process.env.HOMEWORK_ROLLBACK_BASELINE,'utf8');
+  const id='rollback-learner',R=env.authenticatedContext(id).firestore();
+  await env.withSecurityRulesDisabled(c=>setDoc(doc(c.firestore(),'users',id,'homeworkAccess','import'),{schema:1,mode:'import'}));
+  const local=homeworkStore(id,'84102',{db:R,account:()=>({uid:id})});
+  const packet={version:1,id:'rollback-fixture',course:'84102',title:'Synthetic only',provider:'manual',questions:[{id:'q-1',title:'Q',prompt:'Q',steps:[{label:'S',text:'S'}],answer:'A',check:'C',uncertainties:[]}]};
+  await local.save(packet);assert.ok((await local.get(packet.id)).id===packet.id);
+  const progressBefore=firebaseProgressGateway(id,manifest,{db:R,account:()=>({uid:id})});await progressBefore.commit(op(),m);assert.ok((await progressBefore.load())[rid]);
+  const restore=await initializeTestEnvironment({projectId,firestore:{host:hostname,port:Number(port),rules:baseline}});
+  try{
+   const RR=restore.authenticatedContext(id).firestore(),after=homeworkStore(id,'84102',{db:RR,account:()=>({uid:id})});
+   await assertFails(after.get(packet.id));await assertFails(after.list());await assertFails(after.remove(packet.id));await assertFails(getDoc(doc(RR,'users',id,'homeworkAccess','import')));
+   const progressAfter=firebaseProgressGateway(id,manifest,{db:RR,account:()=>({uid:id})});assert.ok((await progressAfter.load())[rid]);await progressAfter.commit(op(q,false),m);
+   assert.ok((await progressAfter.load())[rid].answers[q].correct===false);
+   await restore.withSecurityRulesDisabled(async c=>assert.ok((await getDoc(doc(c.firestore(),'users',id,'homework',packet.id))).exists()));
+  }finally{await restore.cleanup();}
+ });
  console.log(JSON.stringify({checks,projectId,host,liveAccess:false}));
 }finally{await env.cleanup();}

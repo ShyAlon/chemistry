@@ -1,4 +1,5 @@
 import {launchChrome} from './launch-chrome.mjs';
+import {reloadDocument} from './browser-page.mjs';
 import {createServer} from 'node:http';
 import {readFile,mkdtemp,rm,writeFile,mkdir} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -27,7 +28,7 @@ try{
  const fixture={version:1,id:'synthetic-one',course,title:'תרגיל הדגמה מקומי',provider:'manual',topics:['E1'],questions:[{id:'q-1',title:'שאלה לדוגמה',prompt:'לבדיקה בלבד: חפשו מונחים כמו אנטרופיה ואת הכרטיסים למינים O₂ וגם ¹³C.',steps:[{label:'בחירת קשר',text:'מחשבים ריכוז על ידי חלוקת הכמות בנפח הליטרים.',math:'c = n / V'},{label:'הצבה עם יחידות',text:'בדיקת כרטיסי אנטרופיה, O₂ ו־¹³C גם בפתרון.',math:'c = 0.50 mol / 2.0 L',diagram:{title:'דוגמה לתרשים סכמטי',columns:[{label:'AO',levels:[{label:'1s',orbitals:[1]}]},{label:'MO',levels:[{label:'σ*',orbitals:[0]},{label:'σ',orbitals:[2]}]},{label:'AO',levels:[{label:'1s',orbitals:[1]}]}]}}],answer:'0.25 mol/L',check:'הכפלה בנפח מחזירה 0.50 מול.',uncertainties:[]}]};
  const valid=path.join(profile,'synthetic.json'),bad=path.join(profile,'bad.json');await writeFile(valid,JSON.stringify(fixture),{mode:0o600});await writeFile(bad,JSON.stringify({...fixture,course:'84102'}),{mode:0o600});
  const pick=async p=>{const {root}=await call('DOM.getDocument');const {nodeId}=await call('DOM.querySelector',{nodeId:root.nodeId,selector:'.hw-pick input'});assert.ok(nodeId);await call('DOM.setFileInputFiles',{nodeId,files:[p]});};
- await call('Page.addScriptToEvaluateOnNewDocument',{source:`navigator.serviceWorker.register=()=>Promise.reject(new Error('offline worker tested separately'))`});
+ await call('Page.addScriptToEvaluateOnNewDocument',{source:`navigator.serviceWorker.register=()=>Promise.reject(new Error('offline worker tested separately'));try{const key='stub-progress-cloud';if(!sessionStorage.getItem(key))sessionStorage.setItem(key,JSON.stringify(['stub-learner','different-student','private-control-learner'].map(uid=>['users/'+uid+'/homeworkAccess/import',{schema:1,mode:'import'}])));}catch{}`});
  await call('Emulation.setDeviceMetricsOverride',{width:390,height:900,deviceScaleFactor:1,mobile:false});
  if(process.env.HOMEWORK_EXPECT_DISABLED==='1'){
   await navigate('#course/'+course+'/exercises');assert.ok(await js(`!document.querySelector('a[href="${pathPrefix}"]')`));
@@ -54,7 +55,8 @@ try{
   assert.ok(await js(`document.querySelector('.hw-page').innerText.includes('0.25 mol/L')`));assert.ok(await js(`!!document.querySelector('.hw-question details p .el-pill-formula')&&!!document.querySelector('.hw-question details p .concept-pill')&&document.querySelectorAll('.hw-orbital-boxes [role=img]').length===4`));assert.ok(await js(`document.documentElement.scrollWidth<=innerWidth+1`));await shot('private-homework-reveal-'+width);
   if(width===320){await js("document.querySelector('.hw-orbitals').scrollIntoView({block:'center'});document.querySelector('.hw-orbitals-scroll').focus({preventScroll:true});true");assert.ok(await js("const r=document.activeElement;return r.matches('.hw-orbitals-scroll')&&r.scrollWidth>r.clientWidth&&r.scrollHeight<=r.clientHeight+1"));await shot('private-homework-diagram-320');}
  }
- await call('Page.reload');await wait(`document.readyState==='complete'&&!!document.querySelector('.hw-question')`);assert.ok(!(await js(`document.querySelector('.hw-page').innerText`)).includes('0.25 mol/L'));
+ await reloadDocument(call,js);await wait(`document.readyState==='complete'&&!!document.querySelector('.hw-page .hw-question')`);
+ assert.ok(!(await js(`document.querySelector('.hw-page')?.innerText||''`)).includes('0.25 mol/L'));
  await js("document.querySelector('.hw-question > p .concept-pill').click();true");await wait("!!document.querySelector('.el-card a[href=\"#course/general-chemistry-2/glossary/entropy\"]')");await js("document.querySelector('.el-card a[href=\"#course/general-chemistry-2/glossary/entropy\"]').click();true");
  await wait("!!document.querySelector('#g-entropy .hw-related')");await js("document.querySelector('#g-entropy .hw-related summary').click();true");await wait("!!document.querySelector('#g-entropy .hw-related-list a')");assert.equal(await js("document.querySelector('#g-entropy .hw-related-list a').getAttribute('href')"),url);await js("document.querySelector('#g-entropy .hw-related-list a').click();true");await wait("!!document.querySelector('.hw-topic-links a')");
  await js("document.querySelector('.hw-topic-links a').click();true");await wait("!!document.querySelector('.topic-page .hw-related')");
@@ -63,7 +65,11 @@ try{
  await navigate('#course/'+course+'/glossary/entropy');await wait("!!document.querySelector('#g-entropy .hw-related summary')");await js("document.querySelector('#g-entropy .hw-related summary').click();true");await wait("document.querySelector('#g-entropy .hw-related')?.innerText.includes('אין דפים שמקושרים')");assert.equal(await js("!!document.querySelector('.hw-related-list a')"),false);
  await navigate(url);
  await wait(`document.querySelector('.hw-page')?.innerText.includes('הדף לא נמצא בחשבון הזה')`);assert.ok(!(await js(`document.querySelector('.hw-page').innerText`)).includes(fixture.title));
- await js("window.__setStubUser('stub-learner'); true");await wait(`!!document.querySelector('.hw-question')`);await js("document.querySelector('.hw-actions button').click();true");await js("document.querySelector('.hw-actions .secondary').click();true");await wait(`location.hash===${JSON.stringify(pathPrefix)}&&!!document.querySelector('.hw-import')`);assert.equal(await js(`Boolean(window.__progressTest.cloud()[${JSON.stringify(saved)}])`),false);
+ await js("window.__setStubUser('not-entitled-student');true");await wait("document.querySelector('.hw-unavailable')?.textContent.includes('אינם זמינים')");assert.ok(await js(`!document.querySelector('.hw-page')`));
+ await navigate('#course/'+course+'/exercises');assert.ok(await js(`!document.querySelector('a[href="${pathPrefix}"]')`));
+ await navigate(url);await js("window.__setStubUser('stub-learner'); true");await wait(`!!document.querySelector('.hw-question')`);
+ await js("window.__progressTest.seed('users/stub-learner/homeworkAccess/import',{schema:1,mode:'revoked'});true");await wait("document.querySelector('.hw-unavailable')?.textContent.includes('אינם זמינים')");assert.ok(await js(`!document.querySelector('.hw-page')`));
+ await js("window.__progressTest.seed('users/stub-learner/homeworkAccess/import',{schema:1,mode:'import'});true");await wait(`!!document.querySelector('.hw-question')`);await js("document.querySelector('.hw-actions button').click();true");await js("document.querySelector('.hw-actions .secondary').click();true");await wait(`location.hash===${JSON.stringify(pathPrefix)}&&!!document.querySelector('.hw-import')`);assert.equal(await js(`Boolean(window.__progressTest.cloud()[${JSON.stringify(saved)}])`),false);
  if(process.env.HOMEWORK_PRIVATE_PACKET){
   quietPrivate=true;
   const file=path.resolve(process.env.HOMEWORK_PRIVATE_PACKET);
@@ -104,6 +110,6 @@ try{
   await js("document.querySelector('.hw-actions button').click();true");await js("document.querySelector('.hw-actions .secondary').click();true");await wait(`!!document.querySelector('.hw-import')`);
   console.log('PRIVATE REVIEW BROWSER PASSED: reviewed manual provenance, four source questions, eight aligned diagrams, five energy orders, question jump and links, explicit save, owner-only links/direct route, deletion. No private content printed.');
  }
- console.log('HOMEWORK BROWSER PASSED: rejected wrong course, explicit preview, save rejects offline, exact owner reload, hidden answers, 320/390/1280 fit, private two-way lesson and glossary links, concept/element/formula pills in problem and solution, accessible orbital occupancy, other account empty, confirmed deletion.');
+ console.log('HOMEWORK BROWSER PASSED: rejected wrong course, explicit preview, save rejects offline, fresh-document owner reload, unentitled/revoked UI hidden, hidden answers, 320/390/1280 fit, private two-way lesson and glossary links, concept/element/formula pills in problem and solution, accessible orbital occupancy, other account empty, confirmed deletion.');
  }
 }finally{ws?.close();chrome.kill();server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:200});}

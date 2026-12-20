@@ -60,6 +60,19 @@ try{await env.clearFirestore();
  await check('study-day day doc validates id, blocks and block fields',async()=>{const g=studyDayGateway('progress-a',{db:A,account:()=>account});await g.saveDay('2026-12-06',{blocks:{B1:{taskId:'task-1',status:'done',focusSec:2400,note:'ok'}}});const day=(await g.loadDay('2026-12-06'))['2026-12-06'];assert.equal(day.blocks.B1.focusSec,2400);await assertFails(setDoc(doc(A,'users/progress-a/studyDays/2026-12-07'),{schema:1,date:'2026-12-06',blocks:{},updatedAt:serverTimestamp()}));await assertFails(setDoc(doc(A,'users/progress-a/studyDays/2026-12-07'),{schema:1,date:'2026-12-07',blocks:{B9:{taskId:'task-1',status:'done',focusSec:1,note:''}},updatedAt:serverTimestamp()}));await assertFails(setDoc(doc(A,'users/progress-a/studyDays/2026-12-07'),{schema:1,date:'2026-12-07',blocks:{B1:{taskId:'task-1',status:'halfway',focusSec:1,note:''}},updatedAt:serverTimestamp()}));await assertFails(setDoc(doc(A,'users/progress-a/studyDays/2026-12-07'),{schema:1,date:'2026-12-07',blocks:{B1:{taskId:'task-1',status:'done',focusSec:-1,note:''}},updatedAt:serverTimestamp()}));await assertFails(setDoc(doc(A,'users/progress-a/studyDays/2026-12-07'),{schema:1,date:'2026-12-07',blocks:{B1:{taskId:'task-1',status:'done',focusSec:1,note:'x'.repeat(201)}},updatedAt:serverTimestamp()}));});
  await check('study-day account switch fences old gateway',async()=>{const g=studyDayGateway('progress-a',{db:A,account:()=>account});account={uid:'progress-b'};await assert.rejects(g.saveDay('2026-12-06',{blocks:{}}),e=>e.code==='study-day/account-changed');await assert.rejects(g.loadTasks(),e=>e.code==='study-day/account-changed');account={uid:'progress-a'};});
  await check('calibration docs: owner gateway syncs, latest wins, B and anonymous denied, bad shapes denied',async()=>{const cg=firebaseCalibrationGateway('progress-a',{db:A,account:()=>account}),e={k:'practice:x:1',c:1,ok:0,t:Date.now(),q:'q',a:'a',x:'x',g:'g'};account={uid:'progress-a'};await cg.save('p1',e);await cg.save('p1',{...e,t:e.t+5,ok:1});assert.equal((await cg.load()).find(r=>r.k===e.k).ok,1);await assertFails(cg.save('p1',{...e,t:e.t-1000}));await assertFails(cg.save('p2',{...e,t:Date.now()+3*86400000}));await assertFails(cg.save('p3',{...e,c:2}));await assertFails(setDoc(doc(A,'users/progress-a/calibration/p4'),{...e,schema:1,extra:1,updatedAt:serverTimestamp()}));await assertFails(setDoc(doc(A,'users/progress-a/calibration/p5'),{...e,schema:1,q:'x'.repeat(301),updatedAt:serverTimestamp()}));for(const db of [B,N]){await assertFails(getDocs(collection(db,'users/progress-a/calibration')));await assertFails(getDoc(doc(db,'users/progress-a/calibration/p1')));await assertFails(setDoc(doc(db,'users/progress-a/calibration/p1'),{...e,schema:1,updatedAt:serverTimestamp()}));await assertFails(deleteDoc(doc(db,'users/progress-a/calibration/p1')))}await cg.remove(['p1']);assert.equal((await cg.load()).length,0);account={uid:'progress-b'};await assert.rejects(cg.save('p1',e),x=>x.code==='calibration/account-changed');account={uid:'progress-a'}});
+ const hwGrant=(db,uid)=>doc(db,'users',uid,'homeworkAccess','import');
+ const putGrant=(uid,mode='import',schema=1)=>env.withSecurityRulesDisabled(async context=>setDoc(hwGrant(context.firestore(),uid),{schema,mode}));
+ const C=env.authenticatedContext('not-entitled').firestore();
+ await check('homework pilot grant can only be issued by an admin and scoped to the owner',async()=>{
+  assert.ok(!(await getDoc(hwGrant(A,'progress-a'))).exists());
+  await assertFails(setDoc(hwGrant(A,'progress-a'),{schema:1,mode:'import'}));await assertFails(setDoc(hwGrant(C,'not-entitled'),{schema:1,mode:'import'}));
+  await assertFails(getDocs(collection(A,'users/progress-a/homeworkAccess')));
+  const h=homeworkStore('progress-a','84102',{db:A,account:()=>account});
+  await assertFails(h.list());await putGrant('progress-a','other');await assertFails(h.list());
+  await putGrant('progress-a','import',9);await assertFails(h.list());
+  await putGrant('progress-a');await putGrant('progress-b');assert.equal((await getDoc(hwGrant(A,'progress-a'))).data().mode,'import');
+  await assertFails(getDoc(hwGrant(B,'progress-a')));await assertFails(getDoc(hwGrant(N,'progress-a')));await assertFails(deleteDoc(hwGrant(A,'progress-a')));assert.ok((await h.list()).length===0);
+ });
  await check('private homework owner saves/lists/opens, cannot overwrite, and can delete',async()=>{
   const h=homeworkStore('progress-a','general-chemistry-2',{db:A,account:()=>account});
   const p={version:1,id:'rules-fixture',course:'general-chemistry-2',title:'Synthetic fixture',provider:'manual',questions:[{id:'q-1',title:'Synthetic',prompt:'fixture',steps:[{label:'Step',text:'fixture'}],answer:'fixture',check:'fixture',uncertainties:[]}]};
@@ -75,6 +88,11 @@ try{await env.clearFirestore();
   for(const extra of [{id:'mismatch'},{credential:'no'},{course:'unknown'},{payload:'ü'.repeat(160001)},{updatedAt:'client'}]){
    const key='bad-fixture';await assertFails(setDoc(doc(A,'users/progress-a/homework/'+key),{...raw,id:key,updatedAt:serverTimestamp(),...extra}));
   }
+  const cOwn=doc(C,'users/not-entitled/homework/'+p.id);
+  await assertFails(setDoc(cOwn,{...raw,updatedAt:serverTimestamp()}));await assertFails(getDoc(cOwn));await assertFails(deleteDoc(cOwn));
+  await assertFails(getDocs(query(collection(C,'users/not-entitled/homework'),limit(40))));
+  await env.withSecurityRulesDisabled(async context=>deleteDoc(hwGrant(context.firestore(),'progress-a')));
+  await assertFails(h.get(p.id));await assertFails(h.list());await assertFails(h.remove(p.id));await putGrant('progress-a');assert.ok((await h.get(p.id))?.id===p.id);
   account={uid:'progress-b'};await assert.rejects(h.get(p.id),/account-changed/);account={uid:'progress-a'};
   await h.remove(p.id);assert.equal(await h.get(p.id),null);
  });
@@ -88,6 +106,6 @@ try{await env.clearFirestore();
   for(const db of [B,N]){await assertFails(getDoc(doc(db,own.path)));await assertFails(getDocs(query(collection(db,'users/progress-a/homework'),limit(40))));}
   await h.remove(p.id);assert.ok(await h.get(p.id)===null);
  });
- await check('privacy closure fence blocks stale sessions and cannot be removed by clients',async()=>{await ga.commit(op(),m);await env.withSecurityRulesDisabled(async context=>setDoc(doc(context.firestore(),'users/progress-a/studyAccess/closed'),{closed:true}));await assertFails(ga.commit(op(),m));await assertFails(ga.load());await assertFails(deleteDoc(doc(A,'users/progress-a/studyAccess/closed')));await env.withSecurityRulesDisabled(async context=>{const db=context.firestore(),all=await getDocs(collection(db,'users/progress-a/studyProgress')),b=writeBatch(db);for(const d of all.docs)b.delete(d.ref);await b.commit();assert.equal((await getDocs(collection(db,'users/progress-a/studyProgress'))).size,0);});});
+ await check('privacy closure fence blocks stale sessions and cannot be removed by clients',async()=>{await ga.commit(op(),m);await env.withSecurityRulesDisabled(async context=>setDoc(doc(context.firestore(),'users/progress-a/studyAccess/closed'),{closed:true}));await assertFails(ga.commit(op(),m));await assertFails(ga.load());await assertFails(getDoc(hwGrant(A,'progress-a')));await assertFails(getDocs(query(collection(A,'users/progress-a/homework'),limit(40))));await assertFails(deleteDoc(doc(A,'users/progress-a/studyAccess/closed')));await env.withSecurityRulesDisabled(async context=>{const db=context.firestore(),all=await getDocs(collection(db,'users/progress-a/studyProgress')),b=writeBatch(db);for(const d of all.docs)b.delete(d.ref);await b.commit();assert.equal((await getDocs(collection(db,'users/progress-a/studyProgress'))).size,0);});});
  console.log(JSON.stringify({checks,projectId,host,liveAccess:false}));
 }finally{await env.cleanup();}

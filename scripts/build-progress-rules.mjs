@@ -109,7 +109,14 @@ ${lookupFns}
       allow update: if owned(uid) && validCalibration(id,request.resource.data) && request.resource.data.t>=resource.data.t;
     }
     // Privacy/account closure only, never used for ordinary progress reset.
-    // Private homework pages: only the owner can create, read, list or delete.
+    // Piloted private homework requires both ownership and a separate admin-only grant.
+    // A user can read just their own entitlement to gate the UI; no client can grant it.
+    function homeworkEntitled(uid) {
+      let p=/databases/$(database)/documents/users/$(uid)/homeworkAccess/import;
+      return owned(uid) && exists(p) && get(p).data.keys().hasOnly(['schema','mode']) && get(p).data.schema==1 && get(p).data.mode=='import';
+    }
+    match /users/{uid}/homeworkAccess/import { allow get: if owned(uid) && (resource==null || resource.data.keys().hasOnly(['schema','mode'])); }
+    // Only an entitled owner can create, read, list or delete their homework.
     // No collection-group reads, shared writes, raw files, or provider credentials.
     function validHomework(id,d) {
       return d.keys().hasOnly(['schema','id','course','title','payload','updatedAt'])
@@ -120,9 +127,9 @@ ${lookupFns}
         && d.updatedAt==request.time;
     }
     match /users/{uid}/homework/{id} {
-      allow get,delete: if owned(uid);
-      allow list: if owned(uid) && request.query.limit != null && request.query.limit<=40;
-      allow create: if owned(uid) && validHomework(id,request.resource.data);
+      allow get,delete: if homeworkEntitled(uid);
+      allow list: if homeworkEntitled(uid) && request.query.limit != null && request.query.limit<=40;
+      allow create: if homeworkEntitled(uid) && validHomework(id,request.resource.data);
     }
     match /users/{uid}/studyAccess/{id} { allow read,write: if false; }
 `;

@@ -55,7 +55,7 @@ try{
  for(const width of [320,390,1280]){
   await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
   await navigate('#course/84102');await wait(`!!document.querySelector('a[href="#course/84102/exercises"]')`);
-  await navigate('#course/84102/exercises');await wait(`document.querySelectorAll('.cx-sheet').length===7`);await noOverflow();await shot('inorg-index-'+width);
+  await navigate('#course/84102/exercises');await wait(`document.querySelectorAll('.cx-sheet').length===9`);await noOverflow();await shot('inorg-index-'+width);
   assert.ok(await js(`[...document.querySelectorAll('.cx-sheet a')].every(a=>a.getAttribute('href').startsWith('#course/84102/'))`));
   await js(`document.querySelector('#cx-original-practice > summary').click();true`);
   const original=await js(`[...document.querySelectorAll('#cx-original-practice .cx-row')].map(r=>({label:r.querySelector('strong').textContent,href:r.querySelector('a').getAttribute('href'),kind:r.querySelector('.cx-chip').textContent}))`);
@@ -101,6 +101,40 @@ try{
   await navigate(href);await wait(`!!document.querySelector('.worked')`);
   const n=href.split('/').pop();
   assert.equal(await js(`document.querySelectorAll('.worked')[${Number(n)-1}].id`),'worked-'+n);await noOverflow();await shot('gc2-worked-'+width);
+ }
+ const route='#course/84102/', target=route+'exercises';
+ for(const width of [320,390,1280]){
+  await call('Emulation.setDeviceMetricsOverride',{width,height:width===320?700:900,deviceScaleFactor:1,mobile:false});
+  for(const [section,n,start] of [['rec11',3,11],['hw11',4,14]]){
+   for(let i=0;i<n;i++){
+    await navigate(target);await wait(`document.querySelectorAll('#cx-${section} .cx-row').length===${n}`);
+    await js(`document.querySelector('#cx-${section} > summary').click();true`);
+    let id='worked-'+(start+i),href=route+'P17/worked/'+(start+i),card='#'+id,row=`#cx-${section} .cx-row`;
+    assert.equal(await js(`document.querySelectorAll('${row} a')[${i}].getAttribute('href')`),href);
+    await js(`document.querySelectorAll('${row} a')[${i}].click();true`);
+    await wait(`document.activeElement?.id===${JSON.stringify(id)}&&location.hash===${JSON.stringify(href)}`);
+    let closed=await js(`const e=document.querySelector('${card}');return {prompt:e.querySelector('.recitation-blocks').innerText.length,answer:!!e.querySelector('.solution'),hidden:e.querySelector('button[aria-expanded]').getAttribute('aria-expanded')};`);
+    assert.ok(closed.prompt>80);assert.equal(closed.answer,false);assert.equal(closed.hidden,'false');await noOverflow();
+    if(width===390){await js(`document.querySelector('${card} .recitation-blocks').scrollIntoView({block:'center'});true`); await new Promise(r=>setTimeout(r,120));await shot(`${section}-${i+1}-prompt-390`);}
+    let maps=({13:['ester'],14:['aspirin'],15:['cytosine','adenine']})[start+i]||[];
+    assert.deepEqual(await js(`Array.from(document.querySelectorAll('${card} [data-structure]'),g=>g.dataset.structure)`),maps);
+    for(const name of maps){const sel=card+' [data-structure='+name+']';await wait(`document.querySelector('${sel} img')?.naturalWidth>0`);
+     await js(`const fig=document.querySelector('${sel}');fig.scrollIntoView({block:'center',behavior:'instant'});true`);
+     await new Promise(r=>setTimeout(r,140));
+     const loc=await js(`const f=document.querySelector('${sel}'),img=f.querySelector('img'),r=f.getBoundingClientRect();return {top:r.top,bottom:r.bottom,w:r.width,head:document.querySelector('.header').getBoundingClientRect().bottom,foot:document.querySelector('.site-footer').getBoundingClientRect().top,alt:img.alt};`);
+     assert.ok(loc.w>=200&&loc.top>=loc.head&&loc.bottom<=loc.foot&&loc.alt.includes('מפת חיבור'),JSON.stringify(loc));
+     if(width===320)await shot('graph-'+name+'-320');
+    }
+
+    await js(`document.querySelector('${card} button[aria-expanded]').click();true`);
+    await wait(`document.querySelector('${card} .solution')?.textContent.includes('תשובה:')`);
+    assert.ok(await js(`document.querySelector('${card} .solution').innerText.length>150`));
+    await noOverflow();if(width===390&&i===0){await js(`document.querySelector('${card} .solution p:first-child').scrollIntoView({block:'center'});true`);await new Promise(r=>setTimeout(r,150));await shot(`${section}-${i+1}-solution-390`);}
+    await js(`document.querySelector('${card} button[aria-expanded]').click();true`);
+    assert.ok(await js(`!document.querySelector('${card} .solution')`));
+   }
+  }
+  console.log('PASS 7 Inorganic 11 index journeys, solution closed/reveal/re-hide at '+width);
  }
  assert.deepEqual(errors,[],'No runtime exceptions on the exercises journey');
  console.log('EXERCISES PASSED: course-home link, 20 sheets, GC2 sheets and links, six distinct Inorganic original worked links, homework 3 rows and links, no uncovered questions in homework 6, worked and quiz deep links, 320/390/1280 without overflow');

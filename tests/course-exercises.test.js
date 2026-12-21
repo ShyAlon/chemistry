@@ -113,7 +113,7 @@ test('Solid State index: sheets, questions, every link resolves, no locators or 
 const inorg=JSON.parse(fs.readFileSync(new URL('../src/course-exercises-84102.json',import.meta.url),'utf8'));
 const inorgCourse=catalogue.courses.find(c=>c.id==='84102');
 test('Inorganic index: sheets, questions, every link resolves, no locators or topic codes in display text',()=>{
- const expected={hw1:4,hw2:5,hw3:9,hw4:10,hw6:5,hw8:7};
+ const expected={hw1:4,hw2:5,hw3:9,hw4:10,hw6:5,hw8:7,rec11:3,hw11:4};
  assert.deepEqual(inorg.sheets.map(s=>s.id),['original-practice',...Object.keys(expected)]);
  const check=l=>{const t=inorgCourse.topics.find(x=>x.id===l.topic);assert.ok(t,'topic '+l.topic);const c=t.content||t;
   if(l.kind==='worked')assert.ok(/^\d+$/.test(l.id)&&Number(l.id)>=1&&Number(l.id)<=c.worked.length,'worked '+l.topic+'/'+l.id);
@@ -179,4 +179,32 @@ test('GC2 Homework 6 labels the two alternates and reuses the existing inverse-K
  const material=gc2topic('E4').content;
  assert.match(material.worked[3].title,/Ka מ-pH/);
  for(const r of s.rows.filter(r=>r.links[0].id!=='4')){const w=material.worked[Number(r.links[0].id)-1];assert.ok(w.recitationPrompt.length>0&&w.recitationSolution.length>0);assert.ok(!JSON.stringify(w.recitationPrompt).includes('תשובה:'));}
+});
+
+
+test('Inorganic Recitation and Homework 11 point to seven distinct P17 adaptations with prompts and solutions',()=>{
+ const t=inorgCourse.topics.find(x=>x.id==='P17');const w=t.content.worked;
+ const m=JSON.parse(fs.readFileSync(new URL('../ingest/84102/coverage/P17.json',import.meta.url),'utf8'));
+ const manifest=JSON.parse(fs.readFileSync(new URL('../ingest/84102/sources.manifest.json',import.meta.url),'utf8'));
+ const slices=[['rec11','a5',[11,12,13]],['hw11','a6',[14,15,16,17]]];
+ for(const [id,a,expected] of slices){
+  const sheet=inorg.sheets.find(x=>x.id===id);
+  assert.deepEqual(sheet.rows.map(r=>r.links),expected.map(i=>[{topic:'P17',kind:'worked',id:String(i)}]));
+  assert.deepEqual(m.lessonAdditions.find(x=>x.id===a).targets,expected.map(i=>'worked:'+i));
+  const pin=manifest.sources.find(x=>x.file==='84102-'+id);assert.ok(/^[0-9a-f]{64}$/.test(pin?.sha256));
+  const support=m.supportingSources.find(x=>x.file===pin.file);assert.equal(support.sha256,pin.sha256);
+  assert.deepEqual(support.items,sheet.rows.map(r=>({ref:r.ref,use:r.use,targets:r.links.map(l=>l.kind+':'+l.id)})));
+  for(const [j,i] of expected.entries()){
+   const x=w[i-1];assert.equal(sheet.rows[j].label,x.title);assert.equal(sheet.rows[j].use,'adapted-source');
+   assert.ok(x.recitationPrompt.length>=2&&x.recitationSolution.length>=5);
+   assert.ok(x.recitationPrompt.every(b=>b.type==='text'||b.type==='formula'));
+   assert.match(x.recitationSolution.at(-2).text,/^תשובה:/u);assert.doesNotMatch(JSON.stringify(x.recitationPrompt),/תשובה:|\.pdf/u);
+  }
+ }
+ assert.deepEqual(w.slice(10).map(e=>e.connectivityMaps||[]),[[],[],['ester'],['aspirin'],['cytosine','adenine'],[],[]]);
+ assert.match(JSON.stringify(w[12].recitationPrompt),/CH₂\[d\].*NH₂\[a\].*C\[b\].*O\[c\]/u);
+ assert.match(JSON.stringify(w[13].recitationPrompt),/R1–C\[3\]\(=O\)–O\[2\]–H/u);
+ assert.match(JSON.stringify(w[14].recitationPrompt),/C\[d\]–N=CH\[e\]–N\(H\)–C\[c\]=C\[d\]/u);
+ assert.match(JSON.stringify(w[15].recitationPrompt),/ההכלאה של כל אטום מסומן/u);
+ assert.match(JSON.stringify(w[16].recitationPrompt),/ציקלוהקסאן.*ציקלוהקסנון/u);
 });

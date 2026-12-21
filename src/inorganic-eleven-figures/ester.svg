@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 410 192" role="img">
+<rect x="0" y="0" width="410" height="192" rx="15" fill="#101d2d"/>
+<path d="M122.00 95.00 L102.00 60.00" fill="none" stroke="#c4d4e7" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M102.00 63.50 L62.00 63.50" fill="none" stroke="#c4d4e7" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M102.00 56.50 L62.00 56.50" fill="none" stroke="#c4d4e7" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M62.00 60.00 L42.00 95.00" fill="none" stroke="#c4d4e7" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M45.04 93.26 L65.04 128.26" fill="none" stroke="#c4d4e7" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M38.96 96.74 L58.96 131.74" fill="none" stroke="#c4d4e7" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M62.00 130.00 L102.00 130.00" fill="none" stroke="#c4d4e7" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M98.96 128.26 L118.96 93.26" fill="none" stroke="#c4d4e7" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M105.04 131.74 L125.04 96.74" fill="none" stroke="#c4d4e7" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M122.00 95.00 L150.00 95.00" fill="none" stroke="#c4d4e7" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M188.00 95.00 L211.00 95.00" fill="none" stroke="#c4d4e7" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M226.00 110.00 L226.00 134.00" fill="none" stroke="#c4d4e7" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M241.00 95.00 L266.00 95.00" fill="none" stroke="#c4d4e7" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M273.50 84.00 L273.50 54.00" fill="none" stroke="#c4d4e7" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M280.50 84.00 L280.50 54.00" fill="none" stroke="#c4d4e7" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M288.00 95.00 L315.00 95.00" fill="none" stroke="#c4d4e7" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M337.00 95.00 L357.00 95.00" fill="none" stroke="#c4d4e7" stroke-width="2.6" stroke-linecap="round"/>
+<text x="169" y="96" fill="#f1f6ff" font-family="system-ui,sans-serif" font-size="22" font-weight="620" text-anchor="middle" dominant-baseline="middle">CH₂</text>
+<text x="226" y="96" fill="#f1f6ff" font-family="system-ui,sans-serif" font-size="22" font-weight="620" text-anchor="middle" dominant-baseline="middle">CH</text>
+<text x="226" y="154" fill="#f1f6ff" font-family="system-ui,sans-serif" font-size="22" font-weight="620" text-anchor="middle" dominant-baseline="middle">NH₂</text>
+<text x="277" y="96" fill="#f1f6ff" font-family="system-ui,sans-serif" font-size="22" font-weight="620" text-anchor="middle" dominant-baseline="middle">C</text>
+<text x="277" y="44" fill="#f1f6ff" font-family="system-ui,sans-serif" font-size="22" font-weight="620" text-anchor="middle" dominant-baseline="middle">O</text>
+<text x="326" y="96" fill="#f1f6ff" font-family="system-ui,sans-serif" font-size="22" font-weight="620" text-anchor="middle" dominant-baseline="middle">O</text>
+<text x="376" y="96" fill="#f1f6ff" font-family="system-ui,sans-serif" font-size="22" font-weight="620" text-anchor="middle" dominant-baseline="middle">CH₃</text>
+<rect x="92" y="25" width="24" height="22" rx="7" fill="#20374b"/>
+<text x="104" y="37" fill="#89eee0" font-family="system-ui,sans-serif" font-size="19" font-weight="650" text-anchor="middle" dominant-baseline="middle">e</text>
+<rect x="156" y="56" width="24" height="22" rx="7" fill="#20374b"/>
+<text x="168" y="68" fill="#89eee0" font-family="system-ui,sans-serif" font-size="19" font-weight="650" text-anchor="middle" dominant-baseline="middle">d</text>
+<rect x="214" y="167" width="24" height="22" rx="7" fill="#20374b"/>
+<text x="226" y="179" fill="#89eee0" font-family="system-ui,sans-serif" font-size="19" font-weight="650" text-anchor="middle" dominant-baseline="middle">a</text>
+<rect x="265" y="113" width="24" height="22" rx="7" fill="#20374b"/>
+<text x="277" y="125" fill="#89eee0" font-family="system-ui,sans-serif" font-size="19" font-weight="650" text-anchor="middle" dominant-baseline="middle">b</text>
+<rect x="315" y="58" width="24" height="22" rx="7" fill="#20374b"/>
+<text x="327" y="70" fill="#89eee0" font-family="system-ui,sans-serif" font-size="19" font-weight="650" text-anchor="middle" dominant-baseline="middle">c</text>
+</svg>

@@ -780,6 +780,102 @@
      ]
     }
    ]
+  },
+  {
+   "id": "rec11",
+   "title": "תרגול 11: תאוריית קשרי ערכיות והכלאה",
+   "rows": [
+    {
+     "ref": "Q1",
+     "label": "הכלאה וחפיפה בשבעה מינים",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "P17",
+       "kind": "worked",
+       "id": "11"
+      }
+     ]
+    },
+    {
+     "ref": "Q2",
+     "label": "גאומטריה וקשרים בחומצה אצטית",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "P17",
+       "kind": "worked",
+       "id": "12"
+      }
+     ]
+    },
+    {
+     "ref": "Q3",
+     "label": "הכלאות במולקולה מרובת מרכזים",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "P17",
+       "kind": "worked",
+       "id": "13"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hw11",
+   "title": "תרגיל בית 11: הכלאה ומבנים מולקולריים",
+   "rows": [
+    {
+     "ref": "Q1",
+     "label": "קשרים והכלאות באספירין",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "P17",
+       "kind": "worked",
+       "id": "14"
+      }
+     ]
+    },
+    {
+     "ref": "Q2",
+     "label": "מרכזים בציטוזין ובאדנין",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "P17",
+       "kind": "worked",
+       "id": "15"
+      }
+     ]
+    },
+    {
+     "ref": "Q3",
+     "label": "מבני לואיס וארבעה אטומים מסומנים",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "P17",
+       "kind": "worked",
+       "id": "16"
+      }
+     ]
+    },
+    {
+     "ref": "Q4",
+     "label": "מרכזים בטבעת וסכמת קישור באצטון",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "P17",
+       "kind": "worked",
+       "id": "17"
+      }
+     ]
+    }
+   ]
   }
  ]
 }

@@ -24,9 +24,9 @@
   "status": "done",
   "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
   "sourceSha256": "6474b134559253bbe186d98259dfd23539a09b4d7315a4ecf6bb53b9c8ef12ea",
-  "contentSha256": "d067ed9223b98f398fb76f2de3e6e06b6526b6d7a72097d66eac1654c781146b",
-  "unitMapSha256": "a25947884df6c284b8dc78fd48a13cb58e49f3db9b76e88ce3f94b9074ab1326",
-  "figuresSha256": "7e1546b308593e89db405d5a6c1e1d6b3d09586f3f58061c57cd54c20dffcfa2",
+  "contentSha256": "cc6469a95d3478e6d4cd520d2fedfb03db20e71be58016317daf665c8722a74c",
+  "unitMapSha256": "3a262479bb45df31f2d56dc371d34fd388d77a91c34f0f6358447155b254db3f",
+  "figuresSha256": "50d6f9557d8e685e68c1dcc41c1a3643b8f417c22646b6a5dcca953c78a4152a",
   "adminPagesAttested": [
    1,
    43
@@ -2178,6 +2178,25 @@
     "worked:10"
    ],
    "rationale": "Original explanatory expansion: comparison tables, independently counted MO/VSEPR examples and schematic figures. Added teaching material, not new source-question coverage; independent review pending."
+  },
+  {
+   "id": "a5",
+   "targets": [
+    "worked:11",
+    "worked:12",
+    "worked:13"
+   ],
+   "rationale": "Reviewed Recitation 11 adaptations with original text-based molecular maps and worked explanations. No slide images or source-question coverage credit."
+  },
+  {
+   "id": "a6",
+   "targets": [
+    "worked:14",
+    "worked:15",
+    "worked:16",
+    "worked:17"
+   ],
+   "rationale": "Reviewed Homework 11 adaptations with original text-based molecular maps, retaining the intended labels, chemistry and source wording discrepancy."
   }
  ],
  "supportingSources": [
@@ -2197,6 +2216,67 @@
      "use": "method-only",
      "targets": [
       "worked:7"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "84102-rec11",
+   "sha256": "d8d72632f82b3001a7e624be4ba6b625f6589cab877f5f038d31cfd4f3b16811",
+   "items": [
+    {
+     "ref": "Q1",
+     "use": "adapted-source",
+     "targets": [
+      "worked:11"
+     ]
+    },
+    {
+     "ref": "Q2",
+     "use": "adapted-source",
+     "targets": [
+      "worked:12"
+     ]
+    },
+    {
+     "ref": "Q3",
+     "use": "adapted-source",
+     "targets": [
+      "worked:13"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "84102-hw11",
+   "sha256": "2ea69f6383f1ead054e4b0d678e6d521149c72f344642bd46bf48d727374de91",
+   "items": [
+    {
+     "ref": "Q1",
+     "use": "adapted-source",
+     "targets": [
+      "worked:14"
+     ]
+    },
+    {
+     "ref": "Q2",
+     "use": "adapted-source",
+     "targets": [
+      "worked:15"
+     ]
+    },
+    {
+     "ref": "Q3",
+     "use": "adapted-source",
+     "targets": [
+      "worked:16"
+     ]
+    },
+    {
+     "ref": "Q4",
+     "use": "adapted-source",
+     "targets": [
+      "worked:17"
      ]
     }
    ]

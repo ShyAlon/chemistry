@@ -127,6 +127,12 @@ test('corpus: the set of distinct pill tokens equals the reviewed snapshot',()=>
   const {additions}=inorganicPractice[topic];
   const worked=lesson.content.worked;
   const ids=new Set(additions.map(({i,title})=>{assert.equal(worked[i-1].title,title);return i-1;}));
+  if(topic==='P17')for(const [i,w] of worked.entries()){
+   if(i<10)continue;
+   ids.add(i);walk(w.title);
+   for(const b of [...w.recitationPrompt,...w.recitationSolution].filter(b=>b.type==='text'))walk(b.text);
+  }
+
   for(const {i,title,promptPills,answerPills} of additions){
    const w=worked[i-1];walk(w.title);
    const prompt=w.recitationPrompt?w.recitationPrompt.filter(b=>b.type==='text').flatMap(b=>rendered(b.text)):rendered(w.content[0]);

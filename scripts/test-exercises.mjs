@@ -51,7 +51,7 @@ try{
   await navigate(qhref);await wait(`document.body.innerText.includes('בוחן עצמי')`);
   assert.equal(await js(`[...document.querySelectorAll('.question-steps button')].findIndex(b=>b.getAttribute('aria-current')==='step')`),Number(qhref.split('/').pop())-1,'the quiz opens on the linked question');await noOverflow();await shot('quiz-'+width);
  }
- // General Chemistry II: link on the course page, five sheets, every row linked, worked link opens that example.
+ // Course indexes: exact sheet identities, topic links, answer focus, and alternative exercise disclosure.
  for(const width of [320,390,1280]){
   await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
   await navigate('#course/84102');await wait(`!!document.querySelector('a[href="#course/84102/exercises"]')`);
@@ -79,7 +79,19 @@ try{
   await navigate('#course/solid-state/exercises');await wait(`document.querySelectorAll('.cx-sheet').length===11`);await noOverflow();await shot('ss-index-'+width);
   assert.ok(await js(`[...document.querySelectorAll('.cx-sheet a')].every(a=>a.getAttribute('href').startsWith('#course/solid-state/'))`));
   await navigate('#course/general-chemistry-2');await wait(`!!document.querySelector('a[href="#course/general-chemistry-2/exercises"]')`);
-  await navigate('#course/general-chemistry-2/exercises');await wait(`document.querySelectorAll('.cx-sheet').length===11`);await noOverflow();await shot('gc2-index-'+width);
+  await navigate('#course/general-chemistry-2/exercises');await wait(`!!document.querySelector('#cx-hw6')`);
+  const gc2IDs=['ex1','ex2','ex3','rec1','rec2','rec3','rec4','rec5','rec6','rec7','hw1','hw2','hw3','hw4','hw6'];
+  assert.deepEqual(await js(`[...document.querySelectorAll('.cx-sheet')].map(e=>e.id)`),gc2IDs.map(id=>'cx-'+id));await noOverflow();await shot('gc2-index-'+width);
+  await js(`document.querySelector('#cx-rec7').open=true;document.querySelector('#cx-hw6').open=true;true`);
+  assert.equal(await js(`document.querySelectorAll('#cx-rec7 .cx-row').length`),5);assert.equal(await js(`document.querySelectorAll('#cx-hw6 .cx-row').length`),7);
+  assert.ok(await js(`const q=document.querySelectorAll('#cx-rec7 .cx-row')[2];return q.textContent.includes('10⁻⁸ M')&&q.textContent.includes('לפתרון בתיאוריה')&&!q.textContent.includes('6.98');`));
+  await js(`document.querySelectorAll('#cx-rec7 .cx-row a')[2].click();true`);
+  await wait(`document.activeElement?.id==='topic-theory-solution-E4-t10'&&document.activeElement.textContent.includes('6.98')`);
+  await navigate('#course/general-chemistry-2/exercises');await js(`document.querySelector('#cx-hw6').open=true;true`);
+  assert.ok(await js(`const q=document.querySelectorAll('#cx-hw6 .cx-row')[3];return q.classList.contains('cx-row-method-only')&&q.textContent.includes('חלופה בלבד');`));
+  await js(`document.querySelectorAll('#cx-hw6 .cx-row a')[3].click();true`);
+  await wait(`document.activeElement?.id==='worked-4'&&!document.activeElement.querySelector('.solution')`);
+  await navigate('#course/general-chemistry-2/exercises');
   await js(`document.querySelector('#cx-ex3').open=true;true`);
   assert.equal(await js(`document.querySelectorAll('#cx-ex3 .cx-row').length`),6);
   assert.ok(await js(`[...document.querySelectorAll('#cx-ex3 .cx-row')].every(r=>r.querySelector('a'))`));

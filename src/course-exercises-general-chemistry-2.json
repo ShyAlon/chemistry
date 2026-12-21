@@ -893,6 +893,73 @@
    ]
   },
   {
+   "id": "rec7",
+   "title": "תרגול 7: חומצות ובסיסים, חלק א׳",
+   "rows": [
+    {
+     "ref": "Q1",
+     "label": "שאלה 1: חומצה בנזואית בשני ריכוזים",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "E4",
+       "kind": "worked",
+       "id": "19"
+      }
+     ]
+    },
+    {
+     "ref": "Q2",
+     "label": "שאלה 2: מדידת pH הפוכה: דילול חומץ",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "E4",
+       "kind": "worked",
+       "id": "20"
+      }
+     ]
+    },
+    {
+     "ref": "Q3",
+     "label": "שאלה 3: מהו ה־pH של HCl בריכוז 10⁻⁸ M?",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "E4",
+       "kind": "theory",
+       "id": "E4-t10",
+       "label": "לפתרון בתיאוריה"
+      }
+     ]
+    },
+    {
+     "ref": "Q4",
+     "label": "שאלה 4: ערבוב חומצה פורמית ונתרן הידרוקסידי",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "E4",
+       "kind": "worked",
+       "id": "21"
+      }
+     ]
+    },
+    {
+     "ref": "Q5",
+     "label": "שאלה 5: נתרן פלואוריד: מסה ל־pH נתון",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "E4",
+       "kind": "worked",
+       "id": "22"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "hw1",
    "title": "תרגיל בית 1: שיווי משקל",
    "rows": [
@@ -1577,6 +1644,96 @@
        "topic": "E9",
        "kind": "worked",
        "id": "37"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hw6",
+   "title": "תרגיל בית 6: חומצות ובסיסים, חלק א׳",
+   "rows": [
+    {
+     "ref": "Q1",
+     "label": "שאלה 1: חומצה חזקה, בסיס חזק וסתירה",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "E4",
+       "kind": "worked",
+       "id": "23"
+      }
+     ]
+    },
+    {
+     "ref": "Q2",
+     "label": "שאלה 2: חומצות חלשות: יונים, מולקולות ואחוז יינון (סעיף ב חלופי)",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "E4",
+       "kind": "worked",
+       "id": "24"
+      }
+     ]
+    },
+    {
+     "ref": "Q3",
+     "label": "שאלה 3: בסיסים חלשים: ריכוזים ושבר פרוטונציה",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "E4",
+       "kind": "worked",
+       "id": "25"
+      }
+     ]
+    },
+    {
+     "ref": "Q4",
+     "label": "שאלה 4: חלופה בלבד: חישוב קבוע יינון מנתון pH",
+     "use": "method-only",
+     "links": [
+      {
+       "topic": "E4",
+       "kind": "worked",
+       "id": "4"
+      }
+     ]
+    },
+    {
+     "ref": "Q5",
+     "label": "שאלה 5: סיווג חומצה לא ידועה לפי pH",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "E4",
+       "kind": "worked",
+       "id": "26"
+      }
+     ]
+    },
+    {
+     "ref": "Q6",
+     "label": "שאלה 6: אמוניה: מעבר מאחוז מסה לשינוי ב־pH",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "E4",
+       "kind": "worked",
+       "id": "27"
+      }
+     ]
+    },
+    {
+     "ref": "Q7",
+     "label": "שאלה 7: סתירה כאשר נתונים ערכי pH",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "E4",
+       "kind": "worked",
+       "id": "28"
       }
      ]
     }

@@ -43,7 +43,7 @@ const gc2=JSON.parse(fs.readFileSync(new URL('../src/course-exercises-general-ch
 const gc2course=catalogue.courses.find(c=>c.id==='general-chemistry-2');
 const gc2topic=id=>gc2course.topics.find(t=>t.id===id);
 test('GC2 index: each section lists its verified question refs, including companion sources',()=>{
- const expected={ex1:5,ex2:5,ex3:6,rec1:5,rec2:6,rec3:['Q1','Q2','Q3','Q4','Q5א-ב','Q5ג','Q6א','Q6ב-ד'],rec4:['Q1','Q2','Q5א','Q5ב','Q3','Q4'],rec5:6,rec6:['Q1','Q3א','Q3ב'],hw1:8,hw2:7,hw3:7,hw4:16};
+ const expected={ex1:5,ex2:5,ex3:6,rec1:5,rec2:6,rec3:['Q1','Q2','Q3','Q4','Q5א-ב','Q5ג','Q6א','Q6ב-ד'],rec4:['Q1','Q2','Q5א','Q5ב','Q3','Q4'],rec5:6,rec6:['Q1','Q3א','Q3ב'],rec7:5,hw1:8,hw2:7,hw3:7,hw4:16,hw6:7};
  assert.deepEqual(gc2.sheets.map(s=>s.id),Object.keys(expected));
  for(const s of gc2.sheets)assert.deepEqual(s.rows.map(r=>r.ref),Array.isArray(expected[s.id])?expected[s.id]:Array.from({length:expected[s.id]},(_,i)=>'Q'+(i+1)),s.id);
 });
@@ -161,4 +161,22 @@ test('GC2 built-in Homework 3 and 4 keep each adapted prompt separate from the w
  assert.match(hw4q2.label,/מקוצר/u);assert.equal(hw4q2.use,'adapted-source');
  assert.match(hw4q13.label,/חלופי בלבד/u);assert.equal(hw4q13.use,'original-practice');
  assert.match(JSON.stringify(get(hw4q13).recitationPrompt),/לא פתרון לשאלה המקורית/u);
+});
+
+
+test('GC2 Recitation 7 reuses the existing very dilute acid lesson and maps four new worked cases',()=>{
+ const s=gc2.sheets.find(x=>x.id==='rec7');
+ assert.deepEqual(s.rows.map(r=>r.links[0]),[['worked','19'],['worked','20'],['theory','E4-t10','לפתרון בתיאוריה'],['worked','21'],['worked','22']].map(([kind,id,label])=>({topic:'E4',kind,id,...(label?{label}:{})})));
+ assert.match(s.rows[2].label,/10⁻⁸ M/);assert.doesNotMatch(s.rows[2].label,/6.98/);
+ const material=gc2topic('E4').content;const prior=material.theory.find(x=>x.id==='E4-t10');assert.match(prior.text,/6\.98/);
+ for(const r of s.rows.filter(r=>r.links[0].kind==='worked')){const w=material.worked[Number(r.links[0].id)-1];assert.ok(w.recitationPrompt.length>0&&w.recitationSolution.length>1);assert.ok(!JSON.stringify(w.recitationPrompt).includes('תשובה:'));}
+});
+
+test('GC2 Homework 6 labels the two alternates and reuses the existing inverse-Ka example',()=>{
+ const s=gc2.sheets.find(x=>x.id==='hw6');
+ assert.deepEqual(s.rows.map(r=>r.links[0]),['23','24','25','4','26','27','28'].map(id=>({topic:'E4',kind:'worked',id})));
+ assert.match(s.rows[1].label,/חלופי/u);assert.match(s.rows[3].label,/חלופה בלבד/u);assert.equal(s.rows[3].use,'method-only');
+ const material=gc2topic('E4').content;
+ assert.match(material.worked[3].title,/Ka מ-pH/);
+ for(const r of s.rows.filter(r=>r.links[0].id!=='4')){const w=material.worked[Number(r.links[0].id)-1];assert.ok(w.recitationPrompt.length>0&&w.recitationSolution.length>0);assert.ok(!JSON.stringify(w.recitationPrompt).includes('תשובה:'));}
 });

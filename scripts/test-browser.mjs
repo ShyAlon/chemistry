@@ -54,6 +54,65 @@ try{
  await call('Page.enable');
  await call('Page.addScriptToEvaluateOnNewDocument',{source:`if(navigator.serviceWorker)navigator.serviceWorker.register=()=>Promise.reject(new Error('Workers tested by dedicated PWA suite'))`});
  
+ // The sticky footer must reach the viewport edge at the end of the document,
+ // where clearance for the floating controls used to pull it 104px upward.
+ const footerLesson='course/general-chemistry-2/E11';
+ const viewport=async(width,height,mobile)=>call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile,screenOrientation:{type:width>height?'landscapePrimary':'portraitPrimary',angle:width>height?90:0}});
+ const settle=()=>js('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(r))))');
+ const chromeGeometry=()=>js(`(()=>{
+  const rect=s=>document.querySelector(s).getBoundingClientRect();
+  const footer=rect('.site-footer'),main=rect('main.topic-page');
+  const readerBottom=visualViewport.offsetTop+visualViewport.height;
+  return {footer:footer.bottom,roof:footer.top,readerBottom,header:rect('.header').bottom,
+   controlsTop:Math.min(rect('.chat-fab').top,rect('.pomo').top),
+   controlsBottom:Math.max(rect('.chat-fab').bottom,rect('.pomo').bottom),mainEnd:main.bottom,scroll:scrollY,
+   end:document.documentElement.scrollHeight-innerHeight};
+ })()`);
+ const assertFooter=async(label,atEnd=false,shortLandscape=false)=>{
+  await settle();const g=await chromeGeometry();
+  assert.ok(Math.abs(g.footer-g.readerBottom)<2,`${label}: footer must sit at the visible bottom, ${JSON.stringify(g)}`);
+  if(shortLandscape)assert.ok(g.roof-g.controlsBottom>=7,`${label}: floating controls must clear the footer, ${JSON.stringify(g)}`);
+  if(atEnd){
+   assert.ok(g.end>0&&Math.abs(g.end-g.scroll)<2,`${label}: expected actual scroll end, ${JSON.stringify(g)}`);
+   assert.ok(g.mainEnd+8<=Math.min(g.roof,g.controlsTop),`${label}: last lesson content still clears the footer and floating controls, ${JSON.stringify(g)}`);
+  }
+ };
+ const toEnd=()=>js('scrollTo({top:document.documentElement.scrollHeight,behavior:"instant"}); true');
+ await viewport(393,852,true);
+ await call('Page.navigate',{url:origin+'/chemistry/index.html#'+footerLesson});await ready('.topic-page .theory');
+ await toEnd();await assertFooter('E11 iPhone portrait, end',true);
+ await viewport(852,393,true);await settle();await toEnd();await assertFooter('E11 rotated landscape, end',true,true);
+ await shot('e11-landscape-footer-end');
+ const paragraph=`[...document.querySelectorAll('.theory p')].find(p=>p.textContent.includes('בריכוז מצע נמוך'))`;
+ assert.ok(await js(`!!(${paragraph})`),'exact Michaelis-Menten paragraph is present');
+ await js(`scrollBy({top:(${paragraph}).getBoundingClientRect().top-150,behavior:'instant'});true`);
+ await assertFooter('E11 rotated landscape, enzyme kinetics',false,true);
+ const view=await js(`(()=>{const p=(${paragraph}).getBoundingClientRect();return [p.top,p.bottom]})()`);
+ const chrome=await chromeGeometry();
+ assert.ok(view[0]>chrome.header&&view[1]<Math.min(chrome.roof,chrome.controlsTop,chrome.readerBottom),`E11 paragraph is readable after scrolling, ${JSON.stringify({view,chrome})}`);
+ await shot('e11-landscape-enzyme-kinetics');
+ const controlOpacity=()=>js(`['.chat-fab','.pomo-chip'].map(s=>Number(getComputedStyle(document.querySelector(s)).opacity))`);
+ await new Promise(r=>setTimeout(r,1800));
+ assert.ok((await controlOpacity()).every(v=>v<=.16),'untouched landscape controls fade as before');
+ await assertFooter('E11 rotated landscape, faded controls',false,true);
+ await shot('e11-landscape-footer-faded');
+ for(let i=0;i<6;i++){
+  await js(`scrollBy({top:${i%2?4:-4},behavior:'instant'});true`);
+  await new Promise(r=>setTimeout(r,215));
+ }
+ assert.ok((await controlOpacity()).every(v=>v>=.99),'moving the landscape page still brings both controls to full opacity');
+ await assertFooter('E11 rotated landscape, solid controls',false,true);
+ await shot('e11-landscape-footer-active');
+ await viewport(667,375,true);await settle();await toEnd();await assertFooter('E11 narrow landscape, end',true,true);
+ for(const [button,panel] of [['.chat-fab','.chat-panel'],['.pomo-chip','.pomo-panel']]){
+  await js(`document.querySelector('${button}').click();true`);await ready(panel);
+  const opened=await js(`(()=>{const r=s=>document.querySelector(s).getBoundingClientRect();return {top:r('${panel}').top,bottom:r('${panel}').bottom,header:r('.header').bottom,button:r('${button}').top}})()`);
+  assert.ok(opened.top>=opened.header+7&&opened.bottom<=opened.button-7,`${panel} fits above its launcher and below the header, ${JSON.stringify(opened)}`);
+  await js(`document.querySelector('${button}').click();true`);await settle();
+ }
+ await viewport(393,852,true);await settle();await toEnd();await assertFooter('E11 rotated back to portrait, end',true);
+ await viewport(1280,900,false);await settle();await toEnd();await assertFooter('E11 desktop, end',true);
+ console.log('E11 shared footer stays at the viewport edge during reading and at scroll end across portrait, landscape, rotation and desktop.');
  const allViewports=[[320,800],[375,800],[380,800],[381,800],[390,800],[520,800],[521,800],[540,800],[560,800],[561,800],[600,800],[601,800],[640,800],[700,800],[701,800],[667,375],[800,800],[1100,800],[1280,900],[1440,900],[1536,900]];
  const matrixHalf=process.env.BROWSER_MATRIX_HALF;assert.ok([undefined,'first','second'].includes(matrixHalf),'Unknown local matrix partition');
  const routeViewports=matrixHalf?allViewports.filter((_,i)=>matrixHalf==='first'?i<6:i>=6):allViewports;

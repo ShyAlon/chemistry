@@ -17,16 +17,11 @@
   ]
  },
  "authoredBy": [
-  "agent-01M8PAM8CJHSTG6R35CGBNGH39"
+  "agent-01M8PAM8CJHSTG6R35CGBNGH39",
+  "codex-solid-state-elaboration"
  ],
  "semanticReview": {
-  "status": "done",
-  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
-  "sourceSha256": "aed962308202a51117b324747f71f6b52ab1fa7750595704f82d05b8c772681e",
-  "contentSha256": "2e28ae2a12b19d5a065384d0df8af0af79161651408052044db417e5a916f531",
-  "unitMapSha256": "7aeff2cc27d4e12c06d4ffbc7147a000ea3c9f820110ba3c7f6d4e14c061f141",
-  "figuresSha256": "09f76981aba86a78888f8a2105db1fbd29f7c6e2a34faf8beb1ca49c67eb78d1",
-  "adminPagesAttested": []
+  "status": "pending"
  },
  "pages": [
   {
@@ -189,6 +184,21 @@
    "targets": [
     "worked:2",
     "worked:3"
+   ]
+  },
+  {
+   "id": "a3",
+   "rationale": "הרחבה לימודית מקורית: הסברים פיזיקליים, הנחות, בדיקות יחידות ודוגמה פתורה נוספת. אינה טענה לכיסוי יחידת מקור חדשה.",
+   "targets": [
+    "theory:SS7-depth-01",
+    "theory:SS7-depth-02",
+    "theory:SS7-depth-03",
+    "theory:SS7-depth-04",
+    "theory:SS7-depth-05",
+    "theory:SS7-depth-06",
+    "theory:SS7-depth-07",
+    "theory:SS7-depth-08",
+    "worked:4"
    ]
   }
  ]

@@ -30,18 +30,11 @@
   },
   "authoredBy": [
     "chat-01M89RY0MBEE8YJNW0XSDTVYDY",
-    "agent-01M89RY0MXDEQWC4Q42F62CKET"
+    "agent-01M89RY0MXDEQWC4Q42F62CKET",
+    "codex-solid-state-elaboration"
   ],
   "semanticReview": {
-    "status": "done",
-    "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
-    "sourceSha256": "f4bedaaf0681e2d453b2afa22725da09c091cb1f063d7e0c092bbe436b404d71",
-    "contentSha256": "a0f95c305417a731acb459147a463e5b814395ea5dea21cadc501a534d994aa7",
-    "unitMapSha256": "43994960c10cb099d02da25378c08c3d13f6d39b4d091d2486e3f34aee538ce6",
-    "figuresSha256": "09f76981aba86a78888f8a2105db1fbd29f7c6e2a34faf8beb1ca49c67eb78d1",
-    "adminPagesAttested": [
-      4
-    ]
+    "status": "pending"
   },
   "pages": [
     {
@@ -222,6 +215,21 @@
       "rationale": "איור בחירת מספר קואורדינציה לפי יחס הרדיוסים נגזר מארבע הדוגמאות שבטקסט; אין איור מקביל בשקפים",
       "targets": [
         "theory:SS3-t14"
+      ]
+    },
+    {
+      "id": "a3",
+      "rationale": "הרחבה לימודית מקורית: הסברים פיזיקליים, הנחות, בדיקות יחידות ודוגמה פתורה נוספת. אינה טענה לכיסוי יחידת מקור חדשה.",
+      "targets": [
+        "theory:SS3-depth-01",
+        "theory:SS3-depth-02",
+        "theory:SS3-depth-03",
+        "theory:SS3-depth-04",
+        "theory:SS3-depth-05",
+        "theory:SS3-depth-06",
+        "theory:SS3-depth-07",
+        "theory:SS3-depth-08",
+        "worked:4"
       ]
     }
   ]

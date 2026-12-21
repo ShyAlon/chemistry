@@ -17,18 +17,11 @@
   ]
  },
  "authoredBy": [
-  "agent-01M8PAM8CJHSTG6R35CGBNGH39"
+  "agent-01M8PAM8CJHSTG6R35CGBNGH39",
+  "codex-solid-state-elaboration"
  ],
  "semanticReview": {
-  "status": "done",
-  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
-  "sourceSha256": "66dbb3055256956848c23fd397eb78a2eb7c2707806f64d4d1aa8b62244e0635",
-  "contentSha256": "41918d77d85cad4002610868632a5c86bc0acb8a87291c9d29b140da5e5f8b07",
-  "unitMapSha256": "2cfa6165679b42ea3275d742400b0f84b6f2b4bd37f8347d125dd75184bf2f62",
-  "figuresSha256": "09f76981aba86a78888f8a2105db1fbd29f7c6e2a34faf8beb1ca49c67eb78d1",
-  "adminPagesAttested": [
-   9
-  ]
+  "status": "pending"
  },
  "pages": [
   {
@@ -201,6 +194,21 @@
    "rationale": "בלוק ההסבר על T0 כולל הסתייגות freeze-out בטמפרטורות נמוכות; במקור T0 מופיע דרך התרגיל בלבד",
    "targets": [
     "theory:SS8-t13"
+   ]
+  },
+  {
+   "id": "a3",
+   "rationale": "הרחבה לימודית מקורית: הסברים פיזיקליים, הנחות, בדיקות יחידות ודוגמה פתורה נוספת. אינה טענה לכיסוי יחידת מקור חדשה.",
+   "targets": [
+    "theory:SS8-depth-01",
+    "theory:SS8-depth-02",
+    "theory:SS8-depth-03",
+    "theory:SS8-depth-04",
+    "theory:SS8-depth-05",
+    "theory:SS8-depth-06",
+    "theory:SS8-depth-07",
+    "theory:SS8-depth-08",
+    "worked:4"
    ]
   }
  ]

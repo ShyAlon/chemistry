@@ -3,6 +3,7 @@ import {restoreInorganicWording} from './inorganic-wording-fixture.js';
 // Content-text sweep (page, recitation, lecture and slide names, period wording, typo fixes) rewrote
 // strings in audited topics. The fixture holds the exact reviewed wording of every string that sweep changed,
 // keyed by course, topic and JSON path, so the older baselines can still be reconstructed byte for byte.
+const solidStateBefore=JSON.parse(readFileSync(new URL('./fixtures/solid-state-before-expansion.json',import.meta.url)));
 const nanoBefore=JSON.parse(readFileSync(new URL('./fixtures/nano-before-expansion.json',import.meta.url)));
 const before=JSON.parse(readFileSync(new URL('./fixtures/content-text-before.json',import.meta.url)));
 const baselineFigures=new Set(JSON.parse(readFileSync(new URL('./fixtures/content-text-baseline-figures.json',import.meta.url))));
@@ -18,9 +19,10 @@ export function restoreP8Quiz4(t,courseId){
  return t;
 }
 export function revertContentText(topic,courseId){
- // Nano was intentionally rewritten in December 2026. Restore only that
- // course for historical baseline proofs; nano-lessons.test.js checks live content.
- const historical=(/^N\d+$/.test(topic.id)&&(!courseId||courseId==='nano'))?nanoBefore.topics.find(t=>t.id===topic.id):null;
+ // Keep the exact pre-expansion courses for historical baseline proofs.
+ // Live-content tests separately protect the expanded lessons and assessments.
+ const solidHistorical=(/^SS\d+$/.test(topic.id)&&(!courseId||courseId==='solid-state'))?solidStateBefore.topics.find(t=>t.id===topic.id):null;
+ const historical=solidHistorical||((/^N\d+$/.test(topic.id)&&(!courseId||courseId==='nano'))?nanoBefore.topics.find(t=>t.id===topic.id):null);
  const t=structuredClone(historical||topic);
  restoreInorganicWording(t,courseId);
  // Figure blocks added after the baseline list was frozen sit mid-array; the fixture paths address the array without them. Every figure id not in the frozen baseline list is therefore removed, so later additive figures need no registration here.
@@ -52,6 +54,6 @@ export function revertContentText(topic,courseId){
  return t;
 }
 export function revertCourseText(course){
- const c=structuredClone(course.id==='nano'?nanoBefore:course);const list=before.courses[c.id];if(list)apply(c,list);
+ const c=structuredClone(course.id==='solid-state'?solidStateBefore:course.id==='nano'?nanoBefore:course);const list=before.courses[c.id];if(list)apply(c,list);
  c.topics=c.topics.map(t=>revertContentText(t,c.id));return c;
 }

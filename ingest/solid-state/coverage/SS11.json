@@ -17,18 +17,11 @@
   ]
  },
  "authoredBy": [
-  "agent-01M8PAM8CJHSTG6R35CGBNGH39"
+  "agent-01M8PAM8CJHSTG6R35CGBNGH39",
+  "codex-solid-state-elaboration"
  ],
  "semanticReview": {
-  "status": "done",
-  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
-  "sourceSha256": "cb696eb2fa08c0919840221e082d1b65f04f54f587388819ebd5ae18764dbba2",
-  "contentSha256": "0f7c27475e45c6c579bf4e5990b0c24eec9ac88e26589639eef4c247f2c85e91",
-  "unitMapSha256": "5188776c1c91ccd38ddbbd7381d04afec751f1b22b4f46d85a36ef876bca705c",
-  "figuresSha256": "d08168315e31d7aa0946d745c5c5ddd7db6225a29d6c92d09c342bda8762ffaf",
-  "adminPagesAttested": [
-   1
-  ]
+  "status": "pending"
  },
  "pages": [
   {
@@ -314,6 +307,23 @@
      ],
      "rationale": "The lesson explains the recap geometry without requiring the linked video."
     }
+   ]
+  }
+ ],
+ "lessonAdditions": [
+  {
+   "id": "a1",
+   "rationale": "הרחבה לימודית מקורית: הסברים פיזיקליים, הנחות, בדיקות יחידות ודוגמה פתורה נוספת. אינה טענה לכיסוי יחידת מקור חדשה.",
+   "targets": [
+    "theory:SS11-depth-01",
+    "theory:SS11-depth-02",
+    "theory:SS11-depth-03",
+    "theory:SS11-depth-04",
+    "theory:SS11-depth-05",
+    "theory:SS11-depth-06",
+    "theory:SS11-depth-07",
+    "theory:SS11-depth-08",
+    "worked:4"
    ]
   }
  ]

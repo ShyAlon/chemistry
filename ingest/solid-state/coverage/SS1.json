@@ -36,34 +36,11 @@
   },
   "authoredBy": [
     "chat-01M89RY0MBEE8YJNW0XSDTVYDY",
-    "agent-01M89RY0MXDEQWC4Q42F62CKET"
+    "agent-01M89RY0MXDEQWC4Q42F62CKET",
+    "codex-solid-state-elaboration"
   ],
   "semanticReview": {
-    "status": "done",
-    "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
-    "sourceSha256": "06c937e72047647be22e7f02226906e08425fa5794201408852b4b0375d40f09",
-    "contentSha256": "1f9e96e78840d9b4844d53972b37d31794b055a55903d958bb85837fac7f165a",
-    "unitMapSha256": "85b1323b78082b99b2903eca4f202ff50e8699e059e88f6b68366d102dfce8c0",
-    "figuresSha256": "09f76981aba86a78888f8a2105db1fbd29f7c6e2a34faf8beb1ca49c67eb78d1",
-    "adminPagesAttested": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      17,
-      18,
-      30,
-      31,
-      32,
-      45,
-      46,
-      51,
-      52
-    ]
+    "status": "pending"
   },
   "pages": [
     {
@@ -917,6 +894,21 @@
       "rationale": "איור השוואת משיכה קולונית וטמפרטורת התכה (NaCl, MgO, RbI) נגזר ממרחקי ומטעני היונים שבטקסט; אין איור מקביל בשקפים",
       "targets": [
         "theory:SS1-t36"
+      ]
+    },
+    {
+      "id": "a2",
+      "rationale": "הרחבה לימודית מקורית: הסברים פיזיקליים, הנחות, בדיקות יחידות ודוגמה פתורה נוספת. אינה טענה לכיסוי יחידת מקור חדשה.",
+      "targets": [
+        "theory:SS1-depth-01",
+        "theory:SS1-depth-02",
+        "theory:SS1-depth-03",
+        "theory:SS1-depth-04",
+        "theory:SS1-depth-05",
+        "theory:SS1-depth-06",
+        "theory:SS1-depth-07",
+        "theory:SS1-depth-08",
+        "worked:5"
       ]
     }
   ]

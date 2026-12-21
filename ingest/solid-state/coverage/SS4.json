@@ -30,21 +30,11 @@
   },
   "authoredBy": [
     "chat-01M89RY0MBEE8YJNW0XSDTVYDY",
-    "agent-01M89RY0MXDEQWC4Q42F62CKET"
+    "agent-01M89RY0MXDEQWC4Q42F62CKET",
+    "codex-solid-state-elaboration"
   ],
   "semanticReview": {
-    "status": "done",
-    "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
-    "sourceSha256": "1162057157d371aa51d52df6d169e6775fbd95bf1dac1b25fc06eb255f1fc130",
-    "contentSha256": "ed845be9836fd4fe113f121e39b756752653d8758974cb331e312521a557334f",
-    "unitMapSha256": "e664742f9a41cc2b0074bced38f8da88f24627af32be3edd6c5cc6ff7384735c",
-    "figuresSha256": "4a9fd43508d6ecfb5ba99e1538f3f32d66441af2b9620b07c819383bd2d2d2be",
-    "adminPagesAttested": [
-      1,
-      6,
-      15,
-      31
-    ]
+    "status": "pending"
   },
   "pages": [
     {
@@ -911,6 +901,21 @@
       "rationale": "איור זוגות הידרידים מקבילים נגזר מטמפרטורות הרתיחה שבטקסט; אין איור מקביל בשקפים",
       "targets": [
         "theory:SS4-t35"
+      ]
+    },
+    {
+      "id": "a2",
+      "rationale": "הרחבה לימודית מקורית: הסברים פיזיקליים, הנחות, בדיקות יחידות ודוגמה פתורה נוספת. אינה טענה לכיסוי יחידת מקור חדשה.",
+      "targets": [
+        "theory:SS4-depth-01",
+        "theory:SS4-depth-02",
+        "theory:SS4-depth-03",
+        "theory:SS4-depth-04",
+        "theory:SS4-depth-05",
+        "theory:SS4-depth-06",
+        "theory:SS4-depth-07",
+        "theory:SS4-depth-08",
+        "worked:5"
       ]
     }
   ]

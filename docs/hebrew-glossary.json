@@ -269,6 +269,17 @@
           "pattern": "כשלונות"
         }
       ]
+    },
+    {
+      "id": "atomic-background-heading",
+      "preferred": "רקע אטומי",
+      "banned": [
+        {
+          "pattern": "רקע מובהל",
+          "note": "incorrect word in the solid-state background heading"
+        }
+      ],
+      "source": "Solid-state elaboration language review"
     }
   ],
   "pillRules": {

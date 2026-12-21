@@ -123,7 +123,7 @@ function CoursePicker({courses,allProgress,onSelect,invalid}){return <main class
 // Quantitative animation captions live outside the horizontally scrolling
 // figure so they stay legible on narrow screens and in the zoomed view.
 
-function Topic({user,homeworkEnabled,course,topic:t,state,record,reset,onHome,onNext,spectral,focus,sidebarMount}){const [tab,setTab]=useState(focus?.kind||'theory');useEffect(()=>{if(focus?.kind==='worked')document.getElementById('worked-'+focus.id)?.scrollIntoView({block:'start'})},[]);const columns=useRef(null),[jump,setJump]=useState(null);
+function Topic({user,homeworkEnabled,course,topic:t,state,record,reset,onHome,onNext,spectral,focus,sidebarMount}){const [tab,setTab]=useState(focus?.kind||'theory');const columns=useRef(null),[jump,setJump]=useState(()=>focus?.kind==='worked'?{tab:'worked',id:'worked-'+focus.id}:null);
  const formulas=!!topicFormulas(course,t.id);
  const conceptPlan=useMemo(()=>planTopicConcepts(course,t,t.id),[course,t]);
  const jumpTo=target=>{setTab(target.tab);setJump(target);};
@@ -137,7 +137,8 @@ function Topic({user,homeworkEnabled,course,topic:t,state,record,reset,onHome,on
    // reflow cannot shift the heading away from the chrome even on a long jump.
    const align=remaining=>{
     if(!el.isConnected||document.activeElement!==el){setJump(null);return;}
-    const top=(document.querySelector('.reader-strip')||document.querySelector('.header'))?.getBoundingClientRect().bottom||0;
+    const chrome=jump.tab==='worked'?'.header,.reader-strip,.pwa-back':'.header,.reader-strip';
+    const top=Math.max(0,...Array.from(document.querySelectorAll(chrome),part=>part.getBoundingClientRect().bottom));
     const delta=el.getBoundingClientRect().top-top-14;
     if(Math.abs(delta)>2)window.scrollTo({top:scrollY+delta,behavior:'instant'});
     if(remaining)frame=requestAnimationFrame(()=>align(remaining-1));else setJump(null);

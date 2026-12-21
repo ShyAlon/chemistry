@@ -81,6 +81,36 @@
    ]
   },
   {
+   "id": "original-practice-models",
+   "title": "תרגול מקורי: מבני לואיס ומודל הדיפול",
+   "rows": [
+    {
+     "ref": "connectivity",
+     "label": "אותה נוסחה, שני מבנים",
+     "use": "original-practice",
+     "links": [
+      {
+       "topic": "P14",
+       "kind": "worked",
+       "id": "11"
+      }
+     ]
+    },
+    {
+     "ref": "tetrahedral-dipoles",
+     "label": "ארבעה קשרים בקודקודי טטראדר",
+     "use": "original-practice",
+     "links": [
+      {
+       "topic": "P15",
+       "kind": "worked",
+       "id": "16"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "hw1",
    "title": "תרגיל בית 1: המרת יחידות וקרינה אלקטרומגנטית",
    "rows": [

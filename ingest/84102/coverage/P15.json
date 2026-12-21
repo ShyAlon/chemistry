@@ -18,15 +18,16 @@
  },
  "authoredBy": [
   "chat-01M8PAM8C1VTAM6AY1CBMV50N1",
-  "codex-orbital-expansion-2026-12-19"
+  "codex-orbital-expansion-2026-12-19",
+  "inorganic-original-practice-2026-12-21"
  ],
  "semanticReview": {
   "status": "done",
   "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
   "sourceSha256": "fba4aa9cb117c1f82408fa44877879527f80356690266ff30db4cf94b929a6f4",
-  "contentSha256": "62bebccdffd5b04c4147bf42649893fef9391fe39d9e6050019afbdf20c25343",
-  "unitMapSha256": "17de5cae8681d21ac510d56fdc504fc17067d5d38c2c1e2bca1617d9ed99b520",
-  "figuresSha256": "3195ac65af3d7ef5b005578e443d641004bdef3bff563bf15ca06d5dfb880beb",
+  "contentSha256": "ef5f523461de5796489a61f39c3f4b36630fade1214c3a125c02088ff89dae1a",
+  "unitMapSha256": "cbcb2e169ff8f0e3e9c5cd4fe15227bf2cba321c1924f672454827642e476bc1",
+  "figuresSha256": "736c7d10ad6c2b83b7fc9f7a2ba7afe54c3165328b865402df1a0032705b76c7",
   "adminPagesAttested": [
    1,
    49
@@ -1465,6 +1466,13 @@
     "worked:15"
    ],
    "rationale": "Original explanatory expansion: comparison tables, independently counted MO/VSEPR examples and schematic figures. Added teaching material, not new source-question coverage; independent review pending."
+  },
+  {
+   "id": "a5",
+   "targets": [
+    "worked:16"
+   ],
+   "rationale": "Original practice: solve a four-vector tetrahedral dipole model with author-chosen magnitudes and a schematic projection. No source question or figure is reproduced or claimed as covered."
   }
  ],
  "supportingSources": [

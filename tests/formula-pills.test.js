@@ -141,6 +141,14 @@ test('corpus: the set of distinct pill tokens equals the reviewed snapshot',()=>
    assert.deepEqual(answer,answerPills,title+': answer paragraph pills');
    for(const t of [...prompt,...answer])seen.add(t);
   }
+  // Original practice's structured prompt is what students see, not its
+  // indexing summary. Authored connectivity labels are plain LTR text, not pills.
+  for(const [i,w] of worked.entries())if(w.originalPractice){
+   ids.add(i);walk(w.title);
+   for(const b of [...w.recitationPrompt,...w.recitationSolution])if(b.type==='text'){
+    let s=b.text;for(const label of b.connectivities??[])s=s.replace(label,'');walk(s);
+   }
+  }
   lesson.content.worked=worked.filter((_,i)=>!ids.has(i));
   walk(lesson);
  }

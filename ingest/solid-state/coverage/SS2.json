@@ -36,14 +36,15 @@
   },
   "authoredBy": [
     "chat-01M89RY0MBEE8YJNW0XSDTVYDY",
-    "agent-01M89RY0MXDEQWC4Q42F62CKET"
+    "agent-01M89RY0MXDEQWC4Q42F62CKET",
+    "codex-solid-state-elaboration"
   ],
   "semanticReview": {
     "status": "done",
     "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
     "sourceSha256": "03f14999f617b1bb1865337bf03655753940d14c3e08fcfd0f168853af4ec334",
-    "contentSha256": "1eaee183f0951dd168f4d7387de465091942196b8d865994cb97077c0f3e74f8",
-    "unitMapSha256": "37f7c13ada156401f245aac5e5cc911179838412565d73486cfd093b37e0cae9",
+    "contentSha256": "87a1a332df0dfb4043ca376613a78d88c8f1b6baf4ed69ed39c01cdb283eb7e9",
+    "unitMapSha256": "ebc0fef1ecee083a613504a2f23d5690da2ceb0df53a54abcd896cadcf829541",
     "figuresSha256": "4a9fd43508d6ecfb5ba99e1538f3f32d66441af2b9620b07c819383bd2d2d2be",
     "adminPagesAttested": [
       4,
@@ -550,6 +551,21 @@
       "rationale": "איור צעדי מעגל בורן-האבר נגזר מחמשת הערכים שבטקסט; אין איור מקביל בשקפים",
       "targets": [
         "theory:SS2-t22"
+      ]
+    },
+    {
+      "id": "a2",
+      "rationale": "הרחבה לימודית מקורית: הסברים פיזיקליים, הנחות, בדיקות יחידות ודוגמה פתורה נוספת. אינה טענה לכיסוי יחידת מקור חדשה.",
+      "targets": [
+        "theory:SS2-depth-01",
+        "theory:SS2-depth-02",
+        "theory:SS2-depth-03",
+        "theory:SS2-depth-04",
+        "theory:SS2-depth-05",
+        "theory:SS2-depth-06",
+        "theory:SS2-depth-07",
+        "theory:SS2-depth-08",
+        "worked:6"
       ]
     }
   ]

@@ -17,14 +17,16 @@
   ]
  },
  "authoredBy": [
-  "agent-01M8PAM8CJHSTG6R35CGBNGH39"
+  "agent-01M8PAM8CJHSTG6R35CGBNGH39",
+  "codex-solid-state-elaboration",
+  "agent-01MAC9TQF4DR8B1XRJ88QB9VNZ"
  ],
  "semanticReview": {
   "status": "done",
   "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
   "sourceSha256": "b3cab19d6b07cde2b75a037c6c201aaf11db8fab07801391c446d95e4dda411e",
-  "contentSha256": "ee70befa71b33d786cd859a954ce8b1189992a77279c594aa7c30a351e45d523",
-  "unitMapSha256": "c3eadce67fd5156c276ee33787af4de6a946758e3ef86b2cba1bcc223c9cce41",
+  "contentSha256": "01404164b535999cdafbd4aa19622ce3e5c6da955ee4d3b35224ae42beeba81c",
+  "unitMapSha256": "da5f5834790acaae22d5f43f67e4f01db84ac0dbf953c9cb2fd182ba6e60e501",
   "figuresSha256": "fffb0449e64ae154d8a0a665d4c1ca7eaf0c6e889fd6053bf65ee18fa351a733",
   "adminPagesAttested": [
    1
@@ -352,6 +354,23 @@
       "quiz:6"
      ]
     }
+   ]
+  }
+ ],
+ "lessonAdditions": [
+  {
+   "id": "a1",
+   "rationale": "הרחבה לימודית מקורית: הסברים פיזיקליים, הנחות, בדיקות יחידות ודוגמה פתורה נוספת. אינה טענה לכיסוי יחידת מקור חדשה.",
+   "targets": [
+    "theory:SS10-depth-01",
+    "theory:SS10-depth-02",
+    "theory:SS10-depth-03",
+    "theory:SS10-depth-04",
+    "theory:SS10-depth-05",
+    "theory:SS10-depth-06",
+    "theory:SS10-depth-07",
+    "theory:SS10-depth-08",
+    "worked:4"
    ]
   }
  ]

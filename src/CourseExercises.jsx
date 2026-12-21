@@ -10,7 +10,8 @@ import './course-exercises.css';
 export {topicFocus,hasExercises} from './course-exercise-routes.js';
 // One exercise index per course; a course without an entry has no exercises page.
 const INDEX={'84101':data84101,'general-chemistry-2':dataGc2,'solid-state':dataSs,'84102':data84102};
-const USE={'data-and-method':'אותם נתונים ואותה שיטה','method-only':'אותה שיטה, מספרים אחרים','adapted-source':'נוסח מותאם','not-covered':'לא נכלל'};
+const pluralUse=(key,n)=>key==='original-practice'?`${n} תרגילים מקוריים`:`${n} ${USE[key]}`;
+const USE={'data-and-method':'אותם נתונים ואותה שיטה','method-only':'אותה שיטה, מספרים אחרים','adapted-source':'נוסח מותאם','not-covered':'לא נכלל','original-practice':'תרגול מקורי'};
 export const linkHref=(l,courseId='84101')=>'#course/'+courseId+'/'+l.topic+'/'+l.kind+(l.id?'/'+l.id:'');
 export function linkParts(l,topics){
  const t=topics.find(x=>x.id===l.topic);const name=t?t.name:l.topic;
@@ -33,7 +34,7 @@ export function CourseExercises({course,homeworkEnabled=false}){
   {data.sheets.map(sheet=>{
    const counts=Object.keys(USE).map(k=>[k,sheet.rows.filter(r=>r.use===k).length]).filter(([,n])=>n);const lessonCount=sheet.lessons?.length||0;
    return <details key={sheet.id} className="cx-sheet panel" id={'cx-'+sheet.id}>
-    <summary><h2>{bidiElement('span',null,sheet.title)}</h2><span className="cx-counts">{counts.map(([k,n])=><span key={k} className={'cx-chip cx-'+k}>{n} {USE[k]}</span>)}{!sheet.rows.length&&lessonCount>0&&<span className="cx-chip cx-data-and-method">{lessonCount} נושאים עם הסבר ודוגמאות פתורות</span>}</span></summary>
+    <summary><h2>{bidiElement('span',null,sheet.title)}</h2><span className="cx-counts">{counts.map(([k,n])=><span key={k} className={'cx-chip cx-'+k}>{pluralUse(k,n)}</span>)}{!sheet.rows.length&&lessonCount>0&&<span className="cx-chip cx-data-and-method">{lessonCount} נושאים עם הסבר ודוגמאות פתורות</span>}</span></summary>
     <ol className="cx-rows">{sheet.rows.map(r=><li key={r.ref} className={'cx-row cx-row-'+r.use}>
      <div className="cx-q"><strong>{r.label}</strong><span className={'cx-chip cx-'+r.use}>{USE[r.use]}</span></div>
      {r.reason?bidiElement('p',{className:'cx-reason muted'},r.reason):<Links links={r.links} topics={topics} courseId={course.id}/>}

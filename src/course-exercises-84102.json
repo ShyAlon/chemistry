@@ -1,7 +1,85 @@
 {
  "course": "84102",
- "intro": "לכל שאלה בתרגילי הבית מופיע הפריט באתר שמכסה אותה. כל קישור פותח את התרגיל הפתור או את שאלת הבוחן עצמם.",
+ "intro": "כאן מרוכזים תרגילים מקוריים וקישורים לפריטי תרגול לפי נושא. הקישורים פותחים תרגילים פתורים, שאלות בוחן או הסברים.",
  "sheets": [
+  {
+   "id": "original-practice",
+   "title": "תרגול מקורי: קשרים ומבנה מולקולרי",
+   "rows": [
+    {
+     "ref": "practice-1",
+     "label": "סריג יוני וקשרים בתוך יון",
+     "use": "original-practice",
+     "links": [
+      {
+       "topic": "P14",
+       "kind": "worked",
+       "id": "5"
+      }
+     ]
+    },
+    {
+     "ref": "practice-2",
+     "label": "המטען בקצה של מערכת מצומדת",
+     "use": "original-practice",
+     "links": [
+      {
+       "topic": "P14",
+       "kind": "worked",
+       "id": "6"
+      }
+     ]
+    },
+    {
+     "ref": "practice-3",
+     "label": "מצורת הקשר למומנט הדיפול הכולל",
+     "use": "original-practice",
+     "links": [
+      {
+       "topic": "P15",
+       "kind": "worked",
+       "id": "8"
+      }
+     ]
+    },
+    {
+     "ref": "practice-4",
+     "label": "דיאגרמת ערכיות של ברום והקטיון שלו",
+     "use": "original-practice",
+     "links": [
+      {
+       "topic": "P15",
+       "kind": "worked",
+       "id": "9"
+      }
+     ]
+    },
+    {
+     "ref": "practice-5",
+     "label": "הוספת אלקטרון לזוג אטומים שונים",
+     "use": "original-practice",
+     "links": [
+      {
+       "topic": "P16",
+       "kind": "worked",
+       "id": "5"
+      }
+     ]
+    },
+    {
+     "ref": "practice-6",
+     "label": "מה משתנה כשמוציאים אלקטרון לא קושר?",
+     "use": "original-practice",
+     "links": [
+      {
+       "topic": "P17",
+       "kind": "worked",
+       "id": "7"
+      }
+     ]
+    }
+   ]
+  },
   {
    "id": "hw1",
    "title": "תרגיל בית 1: המרת יחידות וקרינה אלקטרומגנטית",

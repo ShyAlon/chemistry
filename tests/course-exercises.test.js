@@ -114,15 +114,28 @@ const inorg=JSON.parse(fs.readFileSync(new URL('../src/course-exercises-84102.js
 const inorgCourse=catalogue.courses.find(c=>c.id==='84102');
 test('Inorganic index: sheets, questions, every link resolves, no locators or topic codes in display text',()=>{
  const expected={hw1:4,hw2:5,hw3:9,hw4:10,hw6:5,hw8:7};
- assert.deepEqual(inorg.sheets.map(s=>s.id),Object.keys(expected));
+ assert.deepEqual(inorg.sheets.map(s=>s.id),['original-practice',...Object.keys(expected)]);
  const check=l=>{const t=inorgCourse.topics.find(x=>x.id===l.topic);assert.ok(t,'topic '+l.topic);const c=t.content||t;
   if(l.kind==='worked')assert.ok(/^\d+$/.test(l.id)&&Number(l.id)>=1&&Number(l.id)<=c.worked.length,'worked '+l.topic+'/'+l.id);
   else if(l.kind==='quiz')assert.ok(c.quiz.some(q=>String(q.id)===l.id),'quiz '+l.topic+'/'+l.id);
   else assert.ok(c.theory.some(b=>b.id===l.id),'theory '+l.topic+'/'+l.id)};
- for(const s of inorg.sheets){
+ for(const s of inorg.sheets.filter(s=>s.id!=='original-practice')){
   assert.deepEqual(s.rows.map(r=>r.ref),Array.from({length:expected[s.id]},(_,i)=>'Q'+(i+1)),s.id);
   for(const r of s.rows){assert.ok(r.links.length>0,s.id+r.ref);r.links.forEach(check);assert.doesNotMatch(r.label,/\b(?:G|P|E|SS)\d{1,2}\b|שקף|עמוד/)}
   assert.doesNotMatch(s.title,/\b(?:G|P|E|SS)\d{1,2}\b|שקף|עמוד/);
+ }
+});
+
+test('Inorganic original practice lists the six reviewed examples once without implying source-question coverage',()=>{
+ const fixture=JSON.parse(fs.readFileSync(new URL('./fixtures/inorganic-six-practice.json',import.meta.url),'utf8'));
+ const expected=Object.entries(fixture).flatMap(([topic,{additions}])=>additions.map(({i,title})=>({topic,i,title})));
+ const sheet=inorg.sheets[0];assert.equal(sheet.id,'original-practice');assert.equal(sheet.rows.length,6);
+ const prior=new Set(inorg.sheets.slice(1).flatMap(s=>s.rows.flatMap(r=>r.links.map(l=>`${l.topic}/${l.kind}/${l.id}`))));
+ for(const [index,{topic,i,title}] of expected.entries()){
+  const row=sheet.rows[index],ex=inorgCourse.topics.find(t=>t.id===topic).content.worked[i-1];
+  assert.equal(ex.title,title);
+  assert.deepEqual(row,{ref:`practice-${index+1}`,label:title.replace(/^תרגול: /u,''),use:'original-practice',links:[{topic,kind:'worked',id:String(i)}]});
+  assert.ok(!prior.has(`${topic}/worked/${i}`));
  }
 });
 

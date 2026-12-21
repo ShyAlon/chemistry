@@ -55,8 +55,26 @@ try{
  for(const width of [320,390,1280]){
   await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
   await navigate('#course/84102');await wait(`!!document.querySelector('a[href="#course/84102/exercises"]')`);
-  await navigate('#course/84102/exercises');await wait(`document.querySelectorAll('.cx-sheet').length===6`);await noOverflow();await shot('inorg-index-'+width);
+  await navigate('#course/84102/exercises');await wait(`document.querySelectorAll('.cx-sheet').length===7`);await noOverflow();await shot('inorg-index-'+width);
   assert.ok(await js(`[...document.querySelectorAll('.cx-sheet a')].every(a=>a.getAttribute('href').startsWith('#course/84102/'))`));
+  await js(`document.querySelector('#cx-original-practice > summary').click();true`);
+  const original=await js(`[...document.querySelectorAll('#cx-original-practice .cx-row')].map(r=>({label:r.querySelector('strong').textContent,href:r.querySelector('a').getAttribute('href'),kind:r.querySelector('.cx-chip').textContent}))`);
+  assert.deepEqual(original.map(r=>r.href),['P14/worked/5','P14/worked/6','P15/worked/8','P15/worked/9','P16/worked/5','P17/worked/7'].map(x=>'#course/84102/'+x));
+  assert.ok(original.every(r=>r.kind==='תרגול מקורי'));await noOverflow();await shot('inorg-original-'+width);
+  for(const [i,{label,href}] of original.entries()){
+   const number=href.split('/').at(-1),item='#worked-'+number;
+   // Follow actual index anchors; assert the landing without test-side scrolling.
+   await navigate('#course/84102/exercises');
+   await js(`document.querySelector('#cx-original-practice').open=true;document.querySelectorAll('#cx-original-practice .cx-row a')[${i}].click();true`);
+   const headingVisible=`return (()=>{const item=document.querySelector(${JSON.stringify(item)}),h=item?.querySelector('h3');if(!h||document.activeElement!==item||location.hash!==${JSON.stringify(href)})return false;
+    const r=h.getBoundingClientRect(),roof=Math.max(0,...[...document.querySelectorAll('.header,.reader-strip,.pwa-back')].map(e=>e.getBoundingClientRect().bottom)),floor=document.querySelector('.site-footer')?.getBoundingClientRect().top??innerHeight;
+    const y=r.top+Math.min(12,r.height/2),x=r.left+r.width/2;return r.top>=roof+1&&r.bottom<=Math.min(floor,innerHeight)&&h.contains(document.elementFromPoint(x,y));})();`;
+   try{await wait(headingVisible);}catch(error){console.error(await js(`const item=document.querySelector(${JSON.stringify(item)}),h=item?.querySelector('h3'),r=h?.getBoundingClientRect();return {active:document.activeElement?.id,scroll:scrollY,heading:r?.toJSON(),header:document.querySelector('.header')?.getBoundingClientRect().toJSON(),footer:document.querySelector('.site-footer')?.getBoundingClientRect().toJSON(),hit:r&&document.elementFromPoint(r.left+r.width/2,r.top+12)?.outerHTML.slice(0,180)};`));throw error;}
+   await js('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true)))))');assert.ok(await js(headingVisible),href);
+   assert.ok(await js(`document.querySelector(${JSON.stringify(item)}).innerText.includes(${JSON.stringify(label)})`),label);
+   if(href.includes('/P15/worked/8')){await noOverflow();await shot('inorg-original-worked-'+width);}
+   if(width!==320)await shot('inorg-landing-'+width+'-'+(i+1));
+  }
   await navigate('#course/solid-state');await wait(`!!document.querySelector('a[href="#course/solid-state/exercises"]')`);
   await navigate('#course/solid-state/exercises');await wait(`document.querySelectorAll('.cx-sheet').length===11`);await noOverflow();await shot('ss-index-'+width);
   assert.ok(await js(`[...document.querySelectorAll('.cx-sheet a')].every(a=>a.getAttribute('href').startsWith('#course/solid-state/'))`));
@@ -73,5 +91,5 @@ try{
   assert.equal(await js(`document.querySelectorAll('.worked')[${Number(n)-1}].id`),'worked-'+n);await noOverflow();await shot('gc2-worked-'+width);
  }
  assert.deepEqual(errors,[],'No runtime exceptions on the exercises journey');
- console.log('EXERCISES PASSED: course-home link, 20 sheets, GC2 seven sheets and links, homework 3 rows and links, no uncovered questions in homework 6, worked and quiz deep links, 320/390/1280 without overflow');
+ console.log('EXERCISES PASSED: course-home link, 20 sheets, GC2 sheets and links, six distinct Inorganic original worked links, homework 3 rows and links, no uncovered questions in homework 6, worked and quiz deep links, 320/390/1280 without overflow');
 }finally{ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}

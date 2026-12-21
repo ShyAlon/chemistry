@@ -108,8 +108,8 @@ test('corpus: the set of distinct pill tokens equals the reviewed snapshot',()=>
   const lesson=JSON.parse(fs.readFileSync(new URL('../src/content/'+f,import.meta.url),'utf8'));
   const topic=f.match(/^84102\/topics\/(P1[4-7])\.json$/)?.[1];
   if(!topic){
-   if(/^general-chemistry-2\/topics\/E[89]\.json$/u.test(f)){
-    const worked=lesson.content.worked, newHomework=w=>/^תרגיל בית [34], שאלה /u.test(w.title);
+   if(/^general-chemistry-2\/topics\/E[489]\.json$/u.test(f)){
+    const worked=lesson.content.worked, newHomework=w=>/^(?:תרגיל בית [346]|תרגול 7), שאלה /u.test(w.title);
     for(const w of worked.filter(newHomework)){
      // The structured cards render only prose as pills, never formula blocks or table cells.
      // In particular the as-printed sodium formula is an exercise datum, not an endorsed pill.

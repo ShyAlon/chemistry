@@ -9,14 +9,15 @@
   "locatorScheme": "pdf-page"
  },
  "authoredBy": [
-  "chat-01M877TRRM1K3AAJ49C7A13K0A"
+  "chat-01M877TRRM1K3AAJ49C7A13K0A",
+  "agent-01M89RY0MXDEQWC4Q42F62CKET"
  ],
  "semanticReview": {
   "status": "done",
   "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
   "sourceSha256": "db242da4c0fe35fc9d0d1e3356a86373402c520d7626d66e3610f7a82f1751e1",
-  "contentSha256": "05009cecce7a441e4bfa6c9b072760d31fd80bebdd2c2832bc64672056157292",
-  "unitMapSha256": "b50cac4b69f6d8ed6b75769eab6ab9a192f0359e738b97c8e7214d84e080c766",
+  "contentSha256": "2c9e55019cd7bd3552c3a334c28ad291aa5acf5822a41e28158dfed23198ec54",
+  "unitMapSha256": "6f293073a84fbdb0717c8b543c1de4db2d8bf85c8ad1d7f1b646234851025fea",
   "figuresSha256": "8c6d6338dd237c51eac4471fc0d9d7da122abe7e55913f0d2618fbaf1a424813",
   "adminPagesAttested": [
    16
@@ -946,6 +947,28 @@
     "theory:E4-t46"
    ],
    "rationale": "סימולטור של המחבר: איזה יון של מלח עובר הידרוליזה ואיפה ה-pH, מקבועי הנושא (Kb של אצטט, Kb של אמוניה). אינו שקופית."
+  },
+  {
+   "id": "a14",
+   "targets": [
+    "worked:19",
+    "worked:20",
+    "worked:21",
+    "worked:22"
+   ],
+   "rationale": "Authored study versions of Acids and Bases I Recitation 7 cases. The existing very-dilute strong acid example is linked, not duplicated. No worksheet pages reproduced."
+  },
+  {
+   "id": "a15",
+   "targets": [
+    "worked:23",
+    "worked:24",
+    "worked:25",
+    "worked:26",
+    "worked:27",
+    "worked:28"
+   ],
+   "rationale": "Authored study versions of Acids and Bases I Homework 6. Q2(b) is an alternate, and Q4 links to a pre-existing alternate inverse-ionization example. No worksheet page is reproduced."
   }
  ]
 }

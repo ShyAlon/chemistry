@@ -15,6 +15,7 @@ const USE={'data-and-method':'אותם נתונים ואותה שיטה','method
 export const linkHref=(l,courseId='84101')=>'#course/'+courseId+'/'+l.topic+'/'+l.kind+(l.id?'/'+l.id:'');
 export function linkParts(l,topics){
  const t=topics.find(x=>x.id===l.topic);const name=t?t.name:l.topic;
+ if(l.kind==='theory'&&typeof l.label==='string'&&l.label.trim())return [name,l.label];
  if(l.kind==='worked')return [name,`תרגיל פתור ${l.id}`];
  if(l.kind==='quiz'){const at=t?t.quiz.findIndex(q=>String(q.id)===String(l.id)):-1;return [name,`שאלת בוחן ${at+1}`]}
  return [name,'תיאוריה'];

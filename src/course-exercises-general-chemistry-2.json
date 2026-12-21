@@ -1,6 +1,6 @@
 {
  "course": "general-chemistry-2",
- "intro": "לכל שאלה בתרגילי הכיתה ובתרגולים מופיע הפריט באתר שמכסה אותה. כל קישור פותח את התרגיל הפתור או את שאלת הבוחן עצמם.",
+ "intro": "כאן מוצאים את תרגילי הכיתה, תרגילי הבית והתרגולים של הקורס. כל קישור פותח את התרגיל הפתור או את שאלת הבוחן המתאימים.",
  "sheets": [
   {
    "id": "ex1",
@@ -1289,6 +1289,294 @@
        "topic": "E7",
        "kind": "worked",
        "id": "5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hw3",
+   "title": "תרגיל בית 3: תרמוכימיה",
+   "rows": [
+    {
+     "ref": "Q1",
+     "label": "שאלה 1: קיבול החום של קלורימטר",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "E8",
+       "kind": "worked",
+       "id": "27"
+      }
+     ]
+    },
+    {
+     "ref": "Q2",
+     "label": "שאלה 2: חוק הס: חמצון והידרוגנציה",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "E8",
+       "kind": "worked",
+       "id": "28"
+      }
+     ]
+    },
+    {
+     "ref": "Q3",
+     "label": "שאלה 3: חום ומגיב מגביל",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "E8",
+       "kind": "worked",
+       "id": "29"
+      }
+     ]
+    },
+    {
+     "ref": "Q4",
+     "label": "שאלה 4: חום שריפה מולרי מניסוי קלורימטרי",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "E8",
+       "kind": "worked",
+       "id": "30"
+      }
+     ]
+    },
+    {
+     "ref": "Q5",
+     "label": "שאלה 5: חום שריפת מתאן מנתוני גז",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "E8",
+       "kind": "worked",
+       "id": "31"
+      }
+     ]
+    },
+    {
+     "ref": "Q6",
+     "label": "שאלה 6: מתאן ומתאנול: שני מסלולי אנרגיה",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "E8",
+       "kind": "worked",
+       "id": "32"
+      }
+     ]
+    },
+    {
+     "ref": "Q7",
+     "label": "שאלה 7: חום שנקלט בחמצון חנקן",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "E8",
+       "kind": "worked",
+       "id": "33"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hw4",
+   "title": "תרגיל בית 4: תרמודינמיקה",
+   "rows": [
+    {
+     "ref": "Q1",
+     "label": "שאלה 1: חוק הס: ביטול מינים",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "E8",
+       "kind": "worked",
+       "id": "34"
+      }
+     ]
+    },
+    {
+     "ref": "Q2",
+     "label": "שאלה 2: תרגיל מקוצר",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "E8",
+       "kind": "worked",
+       "id": "35"
+      }
+     ]
+    },
+    {
+     "ref": "Q3",
+     "label": "שאלה 3: חוק הס וערך התהוות תקני",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "E8",
+       "kind": "worked",
+       "id": "36"
+      }
+     ]
+    },
+    {
+     "ref": "Q4",
+     "label": "שאלה 4: סימן של שינוי אנטרופיה",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "E9",
+       "kind": "worked",
+       "id": "25"
+      }
+     ]
+    },
+    {
+     "ref": "Q5",
+     "label": "שאלה 5: ספונטניות לפי טמפרטורה",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "E9",
+       "kind": "worked",
+       "id": "26"
+      }
+     ]
+    },
+    {
+     "ref": "Q6",
+     "label": "שאלה 6: חוק הס עבור אנרגיה חופשית",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "E9",
+       "kind": "worked",
+       "id": "27"
+      }
+     ]
+    },
+    {
+     "ref": "Q7",
+     "label": "שאלה 7: קבוע שיווי משקל ממולים",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "E9",
+       "kind": "worked",
+       "id": "28"
+      }
+     ]
+    },
+    {
+     "ref": "Q8",
+     "label": "שאלה 8: קבוע שיווי משקל בטמפרטורה אחרת",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "E9",
+       "kind": "worked",
+       "id": "29"
+      }
+     ]
+    },
+    {
+     "ref": "Q9",
+     "label": "שאלה 9: מים כבדים: מנקודת רתיחה לשיווי משקל",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "E9",
+       "kind": "worked",
+       "id": "30"
+      }
+     ]
+    },
+    {
+     "ref": "Q10",
+     "label": "שאלה 10: פנטאן: פער בין נוזל לאדים",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "E9",
+       "kind": "worked",
+       "id": "31"
+      }
+     ]
+    },
+    {
+     "ref": "Q11",
+     "label": "שאלה 11: מים בלחץ קבוע: שיווי משקל בין נוזל לאדים",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "E9",
+       "kind": "worked",
+       "id": "32"
+      }
+     ]
+    },
+    {
+     "ref": "Q12",
+     "label": "שאלה 12: שריפת בנזן: אנרגיה חופשית ומצב המים",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "E9",
+       "kind": "worked",
+       "id": "33"
+      }
+     ]
+    },
+    {
+     "ref": "Q13",
+     "label": "שאלה 13: תרגול חלופי בלבד",
+     "use": "original-practice",
+     "links": [
+      {
+       "topic": "E9",
+       "kind": "worked",
+       "id": "34"
+      }
+     ]
+    },
+    {
+     "ref": "Q14",
+     "label": "שאלה 14: זיהוי משוואה שגויה",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "E9",
+       "kind": "worked",
+       "id": "35"
+      }
+     ]
+    },
+    {
+     "ref": "Q15",
+     "label": "שאלה 15: אמוניה: כיוון מההרכב הנתון",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "E9",
+       "kind": "worked",
+       "id": "36"
+      }
+     ]
+    },
+    {
+     "ref": "Q16",
+     "label": "שאלה 16: למה סימן אחד לא מספיק",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "E9",
+       "kind": "worked",
+       "id": "37"
       }
      ]
     }

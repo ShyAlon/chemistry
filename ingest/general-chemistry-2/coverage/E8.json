@@ -24,14 +24,15 @@
  },
  "authoredBy": [
   "chat-01M877TRRM1K3AAJ49C7A13K0A",
-  "agent-01M8PAM8CJHSTG6R35CGBNGH39"
+  "agent-01M8PAM8CJHSTG6R35CGBNGH39",
+  "agent-01M89RY0MXDEQWC4Q42F62CKET"
  ],
  "semanticReview": {
   "status": "done",
   "reviewer": "01M8GEVBDSEA5PPXE7N970KQYF",
   "sourceSha256": "c20933f5d5a38663503baf32a085a30696310db8fe7a6a5237e820151cafd569",
-  "contentSha256": "f8d3e96c1d961c318cdfc3599fde19f4b35ba7460e24a3dc45aec93785d093d1",
-  "unitMapSha256": "0e120014d14cd5f81886e3b2387b01335ad963f1fcef12feff3a1d54b2f073b9",
+  "contentSha256": "63c912b7e82df35eaad038bcee99fab1a366bedd02dbf48359cf612f773288a1",
+  "unitMapSha256": "f33d8260ee64eb1068c11e549e202e9c30bfdf0a11d24b9053de5486145217bf",
   "figuresSha256": "f5ccb503bd8aa4dac643d20a030f9e516ed2a45f552283a63774f19a8f5c5962",
   "adminPagesAttested": [
    1
@@ -1288,6 +1289,22 @@
     "worked:26"
    ],
    "rationale": "Original worked example combining water formation and vaporization at about 298 K. Phase-change context is traced to deck pp44–45; the exercise states its own given data."
+  },
+  {
+   "id": "a14",
+   "targets": [
+    "worked:27",
+    "worked:28",
+    "worked:29",
+    "worked:30",
+    "worked:31",
+    "worked:32",
+    "worked:33",
+    "worked:34",
+    "worked:35",
+    "worked:36"
+   ],
+   "rationale": "Authored worked adaptations for the course homework index. No original worksheet pages are reproduced; prompt changes and alternate practice are labeled in the course index."
   }
  ],
  "supportingSources": [

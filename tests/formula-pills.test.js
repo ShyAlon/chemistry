@@ -107,7 +107,19 @@ test('corpus: the set of distinct pill tokens equals the reviewed snapshot',()=>
  for(const f of fs.readdirSync(new URL('../src/content/',import.meta.url),{recursive:true}).filter(f=>f.endsWith('.json'))){
   const lesson=JSON.parse(fs.readFileSync(new URL('../src/content/'+f,import.meta.url),'utf8'));
   const topic=f.match(/^84102\/topics\/(P1[4-7])\.json$/)?.[1];
-  if(!topic){walk(lesson);continue;}
+  if(!topic){
+   if(/^general-chemistry-2\/topics\/E[89]\.json$/u.test(f)){
+    const worked=lesson.content.worked, newHomework=w=>/^תרגיל בית [34], שאלה /u.test(w.title);
+    for(const w of worked.filter(newHomework)){
+     // The structured cards render only prose as pills, never formula blocks or table cells.
+     // In particular the as-printed sodium formula is an exercise datum, not an endorsed pill.
+     walk(w.title);
+     for(const b of [...w.recitationPrompt,...w.recitationSolution].filter(b=>b.type==='text'))walk(b.text);
+    }
+    lesson.content.worked=worked.filter(w=>!newHomework(w));
+   }
+   walk(lesson);continue;
+  }
   // These six pinned exercises separate rendered prose from display equations.
   // The JSX renderer pillifies answer paragraphs, but not a Formula display.
   // A structured prompt likewise renders its formula as a display, not prose.
@@ -221,4 +233,11 @@ test('rendered lists keep their guards: single letters, pairs, quantities and ch
 test('rendered text equals the authored text with the tags removed',()=>{
  for(const t of ['תרכובת מכילה C, H, Cl ו-O בלבד.','מתכות (Cr ו־Sn) כאן','ל-Cu, Ag, Au או Pt'])
   assert.equal(html(React.createElement(ScientificText,{runs:[t]})).replace(/<[^>]*>/g,'').replace(/[\u2066-\u2069]/g,''),t);
+});
+
+test('GC2 Homework 3 naphthalene and thymol pills report the expected molar masses',()=>{
+ for(const [formula,mass] of [['C₁₀H₈',128.17],['C₁₀H₁₄O',150.22]]){
+  assert.deepEqual(rendered('הנוסחה '+formula+' מופיעה בשאלה'),[formula]);
+  assert.equal(formulaMolarMass(formula),mass);
+ }
 });

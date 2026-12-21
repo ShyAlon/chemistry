@@ -114,12 +114,12 @@ const inorg=JSON.parse(fs.readFileSync(new URL('../src/course-exercises-84102.js
 const inorgCourse=catalogue.courses.find(c=>c.id==='84102');
 test('Inorganic index: sheets, questions, every link resolves, no locators or topic codes in display text',()=>{
  const expected={hw1:4,hw2:5,hw3:9,hw4:10,hw6:5,hw8:7,rec11:3,hw11:4};
- assert.deepEqual(inorg.sheets.map(s=>s.id),['original-practice',...Object.keys(expected)]);
+ assert.deepEqual(inorg.sheets.map(s=>s.id),['original-practice','original-practice-models',...Object.keys(expected)]);
  const check=l=>{const t=inorgCourse.topics.find(x=>x.id===l.topic);assert.ok(t,'topic '+l.topic);const c=t.content||t;
   if(l.kind==='worked')assert.ok(/^\d+$/.test(l.id)&&Number(l.id)>=1&&Number(l.id)<=c.worked.length,'worked '+l.topic+'/'+l.id);
   else if(l.kind==='quiz')assert.ok(c.quiz.some(q=>String(q.id)===l.id),'quiz '+l.topic+'/'+l.id);
   else assert.ok(c.theory.some(b=>b.id===l.id),'theory '+l.topic+'/'+l.id)};
- for(const s of inorg.sheets.filter(s=>s.id!=='original-practice')){
+ for(const s of inorg.sheets.filter(s=>!s.id.startsWith('original-practice'))){
   assert.deepEqual(s.rows.map(r=>r.ref),Array.from({length:expected[s.id]},(_,i)=>'Q'+(i+1)),s.id);
   for(const r of s.rows){assert.ok(r.links.length>0,s.id+r.ref);r.links.forEach(check);assert.doesNotMatch(r.label,/\b(?:G|P|E|SS)\d{1,2}\b|שקף|עמוד/)}
   assert.doesNotMatch(s.title,/\b(?:G|P|E|SS)\d{1,2}\b|שקף|עמוד/);
@@ -207,4 +207,16 @@ test('Inorganic Recitation and Homework 11 point to seven distinct P17 adaptatio
  assert.match(JSON.stringify(w[14].recitationPrompt),/C\[d\]–N=CH\[e\]–N\(H\)–C\[c\]=C\[d\]/u);
  assert.match(JSON.stringify(w[15].recitationPrompt),/ההכלאה של כל אטום מסומן/u);
  assert.match(JSON.stringify(w[16].recitationPrompt),/ציקלוהקסאן.*ציקלוהקסנון/u);
+});
+
+test('the two original models append to P14/P15 and preserve the six reviewed links',()=>{
+ const inorg=JSON.parse(fs.readFileSync(new URL('../src/course-exercises-84102.json',import.meta.url),'utf8'));
+ const model=inorg.sheets.find(s=>s.id==='original-practice-models');
+ assert.deepEqual(model.rows.map(r=>r.links[0]),[{topic:'P14',kind:'worked',id:'11'},{topic:'P15',kind:'worked',id:'16'}]);
+ for(const [i,{label,links:[target]}] of model.rows.entries()){
+  const t=JSON.parse(fs.readFileSync(new URL(`../src/content/84102/topics/${target.topic}.json`,import.meta.url),'utf8'));
+  const e=t.content.worked[Number(target.id)-1];assert.equal(e.title,label);assert.equal(e.originalPractice,true);
+  assert.equal(e.recitationPrompt.filter(b=>b.type==='practiceDiagram').length,i);
+  assert.equal(e.recitationSolution.filter(b=>b.type==='practiceDiagram').length,1-i);
+ }
 });

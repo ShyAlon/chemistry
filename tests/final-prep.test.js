@@ -26,6 +26,18 @@ function revertReviewedInorganicLegacy(topic){
  }
 }
 
+// Preserve the exact #291 W5 and historical catalogue attestations underneath
+// the independently reviewed copy edit. Leave every other field in those checks.
+function revertP16Worked5Grammar(topic){
+ if(topic.id!=='P16')return;
+ const w=topic.content.worked[4];
+ assert.equal(w.title,inorganicPractice.P16.additions[0].title);
+ assert.equal(createHash('sha256').update(JSON.stringify(w)).digest('hex'),'27cbfb136adecb89dbdcb6c4f8b9f8f112767700ed87daaa0ebf51c808d16d8e','P16 worked 5 exact grammar correction');
+ const b=w.solutionBlocks[0];
+ b.text=b.text.replace('נמוכות יותר בצד שלו','נמוך יותר בצד שלו');
+ assert.equal(createHash('sha256').update(JSON.stringify(w)).digest('hex'),inorganicPractice.P16.additions[0].sha256,'P16 worked 5 matches #291 after reverting only the grammar');
+}
+
 const catalogue=structuredClone(catalogueSource);
 const course=catalogue.courses.find(c=>c.id==='84101');
 const topic=id=>course.topics.find(t=>t.id===id);
@@ -58,6 +70,7 @@ test('the Inorganic practice batch adds only the exact six worked examples to P1
  assert.deepEqual(Object.values(inorganicPractice).map(t=>t.additions.length),[2,2,1,1]);
  for(const [id,{baseSha256,additions}] of Object.entries(inorganicPractice)){
   const topic=JSON.parse(readFileSync(new URL(`../src/content/84102/topics/${id}.json`,import.meta.url),'utf8'));
+  revertP16Worked5Grammar(topic);
   revertOrbitalGuide(topic);
   const previous=topic.content.worked.length-additions.length;
   assert.deepEqual(additions.map(a=>a.i),additions.map((_,j)=>previous+j+1),id+': additions must be at the end');
@@ -70,7 +83,7 @@ test('the Inorganic practice batch adds only the exact six worked examples to P1
 
 test('final preparation is append-only on exact reviewed main; every other byte of the parsed catalogue is retained',()=>{
  const original=structuredClone(catalogue);
- for(const t of original.courses.find(c=>c.id==='84102').topics)revertOrbitalGuide(t);
+ for(const t of original.courses.find(c=>c.id==='84102').topics){revertP16Worked5Grammar(t);revertOrbitalGuide(t);}
  // Only P16 survives this older global fixture. Revert its exact later text edits before position-based historical substitutions.
  revertReviewedInorganicLegacy(original.courses.find(c=>c.id==='84102').topics.find(t=>t.id==='P16'));
  // 84102/P16 gained three additive blocks (P16-t59, P16-t60 stepped MO figures, P16-t61 paramagnetic/diamagnetic definition) after this snapshot. They are additive and sit mid-lesson, and the

@@ -30,15 +30,16 @@
  },
  "authoredBy": [
   "chat-01M8PAM8C1VTAM6AY1CBMV50N1",
-  "codex-orbital-expansion-2026-12-19"
+  "codex-orbital-expansion-2026-12-19",
+  "inorganic-original-practice-2026-12-21"
  ],
  "semanticReview": {
   "status": "done",
   "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
   "sourceSha256": "1a3ab35cedb9fca723d7679bb5d541d67a666d0ae3bfadb4b26eb65c73803a68",
-  "contentSha256": "879597399efd6e8a4fc3645ff4f0a00440e50736e343d6df4932feee06ffa226",
-  "unitMapSha256": "e45a73080144aa26eca76d2c86f374cfee3001abc8fd05a002e7ec9d4cceaefd",
-  "figuresSha256": "eaae99e49b0edf1b168b3abb4facaaebd61fe1060c724afe1ce1e58e7598ef49",
+  "contentSha256": "c2d655a8614de24d83cfd6b1d6d51058b6ac240dc969aa364ad3650cded91746",
+  "unitMapSha256": "493504ae22cbaa2b74818e20598188b465463b6b7a573a5ed53086c185f03c0d",
+  "figuresSha256": "accf6ed4cc4ed276a842de8ce40700a1914ea18e0c7b0c1cc4cac661ad34f62e",
   "adminPagesAttested": [
    1,
    72,
@@ -4069,6 +4070,13 @@
     "worked:10"
    ],
    "rationale": "Original explanatory expansion: comparison tables, independently counted MO/VSEPR examples and schematic figures. Added teaching material, not new source-question coverage; independent review pending."
+  },
+  {
+   "id": "a9",
+   "targets": [
+    "worked:11"
+   ],
+   "rationale": "Original practice: complete and compare two CHNO connectivities using Lewis structures and formal charges. No source question or figure is reproduced or claimed as covered."
   }
  ],
  "supportingSources": [

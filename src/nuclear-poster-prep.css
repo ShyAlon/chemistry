@@ -1,0 +1,15 @@
+.nuclear-poster-prep .paper-hero{padding-block-end:.2rem}
+.nuclear-poster-prep :is(h2,h3){margin-block-end:.45rem}
+.nuclear-poster-prep :is(.paper-opening,.nuclear-poster-evidence,.nuclear-poster-rehearsal){margin-block:1.4rem 2rem}
+.nuclear-poster-opening{border-inline-start:3px solid var(--accent)}
+.nuclear-poster-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-block:.75rem}
+.nuclear-poster-metric{padding:clamp(.85rem,2.5vw,1.4rem);min-width:0}
+.nuclear-poster-metric h3{margin-block-start:.25rem}
+.nuclear-poster-metric strong{display:block;color:var(--accent);font-size:1.2rem}
+.nuclear-poster-metric strong bdi{white-space:nowrap}
+.nuclear-poster-question{margin-block:.6rem;padding:.2rem clamp(.75rem,2vw,1.1rem)}
+.nuclear-poster-question summary{min-height:44px;padding-block:.55rem;box-sizing:border-box;cursor:pointer;font-weight:650}
+.nuclear-poster-question summary:is(:hover,:focus-visible){color:var(--accent)}
+.nuclear-poster-question .solution{margin-block:.35rem .65rem;padding-block:.55rem}
+.nuclear-poster-sources a{overflow-wrap:anywhere}
+@media(max-width:680px){.nuclear-poster-grid{grid-template-columns:minmax(0,1fr)}}

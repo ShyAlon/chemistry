@@ -39,6 +39,7 @@ try{
  const geometry=async()=>{const g=await js(`({w:innerWidth,scroll:document.documentElement.scrollWidth,footer:document.querySelector('.site-footer').getBoundingClientRect().bottom,height:innerHeight})`);assert.ok(g.scroll<=g.w+1,JSON.stringify(g));assert.ok(Math.abs(g.footer-g.height)<2,JSON.stringify(g))};
  const clickTab=async n=>{await js(`document.querySelectorAll('.paper-tabs button')[${n}].click();true`);await wait(`document.querySelectorAll('.paper-tabs button')[${n}].getAttribute('aria-current')==='step'`)};
  const nuclearRoute='course/nuclear/papers/co2-to-co';
+ const posterRoute=nuclearRoute+'/poster';
  const perovskiteRoute='course/nano/papers/perovskite-tandem-2025';
  const center=async selector=>{
   const sel=JSON.stringify(selector);
@@ -196,6 +197,30 @@ try{
   await wait(`document.querySelector('.app')?.dataset.route==='${nuclearRoute}'&&!!document.querySelector('.nuclear-cell')`);
   await geometry();
   await checkGlossary('nuclear',width);
+  await js(`document.querySelector('.paper-hero .nuclear-poster-link').click();true`);
+  await wait(`document.querySelector('.app')?.dataset.route==='${posterRoute}'&&!!document.querySelector('.nuclear-poster-prep')`);
+  await geometry();
+  assert.equal(await js(`document.querySelectorAll('.nuclear-poster-metric').length`),4);
+  assert.equal(await js(`document.querySelectorAll('.nuclear-poster-question:not([open])').length`),6);
+  assert.equal(await js(`document.querySelector('.nuclear-poster-prep').innerText.includes(document.querySelector('.nuclear-poster-question .solution p').textContent)`),false);
+  await shot('nuclear-poster-prep-'+width);
+  await center('.nuclear-poster-metric:nth-child(2)');await shot('nuclear-poster-evidence-'+width);
+  for(let i=1;i<=6;i++){
+   const summary='.nuclear-poster-rehearsal details:nth-of-type('+i+') summary';
+   const sel=JSON.stringify(summary);
+   await js(`document.querySelector(${sel}).click();true`);
+   assert.ok(await js(`document.querySelector(${sel}).parentElement.open`));
+   if(i===4){await center(summary);await shot('nuclear-poster-reveal-'+width);}
+   await js(`document.querySelector(${sel}).click();true`);
+   assert.equal(await js(`document.querySelector(${sel}).parentElement.open`),false);
+  }
+  assert.equal(await js(`localStorage.getItem('spectra-course-nuclear-progress-v1')`),progress);
+  await js(`document.querySelector('.nuclear-poster-prep .back').click();true`);
+  await wait(`document.querySelector('.app')?.dataset.route==='course/nuclear/E10'&&!!document.querySelector('.topic-page .nuclear-poster-link')`);
+  await js(`document.querySelector('.topic-page .nuclear-poster-link').click();true`);
+  await wait(`!!document.querySelector('.nuclear-poster-prep')`);
+  await js(`document.querySelector('.nuclear-poster-sources .secondary').click();true`);
+  await wait(`document.querySelector('.app')?.dataset.route==='${nuclearRoute}'&&!!document.querySelector('.nuclear-cell')`);
   assert.equal(await js(`document.querySelector('.paper-next a').getAttribute('href')`),'#course/nuclear');
   assert.equal(await js(`!!document.querySelector('.paper-next .secondary')`),false);
   assert.deepEqual(await js(`[...document.querySelectorAll('.paper-reading h2')].slice(0,3).map(h=>h.textContent.trim().replace('ⓘ',''))`),['תקציר','מוטיבציה','מה לוקחים מהמאמר']);
@@ -267,6 +292,7 @@ try{
   await navigate('#'+route);await wait(`!!document.querySelector('.paper-reading')`);await clickTab(1);await wait(`document.querySelectorAll('.paper-evidence').length===4`);await clickTab(2);await js(`document.querySelector('.paper-reveal').click();true`);await wait(`!!document.querySelector('[aria-label="נקודות בדיקה"]')`);
   assert.equal(await js(`localStorage.getItem('spectra-course-nano-progress-v1')`),stored);
  }
+ await navigate('#'+posterRoute);await wait(`document.querySelectorAll('.nuclear-poster-question').length===6`);
  assert.deepEqual(errors,[],'No runtime exceptions on paper journeys');
  console.log('PAPERS PASSED: Nuclear and three Nano routes; 320/390/1280; Nuclear and tandem search, back links, figures, disclosures and controls; 28 oral reveals per viewport; figure stations and worked answers; unchanged progress; no overflow; real service-worker offline reloads.');
 }finally{ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}

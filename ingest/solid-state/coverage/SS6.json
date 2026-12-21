@@ -23,14 +23,16 @@
   ]
  },
  "authoredBy": [
-  "agent-01M8PAM8CJHSTG6R35CGBNGH39"
+  "agent-01M8PAM8CJHSTG6R35CGBNGH39",
+  "codex-solid-state-elaboration",
+  "agent-01MAC9TQF4DR8B1XRJ88QB9VNZ"
  ],
  "semanticReview": {
   "status": "done",
   "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
   "sourceSha256": "642e4003b7d578d344c551260423eaa889060a5c1a6029d6665d308b6b10948e",
-  "contentSha256": "15bea4ceef8c1afcbe4e02cdfcf10d8a15a49bbe661296387bed3a6d96fcd6e6",
-  "unitMapSha256": "948be962052d1992bc22b986f3cd6f989c47661e96eed2f6e833cc35bccf47bd",
+  "contentSha256": "8b83f4158db9ab43a1a68d6a420828d437bf01303c05785659b8f65949c267eb",
+  "unitMapSha256": "6b354b36b7aa63af8a2d41135edeefa789e4221bca5229032f68fca2db85697a",
   "figuresSha256": "f9fcca9a41bc6df6026837e632359cff549e9d5ef73c38dfc2a9fccb54a69ebb",
   "adminPagesAttested": [
    10,
@@ -518,6 +520,21 @@
    "rationale": "הדגשה זהירה שהפליטה הקרינתית מותנית (למשל מלמ עקיף); ניסוח מקורי של השיעור מעבר לשקפים",
    "targets": [
     "theory:SS6-t08"
+   ]
+  },
+  {
+   "id": "a2",
+   "rationale": "הרחבה לימודית מקורית: הסברים פיזיקליים, הנחות, בדיקות יחידות ודוגמה פתורה נוספת. אינה טענה לכיסוי יחידת מקור חדשה.",
+   "targets": [
+    "theory:SS6-depth-01",
+    "theory:SS6-depth-02",
+    "theory:SS6-depth-03",
+    "theory:SS6-depth-04",
+    "theory:SS6-depth-05",
+    "theory:SS6-depth-06",
+    "theory:SS6-depth-07",
+    "theory:SS6-depth-08",
+    "worked:6"
    ]
   }
  ]

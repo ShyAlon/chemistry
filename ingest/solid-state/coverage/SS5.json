@@ -17,14 +17,16 @@
   ]
  },
  "authoredBy": [
-  "agent-01M8PAM8CJHSTG6R35CGBNGH39"
+  "agent-01M8PAM8CJHSTG6R35CGBNGH39",
+  "codex-solid-state-elaboration",
+  "agent-01MAC9TQF4DR8B1XRJ88QB9VNZ"
  ],
  "semanticReview": {
   "status": "done",
   "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
   "sourceSha256": "a24d3316006334357f3d7ce7dfd119be95dfcc1751fb30c26378c08751296b13",
-  "contentSha256": "bdd0f747a1402f935886630f7d21bf991e058ff39d5ade3830722d810a52c83d",
-  "unitMapSha256": "4f9576d1dfe5f316161990a072185622c3327aba13a309cc435aec15fa8e9cda",
+  "contentSha256": "c28c8fcbcf9d6a6ddec5e23cd1f1e01541a3bec34595af097d9e68e3e68b42e4",
+  "unitMapSha256": "9a3d574d042480a6b4f1a77c6935190970278e3957cfd98e2eac491c26d1c497",
   "figuresSha256": "09f76981aba86a78888f8a2105db1fbd29f7c6e2a34faf8beb1ca49c67eb78d1",
   "adminPagesAttested": []
  },
@@ -168,6 +170,21 @@
    "rationale": "דוגמת Pd ו-Sn מתכתי נוספה בעקבות בוחן הפופ ב-TA6 (ממופה מ-SS8); אין מקור בטווח SS5",
    "targets": [
     "theory:SS5-t19"
+   ]
+  },
+  {
+   "id": "a6",
+   "rationale": "הרחבה לימודית מקורית: הסברים פיזיקליים, הנחות, בדיקות יחידות ודוגמה פתורה נוספת. אינה טענה לכיסוי יחידת מקור חדשה.",
+   "targets": [
+    "theory:SS5-depth-01",
+    "theory:SS5-depth-02",
+    "theory:SS5-depth-03",
+    "theory:SS5-depth-04",
+    "theory:SS5-depth-05",
+    "theory:SS5-depth-06",
+    "theory:SS5-depth-07",
+    "theory:SS5-depth-08",
+    "worked:4"
    ]
   }
  ]

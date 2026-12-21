@@ -1,3 +1,16 @@
-/* The chat button and the focus timer float above the page; leave room at the
-   bottom of the scroll area so they never cover content, on every route. */
-.app{padding-bottom:104px}
+/* Leave the floating controls' clearance inside the scrolling content and before
+   the sticky footer. Padding the app itself leaves a gutter below the footer,
+   pulling it up away from the viewport edge when the page reaches its end. */
+.floating-clearance{flex:0 0 104px}
+@media print{.floating-clearance{display:none}}
+
+/* Short landscape: reserve the bottom bar for its own copy, including while
+   the player and chat buttons are fully opaque. Their panels use the same
+   clearance and stay between the app chrome. */
+@media screen and (orientation:landscape) and (max-height:520px){
+ .app{--floating-bottom:calc(var(--chrome-footer) + 8px);--chat-panel-bottom:calc(var(--floating-bottom) + 72px)}
+ .app .chat-fab,.app .pomo{bottom:var(--floating-bottom)}
+ .app .chat-panel{bottom:var(--chat-panel-bottom);max-height:calc(100dvh - var(--chat-panel-bottom) - var(--chrome-header) - var(--notice-h,0px) - 8px)}
+ .app .chat-scroll,.app .adult-declare{min-height:0;overflow-y:auto}
+ .app .pomo,.app .pomo:has(.pomo-toast:not(:empty)){max-height:calc(100dvh - var(--floating-bottom) - var(--chrome-header) - var(--notice-h,0px) - 8px)}
+}

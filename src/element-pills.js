@@ -1,7 +1,7 @@
 import React from 'react';
 import {createPortal} from 'react-dom';
 import {elements} from './reference-data.js';
-import {lewisFor,val} from './lewis.js';
+import {lewisFor,lewisForGroup,val} from './lewis.js';
 import {ionicNotation,ionicSpecies} from './ionic-notation.js';
 import {LewisSvg,plan as lewisPlan} from './lewis-svg.js';
 // Element pills: an isotope written in prose (²³⁸U, U-235) becomes one small left-to-right pill, so Hebrew text around it
@@ -43,7 +43,7 @@ const FORMULA_CAND=new RegExp(`(?<![A-Za-z₀-₉])${FIRST}(?:[−=≡–]?[₀-
 const ROMAN_GROUP=/\((?:I{1,3}|IV|VI{0,3}|IX|V|X)\)/; // oxidation states: Fe(III), Mn(VII), P(V)
 const SUBD='₀₁₂₃₄₅₆₇₈₉';
 // Split one string into text and formula pieces: [text|{formula,text}].
-function scanFormulas(text){
+function scanFormulas(text,prefix=''){
  if(typeof text!=='string'||!/[A-Z]/.test(text))return [text];
  const out=[];let at=0;
  for(const m of text.matchAll(FORMULA_CAND)){
@@ -68,8 +68,9 @@ function scanFormulas(text){
    if(internal.some(seg=>!/^[0-9₀-₉]/.test(seg)&&!/[₀-₉]/.test(seg)))continue;
   }
   const hasSub=/[₀-₉]/.test(s),mark=/[·⁺⁻]/.test(s),distinct=new Set(toks).size;
-  if(distinct===1){ // a homonuclear molecule (allowlist) or a single-element ion; bare symbols stay prose
-   if(!FORMULA_HOMO.has(s)&&!(mark&&!/·/.test(s)))continue;
+  if(distinct===1){ // a bare symbol is a group only when introduced as one
+   const bareGroup=s===toks[0]&&isGroupContext(prefix+text.slice(0,m.index));
+   if(!FORMULA_HOMO.has(s)&&!(mark&&!/·/.test(s))&&!bareGroup)continue;
   }
   if(m.index>at)out.push(text.slice(at,m.index));
   out.push({formula:s,text:s});at=m.index+s.length;
@@ -89,21 +90,21 @@ const LIST_R1=new RegExp(`\\(\\s*(${SYM}(?:\\s*,\\s*${SYM}|${CONJ}${SYM})+)\\s*\
 const LIST_R2=new RegExp(`(?<![A-Za-z0-9₀-₉_/·.=(\\[]|[A-Za-z]\\s*,\\s*)(${SYM}(?:\\s*,\\s*${SYM})+(?:\\s+ו[-־]?${SYM})?)(?![A-Za-z0-9₀-₉¹²³⁰-⁹⁺⁻_/·=)\\]])`,'g');
 function symbolItems(list){return [...list.matchAll(/[A-Z][a-z]?/g)].map(m=>({sym:m[0],i:m.index}))}
 function listOk(list,two){const it=symbolItems(list);return it.every(x=>BY_SYMBOL.has(x.sym))&&(!two||(it.length>=3&&it.some(x=>x.sym.length===2)))}
-export function formulaPieces(text){
+export function formulaPieces(text,{prefix=''}={}){
  if(typeof text!=='string'||!/[A-Z]/.test(text))return [text];
  const hits=[];
  for(const m of text.matchAll(LIST_R1)){if(listOk(m[1],false)){const base=m.index+m[0].indexOf(m[1]);hits.push({base,list:m[1],end:m.index+m[0].length})}}
  for(const m of text.matchAll(LIST_R2)){if(listOk(m[1],true)&&!hits.some(h=>m.index<h.end&&m.index+m[0].length>h.base))hits.push({base:m.index,list:m[1],end:m.index+m[0].length})}
- if(!hits.length)return scanFormulas(text);
+ if(!hits.length)return scanFormulas(text,prefix);
  hits.sort((a,b)=>a.base-b.base);
  const out=[];let at=0;
  const push=x=>{if(typeof x==='string'){if(typeof out.at(-1)==='string')out[out.length-1]+=x;else out.push(x)}else out.push(x)};
  for(const h of hits){
-  for(const x of scanFormulas(text.slice(at,h.base)))push(x);
+  for(const x of scanFormulas(text.slice(at,h.base),prefix+text.slice(0,at)))push(x);
   let cur=0;for(const it of symbolItems(h.list)){if(it.i>cur)push(h.list.slice(cur,it.i));push({formula:it.sym,text:it.sym});cur=it.i+it.sym.length}
   at=h.base+h.list.length;
  }
- for(const x of scanFormulas(text.slice(at)))push(x);
+ for(const x of scanFormulas(text.slice(at),prefix+text.slice(0,at)))push(x);
  return out.filter(x=>x!=='');
 }
 // Molar mass (g/mol) from atomic masses: subscripts multiply, a hydrate digit multiplies its whole segment. Bonds,
@@ -197,10 +198,13 @@ function IonicDiagram({formula}){
    st?h(LewisSvg,{st,total:ion.charge,label:ion.formula+' '+charge}):h('span',null,'['+ion.formula+']',h('sup',null,charge)));
  }));
 }
-function LewisPanel({formula}){
- const notation=ionicNotation(formula);
+export const GroupDiagramAssets=React.createContext(null);
+function LewisPanel({formula,group=false}){
+ const diagrams=React.useContext(GroupDiagramAssets);
+ const diagram=group?diagrams?.get(formula):null;
+ const notation=group?null:ionicNotation(formula);
  if(notation)return h('div',{className:'lewis-box'},h('h3',null,'כתיב יוני'),h(IonicDiagram,{formula}),h('p',{className:'lewis-note'},'הנוסחה מתארת יחס בין יונים בסריג היוני.'));
- const r=lewisFor(formula);
+ const r=group?lewisForGroup(formula):lewisFor(formula);
  const lab='מבנה לואיס';
  if(r.status==='ion')return null;
  if(r.status==='metalion')return h('div',{className:'lewis-box'},h('h3',null,lab),h('p',{className:'lewis-note'},'יון של מתכת: מבנה לואיס מתאים לאטומים לא־מתכתיים, ולכן לא מוצג כאן.'));
@@ -209,7 +213,7 @@ function LewisPanel({formula}){
  if(r.status==='none')return /[A-Z].*[A-Z]|[₂-₉]/.test(formula)&&!/[−=≡–·]/.test(formula)?h('div',{className:'lewis-box'},h('h3',null,lab),h('p',{className:'lewis-note'},'לא בטוח: המבנה הזה מחוץ למודל שהקורס מלמד, ולכן לא מוצג כאן.')):null;
  const st=r.structure,ion=r.charge!==0;
  const notes=[];
- const omitted=lewisPlan(st,r.charge).omitted;
+ const {omitted,box,bracket}=lewisPlan(st,r.charge);
  if(r.radical)notes.push('רדיקל: יש אלקטרון לא מזווג (נקודה בודדת).');
  if(r.resonance)notes.push('יש מבני תהודה: הקשר הכפול יכול לעבור בין אטומים שווים, והמבנה האמיתי הוא ממוצע שלהם.');
  if(r.expanded)notes.push('אוקטט מורחב: האטום המרכזי (מחזור 3 ומעלה) עם יותר מ־8 אלקטרונים, כדי להקטין מטען פורמלי.');
@@ -217,10 +221,12 @@ function LewisPanel({formula}){
  if(ion)notes.push(h('span',{key:'ion'},'יון: המטען הכולל ',h('bdi',{dir:'ltr'},(r.charge>0?'+':'−')+Math.abs(r.charge)),' כתוב ליד הסוגריים.'));
  if(st.atoms.some(a=>a.fc)&&omitted.length<st.atoms.filter(a=>a.fc).length)notes.push('מטענים פורמליים מסומנים בעיגול ליד האטום.');
  if(omitted.length)notes.push(h('span',{key:'fc'},'מטענים פורמליים'+(omitted.length<st.atoms.filter(a=>a.fc).length?' נוספים':'')+': ',omitted.map((o,k)=>h(React.Fragment,{key:k},k?', ':'',h('bdi',{dir:'ltr'},o.sym+' '+(o.fc>0?'+':'−')+Math.abs(o.fc))))));
- return h('div',{className:'lewis-box'},h('h3',null,lab),h(LewisSvg,{st,total:r.charge,label:'מבנה לואיס של '+formula}),notes.length?h('ul',null,notes.map((t,i)=>h('li',{key:i},t))):null);
+ const drawing=diagram?.src?h('img',{className:'lewis-svg',src:diagram.src,alt:diagram.alt,style:{maxWidth:Math.max(140,(box.x1-box.x0+(bracket?46:20))*1.6)+'px'}}):h(LewisSvg,{st,total:r.charge,label:'מבנה לואיס של '+formula});
+ return h('div',{className:'lewis-box'},h('h3',null,lab),drawing,notes.length?h('ul',null,notes.map((t,i)=>h('li',{key:i},t))):null);
 }
 // The formula card: computed molar mass as the headline, the constituent elements with their atomic masses below.
-export function FormulaCard({formula}){
+export function FormulaCard({formula,group=false}){
+ if(group)return h(FunctionalGroupCard,{formula});
  const toks=formula.match(/[A-Z][a-z]?/g)||[];const seen=new Set(toks);
  const mass=formulaMolarMass(formula);
  const note=/^·|·$/.test(formula)?'רדיקל: המסה מחושבת ללא מסת האלקטרון הלא מזווג.':/[⁺⁻]/.test(formula)?'יון: המסה מחושבת ללא מסת האלקטרונים.':null;
@@ -233,8 +239,17 @@ export function FormulaCard({formula}){
    note?row('הערה',note):null),
   h(LewisPanel,{formula}));
 }
-export function FormulaPill({formula,children}){
- return h(ElementPill,{ariaLabel:'כרטיס נוסחה '+formula,cls:'el-pill-formula',cardContent:h(FormulaCard,{formula})},children);
+export function FormulaPill({formula,children,group=false}){
+ return h(ElementPill,{ariaLabel:'כרטיס נוסחה '+formula,cls:'el-pill-formula',cardContent:h(FormulaCard,{formula,group})},children);
+}
+// Group context comes from prose labels, never from a formula allowlist.
+export const isGroupContext=prefix=>/(?:^|[^\p{L}\p{M}\p{N}_])(?:[ובלכמשה]?(?:קצה|קבוצת|קבוצה)|(?:functional|attached)\s+group|molecular\s+end)\s*(?:[:־-]\s*|\s+)$/iu.test(prefix);
+export function FunctionalGroupCard({formula}){
+ return h('div',{className:'el-card-body'},
+  h('div',{className:'el-card-title'},h('bdi',{dir:'ltr'},formula),' · קבוצה במולקולה'),
+  h('p',null,'הנוסחה כאן מתארת קבוצה המחוברת לשאר המולקולה בקשר יחיד. ',h('bdi',{dir:'ltr'},'R'),' מסמן את שאר המולקולה, ואינו סמל של יסוד.'),
+  h(LewisPanel,{formula,group:true}),
+  h('p',{className:'lewis-note'},'לא מוצגת מסה מולרית: הקבוצה אינה מולקולה נפרדת.'));
 }
 // Replace isotope text in rendered prose children with pills. Only the strings of this element and of its own bidi runs are
 // touched: nested elements were already processed when they were created.
@@ -307,21 +322,29 @@ function parenthesizedLists(text,previous,renderText){
 }
 const runPlain=c=>typeof c==='string'?c:React.isValidElement(c)&&c.type==='bdi'?kids(c).map(runPlain).join(''):'\uFFFC';
 const shortRtlParen=text=>text.length<=22&&(/^\(\d{1,3} [\u05d0-\u05ea]+(?: [\u05d0-\u05ea]+)?\)$/u.test(text)||[...text.matchAll(LIST_R1)].some(m=>m[0]===text&&/[\u05d0-\u05ea]/u.test(m[1])&&listOk(m[1],false)&&symbolItems(m[1]).length===2));
-const asNodes=pieces=>pieces.map(f=>typeof f==='string'?f:h(FormulaPill,{formula:f.formula},f.text));
-export function pillify(children){
+const asNodes=(pieces,prefix='')=>pieces.map(f=>{
+ if(typeof f==='string'){prefix+=f;return f}
+ const group=isGroupContext(prefix);prefix+=f.text;
+ return h(FormulaPill,{formula:f.formula,group},f.text);
+});
+export function pillify(children,{prefix=''}={}){
  const flat=[].concat(children??[]).flat(Infinity);const forced=joinedLists(flat);
+ let before=prefix;
  return rekey(flat.flatMap((c,idx)=>{
+  const context=before;before+=runPlain(c);
   // mathNotation turns a charge into a <sup> element after the text, so the string itself ends right before it: a list whose
   // last item carries that charge (Na, Mg, Al³⁺) must be ruled out the way the plain-text guard rules it out.
   const supNext=React.isValidElement(flat[idx+1])&&flat[idx+1].type==='sup';
-  const textNodes=t=>splitIsotopes(t).flatMap((p,pi,all)=>{
-   if(typeof p!=='string')return [pill(p)];
-   if(supNext&&pi===all.length-1){const ps=formulaPieces(p+'\u00B3');const last=ps.at(-1);
-    if(typeof last==='string'&&last.endsWith('\u00B3')){ps[ps.length-1]=last.slice(0,-1);return asNodes(ps.filter(x=>x!==''))}}
-   // Every occurrence of a formula pills; density on phones is handled by the card being
-   // tap-to-open. Isotope pieces were carved out above and never reach the formula tokenizer.
-   return asNodes(formulaPieces(p));
-  });
+  const textNodes=t=>{
+   let lead=context;
+   return splitIsotopes(t).flatMap((p,pi,all)=>{
+    const here=lead;lead+=typeof p==='string'?p:p.text;
+    if(typeof p!=='string')return [pill(p)];
+    if(supNext&&pi===all.length-1){const ps=formulaPieces(p+'\u00B3',{prefix:here});const last=ps.at(-1);
+     if(typeof last==='string'&&last.endsWith('\u00B3')){ps[ps.length-1]=last.slice(0,-1);return asNodes(ps.filter(x=>x!==''),here)}}
+    return asNodes(formulaPieces(p,{prefix:here}),here);
+   });
+  };
   if(typeof c==='string')return textNodes(c);
   if(React.isValidElement(c)&&typeof c.props?.className==='string'&&c.props.className.includes('bidi-run')){
    // Don't cross a superscript or separate a list used as a quantity. Runs with nested
@@ -342,7 +365,7 @@ export function pillify(children){
      return parts.flatMap((t,k)=>[...(k?[', ']:[]),React.cloneElement(c,{key:'tok'+idx+'_'+k,className:'bidi-run bidi-short'},t)]);
     }
    }
-   const inner=forced.has(idx)?asNodes(forced.get(idx)):pillify(c.props.children);
+   const inner=forced.has(idx)?asNodes(forced.get(idx)):pillify(c.props.children,{prefix:context});
    // An equation block (arrows, =) is one left-to-right unit: its pills stay inside it. Any other run is split around its pills,
    // so a pill sits in the surrounding right-to-left flow and the text next to it cannot be reordered against it.
    if(c.props.dir==='rtl'&&!mathNeighbor&&shortRtlParen(runPlain(c)))return [React.cloneElement(c,{className:c.props.className+' el-paren-short'},...inner)];

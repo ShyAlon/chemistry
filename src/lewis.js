@@ -65,9 +65,10 @@ function finish(st,formula,how){
  const deficient=st.atoms.some((t,i)=>['B','Be','Al'].includes(t.sym)&&2*bondSum(st,i)+t.lone<8);
  return {status:'ok',how,structure:st,radical,resonance,expanded,deficient,charge:parseFormula(formula).charge};
 }
-function generate(formula){
+function generate(formula,attachment=null){
  const p=parseFormula(formula);if(!p)return null;
  const syms=[...p.counts].flatMap(([s,n])=>Array(n).fill(s));
+ const cap=attachment?syms.push('H')-1:-1;
  if(syms.some(s=>!COVALENT.has(s)))return null;
  if(syms.some(s=>val(s)==null))return null;
  const total=syms.reduce((a,s)=>a+val(s),0)-p.charge;
@@ -75,7 +76,13 @@ function generate(formula){
  const atoms=syms.map(s=>({sym:s,fc:0,lone:0}));const bonds=[];
  if(syms.length===1){const t=atoms[0];t.lone=total;t.fc=val(t.sym)-t.lone;return {atoms,bonds}}
  let ci;
- if(syms.length===2){if(!(syms.every(x=>HALO.has(x)||x==='O')&&syms[0]!==syms[1]||(syms[0]===syms[1]&&(HALO.has(syms[0])||syms[0]==='N'))))return null;ci=syms[0]==='H'?1:0;if(syms[0]===syms[1])ci=0}
+ if(attachment){
+  ci=0; // Condensed group notation names the bonded atom first.
+  const tail=syms.slice(1,cap);
+  if(syms[ci]!==attachment||tail.some(s=>!TERMINAL.has(s)||s===attachment))return null;
+  // A star diagram would guess which oxygens/sulfurs carry existing hydrogens.
+  if(tail.includes('H')&&tail.some(s=>s==='O'||s==='S'))return null;
+ }else if(syms.length===2){if(!(syms.every(x=>HALO.has(x)||x==='O')&&syms[0]!==syms[1]||(syms[0]===syms[1]&&(HALO.has(syms[0])||syms[0]==='N'))))return null;ci=syms[0]==='H'?1:0;if(syms[0]===syms[1])ci=0}
  else{
   const cands=[...p.counts].filter(([s,n])=>n===1&&s!=='H').map(([s])=>s).sort((a,b)=>en(a)-en(b));
   if(!cands.length)return null;
@@ -86,7 +93,7 @@ function generate(formula){
  }
  const others=atoms.map((_,i)=>i).filter(i=>i!==ci);
  const Hs=others.filter(i=>atoms[i].sym==='H'),Os=others.filter(i=>atoms[i].sym==='O');
- const viaO=Hs.length&&atoms[ci].sym!=='O'&&Os.length>=Hs.length&&syms.length>2;
+ const viaO=!attachment&&Hs.length&&atoms[ci].sym!=='O'&&Os.length>=Hs.length&&syms.length>2;
  const lostH=new Set();
  others.forEach(i=>{if(viaO&&atoms[i].sym==='H')return;bonds.push([ci,i,1])});
  if(viaO)Hs.forEach((h,k)=>bonds.push([Os[k],h,1]));
@@ -161,4 +168,25 @@ export function lewisFor(formula){
  const st=generate(formula);
  if(!st)return {status:'none',reason:'beyond-model'};
  return finish(st,formula,'generated');
+}
+// An attached group has one external single bond. Cap that bond with H, validate
+// the complete electron count/formal charges, then replace the cap with label R.
+// R is deliberately not accepted by the molecular formula parser.
+export function lewisForGroup(formula){
+ const p=parseFormula(formula);
+ if(!p)return {status:'none',reason:'unparsed'};
+ const attachment=p.counts.keys().next().value;
+ // Lewis group cards only model a small, single-centre group, never a chain.
+ const counts=[...p.counts.values()];
+ if(counts.some(n=>n<1||n>8)||p.counts.get(attachment)!==1||counts.reduce((a,b)=>a+b,0)>8)return {status:'none',reason:'beyond-model'};
+ const capped=formula.replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹]*[⁺⁻−])?$/, 'H$1');
+ const st=generate(formula,attachment);
+ if(!st)return {status:'none',reason:'beyond-model'};
+ const result=finish(st,capped,'attached-group');
+ if(result.status!=='ok')return result;
+ const cap=st.atoms.length-1;
+ const capBonds=st.bonds.filter(([a,b])=>a===cap||b===cap);
+ if(capBonds.length!==1||capBonds[0][2]!==1)return {status:'none',reason:'attachment'};
+ st.atoms[cap]={sym:'R',fc:0,lone:0};
+ return result;
 }

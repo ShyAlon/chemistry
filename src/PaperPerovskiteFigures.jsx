@@ -1,14 +1,21 @@
 import React,{useState} from 'react';
-import {bidiElement} from './bidi-display.js';
+import {bidiElement,bidiProseFragment} from './bidi-display.js';
+import {GroupDiagramAssets} from './element-pills.js';
+import {groupDiagramAssets} from './attached-group-diagrams/assets.js';
 import {SourceTooltip} from './SourceTooltip.jsx';
 import './paper-nano-perovskite.css';
 
-export function PerovskiteProse({text}){
- const tokens=/(\b(?:Voc|Jsc|FF) = \d+(?:[.,]\d+)*(?: V| mA\/cm²|%)|\d+(?:[.,]\d+)*(?:\s(?:mA\/cm²|mW\/cm²|cm²|µm|eV|nm|ns|V)|%)|\bPCE = Voc × Jsc × FF \/ Pin\b|\bVoc × Jsc\b|\b(?:PEDOT:PSS|TOF-SIMS|Voc|Jsc|EQE|HTL|KPFM|XPS|PCE|MPP|UPS|JET|FF|SA|Eg|J–V)\b|NH₃⁺|SO₃⁻|Pb–Sn)/gu;
- return text.split(/(\*\*[^*]+\*\*)/u).map((part,i)=>{
-  const inline=(i%2?part.slice(2,-2):part).split(tokens).map((token,j)=>j%2?<bdi dir="ltr" className="pv-ltr-token" key={j}>{bidiElement(React.Fragment,null,token)}</bdi>:token);
+export function PerovskiteProse({text,prefix=''}){
+ const tokens=/(\b(?:Voc|Jsc|FF) = \d+(?:[.,]\d+)*(?: V| mA\/cm²|%)|\d+(?:[.,]\d+)*(?:\s(?:mA\/cm²|mW\/cm²|cm²|µm|eV|nm|ns|V)|%)|\bPCE = Voc × Jsc × FF \/ Pin\b|\bVoc × Jsc\b|\b(?:PEDOT:PSS|TOF-SIMS|Voc|Jsc|EQE|HTL|KPFM|XPS|PCE|MPP|UPS|JET|FF|SA|Eg|J–V)\b|Pb–Sn)/gu;
+ const prose=text.split(/(\*\*[^*]+\*\*)/u).map((part,i)=>{
+  const inline=(i%2?part.slice(2,-2):part).split(tokens).map((token,j)=>{
+   const rendered=bidiProseFragment(token,{prefix,key:j});
+   prefix+=token;
+   return j%2?<bdi dir="ltr" className="pv-ltr-token" key={j}>{rendered}</bdi>:rendered;
+  });
   return i%2?<strong key={i}>{inline}</strong>:<React.Fragment key={i}>{inline}</React.Fragment>;
  });
+ return <GroupDiagramAssets.Provider value={groupDiagramAssets}>{prose}</GroupDiagramAssets.Provider>;
 }
 export function PerovskiteTerm({entry}){
  return <SourceTooltip label={entry.term} triggerText={entry.term} triggerClass="pv-term-trigger"><p><PerovskiteProse text={entry.definition}/></p></SourceTooltip>;

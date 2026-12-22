@@ -1,0 +1,6 @@
+.paper-source-figure{margin:1.2rem 0;padding:clamp(.75rem,2vw,1rem);border:1px solid #527391;border-radius:12px;min-width:0;overflow-wrap:anywhere}
+.paper-source-figure h3{margin:0 0 .5rem}
+.paper-source-figure p{margin:.45rem 0}
+.paper-source-figure a{display:inline-block;min-height:44px;padding-block:.55rem;line-height:1.5;overflow-wrap:normal;color:var(--accent,#a6e8ed);text-decoration:underline;text-underline-offset:.2em}
+.paper-source-figure a:focus-visible{outline:2px solid #a6f5ee;outline-offset:3px}
+@media print{.paper-source-figure{break-inside:avoid}}

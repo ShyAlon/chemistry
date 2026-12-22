@@ -30,3 +30,23 @@
  .pv-ends svg{flex-basis:.52rem;width:.52rem}
 }
 .pv-ltr-token,.pv-metric bdi,.pv-predict bdi,.pv-efficiency figcaption bdi{white-space:nowrap}
+.pv-current input[type=range]{display:block;width:100%;min-height:44px;accent-color:#8de0d3;margin:.6rem 0}
+.pv-retention>svg{display:block;width:100%;height:auto;direction:ltr;margin:.8rem 0}
+.pv-current label{display:block;line-height:1.6}
+@media print{.pv-current input{display:none}.pv-retention>svg{background:#142637;print-color-adjust:exact}}
+
+.pv-retention output{display:block}
+
+.pv-current bdi,.pv-retention output bdi{white-space:nowrap}
+@media(max-width:480px){.pv-retention svg text{font-size:26px}}
+
+.pv-current-series{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:.3rem;margin:1rem auto;max-width:36rem}
+.pv-current-series div{display:grid;justify-items:center;gap:.25rem;padding:.4rem .15rem;text-align:center;background:#203157;border:1px solid #9abbd9;border-radius:.5rem}
+.pv-current-series div:last-child{background:#163b4a}
+.pv-current-series>span{color:#a5e6e6;font-size:1.15rem}
+.pv-current output{display:grid;gap:.25rem}
+.pv-current output bdi{justify-self:start;font-size:1.1em;font-weight:700}
+.pv-retention #pv-retention-baseline{margin:.35rem 0 .55rem}
+.pv-retention .pv-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pv-retention .pv-controls button{min-width:0;padding-inline:.3rem}
+@media print{.pv-retention .pv-controls{display:none}}

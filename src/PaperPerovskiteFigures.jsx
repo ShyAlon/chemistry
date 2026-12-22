@@ -73,3 +73,46 @@ export function PerovskiteEfficiency({term}){
   <figcaption>ארבעת הערכים אינם סדרת מדידות לאורך זמן. בתא גדול במעבדת החוקרים התקבלה יעילות של <bdi dir="ltr">29.6%</bdi> מעקומת צפיפות זרם–מתח (<bdi dir="ltr">J–V</bdi>), בשטח מפתח של <bdi dir="ltr">1.05 cm²</bdi> (עמ׳ 606; איור משלים 58a).</figcaption>
  </figure>;
 }
+
+export function PerovskiteEvidenceDiagram({id}){
+ return id==='current'?<CurrentMatchingDiagram/>:id==='retention'?<RetentionDiagram/>:null;
+}
+function CurrentMatchingDiagram(){
+ const [rear,setRear]=useState(18),front=16,current=Math.min(front,rear);
+ return <figure className="pv-figure pv-current">
+  <h3>המחשה מקורית: התאמת זרם בטנדם</h3>
+  <p className="pv-current-assumption">במודל שני תאי המשנה מחוברים בטור ושטחם המואר שווה. אותו זרם עובר בשניהם, ולכן משווים כאן את צפיפויות זרם הקצר.</p>
+  <div className="pv-current-series">
+   <div><strong>תא קדמי</strong><bdi dir="ltr">{front} mA/cm²</bdi></div>
+   <span aria-hidden="true">←</span>
+   <div><strong>תא אחורי</strong><bdi dir="ltr">{rear} mA/cm²</bdi></div>
+  </div>
+  <label htmlFor="pv-rear-current">שנו את צפיפות זרם הקצר של התא האחורי</label>
+  <input id="pv-rear-current" dir="ltr" type="range" min="12" max="20" step="1" value={rear} aria-valuetext={`${rear} מיליאמפר לסמ״ר`} onChange={e=>setRear(Number(e.target.value))}/>
+  <output htmlFor="pv-rear-current" className="pv-explain" aria-live="polite">
+   <strong>צפיפות זרם הקצר המשוערת של הטנדם</strong>
+   <bdi dir="ltr">≈ {current} mA/cm²</bdi>
+   <span>{rear<front?'התא האחורי מגביל.':rear>front?'התא הקדמי מגביל.':'התאים מותאמים במודל.'} בחיבור טורי לא מחברים את שני הערכים.</span>
+  </output>
+  <figcaption>תרשים לימודי מקורי עם ערכי דוגמה. זהו קירוב, לא חישוב של נקודת ההספק המרבי או עקומת J–V. במאמר, איור 4e נותן צפיפות זרם קצר של 16.6 mA/cm² לכל תא משנה, מחושבת מעקומות EQE.</figcaption>
+ </figure>;
+}
+function RetentionDiagram(){
+ const [baseline,setBaseline]=useState(30);
+ const final=(baseline*.87).toFixed(2).replace(/0$/,'');
+ return <figure className="pv-figure pv-retention">
+  <h3>המחשה מקורית: שימור יחסי אינו יעילות המרה</h3>
+  <p id="pv-retention-baseline">בחרו יעילות התחלתית לדוגמה:</p>
+  <div className="pv-controls" role="group" aria-labelledby="pv-retention-baseline">{[28,30,32].map(value=><button key={value} type="button" data-baseline={value} aria-pressed={value===baseline} onClick={()=>setBaseline(value)}><bdi dir="ltr">{value}%</bdi></button>)}</div>
+  <svg viewBox="0 0 620 190" role="img" aria-label="היעילות ההתחלתית מנורמלת ל-100 אחוז. אחרי 1025 שעות נשמרו 87 אחוז ממנה. אלה שתי נקודות סיכום, לא עקומת מדידה.">
+   <g fill="#fff" fontSize="20" textAnchor="end"><text x="600" y="42">בהתחלה</text><text x="600" y="112">אחרי 1,025 שעות</text></g>
+   <rect x="25" y="55" width="560" height="28" rx="5" fill="#527391"/>
+   <rect x="25" y="125" width="560" height="28" rx="5" fill="#344052"/>
+   <rect x="25" y="125" width="487.2" height="28" rx="5" fill="#75d5c3"/>
+   <g fill="#fff" fontSize="19" direction="ltr"><text x="32" y="76">100%</text><text x="32" y="146" fill="#092923">87%</text><text x="25" y="180">PCE(t) / PCE(0)</text></g>
+  </svg>
+  <output className="pv-explain" aria-live="polite">בדוגמה לימודית: <bdi dir="ltr">{baseline}% × 0.87 = {final}%</bdi></output>
+  <p>הדיווח במאמר: דגם עטוף בהגנה, מעקב MPP, תאורת שמש אחת מדומה ובאוויר. אין להסיק מכאן יעילות המרה של 87% או אורך חיים בתנאי חוץ.</p>
+  <figcaption>תרשים סיכום מקורי על סמך עמ׳ 606 וההפניה לאיור משלים 62. התרשים מציג שתי נקודות סיכום, לא את עקומת הניסוי. ערכי הפתיחה לבחירה הם דוגמאות לימודיות ואינם ערכים שנקבעו לניסוי זה.</figcaption>
+ </figure>;
+}

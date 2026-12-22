@@ -187,6 +187,31 @@ try{
   }
   await clickTab(1);await wait(`!!document.querySelector('.pv-efficiency')`);await geometry();
   assert.equal(await js(`document.querySelectorAll('.paper-evidence').length`),4);
+  const figureRefs=await js(`[...document.querySelectorAll('.paper-evidence .paper-source-figure a')].map(a=>({id:a.closest('[data-source-figure]').dataset.sourceFigure,href:a.href}))`);
+  assert.deepEqual(figureRefs.map(f=>f.id),['figure-1','figure-2','figure-3','figure-4','supplement-62']);
+  for(const [i,figure] of figureRefs.slice(0,4).entries())assert.equal(figure.href,'https://www.nature.com/articles/s41586-025-09773-7/figures/'+(i+1));
+  assert.ok(figureRefs[4].href.endsWith('41586_2025_9773_MOESM1_ESM.pdf'));
+  assert.equal(await js(`document.querySelectorAll('.paper-source-figure img').length`),0);
+  await js(`document.querySelector('.paper-source-figure a').focus();true`);
+  await geometry();await center('.paper-source-figure');await shot('tandem-source-links-'+width);
+  assert.equal(await js(`document.querySelectorAll('.pv-current input[type=range]').length`),1);
+  assert.equal(await js(`document.querySelector('.pv-current-series div:first-child bdi').textContent`),'16 mA/cm²');
+  assert.match(await js(`document.querySelector('.pv-current-assumption').textContent`),/בטור.*שטחם המואר שווה/);
+  assert.match(await js(`document.querySelector('.pv-current output strong').textContent`),/צפיפות זרם הקצר המשוערת/);
+  assert.match(await js(`document.querySelector('#pv-retention-baseline').textContent`),/יעילות התחלתית/);
+  for(const [key,label] of [['Home','12 mA/cm²'],['End','16 mA/cm²']]){
+   await js(`document.querySelector('.pv-current input').focus();true`);
+   await call('Input.dispatchKeyEvent',{type:'keyDown',key,code:key});
+   await call('Input.dispatchKeyEvent',{type:'keyUp',key,code:key});
+   await wait(`document.querySelector('.pv-current .pv-explain').textContent.includes('${label}')`);
+  }
+  await geometry();await center('.pv-current');await shot('tandem-current-'+width);
+  if(width===320){await js(`document.querySelector('.pv-current').scrollIntoView({block:'start',behavior:'instant'});window.scrollBy({top:-96,behavior:'instant'});true`);await shot('tandem-current-top-320');}
+  assert.ok(await js(`document.querySelector('.pv-retention svg').getAttribute('aria-label').includes('87')`));
+  await js(`document.querySelector('.pv-retention button[data-baseline="32"]').click();true`);
+  await wait(`document.querySelector('.pv-retention output').textContent.includes('27.84%')`);
+  await center('.pv-retention');await shot('tandem-retention-'+width);
+  if(width===320){await js(`document.querySelector('.pv-retention').scrollIntoView({block:'start',behavior:'instant'});window.scrollBy({top:-96,behavior:'instant'});true`);await shot('tandem-retention-top-320');}
   assert.equal(await js(`!!document.querySelector('.paper-comparison')`),false);
   assert.deepEqual(await js(`[...document.querySelectorAll('.pv-metric strong')].map(e=>e.textContent)`),['30.6%','30.2%','30.1%','29.6%']);
   assert.match(await js(`document.querySelector('.pv-efficiency figcaption').textContent`),/J–V.+1\.05 cm².+58a/);
@@ -319,6 +344,10 @@ try{
  offline=true;await call('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
  for(const route of ['course/nano/papers/shape-2026','course/nano/papers/pbse-2017',perovskiteRoute,nuclearRoute]){
   await navigate('#'+route);await wait(`!!document.querySelector('.paper-reading')`);await clickTab(1);await wait(`document.querySelectorAll('.paper-evidence').length===4`);await clickTab(2);await js(`document.querySelector('.paper-reveal').click();true`);await wait(`!!document.querySelector('[aria-label="נקודות בדיקה"]')`);
+  if(route===perovskiteRoute){
+   await clickTab(1);
+   await wait(`document.querySelectorAll('.paper-source-figure a').length===5&&!!document.querySelector('.pv-current input')&&!!document.querySelector('.pv-retention svg')`);
+  }
   assert.equal(await js(`localStorage.getItem('spectra-course-nano-progress-v1')`),stored);
  }
  await navigate('#'+posterRoute);await wait(`document.querySelectorAll('.nuclear-poster-question').length===6`);

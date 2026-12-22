@@ -1,9 +1,22 @@
 import catalogueSource from '#catalogue';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
 import {papers,paperSources,paperRoute,paperFromRoute,papersForCourse,hasNanoComparison,nanoComparisonPeer} from '../src/paper-discussions.js';
 const catalogue=structuredClone(catalogueSource);
+test('publisher figures are linked at the evidence stations without bundling source images',()=>{
+ const paper=papers.find(p=>p.id==='perovskite-tandem-2025');
+ const ids=['figure-1','figure-2','figure-3','figure-4','supplement-62'];
+ assert.deepEqual(paper.figureReferences.map(figure=>figure.id),ids);
+ for(const [i,figure] of paper.figureReferences.entries()){
+  assert.ok(figure.description.length>50&&figure.guide.length>70&&figure.locator);
+  assert.equal('path' in figure,false);
+  if(i<4)assert.equal(figure.source,`https://www.nature.com/articles/s41586-025-09773-7/figures/${i+1}`);
+  else {assert.equal(figure.sourceKey,paper.supplement);assert.match(paperSources[figure.sourceKey].url,/9773_MOESM1_ESM\.pdf$/);}
+ }
+ assert.deepEqual(paper.figures.flatMap(f=>f.sourceFigures||[]),ids);
+ for(const section of paper.sections)for(const id of section.sourceFigures||[])assert.ok(ids.includes(id));
+ assert.deepEqual(paper.figures.flatMap(f=>f.visual?[f.visual]:[]),['current','retention']);
+});
 test('paper routes, entries, and peers stay within their registered course',()=>{
  const nano=papersForCourse('nano'),nuclear=papersForCourse('nuclear');
  assert.deepEqual(nano.map(p=>p.id),['shape-2026','pbse-2017','perovskite-tandem-2025']);

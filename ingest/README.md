@@ -216,6 +216,12 @@ power the repo-wide report: `node scripts/check-course-refs.mjs --list` lists
 every hit. Review the matches before editing; retain real citations and
 legitimate practice labels.
 
+### Paper study guides
+
+Use the [paper study guide workflow](../docs/paper-study-guides.md) when
+importing or generating a paper guide. Keep original explanations separate from
+published figures, and verify reuse terms before bundling source images.
+
 ## Preserve source tables
 
 When a source table is used to teach a topic, keep its comparisons in a real

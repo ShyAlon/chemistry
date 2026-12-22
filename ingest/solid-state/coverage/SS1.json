@@ -42,9 +42,9 @@
   ],
   "semanticReview": {
     "status": "done",
-    "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
+    "reviewer": "ss1-alloy-independent-review",
     "sourceSha256": "06c937e72047647be22e7f02226906e08425fa5794201408852b4b0375d40f09",
-    "contentSha256": "974866103650e709e0fb5b3c215e5342e0f52f1d308fd8ea74566e12df1ce2de",
+    "contentSha256": "d28a1120b0c364844ee3ed4ecd968a9e921bd3632de36aabc469b4a841dd5093",
     "unitMapSha256": "331d8d2398ffc4fee074484715bb0f5ab7ae2f9235893a3de079eba128a917f7",
     "figuresSha256": "09f76981aba86a78888f8a2105db1fbd29f7c6e2a34faf8beb1ca49c67eb78d1",
     "adminPagesAttested": [

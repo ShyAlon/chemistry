@@ -10,7 +10,7 @@ const definite=new Set(scanRepo(new URL('../',import.meta.url).pathname)
 
 test('approved Inorganic wording is present at every exact topic field and no longer flags there',()=>{
  assert.equal(Object.keys(inorganicWording).length,14,'reviewed topics');
- assert.equal(Object.values(inorganicWording).reduce((n,entry)=>n+entry.fields.length,0),27,'reviewed fields');
+ assert.equal(Object.values(inorganicWording).reduce((n,entry)=>n+entry.fields.length,0),67,'reviewed fields');
  for(const [id,entry] of Object.entries(inorganicWording)){
   const topic=course.topics.find(t=>t.id===id);
   assert.equal(topic?.title,entry.title,id);

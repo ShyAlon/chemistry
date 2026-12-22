@@ -1,0 +1,420 @@
+{
+ "schema": 2,
+ "course": "84102",
+ "topic": "P10",
+ "source": {
+  "sha256": "775432fe5ab9a2eb11002278366abbb2bbd11ee44b280652729f8e2b7ac5e3ea",
+  "kind": "multi-file-deck",
+  "pageCount": 16,
+  "locatorScheme": "Physical Lecture 8 pp. 64–71, then Lecture 9 pp. 10–17; Poppler 100 dpi PNG page fingerprints.",
+  "files": [
+   {
+    "file": "84102-lecture8",
+    "sha256": "76ac2563d41c5a8720c4c6ea32d14292181cd6950188e4caff09fe33ebe8e9af",
+    "pages": "64-71",
+    "firstPage": 1
+   },
+   {
+    "file": "Inorganic Chemistry lesson 9.pdf",
+    "sha256": "69901c12895885bd4b2220c68cbd5b4502016ff79a2fd1ca5abdeab90f2cf651",
+    "pages": "10-17",
+    "firstPage": 9
+   }
+  ]
+ },
+ "authoredBy": [
+  "p9-p10-author"
+ ],
+ "semanticReview": {
+  "status": "done",
+  "reviewer": "p9-p10-independent-review",
+  "sourceSha256": "775432fe5ab9a2eb11002278366abbb2bbd11ee44b280652729f8e2b7ac5e3ea",
+  "contentSha256": "10bc2922695e7fb2fd92e05cbe1cceffa3bcfbb616e4d79e9afef02dd94fc161",
+  "unitMapSha256": "2622f47c8e9ba647d76fa4cf3752e88e57e790e9f1fc750f2b0e0d7b75f0d0d0",
+  "figuresSha256": "67dffff2a402032d75d6358a8fc203720d6d1b7ed318406ea92b7a8d956d29a5",
+  "adminPagesAttested": []
+ },
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "fe023453d6e2e3be61a2e5bc31f3a7f56cb946c708ae0aee4a3ddf737360c181",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Photon-driven alternate removals from neutral neon",
+     "targets": [
+      "theory:P10-t02",
+      "theory:P10-t04",
+      "theory:P10-t05",
+      "theory:P10-t20",
+      "theory:P10-t21",
+      "worked:6"
+     ],
+     "rationale": "Each is one alternative removal from the neutral ground state, not a sequence of ionizations."
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "d7bca83bd7922a91407377dd7f76d7892e35e70f09cd90083c60c8e2074ccbaf",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Photon-driven alternate removals from neutral neon",
+     "targets": [
+      "theory:P10-t02",
+      "theory:P10-t04",
+      "theory:P10-t05",
+      "theory:P10-t20",
+      "theory:P10-t21",
+      "worked:6"
+     ],
+     "rationale": "Each is one alternative removal from the neutral ground state, not a sequence of ionizations."
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "17e9ce2a689d8200038fc4f0dd655f4d1a525a45f191d27e7b796e5328d4c409",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "equation",
+     "disposition": "adapted",
+     "label": "Neon energy balance and work-function contrast",
+     "targets": [
+      "theory:P10-t02",
+      "theory:P10-t03",
+      "theory:P10-t04",
+      "theory:P10-t05",
+      "theory:P10-t20",
+      "theory:P10-t22",
+      "worked:6"
+     ],
+     "rationale": "The gas example is separated from instrument calibration and work function in solid XPS."
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "imageSha256": "e0b2623a75153e10639c58e0496b07e4863dab9a4bd3609263499268d0794f6d",
+   "units": [
+    {
+     "id": "p04.u1",
+     "kind": "equation",
+     "disposition": "adapted",
+     "label": "Neon energy balance and work-function contrast",
+     "targets": [
+      "theory:P10-t02",
+      "theory:P10-t03",
+      "theory:P10-t04",
+      "theory:P10-t05",
+      "theory:P10-t20",
+      "theory:P10-t22",
+      "worked:6"
+     ],
+     "rationale": "The gas example is separated from instrument calibration and work function in solid XPS."
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "imageSha256": "37ec7ae113ddd055e1c8d10264e9b3a0854501942a453278d06d009659ac5bc8",
+   "units": [
+    {
+     "id": "p05.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Three neon kinetic energies and subshell bindings",
+     "targets": [
+      "theory:P10-t03",
+      "theory:P10-t04",
+      "theory:P10-t05",
+      "theory:P10-t08",
+      "theory:P10-t20",
+      "theory:P10-t21",
+      "theory:P10-t23",
+      "worked:6"
+     ],
+     "rationale": "Preserves 1254 eV, KE 384/1206/1232 eV and positive bindings 870/48/22 eV. Uniform tick heights mark energy positions, not measured intensity."
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "imageSha256": "0ed62804e0c39a2b68191eced228ff9242889f59cb575d52b055b3c48357bf41",
+   "units": [
+    {
+     "id": "p06.u1",
+     "kind": "exercise",
+     "disposition": "adapted",
+     "label": "Possible neutral atoms given five resolvable schematic peaks",
+     "targets": [
+      "theory:P10-t07",
+      "theory:P10-t09",
+      "theory:P10-t10",
+      "theory:P10-t14",
+      "theory:P10-t15",
+      "theory:P10-t16",
+      "theory:P10-t17",
+      "worked:1",
+      "worked:2"
+     ],
+     "rationale": "This page gives the question without a graph. Count occupied subshells only under the model stated in W2."
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "imageSha256": "8344ee3592fc7fd7f928e336c012ac44bbde24874aeaea3015bbc44f48ab3af8",
+   "units": [
+    {
+     "id": "p07.u1",
+     "kind": "exercise",
+     "disposition": "corrected",
+     "label": "Possible neutral atoms given five resolvable schematic peaks",
+     "targets": [
+      "theory:P10-t07",
+      "theory:P10-t09",
+      "theory:P10-t10",
+      "theory:P10-t14",
+      "theory:P10-t15",
+      "theory:P10-t16",
+      "theory:P10-t17",
+      "worked:1",
+      "worked:2"
+     ],
+     "rationale": "Ar qualifies under full access and one resolved peak per occupied subshell; the highlight ends at Cl without stating an exclusion. Real spectra can differ."
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "imageSha256": "ee621732ba6202b1f8f922a7a155a6f1b751b2de7ffb018bb6f436cb6841114c",
+   "units": [
+    {
+     "id": "p08.u1",
+     "kind": "exercise",
+     "disposition": "adapted",
+     "label": "Compare three one-electron removal processes for silicon",
+     "targets": [
+      "worked:4",
+      "P9/quiz:1"
+     ],
+     "rationale": "The prompt is adapted; the explicit answer mark is shown in the second lecture span."
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "imageSha256": "341a10c3b38c6e62eba38cef6e425363a9a1c6b96c13ef93ce1b9ab91d1d3ddf",
+   "units": [
+    {
+     "id": "p09.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "Compare three one-electron removal processes for silicon",
+     "targets": [
+      "worked:4",
+      "P9/quiz:1"
+     ],
+     "rationale": "Neutral 3p removal is lowest; removal from Si⁺ is a different initial species and corresponds to second ionization."
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "imageSha256": "e6edc5f63ccb867c850423a241ab170668fe24e49633812ae1f7a221a24ad40f",
+   "units": [
+    {
+     "id": "p10.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Photon-driven alternate removals from neutral neon",
+     "targets": [
+      "theory:P10-t02",
+      "theory:P10-t04",
+      "theory:P10-t05",
+      "theory:P10-t20",
+      "theory:P10-t21",
+      "worked:6"
+     ],
+     "rationale": "Each is one alternative removal from the neutral ground state, not a sequence of ionizations."
+    }
+   ]
+  },
+  {
+   "page": 11,
+   "imageSha256": "6d7534f1687909dd6e163f3251a2a564cde280a798fc4946d057c40bdf35bf11",
+   "units": [
+    {
+     "id": "p11.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Photon-driven alternate removals from neutral neon",
+     "targets": [
+      "theory:P10-t02",
+      "theory:P10-t04",
+      "theory:P10-t05",
+      "theory:P10-t20",
+      "theory:P10-t21",
+      "worked:6"
+     ],
+     "rationale": "Each is one alternative removal from the neutral ground state, not a sequence of ionizations."
+    }
+   ]
+  },
+  {
+   "page": 12,
+   "imageSha256": "ffb75a77c6050d327fb3a56905fd988b5b2d3f3853920e8a79541ae6b423e683",
+   "units": [
+    {
+     "id": "p12.u1",
+     "kind": "equation",
+     "disposition": "adapted",
+     "label": "Neon energy balance and work-function contrast",
+     "targets": [
+      "theory:P10-t02",
+      "theory:P10-t03",
+      "theory:P10-t04",
+      "theory:P10-t05",
+      "theory:P10-t20",
+      "theory:P10-t22",
+      "worked:6"
+     ],
+     "rationale": "The gas example is separated from instrument calibration and work function in solid XPS."
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "imageSha256": "94e778667df2765d1a4106fb6b0b43db64655ac0e4e12264de204f126a968e0c",
+   "units": [
+    {
+     "id": "p13.u1",
+     "kind": "equation",
+     "disposition": "adapted",
+     "label": "Neon energy balance and work-function contrast",
+     "targets": [
+      "theory:P10-t02",
+      "theory:P10-t03",
+      "theory:P10-t04",
+      "theory:P10-t05",
+      "theory:P10-t20",
+      "theory:P10-t22",
+      "worked:6"
+     ],
+     "rationale": "The gas example is separated from instrument calibration and work function in solid XPS."
+    }
+   ]
+  },
+  {
+   "page": 14,
+   "imageSha256": "a81a87998115825843342b6e0cfdae595ec57d7e5ba953a845eb6353e3e980e8",
+   "units": [
+    {
+     "id": "p14.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Three neon kinetic energies and subshell bindings",
+     "targets": [
+      "theory:P10-t03",
+      "theory:P10-t04",
+      "theory:P10-t05",
+      "theory:P10-t08",
+      "theory:P10-t20",
+      "theory:P10-t21",
+      "theory:P10-t23",
+      "worked:6"
+     ],
+     "rationale": "Preserves 1254 eV, KE 384/1206/1232 eV and positive bindings 870/48/22 eV. Uniform tick heights mark energy positions, not measured intensity."
+    }
+   ]
+  },
+  {
+   "page": 15,
+   "imageSha256": "60f6349e957d77115a84c5d4c7d8a004ab139c0cf8ed51af7af5b44c54069729",
+   "units": [
+    {
+     "id": "p15.u1",
+     "kind": "exercise",
+     "disposition": "adapted",
+     "label": "Possible neutral atoms given five resolvable schematic peaks",
+     "targets": [
+      "theory:P10-t07",
+      "theory:P10-t09",
+      "theory:P10-t10",
+      "theory:P10-t14",
+      "theory:P10-t15",
+      "theory:P10-t16",
+      "theory:P10-t17",
+      "worked:1",
+      "worked:2",
+      "theory:P10-t23"
+     ],
+     "rationale": "The plot uses five equal-height ticks to indicate kinetic-energy positions, not occupancy or measured intensity. W2 supplies the explicit schematic assumptions."
+    }
+   ]
+  },
+  {
+   "page": 16,
+   "imageSha256": "a85ff0ceac21d91ac3956be1bd64f8c37752d2d977d1e932333beb37d2aee6d8",
+   "units": [
+    {
+     "id": "p16.u1",
+     "kind": "exercise",
+     "disposition": "corrected",
+     "label": "Possible neutral atoms given five resolvable schematic peaks",
+     "targets": [
+      "theory:P10-t07",
+      "theory:P10-t09",
+      "theory:P10-t10",
+      "theory:P10-t14",
+      "theory:P10-t15",
+      "theory:P10-t16",
+      "theory:P10-t17",
+      "worked:1",
+      "worked:2"
+     ],
+     "rationale": "Ar qualifies under full access and one resolved peak per occupied subshell; the highlight ends at Cl without stating an exclusion. Real spectra can differ."
+    }
+   ]
+  }
+ ],
+ "lessonAdditions": [
+  {
+   "id": "a01",
+   "targets": [
+    "theory:P10-t11",
+    "theory:P10-t18"
+   ],
+   "rationale": "Independent de Broglie and numerical unit-conversion practice, not attributed to these lecture questions."
+  },
+  {
+   "id": "a02",
+   "targets": [
+    "theory:P10-t13"
+   ],
+   "rationale": "Real-solid identification and reference checks are independent context distinct from the simplified gas exercise."
+  },
+  {
+   "id": "a03",
+   "targets": [
+    "quiz:5"
+   ],
+   "rationale": "Independent practice on a schematic that scales a neon peak height by subshell occupancy, not a question or answer copied from the five-KE source."
+  },
+  {
+   "id": "a04",
+   "targets": [
+    "quiz:1",
+    "quiz:2"
+   ],
+   "rationale": "Independent count-and-compare checks on sulfur and sodium/magnesium, applying the simplified model rather than copying the five-KE question."
+  }
+ ]
+}

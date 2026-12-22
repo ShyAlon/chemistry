@@ -1,3 +1,4 @@
+import {restorePreP9P10Coverage} from './inorganic-wording-fixture.js';
 import {revertG11} from './g11-revert.js';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
@@ -42,6 +43,7 @@ export function beforeVanadium(topic){
 const recapCorrections=JSON.parse(readFileSync(new URL('../src/recap-corrections.json',import.meta.url)));
 export function beforeRecap(topic){
  const t=undoNotation(topic);
+ restorePreP9P10Coverage(t);
  t.source=t.source.split(' תוספת חזרה:')[0];delete t.recapSources;
  for(const key of ['theory','worked'])t.content[key]=t.content[key].filter(b=>!b.recap);
  for(const c of recapCorrections.filter(c=>c.topic===t.id)){

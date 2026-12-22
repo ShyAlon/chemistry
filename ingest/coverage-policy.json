@@ -60,6 +60,14 @@
     "package-lock.json"
    ]
   },
+  "84102/P9": {
+   "roots": ["figures.jsx", "figures-84102-visual.jsx", "style.css"],
+   "extraFiles": ["package.json", "package-lock.json"]
+  },
+  "84102/P10": {
+   "roots": ["figures.jsx", "figures-84102-visual.jsx", "style.css"],
+   "extraFiles": ["package.json", "package-lock.json"]
+  },
   "84102/P13": {
    "roots": [
     "figures-radii.jsx"
@@ -247,8 +255,6 @@
  },
  "legacyUnaudited": [
   "84102/P7",
-  "84102/P9",
-  "84102/P10",
   "84102/P3",
   "84102/P2",
   "84102/P5",

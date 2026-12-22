@@ -1,0 +1,557 @@
+{
+ "schema": 2,
+ "course": "84102",
+ "topic": "P9",
+ "source": {
+  "sha256": "9a4db8f7fb58bb7c570fd0fad83c2c8b679e8282122bfbf49f94641d0a5335f4",
+  "kind": "multi-file-deck",
+  "pageCount": 23,
+  "locatorScheme": "Physical Lecture 8 pp. 44–63, then Lecture 9 pp. 7–9; Poppler 100 dpi PNG page fingerprints.",
+  "files": [
+   {
+    "file": "84102-lecture8",
+    "sha256": "76ac2563d41c5a8720c4c6ea32d14292181cd6950188e4caff09fe33ebe8e9af",
+    "pages": "44-63",
+    "firstPage": 1
+   },
+   {
+    "file": "Inorganic Chemistry lesson 9.pdf",
+    "sha256": "69901c12895885bd4b2220c68cbd5b4502016ff79a2fd1ca5abdeab90f2cf651",
+    "pages": "7-9",
+    "firstPage": 21
+   }
+  ]
+ },
+ "authoredBy": [
+  "p9-p10-author"
+ ],
+ "semanticReview": {
+  "status": "done",
+  "reviewer": "p9-p10-independent-review",
+  "sourceSha256": "9a4db8f7fb58bb7c570fd0fad83c2c8b679e8282122bfbf49f94641d0a5335f4",
+  "contentSha256": "9a2ac7e6e8075ecf99b3444a4f788fcc3aea0157710cf5d5c1fc61a426d7b4b0",
+  "unitMapSha256": "300e5572a5e34218b7a6127057a4fa883e8d32c8aa1304ef1d46627aed5f1b58",
+  "figuresSha256": "67dffff2a402032d75d6358a8fc203720d6d1b7ed318406ea92b7a8d956d29a5",
+  "adminPagesAttested": []
+ },
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "8c4386b9b29383150a33f34e355994f11b0aca8fcd3f26b5846e6513a85b8260",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "Gas-phase ionization and charge bookkeeping",
+     "targets": [
+      "theory:P9-t02",
+      "theory:P9-t03"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "8b257b58f36251ce4d3c512a85ec44c9788bb19512ac84ca0ce57e8bdb604755",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "First and successive gas-phase ionizations",
+     "targets": [
+      "theory:P9-t02",
+      "theory:P9-t03",
+      "theory:P9-t04",
+      "theory:P9-t27",
+      "theory:P9-t28"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "19bcba656e0490719b6ceceb5105916c2a8721e3a216ed97a1ad3299aaa7dfcd",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "table",
+     "disposition": "corrected",
+     "label": "First ionization energies and outer ns occupancy across Group 1",
+     "targets": [
+      "theory:P9-t06",
+      "theory:P9-t13",
+      "theory:P9-t32",
+      "theory:P9-t33",
+      "worked:3"
+     ],
+     "rationale": "Keep five rounded ionization energies and outer occupancies in eV per atom. The worked ranking is related practice, not a copy or a universal reactivity claim."
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "imageSha256": "b61eb25f873223ae4c939d7742f481537006caf243199a39048ae84fec73f605",
+   "units": [
+    {
+     "id": "p04.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Building the oxygen ionization-energy graph",
+     "targets": [
+      "theory:P9-t14",
+      "theory:P9-t15",
+      "theory:P9-t16",
+      "theory:P9-t18",
+      "theory:P9-t34",
+      "theory:P9-t35",
+      "worked:6"
+     ],
+     "rationale": "The sequence is taught as a compact subshell trace; source graph values are not estimated."
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "imageSha256": "3716200c933dc857c1622418d864311dfb340749c7828a7196390aed3e50d923",
+   "units": [
+    {
+     "id": "p05.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Building the oxygen ionization-energy graph",
+     "targets": [
+      "theory:P9-t14",
+      "theory:P9-t15",
+      "theory:P9-t16",
+      "theory:P9-t18",
+      "theory:P9-t34",
+      "theory:P9-t35",
+      "worked:6"
+     ],
+     "rationale": "The sequence is taught as a compact subshell trace; source graph values are not estimated."
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "imageSha256": "336941d7f2906c850615d58427e5d3c4dbb36b95c57354f7a58cb9e03577694a",
+   "units": [
+    {
+     "id": "p06.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Building the oxygen ionization-energy graph",
+     "targets": [
+      "theory:P9-t14",
+      "theory:P9-t15",
+      "theory:P9-t16",
+      "theory:P9-t18",
+      "theory:P9-t34",
+      "theory:P9-t35",
+      "worked:6"
+     ],
+     "rationale": "The sequence is taught as a compact subshell trace; source graph values are not estimated."
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "imageSha256": "f7ab93a84cebbd1440290d1fcf4a55015634303206fae4d85f4852bbae692f9d",
+   "units": [
+    {
+     "id": "p07.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Building the oxygen ionization-energy graph",
+     "targets": [
+      "theory:P9-t14",
+      "theory:P9-t15",
+      "theory:P9-t16",
+      "theory:P9-t18",
+      "theory:P9-t34",
+      "theory:P9-t35",
+      "worked:6"
+     ],
+     "rationale": "The sequence is taught as a compact subshell trace; source graph values are not estimated."
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "imageSha256": "443af56e8d1676a54dfbc836fa647079531764f414f3f4ef9ddfff785c50526b",
+   "units": [
+    {
+     "id": "p08.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Building the oxygen ionization-energy graph",
+     "targets": [
+      "theory:P9-t14",
+      "theory:P9-t15",
+      "theory:P9-t16",
+      "theory:P9-t18",
+      "theory:P9-t34",
+      "theory:P9-t35",
+      "worked:6"
+     ],
+     "rationale": "The sequence is taught as a compact subshell trace; source graph values are not estimated."
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "imageSha256": "1e352b99fef99a718e3f157a6dde009a14cea0f1d105d6d3cad95171cbc6468d",
+   "units": [
+    {
+     "id": "p09.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Building the oxygen ionization-energy graph",
+     "targets": [
+      "theory:P9-t14",
+      "theory:P9-t15",
+      "theory:P9-t16",
+      "theory:P9-t18",
+      "theory:P9-t34",
+      "theory:P9-t35",
+      "worked:6"
+     ],
+     "rationale": "The sequence is taught as a compact subshell trace; source graph values are not estimated."
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "imageSha256": "7b3f438a89e7b8af969c087c2b58af91fcb666235e89fbc19d6027d678390b0a",
+   "units": [
+    {
+     "id": "p10.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Building the oxygen ionization-energy graph",
+     "targets": [
+      "theory:P9-t14",
+      "theory:P9-t15",
+      "theory:P9-t16",
+      "theory:P9-t18",
+      "theory:P9-t34",
+      "theory:P9-t35",
+      "worked:6"
+     ],
+     "rationale": "The sequence is taught as a compact subshell trace; source graph values are not estimated."
+    }
+   ]
+  },
+  {
+   "page": 11,
+   "imageSha256": "a38f7034d92666a1c5ea01f87719179271451464c448be866bfb8eee2b2b3694",
+   "units": [
+    {
+     "id": "p11.u1",
+     "kind": "figure",
+     "disposition": "corrected",
+     "label": "Identify the eight-step ionization-energy graph",
+     "targets": [
+      "theory:P9-t14",
+      "theory:P9-t15",
+      "theory:P9-t16",
+      "theory:P9-t18",
+      "theory:P9-t34",
+      "theory:P9-t35",
+      "worked:6"
+     ],
+     "rationale": "The title and eight-step graph are oxygen, as the explicit charge/configuration sequence shows; do not treat the isolated carbon caption as the data label."
+    }
+   ]
+  },
+  {
+   "page": 12,
+   "imageSha256": "2f5b4fb79b47263a81b8f8e55b3d0cab31deee81363584ec0abebb05086f6742",
+   "units": [
+    {
+     "id": "p12.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Oxygen starting charge states and the valence-to-core jump",
+     "targets": [
+      "theory:P9-t14",
+      "theory:P9-t15",
+      "theory:P9-t16",
+      "theory:P9-t18",
+      "theory:P9-t34",
+      "theory:P9-t35",
+      "worked:6"
+     ],
+     "rationale": "The trace preserves the removals from 2p, then 2s, then 1s and explains the sixth-to-seventh jump. The existing aluminum figure remains a separate example."
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "imageSha256": "c01362065d06d3b0186bdb843f264242674dfcc5c29bf7c50b33d6fab76e7088",
+   "units": [
+    {
+     "id": "p13.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Oxygen starting charge states and the valence-to-core jump",
+     "targets": [
+      "theory:P9-t14",
+      "theory:P9-t15",
+      "theory:P9-t16",
+      "theory:P9-t18",
+      "theory:P9-t34",
+      "theory:P9-t35",
+      "worked:6"
+     ],
+     "rationale": "The trace preserves the removals from 2p, then 2s, then 1s and explains the sixth-to-seventh jump. The existing aluminum figure remains a separate example."
+    }
+   ]
+  },
+  {
+   "page": 14,
+   "imageSha256": "1c03c24bf90d096bd7ad1e9f09f003d274b44df9427641f8a01141dd807b2be5",
+   "units": [
+    {
+     "id": "p14.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Oxygen starting charge states and the valence-to-core jump",
+     "targets": [
+      "theory:P9-t14",
+      "theory:P9-t15",
+      "theory:P9-t16",
+      "theory:P9-t18",
+      "theory:P9-t34",
+      "theory:P9-t35",
+      "worked:6"
+     ],
+     "rationale": "The trace preserves the removals from 2p, then 2s, then 1s and explains the sixth-to-seventh jump. The existing aluminum figure remains a separate example."
+    }
+   ]
+  },
+  {
+   "page": 15,
+   "imageSha256": "141080db2b461c78dfde42d847b1308354acfb6d2454c8e7f690ac0af808f0e7",
+   "units": [
+    {
+     "id": "p15.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Oxygen starting charge states and the valence-to-core jump",
+     "targets": [
+      "theory:P9-t14",
+      "theory:P9-t15",
+      "theory:P9-t16",
+      "theory:P9-t18",
+      "theory:P9-t34",
+      "theory:P9-t35",
+      "worked:6"
+     ],
+     "rationale": "The trace preserves the removals from 2p, then 2s, then 1s and explains the sixth-to-seventh jump. The existing aluminum figure remains a separate example."
+    }
+   ]
+  },
+  {
+   "page": 16,
+   "imageSha256": "b536842e58f80a702a615aa2285dc569b5efe6a2b5c2eb8d22859d451fc60b34",
+   "units": [
+    {
+     "id": "p16.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Oxygen starting charge states and the valence-to-core jump",
+     "targets": [
+      "theory:P9-t14",
+      "theory:P9-t15",
+      "theory:P9-t16",
+      "theory:P9-t18",
+      "theory:P9-t34",
+      "theory:P9-t35",
+      "worked:6"
+     ],
+     "rationale": "The trace preserves the removals from 2p, then 2s, then 1s and explains the sixth-to-seventh jump. The existing aluminum figure remains a separate example."
+    }
+   ]
+  },
+  {
+   "page": 17,
+   "imageSha256": "2e66c6d19928b56b7bb583ab435711b30763329d6a9b2aa4cafb1cda10733f42",
+   "units": [
+    {
+     "id": "p17.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Periodic family and period trends in first ionization",
+     "targets": [
+      "theory:P9-t07",
+      "theory:P9-t12",
+      "theory:P9-t13",
+      "theory:P9-t20"
+     ],
+     "rationale": "Use the trend arrows and original qualitative figure without importing the deck artwork."
+    }
+   ]
+  },
+  {
+   "page": 18,
+   "imageSha256": "96536409577db9a30aade0d5c73254dd6b00d2d1bffe9daac3501b4d8200f020",
+   "units": [
+    {
+     "id": "p18.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Periodic family and period trends in first ionization",
+     "targets": [
+      "theory:P9-t07",
+      "theory:P9-t12",
+      "theory:P9-t13",
+      "theory:P9-t20"
+     ],
+     "rationale": "Use the trend arrows and original qualitative figure without importing the deck artwork."
+    }
+   ]
+  },
+  {
+   "page": 19,
+   "imageSha256": "5dfed4825192e52e5d40dae930ecc6acd3802cf36dba0baf2a55427e5bfce8d9",
+   "units": [
+    {
+     "id": "p19.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Periodic family and period trends in first ionization",
+     "targets": [
+      "theory:P9-t07",
+      "theory:P9-t12",
+      "theory:P9-t13",
+      "theory:P9-t20"
+     ],
+     "rationale": "Use the trend arrows and original qualitative figure without importing the deck artwork."
+    }
+   ]
+  },
+  {
+   "page": 20,
+   "imageSha256": "48df415a857ba27da64dd732e9581740f602716b129fb36f59d819e6bb0dbfc3",
+   "units": [
+    {
+     "id": "p20.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "First-ionization trends and representative period exceptions",
+     "targets": [
+      "theory:P9-t07",
+      "theory:P9-t08",
+      "theory:P9-t12",
+      "theory:P9-t13",
+      "theory:P9-t19",
+      "theory:P9-t20",
+      "theory:P9-t21",
+      "theory:P9-t22",
+      "worked:1"
+     ],
+     "rationale": "The source figure supports qualitative comparisons; for the two dips distinguish s/p penetration from 2p pairing. The group chart and the rounded alkali table are not one interchangeable dataset."
+    }
+   ]
+  },
+  {
+   "page": 21,
+   "imageSha256": "465f9ec8f941febf790333fce2dca7ad6f202790dbdd619849aa6df1d658d7f7",
+   "units": [
+    {
+     "id": "p21.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "First and successive gas-phase ionizations",
+     "targets": [
+      "theory:P9-t02",
+      "theory:P9-t03",
+      "theory:P9-t04",
+      "theory:P9-t27",
+      "theory:P9-t28"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 22,
+   "imageSha256": "486b9bea77be83afe42d7c6567e63259825f7e6eeab823b6487fd2e0d983c5e9",
+   "units": [
+    {
+     "id": "p22.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Oxygen starting charge states and the valence-to-core jump",
+     "targets": [
+      "theory:P9-t14",
+      "theory:P9-t15",
+      "theory:P9-t16",
+      "theory:P9-t18",
+      "theory:P9-t34",
+      "theory:P9-t35",
+      "worked:6"
+     ],
+     "rationale": "The trace preserves the removals from 2p, then 2s, then 1s and explains the sixth-to-seventh jump. The existing aluminum figure remains a separate example."
+    }
+   ]
+  },
+  {
+   "page": 23,
+   "imageSha256": "2cc1a6d3b36efa1a174a31040ed5b82045c4bf4404f0993568a783fc2ffd6fcc",
+   "units": [
+    {
+     "id": "p23.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Periodic family and period trends in first ionization",
+     "targets": [
+      "theory:P9-t07",
+      "theory:P9-t12",
+      "theory:P9-t13",
+      "theory:P9-t20"
+     ],
+     "rationale": "Use the trend arrows and original qualitative figure without importing the deck artwork."
+    }
+   ]
+  }
+ ],
+ "lessonAdditions": [
+  {
+   "id": "a01",
+   "targets": [
+    "theory:P9-t09",
+    "theory:P9-t10",
+    "theory:P9-t29"
+   ],
+   "rationale": "Additional ion comparison and heuristics are authored explanations; not presented as printed lecture questions."
+  },
+  {
+   "id": "a02",
+   "targets": [
+    "theory:P9-t17",
+    "theory:P9-t23",
+    "theory:P9-t24",
+    "theory:P9-t25",
+    "theory:P9-t30"
+   ],
+   "rationale": "Independently authored aluminum example, jump-to-group heuristic and main-group limit."
+  },
+  {
+   "id": "a03",
+   "targets": [
+    "theory:P9-t26"
+   ],
+   "rationale": "Separately authored bridge to the next lesson."
+  },
+  {
+   "id": "a04",
+   "targets": [
+    "quiz:2"
+   ],
+   "rationale": "Independent third-period ranking and mechanism practice, not the exact prompt printed on the trend figure."
+  }
+ ]
+}

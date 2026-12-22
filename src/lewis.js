@@ -65,7 +65,7 @@ function finish(st,formula,how){
  const deficient=st.atoms.some((t,i)=>['B','Be','Al'].includes(t.sym)&&2*bondSum(st,i)+t.lone<8);
  return {status:'ok',how,structure:st,radical,resonance,expanded,deficient,charge:parseFormula(formula).charge};
 }
-function generate(formula){
+function generate(formula,attachment=false){
  const p=parseFormula(formula);if(!p)return null;
  const syms=[...p.counts].flatMap(([s,n])=>Array(n).fill(s));
  if(syms.some(s=>!COVALENT.has(s)))return null;
@@ -86,7 +86,7 @@ function generate(formula){
  }
  const others=atoms.map((_,i)=>i).filter(i=>i!==ci);
  const Hs=others.filter(i=>atoms[i].sym==='H'),Os=others.filter(i=>atoms[i].sym==='O');
- const viaO=Hs.length&&atoms[ci].sym!=='O'&&Os.length>=Hs.length&&syms.length>2;
+ const viaO=!attachment&&Hs.length&&atoms[ci].sym!=='O'&&Os.length>=Hs.length&&syms.length>2;
  const lostH=new Set();
  others.forEach(i=>{if(viaO&&atoms[i].sym==='H')return;bonds.push([ci,i,1])});
  if(viaO)Hs.forEach((h,k)=>bonds.push([Os[k],h,1]));
@@ -161,4 +161,21 @@ export function lewisFor(formula){
  const st=generate(formula);
  if(!st)return {status:'none',reason:'beyond-model'};
  return finish(st,formula,'generated');
+}
+// An attached group has one external single bond. Cap that bond with H, validate
+// the complete electron count/formal charges, then replace the cap with label R.
+// R is deliberately not accepted by the molecular formula parser.
+export function lewisForGroup(formula){
+ const p=parseFormula(formula);
+ if(!p)return {status:'none',reason:'unparsed'};
+ const capped=formula.replace(/([⁰¹²³⁴⁵⁶⁷⁸⁹]*[⁺⁻−])?$/, 'H$1');
+ const st=generate(capped,true);
+ if(!st)return {status:'none',reason:'beyond-model'};
+ const result=finish(st,capped,'attached-group');
+ if(result.status!=='ok')return result;
+ // generate expands element counts, so the cap is the last hydrogen.
+ const cap=st.atoms.findLastIndex(a=>a.sym==='H');
+ if(st.bonds.filter(([a,b])=>a===cap||b===cap).length!==1)return {status:'none',reason:'attachment'};
+ st.atoms[cap]={sym:'R',fc:0,lone:0};
+ return result;
 }

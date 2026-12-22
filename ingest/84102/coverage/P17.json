@@ -22,11 +22,11 @@
  ],
  "semanticReview": {
   "status": "done",
-  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
+  "reviewer": "groups-independent-review",
   "sourceSha256": "6474b134559253bbe186d98259dfd23539a09b4d7315a4ecf6bb53b9c8ef12ea",
   "contentSha256": "cc6469a95d3478e6d4cd520d2fedfb03db20e71be58016317daf665c8722a74c",
   "unitMapSha256": "3a262479bb45df31f2d56dc371d34fd388d77a91c34f0f6358447155b254db3f",
-  "figuresSha256": "50d6f9557d8e685e68c1dcc41c1a3643b8f417c22646b6a5dcca953c78a4152a",
+  "figuresSha256": "947a76f8e18c744e7984d440f2ea673712e99302aa1e07ffda59ca6946464acd",
   "adminPagesAttested": [
    1,
    43

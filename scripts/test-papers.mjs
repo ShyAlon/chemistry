@@ -114,6 +114,35 @@ try{
   await wait(`!document.querySelector('.el-card')&&document.activeElement?.matches('.paper-concept-pill')`);
 
   assert.ok(await js(`document.querySelectorAll('.paper-reading .el-pill-formula').length>0`));
+  // Tap/keyboard through the actual paper prose, not a standalone fixture.
+  for(const [formula,charge] of [['NH₃⁺','+'],['SO₃⁻','−']]){
+   const quoted=JSON.stringify(formula);
+   const selector=await js(`const pill=[...document.querySelectorAll('.paper-reading .el-pill-formula')].find(el=>el.textContent===${quoted});pill?.setAttribute('data-test-group','active');return pill?'[data-test-group="active"]':null`);
+   assert.ok(selector,formula);
+   if(width<600)await tap(selector);else{
+    await js(`document.querySelector('[data-test-group="active"]').focus();true`);
+    await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+    await call('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});
+   }
+   await wait(`document.querySelector('.el-card img.lewis-svg')?.naturalWidth>0`);
+   assert.ok(await js(`document.querySelector('.el-card').textContent.includes('קבוצה במולקולה')`),formula);
+   const asset=await js(`const img=document.querySelector('.el-card img.lewis-svg');const res=await fetch(img.currentSrc);const doc=new DOMParser().parseFromString(await res.text(),'image/svg+xml');return {ok:res.ok&&!doc.querySelector('parsererror')&&doc.documentElement.localName==='svg',hasR:[...doc.querySelectorAll('text')].some(el=>el.textContent==='R'),charge:doc.querySelector('.lewis-total')?.textContent,alt:img.alt}`);
+   assert.ok(asset.ok&&asset.hasR&&asset.alt.includes('R'),formula);
+   assert.ok(await js(`!document.querySelector('.el-card').textContent.includes('g/mol')`),formula);
+   assert.equal(asset.charge,charge);
+   assert.ok(await js(`const r=document.querySelector('.el-card').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1&&r.top>=0&&r.bottom<=innerHeight+1`),formula);
+   if(width===320){
+    await js(`window.getSelection().removeAllRanges();true`);
+    await shot('tandem-group-'+(charge==='+'?'ammonium':'sulfonate')+'-'+width);
+   }
+   if(width<600)await tap('.el-card-close');else{
+    await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+    await call('Input.dispatchKeyEvent',{type:'keyUp',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});
+   }
+   await wait(`!document.querySelector('.el-card')&&document.activeElement?.matches('[data-test-group="active"]')`);
+   await js(`document.querySelector('[data-test-group="active"]').removeAttribute('data-test-group');true`);
+  }
+
   await wait(`!!document.querySelector('.paper-glossary')`);
   assert.ok(await js(`['פרובסקיט','טנדם','PEDOT:PSS'].every(term=>[...document.querySelectorAll('.paper-glossary dt')].some(el=>el.textContent===term))`));
   assert.ok(await js(`!!(document.querySelector('.paper-glossary').compareDocumentPosition(document.querySelector('#paper-section-0'))&Node.DOCUMENT_POSITION_FOLLOWING)`));

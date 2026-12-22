@@ -15,3 +15,10 @@ export const splitLabelColon=text=>typeof text==='string'?text.split(/(?<=(?:^|[
 // "PCl₃: 26" at the start of a Hebrew clause is a label and its value. As one string the bidi pass makes a single left-to-right run, so a right-to-left reader meets the value first. Splitting the string before the colon gives the label and the value their own runs and leaves the colon in the Hebrew flow. Render-time only; stored text is unchanged.
 const prose=children=>children.flatMap(c=>typeof c==='string'?splitLabelColon(c):[c]).map(normalizeSuperscriptChildren);
 export function bidiElement(type,props,...children){return withPills(type,props,base(type,props,...(type==='text'||type==='tspan'?children:rawType(type,props)?children.map(parseChanged).flat():props?.dir==='ltr'?children.map(normalizeSuperscriptChildren):prose(children))))}
+
+// Formatted prose may isolate a token or mark emphasis before rendering the next
+// fragment. Pass the authored text before that fragment without re-rendering it.
+export function bidiProseFragment(text,{prefix='',key}={}){
+ const out=base(React.Fragment,{key},...prose([text]));
+ return React.cloneElement(out,undefined,...pillify(out.props.children,{prefix}));
+}

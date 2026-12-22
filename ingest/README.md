@@ -154,6 +154,36 @@ Review the affected topics and block spans before release. `liveRefs: null`
 means no authored block override. A definition
 correction updates both the glossary and pills, without editing lesson text.
 
+### Attached molecular groups and their diagrams
+
+During lesson generation, decide from the source whether a formula is a
+standalone species or one end of a larger molecule. In eligible prose, name an
+attached group explicitly (for example `קצה NH₃⁺` or `קבוצת SO₃⁻`) and keep the
+label with the formula when formatting the sentence. In a structured view use
+the explicit group flag documented in [Attached groups](../docs/attached-groups.md).
+Do not give an attached group a standalone molar mass, or silently reinterpret
+unlabelled species as groups. When a single bonded atom or the connectivity is
+not clear, leave the schematic unavailable instead of guessing.
+
+For a supported group, the shared Lewis renderer draws an SVG with one bond to
+`R` (the rest of the molecule). For groups illustrated in authored material,
+keep reviewed diagrams as regular app assets under `src/attached-group-diagrams/`,
+using static SVG imports as exercise figures do. Add the formula, filename and
+accessible text to `catalogue.js` there, import the asset in `assets.js`, then
+run `node scripts/generate-attached-group-diagrams.mjs`. The generation command
+uses the same validated renderer as the group card. Commit the generated SVG
+with the content that uses it; `--check` verifies exact bytes without writing
+anything. This is an explicit authoring step, not an importer or CI side effect.
+Unregistered supported groups still use the shared inline renderer; generation
+never guesses a diagram for an unsupported group.
+
+Review the charge, attachment atom and bond order against the source; check
+that the saved asset loads in the app at phone width and that an unlabelled
+example still opens its ordinary species card. These generated teaching assets
+are not imported source images. Keep original source PDFs and rendered
+source-page PNGs outside the repository in the private evidence workflow below.
+Never substitute a screenshot of a source slide for an authored teaching diagram.
+
 ### Release evidence for the exact candidate
 
 From a clean checkout with the repository's required Node version, run `npm ci`

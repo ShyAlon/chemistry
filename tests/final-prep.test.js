@@ -1,3 +1,4 @@
+import {restorePreP9P10Coverage} from './inorganic-wording-fixture.js';
 import {revertOrbitalGuide} from './orbital-guide-revert.js';
 import {revertCourseText} from './content-text-revert.js';
 import {revertG11,revertG1} from './g11-revert.js';
@@ -92,6 +93,7 @@ test('final preparation is append-only on exact reviewed main; every other byte 
  // The historical hash still sees P16; strip only the new, independently pinned tail entry above.
  {const p=original.courses.find(c=>c.id==='84102').topics.find(t=>t.id==='P16');const [w]=inorganicPractice.P16.additions;assert.equal(p.content.worked.length,w.i);assert.equal(p.content.worked.at(-1).title,w.title);p.content.worked.pop();}
  original.courses=original.courses.map(revertCourseText); // the content-text sweep is pinned in fixtures/content-text-before.json
+ for(const t of original.courses.find(c=>c.id==='84102').topics)restorePreP9P10Coverage(t);
  // Nuclear E5 was intentionally repaired (source coverage). Its pre-repair topic is kept verbatim as a fixture so the
  // original hash still proves every OTHER topic is byte-identical; E5 itself is pinned by the nuclear snapshot test.
  {const n=original.courses.find(c=>c.id==='nuclear'),i=n.topics.findIndex(t=>t.id==='E5');n.topics[i]=JSON.parse(readFileSync(new URL('./fixtures/nuclear-E5-before-repair.json',import.meta.url)))}

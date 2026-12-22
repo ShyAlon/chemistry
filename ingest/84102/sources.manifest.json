@@ -2,6 +2,10 @@
  "note": "Pinned hashes of the privately supplied source decks. The PDFs are never committed.",
  "sources": [
   {
+   "file": "84102-lecture8",
+   "sha256": "76ac2563d41c5a8720c4c6ea32d14292181cd6950188e4caff09fe33ebe8e9af"
+  },
+  {
    "file": "Inorganic Chemistry lesson 9.pdf",
    "sha256": "69901c12895885bd4b2220c68cbd5b4502016ff79a2fd1ca5abdeab90f2cf651"
   },

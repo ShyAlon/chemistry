@@ -1,0 +1,62 @@
+{
+  "title": "All-perovskite tandem solar cells with dipolar passivation",
+  "doi": "10.1038/s41586-025-09773-7",
+  "sourceFile": "Perovskite_tandem_2025.pdf",
+  "sourceSha256": "42d2542ce9accb567cf43b31632858794bf431ae8893e80425f098662241073f",
+  "credit": "Lin, Gao, Lou et al., Nature 648, 600\u2013606 (2025). \u00a9 The Author(s), under exclusive licence to Springer Nature Limited 2025.",
+  "processing": "Cropped from the user-provided PDF at 180 dpi. Original panel letters, axes, legends and scale bars retained; no data altered.",
+  "figures": [
+    {
+      "figure": 1,
+      "pdfPage": 3,
+      "publishedPage": 602,
+      "cropPoints": [
+        38,
+        47,
+        526,
+        473
+      ],
+      "file": "figure-1.png",
+      "sha256": "4e7df4647c7ae6ca8b9ab974a3830952fa024bf017601aaadae016b058c1235b"
+    },
+    {
+      "figure": 2,
+      "pdfPage": 4,
+      "publishedPage": 603,
+      "cropPoints": [
+        38,
+        47,
+        526,
+        469
+      ],
+      "file": "figure-2.png",
+      "sha256": "7cbee41cff93d12e45ae9a92fb87ca9a63550846f68d1849392f543afc90a643"
+    },
+    {
+      "figure": 3,
+      "pdfPage": 5,
+      "publishedPage": 604,
+      "cropPoints": [
+        38,
+        47,
+        526,
+        302
+      ],
+      "file": "figure-3.png",
+      "sha256": "23a5811f869bbf4472b3b795f3551bf3a41501757479aa8198651889b2cd2708"
+    },
+    {
+      "figure": 4,
+      "pdfPage": 6,
+      "publishedPage": 605,
+      "cropPoints": [
+        38,
+        47,
+        526,
+        273
+      ],
+      "file": "figure-4.png",
+      "sha256": "7c66fdaf4c2a7c923810dfd15a6b58f0c7640224c784f56915129fd24234e827"
+    }
+  ]
+}

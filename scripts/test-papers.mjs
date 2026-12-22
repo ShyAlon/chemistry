@@ -158,6 +158,17 @@ try{
   }
   await clickTab(1);await wait(`!!document.querySelector('.pv-efficiency')`);await geometry();
   assert.equal(await js(`document.querySelectorAll('.paper-evidence').length`),4);
+  await js(`document.querySelectorAll('.paper-source-figure>a>img').forEach(img=>img.loading='eager');true`);
+  await wait(`[...document.querySelectorAll('.paper-source-figure>a>img')].every(img=>img.complete&&img.naturalWidth>0)`);
+  assert.deepEqual(await js(`[...document.querySelectorAll('.paper-evidence .paper-source-figure')].map(el=>el.dataset.sourceFigure)`),['figure-1','figure-2','figure-3','figure-4']);
+  assert.equal(await js(`document.querySelectorAll('.pv-current input[type=range]').length`),1);
+  await js(`const slider=document.querySelector('.pv-current input');const setter=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;setter.call(slider,'12');slider.dispatchEvent(new Event('input',{bubbles:true}));slider.dispatchEvent(new Event('change',{bubbles:true}));true`);
+  await wait(`document.querySelector('.pv-current .pv-explain').textContent.includes('12 mA/cm²')`);
+  assert.ok(await js(`document.querySelector('.pv-retention svg').getAttribute('aria-label').includes('87')`));
+  await js(`document.querySelector('.paper-source-figure details summary').click();true`);
+  await wait(`document.querySelector('.paper-source-figure details').open`);
+  await geometry();await center('.paper-source-figure');await shot('tandem-source-figure-'+width);
+  await js(`document.querySelector('.paper-source-figure details summary').click();true`);
   assert.equal(await js(`!!document.querySelector('.paper-comparison')`),false);
   assert.deepEqual(await js(`[...document.querySelectorAll('.pv-metric strong')].map(e=>e.textContent)`),['30.6%','30.2%','30.1%','29.6%']);
   assert.match(await js(`document.querySelector('.pv-efficiency figcaption').textContent`),/J–V.+1\.05 cm².+58a/);
@@ -290,6 +301,11 @@ try{
  offline=true;await call('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
  for(const route of ['course/nano/papers/shape-2026','course/nano/papers/pbse-2017',perovskiteRoute,nuclearRoute]){
   await navigate('#'+route);await wait(`!!document.querySelector('.paper-reading')`);await clickTab(1);await wait(`document.querySelectorAll('.paper-evidence').length===4`);await clickTab(2);await js(`document.querySelector('.paper-reveal').click();true`);await wait(`!!document.querySelector('[aria-label="נקודות בדיקה"]')`);
+  if(route===perovskiteRoute){
+   await clickTab(1);
+   await js(`document.querySelectorAll('.paper-source-figure>a>img').forEach(img=>img.loading='eager');true`);
+   await wait(`document.querySelectorAll('.paper-source-figure>a>img').length===4&&[...document.querySelectorAll('.paper-source-figure>a>img')].every(img=>img.complete&&img.naturalWidth===1315)`);
+  }
   assert.equal(await js(`localStorage.getItem('spectra-course-nano-progress-v1')`),stored);
  }
  await navigate('#'+posterRoute);await wait(`document.querySelectorAll('.nuclear-poster-question').length===6`);

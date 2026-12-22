@@ -1,0 +1,9 @@
+.paper-source-figure{margin:1.2rem 0;padding:clamp(.55rem,2vw,1rem);border:1px solid #527391;border-radius:12px;min-width:0}
+.paper-source-figure>a{display:block;background:white;border-radius:6px;overflow:hidden}
+.paper-source-figure>a>img{display:block;width:100%;height:auto;background:white}
+.paper-source-figure figcaption{margin-top:.65rem;font-size:.87rem;line-height:1.6;color:var(--muted)}
+.paper-source-figure summary{cursor:pointer;min-height:44px;align-content:center;color:#a6e8ed}
+.paper-source-zoom{max-width:100%;overflow:auto;max-height:75vh;background:#fff;direction:ltr;border:1px solid #527391}
+.paper-source-zoom>img{display:block;max-width:none;width:1315px;height:auto}
+.paper-source-figure :focus-visible{outline:2px solid #a6f5ee;outline-offset:3px}
+@media print{.paper-source-figure details{display:none}.paper-source-figure{break-inside:avoid}.paper-source-figure figcaption{color:#222}}

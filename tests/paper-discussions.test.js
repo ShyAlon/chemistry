@@ -2,8 +2,31 @@ import catalogueSource from '#catalogue';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {papers,paperSources,paperRoute,paperFromRoute,papersForCourse,hasNanoComparison,nanoComparisonPeer} from '../src/paper-discussions.js';
 const catalogue=structuredClone(catalogueSource);
+test('embedded paper evidence retains provenance, dimensions and reachable figure references',()=>{
+ const paper=papers.find(p=>p.id==='perovskite-tandem-2025');
+ const base=new URL('../public/papers/perovskite-tandem-2025/',import.meta.url);
+ const provenance=JSON.parse(readFileSync(new URL('provenance.json',base)));
+ assert.equal(provenance.doi,'10.1038/s41586-025-09773-7');
+ assert.equal(paper.media.length,4);
+ for(const media of paper.media){
+  const image=readFileSync(new URL('../public/'+media.path,import.meta.url));
+  const record=provenance.figures.find(f=>media.path.endsWith('/'+f.file));
+  assert.equal(createHash('sha256').update(image).digest('hex'),record.sha256);
+  assert.equal(image.readUInt32BE(16),media.width);
+  assert.equal(image.readUInt32BE(20),media.height);
+  assert.ok(media.alt.length>50&&media.guide.length>70&&media.locator&&media.source);
+ }
+ const evidenceIds=paper.figures.flatMap(f=>f.sourceFigures||[]);
+ for(const id of paper.media.map(m=>m.id))assert.ok(evidenceIds.includes(id));
+ for(const section of [...paper.sections,...paper.figures]){
+  for(const id of section.sourceFigures||[])assert.ok(paper.media.some(m=>m.id===id));
+ }
+ assert.ok(paper.figures.some(f=>f.visual==='current'));
+ assert.ok(paper.figures.some(f=>f.visual==='retention'));
+});
 test('paper routes, entries, and peers stay within their registered course',()=>{
  const nano=papersForCourse('nano'),nuclear=papersForCourse('nuclear');
  assert.deepEqual(nano.map(p=>p.id),['shape-2026','pbse-2017','perovskite-tandem-2025']);

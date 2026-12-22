@@ -30,3 +30,7 @@
  .pv-ends svg{flex-basis:.52rem;width:.52rem}
 }
 .pv-ltr-token,.pv-metric bdi,.pv-predict bdi,.pv-efficiency figcaption bdi{white-space:nowrap}
+.pv-current input[type=range]{display:block;width:100%;min-height:44px;accent-color:#8de0d3;margin:.6rem 0}
+.pv-current>svg,.pv-retention>svg{display:block;width:100%;height:auto;direction:ltr;margin:.8rem 0}
+.pv-current label{display:block;line-height:1.6}
+@media print{.pv-current input{display:none}.pv-current>svg,.pv-retention>svg{background:#142637;print-color-adjust:exact}}

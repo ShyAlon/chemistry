@@ -66,3 +66,40 @@ export function PerovskiteEfficiency({term}){
   <figcaption>ארבעת הערכים אינם סדרת מדידות לאורך זמן. בתא גדול במעבדת החוקרים התקבלה יעילות של <bdi dir="ltr">29.6%</bdi> מעקומת צפיפות זרם–מתח (<bdi dir="ltr">J–V</bdi>), בשטח מפתח של <bdi dir="ltr">1.05 cm²</bdi> (עמ׳ 606; איור משלים 58a).</figcaption>
  </figure>;
 }
+
+export function PerovskiteEvidenceDiagram({id}){
+ return id==='current'?<CurrentMatchingDiagram/>:id==='retention'?<RetentionDiagram/>:null;
+}
+function CurrentMatchingDiagram(){
+ const [rear,setRear]=useState(18),front=16,current=Math.min(front,rear);
+ return <figure className="pv-figure pv-current">
+  <h3>המחשה מקורית: אותו זרם עובר בשני תאי המשנה</h3>
+  <label htmlFor="pv-rear-current">צפיפות זרם הקצר האפשרית בתא האחורי: <bdi dir="ltr">{rear} mA/cm²</bdi></label>
+  <input id="pv-rear-current" type="range" min="12" max="20" step="1" value={rear} onChange={e=>setRear(Number(e.target.value))}/>
+  <svg viewBox="0 0 620 180" role="img" aria-label={'מודל טורי: תא קדמי 16, תא אחורי '+rear+', הזרם המוגבל בקירוב '+current+' מיליאמפר לסנטימטר רבוע'}>
+   <path d="M80 90H540" stroke="#a5e6e6" strokeWidth="5"/>
+   <path d="m520 80 20 10-20 10" fill="none" stroke="#a5e6e6" strokeWidth="4"/>
+   <rect x="95" y="25" width="170" height="130" rx="12" fill="#203157" stroke="#9abbd9"/>
+   <rect x="355" y="25" width="170" height="130" rx="12" fill="#163b4a" stroke="#9abbd9"/>
+   <g fill="#fff" textAnchor="middle" fontSize="20"><text x="180" y="60">קדמי</text><text x="440" y="60">אחורי</text>
+    <text x="180" y="105" direction="ltr">16 mA/cm²</text><text x="440" y="105" direction="ltr">{rear} mA/cm²</text>
+    <text x="310" y="175" direction="ltr">J ≈ {current} mA/cm²</text></g>
+  </svg>
+  <p className="pv-explain" aria-live="polite">{rear<front?'התא האחורי מגביל.':rear>front?'התא הקדמי מגביל; עודף הזרם האפשרי באחורי אינו מתווסף ליציאה.':'התאים מותאמים במודל.'} הזרם המשוער הוא <bdi dir="ltr">{current} mA/cm²</bdi>, ולא <bdi dir="ltr">{front+rear} mA/cm²</bdi>.</p>
+  <figcaption>תרשים לימודי מקורי וערכי דוגמה. מודל min הוא קירוב להבנת מגבלת הזרם, לא חישוב נקודת ההספק המרבי או עקומת J–V. במאמר, איור 4e נותן זרמים מחושבים מ־EQE של 16.6 mA/cm² לכל תא משנה, בתנאי המדידה.</figcaption>
+ </figure>;
+}
+function RetentionDiagram(){
+ return <figure className="pv-figure pv-retention">
+  <h3>המחשה מקורית: שימור יחסי אינו יעילות המרה</h3>
+  <svg viewBox="0 0 620 190" role="img" aria-label="היעילות ההתחלתית מנורמלת ל-100 אחוז. אחרי 1025 שעות נשמרו 87 אחוז ממנה. אלה שתי נקודות סיכום, לא עקומת מדידה.">
+   <g fill="#fff" fontSize="20" textAnchor="end"><text x="600" y="42">בהתחלה</text><text x="600" y="112">אחרי 1,025 שעות</text></g>
+   <rect x="25" y="55" width="560" height="28" rx="5" fill="#527391"/>
+   <rect x="25" y="125" width="560" height="28" rx="5" fill="#344052"/>
+   <rect x="25" y="125" width="487.2" height="28" rx="5" fill="#75d5c3"/>
+   <g fill="#fff" fontSize="19" direction="ltr"><text x="32" y="76">100%</text><text x="32" y="146" fill="#092923">87%</text><text x="25" y="180">PCE(t) / PCE(0)</text></g>
+  </svg>
+  <p>הדיווח במאמר: דגם עטוף בהגנה, מעקב MPP, תאורת שמש אחת מדומה ובאוויר. אין להסיק מכאן יעילות המרה של 87% או אורך חיים בתנאי חוץ.</p>
+  <figcaption>תרשים סיכום מקורי על סמך עמ׳ 606 וההפניה לאיור משלים 62. לא מוצגת עקומת הניסוי: אין בידי המדריך כאן את סדרת המדידות לאורך הזמן. בדוגמה חשבונית בלבד, 30% × 0.87 = 26.1%; 30% אינו ערך פתיחה שנקבע לניסוי זה.</figcaption>
+ </figure>;
+}

@@ -19,15 +19,16 @@
  "authoredBy": [
   "agent-01M8PAM8CJHSTG6R35CGBNGH39",
   "codex-solid-state-elaboration",
-  "agent-01MAC9TQF4DR8B1XRJ88QB9VNZ"
+  "agent-01MAC9TQF4DR8B1XRJ88QB9VNZ",
+  "agent-01MAGRD0BR5QMEP315GKMVJ80H"
  ],
  "semanticReview": {
   "status": "done",
   "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
   "sourceSha256": "b3cab19d6b07cde2b75a037c6c201aaf11db8fab07801391c446d95e4dda411e",
-  "contentSha256": "01404164b535999cdafbd4aa19622ce3e5c6da955ee4d3b35224ae42beeba81c",
-  "unitMapSha256": "da5f5834790acaae22d5f43f67e4f01db84ac0dbf953c9cb2fd182ba6e60e501",
-  "figuresSha256": "fffb0449e64ae154d8a0a665d4c1ca7eaf0c6e889fd6053bf65ee18fa351a733",
+  "contentSha256": "627199d54303e835d93944855d44580a67fd48c6162dba7183a72419e933381a",
+  "unitMapSha256": "2aaad176dce8eb9dd5f703620786ba9d915436b7dc5885c9f7860544c7422609",
+  "figuresSha256": "bec20860b1b4d27707d2cb8d9ffc342d998acb5200972f8089988ae3ef911de8",
   "adminPagesAttested": [
    1
   ]
@@ -371,6 +372,20 @@
     "theory:SS10-depth-07",
     "theory:SS10-depth-08",
     "worked:4"
+   ]
+  },
+  {
+   "id": "a2",
+   "rationale": "הרחבה מקורית: למה מדדי מילר שימושיים, זיהוי מישורים מחיתוכים ומנקודות, וקשר למרווחי סריג ולעקיפה. אינה טענה לכיסוי יחידת מקור חדשה.",
+   "targets": [
+    "theory:SS10-miller-motivation",
+    "theory:SS10-miller-why",
+    "theory:SS10-miller-route",
+    "theory:SS10-miller-orientation-diffraction",
+    "theory:SS10-miller-spacing-art",
+    "worked:5",
+    "worked:6",
+    "worked:7"
    ]
   }
  ]

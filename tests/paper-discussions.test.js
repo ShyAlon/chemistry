@@ -48,12 +48,13 @@ test('load-bearing distinctions stay explicit in both paper guides',()=>{
 test('Nuclear guide has distinct measures, qualified mechanism, figure locators, and reproducible worked checks',()=>{
  const [p]=papersForCourse('nuclear');
  assert.deepEqual(p.sections.slice(0,3).map(s=>s.title),['תקציר','מוטיבציה','מה לוקחים מהמאמר']);
- assert.deepEqual(p.sections.flatMap(s=>s.visual?[s.visual]:[]),['cell','mechanism']);
- assert.equal(p.figures.length,4);assert.equal(p.oral.length,4);assert.equal(p.terms.length,5);
+ assert.deepEqual(p.sections.flatMap(s=>s.visual?[s.visual]:[]),['redox','cell','radiation','energy','mechanism','charge']);
+ assert.equal(p.sections.length,15);assert.equal(p.examples.length,7);
+ assert.equal(p.figures.length,4);assert.equal(p.oral.length,8);assert.equal(p.terms.length,36);
  assert.ok(p.figures.every(f=>f.ref&&f.observe&&f.claim&&f.limit&&f.question));
  assert.match(p.figures[1].question,/יגדל בלי שקצב הפקתו יעלה/);
  assert.match(p.collapseNote,/אין די במאמר כדי לקבוע באיזו מנה התא כשל/);
- assert.match(p.sections[4].paragraphs[0],/איור 5 ממחיש את המסלול השני בלבד/);
+ assert.match(p.sections.find(s=>s.visual==='mechanism').paragraphs[0],/איור 5 ממחיש את המסלול השני בלבד/);
  assert.match(p.terms[0].definition,/n\(CO\)\/\[n\(CO\)\+n\(CO₂\)\]/);
  assert.ok(p.examples.every(e=>e.calculation&&e.prompt&&e.answer));
  const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-10);

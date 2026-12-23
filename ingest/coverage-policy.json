@@ -80,6 +80,7 @@
   "84102/P14": {
    "roots": [
     "figures-lewis.jsx",
+    "figures-vsepr.jsx",
     "WorkedSolutionBlocks.jsx",
     "OriginalPracticeBlocks.jsx"
    ],
@@ -91,6 +92,7 @@
   "84102/P15": {
    "roots": [
     "figures-mo.jsx",
+    "figures-vsepr.jsx",
     "WorkedSolutionBlocks.jsx",
     "OriginalPracticeBlocks.jsx"
    ],

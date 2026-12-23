@@ -71,6 +71,10 @@
   color-scheme:dark;--muted:#a4b0c4;--line:#243044;--accent:var(--lesson-accent,#71e4f4);
   color:#e8edf6;background:#101827;border:1px solid #3d4d62;border-radius:12px;padding-inline:clamp(10px,2.3vw,26px);margin-block-start:14px;
  }
+ /* Shared dark components need their own light ink. The light theory variants
+    above still win, and the formula print preview keeps its paper colors. */
+ [data-theme='scratchpad'] :where(.el-pill,.chip:not(.fp-column *):not(svg *),.display-math) {color:#e8edf6}
+ [data-theme='scratchpad'] .panel.ref-topic {color-scheme:dark;color:#e8edf6;--ink:#e8edf6;--muted:#a4b0c4;--line:#33445f}
  [data-theme='scratchpad'] .landing-panel {background:var(--sheet);border-color:var(--line)}
  [data-theme='scratchpad'] .landing-panel :is(.google-btn,.auth-form input) {background:#fffef8;color:var(--academic-ink);border-color:#a69251}
  [data-theme='scratchpad'] .landing-panel :is(label,.landing-toggle) {color:var(--academic-ink)}

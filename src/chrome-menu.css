@@ -19,6 +19,8 @@
 .header .avatar-wrap .avatar-item>span{width:22px;text-align:center;font-size:19px;color:#9ce6ed}
 .header .avatar-wrap .avatar-reset{color:#ffced8}.header .avatar-wrap .avatar-reset>span{color:#ffced8;font-size:19px}
 .header .avatar-wrap .avatar-reset:hover{background:#2c2030}
+.header .avatar-wrap .avatar-menu-title .avatar-version-time{font-size:13px;line-height:1.4;color:var(--muted);margin-top:4px}
+.avatar-version-time time{white-space:nowrap}
 .header .avatar-wrap .avatar-signout{border-top:1px solid #334154;border-radius:0 0 8px 8px;margin-top:2px}
 .header .avatar-wrap .avatar-signout>span{color:var(--muted)}
 /* Dialogs render on body so they sit above the footer and chat button. */

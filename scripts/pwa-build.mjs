@@ -1,4 +1,4 @@
-import {readdir,readFile} from 'node:fs/promises';
+import {readdir,readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import path from 'node:path';
 export function pwaBuild(){let outDir='dist';return {name:'chemistry-offline',apply:'build',configResolved(config){outDir=config.build.outDir},async closeBundle(){
@@ -8,6 +8,9 @@ export function pwaBuild(){let outDir='dist';return {name:'chemistry-offline',ap
  const hash=createHash('sha256');for(const f of files){hash.update(f);hash.update(await readFile(path.join(root,f)))}
  const version=hash.digest('hex').slice(0,16);
  const template=await readFile('src/service-worker.template.js','utf8');
- const {writeFile}=await import('node:fs/promises');
+ const htmlPath=path.join(root,'index.html');
+ const html=await readFile(htmlPath,'utf8');
+ if(!html.includes('</head>'))throw Error('Missing app version anchor');
+ await writeFile(htmlPath,html.replace('</head>',`<meta name="chemistry-app-version" content="${version}">\n</head>`));
  await writeFile(path.join(root,'sw.js'),template.replace('__VERSION__',JSON.stringify(version)).replace('__FILES__',JSON.stringify(files)));
 }}}

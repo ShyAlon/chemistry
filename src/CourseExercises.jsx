@@ -30,12 +30,14 @@ export function CourseExercises({course,homeworkEnabled=false}){
   <header className="cx-head"><span className="eyebrow">תרגילי הקורס</span>
    {bidiElement('h1',null,'כל תרגיל, שאלה אחר שאלה')}
    {bidiElement('p',{className:'muted'},data.intro||'לכל שאלה בתרגילי הבית, בבוחן האמצע, בשאלות לדוגמה ובתרגולים מופיע הפריט באתר שמכסה אותה. כל קישור פותח את התרגיל הפתור או את שאלת הבוחן עצמם.')}
+   {data.preparation&&<p><a className="action-chip" href={data.preparation.href}>{data.preparation.label} ←</a></p>}
    {homeworkEnabled&&<a className="action-chip" href={homeworkHref(course.id)}>שיעורי הבית שלי ←</a>}
   </header>
   {data.sheets.map(sheet=>{
    const counts=Object.keys(USE).map(k=>[k,sheet.rows.filter(r=>r.use===k).length]).filter(([,n])=>n);const lessonCount=sheet.lessons?.length||0;
    return <details key={sheet.id} className="cx-sheet panel" id={'cx-'+sheet.id}>
     <summary><h2>{bidiElement('span',null,sheet.title)}</h2><span className="cx-counts">{counts.map(([k,n])=><span key={k} className={'cx-chip cx-'+k}>{pluralUse(k,n)}</span>)}{!sheet.rows.length&&lessonCount>0&&<span className="cx-chip cx-data-and-method">{lessonCount} נושאים עם הסבר ודוגמאות פתורות</span>}</span></summary>
+    {sheet.preparation&&<p><a className="action-chip" href={sheet.preparation.href}>{sheet.preparation.label} ←</a></p>}
     <ol className="cx-rows">{sheet.rows.map(r=><li key={r.ref} className={'cx-row cx-row-'+r.use}>
      <div className="cx-q"><strong>{r.label}</strong><span className={'cx-chip cx-'+r.use}>{USE[r.use]}</span></div>
      {r.reason?bidiElement('p',{className:'cx-reason muted'},r.reason):<Links links={r.links} topics={topics} courseId={course.id}/>}

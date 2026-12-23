@@ -1,0 +1,16 @@
+import {glossary} from './glossary-data.js';
+import {conceptMatches} from './concept-terms.js';
+import {guide} from './inorganic-quiz-prep.js';
+import {inorganicPrepHref} from './inorganic-quiz-prep-routes.js';
+const local=guide.terms.map(t=>({...t,local:true}));
+const own=glossary['84102'];const ownSlugs=new Set(own.map(t=>t.slug));
+const shared=Object.entries(glossary).flatMap(([owner,list])=>owner==='84102'?[]:list.filter(t=>t.pillShared&&!ownSlugs.has(t.slug)).map(t=>({...t,owner})));
+const localForms=new Set(local.flatMap(t=>[t.he,t.en,...(t.aliases||[])]).filter(Boolean).map(t=>t.toLowerCase()));
+const existing=[...own.map(t=>({...t,owner:'84102'})),...shared].filter(t=>!local.some(l=>l.slug===t.slug)).map(t=>({...t,pillExcludedForms:[...(t.pillExcludedForms||[]),...[t.he,t.en,...(t.aliases||[])].filter(Boolean).filter(f=>localForms.has(f.toLowerCase()))]}));
+export const prepTermData={prep:[...local,...existing]};
+export const prepTermMatches=text=>conceptMatches(text,'prep',{data:prepTermData}).filter(m=>m.slug);
+const texts=[...Object.values(guide.chapters).flatMap(c=>[c.motivation,...c.blocks.map(b=>b.text),...c.examples.flatMap(e=>[e.prompt,...e.solution.map(b=>b.text)])]),...guide.questions.flatMap(q=>[q.prompt,...q.solution.map(b=>b.text)]),...guide.recall.map(b=>b.text)];
+const used=new Set(texts.flatMap(prepTermMatches).map(m=>m.slug));
+export const prepTerms=prepTermData.prep.filter(t=>t.local||used.has(t.slug));
+export const prepTermBySlug=new Map(prepTermData.prep.map(t=>[t.slug,t]));
+export const prepTermHref=t=>t.local?inorganicPrepHref('terms/'+t.slug):'#course/'+t.owner+'/glossary/'+t.slug;

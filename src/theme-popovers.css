@@ -1,0 +1,29 @@
+/* Only presentation changes here: all rise, close, focus and source behaviors
+   still belong to the shared popup components. The default theme is untouched. */
+@media screen {
+ [data-theme='academic'] {
+  --tip-bg:#2d3943;--tip-ink:#f5f7f8;--tip-border:#617584;
+  --tip-muted:#c9d5dd;--tip-accent:#b5efdf;--tip-hover:#425460;--tip-shadow:#0007;
+ }
+ :root[data-theme]:not([data-theme='classic']) :is(.source-popover,.formula-pop,.el-card) {
+  --accent:var(--tip-accent);--muted:var(--tip-muted);--line:var(--tip-border);--panel:var(--tip-bg);--text:var(--tip-ink);
+  color:var(--tip-ink);background:var(--tip-bg);border-color:var(--tip-border);box-shadow:0 12px 32px var(--tip-shadow);
+  scrollbar-color:var(--tip-border) var(--tip-bg);
+ }
+ :root[data-theme]:not([data-theme='classic']) .source-popover:not(.formula-pop) {width:min(380px,calc(100% - 24px))}
+ :root[data-theme]:not([data-theme='classic']) :is(.source-popover,.formula-pop,.el-card) :is(.source-popover-head,.formula-pop-head,.formula-pop-eq,.formula-explanation-body dl>div,dl>div) {border-color:var(--tip-border)}
+ :root[data-theme]:not([data-theme='classic']) :is(.source-popover,.formula-pop) :is(.source-popover-head,.formula-pop-head) {background:var(--tip-bg)}
+ :root[data-theme]:not([data-theme='classic']) :is(.source-popover,.formula-pop,.el-card) :is(a,.formula-pop-title,.el-card-iso) {color:var(--tip-accent)}
+ :root[data-theme]:not([data-theme='classic']) :is(.source-popover,.formula-pop,.el-card) :is(dt,dd,.concept-definition,.source-popover-body p) {color:var(--tip-ink)}
+ :root[data-theme]:not([data-theme='classic']) :is(.source-popover,.formula-pop,.el-card) :is(.inline-formula-note,.lewis-note,.el-card-en) {color:var(--tip-muted)}
+ :root[data-theme]:not([data-theme='classic']) :is(.source-popover,.formula-pop,.el-card) :is(.source-close,.formula-pop-close,.el-card-close) {background:var(--tip-bg);color:var(--tip-ink);border-color:var(--tip-border)}
+ :root[data-theme]:not([data-theme='classic']) :is(.source-popover,.formula-pop,.el-card) :is(.source-close,.formula-pop-close,.el-card-close):hover {background:var(--tip-hover)}
+ :root[data-theme]:not([data-theme='classic']) :is(.source-popover,.formula-pop,.el-card) :focus-visible {outline-color:var(--tip-accent)}
+}
+
+/* The two compact themes leave a separate row above small-screen diagrams. */
+@media screen and (max-width:600px) {
+ :root:is([data-theme='academic'],[data-theme='scratchpad']) .theory .figure-block>.fig-zoom {
+  position:static;display:block;margin-inline-end:auto;margin-block-end:9px;min-height:36px;
+ }
+}

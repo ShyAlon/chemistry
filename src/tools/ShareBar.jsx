@@ -10,7 +10,7 @@ export function ShareBar({path,text}){
  const url=pageUrl(path);
  const click=async()=>{
   if(typeof navigator.share==='function'){
-   try{await navigator.share({title:'SPECTRA',text,url});return}catch(e){if(e&&e.name==='AbortError')return}
+   try{await navigator.share({title:'Chemistry',text,url});return}catch(e){if(e&&e.name==='AbortError')return}
   }
   setOpen(o=>!o);
  };

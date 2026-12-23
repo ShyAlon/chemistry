@@ -52,6 +52,8 @@ jobs:
         run: npm run test:rules
       - run: python3 scripts/test-release-output.py
       - run: npm run build
+      - name: Verify Classic and Academic themes in Chrome
+        run: node scripts/test-themes.mjs
       - name: Fail if any build/test step mutated src/content
         run: node scripts/content-freeze.mjs --check /tmp/content-freeze.json
       - name: Reject stale recovery output in the same PR

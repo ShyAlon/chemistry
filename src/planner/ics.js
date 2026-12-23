@@ -11,7 +11,7 @@ export function fold(line){
 // DTSTART and DTEND are floating local times on purpose: the same wall clock on any device, no VTIMEZONE block.
 export function buildICS(blocks,{now=new Date(),label='לימוד'}={}){
  const z=now.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
- const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Spectra//Study planner//HE','CALSCALE:GREGORIAN'];
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Chemistry//Study planner//HE','CALSCALE:GREGORIAN'];
  blocks.forEach((b,i)=>lines.push('BEGIN:VEVENT',`UID:spectra-${b.eventId}-${b.date}-${b.start.replace(':','')}@spectra-chemistry`,'DTSTAMP:'+z,'DTSTART:'+stamp(b.date,b.start),'DTEND:'+stamp(b.date,b.end),'SUMMARY:'+esc(label+': '+b.title),'END:VEVENT'));
  lines.push('END:VCALENDAR');
  return lines.map(fold).join('\r\n')+'\r\n';

@@ -4,6 +4,7 @@ import {onAuthStateChanged,signInWithPopup,signInWithEmailAndPassword,createUser
 import {auth} from './firebase-init.js';
 import {authErrorMessage} from './auth-logic.js';
 import {HeliumAvatar} from './AvatarMenu.jsx';
+import {APP_NAME,useTheme} from './theme.jsx';
 
 // Site-wide entry gate: while the auth state loads we show a splash; a
 // signed-out visitor gets the landing page INSTEAD of the app content.
@@ -18,6 +19,8 @@ export function AuthGate({children}){
 }
 
 function Landing(){
+  const {theme}=useTheme();
+  const academic=theme==='academic';
   const [mode,setMode]=useState('in');
   const [email,setEmail]=useState('');
   const [password,setPassword]=useState('');
@@ -38,10 +41,10 @@ function Landing(){
   const google=()=>{if(!busy)run(signInWithPopup(auth,new GoogleAuthProvider()))};
   return <main className="landing">
    <section className="landing-hero">
-    <HeliumAvatar/>
-    <div className="eyebrow" dir="ltr">SPECTRA — CHEMISTRY, IN YOUR ORBIT</div>
-    <h1>נכנסים למעבדה.</h1>
-    <p>האתר פתוח לתלמידות ותלמידים רשומים. מתחברים עם חשבון Google או עם אימייל וסיסמה, וממשיכים בדיוק מהמקום שביקשתם.</p>
+    {!academic&&<HeliumAvatar/>}
+    <div className="eyebrow landing-name"><bdi dir="ltr">{APP_NAME}</bdi></div>
+    <h1>{academic?'כניסה לאתר':'נכנסים למעבדה.'}</h1>
+    {!academic&&<p>האתר פתוח לתלמידות ותלמידים רשומים. מתחברים עם חשבון Google או עם אימייל וסיסמה, וממשיכים בדיוק מהמקום שביקשתם.</p>}
    </section>
    <section className="landing-panel panel" aria-label="כניסה או הרשמה">
     <button className="google-btn" onClick={google} disabled={busy}>

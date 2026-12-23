@@ -1,4 +1,3 @@
-import {spawn} from 'node:child_process';
 import {launchChrome} from './launch-chrome.mjs';
 import {reloadDocument} from './browser-page.mjs';
 import {createServer} from 'node:http';
@@ -25,14 +24,14 @@ const server=createServer(async(req,res)=>{
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin=`http://127.0.0.1:${server.address().port}`;
 const profile=await mkdtemp(path.join(tmpdir(),'chem-pwa-'));
 const {chrome,endpoint}=await launchChrome(profile);
-let ws,id=0;const pending=new Map();
+let ws,peerSocket,id=0;const pending=new Map();
 try{
  const tabs=await(await fetch(`http://127.0.0.1:${new URL(endpoint).port}/json/list`)).json();
  ws=new WebSocket(tabs.find(t=>t.type==='page').webSocketDebuggerUrl);await new Promise(r=>ws.addEventListener('open',r,{once:true}));
- ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.method==='Runtime.consoleAPICalled'&&m.params.type==='error')console.error('Browser error:',m.params.args.map(a=>a.description||a.value).join(' '));if(m.id){const [resolve,reject]=pending.get(m.id)||[];pending.delete(m.id);m.error?reject?.(Error(JSON.stringify(m.error))):resolve?.(m.result)}});
+ ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.method==='Runtime.consoleAPICalled'&&m.params.type==='error')console.error('Browser error:',m.params.args.map(a=>a.description||a.value).join(' '));if(m.method==='Runtime.exceptionThrown')console.error('Browser exception:',m.params.exceptionDetails);if(m.id){const [resolve,reject]=pending.get(m.id)||[];pending.delete(m.id);m.error?reject?.(Error(JSON.stringify(m.error))):resolve?.(m.result)}});
  const call=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,[resolve,reject]);ws.send(JSON.stringify({id:n,method,params}))});
  const js=async expression=>{if(!expression.includes(';'))expression='return ('+expression+')';const r=await call('Runtime.evaluate',{expression:'(async()=>{'+expression+'})()',returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value};
- const wait=async condition=>{for(let i=0;i<200;i++){if(await js(condition))return;await new Promise(r=>setTimeout(r,50))}throw Error('Not ready: '+condition+' '+await js('JSON.stringify({url:location.href,text:document.body.innerText.slice(0,1000),cells:document.querySelectorAll(".pt-cell").length})'))};
+ const wait=async condition=>{for(let i=0;i<360;i++){if(await js(condition))return;await new Promise(r=>setTimeout(r,50))}throw Error('Not ready: '+condition+' '+await js('JSON.stringify({url:location.href,text:document.body.innerText.slice(0,1000),cells:document.querySelectorAll(".pt-cell").length})'))};
  const navigate=async hash=>{await call('Page.navigate',{url:origin+'/chemistry/'+hash});await wait(`document.readyState==='complete'&&!!document.querySelector('.header')&&document.querySelector('.app')?.dataset.route===decodeURIComponent(location.hash.slice(1))&&[...document.querySelectorAll('main')].some(el=>el.offsetParent!==null&&el.getAttribute('role')!=='status')`)};
  const openOffline=async()=>{await js(`document.querySelector('.ra-overlay')?.querySelector('.ra-close')?.click();document.querySelector('.avatar-trigger').click();true`);await wait(`!!document.querySelector('.avatar-offline')`);await js(`document.querySelector('.avatar-offline').click();true`);await wait(`!!document.querySelector('.pwa-status')`)};
 const shot=async name=>{if(out)await writeFile(path.join(out,name+'.png'),Buffer.from((await call('Page.captureScreenshot',{format:'png'})).data,'base64'))};
@@ -98,14 +97,80 @@ const shot=async name=>{if(out)await writeFile(path.join(out,name+'.png'),Buffer
  await js(`document.querySelectorAll('.ref-tabs button')[1].click()`);await wait(`!!document.querySelector('#ref-G16')`);
  assert.equal(await js(`localStorage.getItem('spectra-course-84102-progress-v1')`),progress);
  await openOffline();await shot('iphone-offline-status');await js(`document.querySelector('.ra-close').click();true`);
- offline=false;edition=2;await call('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
- await js(`(await navigator.serviceWorker.getRegistration()).update()`);await wait(`!!document.querySelector('.pwa-update')`);
+ const pwaOffer='.pwa-update-trigger',pwaDialog='.pwa-update-dialog[open]';
+ const update=async()=>js(`(await navigator.serviceWorker.getRegistration()).update()`);
+ const click=async sel=>js(`document.querySelector(${JSON.stringify(sel)}).click();true`);
+ const key=async (key,code)=>{await call('Input.dispatchKeyEvent',{type:'rawKeyDown',key,code:key,windowsVirtualKeyCode:code});await call('Input.dispatchKeyEvent',{type:'keyUp',key,code:key,windowsVirtualKeyCode:code})};
+ const settle=async()=>js(`await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))`);
+ const resize=async(width,height)=>{await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<=520});await settle()};
+ const geometry=()=>js(`(()=>{const top=s=>document.querySelector(s).getBoundingClientRect().top;const h=document.querySelector('.header').getBoundingClientRect();return [h.top,h.height,top('main'),top('.pwa-back')]})()`);
+ const sizes=[[320,568],[351,780],[390,844],[520,844],[521,844],[620,844],[621,844],[700,860],[701,860],[1021,900],[1101,900],[1240,900],[1241,900],[1280,900]];
+ const themes={classic:'rgb(17, 30, 43)',academic:'rgb(26, 34, 42)',scratchpad:'rgb(255, 253, 244)'};
+ const selectTheme=async theme=>{await click('.avatar-trigger');await wait(`!!document.querySelector('.theme-setting select')`);await js(`const s=document.querySelector('.theme-setting select');s.value=${JSON.stringify(theme)};s.dispatchEvent(new Event('change',{bubbles:true}));true`);await wait(`document.documentElement.dataset.theme===${JSON.stringify(theme)}`);await key('Escape',27);await wait(`!document.querySelector('.theme-setting select')`);await settle()};
+ offline=false;await call('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
+ await standalone(true);await fresh('#/course/84102/P17');await wait(`!!document.querySelector('.pwa-back')&&!!document.querySelector('.topic-sidebar-trigger')`);
+ const baseline=new Map();
+ for(const theme of Object.keys(themes)){
+  await selectTheme(theme);
+  for(const [w,h] of sizes){await resize(w,h);baseline.set(theme+w,await geometry())}
+ }
+ assert.equal(await js(`!!document.querySelector('${pwaOffer}')`),false,'No notice when current');
+ edition=2;await update();await wait(`!!document.querySelector('${pwaOffer}')`);
  assert.equal(await js(`document.querySelector('meta[name=test-edition]').content`),'1','Update cannot reload current study session');
- await js(`window.scrollTo(0,0);true`);await shot('iphone-update-offer');
- ws.addEventListener('message',e=>{if(JSON.parse(e.data).method==='Page.javascriptDialogOpening')call('Page.handleJavaScriptDialog',{accept:true})});
- await js(`document.querySelector('.pwa-update button').click();true`).catch(()=>{});
+ const visibleControls=()=>js(`return (()=>{
+  const h=document.querySelector('.header').getBoundingClientRect(), button=document.querySelector('${pwaOffer}'),r=button.getBoundingClientRect();
+  const entries=[...document.querySelectorAll('.header button,.header .progress-state')].filter(e=>e.getClientRects().length).map(e=>({name:e.className,rect:e.getBoundingClientRect().toJSON()}));
+  const overlaps=entries.filter(({name,rect:b})=>name!==button.className&&r.left<b.right-.5&&r.right>b.left+.5&&r.top<b.bottom-.5&&r.bottom>b.top+.5).map(e=>e.name);
+  return {overlaps,over:entries.filter(({rect:b})=>b.left<-.5||b.right>innerWidth+.5||b.top<h.top-.5||b.bottom>h.bottom+.5).map(e=>e.name),controls:entries.map(e=>e.name),heightBox:h.toJSON(),clippedLabels:entries.filter(({name})=>name.includes('hd-more-btn')).map(({rect:b})=>document.querySelector('.hd-more-btn>span')?.getBoundingClientRect()).some(r=>r&&r.left<0),overflow:document.documentElement.scrollWidth>innerWidth,scrollWidth:document.documentElement.scrollWidth,rects:entries.map(({name,rect:{left,right,top,bottom}})=>[name,Math.round(left),Math.round(right),Math.round(top),Math.round(bottom)]),h:r.height,back:!!document.querySelector('.pwa-back')?.getClientRects().length};
+ })()`);
+ for(const [theme,surface] of Object.entries(themes)){
+  await selectTheme(theme);
+  for(const [w,h] of sizes){
+   await resize(w,h);
+   assert.deepEqual(await geometry(),baseline.get(theme+w),`${theme} ${w}: no header or content shift`);
+   const fit=await visibleControls(), context=JSON.stringify({theme,w,...fit});
+   assert.ok(!fit.overlaps.length&&!fit.over.length&&!fit.clippedLabels&&!fit.overflow&&fit.back&&fit.h>=44,context);
+   for(const cls of ['topic-sidebar-trigger','search-trigger','pwa-update-trigger'])assert.ok(fit.controls.some(c=>String(c).split(' ').includes(cls)),context);
+   if(w<=1240){
+    assert.ok(fit.controls.some(c=>c.includes('hd-more-btn')),context);
+    assert.ok(!fit.controls.some(c=>c.includes('hd-study-day')),context);
+    if(w===320||w===390||w===521){
+     await click('.hd-more-btn');await wait(`!!document.querySelector('.hd-more-panel')`);
+     const labels=await js(`[...document.querySelectorAll('.hd-more-item')].filter(e=>e.getClientRects().length).map(e=>e.innerText)`);
+     for(const label of ['יום לימוד','כל הקורסים','מקראות',...([320,521].includes(w)?['כלים']:[])])assert.ok(labels.includes(label),`${context}: missing ${label}`);
+     await key('Escape',27);await wait(`!document.querySelector('.hd-more-panel')`);
+    }
+   }else assert.ok(fit.controls.some(c=>c.includes('hd-study-day'))&&fit.controls.some(c=>c.includes('course-switch')),context);
+   if(![320,390,1280].includes(w))continue;
+   await shot(`${theme}-${w}-update-offer`);
+   await click(pwaOffer);await wait(`!!document.querySelector('${pwaDialog}')`);
+   const paint=await js(`return (()=>{const d=document.querySelector('${pwaDialog}'),b=d.getBoundingClientRect();return {visible:b.left>=0&&b.right<=innerWidth&&b.top>=0&&b.bottom<=innerHeight&&d.clientWidth>=d.scrollWidth,focused:document.activeElement.matches('.pwa-update-later'),background:getComputedStyle(d).backgroundColor}})()`);
+   assert.deepEqual(paint,{visible:true,focused:true,background:surface},context);
+   assert.equal(await js(`document.querySelector('#pwa-update-title').textContent`),'לעדכן את האפליקציה?');
+   assert.match(await js(`document.querySelector('#pwa-update-detail').textContent`),/ההתקדמות שנשמרה תישאר.*טקסט שעדיין לא נשלח עלול להימחק/);
+   assert.deepEqual(await js(`[...document.querySelectorAll('${pwaDialog} button')].map(b=>b.textContent)`),['לעדכן ולטעון מחדש','לא עכשיו']);
+   await shot(`${theme}-${w}-update-confirm`);
+   for(let i=0;i<4;i++){await key('Tab',9);assert.ok(await js(`document.activeElement===document.body||document.querySelector('${pwaDialog}').contains(document.activeElement)`),'Modal keeps keyboard focus out of the lesson')}
+   await key('Escape',27);await wait(`!document.querySelector('${pwaDialog}')&&document.activeElement.matches('${pwaOffer}')`);
+  }
+ }
+ await selectTheme('classic');await resize(390,844);
+ await js(`window.scrollTo(0,600);window.pendingDraft='unsent study note';true`);await wait(`window.scrollY>=500`);await settle();
+ const before=await js(`[location.hash,scrollY,performance.timeOrigin,window.pendingDraft]`);
+ await click(pwaOffer);await wait(`!!document.querySelector('${pwaDialog}')`);await click('.pwa-update-later');
+ await wait(`!document.querySelector('${pwaDialog}')&&document.activeElement.matches('${pwaOffer}')`);
+ assert.deepEqual(await js(`[location.hash,scrollY,performance.timeOrigin,window.pendingDraft]`),before,'Deferral retains route, scroll and draft in the same document');
+ // Suspend the real activation message to observe the applying UI before releasing it to the worker.
+ const holdActivation=()=>js(`const proto=ServiceWorker.prototype,post=proto.postMessage;proto.postMessage=function(message){if(message.type!=='ACTIVATE_UPDATE')return post.call(this,message);window.releaseUpdate=()=>post.call(this,message);proto.postMessage=post};delete window.releaseUpdate;true`);
+ await holdActivation();await click(pwaOffer);await click('.pwa-update-apply');
+ await wait(`!!window.releaseUpdate&&document.querySelector('#pwa-update-title')?.textContent.startsWith('מעדכנים')`);
+ assert.ok(await js(`!document.querySelector('${pwaDialog} button')`));await shot('classic-390-update-applying');
+ assert.equal(await js(`document.querySelector('meta[name=test-edition]').content`),'1');
+ await js(`window.releaseUpdate();true`).catch(()=>{});
  await wait(`document.querySelector('meta[name=test-edition]')?.content==='2'`);await wait(`!!document.querySelector('.header')`);
+ assert.equal(await hashNow(),before[0],'Update reload retains the lesson route');
  assert.equal(await js(`localStorage.getItem('spectra-course-84102-progress-v1')`),progress,'Update must preserve progress');
+ assert.equal(await js(`!!document.querySelector('${pwaOffer}')`),false,'Installed current edition no longer offers update');
  await js(`caches.open('unrelated-test')`);edition=3;failInstall=true;
  await js(`const reg=await navigator.serviceWorker.getRegistration();reg.addEventListener('updatefound',()=>{window.failedWorker=reg.installing},{once:true});await reg.update();`);
  await wait(`window.failedWorker?.state==='redundant'`);
@@ -113,5 +178,42 @@ const shot=async name=>{if(out)await writeFile(path.join(out,name+'.png'),Buffer
  assert.ok((await js(`await caches.keys()`)).includes('unrelated-test'),'Do not touch unrelated caches');
  assert.equal(await js(`document.querySelector('meta[name=test-edition]').content`),'2');
  assert.equal(await js(`localStorage.getItem('spectra-course-84102-progress-v1')`),progress);
- console.log('PWA PASSED: scoped complete precache, lazy bundles/images, first install readiness, offline reloads and both-course references/printing, update waits for explicit approval, activated new edition, progress unchanged. Requests:',requests);
-}finally{ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}
+ assert.equal(await js(`!!document.querySelector('${pwaOffer}')`),false,'Failed install offers no update');
+ // Keep a second, ordinary tab open across activation. Neither tab has authorized a late reload.
+ const {targetId}=await call('Target.createTarget',{url:origin+'/chemistry/#/course/84102/P17',background:true});
+ const peerInfo=(await (await fetch(`http://127.0.0.1:${new URL(endpoint).port}/json/list`)).json()).find(t=>t.id===targetId);
+ peerSocket=new WebSocket(peerInfo.webSocketDebuggerUrl);await new Promise((resolve,reject)=>{peerSocket.addEventListener('open',resolve,{once:true});peerSocket.addEventListener('error',reject,{once:true})});
+ let peerSeq=0;const peerPending=new Map();
+ peerSocket.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.id){const result=peerPending.get(m.id);peerPending.delete(m.id);result?.(m)}});
+ const peer=async expression=>{const n=++peerSeq;const r=await new Promise(resolve=>{peerPending.set(n,resolve);peerSocket.send(JSON.stringify({id:n,method:'Runtime.evaluate',params:{expression,returnByValue:true,awaitPromise:true}}))});assert.ok(!r.error&&!r.result.exceptionDetails,JSON.stringify(r.error||r.result.exceptionDetails));return r.result.result.value};
+ for(let tries=0;tries<200&&!await peer(`!!navigator.serviceWorker.controller&&!!document.querySelector('.topic-sidebar-trigger')`);tries++)await new Promise(r=>setTimeout(r,50));
+ assert.ok(await peer(`!!navigator.serviceWorker.controller&&!!document.querySelector('.topic-sidebar-trigger')`),'Second tab ready');
+ await peer(`window.controllerBeforeUpdate=navigator.serviceWorker.controller;window.secondTabDraft='peer draft';true`);
+ failInstall=false;edition=4;await update();await wait(`!!document.querySelector('${pwaOffer}')`);
+ await selectTheme('scratchpad');
+ const beforeTimeout=await js(`window.controllerBeforeUpdate=navigator.serviceWorker.controller;return [location.hash,performance.timeOrigin]`);
+ await js(`const proto=ServiceWorker.prototype,post=proto.postMessage;proto.postMessage=function(message){proto.postMessage=post;throw new Error('Test message delivery failure')};true`);
+ await click(pwaOffer);await click('.pwa-update-apply');
+ await wait(`document.querySelector('#pwa-update-title')?.textContent==='העדכון לא הושלם'`);
+ assert.ok(await js(`document.activeElement.matches('.pwa-update-later')`));
+ await click('.pwa-update-later');await wait(`!document.querySelector('${pwaDialog}')&&document.activeElement.matches('${pwaOffer}')`);
+ await holdActivation();await click(pwaOffer);await click('.pwa-update-apply');
+ await wait(`!!window.releaseUpdate&&document.querySelector('#pwa-update-title')?.textContent.startsWith('מעדכנים')`);
+ await wait(`document.querySelector('#pwa-update-title')?.textContent==='העדכון לא הושלם'`);await shot('scratchpad-390-update-retry');
+ // The same accepted request reaches the worker after the timeout. It can activate but must not reload either tab.
+ await js(`window.releaseUpdate();true`);
+ await wait(`!!navigator.serviceWorker.controller&&navigator.serviceWorker.controller!==window.controllerBeforeUpdate`);
+ assert.deepEqual(await js(`[location.hash,performance.timeOrigin]`),beforeTimeout,'Late activation must not reload the first tab');
+ for(let tries=0;tries<200&&!await peer(`navigator.serviceWorker.controller!==window.controllerBeforeUpdate`);tries++)await new Promise(r=>setTimeout(r,50));
+ assert.ok(await peer(`!!navigator.serviceWorker.controller&&navigator.serviceWorker.controller!==window.controllerBeforeUpdate`),'Second tab got the controller change');
+ await new Promise(r=>setTimeout(r,250));
+ assert.deepEqual(await js(`[location.hash,performance.timeOrigin]`),beforeTimeout,'No deferred automatic reload while the retry dialog is open');
+ assert.equal(await peer(`document.querySelector('meta[name=test-edition]').content`),'2','Other tabs must not silently reload');
+ assert.equal(await peer(`window.secondTabDraft`),'peer draft','Other tabs retain their working session');
+ await click('.pwa-update-apply');
+ await wait(`document.querySelector('meta[name=test-edition]')?.content==='4'`);await wait(`!!document.querySelector('.header')`);
+ assert.equal(await hashNow(),beforeTimeout[0]);assert.equal(await js(`localStorage.getItem('spectra-course-84102-progress-v1')`),progress);
+ assert.equal(await peer(`window.secondTabDraft`),'peer draft','Explicit Retry reloads only the tab that asked');
+ await call('Target.closeTarget',{targetId});
+ console.log('PWA PASSED: scoped complete precache, lazy bundles/images, first install readiness, offline reloads and both-course references/printing, update waits for explicit approval, stable header and controls in all themes, deferral and focus, applying, delivery failure, timeout, late activation, explicit retry, cross-tab safety, progress unchanged. Requests:',requests);
+}finally{peerSocket?.close();ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}

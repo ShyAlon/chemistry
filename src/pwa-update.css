@@ -1,0 +1,49 @@
+/* The offer is an existing top-bar action, never an extra row. The retired
+   banner rules in the figure-reviewed stylesheet no longer match any markup. */
+:root{--update-surface:#111e2b;--update-edge:#3e6979;--update-ink:#eaf4fb;--update-muted:#c5d4e0;--update-accent:#b6f2f6;--update-chip:#102e3b;--update-apply:#aaebf4;--update-apply-ink:#08232b;--update-secondary-edge:#667f90;--update-scrim:#050912ae}
+:root[data-theme='academic']{--update-surface:#1a222a;--update-edge:#6c858d;--update-ink:#eef2f4;--update-muted:#c5d0d6;--update-accent:#b7eddf;--update-chip:#263b42;--update-apply:#a2decf;--update-apply-ink:#10292a;--update-secondary-edge:#82949e}
+:root[data-theme='scratchpad']{--update-surface:#fffdf4;--update-edge:#80672c;--update-ink:#191f30;--update-muted:#475569;--update-accent:#223d9d;--update-chip:#fff3b4;--update-apply:#2747bb;--update-apply-ink:#fff;--update-secondary-edge:#80672c;--update-scrim:#221a1075}
+.pwa-update-announcement{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.pwa-update-trigger,.pwa-update-actions button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:5px 10px;border:1px solid var(--update-edge);border-radius:9px;font-family:inherit;font-size:15px;font-weight:700;line-height:1.25;white-space:nowrap;cursor:pointer}
+.pwa-update-trigger{flex:none;color:var(--update-accent);background:var(--update-chip)}
+.pwa-update-trigger:hover{border-color:var(--update-accent)}
+.pwa-update-trigger:focus-visible,.pwa-update-dialog button:focus-visible{outline:2px solid var(--update-accent);outline-offset:2px}
+.pwa-update-dialog{position:fixed;inset:0;margin:auto;width:min(355px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 32px);padding:0;border:1px solid var(--update-edge);border-radius:18px;color:var(--update-ink);background:var(--update-surface);box-shadow:0 16px 46px #0007;direction:rtl}
+.pwa-update-dialog::backdrop{background:var(--update-scrim)}
+.pwa-update-card{padding:18px 20px 20px}
+.pwa-update-icon{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--update-edge);border-radius:10px;color:var(--update-accent);background:var(--update-chip)}
+.pwa-update-dialog h2{margin:12px 0 7px;font-size:23px;line-height:1.3}
+.pwa-update-dialog p{margin:0;color:var(--update-muted);font-size:16px;line-height:1.55}
+.pwa-update-dialog [role=status]:focus{outline:none}
+.pwa-update-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pwa-update-actions .pwa-update-apply{background:var(--update-apply);color:var(--update-apply-ink);border-color:transparent}
+.pwa-update-actions .pwa-update-later{background:transparent;color:var(--update-ink);border-color:var(--update-secondary-edge)}
+.pwa-update-actions button:hover{border-color:var(--update-accent)}
+@media(min-width:1241px){
+ .app .header:has(.pwa-update-trigger) .header-tools{gap:10px}
+ .app .header:has(.pwa-update-trigger) .header-tools>.quiet{white-space:nowrap}
+}
+/* On compact layouts Study Day moves into the same More menu as the other secondary links. */
+@media(max-width:1240px){
+ .app .header:has(.pwa-update-trigger) .header-tools>.hd-study-day{display:none!important}
+}
+@media(min-width:701px) and (max-width:1240px){
+ .header:has(.pwa-update-trigger) .header-tools>:is(.hd-wide,.progress-state){display:none!important}
+ .header:has(.pwa-update-trigger) .hd-more{display:block}
+ .header:has(.pwa-update-trigger) .hd-more-btn.quiet{min-width:80px;min-height:44px;padding:6px 12px;border:1px solid var(--update-secondary-edge);border-radius:22px}
+ .header:has(.pwa-update-trigger) .hd-more-panel{position:fixed;top:calc(var(--chrome-header) + 4px);inset-inline-end:12px;width:min(320px,calc(100vw - 24px));padding:6px;background:#101c2c;border:1px solid #426071;border-radius:14px;box-shadow:0 22px 70px #000a;z-index:60;text-align:start}
+ .header:has(.pwa-update-trigger) .hd-more-item{display:block;width:100%;min-height:44px;padding:6px 14px;font:inherit;text-align:start;background:none;border:0;border-radius:8px;color:#e8edf6}
+ .header:has(.pwa-update-trigger) .hd-more-item+.hd-more-item{border-top:1px solid #243044}
+ .header:has(.pwa-update-trigger) .hd-more-status{margin:6px 14px 4px;font-size:14px;color:var(--muted)}
+}
+@media(max-width:700px){
+ .app .header:has(.pwa-update-trigger) .header-tools{gap:6px}
+ .app .header:has(.pwa-update-trigger) .header-tools .hd-more-btn.quiet{padding-inline:4px;min-width:44px;white-space:nowrap}
+}
+/* Keep the tap targets and labels clear on the tightest top bars. */
+.app .header .hd-more-item.hd-update-tools-item{display:none}
+@media(max-width:350px), (min-width:521px) and (max-width:620px){
+ .app .header:has(.pwa-update-trigger) .header-tools>.hd-tools{display:none}
+ .app .header:has(.pwa-update-trigger) .hd-more-item.hd-update-tools-item{display:block}
+}
+@media print{.pwa-update-dialog{display:none!important}}

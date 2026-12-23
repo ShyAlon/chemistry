@@ -1,38 +1,82 @@
-import React,{useEffect,useRef,useState} from 'react';
+import React,{useEffect,useLayoutEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
+import {bidiElement} from './bidi-display.js';
+import './pwa-update.css';
 const store={ready:false,error:false,online:navigator.onLine},subs=new Set();
 function publish(next){Object.assign(store,next);subs.forEach(f=>f({...store}))}
 function usePwaStatus(){const [v,setV]=useState({...store});useEffect(()=>{subs.add(setV);setV({...store});return()=>subs.delete(setV)},[]);return v}
-import {bidiElement} from './bidi-display.js';
-export function PwaControls(){
- const [ready,setReady]=useState(false),[waiting,setWaiting]=useState(null),[error,setError]=useState(false),[online,setOnline]=useState(navigator.onLine),[applying,setApplying]=useState(false);
+const APPLY_TIMEOUT=12000;
+
+export function usePwaUpdate(){
+ const [available,setAvailable]=useState(false),[phase,setPhase]=useState(null);
+ const registration=useRef(null),attempt=useRef(null),installed=useRef(null);
+ const clearAttempt=()=>{const previous=attempt.current;attempt.current=null;if(previous)clearTimeout(previous.timer);return previous};
  useEffect(()=>{
-  if(!('serviceWorker' in navigator)||!import.meta.env.PROD)return;
-  let alive=true,registration,reloading=false;
-  const network=()=>setOnline(navigator.onLine);
-  const change=()=>{if(reloading)location.reload();else if(alive)setReady(true)};
-  addEventListener('online',network);addEventListener('offline',network);navigator.serviceWorker.addEventListener('controllerchange',change);
-  const inspect=()=>{if(!alive||!registration)return;setReady(!!registration.active);setWaiting(registration.waiting||null)};
-  navigator.serviceWorker.register(import.meta.env.BASE_URL+'sw.js',{scope:import.meta.env.BASE_URL,updateViaCache:'none'}).then(reg=>{
-   registration=reg;inspect();
-   reg.addEventListener('updatefound',()=>{const worker=reg.installing;worker?.addEventListener('statechange',inspect)});
-   navigator.serviceWorker.ready.then(inspect);
-  }).catch(()=>{if(alive)setError(true)});
-  const check=()=>{if(document.visibilityState==='visible'&&navigator.onLine)registration?.update().catch(()=>{})};
+  const sw=navigator.serviceWorker;
+  if(!sw||!import.meta.env.PROD)return;
+  let live=true,controller=sw.controller,watching;
+  const inspect=()=>{if(!live||!registration.current)return;const r=registration.current;
+   publish({ready:!!r.active,error:false,online:navigator.onLine});
+   setAvailable(!!(r.waiting||installed.current||attempt.current));
+  };
+  const watch=()=>{watching?.removeEventListener('statechange',inspect);watching=registration.current?.installing;watching?.addEventListener('statechange',inspect);inspect()};
+  const changed=()=>{
+   const next=sw.controller;
+   if(controller&&next&&controller!==next)installed.current=next;
+   controller=next;
+   // Only the specific worker accepted by this tab can reload it, and only while the attempt is live.
+   if(next&&attempt.current?.worker===next){
+    const accepted=clearAttempt();
+    if(performance.now()<accepted.deadline){location.reload();return}
+    setPhase('failed');
+   }
+   inspect();
+  };
+  const check=()=>{if(document.visibilityState==='visible'&&navigator.onLine)registration.current?.update().then(inspect).catch(()=>{})};
+  const network=()=>{publish({online:navigator.onLine});check()};
+  publish({ready:false,error:false,online:navigator.onLine});
+  addEventListener('online',network);addEventListener('offline',network);sw.addEventListener('controllerchange',changed);
   document.addEventListener('visibilitychange',check);
-  const activate=event=>{if(event.detail==='apply'&&registration?.waiting){reloading=true;setApplying(true);registration.waiting.postMessage({type:'ACTIVATE_UPDATE'})}};
-  addEventListener('spectra-update',activate);
-  return()=>{alive=false;removeEventListener('online',network);removeEventListener('offline',network);removeEventListener('spectra-update',activate);document.removeEventListener('visibilitychange',check);navigator.serviceWorker.removeEventListener('controllerchange',change)};
+  sw.register(import.meta.env.BASE_URL+'sw.js',{scope:import.meta.env.BASE_URL,updateViaCache:'none'}).then(reg=>{
+   if(!live)return;
+   registration.current=reg;reg.addEventListener('updatefound',watch);watch();sw.ready.then(inspect);
+  }).catch(()=>{if(live)publish({error:true})});
+  return()=>{live=false;clearAttempt();registration.current?.removeEventListener('updatefound',watch);registration.current=null;
+   watching?.removeEventListener('statechange',inspect);removeEventListener('online',network);removeEventListener('offline',network);
+   sw.removeEventListener('controllerchange',changed);document.removeEventListener('visibilitychange',check)};
  },[]);
- useEffect(()=>{publish({ready,error,online})},[ready,error,online]);
- const bar=useRef(null);
- useEffect(()=>{const el=bar.current;if(!waiting||!el)return;const set=()=>document.documentElement.style.setProperty('--notice-h',el.offsetHeight+'px');set();const ro=typeof ResizeObserver==='function'?new ResizeObserver(set):null;ro?.observe(el);addEventListener('resize',set);return()=>{ro?.disconnect();removeEventListener('resize',set);document.documentElement.style.removeProperty('--notice-h')}},[waiting]);
- if(!waiting)return null;
- return <section ref={bar} className="pwa-controls" aria-label="עדכון גרסה">
-  <div className="pwa-update" role="status"><span>גרסה חדשה מוכנה. השאלות שנשמרו יישארו; טקסט שעדיין לא נשלח עלול להיעלם.</span><button disabled={applying} onClick={()=>{if(confirm('לעדכן ולטעון מחדש עכשיו? ההתקדמות שנשמרה תישאר, אך טיוטת תשובה שלא נשלחה עלולה להיעלם.'))dispatchEvent(new CustomEvent('spectra-update',{detail:'apply'}))}}>{applying?'מעדכן…':'עדכון וטעינה מחדש'}</button></div>
- </section>;
+ const dismiss=()=>{clearAttempt();setPhase(null)};
+ const apply=()=>{
+  if(attempt.current)return;
+  const r=registration.current,worker=r?.waiting;
+  if(!worker&&installed.current&&installed.current===navigator.serviceWorker.controller){location.reload();return}
+  if(!worker){setPhase('failed');r?.update().then(()=>setAvailable(!!(r.waiting||installed.current))).catch(()=>{});return}
+  const pending={worker,deadline:performance.now()+APPLY_TIMEOUT,timer:setTimeout(()=>{if(attempt.current===pending){clearAttempt();setPhase('failed')}},APPLY_TIMEOUT)};
+  attempt.current=pending;setPhase('applying');
+  try{worker.postMessage({type:'ACTIVATE_UPDATE'})}catch{clearAttempt();setPhase('failed')}
+ };
+ return {available:available||!!phase,phase,open:()=>setPhase('confirm'),dismiss,apply};
 }
 
+const updateIcon=<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6m2-10v4h-4m-4 2V8m0 5 2-2m-2 2-2-2"/></svg>;
+export function PwaControls({update}){
+ const {available,phase,open,dismiss,apply}=update,dialog=useRef(null),trigger=useRef(null),later=useRef(null),status=useRef(null),wasOpen=useRef(false);
+ useLayoutEffect(()=>{
+  if(phase){const box=dialog.current;if(!box.open)box.showModal();(phase==='applying'?status.current:later.current)?.focus({preventScroll:true});wasOpen.current=true}
+  else if(wasOpen.current){wasOpen.current=false;trigger.current?.focus({preventScroll:true})}
+ },[phase]);
+ return <>
+  <span className="pwa-update-announcement" role="status">{available?'גרסה חדשה מוכנה לעדכון.':''}</span>
+  {available&&<button type="button" ref={trigger} className="pwa-update-trigger" aria-haspopup="dialog" onClick={open}>{updateIcon}<span>גרסה חדשה</span></button>}
+  {phase&&createPortal(<dialog ref={dialog} className="pwa-update-dialog" aria-labelledby="pwa-update-title" aria-describedby="pwa-update-detail" onCancel={event=>{event.preventDefault();dismiss()}}>
+   <div className="pwa-update-card">
+    <span className="pwa-update-icon">{updateIcon}</span>
+    {phase==='confirm'?<><h2 id="pwa-update-title">לעדכן את האפליקציה?</h2><p id="pwa-update-detail">ההתקדמות שנשמרה תישאר. טקסט שעדיין לא נשלח עלול להימחק אחרי הטעינה מחדש.</p></>:phase==='applying'?<div ref={status} tabIndex={-1} role="status"><h2 id="pwa-update-title">מעדכנים את האפליקציה…</h2><p id="pwa-update-detail">העמוד ייטען מחדש כשהעדכון יסתיים.</p></div>:<><h2 id="pwa-update-title">העדכון לא הושלם</h2><p id="pwa-update-detail">אפשר להמשיך ללמוד בגרסה הפתוחה ולנסות שוב בהמשך.</p></>}
+    {phase!=='applying'&&<div className="pwa-update-actions"><button type="button" className="pwa-update-apply" onClick={apply}>{phase==='failed'?'לנסות שוב':'לעדכן ולטעון מחדש'}</button><button type="button" ref={later} className="pwa-update-later" onClick={dismiss}>{phase==='failed'?'להמשיך ללמוד':'לא עכשיו'}</button></div>}
+   </div>
+  </dialog>,document.body)}
+ </>;
+}
 // Offline and iPhone instructions, opened from the avatar menu.
 export function PwaDialog({onClose}){
  const {ready,error,online}=usePwaStatus(),box=useRef(null);

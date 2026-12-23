@@ -10,7 +10,7 @@
 @media screen and (orientation:landscape) and (max-height:520px){
  .app{--floating-bottom:calc(var(--chrome-footer) + 8px);--chat-panel-bottom:calc(var(--floating-bottom) + 72px)}
  .app .chat-fab,.app .pomo{bottom:var(--floating-bottom)}
- .app .chat-panel{bottom:var(--chat-panel-bottom);max-height:calc(100dvh - var(--chat-panel-bottom) - var(--chrome-header) - var(--notice-h,0px) - 8px)}
+ .app .chat-panel{bottom:var(--chat-panel-bottom);max-height:calc(100dvh - var(--chat-panel-bottom) - var(--chrome-header) - 8px)}
  .app .chat-scroll,.app .adult-declare{min-height:0;overflow-y:auto}
- .app .pomo,.app .pomo:has(.pomo-toast:not(:empty)){max-height:calc(100dvh - var(--floating-bottom) - var(--chrome-header) - var(--notice-h,0px) - 8px)}
+ .app .pomo,.app .pomo:has(.pomo-toast:not(:empty)){max-height:calc(100dvh - var(--floating-bottom) - var(--chrome-header) - 8px)}
 }

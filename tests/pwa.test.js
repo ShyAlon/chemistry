@@ -17,5 +17,7 @@ test('updates need a deliberate activation and the UI warns about unsent drafts'
  const sw=source('src/service-worker.template.js'),ui=source('src/PwaControls.jsx');
  assert.equal((sw.match(/self.skipWaiting\(/g)||[]).length,1);
  assert.ok(sw.includes("event.data?.type==='ACTIVATE_UPDATE'"));
- assert.ok(ui.includes('if(confirm('));assert.ok(ui.includes('טיוטת תשובה'));assert.ok(ui.includes('שמירה מקומית אינה גיבוי'));
+ assert.doesNotMatch(ui,/\bconfirm\s*\(/,'Update confirmation belongs to the app, not the browser prompt');
+ assert.ok(ui.includes('טקסט שעדיין לא נשלח עלול להימחק'));
+ assert.ok(ui.includes('שמירה מקומית אינה גיבוי'));
 });

@@ -79,6 +79,42 @@ try{
   const b=${JSON.stringify(backgroundSelector)},samples=[...document.querySelectorAll(${JSON.stringify(selector)})];
   return samples.length>0&&samples.every(el=>{let bg=el.closest(b);while(bg&&getComputedStyle(bg).backgroundColor==='rgba(0, 0, 0, 0)')bg=bg.parentElement;const a=l(getComputedStyle(el).color),z=l(getComputedStyle(bg).backgroundColor);return (Math.max(a,z)+.05)/(Math.min(a,z)+.05)>=4.5});
  })()`);
+ // Short scientific definition lists are shared by P7 and P13, not figure SVGs.
+ const cleanDefinitionText=el=>el.textContent.replace(/[\u2066-\u2069]/g,'');
+ const definitionCells='article.theory .scientific-definition .math-definitions > div';
+ for(const width of [320,390,1280]){
+  await size(width,900);
+  for(const topic of ['P7','P13']){
+   const authored=JSON.parse(await readFile(new URL(`../src/content/84102/topics/${topic}.json`,import.meta.url),'utf8'));
+   const expected=authored.content.theory.flatMap(block=>block.definition?.mappings||[]);
+   await go('course/84102/'+topic);await until(`document.querySelectorAll(${JSON.stringify(definitionCells)}).length===${expected.length}`);
+   const tileData=()=>js(`(()=>{const clean=${cleanDefinitionText.toString()};return [...document.querySelectorAll(${JSON.stringify(definitionCells)})].map(el=>{
+    const [label,value]=[el.querySelector('dt'),el.querySelector('dd')],r=el.getBoundingClientRect(),b=value.getBoundingClientRect(),a=label.getBoundingClientRect();
+    return {labels:[clean(label),clean(value)],fit:a.left>=r.left-.5&&b.left>=r.left-.5&&a.right<=r.right+.5&&b.right<=r.right+.5,background:getComputedStyle(el).backgroundColor,color:getComputedStyle(value).color};
+   })})()`);
+   const tiles=await tileData();
+   assert.deepEqual(tiles.map(t=>t.labels),expected,`${topic}: every term/value is preserved`);
+   assert.ok(tiles.every(t=>t.fit&&t.background==='rgb(255, 249, 223)'),`${topic}: tiles fit and keep the light surface at ${width}`);
+   assert.ok(await readable(definitionCells+' dt,'+definitionCells+' dd',definitionCells),`${topic}: all Scratchpad terms and values meet 4.5:1 at ${width}`);
+   if(topic==='P13'){
+    await js(`(()=>{const row=[...document.querySelectorAll('.math-definitions')].find(n=>[...n.querySelectorAll('dd')].some(d=>d.textContent.includes('206')));row.scrollIntoView({block:'center'})})()`);
+    await shot(`scratchpad-P13-value-tiles-${width}`);
+   }else if(width===320){
+    await js(`document.querySelector('.math-definitions').scrollIntoView({block:'center'})`);
+    await shot('scratchpad-P7-value-tiles-320');
+   }
+   await call('Emulation.setEmulatedMedia',{media:'print'});
+   assert.ok((await tileData()).every(t=>t.background!=='rgb(255, 249, 223)'),`${topic}: Scratchpad tile color is screen-only`);
+   await call('Emulation.setEmulatedMedia',{media:'screen'});
+   for(const theme of ['classic','academic']){
+    await choose(theme);
+    const dark=await tileData();
+    assert.ok(dark.every(t=>t.background==='rgb(21, 33, 49)'&&t.color==='rgb(156, 229, 238)'),`${topic}: ${theme} keeps the authored dark palette`);
+    assert.ok(await readable(definitionCells+' dt,'+definitionCells+' dd',definitionCells));
+   }
+   await choose('scratchpad');await fits(`${topic} scientific definition lists at ${width}`);
+  }
+ }
  for(const width of [1418,390]){
   await size(width,900);await go('course/84102');await shown('.topic-card h3 .el-pill');
   const pills=await js("[...document.querySelectorAll('.topic-card h3 .el-pill')].map(el=>el.textContent.trim())");

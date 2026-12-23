@@ -26,7 +26,7 @@ const Side=({x,y,label,electrons})=>{
 const Hetero=({partner,lastFill,bo,unpaired,ariaLabel})=>{
  // lastFill: electrons in the pi*2p pair ('' for CO, 'up' for NO)
  return <svg viewBox="0 0 520 240" role="img" aria-label={ariaLabel} className="fig-svg">
-  <Arrow x1={30} y1={215} x2={30} y2={15} palette={Paint}/>
+  <Arrow x1={30} y1={215} x2={30} y2={15} palette={Paint} id={'mo-'+partner.toLowerCase()+'o-energy'}/>
   <T x={16} y={120} size={15} fill={Paint.mut} anchor="middle" ltr>E</T>
   <Side x={60} y={70} label={partner+' 2p'} electrons="updown"/>
   <Side x={410} y={110} label="O 2p" electrons="updown"/>

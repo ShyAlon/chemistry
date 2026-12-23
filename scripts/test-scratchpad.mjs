@@ -117,8 +117,10 @@ try{
   ['inorg-s-character','course/84102/P17','0 -37 360 211',[]],
   ['mo-bonding','course/solid-state/SS5','0 -10 560 250',['arrmo-e']],
   ['mo-fill-o2family','course/84102/P15','0 0 560 250',['arrmf-e']],
-  ['mo-co','course/84102/P16','0 0 520 240',['arr3d5068']],
-  ['mo-no','course/84102/P16','0 0 520 240',['arr3d5068']],
+  ['mo-co','course/84102/P16','0 0 520 240',['arrmo-co-energy']],
+  ['mo-no','course/84102/P16','0 0 520 240',['arrmo-no-energy']],
+  ['mo-o2','course/84102/P15','0 0 520 240',['arrmo-o2-energy']],
+  ['atom-ion-radii','course/84102/P13','0 -30 240 360',[]],
  ];
  const pilotSample=selector=>js(`(()=>{
   const figure=document.querySelector(${JSON.stringify(selector)}), svg=figure.querySelector('svg');
@@ -126,12 +128,16 @@ try{
   const l=c=>{const rgb=c.match(/\\d+/g).slice(0,3).map(n=>Number(n)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722};
   const ratio=(a,b)=>(Math.max(l(a),l(b))+.05)/(Math.min(l(a),l(b))+.05);
   const circles=[...svg.querySelectorAll('circle')];
+  // Actual fill behind text/boundaries; the radii circles deliberately use translucent fills.
+  const effectiveFill=el=>{const {fill,fillOpacity}=style(el),a=Number(fillOpacity),ch=c=>c.match(/\\d+/g).slice(0,3).map(Number);
+   return a===1?fill:'rgb('+ch(fill).map((v,i)=>Math.round(a*v+(1-a)*ch(canvas)[i])).join(', ')+')';
+  };
   const text=[...svg.querySelectorAll('text')].map(el=>{
    const under=circles.find(c=>c.getAttribute('cx')===el.getAttribute('x')&&Math.abs(Number(c.getAttribute('cy'))-Number(el.getAttribute('y')))<=5);
-   return ratio(style(el).fill,under?style(under).fill:canvas);
+   return ratio(style(el).fill,under?effectiveFill(under):canvas);
   });
   const shapes=[...svg.querySelectorAll('rect, line, marker path, circle')].map(el=>ratio(style(el)[el.matches('line,circle')?'stroke':'fill'],canvas));
-  for(const el of circles)shapes.push(ratio(style(el).stroke,style(el).fill));
+  for(const el of circles)shapes.push(ratio(style(el).stroke,effectiveFill(el)));
   const bars=[...svg.querySelectorAll('rect')];
   if(bars.length)shapes.push(ratio(style(bars[0]).fill,style(bars[1]).fill));
   const ui=[...figure.querySelectorAll('figcaption,figcaption p,figcaption a,figcaption .el-pill,.fig-zoom,.anim-btn:not(:disabled),.anim-stage,.anim-param-name,.anim-param-val')].map(el=>{
@@ -152,7 +158,7 @@ try{
   await size(width,910);
   const floors={};
   for(const [id,route,viewBox,markers] of pilot){
-   if(width===320&&!['mo-co','mo-no'].includes(id))continue;
+   if(width===320&&!['mo-co','mo-no','mo-o2','atom-ion-radii'].includes(id))continue;
    const selector=`.figure-block[data-scratchpad-art="${id}"]`;
    await go(route);await shown(selector+' svg');
    await js(`document.querySelector(${JSON.stringify(selector)}).scrollIntoView({block:'start'})`);
@@ -164,6 +170,11 @@ try{
    floors[id]=[light.minText,light.minShape];
    if(id==='mo-bonding')assert.deepEqual([...new Set(light.phasePaint)].sort(),['rgb(0, 100, 95)','rgb(161, 44, 70)']);
    await fits(id+' at '+width);
+   if(id==='mo-o2'||id==='atom-ion-radii'){
+    assert.match(light.energy.replace(/[\u2066-\u2069]/g,''),id==='mo-o2'?/BO = \(8 − 4\) \/ 2 = 2.*2 unpaired/:/Na154 pmNa⁺116 pmCl99 pmCl⁻167 pm/);
+    await js(`document.querySelector(${JSON.stringify(selector)}).scrollIntoView({block:'center'})`);
+    await shot(`scratchpad-${id}-${width}`);
+   }
    if(['mo-co','mo-no'].includes(id)){
     const isNO=id==='mo-no';
     assert.match(light.energy,isNO?/N 2p.*O 2p.*BO = \(8 − 3\) \/ 2 = 2.5.*1 unpaired/:/C 2p.*O 2p.*BO = \(8 − 2\) \/ 2 = 3.*0 unpaired/);

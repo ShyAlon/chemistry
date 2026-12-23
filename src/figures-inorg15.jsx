@@ -1,7 +1,7 @@
 import {orbitalGuideFigures} from './figures-orbital-guide.jsx';
 import {bidiElement} from './bidi-react.js';
 import React from 'react';
-import {C,T,L,Arrow,Dot,Fig} from './figures-core.jsx';
+import {C,T,L,Arrow,Dot,Fig,figurePalette as Paint} from './figures-core.jsx';
 import {AnimatedFigure} from './anim-core.jsx';
 
 // Original, qualitative diagrams. Orbital colors label phase, never charge.
@@ -88,8 +88,8 @@ function CisTrans(){return <Fig id="inorg-cis-trans" label="שני איזומר�
  </g>})}
  </Fig>}
 function SCharacter(){return <Fig id="inorg-s-character" label="חלקו של אורביטל s: רבע ב-sp3, שליש ב-sp2 וחצי ב-sp." viewBox="0 -37 360 211">
- <T x={161} y={25} size={14} fill={sig}>החלק של s</T><T x={251} y={25} size={14} fill={pos}>החלק של p</T>
- {[['sp³',.25,'25%'],['sp²',1/3,'≈33%'],['sp',.5,'50%']].map(([n,f,q],i)=>{const y=48+i*40;return <g key={n}><Ltr x={55} y={y+13} size={17}>{n}</Ltr><rect x="91" y={y} width={188*f} height="16" fill={sig}/><rect x={91+188*f} y={y} width={188*(1-f)} height="16" fill={pos}/><Ltr x={315} y={y+13} size={15}>{q}</Ltr></g>})}
+ <T x={161} y={25} size={14} fill={Paint.sLabel}>החלק של s</T><T x={251} y={25} size={14} fill={Paint.pLabel}>החלק של p</T>
+ {[['sp³',.25,'25%'],['sp²',1/3,'≈33%'],['sp',.5,'50%']].map(([n,f,q],i)=>{const y=48+i*40;return <g key={n}><Ltr palette={Paint} x={55} y={y+13} size={17}>{n}</Ltr><rect x="91" y={y} width={188*f} height="16" fill={Paint.sBand}/><rect x={91+188*f} y={y} width={188*(1-f)} height="16" fill={Paint.pBand}/><Ltr palette={Paint} x={315} y={y+13} size={15}>{q}</Ltr></g>})}
  </Fig>}
 const wrap=spec=>function InorgAnimation({accent}){return <AnimatedFigure spec={spec} accent={accent}/>};
 export const inorg15Figures={...orbitalGuideFigures,'inorg-hf-overlap':wrap(hfSpec),'inorg-hf-levels':HfLevels,'inorg-hybrid-shapes':wrap(shapeSpec),'inorg-bond-overlap':BondOverlap,'inorg-pi-twist':wrap(twistSpec),'inorg-s-character':SCharacter,'inorg-cis-trans':CisTrans};

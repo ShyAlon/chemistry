@@ -1,6 +1,6 @@
 import {bidiElement} from './bidi-react.js';
 import React from 'react';
-import {C,T,L,Arrow,Dot} from './figures-core.jsx';
+import {C,T,L,Arrow,Dot,figurePalette as Paint} from './figures-core.jsx';
 import {AnimatedFigure,seg,lerp} from './anim-core.jsx';
 // Inorganic MO lesson (P15) animated figures, original artwork, kept out of figures.jsx
 // so the course figure hash is unchanged. Each one is a stepped figure with the shared
@@ -40,28 +40,28 @@ const fillLabel=(N,end)=>{
  if(lv.x.length===2)return q.s==='u'&&q.i===1?'מילוי '+lv.name+' לפי הונד: אלקטרון אחד בכל אורביטל':q.s==='d'&&q.i===1?'מילוי '+lv.name+': מלא':'מילוי '+lv.name+' לפי הונד';
  return 'מילוי '+lv.name;
 };
-function fillFrame(t,{accent,params}){
+function fillFrame(t,{params}){
  const N=FILL_N[params.mol],n=fillCount(t,N),st=fillStats(n);
  const bo=(st.b-st.a)/2;
  const names=['O₂','F₂','Ne₂'];
  const done=n===N;
  return <>
-  <Arrow x1={60} y1={238} x2={60} y2={20} stroke={C.line} id="mf-e"/>
-  <T x={46} y={128} size={15} fill={C.mut} anchor="middle" ltr>E</T>
+  <Arrow x1={60} y1={238} x2={60} y2={20} palette={Paint} id="mf-e"/>
+  <T x={46} y={128} size={15} palette={Paint} anchor="middle" ltr>E</T>
   {LEVELS.map((lv,li)=><g key={lv.k}>
    {lv.x.map((x,i)=><g key={i}>
-    <L x1={x} y1={lv.y} x2={x+56} y2={lv.y} stroke={C.ink} w={2.2}/>
-    {i===0&&<T x={x-10} y={lv.y+5} size={15} fill={C.mut} anchor="end" ltr>{lv.name}</T>}
-    {st.occ[li][i].u?<T x={x+20} y={lv.y+6} size={17} fill={accent} ltr>↑</T>:null}
-    {st.occ[li][i].d?<T x={x+34} y={lv.y+6} size={17} fill={accent} ltr>↓</T>:null}
+    <L x1={x} y1={lv.y} x2={x+56} y2={lv.y} stroke={Paint.ink} w={2.2}/>
+    {i===0&&<T x={x-10} y={lv.y+5} size={15} palette={Paint} anchor="end" ltr>{lv.name}</T>}
+    {st.occ[li][i].u?<T x={x+20} y={lv.y+6} size={17} fill={Paint.electron} ltr>↑</T>:null}
+    {st.occ[li][i].d?<T x={x+34} y={lv.y+6} size={17} fill={Paint.electron} ltr>↓</T>:null}
    </g>)}
   </g>)}
-  <T x={440} y={72} size={14} fill={C.mut} ltr>{names[params.mol]} · {N} e−</T>
-  {done?<T x={440} y={104} size={16} fill={C.ink} ltr>{'BO = ('+st.b+' − '+st.a+') / 2 = '+(Number.isInteger(bo)?bo:bo.toFixed(1))}</T>:<T x={440} y={104} size={13} fill={C.mut}>סדר הקשר מחושב בסוף המילוי</T>}
-  <T x={440} y={134} size={15} fill={accent} ltr>{st.un+' unpaired e−'}</T>
-  <T x={440} y={166} size={13} fill={C.mut}>{done?(st.un>0?'פאראמגנטית':'דיאמגנטית'):'המילוי בעיצומו'}</T>
-  <T x={440} y={196} size={13} fill={C.mut}>{'סדר אנרגיות של משפחת החמצן'}</T>
-  <T x={440} y={214} size={13} fill={C.mut}>{'(σ2p מתחת ל־π2p)'}</T>
+  <T x={440} y={72} size={14} palette={Paint} ltr>{names[params.mol]} · {N} e−</T>
+  {done?<T x={440} y={104} size={16} fill={Paint.ink} ltr>{'BO = ('+st.b+' − '+st.a+') / 2 = '+(Number.isInteger(bo)?bo:bo.toFixed(1))}</T>:<T x={440} y={104} size={13} palette={Paint}>סדר הקשר מחושב בסוף המילוי</T>}
+  <T x={440} y={134} size={15} fill={Paint.electron} ltr>{st.un+' unpaired e−'}</T>
+  <T x={440} y={166} size={13} palette={Paint}>{done?(st.un>0?'פאראמגנטית':'דיאמגנטית'):'המילוי בעיצומו'}</T>
+  <T x={440} y={196} size={13} palette={Paint}>{'סדר אנרגיות של משפחת החמצן'}</T>
+  <T x={440} y={214} size={13} palette={Paint}>{'(σ2p מתחת ל־π2p)'}</T>
  </>;
 }
 const fillStages=[0,1,2,3,4,5].map(i=>({at:i/6,label:'מילוי'}));

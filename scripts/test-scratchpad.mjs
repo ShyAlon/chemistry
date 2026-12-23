@@ -92,5 +92,87 @@ try{
  await go('course/84102/P1');await shown('.topic-page .tabs button:nth-child(4)');await click('.topic-page .tabs button:nth-child(4)');await shown('.topic-formulas .ref-items > div > dt');
  assert.ok(await readable('.topic-formulas .ref-items > div > dt','.ref-topic'),'lesson formula labels remain readable on the shared dark info card');
  await choose('academic');assert.equal(await js("getComputedStyle(document.documentElement).colorScheme"),'dark');await choose('classic');
+ await choose('scratchpad');
+ const pilot=[
+  ['inorg-s-character','course/84102/P17','0 -37 360 211',[]],
+  ['mo-bonding','course/solid-state/SS5','0 -10 560 250',['arrmo-e']],
+  ['mo-fill-o2family','course/84102/P15','0 0 560 250',['arrmf-e']],
+ ];
+ const pilotSample=selector=>js(`(()=>{
+  const figure=document.querySelector(${JSON.stringify(selector)}), svg=figure.querySelector('svg');
+  const style=el=>getComputedStyle(el), canvas=style(figure).backgroundColor;
+  const l=c=>{const rgb=c.match(/\\d+/g).slice(0,3).map(n=>Number(n)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722};
+  const ratio=(a,b)=>(Math.max(l(a),l(b))+.05)/(Math.min(l(a),l(b))+.05);
+  const circles=[...svg.querySelectorAll('circle')];
+  const text=[...svg.querySelectorAll('text')].map(el=>{
+   const under=circles.find(c=>c.getAttribute('cx')===el.getAttribute('x')&&Math.abs(Number(c.getAttribute('cy'))-Number(el.getAttribute('y')))<=5);
+   return ratio(style(el).fill,under?style(under).fill:canvas);
+  });
+  const shapes=[...svg.querySelectorAll('rect, line, marker path, circle')].map(el=>ratio(style(el)[el.matches('line,circle')?'stroke':'fill'],canvas));
+  for(const el of circles)shapes.push(ratio(style(el).stroke,style(el).fill));
+  const bars=[...svg.querySelectorAll('rect')];
+  if(bars.length)shapes.push(ratio(style(bars[0]).fill,style(bars[1]).fill));
+  const ui=[...figure.querySelectorAll('figcaption,figcaption p,figcaption a,figcaption .el-pill,.fig-zoom,.anim-btn:not(:disabled),.anim-stage,.anim-param-name,.anim-param-val')].map(el=>{
+   const bg=style(el).backgroundColor;
+   return ratio(style(el).color,bg==='rgba(0, 0, 0, 0)'?canvas:bg);
+  });
+  for(const el of figure.querySelectorAll('input[type=range]'))shapes.push(ratio(style(el).accentColor,canvas));
+  return {markup:svg.outerHTML,viewBox:svg.getAttribute('viewBox'),markers:[...svg.querySelectorAll('marker')].map(m=>m.id),canvas,
+   minText:Math.min(...text,...ui),minShape:Math.min(...shapes),
+   phasePaint:[...svg.querySelectorAll('line[stroke^="var(--figure-antibonding,"],line[stroke^="var(--figure-bonding,"]')].map(n=>style(n).stroke),
+   darkArt:[...svg.querySelectorAll('text,rect,line,circle,marker path')].every(n=>['fill','stroke'].every(k=>!n.hasAttribute(k)||style(n)[k]===('rgb('+n.getAttribute(k).match(/#[a-f0-9]{6}/i)[0].slice(1).match(/../g).map(x=>Number.parseInt(x,16)).join(', ')+')'))),
+   electrons:[...svg.querySelectorAll('text')].filter(n=>n.textContent==='↑'||n.textContent==='↓').length,
+   energy:svg.textContent};
+ })()`);
+ const setPilotRange=(selector,value)=>js(`{const el=document.querySelector(${JSON.stringify(selector)}); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(el,${JSON.stringify(String(value))});el.dispatchEvent(new Event('input',{bubbles:true}));}`);
+ const clearZoom=selector=>js(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});return e.querySelector('.fig-zoom').getBoundingClientRect().bottom<=e.querySelector('.fig-scroll').getBoundingClientRect().top})()`);
+ for(const width of [390,1280]){
+  await size(width,910);
+  const floors={};
+  for(const [id,route,viewBox,markers] of pilot){
+   const selector=`.figure-block[data-scratchpad-art="${id}"]`;
+   await go(route);await shown(selector+' svg');
+   await js(`document.querySelector(${JSON.stringify(selector)}).scrollIntoView({block:'start'})`);
+   assert.deepEqual(await js(`[...document.querySelectorAll('.figure-block[data-scratchpad-art]')].map(n=>n.dataset.scratchpadArt)`),[id]);
+   assert.ok(await js(`[...document.querySelectorAll('.theory .figure-block:not([data-scratchpad-art])')].every(f=>getComputedStyle(f).backgroundColor==='rgb(16, 24, 39)')`),`Unconverted art in ${route} stays navy`);
+   const light=await pilotSample(selector);
+   assert.equal(light.canvas,'rgb(255, 249, 229)');assert.equal(light.viewBox,viewBox);assert.deepEqual(light.markers,markers);
+   assert.ok(light.minText>=4.5&&light.minShape>=3,`${id} at ${width}: text ${light.minText}, shape ${light.minShape}`);
+   floors[id]=[light.minText,light.minShape];
+   if(id==='mo-bonding')assert.deepEqual([...new Set(light.phasePaint)].sort(),['rgb(0, 100, 95)','rgb(161, 44, 70)']);
+   await fits(id+' at '+width);
+   if(width===390){
+    await click(selector+' .fig-zoom');
+    assert.equal(await js(`document.querySelector(${JSON.stringify(selector+' .fig-zoom')}).getAttribute('aria-expanded')`),'true');
+    assert.ok(await clearZoom(selector),`${id}: zoom button does not cover art`);
+    assert.ok(await js(`(()=>{const e=document.querySelector(${JSON.stringify(selector+' .fig-scroll')});return e.scrollWidth>e.clientWidth})()`),`${id}: enlarged art can pan`);
+    await fits(id+' zoomed');await click(selector+' .fig-zoom');
+   }
+   for(const theme of ['classic','academic']){
+    await choose(theme);
+    const dark=await pilotSample(selector);
+    assert.equal(dark.markup,light.markup,`${id}: ${theme} keeps full SVG markup`);
+    assert.notEqual(dark.canvas,light.canvas);assert.ok(dark.darkArt,`${id}: ${theme} retains authored paint`);
+   }
+   await choose('scratchpad');
+   if(id==='mo-fill-o2family'){
+    for(const [molecule,n,bond] of [[0,12,2],[1,14,1],[2,16,0]]){
+     await setPilotRange(selector+' [data-param=mol]',molecule);
+     await until(`document.querySelector('.anim[data-anim-id="mo-fill-o2family"]').dataset.animParams==='{\u0022mol\u0022:${molecule}}'`);
+     for(let j=0;j<=n;j++){
+      const t=Math.ceil(1000*j/n);
+      await setPilotRange(selector+' .anim-scrub',t);
+      await until(`document.querySelector('.anim[data-anim-id="mo-fill-o2family"]').dataset.animT==='${(t/1000).toFixed(3)}'`);
+      const frame=await pilotSample(selector);
+      assert.equal(frame.electrons,j,`Molecule ${molecule} at ${width}: frame ${j}`);
+      assert.ok(frame.minText>=4.5&&frame.minShape>=3,`Molecule ${molecule} at ${width}: frame ${j} contrast`);
+      floors[id]=[Math.min(floors[id][0],frame.minText),Math.min(floors[id][1],frame.minShape)];
+      if(j===n)assert.match(frame.energy,new RegExp(' / 2 = '+bond));
+     }
+    }
+   }
+  }
+  console.log('Light-art contrast floors at '+width+'px (text, graphics): '+JSON.stringify(floors));
+ }
  assert.deepEqual(errors,[]);console.log('Scratchpad passes theme persistence, unchanged switchover, light shell, figure and table rendering, zoom and page fit.');
 }finally{ws?.close();chrome?.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:200});}

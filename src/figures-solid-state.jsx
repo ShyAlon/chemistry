@@ -1,6 +1,6 @@
 import {bidiElement} from './bidi-react.js';
 import React from 'react';
-import {C,T,L,Arrow,Dot,Box,Fig} from './figures-core.jsx';
+import {C,T,L,Arrow,Dot,Box,Fig,figurePalette as Paint} from './figures-core.jsx';
 
 // Original didactic drawings for Introduction to Solid State Chemistry. Concepts
 // follow the lessons and public references; no lecture artwork is reproduced.
@@ -246,25 +246,24 @@ export function BondTypeScale({accent}){
 }
 
 // SS5: bonding and antibonding molecular orbitals from two atomic orbitals (LCAO sketch).
-export function MoBonding({accent}){
-  const a='#7aa7f0',b='#f0c978';
+export function MoBonding(){
   return <Fig label="צירוף לינארי של שני אורביטלים אטומיים: חפיפה באותה פאזה נותנת אורביטל קושר באנרגיה נמוכה, וחפיפה בפאזה מנוגדת נותנת אורביטל אנטי קושר באנרגיה גבוהה עם מישור אפס" viewBox="0 -10 560 250">
-    <Arrow x1={14} y1={190} x2={14} y2={14} stroke={C.line} id="mo-e"/>
-    <T x={26} y={16} size={11} anchor="start" fill={C.mut}>אנרגיה</T>
-    <L x1={470} y1={110} x2={546} y2={110} stroke={C.ink} w={2.5}/><T x={508} y={130} size={12} ltr fill={C.ink}>φB</T>
-    <L x1={60} y1={110} x2={136} y2={110} stroke={C.ink} w={2.5}/><T x={98} y={130} size={12} ltr fill={C.ink}>φA</T>
-    <L x1={136} y1={110} x2={200} y2={170} stroke={C.mut} dash="3 4"/><L x1={470} y1={110} x2={400} y2={170} stroke={C.mut} dash="3 4"/>
-    <L x1={136} y1={110} x2={200} y2={50} stroke={C.mut} dash="3 4"/><L x1={470} y1={110} x2={400} y2={50} stroke={C.mut} dash="3 4"/>
-    <L x1={200} y1={170} x2={400} y2={170} stroke={accent} w={3}/>
-    <L x1={200} y1={50} x2={400} y2={50} stroke="#f09797" w={3}/>
-    <T x={300} y={192} size={13} fill={accent}>אורביטל קושר, אנרגיה נמוכה</T>
-    <T x={300} y={36} size={13} fill="#f09797">אורביטל אנטי־קושר, אנרגיה גבוהה</T>
-    <Dot cx={270} cy={150} r={14} fill={C.line} stroke={a}/><Dot cx={300} cy={150} r={14} fill={C.line} stroke={a}/>
-    <T x={270} y={155} size={14} ltr fill={C.ink}>+</T><T x={300} y={155} size={14} ltr fill={C.ink}>+</T>
-    <Dot cx={266} cy={82} r={14} fill={C.line} stroke={a}/><Dot cx={306} cy={82} r={14} fill={C.line} stroke={b}/>
-    <T x={266} y={87} size={14} ltr fill={C.ink}>+</T><T x={306} y={87} size={14} ltr fill={C.ink}>−</T>
-    <L x1={286} y1={62} x2={286} y2={104} stroke="#f09797" dash="3 3"/>
-    <T x={286} y={118} size={11} fill="#f09797">מישור אפס</T>
+    <Arrow x1={14} y1={190} x2={14} y2={14} palette={Paint} id="mo-e"/>
+    <T x={26} y={16} size={11} anchor="start" palette={Paint}>אנרגיה</T>
+    <L x1={470} y1={110} x2={546} y2={110} stroke={Paint.ink} w={2.5}/><T x={508} y={130} size={12} ltr fill={Paint.ink}>φB</T>
+    <L x1={60} y1={110} x2={136} y2={110} stroke={Paint.ink} w={2.5}/><T x={98} y={130} size={12} ltr fill={Paint.ink}>φA</T>
+    <L x1={136} y1={110} x2={200} y2={170} stroke={Paint.mut} dash="3 4"/><L x1={470} y1={110} x2={400} y2={170} stroke={Paint.mut} dash="3 4"/>
+    <L x1={136} y1={110} x2={200} y2={50} stroke={Paint.mut} dash="3 4"/><L x1={470} y1={110} x2={400} y2={50} stroke={Paint.mut} dash="3 4"/>
+    <L x1={200} y1={170} x2={400} y2={170} stroke={Paint.bonding} w={3}/>
+    <L x1={200} y1={50} x2={400} y2={50} stroke={Paint.antibonding} w={3}/>
+    <T x={300} y={192} size={13} fill={Paint.bonding}>אורביטל קושר, אנרגיה נמוכה</T>
+    <T x={300} y={36} size={13} fill={Paint.antibonding}>אורביטל אנטי־קושר, אנרגיה גבוהה</T>
+    <Dot cx={270} cy={150} r={14} fill={Paint.phasePlusFill} stroke={Paint.phasePlusEdge}/><Dot cx={300} cy={150} r={14} fill={Paint.phasePlusFill} stroke={Paint.phasePlusEdge}/>
+    <T x={270} y={155} size={14} ltr fill={Paint.ink}>+</T><T x={300} y={155} size={14} ltr fill={Paint.ink}>+</T>
+    <Dot cx={266} cy={82} r={14} fill={Paint.phasePlusFill} stroke={Paint.phasePlusEdge}/><Dot cx={306} cy={82} r={14} fill={Paint.phaseMinusFill} stroke={Paint.phaseMinusEdge}/>
+    <T x={266} y={87} size={14} ltr fill={Paint.ink}>+</T><T x={306} y={87} size={14} ltr fill={Paint.ink}>−</T>
+    <L x1={286} y1={62} x2={286} y2={104} stroke={Paint.antibonding} dash="3 3"/>
+    <T x={286} y={118} size={11} fill={Paint.antibonding}>מישור אפס</T>
   </Fig>;
 }
 

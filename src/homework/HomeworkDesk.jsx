@@ -34,7 +34,7 @@ export function HomeworkBacklinks({user,course,topicId,term}){
 }
 function TopicLinks({course,ids,question=false}){
  const topics=ids.map(id=>course.topics.find(t=>t.id===id)).filter(Boolean);
- return topics.length?<nav aria-label={question?"שיעורים לשאלה הזאת":"נושאים קשורים בספקטרה"} className={question?"hw-question-topics":"hw-topic-links"}><strong>{question?"שיעורים לשאלה הזאת":"לומדים את הנושאים בספקטרה"}</strong><ul>{topics.map(t=><li key={t.id}><a href={'#course/'+course.id+'/'+t.id}>{t.name}</a></li>)}</ul></nav>:null;
+ return topics.length?<nav aria-label={question?"שיעורים לשאלה הזאת":"נושאים קשורים באתר"} className={question?"hw-question-topics":"hw-topic-links"}><strong>{question?"שיעורים לשאלה הזאת":"נושאים קשורים באתר"}</strong><ul>{topics.map(t=><li key={t.id}><a href={'#course/'+course.id+'/'+t.id}>{t.name}</a></li>)}</ul></nav>:null;
 }
 function HomeworkSources({sources}){
  return sources?.length?<details className="hw-sources"><summary>מקורות ובדיקות</summary><ol>{sources.map(({label,url},i)=><li key={i} dir="auto">{url?<a href={url} target="_blank" rel="noreferrer noopener">{label}</a>:label}</li>)}</ol></details>:null;

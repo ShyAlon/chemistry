@@ -11,7 +11,8 @@ test('icon metadata stays within GitHub Pages project base',()=>{
  }
  const manifest=JSON.parse(read('public/site.webmanifest'));
  assert.equal(manifest.start_url,'./');assert.equal(manifest.scope,'./');assert.equal(manifest.id,'./');
- assert.equal(manifest.short_name,'SPECTRA');
+ assert.equal(manifest.name,'Chemistry');assert.equal(manifest.short_name,'Chemistry');
+ assert.match(html,/<title>Chemistry<\/title>/);assert.match(html,/name="apple-mobile-web-app-title" content="Chemistry"/);
  assert.deepEqual(manifest.icons.map(i=>i.sizes+' '+i.purpose),['192x192 any','512x512 any','192x192 maskable','512x512 maskable']);
  for(const icon of manifest.icons)assert.ok(existsSync(new URL('public/'+icon.src,root)));
 });

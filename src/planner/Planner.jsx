@@ -7,7 +7,7 @@ import {buildICS} from './ics.js';
 import {WeekPlan} from './WeekPlan.jsx';
 import './planner.css';
 const DAY_NAMES=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','שבת'];
-const downloadICS=blocks=>{const url=URL.createObjectURL(new Blob([buildICS(blocks)],{type:'text/calendar;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='spectra-study-plan.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+const downloadICS=blocks=>{const url=URL.createObjectURL(new Blob([buildICS(blocks)],{type:'text/calendar;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='chemistry-study-plan.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 
 const ERRORS={title:'צריך לכתוב שם לבחינה או לבוחן.','title-long':`השם ארוך מדי (עד ${MAX_TITLE} תווים).`,kind:'צריך לבחור סוג.',course:'הקורס לא נמצא.',date:'צריך לבחור תאריך תקין.',time:'השעה לא תקינה.',full:`אפשר לשמור עד ${MAX_EVENTS} מועדים. צריך למחוק מועד כדי להוסיף.`};
 const newId=()=>(globalThis.crypto?.randomUUID?.()||String(Date.now())+Math.random().toString(16).slice(2)).slice(0,64);

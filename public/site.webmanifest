@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "SPECTRA | המעבדה לכימיה",
-  "short_name": "SPECTRA",
+  "name": "Chemistry",
+  "short_name": "Chemistry",
   "lang": "he",
   "dir": "rtl",
   "start_url": "./",

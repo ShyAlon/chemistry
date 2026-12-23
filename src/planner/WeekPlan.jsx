@@ -6,7 +6,7 @@ import {buildICS} from './ics.js';
 import {buildSubjects,DEFAULT_WEEK,nextSunday,planWeek,validWeek} from './week.js';
 import './week.css';
 const DAY_NAMES=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
-const download=blocks=>{const url=URL.createObjectURL(new Blob([buildICS(blocks)],{type:'text/calendar;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='spectra-week-plan.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+const download=blocks=>{const url=URL.createObjectURL(new Blob([buildICS(blocks)],{type:'text/calendar;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='chemistry-week-plan.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 export function WeekPlan({courses=[]}){
  const subjects=buildSubjects(courses);
  const [sunday,setSunday]=useState(()=>nextSunday(todayISO()));

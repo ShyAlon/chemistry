@@ -1,0 +1,21 @@
+/* Inline app status surfaces take their paint from the selected theme, not from
+   the dark figure/workspace palette. Classic keeps its existing paint. */
+@media screen {
+ :root:is([data-theme='academic'],[data-theme='scratchpad']) {
+  --status-surface:var(--sheet);
+  --status-text:var(--academic-ink);
+  --status-action:var(--academic-accent);
+  --status-edge:#788994;
+ }
+ :root[data-theme='scratchpad'] {--status-edge:#886b2e}
+ :root:is([data-theme='academic'],[data-theme='scratchpad']) .status-surface {
+  color:var(--status-text);
+  background-color:var(--status-surface);
+  border-color:var(--status-edge);
+ }
+ :root:is([data-theme='academic'],[data-theme='scratchpad']) .status-surface .quiet {color:var(--status-action)}
+ :root:is([data-theme='academic'],[data-theme='scratchpad']) .status-surface :focus-visible {
+  outline:2px solid var(--status-action);
+  outline-offset:2px;
+ }
+}

@@ -117,6 +117,8 @@ try{
   ['inorg-s-character','course/84102/P17','0 -37 360 211',[]],
   ['mo-bonding','course/solid-state/SS5','0 -10 560 250',['arrmo-e']],
   ['mo-fill-o2family','course/84102/P15','0 0 560 250',['arrmf-e']],
+  ['mo-co','course/84102/P16','0 0 520 240',['arr3d5068']],
+  ['mo-no','course/84102/P16','0 0 520 240',['arr3d5068']],
  ];
  const pilotSample=selector=>js(`(()=>{
   const figure=document.querySelector(${JSON.stringify(selector)}), svg=figure.querySelector('svg');
@@ -146,14 +148,15 @@ try{
  })()`);
  const setPilotRange=(selector,value)=>js(`{const el=document.querySelector(${JSON.stringify(selector)}); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(el,${JSON.stringify(String(value))});el.dispatchEvent(new Event('input',{bubbles:true}));}`);
  const clearZoom=selector=>js(`(()=>{const e=document.querySelector(${JSON.stringify(selector)});return e.querySelector('.fig-zoom').getBoundingClientRect().bottom<=e.querySelector('.fig-scroll').getBoundingClientRect().top})()`);
- for(const width of [390,1280]){
+ for(const width of [320,390,1280]){
   await size(width,910);
   const floors={};
   for(const [id,route,viewBox,markers] of pilot){
+   if(width===320&&!['mo-co','mo-no'].includes(id))continue;
    const selector=`.figure-block[data-scratchpad-art="${id}"]`;
    await go(route);await shown(selector+' svg');
    await js(`document.querySelector(${JSON.stringify(selector)}).scrollIntoView({block:'start'})`);
-   assert.deepEqual(await js(`[...document.querySelectorAll('.figure-block[data-scratchpad-art]')].map(n=>n.dataset.scratchpadArt)`),[id]);
+   assert.deepEqual(await js(`[...document.querySelectorAll('.figure-block[data-scratchpad-art]')].map(n=>n.dataset.scratchpadArt).sort()`),pilot.filter(row=>row[1]===route).map(row=>row[0]).sort());
    assert.ok(await js(`[...document.querySelectorAll('.theory .figure-block:not([data-scratchpad-art])')].every(f=>getComputedStyle(f).backgroundColor==='rgb(16, 24, 39)')`),`Unconverted art in ${route} stays navy`);
    const light=await pilotSample(selector);
    assert.equal(light.canvas,'rgb(255, 249, 229)');assert.equal(light.viewBox,viewBox);assert.deepEqual(light.markers,markers);
@@ -161,12 +164,23 @@ try{
    floors[id]=[light.minText,light.minShape];
    if(id==='mo-bonding')assert.deepEqual([...new Set(light.phasePaint)].sort(),['rgb(0, 100, 95)','rgb(161, 44, 70)']);
    await fits(id+' at '+width);
-   if(width===390){
+   if(['mo-co','mo-no'].includes(id)){
+    const isNO=id==='mo-no';
+    assert.match(light.energy,isNO?/N 2p.*O 2p.*BO = \(8 − 3\) \/ 2 = 2.5.*1 unpaired/:/C 2p.*O 2p.*BO = \(8 − 2\) \/ 2 = 3.*0 unpaired/);
+    await js(`document.querySelector(${JSON.stringify(selector)}).scrollIntoView({block:'center'})`);
+    await shot(`scratchpad-${id}-${width}`);
+   }
+   if(width<=390){
     await click(selector+' .fig-zoom');
     assert.equal(await js(`document.querySelector(${JSON.stringify(selector+' .fig-zoom')}).getAttribute('aria-expanded')`),'true');
     assert.ok(await clearZoom(selector),`${id}: zoom button does not cover art`);
     assert.ok(await js(`(()=>{const e=document.querySelector(${JSON.stringify(selector+' .fig-scroll')});return e.scrollWidth>e.clientWidth})()`),`${id}: enlarged art can pan`);
-    await fits(id+' zoomed');await click(selector+' .fig-zoom');
+    await fits(id+' zoomed');
+    if(id==='mo-co'||id==='mo-no'){
+     assert.ok(await js(`(()=>{const scroller=document.querySelector(${JSON.stringify(selector+' .fig-scroll')});scroller.scrollIntoView({block:'center'});scroller.scrollLeft=(scroller.scrollWidth-scroller.clientWidth)/2;return scroller.scrollLeft>0})()`),`${id}: phone zoom pans to the middle of the diagram`);
+     await shot(`scratchpad-${id}-${width}-zoom`);
+    }
+    await click(selector+' .fig-zoom');
    }
    for(const theme of ['classic','academic']){
     await choose(theme);

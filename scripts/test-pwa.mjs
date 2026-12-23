@@ -16,7 +16,7 @@ const server=createServer(async(req,res)=>{
   if(failInstall&&file.startsWith('orbitals/')&&file.endsWith('.png')){res.statusCode=503;return res.end('Interrupted update')}
   let body=await readFile(path.join(root,file));
   if(file==='sw.js')body=Buffer.from(body.toString().replace(/const VERSION=(.+);/,`const VERSION=$1+'-test${edition}';`));
-  if(file==='index.html')body=Buffer.from(body.toString().replace('</head>',`<meta name="test-edition" content="${edition}"/></head>`));
+  if(file==='index.html')body=Buffer.from(body.toString().replace(/(chemistry-app-version" content="[^"]+)/,`$1-test${edition}`).replace('</head>',`<meta name="test-edition" content="${edition}"/></head>`));
   res.setHeader('Cache-Control','no-store');
   res.setHeader('Content-Type',({'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/manifest+json'})[path.extname(file)]||'application/octet-stream');res.end(body);
  }catch{res.statusCode=404;res.end('Not found')}
@@ -45,6 +45,30 @@ const shot=async name=>{if(out)await writeFile(path.join(out,name+'.png'),Buffer
  const progress='{"P7":{"answers":{},"complete":true,"score":5}}';
  await js(`localStorage.setItem('spectra-course-84102-progress-v1',${JSON.stringify(progress)});true`);
  await shot('iphone-install-offline-ready');await js(`document.querySelector('.ra-close').click();true`);
+
+ const readVersion=async()=>{
+  await js(`document.querySelector('.avatar-trigger').click();true`);
+  await wait(`!!document.querySelector('.avatar-version-time time')`);
+  assert.ok(await js(`return (()=>{const row=document.querySelector('.avatar-version-time').getBoundingClientRect(),menu=document.querySelector('.avatar-menu').getBoundingClientRect();return row.top>=menu.top&&row.bottom<=menu.bottom&&row.left>=menu.left&&row.right<=menu.right})()`),'Version time is visible without scrolling inside the avatar menu');
+  const info=await js(`({at:document.querySelector('.avatar-version-time time').dateTime,text:document.querySelector('.avatar-version-time').textContent})`);
+  return info;
+ };
+ const closeAvatar=()=>js(`document.querySelector('.avatar-trigger').click();true`);
+ const firstVersion=await readVersion();
+ assert.match(firstVersion.text,/נטענה לראשונה/,'First version is labeled as such, not an update');
+ await shot('classic-390-app-version-initial');await closeAvatar();
+ // Exercise genuine registration.update() calls, distinguishing them from browser-initiated registration.
+ await js(`window.testCheckCount=0;window.testClockSkew=0;const wall=Date.now,mono=performance.now.bind(performance),update=ServiceWorkerRegistration.prototype.update;Date.now=()=>wall()+window.testClockSkew;performance.now=()=>mono()+window.testClockSkew;ServiceWorkerRegistration.prototype.update=function(){window.testCheckCount++;return update.call(this)};Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>window.testHidden?'hidden':'visible'});Object.defineProperty(navigator,'onLine',{configurable:true,get:()=>!window.testOffline});localStorage.removeItem('spectra-pwa-last-automatic-check-v1');true`);
+ const dispatchChecks=()=>js(`for(let i=0;i<5;i++){window.dispatchEvent(new Event('focus'));document.dispatchEvent(new Event('visibilitychange'));window.dispatchEvent(new Event('online'))};true`);
+ const checkCount=()=>js(`window.testCheckCount`);
+ const settleChecks=()=>js(`await navigator.locks.request('spectra-pwa-last-automatic-check-v1',()=>{});true`);
+ await js(`window.testHidden=true;true`);await dispatchChecks();await settleChecks();assert.equal(await checkCount(),0,'Hidden checks are skipped');
+ await js(`window.testHidden=false;window.testOffline=true;true`);await dispatchChecks();await settleChecks();assert.equal(await checkCount(),0,'Offline checks are skipped');
+ await js(`window.testOffline=false;true`);await dispatchChecks();await settleChecks();assert.equal(await checkCount(),1,'Focus, visible and online bursts yield one request');
+ await js(`window.testClockSkew=14*60*1000;true`);await dispatchChecks();await settleChecks();assert.equal(await checkCount(),1,'Returns under 15 minutes do not send another request');
+ await js(`window.testClockSkew=15*60*1000;true`);await dispatchChecks();await settleChecks();assert.equal(await checkCount(),2,'Returning after 15 minutes may check again');
+ assert.deepEqual(await readVersion(),firstVersion,'Automatic checks do not alter the running version time');await closeAvatar();
+ await js(`localStorage.removeItem('spectra-pwa-last-automatic-check-v1');true`);
 
  // Installed-app navigation: standalone display mode shows a back button and reopens on the last viewed page.
  // iOS reports the installed app through navigator.standalone; the test page reads it from localStorage.
@@ -117,6 +141,7 @@ const shot=async name=>{if(out)await writeFile(path.join(out,name+'.png'),Buffer
  assert.equal(await js(`!!document.querySelector('${pwaOffer}')`),false,'No notice when current');
  edition=2;await update();await wait(`!!document.querySelector('${pwaOffer}')`);
  assert.equal(await js(`document.querySelector('meta[name=test-edition]').content`),'1','Update cannot reload current study session');
+ assert.deepEqual(await readVersion(),firstVersion,'An available update does not change the running version timestamp');await closeAvatar();
  const visibleControls=()=>js(`return (()=>{
   const h=document.querySelector('.header').getBoundingClientRect(), button=document.querySelector('${pwaOffer}'),r=button.getBoundingClientRect();
   const entries=[...document.querySelectorAll('.header button,.header .progress-state')].filter(e=>e.getClientRects().length).map(e=>({name:e.className,rect:e.getBoundingClientRect().toJSON()}));
@@ -171,6 +196,10 @@ const shot=async name=>{if(out)await writeFile(path.join(out,name+'.png'),Buffer
  assert.equal(await hashNow(),before[0],'Update reload retains the lesson route');
  assert.equal(await js(`localStorage.getItem('spectra-course-84102-progress-v1')`),progress,'Update must preserve progress');
  assert.equal(await js(`!!document.querySelector('${pwaOffer}')`),false,'Installed current edition no longer offers update');
+ const secondVersion=await readVersion();
+ assert.match(secondVersion.text,/עדכון אחרון במכשיר/);
+ assert.ok(Date.parse(secondVersion.at)>Date.parse(firstVersion.at),'The new running edition records its local update time');
+ await shot('classic-390-app-version-updated');await closeAvatar();
  await js(`caches.open('unrelated-test')`);edition=3;failInstall=true;
  await js(`const reg=await navigator.serviceWorker.getRegistration();reg.addEventListener('updatefound',()=>{window.failedWorker=reg.installing},{once:true});await reg.update();`);
  await wait(`window.failedWorker?.state==='redundant'`);
@@ -210,10 +239,16 @@ const shot=async name=>{if(out)await writeFile(path.join(out,name+'.png'),Buffer
  assert.deepEqual(await js(`[location.hash,performance.timeOrigin]`),beforeTimeout,'No deferred automatic reload while the retry dialog is open');
  assert.equal(await peer(`document.querySelector('meta[name=test-edition]').content`),'2','Other tabs must not silently reload');
  assert.equal(await peer(`window.secondTabDraft`),'peer draft','Other tabs retain their working session');
+ assert.deepEqual(await readVersion(),secondVersion,'Late worker activation without a reload does not change the running version time');await closeAvatar();
  await click('.pwa-update-apply');
  await wait(`document.querySelector('meta[name=test-edition]')?.content==='4'`);await wait(`!!document.querySelector('.header')`);
  assert.equal(await hashNow(),beforeTimeout[0]);assert.equal(await js(`localStorage.getItem('spectra-course-84102-progress-v1')`),progress);
  assert.equal(await peer(`window.secondTabDraft`),'peer draft','Explicit Retry reloads only the tab that asked');
+ const fourthVersion=await readVersion();
+ assert.ok(Date.parse(fourthVersion.at)>Date.parse(secondVersion.at),'Explicit retry loads and records the new version');
+ await closeAvatar();await resize(320,568);assert.deepEqual(await readVersion(),fourthVersion);await shot('scratchpad-320-app-version-updated');await closeAvatar();
+ await selectTheme('academic');assert.deepEqual(await readVersion(),fourthVersion);await shot('academic-320-app-version-updated');await closeAvatar();
  await call('Target.closeTarget',{targetId});
- console.log('PWA PASSED: scoped complete precache, lazy bundles/images, first install readiness, offline reloads and both-course references/printing, update waits for explicit approval, stable header and controls in all themes, deferral and focus, applying, delivery failure, timeout, late activation, explicit retry, cross-tab safety, progress unchanged. Requests:',requests);
+ await fresh(beforeTimeout[0]);assert.deepEqual(await readVersion(),fourthVersion,'Same-version reload retains the original timestamp');await closeAvatar();
+ console.log('PWA PASSED: scoped complete precache, lazy bundles/images, first install readiness, offline reloads and both-course references/printing, update waits for explicit approval, stable header and controls in all themes, deferral and focus, applying, delivery failure, timeout, late activation, explicit retry, cross-tab safety, progress unchanged, automatic check throttle, actual running version timestamp across reloads and offers. Requests:',requests);
 }finally{peerSocket?.close();ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}

@@ -6,9 +6,44 @@ const store={ready:false,error:false,online:navigator.onLine},subs=new Set();
 function publish(next){Object.assign(store,next);subs.forEach(f=>f({...store}))}
 function usePwaStatus(){const [v,setV]=useState({...store});useEffect(()=>{subs.add(setV);setV({...store});return()=>subs.delete(setV)},[]);return v}
 const APPLY_TIMEOUT=12000;
+const CHECK_INTERVAL=15*60*1000;
+const CHECK_KEY='spectra-pwa-last-automatic-check-v1';
+const VERSION_KEY='spectra-pwa-local-version-v1';
+let lastCheckInPage=-Infinity;
+function reserveAutomaticCheck(){
+ // Monotonic fallback for storage-disabled tabs, shared timestamp for other tabs and reloads.
+ const now=Date.now(),elapsed=performance.now();
+ if(elapsed-lastCheckInPage<CHECK_INTERVAL)return false;
+ try{
+  const previous=Number(localStorage.getItem(CHECK_KEY));
+  if(previous>0&&previous<=now&&now-previous<CHECK_INTERVAL)return false;
+  localStorage.setItem(CHECK_KEY,String(now));
+ }catch{}
+ lastCheckInPage=elapsed;
+ return true;
+}
+function recordRunningVersion(){
+ // The HTML identifies the running bundle even when a different worker is waiting or controlling this tab.
+ const version=document.querySelector('meta[name="chemistry-app-version"]')?.content;
+ if(!version)return null;
+ try{
+  const previous=JSON.parse(localStorage.getItem(VERSION_KEY)||'null');
+  if(previous?.version===version&&Number.isFinite(previous.at)&&previous.at>0&&previous.at<=8640000000000000)return previous;
+  const entry={version,at:Date.now(),first:!previous?.version};
+  localStorage.setItem(VERSION_KEY,JSON.stringify(entry));
+  return entry;
+ }catch{return null}
+}
+const localDate=new Intl.DateTimeFormat('he-IL',{dateStyle:'short',timeStyle:'short'});
+export function PwaVersionTime({entry}){
+ const date=entry&&new Date(entry.at);
+ return <p className="avatar-version-time">{entry?.first?'הגרסה נטענה לראשונה במכשיר:':'עדכון אחרון במכשיר:'} {date?<time dateTime={date.toISOString()}><bdi dir="ltr">{localDate.format(date)}</bdi></time>:'לא תועד'}</p>;
+}
 
 export function usePwaUpdate(){
  const [available,setAvailable]=useState(false),[phase,setPhase]=useState(null);
+ const [versionEntry,setVersionEntry]=useState(null);
+ useEffect(()=>{setVersionEntry(recordRunningVersion())},[]);
  const registration=useRef(null),attempt=useRef(null),installed=useRef(null);
  const clearAttempt=()=>{const previous=attempt.current;attempt.current=null;if(previous)clearTimeout(previous.timer);return previous};
  useEffect(()=>{
@@ -32,18 +67,24 @@ export function usePwaUpdate(){
    }
    inspect();
   };
-  const check=()=>{if(document.visibilityState==='visible'&&navigator.onLine)registration.current?.update().then(inspect).catch(()=>{})};
+  const check=()=>{
+   const request=()=>{const r=registration.current;if(live&&r&&document.visibilityState==='visible'&&navigator.onLine&&reserveAutomaticCheck())return r.update().then(inspect).catch(()=>{})};
+   if(!live||!registration.current||document.visibilityState!=='visible'||!navigator.onLine)return;
+   // Serialize the shared reservation when multiple visible tabs wake together.
+   if(navigator.locks)navigator.locks.request(CHECK_KEY,()=>{request()}).catch(()=>{});
+   else request();
+  };
   const network=()=>{publish({online:navigator.onLine});check()};
   publish({ready:false,error:false,online:navigator.onLine});
   addEventListener('online',network);addEventListener('offline',network);sw.addEventListener('controllerchange',changed);
-  document.addEventListener('visibilitychange',check);
+  addEventListener('focus',check);document.addEventListener('visibilitychange',check);
   sw.register(import.meta.env.BASE_URL+'sw.js',{scope:import.meta.env.BASE_URL,updateViaCache:'none'}).then(reg=>{
    if(!live)return;
    registration.current=reg;reg.addEventListener('updatefound',watch);watch();sw.ready.then(inspect);
   }).catch(()=>{if(live)publish({error:true})});
   return()=>{live=false;clearAttempt();registration.current?.removeEventListener('updatefound',watch);registration.current=null;
    watching?.removeEventListener('statechange',inspect);removeEventListener('online',network);removeEventListener('offline',network);
-   sw.removeEventListener('controllerchange',changed);document.removeEventListener('visibilitychange',check)};
+   sw.removeEventListener('controllerchange',changed);removeEventListener('focus',check);document.removeEventListener('visibilitychange',check)};
  },[]);
  const dismiss=()=>{clearAttempt();setPhase(null)};
  const apply=()=>{
@@ -55,7 +96,7 @@ export function usePwaUpdate(){
   attempt.current=pending;setPhase('applying');
   try{worker.postMessage({type:'ACTIVATE_UPDATE'})}catch{clearAttempt();setPhase('failed')}
  };
- return {available:available||!!phase,phase,open:()=>setPhase('confirm'),dismiss,apply};
+ return {available:available||!!phase,phase,versionEntry,open:()=>setPhase('confirm'),dismiss,apply};
 }
 
 const updateIcon=<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6m2-10v4h-4m-4 2V8m0 5 2-2m-2 2-2-2"/></svg>;
@@ -89,7 +130,7 @@ export function PwaDialog({onClose}){
    <p>באייפון: פתחו ב־Safari, לחצו שיתוף, ואז ״הוסף למסך הבית״. אם מופיעה האפשרות ״פתיחה כיישום אינטרנט״, הפעילו אותה. פתחו פעם אחת מהאייקון עם חיבור וחכו לאישור שהחומר מוכן ללא רשת.</p>
    <p>ההתקדמות משויכת לחשבון המחובר ומסתנכרנת כשיש חיבור. עותק מקומי ושינויים ממתינים נשמרים לפי חשבון בדפדפן הזה. דפדפן או התקנה נפרדים עשויים להשתמש בעותק מקומי אחר. אל תמחקו את נתוני הדפדפן או האפליקציה. האחסון המקומי אינו מוצפן. שמירה מקומית אינה גיבוי מובטח; המערכת עשויה לפנות אחסון.</p>
    <p>ההתקדמות שייכת לחשבון. עותק מקומי ושינויים ממתינים נשמרים במכשיר; הם אינם מוצפנים. אין איסוף ביקורים או זמן צפייה.</p>
-   <p>עדכונים נבדקים בפתיחה ובחזרה לאפליקציה עם חיבור. גרסה חדשה מוצעת לעדכון, בלי טעינה מחדש באמצע תרגול. קישורים למקורות חיצוניים דורשים רשת.</p>
+   <p>עדכונים נבדקים בפתיחה, ובחזרה לאפליקציה עם חיבור לכל היותר פעם ב־15 דקות. גרסה חדשה מוצעת לעדכון, בלי טעינה מחדש באמצע תרגול. קישורים למקורות חיצוניים דורשים רשת.</p>
    <button className="secondary ra-close" onClick={onClose}>סגירה</button>
   </section>
  </div>,document.body);

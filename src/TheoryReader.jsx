@@ -4,8 +4,8 @@ import {Narrator} from './read-aloud/narrator.js';
 import {topicNarration} from './read-aloud/topic-sections.js';
 import {register,unregister} from './read-aloud/session.js';
 import './theory-reader.css';
-export function TheoryReader({topic,renderBlock}){
- const chunks=useMemo(()=>topicNarration(topic.id,topic.theory),[topic.id,topic.theory]);
+export function TheoryReader({topic,renderBlock,narration}){
+ const chunks=useMemo(()=>narration??topicNarration(topic.id,topic.theory),[topic.id,topic.theory,narration]);
  const [state,setState]=useState(null),player=useRef(null),root=useRef(null);
  useEffect(()=>{
   let updateSession=()=>{};

@@ -6,6 +6,7 @@ import {normalizeText,tokenize,buildSearchIndex,searchSite,suggestCompletion} fr
 import {papers,paperRoute} from '../src/paper-discussions.js';
 import {pages as referencePages} from '../src/reference-pages.js';
 import {glossaryDocs} from '../src/glossary-data.js';
+import {solidStateQuiz2Docs} from '../src/solid-state-quiz2.js';
 
 const catalogue=structuredClone(catalogueSource);
 const PRACTICE_ROUTES=['course/84102/practice','course/84101/practice'];
@@ -29,7 +30,7 @@ test('index covers every course, topic, glossary term, paper, practice and refer
  const routes=new Set(docs.map(d=>d.route));
  const topics=catalogue.courses.reduce((n,c)=>n+c.topics.length,0);
  const terms=glossaryDocs();
- assert.equal(docs.length,topics+catalogue.courses.length+papers.length+PRACTICE_ROUTES.length+referencePages.length+terms.length);
+ assert.equal(docs.length,topics+catalogue.courses.length+papers.length+PRACTICE_ROUTES.length+referencePages.length+terms.length+solidStateQuiz2Docs().length);
  for(const c of catalogue.courses){
   assert.ok(routes.has('course/'+c.id));
   for(const t of c.topics)assert.ok(routes.has('course/'+c.id+'/'+t.id));
@@ -184,6 +185,7 @@ test('every result route resolves to a real page and snippets stay short',()=>{
  for(const r of PRACTICE_ROUTES)valid.add(r);
  for(const p of referencePages)valid.add('references/'+p.id);
  for(const g of glossaryDocs())valid.add(g.route);
+ for(const doc of solidStateQuiz2Docs())valid.add(doc.route);
  for(const q of ['אוסמוזה','אנתלפיה','גזים','אלקטרון','קרינה','ננו','energy','תרגול']){
   const results=searchSite(q);
   assert.ok(results.length>0,'expected results for '+q);

@@ -886,6 +886,339 @@
      ]
     }
    ]
+  },
+  {
+   "id": "quiz2",
+   "title": "בוחן 2: הכנה משולבת",
+   "studyGuide": {
+    "href": "#course/solid-state/quiz-2",
+    "label": "למדריך ההכנה המלא"
+   },
+   "rows": [
+    {
+     "ref": "Q1",
+     "label": "שאלה 1",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "SS6",
+       "kind": "theory",
+       "id": "SS6-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/1",
+      "label": "לשאלה ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q2",
+     "label": "שאלה 2",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "SS6",
+       "kind": "theory",
+       "id": "SS6-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/2",
+      "label": "לשאלה ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q3",
+     "label": "שאלה 3",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "SS6",
+       "kind": "theory",
+       "id": "SS6-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/3",
+      "label": "לשאלה ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q4",
+     "label": "שאלה 4",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "SS6",
+       "kind": "theory",
+       "id": "SS6-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/4",
+      "label": "לשאלה ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q5",
+     "label": "שאלה 5",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "SS8",
+       "kind": "theory",
+       "id": "SS8-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/5",
+      "label": "לשאלה ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q6",
+     "label": "שאלה 6",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "SS8",
+       "kind": "theory",
+       "id": "SS8-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/6",
+      "label": "לשאלה ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q7",
+     "label": "שאלה 7",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "SS8",
+       "kind": "theory",
+       "id": "SS8-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/7",
+      "label": "לשאלה ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q8",
+     "label": "שאלה 8",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "SS8",
+       "kind": "theory",
+       "id": "SS8-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/8",
+      "label": "לשאלה ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q9",
+     "label": "שאלה 9",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "SS7",
+       "kind": "theory",
+       "id": "SS7-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/9",
+      "label": "לשאלה ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q10",
+     "label": "שאלה 10",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "SS11",
+       "kind": "theory",
+       "id": "SS11-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/10",
+      "label": "לשאלה ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q11",
+     "label": "שאלה 11",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "SS11",
+       "kind": "theory",
+       "id": "SS11-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/11",
+      "label": "לשאלה ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q12",
+     "label": "שאלה 12",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "SS11",
+       "kind": "theory",
+       "id": "SS11-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/12",
+      "label": "לשאלה ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q13",
+     "label": "שאלה 13",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "SS12",
+       "kind": "theory",
+       "id": "SS12-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/13",
+      "label": "לשאלה ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q14",
+     "label": "שאלה 14",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "SS12",
+       "kind": "theory",
+       "id": "SS12-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/14",
+      "label": "לשאלה ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q15",
+     "label": "שאלה 15",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "SS12",
+       "kind": "theory",
+       "id": "SS12-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/15",
+      "label": "לשאלה ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q16",
+     "label": "שאלה 16",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "SS12",
+       "kind": "theory",
+       "id": "SS12-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/16",
+      "label": "לשאלה ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q17",
+     "label": "שאלה 17",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "SS12",
+       "kind": "theory",
+       "id": "SS12-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/17",
+      "label": "לשאלה ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q18",
+     "label": "שאלה 18",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "SS11",
+       "kind": "theory",
+       "id": "SS11-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/18",
+      "label": "לשאלה ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q19",
+     "label": "שאלה 19",
+     "use": "adapted-source",
+     "links": [
+      {
+       "topic": "SS11",
+       "kind": "theory",
+       "id": "SS11-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/19",
+      "label": "לשאלה ולפתרון במדריך"
+     }
+    }
+   ]
   }
  ]
 }

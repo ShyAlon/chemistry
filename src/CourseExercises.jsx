@@ -36,9 +36,10 @@ export function CourseExercises({course,homeworkEnabled=false}){
    const counts=Object.keys(USE).map(k=>[k,sheet.rows.filter(r=>r.use===k).length]).filter(([,n])=>n);const lessonCount=sheet.lessons?.length||0;
    return <details key={sheet.id} className="cx-sheet panel" id={'cx-'+sheet.id}>
     <summary><h2>{bidiElement('span',null,sheet.title)}</h2><span className="cx-counts">{counts.map(([k,n])=><span key={k} className={'cx-chip cx-'+k}>{pluralUse(k,n)}</span>)}{!sheet.rows.length&&lessonCount>0&&<span className="cx-chip cx-data-and-method">{lessonCount} נושאים עם הסבר ודוגמאות פתורות</span>}</span></summary>
+    {sheet.studyGuide&&<p><a className="action-chip" href={sheet.studyGuide.href}>{sheet.studyGuide.label} ←</a></p>}
     <ol className="cx-rows">{sheet.rows.map(r=><li key={r.ref} className={'cx-row cx-row-'+r.use}>
      <div className="cx-q"><strong>{r.label}</strong><span className={'cx-chip cx-'+r.use}>{USE[r.use]}</span></div>
-     {r.reason?bidiElement('p',{className:'cx-reason muted'},r.reason):<Links links={r.links} topics={topics} courseId={course.id}/>}
+     {r.reason?bidiElement('p',{className:'cx-reason muted'},r.reason):<Links links={r.links} topics={topics} courseId={course.id}/>}{r.studyGuide&&<p><a href={r.studyGuide.href}>{r.studyGuide.label} ←</a></p>}
     </li>)}</ol>
     {sheet.lessons&&<div className="cx-lessons"><h3>חומר ההסבר והדוגמאות הפתורות</h3>{sheet.lessons.map(ls=><div key={ls.topic} className="cx-lesson"><a href={'#course/'+course.id+'/'+ls.topic}>{bidiElement('span',null,topics.find(t=>t.id===ls.topic)?.name||ls.topic)}</a><Links links={ls.links} topics={topics} courseId={course.id}/></div>)}</div>}
    </details>})}

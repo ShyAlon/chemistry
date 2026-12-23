@@ -33,5 +33,43 @@ try{
  // Reset acknowledges physical removal, leaves reset fences, and keeps legacy keys.
  await js("document.querySelector('.avatar-trigger').click()");await ready('.avatar-reset');for(const width of [390,1280]){await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});await shot('account-menu-'+width);}
  await js("document.querySelector('.avatar-reset').click()");await ready('.reset-confirm');await shot('reset-review-1280');await call('Emulation.setDeviceMetricsOverride',{width:390,height:900,deviceScaleFactor:1,mobile:false});await shot('reset-review-390');await js("document.querySelector('.reset-destructive').click()");await until("!document.querySelector('.reset-confirm')");await ready('.progress-state[data-state="saved"]');assert.equal(await js("Object.keys(window.__progressTest.cloud()).filter(k=>k.startsWith('users/progress-a/studyProgress/')).length"),0);assert.ok(await js("localStorage.getItem('spectra-course-84102-progress-v1').includes('unowned')"));
- assert.deepEqual(errors,[]);console.log(JSON.stringify({checks,network:'loopback-only; Firebase fully stubbed',screenshots:out,journeys:['offline reload/recovery','fresh local cache reads acknowledged account data','same-answer last-write-wins','A/B switch with delayed transaction','storage failure and recovery','verified reset, legacy untouched']}));
+ // Exercise the real inline notice on the route in the report, without waiting on a live account.
+ await js("location.hash='course/84102/P15'");await ready('.topic-page .tabs');
+ const themePaint={classic:'rgb(17, 29, 44)',academic:'rgb(26, 34, 42)',scratchpad:'rgb(255, 253, 244)'};
+ const noticePaint=()=>js(`(()=>{
+  const box=document.querySelector('.progress-notice'),label=box.querySelector('strong'),button=box.querySelector('button'),p=getComputedStyle(box),b=getComputedStyle(button),r=box.getBoundingClientRect();
+  const raw=c=>c.match(/[\\d.]+/g).slice(0,3).map(Number),l=c=>raw(c).map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((v,x,i)=>v+x*[.2126,.7152,.0722][i],0);
+  const ratio=(a,b)=>{const n=l(a),m=l(b);return (Math.max(n,m)+.05)/(Math.min(n,m)+.05)};
+  return {background:p.backgroundColor,label:getComputedStyle(label).color,action:b.color,text:ratio(getComputedStyle(label).color,p.backgroundColor),
+   button:ratio(b.color,p.backgroundColor),edge:ratio(p.borderTopColor,p.backgroundColor),focus:b.outlineStyle==='solid'?ratio(b.outlineColor,p.backgroundColor):0,
+   fits:r.left>=0&&r.right<=innerWidth+.5&&r.top>=document.querySelector('.header').getBoundingClientRect().bottom-.5&&document.documentElement.scrollWidth<=innerWidth+.5,
+   target:button.getBoundingClientRect().height,route:location.hash,sync:label.textContent};
+ })()`);
+ const key=async (key,code)=>{const spec={key,code:key===' '?'Space':key,windowsVirtualKeyCode:code};await call('Input.dispatchKeyEvent',{type:'keyDown',...spec,...(key===' '?{text:' '}: {})});await call('Input.dispatchKeyEvent',{type:'keyUp',...spec})};
+ for(const [theme,expected] of Object.entries(themePaint)){
+  await js(`localStorage.setItem('chemistry-theme-v1',${JSON.stringify(theme)})`);await reload();await ready('.progress-state[data-state="saved"]');
+  await js("window.__progressTest.delay(4500);window.dispatchEvent(new Event('focus'))");
+  await until(`document.querySelector('.progress-notice [role="status"]')?.textContent==='מסנכרנים'`);
+  for(const [width,height] of [[320,568],[390,844],[1329,755]]){
+   await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});await js('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
+   const p=await noticePaint(),context=JSON.stringify({theme,width,...p});
+   assert.equal(p.background,expected,context);assert.equal(p.sync,'מסנכרנים',context);assert.equal(p.route,'#course/84102/P15',context);
+   assert.ok(p.text>=4.5&&p.button>=4.5&&p.fits&&p.target>=44,context);
+   if(theme==='classic')assert.deepEqual([p.label,p.action],['rgb(232, 237, 246)','rgb(176, 189, 204)']);
+   else assert.ok(p.edge>=3,context);
+   await shot(`${theme}-P15-sync-${width}`);console.log('Progress theme',context);
+  }
+  await ready('.progress-state[data-state="saved"]');assert.equal(await js("!!document.querySelector('.progress-notice')"),false);
+  await js("window.__progressTest.delay(0);window.__progressTest.fail('permission-denied');window.dispatchEvent(new Event('focus'))");
+  await ready('.progress-state[data-state="attention"]');
+  assert.match(await js("document.querySelector('.progress-notice').innerText"),/אין כרגע הרשאה לשמירה בחשבון/);
+  const alert=await noticePaint();assert.equal(alert.background,expected);assert.ok(alert.text>=4.5&&alert.button>=4.5&&alert.fits);
+  await key('Tab',9);await js("document.querySelector('.progress-notice>.quiet').focus({preventScroll:true})");
+  assert.ok(await js("document.activeElement.matches('.progress-notice>.quiet:focus-visible')"));
+  if(theme!=='classic')assert.ok((await noticePaint()).focus>=3);
+  await shot(`${theme}-P15-attention-1329`);
+  await js("window.__progressTest.fail(null)");await key(' ',32);await ready('.progress-state[data-state="saved"]');
+  assert.equal(await js("!!document.querySelector('.progress-notice')"),false,'Keyboard retry clears notice on save');
+ }
+ assert.deepEqual(errors,[]);console.log(JSON.stringify({checks,network:'loopback-only; Firebase fully stubbed',screenshots:out,journeys:['offline reload/recovery','fresh local cache reads acknowledged account data','same-answer last-write-wins','A/B switch with delayed transaction','storage failure and recovery','verified reset, legacy untouched','P15 notices and keyboard retry across three themes and widths']}));
 }finally{ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300});}

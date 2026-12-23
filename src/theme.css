@@ -7,55 +7,55 @@
     where the brand and the lesson controls share one row. */
  .header:has(.avatar-wrap) .brand {letter-spacing:.01em}
  .landing-name {letter-spacing:.03em}
- :root[data-theme='academic'] {color-scheme:dark;--paper:#131a20;--sheet:#1a222a;--line:#38444f;--muted:#b7c4ce;--academic-ink:#eef2f4;--academic-accent:#a2decf;color:var(--academic-ink);background:var(--paper)}
- [data-theme='academic'] body {background:var(--paper)}
- [data-theme='academic'] body::before {display:none}
- [data-theme='academic'] :is(.header,.site-footer)::before {background:var(--paper);box-shadow:0 0 0 100vmax var(--paper)}
- [data-theme='academic'] :is(.header,.site-footer) {border-color:var(--line)}
- [data-theme='academic'] .header .brand {font-weight:700;letter-spacing:-.015em}
- [data-theme='academic'] .site-footer {justify-content:flex-end;color:var(--muted);font-size:14px;padding-block:6px}
- [data-theme='academic'] .course-picker {padding-block-start:clamp(20px,4vw,50px)}
- [data-theme='academic'] :is(.picker-heading,.academic-course-head,.topic-hero) .page-title-frame {padding-bottom:24px}
- [data-theme='academic'] :is(.picker-heading,.academic-course-head,.topic-hero) .page-title {transform:translateY(calc(var(--page-title-travel,0px) * .3)) scale(var(--page-title-scale,1))}
- [data-theme='academic'] .picker-heading {margin-bottom:14px}
- [data-theme='academic'] .picker-heading h1 {font-size:clamp(31px,4vw,52px);letter-spacing:-.02em;margin-bottom:0;font-weight:650}
- [data-theme='academic'] .course-picker-grid {gap:14px}
- [data-theme='academic'] :is(.course-selection,.topic-card) {background:var(--sheet);border-color:var(--line);border-radius:8px;box-shadow:none}
- [data-theme='academic'] :is(.course-selection,.topic-card):hover {border-color:var(--academic-accent);transform:none}
- [data-theme='academic'] .course-selection-body {padding:clamp(14px,2vw,23px)}
- [data-theme='academic'] .course-selection h2 {font-size:clamp(21px,2.5vw,28px);font-weight:650;color:var(--academic-ink)}
- [data-theme='academic'] .course-selection-body>p {font-size:17px;line-height:1.55;color:var(--muted)}
- [data-theme='academic'] .course-selection-body .course-english {font-size:14px;letter-spacing:.01em;margin-block:1px 8px}
- [data-theme='academic'] .course-selection-footer {color:var(--muted);font-size:15px;margin-top:13px;padding-top:10px;border-color:var(--line);gap:8px 15px}
- [data-theme='academic'] .course-selection-footer strong {color:var(--academic-accent);font-weight:600}
- [data-theme='academic'] .course-selection:focus-visible,[data-theme='academic'] .topic-card:focus-visible {outline:2px solid var(--academic-accent);outline-offset:2px}
- [data-theme='academic'] .academic-course-head {padding-block:clamp(20px,4vw,46px) 24px;margin-bottom:20px;border-bottom:1px solid var(--line)}
- [data-theme='academic'] .academic-course-head h1 {font-size:clamp(30px,4vw,50px);letter-spacing:-.025em;font-weight:650}
- [data-theme='academic'] .academic-course-summary {font-size:17px;color:var(--muted);margin:8px 0 14px}
- [data-theme='academic'] .academic-course-head .primary {max-width:100%;text-align:start}
- [data-theme='academic'] .course .section-heading {margin:25px 0 14px;align-items:baseline}
- [data-theme='academic'] .course .section-heading h2 {font-size:clamp(25px,3vw,33px);letter-spacing:0}
- [data-theme='academic'] .topic-card {min-height:0;padding:14px 16px}
- [data-theme='academic'] .topic-card::after {box-shadow:none}
- [data-theme='academic'] .topic-card h3 {font-size:clamp(19px,2vw,23px);font-weight:650}
- [data-theme='academic'] .topic-card .card-kicker,[data-theme='academic'] .topic-card .topic-number {color:var(--muted)}
- [data-theme='academic'] .topic-hero {padding-block:10px 14px;gap:0}
- [data-theme='academic'] .topic-hero h1 {font-size:clamp(30px,4.2vw,46px);letter-spacing:-.025em;margin-bottom:8px;font-weight:650}
- [data-theme='academic'] .topic-page .tabs {border-color:var(--line);margin-bottom:18px}
- [data-theme='academic'] .topic-page .tabs button {min-height:44px;display:flex;justify-content:center;padding:10px 8px;font-size:clamp(15px,2vw,18px);color:var(--muted)}
- [data-theme='academic'] .topic-page .tabs button.active {color:var(--academic-accent);font-weight:650}
- [data-theme='academic'] .topic-page .tabs button.active::after {background:var(--academic-accent);box-shadow:none}
- [data-theme='academic'] .topic-columns:not(:has(.side-card)) {grid-template-columns:minmax(0,1fr);gap:0}
- [data-theme='academic'] .topic-columns>aside:empty {display:none}
- [data-theme='academic'] .lesson-intro {margin-bottom:10px}
- [data-theme='academic'] .lesson-intro h2 {font-size:clamp(23px,2.7vw,30px);font-weight:650;margin-bottom:8px}
- [data-theme='academic'] :is(.theory,.lesson-main .worked,.lesson-main .question,.landing-panel) {background:var(--sheet);border-color:var(--line);border-radius:8px}
- [data-theme='academic'] .theory h3 {color:var(--academic-ink)}
- [data-theme='academic'] .theory p {color:#d6dfe5}
- [data-theme='academic'] .spectrum i {box-shadow:none}
- [data-theme='academic'] .landing {min-height:100svh;gap:22px;grid-template-columns:minmax(0,430px)}
- [data-theme='academic'] .landing-hero {text-align:center}
- [data-theme='academic'] .landing-hero h1 {font-size:clamp(30px,4vw,45px);margin:4px 0}
- [data-theme='academic'] .landing-name {color:var(--academic-accent);font-weight:700}
- [data-theme='academic'] .landing-panel {width:100%}
+ :root:is([data-theme='academic'],[data-theme='scratchpad']) {color-scheme:dark;--paper:#131a20;--sheet:#1a222a;--line:#38444f;--muted:#b7c4ce;--academic-ink:#eef2f4;--academic-accent:#a2decf;color:var(--academic-ink);background:var(--paper)}
+ :is([data-theme='academic'],[data-theme='scratchpad']) body {background:var(--paper)}
+ :is([data-theme='academic'],[data-theme='scratchpad']) body::before {display:none}
+ :is([data-theme='academic'],[data-theme='scratchpad']) :is(.header,.site-footer)::before {background:var(--paper);box-shadow:0 0 0 100vmax var(--paper)}
+ :is([data-theme='academic'],[data-theme='scratchpad']) :is(.header,.site-footer) {border-color:var(--line)}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .header .brand {font-weight:700;letter-spacing:-.015em}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .site-footer {justify-content:flex-end;color:var(--muted);font-size:14px;padding-block:6px}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .course-picker {padding-block-start:clamp(20px,4vw,50px)}
+ :is([data-theme='academic'],[data-theme='scratchpad']) :is(.picker-heading,.academic-course-head,.topic-hero) .page-title-frame {padding-bottom:24px}
+ :is([data-theme='academic'],[data-theme='scratchpad']) :is(.picker-heading,.academic-course-head,.topic-hero) .page-title {transform:translateY(calc(var(--page-title-travel,0px) * .3)) scale(var(--page-title-scale,1))}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .picker-heading {margin-bottom:14px}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .picker-heading h1 {font-size:clamp(31px,4vw,52px);letter-spacing:-.02em;margin-bottom:0;font-weight:650}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .course-picker-grid {gap:14px}
+ :is([data-theme='academic'],[data-theme='scratchpad']) :is(.course-selection,.topic-card) {background:var(--sheet);border-color:var(--line);border-radius:8px;box-shadow:none}
+ :is([data-theme='academic'],[data-theme='scratchpad']) :is(.course-selection,.topic-card):hover {border-color:var(--academic-accent);transform:none}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .course-selection-body {padding:clamp(14px,2vw,23px)}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .course-selection h2 {font-size:clamp(21px,2.5vw,28px);font-weight:650;color:var(--academic-ink)}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .course-selection-body>p {font-size:17px;line-height:1.55;color:var(--muted)}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .course-selection-body .course-english {font-size:14px;letter-spacing:.01em;margin-block:1px 8px}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .course-selection-footer {color:var(--muted);font-size:15px;margin-top:13px;padding-top:10px;border-color:var(--line);gap:8px 15px}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .course-selection-footer strong {color:var(--academic-accent);font-weight:600}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .course-selection:focus-visible,:is([data-theme='academic'],[data-theme='scratchpad']) .topic-card:focus-visible {outline:2px solid var(--academic-accent);outline-offset:2px}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .academic-course-head {padding-block:clamp(20px,4vw,46px) 24px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .academic-course-head h1 {font-size:clamp(30px,4vw,50px);letter-spacing:-.025em;font-weight:650}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .academic-course-summary {font-size:17px;color:var(--muted);margin:8px 0 14px}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .academic-course-head .primary {max-width:100%;text-align:start}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .course .section-heading {margin:25px 0 14px;align-items:baseline}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .course .section-heading h2 {font-size:clamp(25px,3vw,33px);letter-spacing:0}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .topic-card {min-height:0;padding:14px 16px}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .topic-card::after {box-shadow:none}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .topic-card h3 {font-size:clamp(19px,2vw,23px);font-weight:650}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .topic-card .card-kicker,:is([data-theme='academic'],[data-theme='scratchpad']) .topic-card .topic-number {color:var(--muted)}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .topic-hero {padding-block:10px 14px;gap:0}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .topic-hero h1 {font-size:clamp(30px,4.2vw,46px);letter-spacing:-.025em;margin-bottom:8px;font-weight:650}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .topic-page .tabs {border-color:var(--line);margin-bottom:18px}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .topic-page .tabs button {min-height:44px;display:flex;justify-content:center;padding:10px 8px;font-size:clamp(15px,2vw,18px);color:var(--muted)}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .topic-page .tabs button.active {color:var(--academic-accent);font-weight:650}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .topic-page .tabs button.active::after {background:var(--academic-accent);box-shadow:none}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .topic-columns:not(:has(.side-card)) {grid-template-columns:minmax(0,1fr);gap:0}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .topic-columns>aside:empty {display:none}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .lesson-intro {margin-bottom:10px}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .lesson-intro h2 {font-size:clamp(23px,2.7vw,30px);font-weight:650;margin-bottom:8px}
+ :is([data-theme='academic'],[data-theme='scratchpad']) :is(.theory,.lesson-main .worked,.lesson-main .question,.landing-panel) {background:var(--sheet);border-color:var(--line);border-radius:8px}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .theory h3 {color:var(--academic-ink)}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .theory p {color:#d6dfe5}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .spectrum i {box-shadow:none}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .landing {min-height:100svh;gap:22px;grid-template-columns:minmax(0,430px)}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .landing-hero {text-align:center}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .landing-hero h1 {font-size:clamp(30px,4vw,45px);margin:4px 0}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .landing-name {color:var(--academic-accent);font-weight:700}
+ :is([data-theme='academic'],[data-theme='scratchpad']) .landing-panel {width:100%}
 }

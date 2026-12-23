@@ -149,5 +149,17 @@ export const millerSpec={
 };
 export const MillerSteps=({accent})=><AnimatedFigure spec={millerSpec} accent={accent}/>;
 
-export const ss10Figures={'cubic-cells':CubicCells,'packing-ladder':PackingLadder,'cubic-directions':CubicDirections,'miller-steps':MillerSteps};
-export const ss10Schematic=new Set(['packing-ladder','cubic-directions']);
+// A top view of three cubic plane sets through squares drawn at the same scale.
+function SpacingBridge({accent}){
+ const n=78, clip=(x,y,c)=>{const x1=Math.max(0,c-n),x2=Math.min(n,c);return {x1:x+x1,y1:y+n-c+x1,x2:x+x2,y2:y+n-c+x2}};
+ return <Fig viewBox="0 0 338 187" label="חתכים במערכי מישורים קובייתיים. המערכים 110 ו־220 מקבילים, וצפיפות הקווים במערך 220 כפולה.">
+  {[[14,'(100)',n],[130,'(110)',n],[246,'(220)',n/2]].map(([x,label,d],i)=><g key={label} transform="translate(0 55)">
+   <rect x={x} y={12} width={n} height={n} rx={2} fill={C.faint} stroke={C.line}/>
+   {i===0?[0,n].map(z=><L key={z} x1={x+z} x2={x+z} y1={12} y2={12+n} stroke={accent} w={2.5}/>):Array.from({length:2*n/d},(_,k)=>(k+.5)*d).map(c=><L key={c} {...clip(x,12,c)} stroke={accent} w={2.5}/>)}
+   <T x={x+n/2} y={116} ltr fill={C.ink} size={20}>{label}</T>
+  </g>)}
+ </Fig>;
+}
+
+export const ss10Figures={'cubic-cells':CubicCells,'packing-ladder':PackingLadder,'cubic-directions':CubicDirections,'miller-steps':MillerSteps,'ss10-spacing-bridge':SpacingBridge};
+export const ss10Schematic=new Set(['packing-ladder','cubic-directions','ss10-spacing-bridge']);

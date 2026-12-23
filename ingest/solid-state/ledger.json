@@ -2,7 +2,7 @@
  "course": "solid-state",
  "kind": "ingested",
  "ledgerVersion": 2,
- "recordedAt": "2026-12-23T06:29:41.704Z",
+ "recordedAt": "2026-12-23T07:38:27.847Z",
  "note": "Post-reconciliation state of record.",
  "blocks": {
   "SS1": {
@@ -1678,6 +1678,26 @@
     {
      "base": "4ddcfde53c9f35d93087377e3a1448ea818617d5c190c0d14320121d2da6d314",
      "final": "4ddcfde53c9f35d93087377e3a1448ea818617d5c190c0d14320121d2da6d314"
+    },
+    {
+     "base": "34634fb6d430648810cba694a15fdf2205eeb55193e6bb055dff1d89e44cb3ff",
+     "final": "34634fb6d430648810cba694a15fdf2205eeb55193e6bb055dff1d89e44cb3ff"
+    },
+    {
+     "base": "a1cf7778172330b995fa68053291b7293896d45d4f7e70e465a85aee98350001",
+     "final": "a1cf7778172330b995fa68053291b7293896d45d4f7e70e465a85aee98350001"
+    },
+    {
+     "base": "500fb0a03e2e8f944f05371a5dbf204d259714a89bb89bde2eb883aad9a4b6c6",
+     "final": "500fb0a03e2e8f944f05371a5dbf204d259714a89bb89bde2eb883aad9a4b6c6"
+    },
+    {
+     "base": "8993efde5de95a273e165e053b9f265bca5ceb6900e7a3996ac9ce77583401f9",
+     "final": "8993efde5de95a273e165e053b9f265bca5ceb6900e7a3996ac9ce77583401f9"
+    },
+    {
+     "base": "bd4e487afb1d57c6e8e5c629c531fd3b4342252c1dd24a676a22166c558e7886",
+     "final": "bd4e487afb1d57c6e8e5c629c531fd3b4342252c1dd24a676a22166c558e7886"
     }
    ],
    "worked": [
@@ -1696,6 +1716,18 @@
     {
      "base": "10d6087e1527b2e91b4337a1cf4d9eb743608cdae375742aeb2015f037d88afe",
      "final": "10d6087e1527b2e91b4337a1cf4d9eb743608cdae375742aeb2015f037d88afe"
+    },
+    {
+     "base": "472d03af8d3d84b143873235055998ce28a2ab2e06c9cecf7c0402129afdb8a8",
+     "final": "472d03af8d3d84b143873235055998ce28a2ab2e06c9cecf7c0402129afdb8a8"
+    },
+    {
+     "base": "6b6e4c777cbcc830bd0100e75e74d349863e2c1558647f47866617ad0e8bdbee",
+     "final": "6b6e4c777cbcc830bd0100e75e74d349863e2c1558647f47866617ad0e8bdbee"
+    },
+    {
+     "base": "4c89b8cde3f23bd1713384db78363d6d9767b4fa661304a74d05ab27992ca4a9",
+     "final": "4c89b8cde3f23bd1713384db78363d6d9767b4fa661304a74d05ab27992ca4a9"
     }
    ],
    "quiz": [

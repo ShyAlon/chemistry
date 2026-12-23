@@ -1,3 +1,4 @@
+import {deepTest} from './lib/test-lanes.mjs';
 import {reloadDocument} from './browser-page.mjs';
 import {buildManifest,toView} from '../src/progress-model.js';
 import {sessions as progressSessions} from '../src/practice-sessions.js';
@@ -55,6 +56,8 @@ try{
  
 
  const {sessions}=await import('../src/practice-sessions.js');
+ const fullStudy=deepTest('study');
+ const testedSessions=fullStudy?sessions:sessions.slice(0,1);
  for(const width of [320,390,1280]){
   await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:false});
   await call('Page.navigate',{url:origin+'/chemistry/index.html#course/84102/practice'});await ready('.practice-session-grid');
@@ -65,7 +68,7 @@ try{
   const prior='{"P7":{"complete":true,"score":7,"answers":{"keep":{"correct":true}}}}';
   await js(`localStorage.setItem('spectra-course-84102-progress-v1',${JSON.stringify(prior)})`);
   await reloadDocument(call,js);await ready('.practice-session-grid');
-  for(const [si,s] of sessions.entries()){
+  for(const [si,s] of testedSessions.entries()){
    await js(`document.querySelectorAll('.practice-session-card button')[${si}].click()`);await ready('.practice-question');
    assert.equal(await js(`document.querySelectorAll('.practice-question').length`),10);
    assert.equal(await js(`document.querySelector('.practice-submit .primary').disabled`),true);
@@ -94,7 +97,7 @@ try{
    if(si===0){await js(`document.querySelector('.practice-question .feedback').scrollIntoView({block:'center'})`);await shot('practice-feedback-390');}
    await js(`document.querySelector('.practice-session-heading button').click()`);await ready('.practice-session-grid');
   }
-  await reloadDocument(call,js);await ready('.practice-session-grid');assert.equal(await js(`document.querySelectorAll('.practice-saved').length`),8);
+  await reloadDocument(call,js);await ready('.practice-session-grid');assert.equal(await js(`document.querySelectorAll('.practice-saved').length`),testedSessions.length);
   assert.equal(await js(`document.querySelector('.cal-list summary').textContent.includes('(1)')`),true,'Confident-but-wrong list survives a reload');
   const log=JSON.parse(await js(`localStorage.getItem('chem.calibration.v1.stub-learner')`));assert.equal(log.e.length,2);assert.deepEqual(log.e.map(e=>[e.c,e.ok]),[[1,0],[0,1]]);
   // Sync: both outcomes reach the account store, and a device with an empty local log gets them back.
@@ -109,5 +112,5 @@ try{
   await call('Page.navigate',{url:origin+'/chemistry/index.html#course/84102'});await ready('.action-bar');
   await js(`document.querySelector('.action-bar a[href="#course/84102/practice"]').click()`);await ready('.practice-session-grid');
  }
- console.log('Practice browser PASSED: 320/390/1280 layouts, eight sessions/all80 selections, gated submission, score9/10 and10/10, final explanations and topic links, persisted eight results after reload, existing P7 answers unchanged, course entry.');
+ console.log('Practice browser PASSED: 320/390/1280 layouts; '+testedSessions.length+'/'+sessions.length+' sessions taken and saved; scoring, explanations, progress and calibration reloaded.');
 }finally{ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}

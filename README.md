@@ -140,7 +140,7 @@ Course and topic order is now explicit in the split catalogues. Add course metad
 
 For local UI development without a Firebase account, run `node scripts/dev-local.mjs` and open the printed `/chemistry/` URL. This uses the existing Firebase test doubles: authentication is automatic, progress is mocked, and AI replies are canned. `npm run dev` continues to use live Firebase.
 
-Run `node scripts/check-quick.mjs` for focused catalogue, loading, search and chemistry checks, or `node scripts/build-bundle.mjs` for a fast production bundle. These commands do not replace the full release checks in `npm run build`.
+Run `node scripts/check-quick.mjs` for focused catalogue, loading, search and chemistry checks, or `node scripts/build-bundle.mjs` for a fast production bundle. These commands do not replace the routine release checks in `npm run build`. The longer browser packs are selected automatically in PR CI and are always available via `CHEMISTRY_TEST_LANES=all npm run build`. See [test profiles](docs/test-profiles.md).
 
 The browser search index is generated automatically by Vite from the current content on every build. There is no index file to update or commit. Editing course JSON during development invalidates both the navigation summary and search index and reloads the page. See [the architecture decisions and implications](architecture.md).
 

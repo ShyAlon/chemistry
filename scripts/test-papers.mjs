@@ -1,3 +1,4 @@
+import {deepTest} from './lib/test-lanes.mjs';
 import {spawn} from 'node:child_process';
 import {launchChrome} from './launch-chrome.mjs';
 import {createServer} from 'node:http';
@@ -65,8 +66,9 @@ try{
   await js(`document.querySelector('${summary}').click();true`);
   await wait(`!document.querySelector('${panel} details').open`);
  };
+ const fullStudy=deepTest('study');
  const stored='{"N3":{"answers":{},"complete":true,"score":7}}';
- for(const width of [320,390,1280]){
+ for(const width of fullStudy?[320,390,1280]:[390]){
   await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
   await navigate('#course/nano');await wait(`!!document.querySelector('.paper-entry')`);await geometry();await js(`document.querySelector('.paper-entry').scrollIntoView({block:'center'});true`);await shot('nano-map-'+width);
   assert.equal(await js(`document.querySelectorAll('.topic-card').length`),28);
@@ -352,5 +354,5 @@ try{
  }
  await navigate('#'+posterRoute);await wait(`document.querySelectorAll('.nuclear-poster-question').length===6`);
  assert.deepEqual(errors,[],'No runtime exceptions on paper journeys');
- console.log('PAPERS PASSED: Nuclear and three Nano routes; 320/390/1280; Nuclear and tandem search, back links, figures, disclosures and controls; 28 oral reveals per viewport; figure stations and worked answers; unchanged progress; no overflow; real service-worker offline reloads.');
+ console.log('PAPERS PASSED: Nuclear and three Nano routes; '+(fullStudy?'320/390/1280':'390')+'; search, reveals, figures, unchanged progress and real service-worker offline reloads on every guide.');
 }finally{ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}

@@ -6,12 +6,14 @@ on:
     types: [opened, reopened, ready_for_review]
   push:
     branches: [main]
+  schedule:
+    - cron: '43 3 * * 0' # weekly deep validation, UTC; never deploys
   workflow_dispatch:
     inputs:
       operation:
-        description: Validate current main, or restore a previously tested merged release
+        description: Validate current main (with or without a release candidate), or restore a tested release
         type: choice
-        options: [validate-main, restore, restore-snapshot]
+        options: [validate-main, validate-deep, restore, restore-snapshot]
         default: validate-main
       run_id:
         description: Restore only, exact successful candidate run ID
@@ -24,21 +26,22 @@ permissions:
   contents: read
 
 concurrency:
-  group: chemistry-${{ github.workflow }}-${{ github.event.pull_request.number || 'main' }}
+  group: chemistry-${{ github.workflow }}-${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.operation == 'validate-deep')) && 'deep-main' || github.event.pull_request.number || 'main' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' && github.event.action != 'closed' }}
 
 jobs:
   build:
     if: >-
       (github.event_name == 'pull_request' && github.event.action != 'closed' && !github.event.pull_request.draft) ||
-      (github.event_name == 'workflow_dispatch' && inputs.operation == 'validate-main' && github.ref == 'refs/heads/main')
+      ((github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && (inputs.operation == 'validate-main' || inputs.operation == 'validate-deep'))) && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
-          # PR default is the synthetic merge tree, not head-only.
+          # PR default is the synthetic merge tree, not head-only. Fetch its parents for exact-base test selection.
+          fetch-depth: 2
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '24'
@@ -51,20 +54,30 @@ jobs:
       - name: Test proposed Rules on loopback emulator only
         run: npm run test:rules
       - run: python3 scripts/test-release-output.py
+      - name: Select browser checks for the exact candidate
+        id: test-lanes
+        run: node scripts/select-test-lanes.mjs --github
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
       - run: npm run build
+        env:
+          CHEMISTRY_TEST_LANES: ${{ steps.test-lanes.outputs.lanes }}
       - name: Verify Classic and Academic themes in Chrome
         run: node scripts/test-themes.mjs && node scripts/test-scratchpad.mjs
       - name: Fail if any build/test step mutated src/content
         run: node scripts/content-freeze.mjs --check /tmp/content-freeze.json
       - name: Reject stale recovery output in the same PR
         run: python3 scripts/release-output.py check-snapshot
-      - name: Package only after every gate passes
+      - name: Package only after the required gates pass
+        if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.operation == 'validate-main')
         run: python3 scripts/release-output.py package
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
           PR_BASE: ${{ github.event.pull_request.base.sha }}
       - name: Retain tested production output, not test stubs
+        if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.operation == 'validate-main')
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: tested-release

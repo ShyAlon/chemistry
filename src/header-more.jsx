@@ -16,7 +16,7 @@ export function HeaderMore({items,status}){
  return <div className="hd-more" ref={root}>
   <button className="quiet hd-more-btn" aria-controls="hd-more-panel" aria-expanded={open} onClick={()=>setOpen(!open)}>עוד <span aria-hidden="true">▾</span></button>
   {open&&<div className="hd-more-panel panel" id="hd-more-panel" onKeyDown={e=>{if(e.key==='Tab'&&!e.shiftKey&&e.target===e.currentTarget.querySelector('.hd-more-item:last-of-type'))setOpen(false)}}>
-   {items.map(i=><button key={i.label} className="hd-more-item" onClick={()=>{setOpen(false);i.run();root.current?.querySelector('.hd-more-btn')?.focus({preventScroll:true})}}>{i.label}</button>)}
+   {items.map(i=><button key={i.label} className={i.className?'hd-more-item '+i.className:'hd-more-item'} onClick={()=>{setOpen(false);i.run();root.current?.querySelector('.hd-more-btn')?.focus({preventScroll:true})}}>{i.label}</button>)}
    {status&&<p className="hd-more-status">{status}</p>}
   </div>}
  </div>;

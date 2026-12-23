@@ -72,6 +72,25 @@ try{
  await go('course/solid-state/SS3');await shown('.theory-table');await js("document.querySelector('.theory-table').scrollIntoView({block:'center'})");await fits('Scratchpad theory table at 320');await shot('chemistry-scratchpad-table-phone');
  await go('course/84102/P14');await shown('.theory h3');await reloadDocument(call,js);await shown('.theory h3');
  assert.equal(await js('document.documentElement.dataset.theme'),'scratchpad');assert.equal(await js("document.querySelector('meta[name=theme-color]').content"),'#f8dc62');
+ const readable=(selector,backgroundSelector=selector)=>js(`(()=>{
+  const l=c=>{const rgb=c.match(/\\d+/g).slice(0,3).map(n=>Number(n)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722};
+  const b=${JSON.stringify(backgroundSelector)},samples=[...document.querySelectorAll(${JSON.stringify(selector)})];
+  return samples.length>0&&samples.every(el=>{let bg=el.closest(b);while(bg&&getComputedStyle(bg).backgroundColor==='rgba(0, 0, 0, 0)')bg=bg.parentElement;const a=l(getComputedStyle(el).color),z=l(getComputedStyle(bg).backgroundColor);return (Math.max(a,z)+.05)/(Math.min(a,z)+.05)>=4.5});
+ })()`);
+ for(const width of [1418,390]){
+  await size(width,900);await go('course/84102');await shown('.topic-card h3 .el-pill');
+  const pills=await js("[...document.querySelectorAll('.topic-card h3 .el-pill')].map(el=>el.textContent.trim())");
+  assert.ok(['NO','CO','NO⁺','HF'].every(f=>pills.includes(f)),'molecule title pills are present');
+  assert.ok(await readable('.topic-card h3 .el-pill'),'topic-list molecule pills meet 4.5:1 at '+width);
+  await go('references/formulas/84102');await shown('#ref-P2 dd .chip');await fits('Scratchpad formula cards at '+width);
+  const cards=()=>Promise.all([readable('#ref-P1 > h2,#ref-P1 .ref-items > div > dt,#ref-P2 > h2,#ref-P2 .ref-items > div > dt','.ref-topic'),readable('#ref-P1 dd .chip,#ref-P2 dd .chip')]);
+  assert.ok((await cards()).every(Boolean),'P1/P2 headings, labels and formula chips meet 4.5:1 at '+width);
+  await reloadDocument(call,js);await shown('#ref-P2 dd .chip');
+  assert.equal(await js('document.documentElement.dataset.theme'),'scratchpad');
+  assert.ok((await cards()).every(Boolean),'formula-card contrast survives refresh at '+width);
+ }
+ await go('course/84102/P1');await shown('.topic-page .tabs button:nth-child(4)');await click('.topic-page .tabs button:nth-child(4)');await shown('.topic-formulas .ref-items > div > dt');
+ assert.ok(await readable('.topic-formulas .ref-items > div > dt','.ref-topic'),'lesson formula labels remain readable on the shared dark info card');
  await choose('academic');assert.equal(await js("getComputedStyle(document.documentElement).colorScheme"),'dark');await choose('classic');
  assert.deepEqual(errors,[]);console.log('Scratchpad passes theme persistence, unchanged switchover, light shell, figure and table rendering, zoom and page fit.');
 }finally{ws?.close();chrome?.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:200});}

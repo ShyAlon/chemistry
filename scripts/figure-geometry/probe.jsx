@@ -1,3 +1,4 @@
+import {ss13Figures} from '../../src/figures-ss13.jsx';
 import {orbitalGuideFigures} from '../../src/figures-orbital-guide.jsx';
 // Renders every registered figure so the geometry guard can measure real SVG
 // layout. Not part of the app bundle; built only by scripts/test-figures.mjs.
@@ -36,7 +37,7 @@ const inorg=Object.fromEntries(Object.entries(inorgVisualFigures).map(([k,v])=>[
 const gc1v=Object.fromEntries(Object.entries(gc1VisualFigures).map(([k,v])=>['gc1v:'+k,v]));
 const nanov=Object.fromEntries(Object.entries({...nanoVisualFigures,...nanoPvFigures,...nanoPvMaterialsFigures,...nanoConceptFigures}).map(([k,v])=>['nanov:'+k,v]));
 const ss6v=Object.fromEntries(Object.entries(ss6VisualFigures).map(([k,v])=>['ss6v:'+k,v]));
-const all={...orbitalGuideFigures,'thermo-hess-carbon':ThermoHessCarbon,...figures,...visual,...inorg,...gc1v,...nanov,...ss6v};
+const all={...ss13Figures,...orbitalGuideFigures,'thermo-hess-carbon':ThermoHessCarbon,...figures,...visual,...inorg,...gc1v,...nanov,...ss6v};
 window.__figureIds=Object.keys(all);
 const root=createRoot(document.getElementById('root'));
 root.render(<div>{Object.entries(all).map(([id,F])=><section key={id} data-fig={id}><F accent="#71e4f4"/></section>)}</div>);

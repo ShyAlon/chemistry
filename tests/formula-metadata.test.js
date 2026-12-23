@@ -8,7 +8,7 @@ import {formulaMetadata,exerciseFormulaContext,explicitFormulaMetadata,exerciseF
 import {compactFormulaTopics} from '../src/formula-print-data.js';
 import {formulaPresentations} from '../src/formula-presentation.js';
 import {glossary} from '../src/glossary-data.js';
-import {SYMBOLS} from '../src/symbol-defs.js';
+import {solidStateSymbolDefinitions as SYMBOLS} from '../src/ss13-symbols.js';
 const catalogue=structuredClone(catalogueSource);
 const types=new Set(['equation','conversion','prefix-table','definition-table','configuration-table','rule','reaction','comparison','ratio-with-prose-labels','navigation','nuclear-reaction','numeric-threshold','numeric-value','numeric-estimate','course-values','constant-or-conversion','worked-context']);
 function validate(record,where){

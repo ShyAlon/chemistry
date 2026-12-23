@@ -7,7 +7,7 @@ const before=JSON.parse(fs.readFileSync(new URL('./fixtures/solid-state-before-e
 const current=catalogue.courses.find(c=>c.id==='solid-state');
 
 test('solid-state elaboration preserves topic routes, existing exercises, assessments and source tables',()=>{
- assert.deepEqual(current.topics.map(t=>t.id),before.topics.map(t=>t.id));
+ assert.deepEqual(current.topics.map(t=>t.id),[...before.topics.map(t=>t.id),'SS13']);
  for(const prior of before.topics){
   const topic=current.topics.find(t=>t.id===prior.id);
   assert.equal(topic.name,prior.name);

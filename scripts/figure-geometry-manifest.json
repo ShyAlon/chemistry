@@ -1,4 +1,138 @@
 {
+ "ss13-points": {
+  "labels": [
+   {
+    "text": "תחליפי",
+    "box": 0
+   },
+   {
+    "text": "בין־אתרי",
+    "box": 1
+   },
+   {
+    "text": "אתר ריק",
+    "box": 2
+   }
+  ],
+  "allowContainment": false,
+  "allowOverlaps": []
+ },
+ "ss13-ionic": {
+  "labels": [
+   {
+    "text": "פרנקל",
+    "box": 0
+   },
+   {
+    "text": "+",
+    "box": 0
+   },
+   {
+    "text": "−",
+    "box": 0
+   },
+   {
+    "text": "+",
+    "box": 0
+   },
+   {
+    "text": "−",
+    "box": 0
+   },
+   {
+    "text": "−",
+    "box": 0
+   },
+   {
+    "text": "+",
+    "box": 0
+   },
+   {
+    "text": "−",
+    "box": 0
+   },
+   {
+    "text": "+",
+    "box": 0
+   },
+   {
+    "text": "+",
+    "box": 0
+   },
+   {
+    "text": "שוטקי",
+    "box": 1
+   },
+   {
+    "text": "+",
+    "box": 1
+   },
+   {
+    "text": "−",
+    "box": 1
+   },
+   {
+    "text": "+",
+    "box": 1
+   },
+   {
+    "text": "−",
+    "box": 1
+   },
+   {
+    "text": "+",
+    "box": 1
+   },
+   {
+    "text": "−",
+    "box": 1
+   },
+   {
+    "text": "+",
+    "box": 1
+   }
+  ],
+  "allowContainment": false,
+  "allowOverlaps": []
+ },
+ "ss13-energy": {
+  "labels": [],
+  "allowContainment": false,
+  "allowOverlaps": []
+ },
+ "ss13-edge": {
+  "labels": [],
+  "allowContainment": false,
+  "allowOverlaps": []
+ },
+ "ss13-extended": {
+  "labels": [
+   {
+    "text": "פאזה נוספת",
+    "box": 0
+   },
+   {
+    "text": "נקבובית",
+    "box": 1
+   },
+   {
+    "text": "גבול גרעין",
+    "box": 2
+   }
+  ],
+  "allowContainment": false,
+  "allowOverlaps": []
+ },
+ "ss13-stress": {
+  "labels": [],
+  "allowContainment": false,
+  "allowOverlaps": []
+ },
+ "ss13-selection": {
+  "labels": [],
+  "allowContainment": false,
+  "allowOverlaps": []
+ },
  "born-haber-nacl": {
   "allowOutsideViewBox": true,
   "labels": [],

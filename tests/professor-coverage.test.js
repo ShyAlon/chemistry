@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import review from './formula-coverage-review.json' with {type:'json'};
 import {collectFormulaRecords,validateCoverage,validateCoverageManifest} from '../scripts/formula-coverage.mjs';
-import {SYMBOLS} from '../src/symbol-defs.js';
+import {solidStateSymbolDefinitions as SYMBOLS} from '../src/ss13-symbols.js';
 const rows=collectFormulaRecords();
 const added=rows.filter(r=>r.key.startsWith('professor/84101/'));
 

@@ -54,7 +54,7 @@ try{
   return nodes.find(node=>node.role.value==='button')?.name?.value;
  };
  let visit=0;
- const route=async(course,id)=>{await call('Page.navigate',{url:origin+`/chemistry/?sidebar-test=${++visit}#/course/${course}/${id}`});await ready(trigger);await until(`document.querySelector('.topic-page .eyebrow bdi')?.textContent===${JSON.stringify(id)}`);};
+ const route=async(course,id)=>{await call('Page.navigate',{url:origin+`/chemistry/?sidebar-test=${++visit}#/course/${course}/${id}`});await ready(trigger);await until(`document.querySelector('.app')?.dataset.route.replace(/^\\//,'')===${JSON.stringify(`course/${course}/${id}`)}`);};
  const closed=()=>until(`!document.querySelector('${drawer}[open]')&&document.querySelector('${trigger}').getAttribute('aria-expanded')==='false'`,'dialog closes and trigger reports collapsed');
  const headerFit=()=>js(`(()=>{const button=document.querySelector('${trigger}'),header=button.closest('.header');
   const r=button.getBoundingClientRect(), h=header.getBoundingClientRect();
@@ -214,5 +214,47 @@ try{
  await jump(generalHeading);assert.ok(await js("document.activeElement.closest('.theory-reading-block')!==null"));
  await click(trigger);await jump('topic-formulas-start');assert.ok(await js("!!document.querySelector('.topic-formulas')"));
  await route('solid-state','SS9');await closed();assert.ok(await js("document.querySelector('.topic-sidebar-name').textContent.length>10"));
+ const themes={classic:{panel:'rgb(16, 30, 44)',scheme:'normal'},academic:{panel:'rgb(26, 34, 42)',scheme:'dark'},scratchpad:{panel:'rgb(255, 253, 244)',scheme:'light'}};
+ for(const [theme,expected] of Object.entries(themes)){
+  await js(`localStorage.setItem('chemistry-theme-v1',${JSON.stringify(theme)})`);
+  for(const [width,height] of [[320,568],[390,844],[1280,900]]){
+   usingTouch=width<700;
+   await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:usingTouch});
+   await call('Emulation.setTouchEmulationEnabled',{enabled:usingTouch,maxTouchPoints:1});
+   await route('84102','P17');await closed();
+   assert.equal(await js("document.documentElement.dataset.theme||'classic'"),theme);
+   assert.ok((await headerFit()).ok,`launcher stays in ${theme} chrome at ${width}px`);
+   await js(`document.querySelector('${trigger}').focus()`);await shot(theme+'-launcher-'+width);
+   await click(trigger);await until(`document.querySelector('${drawer}[open]')&&document.activeElement.matches('${close}')`);
+   await key('Tab',9);await shot(theme+'-drawer-'+width);
+   const paint=await js(`(()=>{
+    const one=s=>document.querySelector(s),cs=(s,p)=>getComputedStyle(one(s),p),bg=s=>cs(s).backgroundColor;
+    const lum=c=>c.match(/\\d+/g).slice(0,3).map(Number).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+    const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+    const text=(s,b=s,p)=>ratio(cs(s,p).color,bg(b));
+    const panel='${drawer}',launch='${trigger}',row='.topic-sidebar-group button',input='.topic-sidebar-filter-input';
+    const heading='.topic-sidebar-chrome',gradient=cs(heading).backgroundImage.match(/rgb\\([^)]+\\)/g);
+    const headerText=['h2','.topic-sidebar-kicker','.topic-sidebar-name'].flatMap(s=>gradient.map(b=>ratio(cs(heading+' '+s).color,b)));
+    const focus=cs(input).outlineColor,indicator=cs('.topic-sidebar-group[data-current] h3','::before').backgroundColor;
+    const d=one(panel),r=d.getBoundingClientRect();
+    return {panel:bg(panel),scheme:cs(panel).colorScheme,fit:r.left>=0&&r.right<=innerWidth+1&&d.scrollWidth<=d.clientWidth+1,
+     minText:Math.min(...headerText,text(launch),text('${close}'),text('.topic-sidebar-group h3',panel),text(row),text('.topic-sidebar-index',row),text('.topic-sidebar-arrow',row),text(input),text(input,input,'::placeholder')),
+     minUI:Math.min(text('.topic-orbit-small',launch),ratio(indicator,bg(panel)),ratio(focus,bg(panel))),
+     focus:one(input)===document.activeElement&&one(input).matches(':focus-visible')&&cs(input).outlineWidth==='2px'};
+   })()`);
+   assert.equal(paint.panel,expected.panel,theme);assert.equal(paint.scheme,expected.scheme,theme);
+   assert.ok(paint.fit&&paint.focus&&paint.minText>=4.5&&paint.minUI>=3,JSON.stringify({theme,width,...paint}));
+   console.log('Topic sidebar theme:',JSON.stringify({theme,width,...paint}));
+   if(theme==='classic'&&width===1280){
+    await call('Input.insertText',{text:'HF'});
+    await until(`document.querySelector('.topic-sidebar-filter-input').value==='HF'`);
+    assert.equal(await js("getComputedStyle(document.querySelector('.topic-sidebar-filter-input')).colorScheme"),'normal','Classic filled search retains its native clear-control palette');
+    await shot('classic-filter-filled-1280');
+    await key('Escape',27);await until(`document.querySelector('.topic-sidebar-filter-input').value===''`);
+   }
+
+   await key('Escape',27);await closed();
+  }
+ }
  console.log('Topic sidebar passed: desktop, 390px and 320px, animated open/retract, keyboard/Escape/backdrop, scroll and focus in theory, switch to worked/quiz/formulas, reader compatibility, route reset and reduced motion.');
 }finally{ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300});}

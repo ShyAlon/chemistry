@@ -1,4 +1,4 @@
-import React,{useEffect,useMemo,useState} from 'react';
+import React,{useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {bidiElement} from './bidi-display.js';
 import {sessions} from './practice-sessions.js';import {buildManifest,recordId} from './progress-model.js';import {createProgressStore} from './progress-store.js';import {auth,db} from './firebase-init.js';import {firebaseProgressGateway} from './progress-firebase.js';
 const empty={phase:'loading',progress:{},pending:0,storageFailed:false,error:''};
@@ -7,4 +7,39 @@ export function useProgress(uid,courses){const [state,setState]=useState(empty),
  return {state,store,saveAnswer:(course,topic,question,value)=>store.enqueue(recordId(course,topic),question,value),savePractice:(course,session,value)=>{const m=manifest[recordId(course,session)];return store.enqueue(recordId(course,session),'result',{choices:Object.keys(m.questions).map(q=>value.answers[q]),score:value.score,at:value.at});}};
 }
 export const progressLabels={loading:'טוענים התקדמות',syncing:'מסנכרנים',saved:'נשמר בחשבון',device:'נשמר במכשיר',attention:'נדרשת בדיקה'};
-export function ProgressNotice({state,store}){if(state.phase==='saved'&&!state.storageFailed)return null;return <section className="progress-notice status-surface" aria-label="מצב שמירת התקדמות"><p role="status"><strong>{progressLabels[state.phase]}</strong>{state.pending>0&&` · ${state.pending} שינויים ממתינים`}</p>{state.error&&<p>{state.error.includes('reset')?'האיפוס לא אושר כהושלם. התחברו לרשת, סנכרנו ונסו שוב.':state.error.includes('permission')?'אין כרגע הרשאה לשמירה בחשבון. התוצאות לא אבדו והן שמורות במכשיר.':state.error.includes('progress/')&&state.pending>0&&state.blocked>0?'חלק מהתוצאות נשמרו במכשיר אך לא נשמרו בחשבון. הן לא אבדו. אפשר לנסות שוב ידנית, וננסה גם בביקור הבא.':'השמירה בחשבון טרם אושרה. ננסה שוב בחיבור פעיל; אפשר גם לנסות עכשיו.'}</p>}{state.storageFailed&&<p role="alert">האחסון המקומי אינו זמין במלואו. סגירת העמוד עלולה לאבד עבודה שטרם נשמרה בחשבון.</p>}<button className="quiet" onClick={()=>void store.retry()}>ניסיון סנכרון נוסף</button></section>;}
+export function ProgressNotice({state,store}){
+ if(state.phase==='saved'&&!state.storageFailed)return null;
+ return <ProgressOverlay state={state} store={store}/>;
+}
+function ProgressOverlay({state,store}){
+ const ref=useRef(null);
+ useLayoutEffect(()=>{
+  const notice=ref.current,app=notice.parentElement;
+  const chrome=()=>[...app.querySelectorAll(':scope > .reader-strip, :scope > .pwa-back')];
+  const lessonBack=()=>app.querySelector(':scope > .topic-page > .back');
+  let frame=0;
+  const setOffset=(key,n)=>{
+   const value=n+'px';
+   if(notice.style.getPropertyValue(key)!==value)notice.style.setProperty(key,value);
+  };
+  const measure=()=>{
+   const height=chrome().reduce((total,el)=>{
+    const style=getComputedStyle(el);
+    return total+el.getBoundingClientRect().height+(parseFloat(style.marginBlockStart)||0)+(parseFloat(style.marginBlockEnd)||0);
+   },0);
+   const back=lessonBack()?.getBoundingClientRect(),panel=notice.getBoundingClientRect();
+   setOffset('--status-chrome-clearance',height);
+   // Leave the ordinary lesson Back clear on narrow screens. Do not reserve
+   // vertical space for it once it scrolls out, or when it is beside the panel.
+   setOffset('--status-lesson-back-edge',back&&back.left<panel.right&&back.right>panel.left?Math.max(0,back.bottom):0);
+  };
+  const schedule=()=>{if(!frame)frame=requestAnimationFrame(()=>{frame=0;measure()})};
+  const resize=new ResizeObserver(schedule);
+  const observe=()=>{resize.disconnect();[notice,...chrome(),lessonBack()].filter(Boolean).forEach(el=>resize.observe(el));measure()};
+  // Reader and lesson controls can appear or resize while a sync is still in flight.
+  const children=new MutationObserver(observe);children.observe(app,{childList:true});observe();
+  // A viewport change can move Back without changing its own dimensions.
+  addEventListener('resize',schedule);addEventListener('scroll',schedule,{passive:true});
+  return()=>{children.disconnect();resize.disconnect();removeEventListener('resize',schedule);removeEventListener('scroll',schedule);cancelAnimationFrame(frame)};
+ },[]);
+ return <section ref={ref} className="progress-notice status-surface status-overlay" aria-label="מצב שמירת התקדמות"><p role="status"><strong>{progressLabels[state.phase]}</strong>{state.pending>0&&` · ${state.pending} שינויים ממתינים`}</p>{state.error&&<p>{state.error.includes('reset')?'האיפוס לא אושר כהושלם. התחברו לרשת, סנכרנו ונסו שוב.':state.error.includes('permission')?'אין כרגע הרשאה לשמירה בחשבון. התוצאות לא אבדו והן שמורות במכשיר.':state.error.includes('progress/')&&state.pending>0&&state.blocked>0?'חלק מהתוצאות נשמרו במכשיר אך לא נשמרו בחשבון. הן לא אבדו. אפשר לנסות שוב ידנית, וננסה גם בביקור הבא.':'השמירה בחשבון טרם אושרה. ננסה שוב בחיבור פעיל; אפשר גם לנסות עכשיו.'}</p>}{state.storageFailed&&<p role="alert">האחסון המקומי אינו זמין במלואו. סגירת העמוד עלולה לאבד עבודה שטרם נשמרה בחשבון.</p>}<button className="quiet" onClick={()=>void store.retry()}>ניסיון סנכרון נוסף</button></section>;}

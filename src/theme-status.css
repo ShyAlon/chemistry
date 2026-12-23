@@ -19,3 +19,40 @@
   outline-offset:2px;
  }
 }
+
+/* A compact notice floats above the lesson and below the interactive top chrome.
+   The panel itself takes clicks; there is no backdrop or layout reservation. */
+@media screen {
+ .app>.status-overlay {
+  --status-top:calc(max(var(--status-lesson-back-edge,0px),var(--chrome-header,84px) + var(--status-chrome-clearance,0px)) + 8px);
+  position:fixed;
+  z-index:32;
+  inset-block-start:var(--status-top);
+  inset-inline-end:max(clamp(12px,5vw,72px),calc((100% - 1392px)/2));
+  inline-size:min(28rem,calc(100% - 24px));
+  max-block-size:max(0px,calc(100dvh - var(--status-top) - var(--chrome-footer,48px) - 12px));
+  margin:0;
+  overflow:auto;
+  overscroll-behavior:contain;
+  box-shadow:0 8px 26px #0003;
+ }
+ /* A short status and its action share one row when space allows. Longer
+    errors keep the existing stacked layout and can scroll in a short window. */
+ .app>.status-overlay:not(:has(>p+p)) {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:0 16px;
+  inline-size:max-content;
+  max-inline-size:min(28rem,calc(100% - 24px));
+  padding-block:6px;
+ }
+ @media(max-width:520px){
+  .app>.status-overlay{inset-inline-end:12px}
+  .app>.status-overlay:has(>p+p){padding:8px 12px}
+  .app>.status-overlay:has(>p+p)>p{margin:2px 0;line-height:1.35}
+  .app>.status-overlay>p+p{font-size:16px}
+  .app>.status-overlay:has(>p+p)>.quiet{padding-block:6px}
+ }
+}
+@media print {.status-overlay{display:none}}

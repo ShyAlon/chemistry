@@ -35,6 +35,19 @@ try{
  await js("document.querySelector('.avatar-reset').click()");await ready('.reset-confirm');await shot('reset-review-1280');await call('Emulation.setDeviceMetricsOverride',{width:390,height:900,deviceScaleFactor:1,mobile:false});await shot('reset-review-390');await js("document.querySelector('.reset-destructive').click()");await until("!document.querySelector('.reset-confirm')");await ready('.progress-state[data-state="saved"]');assert.equal(await js("Object.keys(window.__progressTest.cloud()).filter(k=>k.startsWith('users/progress-a/studyProgress/')).length"),0);assert.ok(await js("localStorage.getItem('spectra-course-84102-progress-v1').includes('unowned')"));
  // Exercise the real inline notice on the route in the report, without waiting on a live account.
  await js("location.hash='course/84102/P15'");await ready('.topic-page .tabs');
+ const resize=(width,height)=>call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
+ const paintFrame=()=>js('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
+ const lessonGeometry=()=>js(`(()=>{const box=s=>document.querySelector(s).getBoundingClientRect();return [scrollY,box('.header').height,box('.topic-page').top,box('.topic-hero').top,box('.site-footer').top]})()`);
+ const backHit=()=>js(`(()=>{
+  const back=document.querySelector('.topic-page > .back'),card=document.querySelector('.progress-notice');
+  const r=back.getBoundingClientRect(),n=card.getBoundingClientRect();
+  let points=0;
+  for(const x of [.15,.35,.5,.65,.85])for(const y of [.2,.5,.8]){
+   if(back.contains(document.elementFromPoint(r.left+r.width*x,r.top+r.height*y)))points++;
+  }
+  return {points,clear:n.bottom<=r.top||n.top>=r.bottom||n.right<=r.left||n.left>=r.right};
+ })()`);
+ const sizes=[[320,568],[390,844],[1329,755]];
  const themePaint={classic:'rgb(17, 29, 44)',academic:'rgb(26, 34, 42)',scratchpad:'rgb(255, 253, 244)'};
  const noticePaint=()=>js(`(()=>{
   const box=document.querySelector('.progress-notice'),label=box.querySelector('strong'),button=box.querySelector('button'),p=getComputedStyle(box),b=getComputedStyle(button),r=box.getBoundingClientRect();
@@ -43,27 +56,57 @@ try{
   return {background:p.backgroundColor,label:getComputedStyle(label).color,action:b.color,text:ratio(getComputedStyle(label).color,p.backgroundColor),
    button:ratio(b.color,p.backgroundColor),edge:ratio(p.borderTopColor,p.backgroundColor),focus:b.outlineStyle==='solid'?ratio(b.outlineColor,p.backgroundColor):0,
    fits:r.left>=0&&r.right<=innerWidth+.5&&r.top>=document.querySelector('.header').getBoundingClientRect().bottom-.5&&document.documentElement.scrollWidth<=innerWidth+.5,
-   target:button.getBoundingClientRect().height,route:location.hash,sync:label.textContent};
+   target:button.getBoundingClientRect().height,route:location.hash,sync:label.textContent,position:p.position,top:r.top,bottom:r.bottom};
  })()`);
  const key=async (key,code)=>{const spec={key,code:key===' '?'Space':key,windowsVirtualKeyCode:code};await call('Input.dispatchKeyEvent',{type:'keyDown',...spec,...(key===' '?{text:' '}: {})});await call('Input.dispatchKeyEvent',{type:'keyUp',...spec})};
  for(const [theme,expected] of Object.entries(themePaint)){
   await js(`localStorage.setItem('chemistry-theme-v1',${JSON.stringify(theme)})`);await reload();await ready('.progress-state[data-state="saved"]');
+  const initial=new Map();
+  for(const [width,height] of sizes){await resize(width,height);await paintFrame();initial.set(width,await lessonGeometry());if(theme==='scratchpad'&&width===1329)await shot('scratchpad-P15-saved-before-overlay-1329')}
   await js("window.__progressTest.delay(4500);window.dispatchEvent(new Event('focus'))");
   await until(`document.querySelector('.progress-notice [role="status"]')?.textContent==='מסנכרנים'`);
-  for(const [width,height] of [[320,568],[390,844],[1329,755]]){
-   await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});await js('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
+  // Let the compact card fully settle on desktop, then resize the SAME mounted card
+  // to phone without scrolling. Classic's Back changes position without changing size.
+  await paintFrame();await paintFrame();
+  await js(`window.overlayBeforePhoneResize=document.querySelector('.progress-notice');window.scrollEventsWhileResizing=0;window.countOverlayScroll=()=>window.scrollEventsWhileResizing++;window.addEventListener('scroll',window.countOverlayScroll)`);
+  assert.equal((await noticePaint()).position,'fixed');assert.deepEqual(await lessonGeometry(),initial.get(1329));
+  await resize(320,568);await paintFrame();await paintFrame();
+  assert.ok(await js(`window.overlayBeforePhoneResize===document.querySelector('.progress-notice')&&window.scrollEventsWhileResizing===0&&scrollY===0`),'Desktop-to-phone resize stays on the original notice with no scroll event');
+  await js(`window.removeEventListener('scroll',window.countOverlayScroll);delete window.overlayBeforePhoneResize`);
+  assert.deepEqual(await backHit(),{points:15,clear:true},`${theme}: an already-mounted desktop syncing card must clear ordinary Back after resizing to 320px without scrolling`);
+  assert.deepEqual(await lessonGeometry(),initial.get(320));
+  await shot(`${theme}-P15-sync-resize-1329-to-320`);
+  for(const [width,height] of sizes){
+   await resize(width,height);await paintFrame();
+   assert.deepEqual(await lessonGeometry(),initial.get(width),`${theme} ${width}: showing sync notice must not move the lesson, header, footer or scroll`);
    const p=await noticePaint(),context=JSON.stringify({theme,width,...p});
    assert.equal(p.background,expected,context);assert.equal(p.sync,'מסנכרנים',context);assert.equal(p.route,'#course/84102/P15',context);
-   assert.ok(p.text>=4.5&&p.button>=4.5&&p.fits&&p.target>=44,context);
+   assert.ok(p.text>=4.5&&p.button>=4.5&&p.fits&&p.target>=44&&p.position==='fixed',context);
+   assert.deepEqual(await backHit(),{points:15,clear:true},`${theme} ${width}: ordinary lesson Back must stay visible and clickable while syncing`);
    if(theme==='classic')assert.deepEqual([p.label,p.action],['rgb(232, 237, 246)','rgb(176, 189, 204)']);
    else assert.ok(p.edge>=3,context);
    await shot(`${theme}-P15-sync-${width}`);console.log('Progress theme',context);
   }
   await ready('.progress-state[data-state="saved"]');assert.equal(await js("!!document.querySelector('.progress-notice')"),false);
+  assert.deepEqual(await lessonGeometry(),initial.get(1329),`${theme}: clearing sync notice must not move the lesson`);
   await js("window.__progressTest.delay(0);window.__progressTest.fail('permission-denied');window.dispatchEvent(new Event('focus'))");
   await ready('.progress-state[data-state="attention"]');
   assert.match(await js("document.querySelector('.progress-notice').innerText"),/אין כרגע הרשאה לשמירה בחשבון/);
-  const alert=await noticePaint();assert.equal(alert.background,expected);assert.ok(alert.text>=4.5&&alert.button>=4.5&&alert.fits);
+  for(const [width,height] of sizes){
+   await resize(width,height);await paintFrame();
+   const alert=await noticePaint();assert.equal(alert.background,expected);assert.ok(alert.text>=4.5&&alert.button>=4.5&&alert.fits);
+   assert.deepEqual(await lessonGeometry(),initial.get(width),`${theme} ${width}: taller permission warning must not move the lesson`);
+   assert.deepEqual(await backHit(),{points:15,clear:true},`${theme} ${width}: ordinary lesson Back must stay visible and clickable in a permission warning`);
+   if(width===320)await shot(`${theme}-P15-attention-${width}`);
+  }
+  if(theme==='scratchpad'){
+   await resize(667,375);await paintFrame();
+   assert.ok(await js(`(()=>{const card=document.querySelector('.progress-notice'),r=card.getBoundingClientRect();return r.top>=document.querySelector('.header').getBoundingClientRect().bottom&&r.bottom<=document.querySelector('.site-footer').getBoundingClientRect().top&&card.clientHeight>44})()`),'A longer warning stays inside a short landscape viewport');
+   await resize(1329,755);await paintFrame();
+   await js("document.querySelector('.avatar-trigger').click()");await ready('.avatar-menu');
+   assert.ok(await js(`(()=>{const menu=document.querySelector('.avatar-menu'),r=menu.getBoundingClientRect();return menu.contains(document.elementFromPoint(r.left+16,r.top+16))})()`),'No overlay interception of open avatar menu');
+   await key('Escape',27);await until("!document.querySelector('.avatar-menu')");
+  }
   await key('Tab',9);await js("document.querySelector('.progress-notice>.quiet').focus({preventScroll:true})");
   assert.ok(await js("document.activeElement.matches('.progress-notice>.quiet:focus-visible')"));
   if(theme!=='classic')assert.ok((await noticePaint()).focus>=3);
@@ -71,5 +114,27 @@ try{
   await js("window.__progressTest.fail(null)");await key(' ',32);await ready('.progress-state[data-state="saved"]');
   assert.equal(await js("!!document.querySelector('.progress-notice')"),false,'Keyboard retry clears notice on save');
  }
- assert.deepEqual(errors,[]);console.log(JSON.stringify({checks,network:'loopback-only; Firebase fully stubbed',screenshots:out,journeys:['offline reload/recovery','fresh local cache reads acknowledged account data','same-answer last-write-wins','A/B switch with delayed transaction','storage failure and recovery','verified reset, legacy untouched','P15 notices and keyboard retry across three themes and widths']}));
+ // A real reader and standalone Back can coexist with the notice in a tight viewport.
+ await call('Page.addScriptToEvaluateOnNewDocument',{source:"Object.defineProperty(Navigator.prototype,'standalone',{get:()=>true,configurable:true});window.speechSynthesis.getVoices=()=>[{name:'Loopback reader fixture',voiceURI:'mock-he',lang:'he-IL',localService:true}]"});
+ await js(`localStorage.setItem('spectra-read-aloud-prefs-v1',JSON.stringify({strip:true}));location.hash='course/84101/G1'`);await reload();
+ await ready('.reader-strip');await ready('.pwa-back');await ready('.progress-state[data-state="saved"]');await resize(390,844);
+ const chromeHit=()=>js(`['.reader-strip','.pwa-back'].map(s=>{const el=document.querySelector(s),r=el.getBoundingClientRect();return {selector:s,top:r.top,bottom:r.bottom,hit:el.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))}})`);
+ const atTop=await chromeHit();assert.ok(atTop.every(e=>e.hit),JSON.stringify(atTop));
+ await js("window.__progressTest.delay(4500);window.dispatchEvent(new Event('focus'))");await ready('.progress-notice');await paintFrame();
+ assert.deepEqual(await chromeHit(),atTop,'Reader and standalone Back stay pointer reachable at the top');
+ const noticeTop=await js("document.querySelector('.progress-notice').getBoundingClientRect().top");
+ assert.ok(atTop.every(e=>e.bottom<=noticeTop),JSON.stringify({atTop,noticeTop}));
+ await shot('scratchpad-sync-overlay-standalone-reader-390');
+ await ready('.progress-state[data-state="saved"]');
+ await js('scrollTo(0,450)');await until('scrollY>=400');
+ await until(`Math.abs(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--chrome-header'))-document.querySelector('.header').getBoundingClientRect().height)<1`);
+ await paintFrame();const oldScroll=await lessonGeometry(),scrolledChrome=await chromeHit();
+ await js("window.__progressTest.delay(4500);window.dispatchEvent(new Event('focus'))");await ready('.progress-notice');await paintFrame();
+ assert.deepEqual(await lessonGeometry(),oldScroll,'A sync notice must not move an already scrolled lesson');
+ assert.deepEqual(await chromeHit(),scrolledChrome,'The overlay does not interfere with existing sticky reader/back behavior');
+ const overlayTop=await js("document.querySelector('.progress-notice').getBoundingClientRect().top");
+ assert.ok(scrolledChrome.every(e=>e.bottom<=overlayTop),JSON.stringify({scrolledChrome,overlayTop}));
+ await shot('scratchpad-sync-overlay-reader-scrolled-390');
+ await ready('.progress-state[data-state="saved"]');assert.deepEqual(await lessonGeometry(),oldScroll,'Clearing a notice must not move an already scrolled lesson');
+ assert.deepEqual(errors,[]);console.log(JSON.stringify({checks,network:'loopback-only; Firebase fully stubbed',screenshots:out,journeys:['offline reload/recovery','fresh local cache reads acknowledged account data','same-answer last-write-wins','A/B switch with delayed transaction','storage failure and recovery','verified reset, legacy untouched','P15 notices and keyboard retry across three themes and widths','zero shift when the notice shows, grows, or clears; ordinary lesson Back, reader and standalone Back accessible; mounted desktop sync card repositions during a no-scroll resize to phone']}));
 }finally{ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300});}

@@ -928,6 +928,339 @@
      ]
     }
    ]
+  },
+  {
+   "id": "quiz2",
+   "title": "בוחן 2: הכנה משולבת",
+   "studyGuide": {
+    "href": "#course/solid-state/quiz-2",
+    "label": "למדריך ההכנה המלא"
+   },
+   "rows": [
+    {
+     "ref": "Q1",
+     "label": "אנרגיית פוטון",
+     "use": "original-practice",
+     "links": [
+      {
+       "topic": "SS6",
+       "kind": "theory",
+       "id": "SS6-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/1",
+      "label": "לתרגיל ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q2",
+     "label": "האם מתרחש עירור בין הפסים?",
+     "use": "original-practice",
+     "links": [
+      {
+       "topic": "SS6",
+       "kind": "theory",
+       "id": "SS6-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/2",
+      "label": "לתרגיל ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q3",
+     "label": "קצה הבליעה",
+     "use": "original-practice",
+     "links": [
+      {
+       "topic": "SS6",
+       "kind": "theory",
+       "id": "SS6-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/3",
+      "label": "לתרגיל ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q4",
+     "label": "כיוון עקומת הבליעה",
+     "use": "original-practice",
+     "links": [
+      {
+       "topic": "SS6",
+       "kind": "theory",
+       "id": "SS6-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/4",
+      "label": "לתרגיל ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q5",
+     "label": "מי תורם ומי מקלט?",
+     "use": "original-practice",
+     "links": [
+      {
+       "topic": "SS8",
+       "kind": "theory",
+       "id": "SS8-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/5",
+      "label": "לתרגיל ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q6",
+     "label": "ריכוז גדל, ניידות יורדת",
+     "use": "original-practice",
+     "links": [
+      {
+       "topic": "SS8",
+       "kind": "theory",
+       "id": "SS8-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/6",
+      "label": "לתרגיל ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q7",
+     "label": "איזו דגימה מוליכה יותר?",
+     "use": "original-practice",
+     "links": [
+      {
+       "topic": "SS8",
+       "kind": "theory",
+       "id": "SS8-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/7",
+      "label": "לתרגיל ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q8",
+     "label": "ממקמים את רמת פרמי",
+     "use": "original-practice",
+     "links": [
+      {
+       "topic": "SS8",
+       "kind": "theory",
+       "id": "SS8-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/8",
+      "label": "לתרגיל ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q9",
+     "label": "למה המוליכויות מתקרבות בחימום?",
+     "use": "original-practice",
+     "links": [
+      {
+       "topic": "SS7",
+       "kind": "theory",
+       "id": "SS7-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/9",
+      "label": "לתרגיל ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q10",
+     "label": "חיתוכים ושרטוט של (211)",
+     "use": "original-practice",
+     "links": [
+      {
+       "topic": "SS11",
+       "kind": "theory",
+       "id": "SS11-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/10",
+      "label": "לתרגיל ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q11",
+     "label": "חיתוכים ושרטוט של (102)",
+     "use": "original-practice",
+     "links": [
+      {
+       "topic": "SS11",
+       "kind": "theory",
+       "id": "SS11-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/11",
+      "label": "לתרגיל ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q12",
+     "label": "אותה אוריינטציה, חיתוך אחר",
+     "use": "original-practice",
+     "links": [
+      {
+       "topic": "SS11",
+       "kind": "theory",
+       "id": "SS11-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/12",
+      "label": "לתרגיל ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q13",
+     "label": "נרמול שבע הפסגות",
+     "use": "original-practice",
+     "links": [
+      {
+       "topic": "SS12",
+       "kind": "theory",
+       "id": "SS12-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/13",
+      "label": "לתרגיל ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q14",
+     "label": "איזה סריג מתאים לכולן?",
+     "use": "original-practice",
+     "links": [
+      {
+       "topic": "SS12",
+       "kind": "theory",
+       "id": "SS12-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/14",
+      "label": "לתרגיל ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q15",
+     "label": "אינדוקס לפי סדר הזוויות",
+     "use": "original-practice",
+     "links": [
+      {
+       "topic": "SS12",
+       "kind": "theory",
+       "id": "SS12-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/15",
+      "label": "לתרגיל ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q16",
+     "label": "קבוע הסריג מהפסגה הראשונה",
+     "use": "original-practice",
+     "links": [
+      {
+       "topic": "SS12",
+       "kind": "theory",
+       "id": "SS12-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/16",
+      "label": "לתרגיל ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q17",
+     "label": "רדיוס אטומי",
+     "use": "original-practice",
+     "links": [
+      {
+       "topic": "SS12",
+       "kind": "theory",
+       "id": "SS12-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/17",
+      "label": "לתרגיל ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q18",
+     "label": "שתי ההחזרות הראשונות של FCC",
+     "use": "original-practice",
+     "links": [
+      {
+       "topic": "SS11",
+       "kind": "theory",
+       "id": "SS11-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/18",
+      "label": "לתרגיל ולפתרון במדריך"
+     }
+    },
+    {
+     "ref": "Q19",
+     "label": "הזווית המדודה הראשונה של FCC",
+     "use": "original-practice",
+     "links": [
+      {
+       "topic": "SS11",
+       "kind": "theory",
+       "id": "SS11-t01",
+       "label": "ההסבר בנושא"
+      }
+     ],
+     "studyGuide": {
+      "href": "#course/solid-state/quiz-2/solutions/19",
+      "label": "לתרגיל ולפתרון במדריך"
+     }
+    }
+   ]
   }
  ]
 }

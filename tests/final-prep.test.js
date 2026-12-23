@@ -84,6 +84,15 @@ test('the Inorganic practice batch adds only the exact six worked examples to P1
 
 test('final preparation is append-only on exact reviewed main; every other byte of the parsed catalogue is retained',()=>{
  const original=structuredClone(catalogue);
+ // Quiz 2 updates only the obsolete course-scope notice. Pin the exact new
+ // fields, then restore their historical values in this test copy only.
+ {const ss=original.courses.find(c=>c.id==='solid-state');
+  assert.equal(ss.quizScope,"נושאי התרגול לבוחן 2: ספים אופטיים, סימום ומוליכות, מדדי מילר ועקיפת קרני X.");
+  assert.equal(ss.sourceNotes[2],"מדריך ההכנה לבוחן 2 כולל תרגילים מקוריים על מוליכים למחצה, מישורי מילר ועקיפה. נושאי התרגול אינם קובעים את היקף הבוחן.");
+  const before=JSON.parse(readFileSync(new URL('./fixtures/solid-state-before-expansion.json',import.meta.url)));
+  ss.quizScope=before.quizScope;ss.sourceNotes[2]=before.sourceNotes[2];
+ }
+
  for(const t of original.courses.find(c=>c.id==='84102').topics){revertP16Worked5Grammar(t);revertOrbitalGuide(t);}
  // Only P16 survives this older global fixture. Revert its exact later text edits before position-based historical substitutions.
  revertReviewedInorganicLegacy(original.courses.find(c=>c.id==='84102').topics.find(t=>t.id==='P16'));

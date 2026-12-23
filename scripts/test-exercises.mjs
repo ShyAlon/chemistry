@@ -118,7 +118,10 @@ try{
    await noOverflow();
   }
   await navigate('#course/solid-state');await wait(`!!document.querySelector('a[href="#course/solid-state/exercises"]')`);
-  await navigate('#course/solid-state/exercises');await wait(`document.querySelectorAll('.cx-sheet').length===12`);await noOverflow();await shot('ss-index-'+width);
+  await navigate('#course/solid-state/exercises');await wait(`!!document.querySelector('#cx-quiz2')`);
+  const ssIDs=[...Array.from({length:11},(_,i)=>'ta'+(i+1)),'quiz1','quiz2'];
+  assert.deepEqual(await js(`[...document.querySelectorAll('.cx-sheet')].map(e=>e.id)`),ssIDs.map(id=>'cx-'+id));
+  assert.equal(await js(`document.querySelectorAll('#cx-quiz2 .cx-row').length`),19);await noOverflow();await shot('ss-index-'+width);
   assert.ok(await js(`[...document.querySelectorAll('.cx-sheet a')].every(a=>a.getAttribute('href').startsWith('#course/solid-state/'))`));
   await navigate('#course/general-chemistry-2');await wait(`!!document.querySelector('a[href="#course/general-chemistry-2/exercises"]')`);
   await navigate('#course/general-chemistry-2/exercises');await wait(`!!document.querySelector('#cx-hw6')`);

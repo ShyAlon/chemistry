@@ -67,7 +67,7 @@
  }
  /* Dark scientific workspaces hold their established text and diagram contrast.
     The paper grid still frames them and the same light site chrome stays visible. */
- [data-theme='scratchpad'] .app>main:not(.course-picker,.topic-page):not(:has(.academic-course-head)) {
+ [data-theme='scratchpad'] .app>main:not(.course-picker,.topic-page,.route-loading):not(:has(.academic-course-head)) {
   color-scheme:dark;--muted:#a4b0c4;--line:#243044;--accent:var(--lesson-accent,#71e4f4);
   color:#e8edf6;background:#101827;border:1px solid #3d4d62;border-radius:12px;padding-inline:clamp(10px,2.3vw,26px);margin-block-start:14px;
  }

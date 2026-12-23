@@ -1,5 +1,6 @@
 import {spawn} from 'node:child_process';
 import {launchChrome} from './launch-chrome.mjs';
+import {reloadDocument} from './browser-page.mjs';
 import {createServer} from 'node:http';
 import {readFile,mkdtemp,rm,writeFile,mkdir} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -41,7 +42,7 @@ const shot=async name=>{if(out)await writeFile(path.join(out,name+'.png'),Buffer
  await wait(`!!document.querySelector('.avatar-trigger')`);await openOffline();
  await wait(`document.querySelector('.pwa-status').textContent.includes('מוכן')`);
  const initial=await js(`({keys:await caches.keys(),scope:(await navigator.serviceWorker.getRegistration()).scope,entries:(await(await caches.open((await caches.keys())[0])).keys()).map(r=>r.url)})`);
- assert.equal(initial.scope,origin+'/chemistry/');assert.ok(initial.entries.some(e=>e.includes('ion-data')),'Lazy ion bundle precached');assert.ok(initial.entries.some(e=>e.includes('orbitals/')));
+ assert.equal(initial.scope,origin+'/chemistry/');assert.ok(initial.entries.some(e=>e.includes('ion-data')),'Lazy ion bundle precached');assert.ok(initial.entries.some(e=>e.includes('/assets/SolidStateQuiz2-')&&e.endsWith('.js')),'Lazy Quiz 2 bundle precached');assert.ok(initial.entries.some(e=>e.includes('orbitals/')));
  const progress='{"P7":{"answers":{},"complete":true,"score":5}}';
  await js(`localStorage.setItem('spectra-course-84102-progress-v1',${JSON.stringify(progress)});true`);
  await shot('iphone-install-offline-ready');await js(`document.querySelector('.ra-close').click();true`);
@@ -79,6 +80,15 @@ const shot=async name=>{if(out)await writeFile(path.join(out,name+'.png'),Buffer
  offline=true;
  await call('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
  await navigate('#course/84102/P7');assert.ok(await js(`document.querySelector('.theory').textContent.length>100`));
+ await navigate('#course/solid-state/quiz-2/solutions/19');
+ // Do not use the same question in the old document as a reload marker.
+ await reloadDocument(call,js);
+ const quiz2Reveal='.sq2-question>button[aria-expanded="false"]:enabled';
+ await wait(`document.querySelector('.sq2-question .exercise-index')?.textContent.endsWith('· 19') && !!document.querySelector(${JSON.stringify(quiz2Reveal)})`);
+ assert.ok(await js(`!!navigator.serviceWorker.controller && !document.querySelector('#sq2-solution')`),'Offline reload starts with the answer hidden');
+ await js(`document.querySelector(${JSON.stringify(quiz2Reveal)}).click();true`);
+ await wait(`document.querySelector('#sq2-solution')?.textContent.includes('38.47')`);
+ await shot('iphone-offline-solid-state-quiz2');
  await navigate('#references/periodic');await wait(`document.querySelectorAll('.pt-cell[aria-label]').length===118`);
  await navigate('#references/formulas');await wait(`!!document.querySelector('#ref-P9')`);
  await js(`document.querySelector('.formula-print-tool details').open=true;document.querySelector('.formula-print-tool details .primary').click()`);await wait(`document.querySelectorAll('.fp-paper').length===2`);

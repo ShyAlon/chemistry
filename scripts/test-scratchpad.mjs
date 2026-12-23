@@ -121,6 +121,8 @@ try{
   ['mo-no','course/84102/P16','0 0 520 240',['arrmo-no-energy']],
   ['mo-o2','course/84102/P15','0 0 520 240',['arrmo-o2-energy']],
   ['atom-ion-radii','course/84102/P13','0 -30 240 360',[]],
+  ...['vsepr-2-3','vsepr-4','vsepr-5','vsepr-6'].map(id=>[id,'course/84102/P14','0 0 360 390',[]]),
+  ...['vsepr-5','vsepr-6'].map(id=>[id,'course/84102/P15/worked/15','0 0 360 390',[]]),
  ];
  const pilotSample=selector=>js(`(()=>{
   const figure=document.querySelector(${JSON.stringify(selector)}), svg=figure.querySelector('svg');
@@ -136,8 +138,15 @@ try{
    const under=circles.find(c=>c.getAttribute('cx')===el.getAttribute('x')&&Math.abs(Number(c.getAttribute('cy'))-Number(el.getAttribute('y')))<=5);
    return ratio(style(el).fill,under?effectiveFill(under):canvas);
   });
-  const shapes=[...svg.querySelectorAll('rect, line, marker path, circle')].map(el=>ratio(style(el)[el.matches('line,circle')?'stroke':'fill'],canvas));
-  for(const el of circles)shapes.push(ratio(style(el).stroke,effectiveFill(el)));
+  const shapes=[...svg.querySelectorAll('rect, line, marker path, circle, polygon')].map(el=>{const s=style(el);return ratio(el.matches('line,circle')&&s.stroke!=='none'?s.stroke:s.fill,canvas)});
+  for(const el of circles){
+   if(style(el).stroke==='none')continue;
+   // In a ball-and-stick figure the stroke and fill form the same atom, so
+   // assess that atom against the canvas; circles in other artwork can encode
+   // a contrasting interior label or zone, checked against the actual fill.
+   if(!figure.dataset.scratchpadArt.startsWith('vsepr-'))shapes.push(ratio(style(el).stroke,effectiveFill(el)));
+   else shapes.push(ratio(effectiveFill(el),canvas));
+  }
   const bars=[...svg.querySelectorAll('rect')];
   if(bars.length)shapes.push(ratio(style(bars[0]).fill,style(bars[1]).fill));
   const ui=[...figure.querySelectorAll('figcaption,figcaption p,figcaption a,figcaption .el-pill,.fig-zoom,.anim-btn:not(:disabled),.anim-stage,.anim-param-name,.anim-param-val')].map(el=>{
@@ -148,7 +157,7 @@ try{
   return {markup:svg.outerHTML,viewBox:svg.getAttribute('viewBox'),markers:[...svg.querySelectorAll('marker')].map(m=>m.id),canvas,
    minText:Math.min(...text,...ui),minShape:Math.min(...shapes),
    phasePaint:[...svg.querySelectorAll('line[stroke^="var(--figure-antibonding,"],line[stroke^="var(--figure-bonding,"]')].map(n=>style(n).stroke),
-   darkArt:[...svg.querySelectorAll('text,rect,line,circle,marker path')].every(n=>['fill','stroke'].every(k=>!n.hasAttribute(k)||style(n)[k]===('rgb('+n.getAttribute(k).match(/#[a-f0-9]{6}/i)[0].slice(1).match(/../g).map(x=>Number.parseInt(x,16)).join(', ')+')'))),
+   darkArt:[...svg.querySelectorAll('text,rect,line,circle,marker path,polygon,ellipse')].every(n=>['fill','stroke'].every(k=>!n.hasAttribute(k)||style(n)[k]===('rgb('+n.getAttribute(k).match(/#[a-f0-9]{6}/i)[0].slice(1).match(/../g).map(x=>Number.parseInt(x,16)).join(', ')+')'))),
    electrons:[...svg.querySelectorAll('text')].filter(n=>n.textContent==='↑'||n.textContent==='↓').length,
    energy:svg.textContent};
  })()`);
@@ -158,9 +167,17 @@ try{
   await size(width,910);
   const floors={};
   for(const [id,route,viewBox,markers] of pilot){
-   if(width===320&&!['mo-co','mo-no','mo-o2','atom-ion-radii'].includes(id))continue;
+   if(width===320&&!id.startsWith('vsepr-')&&!['mo-co','mo-no','mo-o2','atom-ion-radii'].includes(id))continue;
    const selector=`.figure-block[data-scratchpad-art="${id}"]`;
-   await go(route);await shown(selector+' svg');
+   await go(route);
+   if(route.endsWith('/worked/15')){
+    const reveal='#worked-15 > button[aria-expanded]';await shown(reveal);
+    if(await js(`document.querySelector(${JSON.stringify(reveal)}).getAttribute('aria-expanded')==='false'`)){
+     assert.ok(await js(`!document.querySelector(${JSON.stringify(selector)})`),'The VSEPR diagrams stay hidden until the worked solution opens');
+     await click(reveal);
+    }
+   }
+   await shown(selector+' svg');
    await js(`document.querySelector(${JSON.stringify(selector)}).scrollIntoView({block:'start'})`);
    assert.deepEqual(await js(`[...document.querySelectorAll('.figure-block[data-scratchpad-art]')].map(n=>n.dataset.scratchpadArt).sort()`),pilot.filter(row=>row[1]===route).map(row=>row[0]).sort());
    assert.ok(await js(`[...document.querySelectorAll('.theory .figure-block:not([data-scratchpad-art])')].every(f=>getComputedStyle(f).backgroundColor==='rgb(16, 24, 39)')`),`Unconverted art in ${route} stays navy`);
@@ -170,6 +187,12 @@ try{
    floors[id]=[light.minText,light.minShape];
    if(id==='mo-bonding')assert.deepEqual([...new Set(light.phasePaint)].sort(),['rgb(0, 100, 95)','rgb(161, 44, 70)']);
    await fits(id+' at '+width);
+   if(id.startsWith('vsepr-')){
+    const key=route.split('/').slice(2).join('-')+'-'+id;
+    assert.ok(await js(`document.querySelector(${JSON.stringify(selector)}).querySelectorAll('svg g>circle[r="12"]').length>=3`));
+    await js(`document.querySelector(${JSON.stringify(selector)}).scrollIntoView({block:'center'})`);
+    await shot(`scratchpad-${key}-${width}`);
+   }
    if(id==='mo-o2'||id==='atom-ion-radii'){
     assert.match(light.energy.replace(/[\u2066-\u2069]/g,''),id==='mo-o2'?/BO = \(8 − 4\) \/ 2 = 2.*2 unpaired/:/Na154 pmNa⁺116 pmCl99 pmCl⁻167 pm/);
     await js(`document.querySelector(${JSON.stringify(selector)}).scrollIntoView({block:'center'})`);

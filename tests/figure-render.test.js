@@ -15,10 +15,11 @@ for(const d of fs.readdirSync(process.cwd()))if(d.startsWith('.figrender-'))fs.r
 const tmp=fs.mkdtempSync(path.join(process.cwd(),'.figrender-'));
 const esbuild=await import('esbuild');
 await esbuild.build({
- entryPoints:['figures-orbital-guide.jsx','figures-nano-concepts.jsx','figures-gc1.jsx','figures-gc1-visual.jsx','figures-nano-visual.jsx','figures-nano-pv.jsx','figures-nano-pv-materials.jsx','figures-84102-visual.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx','figures-gc2-visual-e45.jsx','figures-gc2-visual-e6.jsx','figures-gc2-visual-e7.jsx','figures-gc2-visual-e8.jsx','figures-gc2-visual-e9.jsx','figures-gc2-visual-e10.jsx','figures-gc2-visual-e11.jsx','figures-gc2-visual-kinetics.jsx','figures-gc2-visual-e12.jsx','figures-gc2-visual-e13.jsx','figures-gc2-visual-e1b.jsx','figures-gc2-visual-e2b.jsx','figures-gc2-visual-e3b.jsx','figures-gc2-visual-e4b.jsx','figures-gc2-visual-e5b.jsx','figures-gc2-visual-e6b.jsx','figures-gc2-visual-e7b.jsx','figures-gc2-visual-e8b.jsx','figures-gc2-visual-e9b.jsx','figures-gc2-visual-e11b.jsx','figures-gc2-visual-e12b.jsx','figures-gc2-visual-e13b.jsx','figures-ss6-visual.jsx','figures-ss9.jsx','figures-ss10.jsx','figures-ss11.jsx','figures-ss12.jsx','figures-ss13.jsx','figures-inorg15.jsx'].map(f=>'src/'+f),
+ entryPoints:['figures-core.jsx','figures-orbital-guide.jsx','figures-nano-concepts.jsx','figures-gc1.jsx','figures-gc1-visual.jsx','figures-nano-visual.jsx','figures-nano-pv.jsx','figures-nano-pv-materials.jsx','figures-84102-visual.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx','figures-gc2-visual-e45.jsx','figures-gc2-visual-e6.jsx','figures-gc2-visual-e7.jsx','figures-gc2-visual-e8.jsx','figures-gc2-visual-e9.jsx','figures-gc2-visual-e10.jsx','figures-gc2-visual-e11.jsx','figures-gc2-visual-kinetics.jsx','figures-gc2-visual-e12.jsx','figures-gc2-visual-e13.jsx','figures-gc2-visual-e1b.jsx','figures-gc2-visual-e2b.jsx','figures-gc2-visual-e3b.jsx','figures-gc2-visual-e4b.jsx','figures-gc2-visual-e5b.jsx','figures-gc2-visual-e6b.jsx','figures-gc2-visual-e7b.jsx','figures-gc2-visual-e8b.jsx','figures-gc2-visual-e9b.jsx','figures-gc2-visual-e11b.jsx','figures-gc2-visual-e12b.jsx','figures-gc2-visual-e13b.jsx','figures-ss6-visual.jsx','figures-ss9.jsx','figures-ss10.jsx','figures-ss11.jsx','figures-ss12.jsx','figures-ss13.jsx','figures-inorg15.jsx'].map(f=>'src/'+f),
  outdir:tmp,bundle:true,format:'esm',platform:'node',logLevel:'silent',
  jsxFactory:'bidiElement',jsxFragment:'React.Fragment',external:['react'],
 });
+const {C,figurePalette}=await import(path.join(tmp,'figures-core.js'));
 const {Figure:Gc1Figure}=await import(path.join(tmp,'figures-gc1.js'));
 const {radiiFigures}=await import(path.join(tmp,'figures-radii.js'));
 const {lewisFigures}=await import(path.join(tmp,'figures-lewis.js'));
@@ -129,16 +130,20 @@ test('GC2 figure text: every Latin or numeric run inside a Hebrew line is isolat
  assert.deepEqual(bad,[],'a Latin or numeric run sits bare inside Hebrew text');
 });
 
-test('figure colour keys all exist in the shared palette C',()=>{
- const core=fs.readFileSync(new URL('../src/figures-core.jsx',import.meta.url),'utf8');
- const m=core.match(/export const C=\{([^}]*)\}/);
- assert.ok(m,'palette C found in figures-core.jsx');
- const keys=new Set([...m[1].matchAll(/([A-Za-z]+):/g)].map(x=>x[1]));
+test('figure colour keys exist in the legacy or theme-aware palette',()=>{
+ const paletteCss=fs.readFileSync(new URL('../src/figure-palette.css',import.meta.url),'utf8');
+ for(const [key,value] of Object.entries(figurePalette)){
+  const match=value.match(/^var\((--figure-[a-z-]+), (#[0-9a-f]{6})\)$/);
+  assert.ok(match,'theme token for '+key);
+  assert.ok(paletteCss.includes(match[1]+':'),'Scratchpad value for '+key);
+  if(Object.hasOwn(C,key))assert.equal(match[2],C[key],'original dark fallback for '+key);
+ }
  const dir=path.join(process.cwd(),'src');
  for(const f of fs.readdirSync(dir).filter(f=>f.endsWith('.jsx'))){
   const src=fs.readFileSync(path.join(dir,f),'utf8');
   if(!src.includes('figures-core'))continue;
-  for(const u of src.matchAll(/\bC\.([A-Za-z]+)/g))assert.ok(keys.has(u[1]),f+' uses undefined colour key C.'+u[1]);
+  for(const u of src.matchAll(/\bC\.([A-Za-z]+)/g))assert.ok(Object.hasOwn(C,u[1]),f+' uses undefined colour key C.'+u[1]);
+  if(src.includes('figurePalette as Paint'))for(const u of src.matchAll(/\bPaint\.([A-Za-z]+)/g))assert.ok(Object.hasOwn(figurePalette,u[1]),f+' uses undefined colour key Paint.'+u[1]);
  }
 });
 

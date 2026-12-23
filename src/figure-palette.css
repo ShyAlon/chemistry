@@ -1,0 +1,23 @@
+/* Figures opt in after adopting the semantic palette in figure-palette.js.
+   This screen-only override is inherited by the art and controls, not the page. */
+@media screen {
+ [data-theme='scratchpad'] figure.figure-block[data-scratchpad-art] {
+  --figure-canvas:#fff9e5;--figure-edge:#91733b;--figure-control:#f8edca;--figure-action:#21568e;
+  --figure-ink:#19243b;--figure-muted:#475569;--figure-axis:#596779;
+  --figure-guide:#596779;--figure-surface:#e0effc;--figure-subdued:#475569;--figure-warning:#a12c46;
+  --figure-s-label:#885000;--figure-s-band:#b78125;
+  --figure-p-label:#21568e;--figure-p-band:#163b67;
+  --figure-bonding:#00645f;--figure-antibonding:#a12c46;
+  --figure-phase-plus-fill:#e0effc;--figure-phase-plus-edge:#21568e;
+  --figure-phase-minus-fill:#fae7bc;--figure-phase-minus-edge:#885000;
+  --figure-electron:#00645f;
+  --accent:var(--figure-action);--muted:var(--figure-muted);
+  color:var(--figure-ink);background:var(--figure-canvas);border-color:var(--figure-edge);
+ }
+ [data-theme='scratchpad'] figure.figure-block[data-scratchpad-art] :is(figcaption p,figcaption li,figcaption dd) {color:var(--figure-muted)}
+ [data-theme='scratchpad'] figure.figure-block[data-scratchpad-art] :is(figcaption a,figcaption .source-trigger) {color:var(--accent)}
+ [data-theme='scratchpad'] figure.figure-block[data-scratchpad-art] :is(.fig-zoom,.anim-btn) {color:var(--accent);background:var(--figure-control);border-color:var(--figure-edge)}
+ [data-theme='scratchpad'] figure.figure-block[data-scratchpad-art] :is(.fig-zoom,.anim-btn):is(:hover,:focus-visible):not(:disabled) {color:var(--figure-ink);border-color:var(--accent)}
+ [data-theme='scratchpad'] figure.figure-block[data-scratchpad-art] .anim-param-val {color:var(--accent)}
+ [data-theme='scratchpad'] figure.figure-block[data-scratchpad-art] .anim-params {border-color:var(--figure-edge)}
+}

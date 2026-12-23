@@ -10,12 +10,14 @@ const root=resolve(process.env.DIST_DIR||'dist-test');
 const out=process.env.THEME_SCREENSHOTS;
 if(out)await mkdir(out,{recursive:true});
 const types={'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.webmanifest':'application/manifest+json'};
+let holdP17;
 const server=createServer(async(req,res)=>{
  try{
   const url=new URL(req.url,'http://localhost');
   if(!url.pathname.startsWith('/chemistry/'))throw Error('Outside app base');
   const file=resolve(root,decodeURIComponent(url.pathname.slice(11))||'index.html');
   if(!file.startsWith(root+'/'))throw Error('Outside app base');
+  if(/\/P17-[A-Za-z0-9_-]+\.js$/.test(file)){res.setHeader('Cache-Control','no-store');if(holdP17)await holdP17;}
   const data=await readFile(file);res.setHeader('Content-Type',types[extname(file)]||'application/octet-stream');res.end(data);
  }catch{res.statusCode=404;res.end('Not found')}
 });
@@ -91,6 +93,24 @@ try{
  }
  await go('course/84102/P1');await shown('.topic-page .tabs button:nth-child(4)');await click('.topic-page .tabs button:nth-child(4)');await shown('.topic-formulas .ref-items > div > dt');
  assert.ok(await readable('.topic-formulas .ref-items > div > dt','.ref-topic'),'lesson formula labels remain readable on the shared dark info card');
+ for(const width of [390,1280]){
+  await size(width,900);
+  let releaseP17;
+  holdP17=new Promise(r=>releaseP17=r);
+  try{
+   await call('Page.navigate',{url:origin+`/chemistry/?cold-route-loader=${width}#course/84102/P17`});
+   await shown('.app > main.route-loading[role=status][aria-live=polite]');
+   const loader=await js(`(()=>{const el=document.querySelector('.route-loading'),s=getComputedStyle(el);return [s.backgroundColor,s.borderTopWidth,s.color,getComputedStyle(el.parentElement).color]})()`);
+   assert.equal(loader[0],'rgba(0, 0, 0, 0)',`Scratchpad loading status is transparent at ${width}px`);
+   assert.equal(loader[1],'0px');assert.equal(loader[2],loader[3],'loading text inherits themed ink');
+   await fits('pending route at '+width);await shot('scratchpad-route-loading-'+width);
+  }finally{releaseP17();holdP17=null;}
+  await shown('.topic-page h1');
+  assert.ok(await js("!document.querySelector('.route-loading')"),'loading status goes away when lesson is ready');
+  await go('planner');await shown('.app > main.planner .planner-form');
+  assert.equal(await js("getComputedStyle(document.querySelector('.app > main.planner')).backgroundColor"),'rgb(16, 24, 39)','a real dark workspace keeps its panel');
+  await shot('scratchpad-planner-dark-'+width);
+ }
  await choose('academic');assert.equal(await js("getComputedStyle(document.documentElement).colorScheme"),'dark');await choose('classic');
  await choose('scratchpad');
  const pilot=[

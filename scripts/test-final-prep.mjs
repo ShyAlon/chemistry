@@ -1,3 +1,4 @@
+import {deepTest} from './lib/test-lanes.mjs';
 import {reloadDocument} from './browser-page.mjs';
 import catalogueSource from '#catalogue';
 import {spawn} from 'node:child_process';
@@ -59,6 +60,11 @@ try{
 
 // Appended to the shared local-only Chromium harness by the construction step.
  const {finalPrep84101:layer,finalPrepExam:problems}=await import('../src/final-prep-84101.js');
+ const fullStudy=deepTest('study');
+ const testedProblems=fullStudy?problems:problems.filter(p=>p.id==='E10');
+ assert.ok(testedProblems.length,'representative exam problem must exist');
+ const testedLessons=fullStudy?Object.entries(layer):[['G10',layer.G10]];
+ assert.ok(testedLessons.every(([,lesson])=>lesson),'representative lesson must exist');
  const prior=JSON.stringify({G1:{complete:true,answers:{1:{correct:true}}},G10:{complete:true,score:2,answers:{2:{correct:true}}},G15:{answers:{1:{correct:true}}}});
  const assertWidth=async label=>assert.ok(await js('document.documentElement.scrollWidth<=innerWidth+1'),label+' page overflow');
  for(const [width,height] of [[1280,900],[390,844],[320,844]]){
@@ -70,7 +76,7 @@ try{
   assert.equal(await js(`document.querySelectorAll('.practice-session-card').length`),20);
   assert.ok(await js(`Array.from(document.querySelectorAll('.practice-session-card h2')).some(h=>h.textContent.includes('אותו משקל'))`));
   await assertWidth('exam list '+width);await shot('final-prep-exam-list-'+width);
-  for(const p of problems){
+  for(const p of testedProblems){
    await js(`Array.from(document.querySelectorAll('.practice-session-card')).find(c=>c.querySelector('h2').textContent===${JSON.stringify(p.title)}).querySelector('button').click()`);await ready('.exam-given');
    assert.equal(await js(`document.querySelectorAll('.exam-part').length`),3);
    assert.equal(await js(`document.querySelectorAll('.exam-part .solution').length`),0,'solutions hidden before attempt');
@@ -83,7 +89,7 @@ try{
    if(p.id==='E10'&&width!==320){await js(`document.querySelector('.exam-part').scrollIntoView({block:'start'});scrollBy(0,-100)`);await shot('final-prep-inverse-solution-'+width);await js(`document.querySelectorAll('.exam-part')[1].scrollIntoView({block:'start'});scrollBy(0,-100)`);await shot('final-prep-inverse-check-'+width);}
    await js(`document.querySelector('.practice-session-heading button').click()`);await ready('.practice-session-grid');
   }
-  for(const [id,add] of Object.entries(layer)){
+  for(const [id,add] of testedLessons){
    await call('Page.navigate',{url:origin+'/chemistry/index.html#course/84101/'+id});await ready('.theory');
    assert.ok(await js(`document.querySelector('.theory').textContent.includes('הכנה למבחן')`));
    for(const b of add.theory){
@@ -132,5 +138,5 @@ try{
   }
  }
  assert.deepEqual(exceptions,[],'No runtime exceptions');
- console.log('FINAL PREP PASSED: 320/390/1280 layouts; all 24 new exam-part reveals; all 14 worked-example reveals; all new equations; four real numeric submissions, unit selection and persisted answers after reload; unowned legacy answers preserved without assignment; calculated Boyle figure; no external requests or live models.');
+ console.log('FINAL PREP PASSED: 320/390/1280 layouts; '+testedProblems.length+'/'+problems.length+' exam problems; '+testedLessons.length+'/'+Object.keys(layer).length+' lesson routes; solution reveals, numeric scoring, unit selection and saved answers after reload; no external requests or live models.');
 }finally{ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}

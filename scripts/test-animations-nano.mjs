@@ -1,5 +1,8 @@
+import {deepTest} from './lib/test-lanes.mjs';
 import {createServer} from 'node:http';import {readFile,writeFile,mkdtemp,rm} from 'node:fs/promises';import path from 'node:path';import {tmpdir} from 'node:os';import {launchChrome} from './launch-chrome.mjs';
 import assert from 'node:assert/strict';const out=path.resolve(process.env.DIST_DIR||'dist-test');
+if(!deepTest('animations'))console.log('Topic animation pack not selected; shared animation smoke is in test-animations.');
+else{
 const s=createServer(async(q,r)=>{try{let u=new URL(q.url,'http://l').pathname.replace(/^\/chemistry/,'')||'/index.html';if(u==='/')u='/index.html';r.setHeader('Content-Type',({'.html':'text/html','.js':'text/javascript','.css':'text/css'})[path.extname(u)]||'application/octet-stream');r.end(await readFile(path.join(out,u)))}catch{r.statusCode=404;r.end('')}});
 await new Promise(r=>s.listen(0,'127.0.0.1',r));
 const profile=await mkdtemp(path.join(tmpdir(),'chem-animation-'));
@@ -81,3 +84,4 @@ await import('./test-animations-mo.mjs');
 await import('./test-animations-mo-hetero.mjs');
 
 await import('./test-nano-pv.mjs');
+}

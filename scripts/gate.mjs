@@ -6,11 +6,15 @@
 // checks them after (content-freeze), so a step that mutates content fails the gate.
 //   node scripts/gate.mjs              full gate
 //   node scripts/gate.mjs --fast       unit tests, rules, coverage, release-output tests only (no builds or browsers)
+//   node scripts/gate.mjs --deep       run every deep browser pack regardless of changed paths
+//   node scripts/gate.mjs --base SHA   choose packs against a known base (default: origin/main)
 //   node scripts/gate.mjs --list       print the steps
 //   node scripts/gate.mjs --only npm-test,snapshot
 // It does NOT refresh the snapshot. A stale snapshot fails with the command to run, because refreshing it automatically
 // would make the check pass by rewriting its own evidence. It does not change CI: CI keeps its own workflow and cost.
 import fs from 'node:fs';
+import {selectLocalTestLanes} from './select-test-lanes.mjs';
+import {formatTestLanes,laneNames} from './lib/test-lanes.mjs';
 import path from 'node:path';
 import {spawnSync,execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
@@ -30,7 +34,6 @@ const steps=[
  {id:'solution-overflow',...sh('node scripts/check-solution-overflow.mjs'),hint:'a worked solution clips text at 320/390 px: fix the wrapping or keep a scroll fallback'},
  {id:'browser',...sh('npm run test:browser',{DIST_DIR:'dist-test'})},
  {id:'nano-lessons',...sh('node scripts/test-nano-lessons.mjs',{DIST_DIR:'dist-test'})},
- {id:'concept-pills',...sh('node scripts/test-concept-pills.mjs',{DIST_DIR:'dist-test'})},
  {id:'lazy-loading',...sh('node scripts/test-lazy-loading.mjs',{DIST_DIR:'dist-test'})},
  {id:'pwa',...sh('npm run test:pwa',{DIST_DIR:'dist-test'})},
  {id:'practice',...sh('npm run test:practice',{DIST_DIR:'dist-test'})},
@@ -44,6 +47,10 @@ const arg=n=>{const i=process.argv.indexOf('--'+n);return i<0?null:process.argv[
 if(process.argv.includes('--list')){for(const s of steps)console.log((s.fast?'fast  ':'full  ')+s.id.padEnd(22)+s.cmd);process.exit(0)}
 let run=process.argv.includes('--fast')?steps.filter(s=>s.fast):steps;
 if(arg('only')){const ids=arg('only').split(',');const bad=ids.filter(i=>!steps.some(s=>s.id===i));if(bad.length){console.error('unknown step '+bad);process.exit(2)}run=steps.filter(s=>ids.includes(s.id))}
+if(process.argv.includes('--base')&&!arg('base')){console.error('--base needs a commit or ref');process.exit(2)}
+const selected=process.argv.includes('--deep')?{lanes:[...laneNames],reason:'explicit deep gate'}:selectLocalTestLanes(arg('base')??undefined);
+const profile=formatTestLanes(selected.lanes);
+if(run.some(s=>s.id==='browser'||['papers','practice','final-prep'].includes(s.id)))console.log('Browser profile: '+profile+' ('+selected.reason+'). Routine checks always run.');
 const git=(...a)=>execFileSync('git',a,{cwd:root,encoding:'utf8'}).trim();
 const dirty=git('status','--porcelain','--untracked-files=no').split('\n').filter(Boolean);
 console.log('commit '+git('rev-parse','HEAD')+'\ntree   '+git('rev-parse','HEAD^{tree}')+(dirty.length?'\nWARNING: '+dirty.length+' tracked file(s) differ from HEAD; this is not an exact-commit result':''));
@@ -54,7 +61,7 @@ const rec=freeze('record');if(rec.status!==0){console.error(rec.stdout+rec.stder
 const results=[];
 for(const s of run){
  const t0=Date.now();const log=path.join(logDir,s.id+'.log');
- const r=spawnSync('bash',['-c',s.cmd],{cwd:root,env:{...process.env,...s.env},encoding:'utf8',maxBuffer:1<<28});
+ const r=spawnSync('bash',['-c',s.cmd],{cwd:root,env:{...process.env,CHEMISTRY_TEST_LANES:profile,...s.env},encoding:'utf8',maxBuffer:1<<28});
  fs.writeFileSync(log,(r.stdout||'')+(r.stderr||''));
  const sec=Math.round((Date.now()-t0)/1000);
  results.push({id:s.id,code:r.status,sec,log,hint:s.hint});

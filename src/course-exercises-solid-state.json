@@ -765,6 +765,48 @@
    ]
   },
   {
+   "id": "ta11",
+   "title": "תרגול 11: פגמים גבישיים",
+   "rows": [
+    {
+     "ref": "Q1",
+     "label": "תרגיל 1: שיעור אתרים ריקים בנחושת, סעיפים א–ב",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "SS13",
+       "kind": "worked",
+       "id": "1"
+      }
+     ]
+    },
+    {
+     "ref": "Q2",
+     "label": "תרגיל 2: אנתלפיית יצירה באירידיום",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "SS13",
+       "kind": "worked",
+       "id": "2"
+      }
+     ]
+    },
+    {
+     "ref": "Q3",
+     "label": "תרגיל 3: בחירת חומר מעקומות מתיחה, סעיפים א–ב",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "SS13",
+       "kind": "worked",
+       "id": "3"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "quiz1",
    "title": "בוחן 1: גרסת תרגול",
    "rows": [

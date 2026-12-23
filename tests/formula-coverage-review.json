@@ -2,6 +2,112 @@
  "version": 1,
  "scope": "Reviewed repaired records, affected contexts and the 29 supplied-handout display rows. Legacy hashes prevent unreviewed changes; they do not certify old legend completeness.",
  "reviewed": {
+  "solid-state/SS13/theory/10": {
+   "expression": "ΔG = ΔH − T·ΔS",
+   "contextDigest": "e8f927569ae3909fa8eb654ca2ee75426e4a2ecd3a558451343bdf848cd80124",
+   "bindings": {
+    "ΔG": "ss13:dG",
+    "ΔH": "ss13:dH",
+    "T": "T",
+    "ΔS": "ss13:dS"
+   },
+   "literals": [],
+   "allowedSymbols": [
+    "ss13:dG",
+    "ss13:dH",
+    "T",
+    "ss13:dS"
+   ],
+   "note": "Explicit SS13 symbol bindings and function notation; independent lesson review remains separate."
+  },
+  "solid-state/SS13/theory/12": {
+   "expression": "fᵥ = nᵥ/N = A·exp(−ΔHᵥ/(k_B·T))",
+   "contextDigest": "e8f927569ae3909fa8eb654ca2ee75426e4a2ecd3a558451343bdf848cd80124",
+   "bindings": {
+    "fᵥ": "ss13:fv",
+    "nᵥ": "ss13:nv",
+    "N": "ss13:sites",
+    "A": "ss13:pref",
+    "ΔHᵥ": "ss13:dHv",
+    "k_B": "ss13:kB",
+    "T": "T"
+   },
+   "literals": [
+    {
+     "text": "exp",
+     "kind": "function"
+    }
+   ],
+   "allowedSymbols": [
+    "ss13:fv",
+    "ss13:nv",
+    "ss13:sites",
+    "ss13:pref",
+    "ss13:dHv",
+    "ss13:kB",
+    "T"
+   ],
+   "note": "Explicit SS13 symbol bindings and function notation; independent lesson review remains separate."
+  },
+  "solid-state/SS13/theory/15": {
+   "expression": "ΔHᵥ = k_B·ln(f₂/f₁)/(1/T₁ − 1/T₂)",
+   "contextDigest": "e8f927569ae3909fa8eb654ca2ee75426e4a2ecd3a558451343bdf848cd80124",
+   "bindings": {
+    "ΔHᵥ": "ss13:dHv",
+    "k_B": "ss13:kB",
+    "f₂": "ss13:f2",
+    "f₁": "ss13:f1",
+    "T₁": "ss13:t1",
+    "T₂": "ss13:t2"
+   },
+   "literals": [
+    {
+     "text": "ln",
+     "kind": "function"
+    }
+   ],
+   "allowedSymbols": [
+    "ss13:dHv",
+    "ss13:kB",
+    "ss13:f2",
+    "ss13:f1",
+    "ss13:t1",
+    "ss13:t2"
+   ],
+   "note": "Explicit SS13 symbol bindings and function notation; independent lesson review remains separate."
+  },
+  "solid-state/SS13/theory/25": {
+   "expression": "σ = F/A₀",
+   "contextDigest": "e8f927569ae3909fa8eb654ca2ee75426e4a2ecd3a558451343bdf848cd80124",
+   "bindings": {
+    "σ": "ss13:stress",
+    "F": "ss13:force",
+    "A₀": "ss13:area"
+   },
+   "literals": [],
+   "allowedSymbols": [
+    "ss13:stress",
+    "ss13:force",
+    "ss13:area"
+   ],
+   "note": "Explicit SS13 symbol bindings and function notation; independent lesson review remains separate."
+  },
+  "solid-state/SS13/theory/26": {
+   "expression": "ε = ΔL/L₀",
+   "contextDigest": "e8f927569ae3909fa8eb654ca2ee75426e4a2ecd3a558451343bdf848cd80124",
+   "bindings": {
+    "ε": "ss13:strain",
+    "ΔL": "ss13:extension",
+    "L₀": "ss13:length"
+   },
+   "literals": [],
+   "allowedSymbols": [
+    "ss13:strain",
+    "ss13:extension",
+    "ss13:length"
+   ],
+   "note": "Explicit SS13 symbol bindings and function notation; independent lesson review remains separate."
+  },
   "84102/P17/סדר אופי s": {
    "expression": "יותר אופי s: אורביטלי sp, אחריהם sp² ולבסוף sp³",
    "contextDigest": "bcaeb43dc7027b31c0021802198fd43ba358aacdf9f5bb37fa524e8859624474",
@@ -10619,6 +10725,25 @@
   "תמיסות: פירוק נוסף ומטען נשמר/19": "b55cd2394eae49d4b18c7ea00c8bba9e845d9a6f921fc50630ac8c0c084ae00e"
  },
  "definitionDigests": {
+  "ss13:dG": "6a71e83d2b6f6ed28e1deaf63ab31ab6ab6fc81aa74b58042c26c02a97269001",
+  "ss13:dH": "753f5b0debe2e48b7fe025c0dfc8b3bf3cfb74df5c95a440aba94f4fe2c071e0",
+  "ss13:dS": "291bd69535cb3c7001a4908afaeb3e73f5eb494d54dba0b863083f860e39127d",
+  "ss13:fv": "b5795ef8cff67c8dfa40bddb620e6c3758727bbb585e2d7c6a4741eb9c4df17c",
+  "ss13:nv": "831847a8ebf55c9a89b5c105273a01cf57bcc123e631572255e2647d3367d2a1",
+  "ss13:sites": "b603a1079f44f282d64a3187e1b337e1fc9ff6d6cc5547f509a40a71a0d0c972",
+  "ss13:pref": "7b48026aa960201e9e7360228f24afd5a8ca3189a4cd6ea48a747df14f3eb893",
+  "ss13:dHv": "305645d5c8a0ac7926a1ada9669c0b38e4f41aae6270f7535dadf60fb8a7383e",
+  "ss13:kB": "401215230ecc5e55d6fe6da902049a4fcd46bc153e9a350b1bf2219282497526",
+  "ss13:f2": "8d86d51b0a025f827f0d5d180f0a2ae8e710aa8d4cb0f8451c402171336e0524",
+  "ss13:f1": "c506aeb46401342d42fb5616d6b6acefaf186e66f98584fb4f14b812dd876bde",
+  "ss13:t1": "9a9ea489d7dab3443214dc7fe0e204957bedeadc1014492a09171740734e4a27",
+  "ss13:t2": "9b2322353e73d4ab4c9ac08e2062fb2635b084f2da94caf0194b2c2e543d69cc",
+  "ss13:stress": "edb49a1b1e59f5fc0341a3503cb7c09ff2afd1bf90a801312e567288b6cc25cb",
+  "ss13:force": "5d5cb204a075cb4c2a3d60b1ba2cec76cbce37dc068d74a1f03a74dc7649eeb0",
+  "ss13:area": "b44b6d3476896c6c2a5f525e5960115244ef534b75cf465cc1bdb79c7b192cc9",
+  "ss13:strain": "cf14f5e3bb1c2b1cd4e5cfb98c4c60aba9832d977a898aa53037317a44b88b98",
+  "ss13:extension": "e05cc2bb93e736d02efa454e4b1c0362801e22a848cdc9a4076e4275ede6adeb",
+  "ss13:length": "f818daea4f39c7e7e4bd43397838edf7cfc1e2320c9794f5bb0f72449ba791b6",
   "a, b": "d0e410a6201e96b34f9b843ee7e2e91198e3ecae6ac5f0c23ed0fc6dc6d9def7",
   "A#3": "24a193c56156f898f936010d3055f172e05f768271c0658c485ab0b6b4d3d856",
   "b#3": "46135db28302fa28854efb88f1032947d5b41ee40f413801547f7249db4b0d18",

@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import catalogue from './content-store.mjs';
 import {courses,constants} from '../src/reference-formulas.js';
 import {formulaMetadata,exerciseFormulaContexts} from '../src/formula-metadata.js';
-import {SYMBOLS} from '../src/symbol-defs.js';
+import {solidStateSymbolDefinitions as SYMBOLS} from '../src/ss13-symbols.js';
 import {professorFormulaGroups} from '../src/professor-formulas-84101.js';
 import {resolveConstants} from '../src/constants.js';
 const canonical=x=>Array.isArray(x)?x.map(canonical):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,canonical(x[k])])):x;

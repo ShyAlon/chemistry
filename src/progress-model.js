@@ -1,5 +1,5 @@
 // Existing outcomes only. No visits, drafts or analytics.
-export const SCHEMA=1,MAX_RECORDS=104,clone=x=>structuredClone(x);
+export const SCHEMA=1,MAX_RECORDS=105,clone=x=>structuredClone(x);
 // Nano's rewritten quizzes start a new storage generation, without changing
 // lesson IDs, question IDs, or the keys and records of any other course.
 export const NANO_PROGRESS_SUFFIX='~v2';

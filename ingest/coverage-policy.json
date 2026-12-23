@@ -225,6 +225,16 @@
     "package-lock.json"
    ]
   },
+  "solid-state/SS13": {
+   "roots": [
+    "figures-ss13.jsx",
+    "SS13Formula.jsx"
+   ],
+   "extraFiles": [
+    "package.json",
+    "package-lock.json"
+   ]
+  },
   "general-chemistry-2/E10": {
    "roots": [
     "figures.jsx",

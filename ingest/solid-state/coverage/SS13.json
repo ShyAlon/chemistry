@@ -1,0 +1,402 @@
+{
+ "schema": 2,
+ "course": "solid-state",
+ "topic": "SS13",
+ "source": {
+  "sha256": "65e79605bc8c718ea13cd0c93aa039df32de74211056a143c4b93b761af4a782",
+  "kind": "multi-file-deck",
+  "pageCount": 20,
+  "locatorScheme": "deck-page: physical PDF pages; footer numbers are not locators. Per-page imageSha256 = SHA-256 of the 100-dpi PNG render (pdftoppm -r 100 -png). source.sha256 = sha256(JSON.stringify(source.files)).",
+  "files": [
+   {
+    "file": "TA 11 - defects.pdf",
+    "sha256": "e194b0f6bad45f5b972662affcd960d6acf59a61335df4e70523b2e0486af1ab",
+    "pages": "1-20",
+    "firstPage": 1
+   }
+  ]
+ },
+ "authoredBy": [
+  "ss13-lesson-author"
+ ],
+ "semanticReview": {
+  "status": "done",
+  "reviewer": "ss13-independent-review",
+  "sourceSha256": "65e79605bc8c718ea13cd0c93aa039df32de74211056a143c4b93b761af4a782",
+  "contentSha256": "a79b02a11d84b623d4ca5ef3aa48726f4b8ce84ff66e425ca2e327b9211503a0",
+  "unitMapSha256": "a3b62cf438851196936e70251005f8d992e2d9d340949702b3e78639a9d1158d",
+  "figuresSha256": "baf52041fe50582e6bba19f42cc831cba6f4945c0b62e0eb87ecdb3905e56cbb",
+  "adminPagesAttested": []
+ },
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "5e8c1fd52ec2ec1066b830fb64b9f26fe4461b9742bcfa43fca363da07892ff2",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "title",
+     "disposition": "admin",
+     "label": "Recitation opening and title",
+     "rationale": "Opening identification; the pictured material is mapped separately on this page."
+    },
+    {
+     "id": "p01.u2",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Opening illustrations of point defects and grain boundaries",
+     "targets": [
+      "theory:SS13-point-art",
+      "theory:SS13-extended-art",
+      "theory:SS13-planar"
+     ],
+     "rationale": "Original teaching figures and explanation replace the source images."
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "7673baef52718fbabd10049c3a01f97f14d9e77e623c64c9e49737a563a8fe2e",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Definition and complementary defect classifications",
+     "targets": [
+      "theory:SS13-axes"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "f42df3bb6e976625db4de60bccac6ffe112e3de3148a91d8707f27f20e5f898b",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "figure",
+     "disposition": "corrected",
+     "label": "Image-only taxonomy: point, line, planar and volume examples",
+     "targets": [
+      "theory:SS13-axes",
+      "theory:SS13-definitions",
+      "theory:SS13-schottky",
+      "theory:SS13-frenkel",
+      "theory:SS13-dislocations",
+      "theory:SS13-line-more",
+      "theory:SS13-planar",
+      "theory:SS13-volume"
+     ],
+     "rationale": "Distinguishes a planar twin boundary from a finite twinned region; thermal vibrations are not a permanent volume defect."
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "imageSha256": "7ded004881000813893c4c38d01055bfc6d21a82cf1e8354ddc23ae28bc88e96",
+   "units": [
+    {
+     "id": "p04.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "Three kinds of point defects",
+     "targets": [
+      "theory:SS13-definitions",
+      "theory:SS13-point-art"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "imageSha256": "39f76083ad48f789473f43e4874b1d02e876f2cb869f6238d7ee62ad06fabc53",
+   "units": [
+    {
+     "id": "p05.u1",
+     "kind": "concept",
+     "disposition": "corrected",
+     "label": "Charge-neutral set of ionic vacancies",
+     "targets": [
+      "theory:SS13-schottky",
+      "theory:SS13-ionic-art"
+     ],
+     "rationale": "Equal counts apply to the illustrated 1:1 salt, not generally. Formation enthalpies must state whether per neutral set or per vacancy."
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "imageSha256": "04702c66db7a1f5f0ffd04510be9820971bb862fd35d388558a246d986c4fe15",
+   "units": [
+    {
+     "id": "p06.u1",
+     "kind": "concept",
+     "disposition": "corrected",
+     "label": "Vacancy plus interstitial from ion movement",
+     "targets": [
+      "theory:SS13-frenkel",
+      "theory:SS13-ionic-art"
+     ],
+     "rationale": "Makes the original site visibly empty and qualifies the additive enthalpy expression when the interaction is neglected."
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "imageSha256": "b88a7e04cfb30479b37121ff87bf2d53f58a17827dc0e30e666816266a57c3d9",
+   "units": [
+    {
+     "id": "p07.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Energy balance and nonzero equilibrium vacancy fraction",
+     "targets": [
+      "theory:SS13-gibbs",
+      "theory:SS13-gibbs-eq",
+      "theory:SS13-energy-art"
+     ],
+     "rationale": "Uses Gibbs free energy consistently at fixed temperature and pressure, with an original schematic."
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "imageSha256": "21c030b7941b7df1d1c25aa5b5873a9d5be47716dc9986a09d76133cba157311",
+   "units": [
+    {
+     "id": "p08.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "Dilute vacancy fraction, notation, units and temperature trend",
+     "targets": [
+      "theory:SS13-fraction",
+      "theory:SS13-fraction-legend"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "imageSha256": "94f962b740f3cc8b73ea4e0dcfeca0fb465174cd23877cf95ee4fce2364311e6",
+   "units": [
+    {
+     "id": "p09.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "Copper at two temperatures, both subparts and all givens",
+     "targets": [
+      "worked:1"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "imageSha256": "5f6c36fea8d63f46745cfc2d77f474c17c26238e93eb2d1ac72507ada2127b47",
+   "units": [
+    {
+     "id": "p10.u1",
+     "kind": "exercise",
+     "disposition": "corrected",
+     "label": "Independent calculation of the two copper fractions",
+     "targets": [
+      "worked:1"
+     ],
+     "rationale": "The full Kelvin conversion and stated constant give 2.15 × 10⁻¹⁸ at 20 °C; retain 1.66 × 10⁻⁴ near melting."
+    }
+   ]
+  },
+  {
+   "page": 11,
+   "imageSha256": "2f00ff412551842aa2d9f66242ccca51740f5092105810bc7bbf2e96620eb829",
+   "units": [
+    {
+     "id": "p11.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "Iridium temperature and fraction rows",
+     "targets": [
+      "worked:2"
+     ]
+    },
+    {
+     "id": "p11.u2",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "Compute iridium vacancy formation enthalpy",
+     "targets": [
+      "worked:2"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 12,
+   "imageSha256": "f3151c0f5d9b3fab772607b07fdb12e9ba609a9bb272da7d09d84907f6845e0c",
+   "units": [
+    {
+     "id": "p12.u1",
+     "kind": "equation",
+     "disposition": "corrected",
+     "label": "Ratio method and worked numerical result",
+     "targets": [
+      "theory:SS13-inverse",
+      "theory:SS13-inverse-eq",
+      "worked:2"
+     ],
+     "rationale": "The ratio is taken before applying the natural logarithm; the final result remains 1.50 eV per vacancy."
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "imageSha256": "a3881127b56a523ba157ad36f62a4b875d94c99cd6e709b1915bd6d649d3754f",
+   "units": [
+    {
+     "id": "p13.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Edge and screw dislocations and plastic deformation",
+     "targets": [
+      "theory:SS13-dislocations",
+      "theory:SS13-edge-art"
+     ],
+     "rationale": "Original section schematic marks the termination of the extra atomic half-plane."
+    }
+   ]
+  },
+  {
+   "page": 14,
+   "imageSha256": "3fdf7a8c689072cf7be89213e3b9a3f998411641fdd00e4d0d0794be2edb1b06",
+   "units": [
+    {
+     "id": "p14.u1",
+     "kind": "concept",
+     "disposition": "adapted",
+     "label": "Grain boundaries and finite-volume defects",
+     "targets": [
+      "theory:SS13-planar",
+      "theory:SS13-volume",
+      "theory:SS13-extended-art"
+     ],
+     "rationale": "Uses original explanatory diagrams and preserves the polycrystalline copper and metal rivet contexts in words."
+    }
+   ]
+  },
+  {
+   "page": 15,
+   "imageSha256": "2e15da1ff7a011e1ed92b8274085ce876406cb2b62d9fc9333ec65731c267eb0",
+   "units": [
+    {
+     "id": "p15.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "Engineering stress and strain, units and curve regions",
+     "targets": [
+      "theory:SS13-stress",
+      "theory:SS13-strain",
+      "theory:SS13-units",
+      "theory:SS13-curve",
+      "theory:SS13-neck",
+      "theory:SS13-curve-art"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 16,
+   "imageSha256": "ed5a1ac68df9522fd1784b1e0fcf0948f5823b6b4f405e69cace281debcf105b",
+   "units": [
+    {
+     "id": "p16.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Curve interpretation, stiffness, yield, strain hardening and failure",
+     "targets": [
+      "theory:SS13-units",
+      "theory:SS13-curve",
+      "theory:SS13-neck",
+      "theory:SS13-curve-art"
+     ],
+     "rationale": "Original curve retains approximate illustrative yield, UTS and fracture strain; these are not measured material constants."
+    }
+   ]
+  },
+  {
+   "page": 17,
+   "imageSha256": "51a460e1f69430a839b912b2e958d6a8621497f7599d67ac4e9b36ccf331356c",
+   "units": [
+    {
+     "id": "p17.u1",
+     "kind": "exercise",
+     "disposition": "adapted",
+     "label": "Qualitative choice from curves A–D, both subparts",
+     "targets": [
+      "worked:3"
+     ],
+     "rationale": "Original schematic preserves the relevant end strains and stress ordering without copying the supplied graphic."
+    }
+   ]
+  },
+  {
+   "page": 18,
+   "imageSha256": "64bdc9c91ff89537a4bb6d7468b7ecc61733bcda5d0a20b65f37c2ffe9ab2b11",
+   "units": [
+    {
+     "id": "p18.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "Axle and can choices, with limits of a qualitative graph",
+     "targets": [
+      "worked:3"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 19,
+   "imageSha256": "e8dd5dd3f09f99c68e9e804c23aa4ff32aae97372c44a71f26cd553d1dadbcaf",
+   "units": [
+    {
+     "id": "p19.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Annealing, quenching, grain changes and martensite",
+     "targets": [
+      "theory:SS13-anneal",
+      "theory:SS13-quench"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 20,
+   "imageSha256": "164079f4a3092cdf75583ba79e6135cf2764eb551703e9ab42483c4bb080c1e5",
+   "units": [
+    {
+     "id": "p20.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "Six defect classes with signs, benefits and limitations",
+     "targets": [
+      "theory:SS13-effects",
+      "theory:SS13-effects-note"
+     ]
+    }
+   ]
+  }
+ ],
+ "lessonAdditions": [
+  {
+   "id": "a1",
+   "rationale": "Original self-test checks on point defects, equilibrium, curve slope and non-equilibrium populations.",
+   "targets": [
+    "quiz:1",
+    "quiz:2",
+    "quiz:3",
+    "quiz:4"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,78 @@
+@media screen {
+ [data-theme='scratchpad'] {
+  --tip-bg:#fff9df;--tip-ink:#19243b;--tip-border:#aa8e43;
+  --tip-muted:#4b5261;--tip-accent:#253f9c;--tip-hover:#f4e4aa;--tip-shadow:#54400d38;
+ }
+ [data-theme='scratchpad'] :is(.source-popover,.formula-pop,.el-card) {color-scheme:light}
+ :root[data-theme='scratchpad'] {
+  color-scheme:light;
+  --pad:#fdefa3;
+  --pad-bar:#f8dc62;
+  --pad-grid:#b6ad653e;
+  --pad-blue:#2747bb;
+  --paper:var(--pad);
+  --sheet:#fffdf4;
+  --line:#c8ad62;
+  --muted:#4b4e56;
+  --academic-ink:#191f30;
+  --academic-accent:#213c9b;
+  color:var(--academic-ink);
+  background:var(--pad);
+ }
+ [data-theme='scratchpad'] body {
+  background-color:var(--pad);
+  background-image:linear-gradient(to right,var(--pad-grid) 1px,transparent 1px),linear-gradient(to bottom,var(--pad-grid) 1px,transparent 1px);
+  background-size:25px 25px;
+ }
+ [data-theme='scratchpad'] :is(.header,.site-footer)::before {background:var(--pad-bar);box-shadow:0 0 0 100vmax var(--pad-bar)}
+ [data-theme='scratchpad'] :is(.brand,.header .quiet,.header .local-label,.topic-page>.back) {color:var(--academic-ink)}
+ [data-theme='scratchpad'] :is(.header .search-trigger,.header .hd-more-btn,.header .topic-sidebar-trigger) {color:var(--academic-ink);border-color:#776521;background:#fff5bd;box-shadow:none}
+ [data-theme='scratchpad'] :is(.chat-fab,.pomo-chip) {background:var(--sheet);border-color:#756025;color:#24314e;box-shadow:none}
+ [data-theme='scratchpad'] body:not(.scrolling) :is(.chat-fab,.pomo-chip):not(:hover):not(:focus-visible):not([aria-expanded=true]) {opacity:.35}
+ [data-theme='scratchpad'] .header .topic-orbit-small {color:var(--pad-blue)}
+ [data-theme='scratchpad'] .header .avatar-trigger {background:var(--sheet);border-color:#776521;box-shadow:none}
+ [data-theme='scratchpad'] .header .avatar-initials {color:var(--pad-blue);background:none}
+ [data-theme='scratchpad'] :is(.picker-heading,.academic-course-head,.topic-hero) h1 {font-family:'Noto Serif Hebrew',Georgia,serif}
+ [data-theme='scratchpad'] :is(.course-selection,.topic-card) {border-radius:13px;box-shadow:0 2px 0 #a3892725}
+ [data-theme='scratchpad'] .topic-card::after {background:var(--pad-blue)}
+ [data-theme='scratchpad'] :is(.course,.course-selection,.topic-card,.academic-course-head,.topic-page) .source-trigger {color:var(--pad-blue)}
+ [data-theme='scratchpad'] .topic-card .card-kicker bdi {color:var(--pad-blue)}
+ [data-theme='scratchpad'] .topic-card :is(h3,.card-arrow) {color:var(--academic-ink)}
+ [data-theme='scratchpad'] .picker-privacy {color:var(--muted)}
+ [data-theme='scratchpad'] .academic-course-head {border-color:#a5892c}
+ [data-theme='scratchpad'] :is(.academic-course-head,.lesson-main)>.primary {background:var(--pad-blue);color:#fff;border-color:#203ca5;box-shadow:none}
+ [data-theme='scratchpad'] :is(.academic-course-head,.lesson-main)>.primary:hover {background:#1b3086}
+ [data-theme='scratchpad'] .topic-page .tabs {background:var(--sheet);border:1px solid var(--line);border-radius:9px;padding-inline:4px}
+ [data-theme='scratchpad'] .topic-page .tabs button.active::after {bottom:0}
+ [data-theme='scratchpad'] :is(.action-bar,.tl-chips) {--accent:#213c9b}
+ [data-theme='scratchpad'] :is(.action-chip,.tl-chip) {background:var(--sheet);border-color:#948245;color:var(--academic-ink)}
+ [data-theme='scratchpad'] :is(.action-chip,.tl-chip):hover {background:#f2e7b2;color:var(--academic-ink)}
+ [data-theme='scratchpad'] :is(.tl-chips-label) {color:var(--muted)}
+ [data-theme='scratchpad'] .theory {color:var(--academic-ink)}
+ [data-theme='scratchpad'] .theory :is(p,li,dd) {color:#28324a}
+ [data-theme='scratchpad'] article.theory :is(a,.source-trigger) {color:var(--pad-blue)}
+ [data-theme='scratchpad'] article.theory .theory-table thead {background:#f4e4a3;color:var(--academic-ink)}
+ [data-theme='scratchpad'] article.theory .theory-table :is(th,td) {border-color:#cfbe81}
+ [data-theme='scratchpad'] .theory :is(.display-math,.formula-tip,.long-formula-row,.callout) {--accent:#2447a6;color:#19243f;border-color:#a3acd8;background:#e9edfc;box-shadow:none}
+ [data-theme='scratchpad'] .theory :is(.el-pill:not(figure *),.inline-formula-trigger:not(figure *)) {color:var(--pad-blue);border-color:#8393cf;background:#edf0fc;box-shadow:none}
+ [data-theme='scratchpad'] :is(.lesson-main .worked,.lesson-main .question) {
+  --muted:#a4b0c4;--line:#243044;--accent:var(--lesson-accent,#71e4f4);color:#e8edf6;background:#101827;border-color:#3d4d62;
+ }
+ [data-theme='scratchpad'] .theory .callout-icon {color:#8f5b02}
+ [data-theme='scratchpad'] .theory figure {--muted:#a4b0c4;--line:#243044;--accent:var(--lesson-accent,#71e4f4);color:#e8edf6;background:#101827;border-color:#3d4d62}
+ [data-theme='scratchpad'] .theory figure :is(p,li,dd) {color:#d8e4ee}
+ [data-theme='scratchpad'] .theory figure :is(a,.source-trigger) {color:#aaeaf5}
+ [data-theme='scratchpad'] :is(.topic-columns .side-card,.about,.avatar-menu,.hd-more-panel,.search-panel,.source-popover,.formula-pop,.topic-sidebar,.ra-dialog,.chat-panel,.pomo,.pwa-controls) {
+  color-scheme:dark;--muted:#a4b0c4;--line:#243044;--accent:var(--lesson-accent,#71e4f4);color:#e8edf6;
+ }
+ /* Dark scientific workspaces hold their established text and diagram contrast.
+    The paper grid still frames them and the same light site chrome stays visible. */
+ [data-theme='scratchpad'] .app>main:not(.course-picker,.topic-page):not(:has(.academic-course-head)) {
+  color-scheme:dark;--muted:#a4b0c4;--line:#243044;--accent:var(--lesson-accent,#71e4f4);
+  color:#e8edf6;background:#101827;border:1px solid #3d4d62;border-radius:12px;padding-inline:clamp(10px,2.3vw,26px);margin-block-start:14px;
+ }
+ [data-theme='scratchpad'] .landing-panel {background:var(--sheet);border-color:var(--line)}
+ [data-theme='scratchpad'] .landing-panel :is(.google-btn,.auth-form input) {background:#fffef8;color:var(--academic-ink);border-color:#a69251}
+ [data-theme='scratchpad'] .landing-panel :is(label,.landing-toggle) {color:var(--academic-ink)}
+ [data-theme='scratchpad'] .landing-panel .auth-submit {background:var(--pad-blue);color:#fff;border-color:#203ca5}
+}

@@ -20,7 +20,7 @@ export function AuthGate({children}){
 
 function Landing(){
   const {theme}=useTheme();
-  const academic=theme==='academic';
+  const academic=theme!=='classic';
   const [mode,setMode]=useState('in');
   const [email,setEmail]=useState('');
   const [password,setPassword]=useState('');

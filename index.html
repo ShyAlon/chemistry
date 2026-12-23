@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="he" dir="rtl"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="theme-color" content="#080d17"/><meta name="description" content="אתר ללימודי כימיה: תאוריה, תרגילים פתורים, בחנים ונוסחאות."/><link rel="icon" type="image/svg+xml" href="/chemistry/icons/helium-circle.svg"/><link rel="icon" type="image/png" sizes="32x32" href="/chemistry/icons/helium-circle-32.png"/><link rel="apple-touch-icon" sizes="180x180" href="/chemistry/icons/helium-180.png"/><link rel="manifest" href="/chemistry/site.webmanifest"/><meta name="mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-status-bar-style" content="default"/><meta name="apple-mobile-web-app-title" content="Chemistry"/><title>Chemistry</title><script>
-try{if(localStorage.getItem('chemistry-theme-v1')==='academic'){
- document.documentElement.dataset.theme='academic';
- document.querySelector('meta[name="theme-color"]').content='#131a20';
+try{const theme=localStorage.getItem('chemistry-theme-v1');if(theme==='academic'||theme==='scratchpad'){
+ document.documentElement.dataset.theme=theme;
+ document.querySelector('meta[name="theme-color"]').content=theme==='scratchpad'?'#f8dc62':'#131a20';
 }}catch{}
 </script></head><body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body></html>

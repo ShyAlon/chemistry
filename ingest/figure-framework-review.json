@@ -2,39 +2,35 @@
  "schema": 1,
  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
  "authoredBy": [
-  "agent-01MAM3RGV2TZ7GWD7K374RFSDN",
+  "agent-01MAM4JC47ACGK1HJJJAEDFNA1",
   "agent-01M89RY0MXDEQWC4Q42F62CKET"
  ],
- "frameworkSha256": "622c756324a37429b5f7542d96739c069b4a17233c6976e31749bd51b1b2af67",
+ "frameworkSha256": "d55bd90fdd778de4a325e21d865abf5003690bd3353ceda33d67273c898fdd37",
  "evidence": {
-  "baseCommit": "52cf07cd14dabadcfa150b625ea292b1a1e397ea",
-  "sourceTree": "4ba89eb6dcdf254397f4064fc7d5cb886e6e52e8",
-  "sourcePatchSha256": "3112478477ad9a9a56cb0e6c5db89cbe34908ec1452b50eb43ecb995e7397a22",
-  "reportRef": "agentmsg-01MAMAZDAAMFEPFJN3XKMPYJ16",
-  "priorReportRef": "agentmsg-01MAM7ZTBA1H5YEA6D3ZY8XDVX",
-  "scope": "Retire the Study Day page and navigation while preserving owner-only Rules and saved data. The sole changed framework input is src/main.jsx.",
-  "contract": "Independent reviewer replayed the exact patch and verified all 197 framework inputs, the old bookmark fallback and absence at mobile and desktop widths.",
-  "focused": "Independent Planner, Week Plan, standalone Pomodoro, PWA/offline, 55 loopback Rules checks, pH and lesson tools, formula references, exact static PDF and unchanged print rasters passed.",
+  "baseCommit": "58cf27538d2b20257fe5b9cf3369d0a54d653bc6",
+  "sourceTree": "b0ebdf4e03df2b9d658a3b930cae661e597297e5",
+  "sourcePatchSha256": "01993d53e498db9551cd4123b1c72dd68d9077d19586b76eaca8f7443b61c98c",
+  "reportRef": "agentmsg-01MAMF70WWP6Q61Q24ZKMBM6ES",
+  "priorReportRef": "agentmsg-01MAMAZDAAMFEPFJN3XKMPYJ16",
+  "scope": "Update availability cue, throttled visibility and reconnect checks, and manual avatar-menu checks. The only changed framework input is src/main.jsx.",
+  "contract": "Independent reviewer replayed the five-path patch and verified all 197 framework inputs. The full Chromium PWA test counted application calls and actual worker requests across focus, visibility, reconnect and manual activation.",
+  "focused": "Focus alone made no request; the due foreground and reconnect events each checked once. Manual check reported current, offline, retry and ready; it did not apply or reload. Independent 390px captures show manual feedback and the ready-only rest/peak and steady reduced-motion ring. Study Day fallback and actual offline PDF passed; the reported device flash was not reproduced.",
   "captures": [
    {
-    "name": "study-day-absent-390.png",
-    "sha256": "8a0de3735518702ddeaf2fbfdf14d2864e0df8d5b669d27321f0bca0ee3aecf0"
+    "name": "classic-390-manual-check-ready.png",
+    "sha256": "d074b1361f783c0b546c519c26ff43336983acaa1325117401f41848f47c9028"
    },
    {
-    "name": "study-day-absent-1280.png",
-    "sha256": "8e07b646f6ff3fdc649e79e6693dabae2547b21a26fd4857d5405d7bf00bc1f6"
+    "name": "classic-390-update-pulse-rest.png",
+    "sha256": "dd1fac9d90de6f6ab680a8eb50e8da8dd9142069731e161f7f8343b7498c55ed"
    },
    {
-    "name": "retired-bookmark-390.png",
-    "sha256": "f0272f36488dd3c2e0dbb6a22aa29a5a1b22b9175374898e133a852793cb79c3"
+    "name": "classic-390-update-pulse-peak.png",
+    "sha256": "0e813894748a286389a1ee1def7418d97322820c8a95a69c8d7d3affc3d71ac4"
    },
    {
-    "name": "week-plan-1280.png",
-    "sha256": "e27e3e1651435be740403e98dc85fabda7b1ca07298835c0221c4be46c8d5059"
-   },
-   {
-    "name": "pomodoro-panel-390.png",
-    "sha256": "4bf086910488840cf0e8eaa16f2670edf04689f33371f82a0686645847d2f031"
+    "name": "classic-390-update-steady-reduced-motion.png",
+    "sha256": "20feda13523b68e5666bab00aada5997ef6e52bfe209425472cdc512ebdb27d8"
    }
   ]
  }

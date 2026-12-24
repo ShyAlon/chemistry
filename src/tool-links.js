@@ -17,7 +17,8 @@ export const TOOL_LINKS=[
  {id:'gas',kind:'app',title:'גז אידיאלי',topics:[{course:'84101',topic:'G9'}]},
  {id:'gas-real',kind:'app',title:'גז אמיתי (ואן דר ואלס)',topics:[{course:'84101',topic:'G10'}]},
 ];
-export const toolHref=t=>t.kind==='app'?'#/tools/'+t.id:'#course/'+t.topics[0].course+'/'+t.topics[0].topic+'/theory';
+export const toolHref=t=>t.kind==='app'?'#/tools/'+t.id:null;
+export const toolBlockAnchor=block=>'topic-tool-'+block;
 export const topicHref=({course,topic})=>'#course/'+course+'/'+topic+'/theory';
 export const toolsForTopic=(course,topic)=>TOOL_LINKS.filter(t=>t.topics.some(x=>x.course===course&&x.topic===topic));
 export const toolById=id=>TOOL_LINKS.find(t=>t.id===id)||null;

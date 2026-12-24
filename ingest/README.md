@@ -127,32 +127,48 @@ result at phone width and desktop before release.
 
 ### Glossary concept pills in authored prose
 
-The course glossary is the definition source. Enthalpy, entropy and Gibbs
-free energy share the GC2 glossary entries across courses. `pillForms` lists
-reviewed written forms. `pillTopicForms` is reserved for an explicitly
-unambiguous shorthand in a named topic. Lookup `aliases` are for search, not
-pills; a bare symbol, a person's name, or a generic phrase is not enough.
-Matching is whole-word, longest first. Ambiguous or unknown forms stay plain.
+The course glossary is the definition source. Enthalpy, entropy and Gibbs free
+energy share the GC2 definitions across courses. The renderer matches glossary
+labels, aliases and `pillForms` as whole written phrases, longest first. Use
+`pillForms` for reviewed additional spellings and plurals, once per definition.
+Use `pillHebrewPrefixes` to approve specific attached particles for a registered
+Hebrew written form. The matcher does not strip prefixes from arbitrary words.
+Use `pillTopicForms` for shorthand specific to a named topic and
+`pillExcludedForms` for lookup text that should not link in prose. Single letters,
+ambiguous forms, and a generic word without a precise definition stay plain.
 
-The topic renderer derives wrap lists and pills every eligible occurrence of
-these shared terms (also in repeated text, theory headings, authored figure
-captions and revealed worked-solution prose). It never rewrites lesson text.
-Equations, links, tables, figure labels, eligibility declarations, worked
-prompts and all quiz text remain plain. `import-course.mjs` audits new or
-changed text and can still record `conceptRefs` for reviewed course-specific
-terms. The data holds only glossary slugs, not definitions or offsets. An
-explicit `"conceptRefs": []` continues to opt the whole block out. A nonempty
-list enables those course-specific terms; it does not limit the shared ones.
-`check` and `diff` show each proposed form, target and ambiguity. Review the
-corrected staged bytes and the `conceptAudit` in the normal `diff` report before
-using the importer. For existing content, `accept` requires explicit decisions
-and rejects a stale concept review. No build or validation command edits source.
+Register the key concepts while writing, not after reading the rendered lesson.
+A registered, unambiguous form becomes a pill at every eligible mention without
+changing the authored text. Eligible placements are lesson and guide prose and
+revealed worked solutions, not headings, captions, figure labels, equations,
+tables, links, worked prompts or quiz questions and choices. A chapter summary
+can get pills in a paragraph, but not when the same paragraph is inside a linked
+chapter card. Do not reword prose just to fit the matcher or add a guide-only
+entry for a concept that the course glossary already defines.
 
-When changing `pillForms`, check out the reviewed base in a temporary worktree
-and run `node scripts/audit-concept-forms.mjs /path/to/old/src/glossary-data.js`.
-Review the affected topics and block spans before release. `liveRefs: null`
-means no authored block override. A definition
-correction updates both the glossary and pills, without editing lesson text.
+`import-course.mjs check` and `diff` show the exact written forms and glossary
+targets for changed lesson prose. On pull requests, the existing `npm test`
+step runs the same concept coverage check against the verified merge parents.
+Locally run
+`node scripts/check-concept-coverage.mjs --base <base-ref>`. It checks changed
+lesson prose and the authored quiz-guide prose fields, not arbitrary UI labels
+or JSX literals. Put new teaching prose and feedback in an audited authored field.
+The existing guide browser tests compare actual pills against every audited
+field and fail if an eligible field never renders. Review leads for ambiguity and unapproved prefixes
+are not auto-links or automatic failures. An author can record which glossary
+slugs must be present in a block using `conceptRefs`; an unresolved slug or a
+missing unambiguous form for a named slug stops the check. This is not an open
+vocabulary detector; the author still reviews new concepts and decides whether
+to register a precise definition or leave the words plain. An explicit
+`"conceptRefs": []` opts out the whole block. Other lists do not restrict which
+known terms get pills. Content validation does not write files. For staged
+imports, review the corrected bytes and `conceptAudit` before accepting changes;
+`accept` rejects stale concept evidence.
+
+Before changing form registrations, use a worktree at the reviewed base and run
+`node scripts/audit-concept-forms.mjs /path/to/previous-checkout`. Review affected
+topics and authored spans. `liveRefs: null` means no authored block override.
+A definition correction updates the glossary and every pill that uses it.
 
 ### Attached molecular groups and their diagrams
 

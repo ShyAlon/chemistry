@@ -4,9 +4,11 @@ import {createServer} from 'node:http';
 import {readFile,writeFile,mkdir,mkdtemp,rm} from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-import {guide} from '../src/inorganic-quiz-prep.js';
+import {guide,overlapCases} from '../src/inorganic-quiz-prep.js';
+import {prepTermData} from '../src/inorganic-prep-terms.js';
+import {guideConceptFields} from './concept-coverage.mjs';
+import {guideConceptBrowserProof} from './guide-concept-browser-proof.mjs';
 import {inorganicPrepChapters} from '../src/inorganic-quiz-prep-routes.js';
-import {overlapCases} from '../src/inorganic-prep-overlap.js';
 const dist=path.resolve(process.env.DIST_DIR||'dist-test'),screens=process.env.INORGANIC_PREP_SCREENSHOTS;
 if(screens)await mkdir(screens,{recursive:true});
 const server=createServer(async(req,res)=>{try{const location=decodeURIComponent(new URL(req.url,'http://local').pathname);if(!location.startsWith('/chemistry/'))throw Error('outside mount');const file=path.resolve(dist,location.slice('/chemistry/'.length)||'index.html');if(!file.startsWith(dist+path.sep))throw Error('outside build');res.setHeader('Content-Type',({'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp'})[path.extname(file)]||'application/octet-stream');res.end(await readFile(file))}catch{res.statusCode=404;res.end('Not found')}});
@@ -19,6 +21,7 @@ try{
  ws.addEventListener('message',e=>{const m=JSON.parse(e.data);if(m.method==='Runtime.consoleAPICalled'&&['error','warn'].includes(m.params.type))errors.push(...m.params.args.map(a=>a.description||a.value));if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails.exception?.description||m.params.exceptionDetails.text);if(m.method==='Fetch.requestPaused'){const p=m.params,local=p.request.url.startsWith(origin+'/');if(!local)external.push(p.request.url);ws.send(JSON.stringify({id:++id,method:local?'Fetch.continueRequest':'Fetch.failRequest',params:local?{requestId:p.requestId}:{requestId:p.requestId,errorReason:'BlockedByClient'}}))}if(m.id){const pair=pending.get(m.id);pending.delete(m.id);if(pair)m.error?pair[1](Error(JSON.stringify(m.error))):pair[0](m.result)}});
  const call=(method,params={})=>new Promise((r,j)=>{const n=++id;pending.set(n,[r,j]);ws.send(JSON.stringify({id:n,method,params}))});
  const js=async expression=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value};
+ const proof=guideConceptBrowserProof(js,guideConceptFields('inorganic',guide),{course:'prep',data:prepTermData});
  const until=async expr=>{for(let i=0;i<150;i++){try{if(await js(expr))return}catch(e){if(!/context|navigated/.test(e.message))throw e}await new Promise(r=>setTimeout(r,40))}throw Error('Timeout: '+expr+' at '+await js('location.hash')+' errors: '+JSON.stringify(errors)+' main: '+await js('document.querySelector(\'main\')?.textContent.slice(0,400)'))};
  const route=async part=>{await js(`location.hash=${JSON.stringify('course/84102/'+part)}`);await until(`document.querySelector('.app')?.dataset.route===${JSON.stringify('course/84102/'+part)}`)};
  const noOverflow=async label=>assert.ok(await js('document.documentElement.scrollWidth<=innerWidth+1'),label+' page overflow');
@@ -27,17 +30,49 @@ try{
  await call('Page.navigate',{url:origin+'/chemistry/index.html#course/84102'});await until(`!!document.querySelector('a[href="#course/84102/quiz-prep"]')`);
  const progress=await js(`localStorage.getItem('spectra-account-progress-v1:stub-learner:cache')`);
  await js(`document.querySelector('a[href="#course/84102/quiz-prep"]').click()`);await until(`!!document.querySelector('.iqp-vb-start')`);assert.equal(await js(`document.querySelectorAll('.iqp-chapter-card').length`),12);
+ const opening='.iqp-opening > p:first-of-type';
+ await proof.check(f=>f.key==='intro'||f.key==='scope'||f.key.startsWith('overview/'),'guide overview');
+ const expectedPills=[
+  ['ברדיוס אטומי','84102/glossary/atomic-radius'],
+  ['לאורביטלים','84102/glossary/orbital'],
+  ['להכלאה','84102/glossary/hybridization'],
+  ['לאנתלפיה','general-chemistry-2/glossary/enthalpy'],
+  ['ולאנטרופיה','general-chemistry-2/glossary/entropy'],
+ ];
+ for(const width of [390,1280]){
+  await call('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:width<600});
+  assert.equal(await js(`document.querySelector(${JSON.stringify(opening)}).textContent`),guide.scope,'the source prose is not rewritten');
+  assert.deepEqual(await js(`[...document.querySelectorAll(${JSON.stringify(opening+' .concept-pill')})].map(p=>p.textContent)`),expectedPills.map(([form])=>form),'every intended written form, and no generic bonding or isolated adjective');
+  assert.equal(await js(`document.querySelectorAll('.iqp-opening h2 .concept-pill, .iqp-chapter-card .concept-pill').length`),0,'no pills in headings or card links');
+  for(const [selector,key] of [['.iqp-vb-start > p','valenceBond'],['.iqp-source-map > p','sourceMap']]){
+   assert.equal(await js(`document.querySelector(${JSON.stringify(selector)}).textContent`),guide.overview[key]);
+   assert.ok(await js(`!!document.querySelector(${JSON.stringify(selector+' .concept-pill')})`),'other overview prose uses the same rendering policy');
+  }
+  for(const [i,[,target]] of expectedPills.entries()){
+   await js(`document.querySelectorAll(${JSON.stringify(opening+' .concept-pill')})[${i}].click()`);
+   await until(`!!document.querySelector(${JSON.stringify('.el-card a[href="#course/'+target+'"]')})`);
+   await js(`document.querySelector('.el-card-close').click()`);
+   await until(`!document.querySelector('.el-card')`);
+  }
+  await noOverflow('overview '+width);
+  await shot('overview-'+width);
+ }
  await shot('overview');
  for(const width of [320,390,1280]){
   await call('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:width<600});
   for(const chapter of inorganicPrepChapters){
    await route('quiz-prep/'+chapter.id);await until(`document.querySelector('#iqp-chapter')?.value===${JSON.stringify(chapter.id)}&&!!document.querySelector('.iqp-page .theory-reader')`);
+   if(width===1280)await proof.check(f=>f.key.startsWith(chapter.id+'/')&&!f.key.startsWith(chapter.id+'/example/'),'chapter '+chapter.id);
    await noOverflow(chapter.id+' '+width);assert.ok(await js(`document.querySelectorAll('.iqp-page .concept-pill').length>0`),chapter.id+' needs native concept pills');
    const expected=guide.chapters[chapter.id].examples.length;assert.equal(await js(`document.querySelectorAll('.iqp-example').length`),expected);
    // Open every worked example at phone width and desktop; no explanation is pre-revealed.
    for(let i=0;i<expected;i++){
     assert.ok(await js(`!document.querySelectorAll('.iqp-example')[${i}].querySelector('.solution')`));
     await js(`document.querySelectorAll('.iqp-example')[${i}].querySelector('button').click()`);await until(`!!document.querySelectorAll('.iqp-example')[${i}].querySelector('.solution')`);await noOverflow(chapter.id+' example '+i+' '+width);
+    if(width===1280){
+     const example=guide.chapters[chapter.id].examples[i];
+     await proof.check(f=>f.key.startsWith(chapter.id+'/example/'+(example.id??i)+'/'),'revealed example '+example.id);
+    }
     await js(`document.querySelectorAll('.iqp-example')[${i}].querySelector('button').click()`);
    }
    if(['valence-bond','bond-types','enthalpy','entropy'].includes(chapter.id)){
@@ -53,9 +88,17 @@ try{
  await js(`document.querySelector('.iqp-page .formula-face [tabindex]').focus()`);await until(`!!document.querySelector('.iqp-page .formula-tip.open')`);assert.ok(await js(`document.querySelector('.iqp-page .formula-tip.open .formula-explanation').textContent.length>20`));
  await js(`document.querySelector('.lesson-intro .source-trigger').click()`);await until(`!!document.querySelector('.source-popover')`);assert.ok(await js(`document.querySelector('.source-popover a').href.startsWith('https://')`));await js(`document.querySelector('.source-close').click()`);
  await route('quiz-prep/bond-types');await until(`!!document.querySelector('#iqp-orbitals')`);
+ await proof.check(f=>f.key==='overlap/intro','overlap lab intro');
  for(let i=0;i<overlapCases.length;i++){
   await js(`document.querySelector('#iqp-orbitals').value='${i}';document.querySelector('#iqp-orbitals').dispatchEvent(new Event('change',{bubbles:true}))`);
   await js(`document.querySelector('[data-overlap-kind="${overlapCases[i].kind}"]').click()`);await until(`!document.querySelector('.iqp-overlap>.primary').disabled`);await js(`document.querySelector('.iqp-overlap>.primary').click()`);await until(`!!document.querySelector('.iqp-overlap .feedback.correct')`);
+  const feedback='.iqp-overlap .feedback p:first-of-type';
+  const authored=overlapCases[i].reason.text;
+  // Reconstruct source notation from actual subscript elements. Plain text with
+  // a missing underscore or an unformatted index must not pass this assertion.
+  const restored=await js(`(()=>{const p=document.querySelector(${JSON.stringify(feedback)}).cloneNode(true);for(const sub of p.querySelectorAll('sub'))sub.replaceWith(document.createTextNode('_'+sub.textContent));return p.textContent;})()`);
+  assert.equal(restored,authored,'overlap wording and subscript notation survive the move');
+  await proof.check(f=>f.key==='overlap/after-feedback'||f.key==='overlap/cases/'+overlapCases[i].id,'overlap case '+overlapCases[i].id);
  }
  await call('Emulation.setDeviceMetricsOverride',{width:390,height:900,deviceScaleFactor:1,mobile:true});
  await js(`(()=>{const p=[...document.querySelectorAll('.iqp-page .concept-pill')].find(p=>p.textContent==='קשר δ');p.click()})()`);await until(`!!document.querySelector('.el-card a[href*="terms/delta-bond"]')`);assert.ok(await js(`(()=>{const r=document.querySelector('.el-card').getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1})()`));await js(`document.querySelector('.el-card a[href*="terms/delta-bond"]').click()`);await until(`!!document.querySelector('#iqp-term-delta-bond.hl')`);await noOverflow('local glossary');
@@ -67,6 +110,7 @@ try{
    await js(`(()=>{const e=document.querySelector('#iqp-number-${i}');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(e,${JSON.stringify(String(q.fields[i].value))});e.dispatchEvent(new Event('input',{bubbles:true}));const s=e.closest('.numeric-row').querySelector('select');s.value=${JSON.stringify(q.fields[i].unit)};s.dispatchEvent(new Event('change',{bubbles:true}));})()`);
   }
   await js(`document.querySelector('.iqp-submit').click()`);await until(`!!document.querySelector('.iqp-question .feedback.correct')`);await noOverflow('question '+q.id);
+  await proof.check(f=>f.key.startsWith('practice/'+q.id+'/'),'practice feedback '+q.id);
  }
  assert.ok(await js(`document.querySelector('.quiz-progress').textContent.includes('42 מתוך 42')`));
  await js(`document.querySelector('.avatar-trigger').click()`);await until(`!!document.querySelector('.theme-setting select')`);
@@ -79,6 +123,8 @@ try{
  if(screens){await js(`document.querySelector('[data-prep-figure]').scrollIntoView({block:'center'})`);await shot('scratchpad-bond-types-390')}
 
  await route('quiz-prep/recall');await until(`!!document.querySelector('.iqp-page .theory-table-block')`);await noOverflow('recall');
+ await proof.check(f=>f.key.startsWith('recall/'),'recall prose');
+ proof.complete();
  await route('P17');await until(`!!document.querySelector('a[href="#course/84102/quiz-prep/valence-bond"]')`);
  await route('exercises');await until(`!!document.querySelector('#cx-hw10')`);assert.ok(await js(`!!document.querySelector('#cx-hw11 a[href="#course/84102/quiz-prep/hybridization"]')`));
  // Verify a real service-worker-controlled offline reload, not the previous DOM.

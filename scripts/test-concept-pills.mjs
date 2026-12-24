@@ -14,7 +14,7 @@ import {isCalculationStep,solutionDisplayText,splitIslands,splitSignedQuantities
 const dist=path.resolve(process.env.DIST_DIR||'dist-test'),screens=process.env.CONCEPT_SCREENSHOTS;
 if(screens)await mkdir(screens,{recursive:true});
 const gc2='general-chemistry-2',prefix='/chemistry/';
-const cases={'84101':['G10','G11','G12','G13','G14'],'solid-state':['SS2'],[gc2]:['E2','E3','E8','E9','E10','E11'],nano:['N3'],nuclear:['E1']};
+const cases={'84101':['G10','G11','G12','G13','G14'],'84102':['P5','P6','P7','P8','P9','P10','P12','P14','P15','P16','P17'],'solid-state':['SS2'],[gc2]:['E2','E3','E8','E9','E10','E11'],nano:['N3'],nuclear:['E1']};
 let offline=false;
 const server=createServer(async(req,res)=>{
  try{

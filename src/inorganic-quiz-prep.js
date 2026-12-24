@@ -1,6 +1,8 @@
 import guide from './inorganic-quiz-prep-data.json' with {type:'json'};
 import {inorganicPrepRoute,inorganicPrepChapters} from './inorganic-quiz-prep-routes.js';
 export {guide};
+// Fixed internuclear z axis: idealized symmetry, not a prediction of net stability.
+export const overlapCases=guide.overlapLab.cases;
 export const prepFormulaContext=block=>({kind:'equation',explanation:block.explanation});
 const textOf=blocks=>blocks.flatMap(b=>[b.text,...(b.table?.rows.flatMap(row=>row.map(String))||[])]);
 export function inorganicPrepDocs(){

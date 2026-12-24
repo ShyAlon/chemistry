@@ -157,7 +157,8 @@
    "roots": [
     "figures.jsx",
     "style.css",
-    "figures-gc2-visual-e45.jsx"
+    "figures-gc2-visual-e45.jsx",
+    "figures-gc2-homework6.jsx"
    ],
    "extraFiles": [
     "package.json",

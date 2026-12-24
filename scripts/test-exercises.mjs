@@ -133,9 +133,9 @@ try{
   await js(`document.querySelectorAll('#cx-rec7 .cx-row a')[2].click();true`);
   await wait(`document.activeElement?.id==='topic-theory-solution-E4-t10'&&document.activeElement.textContent.includes('6.98')`);
   await navigate('#course/general-chemistry-2/exercises');await js(`document.querySelector('#cx-hw6').open=true;true`);
-  assert.ok(await js(`const q=document.querySelectorAll('#cx-hw6 .cx-row')[3];return q.classList.contains('cx-row-method-only')&&q.textContent.includes('חלופה בלבד');`));
-  await js(`document.querySelectorAll('#cx-hw6 .cx-row a')[3].click();true`);
-  await wait(`document.activeElement?.id==='worked-4'&&!document.activeElement.querySelector('.solution')`);
+  assert.ok(await js(`const q=document.querySelectorAll('#cx-hw6 .cx-row')[3];return q.classList.contains('cx-row-data-and-method')&&q.textContent.includes('פלואוראצטית');`));
+  await js(`document.querySelectorAll('#cx-hw6 .cx-row')[3].querySelector('a[href*="/worked/"]').click();true`);
+  await wait(`document.activeElement?.id==='worked-29'&&!document.activeElement.querySelector('.solution')`);
   await navigate('#course/general-chemistry-2/exercises');
   await js(`document.querySelector('#cx-ex3').open=true;true`);
   assert.equal(await js(`document.querySelectorAll('#cx-ex3 .cx-row').length`),6);

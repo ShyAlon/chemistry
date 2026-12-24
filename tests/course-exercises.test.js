@@ -172,14 +172,22 @@ test('GC2 Recitation 7 reuses the existing very dilute acid lesson and maps four
  for(const r of s.rows.filter(r=>r.links[0].kind==='worked')){const w=material.worked[Number(r.links[0].id)-1];assert.ok(w.recitationPrompt.length>0&&w.recitationSolution.length>1);assert.ok(!JSON.stringify(w.recitationPrompt).includes('תשובה:'));}
 });
 
-test('GC2 Homework 6 labels the two alternates and reuses the existing inverse-Ka example',()=>{
+test('GC2 Homework 6 maps the exact seven questions with solutions, illustrations and method links',()=>{
  const s=gc2.sheets.find(x=>x.id==='hw6');
- assert.deepEqual(s.rows.map(r=>r.links[0]),['23','24','25','4','26','27','28'].map(id=>({topic:'E4',kind:'worked',id})));
- assert.match(s.rows[1].label,/חלופי/u);assert.match(s.rows[3].label,/חלופה בלבד/u);assert.equal(s.rows[3].use,'method-only');
+ assert.deepEqual(s.rows.map(r=>r.links[0]),['23','24','25','29','26','27','28'].map(id=>({topic:'E4',kind:'worked',id})));
  const material=gc2topic('E4').content;
- assert.match(material.worked[3].title,/Ka מ-pH/);
- for(const r of s.rows.filter(r=>r.links[0].id!=='4')){const w=material.worked[Number(r.links[0].id)-1];assert.ok(w.recitationPrompt.length>0&&w.recitationSolution.length>0);assert.ok(!JSON.stringify(w.recitationPrompt).includes('תשובה:'));}
+ for(const r of s.rows){
+  assert.equal(r.use,'data-and-method');assert.doesNotMatch(r.label,/חלופ/u);
+  const w=material.worked[Number(r.links[0].id)-1];
+  assert.ok(w.recitationPrompt.length>0&&w.recitationSolution.length>1);
+  assert.ok(!JSON.stringify(w.recitationPrompt).includes('תשובה:'));
+  assert.ok(w.recitationSolution.some(b=>b.type==='figure'));
+  assert.equal(r.links[1].kind,'theory');assert.ok(material.theory.some(b=>b.id===r.links[1].id));
+ }
+ assert.match(JSON.stringify(material.worked[23].recitationPrompt),/HCN.*0.010.*2.10×10⁻⁹/u);
+ assert.match(JSON.stringify(material.worked[28].recitationPrompt),/CH₂FCOOH.*0.318.*1.56/u);
 });
+
 
 
 test('Inorganic Recitation and Homework 11 point to seven distinct P17 adaptations with prompts and solutions',()=>{

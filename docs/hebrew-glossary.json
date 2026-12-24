@@ -280,6 +280,17 @@
         }
       ],
       "source": "Solid-state elaboration language review"
+    },
+    {
+      "id": "equality-spelling",
+      "preferred": "שוויון מולי",
+      "banned": [
+        {
+          "pattern": "שיוויון מולי",
+          "note": "Use the standard full spelling שוויון."
+        }
+      ],
+      "source": "Independent blind Hebrew review of GC2 E4, /root/hebrew_review, 2026-12-24"
     }
   ],
   "pillRules": {

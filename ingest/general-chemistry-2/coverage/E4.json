@@ -3,17 +3,26 @@
  "course": "general-chemistry-2",
  "topic": "E4",
  "source": {
-  "sha256": "db242da4c0fe35fc9d0d1e3356a86373402c520d7626d66e3610f7a82f1751e1",
+  "sha256": "0f62e88fae50458e2f31d18fed795cb2535619181721d4cf1da1c79ee8be4b6e",
   "kind": "pdf",
   "pageCount": 49,
-  "locatorScheme": "pdf-page"
+  "locatorScheme": "pdf-page",
+  "files": [
+   {
+    "file": "Acid and Bases I - תשפה.pdf",
+    "sha256": "05e63c993caecf5966356830e4a5905cc86478eb574c2a0f9132f8a771e134c9",
+    "pages": "45-93",
+    "firstPage": 1
+   }
+  ]
  },
  "authoredBy": [
   "chat-01M877TRRM1K3AAJ49C7A13K0A",
-  "agent-01M89RY0MXDEQWC4Q42F62CKET"
+  "agent-01M89RY0MXDEQWC4Q42F62CKET",
+  "codex-gc2-homework6-author"
  ],
  "semanticReview": {
-  "status": "done",
+  "status": "pending",
   "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
   "sourceSha256": "db242da4c0fe35fc9d0d1e3356a86373402c520d7626d66e3610f7a82f1751e1",
   "contentSha256": "2c9e55019cd7bd3552c3a334c28ad291aa5acf5822a41e28158dfed23198ec54",
@@ -26,7 +35,7 @@
  "pages": [
   {
    "page": 1,
-   "imageSha256": "64f5caec4136a5a59e33887ffe15ceac6543d63da2462d3c941e931b403c97b2",
+   "imageSha256": "77bf3758057cbe09ca4f5007218b5ec07719d28aec26c49622009a1bc029cef5",
    "units": [
     {
      "id": "p01.u1",
@@ -42,7 +51,7 @@
   },
   {
    "page": 2,
-   "imageSha256": "ff5b39eafe40a6f5992ef13aa931a7109ed9eeeddaa85fa56bfe110e1cb19123",
+   "imageSha256": "e9c4e4c98efb314697371dcbe7655ab249dc984c261eaacc110be963565621e3",
    "units": [
     {
      "id": "p02.u1",
@@ -59,7 +68,7 @@
   },
   {
    "page": 3,
-   "imageSha256": "4678fc8ea276865a19246d085805bef90b193a9ad249e5d6c8773b87eff78b63",
+   "imageSha256": "8fb080a0696d80896eee9385f762f54c21cdc850c03a726d3fe1f9c1b3d8ff34",
    "units": [
     {
      "id": "p03.u1",
@@ -75,7 +84,7 @@
   },
   {
    "page": 4,
-   "imageSha256": "3f6d115f6a796181c6018e44dfc2769bc4e3e77ebfe9047616fce68b659ada7e",
+   "imageSha256": "1040c193415fd1ba7db1124f3461a4a638376879a55f60f6ef997cb538412d60",
    "units": [
     {
      "id": "p04.u1",
@@ -90,7 +99,7 @@
   },
   {
    "page": 5,
-   "imageSha256": "792061da8d4e550237b00c4aff9df8be0310bfa49c0b55b2b6a07307fffdbf46",
+   "imageSha256": "8d58a1ef06149040ff066dcf6162aab87295e7cc4a545fa3fbb736442888dc9b",
    "units": [
     {
      "id": "p05.u1",
@@ -106,7 +115,7 @@
   },
   {
    "page": 6,
-   "imageSha256": "06b6498612aefddfe618830639ca5c47845da9c4bd89d01234d5faf0bdc1034e",
+   "imageSha256": "20b9afd98da7283a8ceff9f16683babb704d384614c151a7416d4aebc921f516",
    "units": [
     {
      "id": "p06.u1",
@@ -122,7 +131,7 @@
   },
   {
    "page": 7,
-   "imageSha256": "7d64152d0f9d8f8c02a09c2cbbf4dbc197ac131e64bb765e4a05fc6fa65e8837",
+   "imageSha256": "e310855c69226305d9df375372a1e2ca10f4f24aa6b6174616984737d2f632d4",
    "units": [
     {
      "id": "p07.u1",
@@ -139,7 +148,7 @@
   },
   {
    "page": 8,
-   "imageSha256": "543ff8b73d2ecb969f6046e615342b06078ea8c859b88fe67099dca1d1f37cfd",
+   "imageSha256": "89c9053b6ec8352e0e21ba4e6079ca3f42769fa6ca259762de86db7794ef826b",
    "units": [
     {
      "id": "p08.u1",
@@ -156,7 +165,7 @@
   },
   {
    "page": 9,
-   "imageSha256": "7a96088becdfd0487fcb583adc1d5c18142384b84649d6e6dcd409df5a57ebe9",
+   "imageSha256": "539aa2daa374b94147a04eae5d9ab84bfbc663904a913a2492c7e111bc470ac4",
    "units": [
     {
      "id": "p09.u1",
@@ -173,7 +182,7 @@
   },
   {
    "page": 10,
-   "imageSha256": "d05241e873c92f8136e19b34b43e2f9c5357c07d2672d6c8355aaf7582756532",
+   "imageSha256": "72dbb57ad6e4b84e874e8f0227aad80cf92ff566b801fbee6ea67c76782d0bcc",
    "units": [
     {
      "id": "p10.u1",
@@ -189,7 +198,7 @@
   },
   {
    "page": 11,
-   "imageSha256": "67fb551c045a9d84daa03cc02593f6e7ecd31f852590627ddd1f94b817c1444f",
+   "imageSha256": "aea8f38307658005e03263377f4b20868323a926427a4b4522b5f5f3e84e8e62",
    "units": [
     {
      "id": "p11.u1",
@@ -205,7 +214,7 @@
   },
   {
    "page": 12,
-   "imageSha256": "e123a4998e426219b67d8da1daff4c564cd24968628a571147527caaf7b7742f",
+   "imageSha256": "270247a95d278da9fb529a5dae422d5ea94fecebddd2cd9175555330d46a453d",
    "units": [
     {
      "id": "p12.u1",
@@ -222,7 +231,7 @@
   },
   {
    "page": 13,
-   "imageSha256": "8c0d3708483e0aef57e01d25129fdb768d2beded2e631a14a8926f4f8f2f9339",
+   "imageSha256": "eaf768e32d48fb0798bc008a22e3dca8374d51b5d03732caef5dabb6e8f1db3a",
    "units": [
     {
      "id": "p13.u1",
@@ -240,7 +249,7 @@
   },
   {
    "page": 14,
-   "imageSha256": "897e25baed1c9ae5f5951f04e8117d9af6145ddd4daa97967d27217a4c5768ec",
+   "imageSha256": "c5785601a9a327f7b68185fc37e6cb5df41233b52f67d3735218771cf96b5877",
    "units": [
     {
      "id": "p14.u1",
@@ -257,7 +266,7 @@
   },
   {
    "page": 15,
-   "imageSha256": "ea7949c29ef071ada72562465eeb6678002ad6ca4ee4319e5398d8ac09b4034a",
+   "imageSha256": "b1c9d4b74bc98c4846bebbc00896ffd2b08e24c37fbb9992e07d996888b7984c",
    "units": [
     {
      "id": "p15.u1",
@@ -273,7 +282,7 @@
   },
   {
    "page": 16,
-   "imageSha256": "799821de22e327055cb5dcfa7e770146469d1fe47edb4bd2a66136f5cf3e41f4",
+   "imageSha256": "34b667294ada13b176398ff65d32612a968540c5877d825cde2b5ca6fff0d52a",
    "units": [
     {
      "id": "p16.u1",
@@ -286,7 +295,7 @@
   },
   {
    "page": 17,
-   "imageSha256": "038f4c6d12d0ea48c9b64d52d072c6ca4fdcc055b75897eeed3edfdf1a923533",
+   "imageSha256": "c827c5c6606166fb7eb304d0eec6324ca633e45854235ed943a9a00a830fe015",
    "units": [
     {
      "id": "p17.u1",
@@ -302,7 +311,7 @@
   },
   {
    "page": 18,
-   "imageSha256": "b2c26212382e970cca21a7c7fdc7da4383e3e140f8c913f0520e8d8750988b26",
+   "imageSha256": "9efc154fdc3c90bf2f8c5a40bd9cc015475feafb5ccfd81613923d50329c4028",
    "units": [
     {
      "id": "p18.u1",
@@ -317,7 +326,7 @@
   },
   {
    "page": 19,
-   "imageSha256": "5e02764894955bdc361550ec6e0cbf8e2fed6d87ad1ee0022dd0eaa4ee402fd3",
+   "imageSha256": "aca3cb9a0a1987c9ba74cb8f09ac21699099017ad86a6ef69f28e0a0fe94d00c",
    "units": [
     {
      "id": "p19.u1",
@@ -335,7 +344,7 @@
   },
   {
    "page": 20,
-   "imageSha256": "dbedaf8cf708245901b6a359031846c19149ae92454a207a5d4394668da9a670",
+   "imageSha256": "84e29c5ff956f6b412cdc64ac8a419e8e2276a373d521e1cc7cbf68dd1231b30",
    "units": [
     {
      "id": "p20.u1",
@@ -351,7 +360,7 @@
   },
   {
    "page": 21,
-   "imageSha256": "9957b7026aaddbc2e87507203ad041f4c05a9e38bb185a430db2c401112ed51d",
+   "imageSha256": "fd26604ac021e640ca9f86f91b001bb56446df60c20422da49d995f649d0cacb",
    "units": [
     {
      "id": "p21.u1",
@@ -368,7 +377,7 @@
   },
   {
    "page": 22,
-   "imageSha256": "c610977a62b2ad29af6c013fd5ce6ebfdeba2ddc59438120dd4ee25fefda05ba",
+   "imageSha256": "970c50fd3cb28a07c70be1cd91bbacd82a7213c9c42ee892d3a030a399cccc8c",
    "units": [
     {
      "id": "p22.u1",
@@ -385,7 +394,7 @@
   },
   {
    "page": 23,
-   "imageSha256": "29fbdfb9d59c866158ad8f4bd6cd4024615f96a89bf50157728d73552221ce3f",
+   "imageSha256": "bebcddf9d7c52439800ab70667f5389ea551c975be784b89de7303fd2696deae",
    "units": [
     {
      "id": "p23.u1",
@@ -401,7 +410,7 @@
   },
   {
    "page": 24,
-   "imageSha256": "b6c0529f034d0bd2ef81c8a74e00d11b42a6a237985cc15868495fe42ebe9ff1",
+   "imageSha256": "980888dbbee0bea6bb8fa3b3d9a71a0251e7eda32d4b248f0a8198a2a65c3439",
    "units": [
     {
      "id": "p24.u1",
@@ -417,7 +426,7 @@
   },
   {
    "page": 25,
-   "imageSha256": "b76d283067b27add6c9d022fb8bd882084eaaa6d72cb9df539b228e2b719fbff",
+   "imageSha256": "534ad9d0ef5b623d3d834e4bcee7b14ab6a234b9a6768eea8c99d3cc38873791",
    "units": [
     {
      "id": "p25.u1",
@@ -433,7 +442,7 @@
   },
   {
    "page": 26,
-   "imageSha256": "c05a94fdd0fec48ff99299ea6f09a92c2050ea7909e7d6e20306484433a2a195",
+   "imageSha256": "c1e9254bbffac617d3480a609b3ae149a35271510bd71cf7947755c5c5044753",
    "units": [
     {
      "id": "p26.u1",
@@ -459,7 +468,7 @@
   },
   {
    "page": 27,
-   "imageSha256": "858ba10fc2f42db898db727456e98e0d4bb6318f6b52325cc8584085608b022f",
+   "imageSha256": "1b63dcfe0eb8b5febe18f0a897353c8fdb3adfd8b5aef560a85520b0fd92ee5b",
    "units": [
     {
      "id": "p27.u1",
@@ -475,7 +484,7 @@
   },
   {
    "page": 28,
-   "imageSha256": "a7b5fc2b84a61bcc0c00557aa9b785c8f9e2ff099360b98951f827abb1909dca",
+   "imageSha256": "f5b021524c3d713d24550dfcabc8acdba7b79d501e2682bb9312b990b969ad45",
    "units": [
     {
      "id": "p28.u1",
@@ -491,7 +500,7 @@
   },
   {
    "page": 29,
-   "imageSha256": "61b2613b5c97761a2d98a0a5183a9c3fced66af80aa9fcf2b7c3f95869fdc350",
+   "imageSha256": "b8cac40e605202c3fad22024543cffdc6fe51f929e42d4d40409a360ad0a4e26",
    "units": [
     {
      "id": "p29.u1",
@@ -506,7 +515,7 @@
   },
   {
    "page": 30,
-   "imageSha256": "f5c51637802c31f104ab3e77062abc605574f2dcaf6ce611e514e16f10ffffba",
+   "imageSha256": "4e288f5ce326c3a00862a344c5c4613611871af6c2e9a0ec0c22bcc44da27018",
    "units": [
     {
      "id": "p30.u1",
@@ -524,7 +533,7 @@
   },
   {
    "page": 31,
-   "imageSha256": "c4ba02925d3650ff3091daaca29df6f75c2d59da1af9dcf7fde445fbf5ac825a",
+   "imageSha256": "ca3bf6e6efff862035cbe40516409c4f492211371db0b9192bc250d8c8e79553",
    "units": [
     {
      "id": "p31.u1",
@@ -541,7 +550,7 @@
   },
   {
    "page": 32,
-   "imageSha256": "a2262921fe600ee83c61a3d795c7c397f91a558a921bc7bc53e13d3e44e0ac91",
+   "imageSha256": "9d2f9a3df68a269b67607990147fc61560bcda2afd9d3bcc8adf91364029ed16",
    "units": [
     {
      "id": "p32.u1",
@@ -559,7 +568,7 @@
   },
   {
    "page": 33,
-   "imageSha256": "304f3fa499c8466894423e49b7af8ff888356867e3dfa99133f0e2e570758b9d",
+   "imageSha256": "92452ef341de7e343589336e4976509d03bb0f241c8b20dae285dd57f8957061",
    "units": [
     {
      "id": "p33.u1",
@@ -575,7 +584,7 @@
   },
   {
    "page": 34,
-   "imageSha256": "ff0c7c60c901f2a78eeb589c93cb4a6c4f0d11653e678dc32268509c7d17a691",
+   "imageSha256": "c6b8a6dddc4729c900786adf4be49d47a5fe802b6f82d5887a48c31691f46eb1",
    "units": [
     {
      "id": "p34.u1",
@@ -591,7 +600,7 @@
   },
   {
    "page": 35,
-   "imageSha256": "fe0f65f1f9ac7198163bc7db2ace2fe747edf032cc29b98465ca307f5d8abe85",
+   "imageSha256": "7ad3ec1bfdb25983ad748f6113e2d6bbdbfc3f061d3415e821e66cdeded502e2",
    "units": [
     {
      "id": "p35.u1",
@@ -607,7 +616,7 @@
   },
   {
    "page": 36,
-   "imageSha256": "75ad2d79562d4022541ebec7bd7684a702e8cea326a64b9f61ff91edcacb62e2",
+   "imageSha256": "830d1f6a142a805d691592d9a4e4ef17aa52b1ee769cfe1069e7c5ffb76b08ac",
    "units": [
     {
      "id": "p36.u1",
@@ -624,7 +633,7 @@
   },
   {
    "page": 37,
-   "imageSha256": "0f47498c0c40a92cee05786703b8880828e79a654b654983db8c11d2ae1cca6e",
+   "imageSha256": "4a8fcebbbc9f42aff17cdf591ee5b78c8116ec0b2dd48b3eeca0a8f19418e528",
    "units": [
     {
      "id": "p37.u1",
@@ -640,7 +649,7 @@
   },
   {
    "page": 38,
-   "imageSha256": "c8a15accbc14113b5c8e9bca157ff34410d00ce5a5ad5814de4b4419d3f815a1",
+   "imageSha256": "27c4a454f48101396afcfc471c6a4d2fb6ab27415169a5c2c9ccfcbc3b6188bc",
    "units": [
     {
      "id": "p38.u1",
@@ -656,7 +665,7 @@
   },
   {
    "page": 39,
-   "imageSha256": "b259fd56029adbf81f7c392bc56b21d7cd786648f106341f0679ec7317d78aef",
+   "imageSha256": "d271fa2d921bd5462e58412c5e931a78a0a4133420892271e7120efb6e4c7d4f",
    "units": [
     {
      "id": "p39.u1",
@@ -671,7 +680,7 @@
   },
   {
    "page": 40,
-   "imageSha256": "5cbbe350fcbf24778ccaafb414a7b82c061bb52c183718093be3b91bb0a55fcd",
+   "imageSha256": "87ad557d64634f466d62e6c322d98c8eb3db6328ec80e2c1f62d449a8b8698fc",
    "units": [
     {
      "id": "p40.u1",
@@ -687,7 +696,7 @@
   },
   {
    "page": 41,
-   "imageSha256": "8d1cb14594aaafb8cfde521bdb1873f6e255b9dd655c277362e5cd2ba41e8ade",
+   "imageSha256": "ac3642746146943de3fc26d6b798d9de32f0c9b3d2e173ca798e89bb92772b4d",
    "units": [
     {
      "id": "p41.u1",
@@ -705,7 +714,7 @@
   },
   {
    "page": 42,
-   "imageSha256": "f39a513f8189c233a9c9714b99c5c0d6334ec4320a2323aa46c9a93976091f5b",
+   "imageSha256": "a07fe8598e221238202650665180cc85478cf74d6a770afa287b9d1cb4ebcfd5",
    "units": [
     {
      "id": "p42.u1",
@@ -722,7 +731,7 @@
   },
   {
    "page": 43,
-   "imageSha256": "da29ea1ccf96d0a965356312bdde733f3ffeead25cee1c47163e3e19085453c1",
+   "imageSha256": "1c5e8e3de948189754f1fee801c7469c660f0ac946e3acfbe0c5895deea21041",
    "units": [
     {
      "id": "p43.u1",
@@ -738,7 +747,7 @@
   },
   {
    "page": 44,
-   "imageSha256": "54e2126683fa1ff3feebca4283d9d723f551d2558780032d4f3c050511c3a441",
+   "imageSha256": "4ff836ad0124b7b87f1e826088accb429bf946f8510753812781369aac26e414",
    "units": [
     {
      "id": "p44.u1",
@@ -755,7 +764,7 @@
   },
   {
    "page": 45,
-   "imageSha256": "fbd1de39af705c72eee53ce519e316ba3f8f8080d0b5f52a5d41a90f0443e894",
+   "imageSha256": "c9772b17a72208eb6ae47ec57bfdad0e4958462e0d908d044a5718171b02f734",
    "units": [
     {
      "id": "p45.u1",
@@ -770,7 +779,7 @@
   },
   {
    "page": 46,
-   "imageSha256": "4366c9cfc92e2bff56cff84d2f121e76b4d5aa5d0c4eca445d412c6213def8aa",
+   "imageSha256": "abbf32c13d0c7bebc803e14e74bd2fe21745e4d5d9ac76407971e98fbdb71253",
    "units": [
     {
      "id": "p46.u1",
@@ -785,7 +794,7 @@
   },
   {
    "page": 47,
-   "imageSha256": "078108b7ee74abf2ec463fa3b1df46cb05cc2a8c60ebe5b6b94816bb63b94f88",
+   "imageSha256": "b1e38cc0991c429b3a64c2e01add9f5716d7402183c89b69676a80c21e36e922",
    "units": [
     {
      "id": "p47.u1",
@@ -800,7 +809,7 @@
   },
   {
    "page": 48,
-   "imageSha256": "a3dfb45f338607140d745df74bad4b6d48f03d5e04dbcd678bd2b329bb6a9788",
+   "imageSha256": "89d155a3de82d5eb6f801f6e20a9241122b403d873f860dbca1a630850d43ec0",
    "units": [
     {
      "id": "p48.u1",
@@ -817,7 +826,7 @@
   },
   {
    "page": 49,
-   "imageSha256": "0df3d4d857877495b9593ae1bc092293f4b217e6c9976f3e56eade7b36b3db35",
+   "imageSha256": "bc56e56606744040f07398b42313fa6c469e52a88c5a353130a766ee67aa1371",
    "units": [
     {
      "id": "p49.u1",
@@ -966,9 +975,67 @@
     "worked:25",
     "worked:26",
     "worked:27",
-    "worked:28"
+    "worked:28",
+    "worked:29"
    ],
-   "rationale": "Authored study versions of Acids and Bases I Homework 6. Q2(b) is an alternate, and Q4 links to a pre-existing alternate inverse-ionization example. No worksheet page is reproduced."
+   "rationale": "Original explanations, fully derived solutions, ideal concentration-model assumptions at 25 C, added ammonia molar mass, and seven computed teaching diagrams for Homework 6 Q1–Q7. Exact worksheet givens are mapped separately in supportingSources; Q2(b) uses the original HCN data and Q4 uses the original fluoroacetic-acid data. No private source pages reproduced."
+  }
+ ],
+ "supportingSources": [
+  {
+   "file": "תרגיל בית 6 - חומצות ובסיסים א.pdf",
+   "sha256": "0c6caeb38ba98a25b541ccb488569482b8443337b94efc97aa0ae6aac8bd4e8f",
+   "items": [
+    {
+     "ref": "Q1",
+     "use": "data-and-method",
+     "targets": [
+      "worked:23"
+     ]
+    },
+    {
+     "ref": "Q2",
+     "use": "data-and-method",
+     "targets": [
+      "worked:24"
+     ]
+    },
+    {
+     "ref": "Q3",
+     "use": "data-and-method",
+     "targets": [
+      "worked:25"
+     ]
+    },
+    {
+     "ref": "Q4",
+     "use": "data-and-method",
+     "targets": [
+      "worked:29"
+     ]
+    },
+    {
+     "ref": "Q5",
+     "use": "data-and-method",
+     "targets": [
+      "worked:26"
+     ]
+    },
+    {
+     "ref": "Q6",
+     "use": "data-and-method",
+     "targets": [
+      "worked:27"
+     ]
+    },
+    {
+     "ref": "Q7",
+     "use": "data-and-method",
+     "targets": [
+      "worked:28"
+     ]
+    }
+   ]
   }
  ]
 }

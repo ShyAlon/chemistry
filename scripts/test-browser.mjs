@@ -19,7 +19,8 @@ const root=path.resolve(new URL('..',import.meta.url).pathname);
 const screenshots=process.env.SCREENSHOTS;
 const args=process.argv.slice(2);
 const printOnly=args[0]==='--formula-print-only'&&args.length===1;
-assert.ok(args.length===0||printOnly,'Usage: node scripts/test-browser.mjs [--formula-print-only]');
+const tableOnly=args[0]==='--table-view-only'&&args.length===1;
+assert.ok(args.length===0||printOnly||tableOnly,'Usage: node scripts/test-browser.mjs [--formula-print-only|--table-view-only]');
 if(screenshots)await mkdir(screenshots,{recursive:true});
 const data=structuredClone(catalogueSource);
 const exact=data.courses[0].topics[0].content.theory.find(p=>p.text?.startsWith('החריגים Cr')).text;
@@ -51,6 +52,22 @@ try{
  const call=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,[resolve,reject]);ws.send(JSON.stringify({id:n,method,params}))});
  const js=async expression=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value};
  const ready=async selector=>{for(let i=0;i<100;i++){if(await js(`document.readyState==='complete' && !!document.querySelector(${JSON.stringify(selector)}) && (!document.querySelector('.app') || (document.querySelector('.app').dataset.route===decodeURIComponent(location.hash.slice(1)) && [...document.querySelectorAll('main')].some(el=>el.offsetParent!==null&&el.getAttribute('role')!=='status')))`)){await js('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');return;}await new Promise(r=>setTimeout(r,50))}throw Error('Missing '+selector)};
+ async function tableViewChecks(){
+  for(const [width,height] of [[320,800],[1280,900]]){
+   await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
+   await call('Page.navigate',{url:origin+'/chemistry/index.html#/references/aufbau'});await ready('.table-view-scroll');
+   const state=await js(`(()=>{const region=document.querySelector('.table-view-scroll'),table=region.querySelector('table');return {overflow:region.scrollWidth>region.clientWidth+1,role:region.getAttribute('role'),tabIndex:region.tabIndex,label:table.getAttribute('aria-label')}})()`);
+   assert.equal(state.label,'סדר מילוי וצבירת אלקטרונים');
+   assert.equal(state.overflow,width===320,'table scrolls only when it cannot fit');
+   assert.equal(state.role==='region',state.overflow);
+   assert.equal(state.tabIndex,state.overflow?0:-1);
+   if(width===320){
+    const themeColors=await js(`(()=>{const root=document.documentElement,prior=root.getAttribute('data-theme'),colors={};for(const theme of ['academic','scratchpad']){root.setAttribute('data-theme',theme);const probe=document.createElement('span');probe.style.backgroundColor='var(--sheet, #203049)';document.body.append(probe);colors[theme]=[getComputedStyle(document.querySelector('.table-view-table thead')).backgroundColor,getComputedStyle(probe).backgroundColor];probe.remove()}if(prior===null)root.removeAttribute('data-theme');else root.setAttribute('data-theme',prior);return colors})()`);
+    for(const [theme,[header,expected]] of Object.entries(themeColors))assert.equal(header,expected,`table header follows the ${theme} theme`);
+   }
+  }
+  console.log('Shared table checks passed: narrow overflow is keyboard-accessible, wide tables fit, and header colors follow both themes.');
+ }
  const shot=async name=>{if(screenshots){await js(`Promise.all((document.querySelector(".source-popover")?.getAnimations()||[]).map(a=>a.finished.catch(()=>{})))`);const r=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await (await import('node:fs/promises')).writeFile(path.join(screenshots,name+'.png'),Buffer.from(r.data,'base64'))}};
  await call('Fetch.enable',{patterns:[{urlPattern:'*'}]});
  await call('Network.enable');await call('Runtime.enable');
@@ -108,6 +125,8 @@ try{
  }
  if(printOnly){
   await formulaPrintChecks();
+ }else if(tableOnly){
+  await tableViewChecks();
  }else{
  // The sticky footer must reach the viewport edge at the end of the document,
  // where clearance for the floating controls used to pull it 104px upward.
@@ -214,6 +233,17 @@ try{
     if([390,1100,1280,1440].includes(width)){
      await js(`document.querySelector('.pt-scroll').scrollLeft=0;window.scrollTo(0,document.querySelector('.pt-legend').getBoundingClientRect().top+scrollY-document.querySelector('.header').offsetHeight-12);new Promise(r=>requestAnimationFrame(r))`);
      await shot('periodic-'+width);
+    }
+   }
+   if(route==='references/aufbau'){
+    await ready('.table-view-scroll');await js('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
+    const tableView=await js(`(()=>{const region=document.querySelector('.table-view-scroll'),table=region.querySelector('table');return {overflow:region.scrollWidth>region.clientWidth+1,role:region.getAttribute('role'),tabIndex:region.tabIndex,label:table.getAttribute('aria-label'),caption:table.querySelector('caption')?.textContent}})()`);
+    assert.equal(tableView.label,'סדר מילוי וצבירת אלקטרונים');
+    assert.equal(tableView.role==='region',tableView.overflow);
+    assert.equal(tableView.tabIndex,tableView.overflow?0:-1);
+    if(width===320){
+     const themeColors=await js(`(()=>{const root=document.documentElement,prior=root.getAttribute('data-theme'),colors={};for(const theme of ['academic','scratchpad']){root.setAttribute('data-theme',theme);const probe=document.createElement('span');probe.style.backgroundColor='var(--sheet, #203049)';document.body.append(probe);colors[theme]=[getComputedStyle(document.querySelector('.table-view-table thead')).backgroundColor,getComputedStyle(probe).backgroundColor];probe.remove()}if(prior===null)root.removeAttribute('data-theme');else root.setAttribute('data-theme',prior);return colors})()`);
+     for(const [theme,[header,expected]] of Object.entries(themeColors))assert.equal(header,expected,`table header follows the ${theme} theme`);
     }
    }
    if(route==='course/84102/P7'&&[320,375,380,381].includes(width))await shot('p7-'+width);
@@ -842,7 +872,7 @@ try{
  }
 }finally{ws?.close();chrome.kill();server.close();await rm(profile,{recursive:true,force:true,maxRetries:5,retryDelay:200})}
 
-if(!printOnly){
+if(!printOnly&&!tableOnly){
 // Planner browser checks run as part of the same CI step (package.json is bound by coverage reviews, so it stays untouched).
 await import('./test-planner.mjs');
 // The local matrix partitions exercise the same independent drawer suite separately.

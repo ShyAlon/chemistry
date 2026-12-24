@@ -1,0 +1,8 @@
+.table-view-block { min-width: 0; max-width: 100%; margin-block: .75rem 1.25rem; }
+.table-view-hint { margin: 0 0 .4rem; color: var(--muted, #aebad0); font-size: .85rem; line-height: 1.4; }
+.table-view-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; border-radius: .35rem; }
+.table-view-scroll:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.table-view-table { width: 100%; border-collapse: collapse; font-size: clamp(.9rem, 2.7vw, 1rem); line-height: 1.4; }
+.table-view-table caption { padding: 0 0 .45rem; color: inherit; font-size: 1rem; font-weight: 600; line-height: 1.4; text-align: start; }
+.table-view-table th, .table-view-table td { padding: .48rem clamp(.27rem, 1.25vw, .75rem); border-block-end: 1px solid var(--line, #607088); text-align: center; vertical-align: middle; }
+.table-view-table thead { background: var(--sheet, #203049); }

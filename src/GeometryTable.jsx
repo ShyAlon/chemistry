@@ -2,6 +2,7 @@
 import {bidiElement} from './bidi-react.js';
 import React from 'react';
 import {GEOMETRY_ROWS} from './geometry-table-data.js';
+import {TableView} from './TableView.jsx';
 import './geometry-table.css';
 import './geometry-sticky.css';
 // One small ball-and-stick drawing per cell: bonds are lines to atoms, lone pairs are shaded lobes (light oblique projection).
@@ -25,16 +26,13 @@ const LP_HEAD=['ללא זוגות לא קושרים','זוג לא קושר אח�
 export function GeometryTable(){
  return <section className="panel ref-topic geo-ref">
   <p className="ref-note">צורה מולקולרית לפי מספר אזורי האלקטרונים סביב האטום המרכזי (קשר כפול או משולש נספר כאזור אחד) ולפי מספר זוגות האלקטרונים הלא קושרים. הכדורים הירוקים הם אטומים קשורים, הגוש הכתום הוא זוג לא קושר.</p>
-  <div className="fig-scroll geo-scroll" tabIndex={0}>
-   <table className="geo-table" dir="rtl">
+  <TableView caption="צורות מולקולריות לפי אזורי אלקטרונים וזוגות לא קושרים" className="geo-scroll" tableClassName="geo-table" dir="rtl">
     <thead><tr><th scope="col">אזורי אלקטרונים</th><th scope="col">גיאומטריית זוגות האלקטרונים</th>{LP_HEAD.map(h=><th scope="col" key={h}>{h}</th>)}</tr></thead>
     <tbody>{GEOMETRY_ROWS.map(r=><tr key={r.domains}>
      <th scope="row"><bdi dir="ltr">{r.domains}</bdi></th>
      <th scope="row">{r.electron}</th>
      {[0,1,2,3,4].map(lp=>{const c=r.cells.find(x=>x.lp===lp);return c?<td key={lp}><Mini bonds={c.bonds} lps={c.lps} label={'צורה '+c.name+', '+c.type}/><div className="geo-name">{c.name}</div><div className="geo-type" dir="ltr">{c.type}{c.example?' · '+c.example:''}</div><a className="geo-open" href={'#/tools/vsepr/'+c.bonds.length+'-'+c.lp} aria-label={'פתח בכלי: '+c.name+', '+c.type}>פתח בכלי</a></td>:<td key={lp} className="geo-empty" aria-hidden="true"></td>})}
     </tr>)}</tbody>
-   </table>
-  </div>
-  <p className="ref-hint">גוללים הצידה כדי לראות את כל העמודות.</p>
+  </TableView>
  </section>;
 }

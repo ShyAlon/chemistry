@@ -1,4 +1,5 @@
 import {GeometryTable} from './GeometryTable.jsx';
+import {TableView} from './TableView.jsx';
 import {ProfessorFormulaSheet} from './ProfessorFormulaSheet.jsx';
 import {FormulaPrint} from './FormulaPrint.jsx';
 import {PageTitle} from './PageTitle.jsx';
@@ -129,7 +130,7 @@ function Aufbau(){
    {rows.map(r=><g key={r.s}><rect x={bx(r.l)-bw/2} y={by(r.n)-bh/2} width={bw} height={bh} rx="10" fill="#10192b" stroke={`var(--b-${'spdf'[r.l]})`} strokeWidth="2.5"/><text x={bx(r.l)+8} y={by(r.n)+8} textAnchor="middle" fontSize="24" fontWeight="bold" fill="#e8edf6" fontFamily="Arial">{r.s}</text><text x={bx(r.l)-bw/2+10} y={by(r.n)-bh/2+20} fontSize="18" fill="#a4b0c4" fontFamily="Arial">{r.i}</text></g>)}
   </svg></div>
   <p className="ref-note">המספר הקטן בפינת כל תיבה הוא מקומה בסדר המילוי.</p>
-  <section className="panel ref-topic"><h2>סדר מילוי וצבירה</h2><div className="ref-table-wrap"><table className="ref-table"><thead><tr><th>#</th><th>תת־קליפה</th><th>קיבולת</th><th>סך אלקטרונים</th><th>מסתיים ב</th></tr></thead><tbody>{rows.map(r=><tr key={r.s}><td><bdi dir="ltr">{r.i}</bdi></td><td><bdi dir="ltr" className="fx">{r.s}</bdi></td><td><bdi dir="ltr">{cap(r.l)}</bdi></td><td><bdi dir="ltr">{r.total}</bdi></td><td>{noble[r.s]?<>גז אציל <bdi dir="ltr" className="fx">{noble[r.s]}</bdi></>:''}</td></tr>)}</tbody></table></div></section>
+  <section className="panel ref-topic"><h2>סדר מילוי וצבירה</h2><TableView label="סדר מילוי וצבירת אלקטרונים" tableClassName="ref-table"><thead><tr><th>#</th><th>תת־קליפה</th><th>קיבולת</th><th>סך אלקטרונים</th><th>מסתיים ב</th></tr></thead><tbody>{rows.map(r=><tr key={r.s}><td><bdi dir="ltr">{r.i}</bdi></td><td><bdi dir="ltr" className="fx">{r.s}</bdi></td><td><bdi dir="ltr">{cap(r.l)}</bdi></td><td><bdi dir="ltr">{r.total}</bdi></td><td>{noble[r.s]?<>גז אציל <bdi dir="ltr" className="fx">{noble[r.s]}</bdi></>:''}</td></tr>)}</tbody></TableView></section>
   <section className="panel ref-topic"><h2>כללים לזכור</h2><ul className="ref-list"><li>פאולי: באורביטל אחד עד שני אלקטרונים, בספינים מנוגדים.</li><li>הונד: באורביטלים מנוונים ממלאים כל אורביטל באלקטרון בודד, ורק אחר כך מזווגים.</li><li>קיצור גז אציל: מחליפים את הרמות המלאות בסימן הגז, למשל <bdi dir="ltr" className="fx">[Ne] = 1s²2s²2p⁶</bdi>.</li><li>חריגים: <bdi dir="ltr" className="fx">Cr: [Ar]4s¹3d⁵</bdi> ו־<bdi dir="ltr" className="fx">Cu: [Ar]4s¹3d¹⁰</bdi>.</li><li>בכל מקום שהסדר נראה מוזר, בודקים <bdi dir="ltr" className="fx">n + l</bdi>: <bdi dir="ltr" className="fx">4s (4+0)</bdi> לפני <bdi dir="ltr" className="fx">3d (3+2)</bdi>.</li></ul></section>
  </Shell>}
 

@@ -1,11 +1,4 @@
-.theory-table-block { min-width: 0; max-width: 100%; margin-block: .75rem 1.25rem; }
-.theory-table-title { display: block; font-weight: 600; font-size: 1rem; line-height: 1.4; margin-block-end: .45rem; }
-.theory-table-block .theory-table-hint { margin: 0 0 .4rem; color: var(--muted, #aebad0); font-size: .85rem; line-height: 1.4; }
-.theory-table-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; border-radius: .35rem; }
-.theory-table-scroll:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-.theory-table { width: 100%; border-collapse: collapse; font-size: clamp(.9rem, 2.7vw, 1rem); line-height: 1.4; }
-.theory-table th, .theory-table td { padding: .48rem clamp(.27rem, 1.25vw, .75rem); border-block-end: 1px solid #607088; text-align: center; }
-.theory-table thead { background: #203049; }
+.theory-table-block { margin-block: .75rem 1.25rem; }
 .theory-table th { white-space: nowrap; }
 .theory-table-wrap-row-labels tbody th { white-space: normal; overflow-wrap: normal; word-break: normal; }
 .theory-table td bdi[dir='ltr'] { white-space: nowrap; }

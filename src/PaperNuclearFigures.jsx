@@ -3,6 +3,7 @@ import {bidiElement} from './bidi-display.js';
 import {glossary} from './glossary-data.js';
 import {SourceTooltip} from './SourceTooltip.jsx';
 import './paper-nuclear-co2.css';
+import {NuclearLearningFigure} from './PaperNuclearLearning.jsx';
 
 const termNames={gamma:'קרינת גמא',dose:'מנה נבלעת'};
 function GlossaryPill({id}){
@@ -48,7 +49,7 @@ function MechanismFigure(){
   <figcaption>שני המסלולים האפשריים ליצירת CO נדונים בעמ׳ 428. איור 5 בעמ׳ 429 ממחיש רק את מסלול האוקסלט והקרבונט. הניסוי לא קבע איזה מסלול היה הדומיננטי.</figcaption>
  </figure>;
 }
-export function NuclearReadingFigure({id}){return id==='cell'?<CellFigure/>:id==='mechanism'?<MechanismFigure/>:null;}
+export function NuclearReadingFigure({id}){return id==='cell'?<CellFigure/>:id==='mechanism'?<MechanismFigure/>:<NuclearLearningFigure id={id}/>;}
 
 const stages=[
  {id:'baseline',label:'ללא הקרנה',current:'כ־0.90 A',currentDetail:'קו הבסיס',conversion:'סביב 20%',conversionDetail:'דגימות גז ללא הקרנה'},

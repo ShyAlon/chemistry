@@ -1,6 +1,7 @@
 import {bidiElement} from './bidi-react.js';
 import React from 'react';
-import {C,T,L,Arrow,Dot,Fig} from './figures-core.jsx';
+import {C,T,L,Arrow,Dot,Fig,figurePalette as Paint} from './figures-core.jsx';
+import {series} from './figure-series.js';
 import {AnimatedFigure} from './anim-core.jsx';
 
 const GOLD='#f0c978';
@@ -26,13 +27,14 @@ function millerFrame(_,{accent,stage}){
 export const miller102Spec={id:'miller-102',duration:5,poster:0,viewBox:'0 -44 560 329',label:'קובייה עם שלושה צירים; עברו בשלבים כדי למצוא ולהמחיש את החיתוכים של מישור (102).',stages:[{at:0,label:'1. הקובייה והמדדים'},{at:.36,label:'2. חיתוכים: a ו־c/2'},{at:.68,label:'3. המישור מקביל ל־b'}],frame:millerFrame};
 const Miller102=({accent})=><AnimatedFigure spec={miller102Spec} accent={accent}/>;
 
-function PlaneSets({accent}){
+function PlaneSets({accent:legacyAccent}){
+  const accent=series('teal',legacyAccent);
  const band=(x,xs,idx,gap)=> <g>
-  <rect x={x} y={61} width={172} height={117} fill="none" stroke={C.soft} strokeWidth={2}/>
+  <rect x={x} y={61} width={172} height={117} fill="none" stroke={Paint.soft} strokeWidth={2}/>
   {xs.map(v=>line(V(x+v,61),V(x+v,178),{key:v,stroke:accent,w:5}))}
-  {text(V(x+86,44),idx,{ltr:true,fill:C.ink,size:27,weight:'bold'})}
-  {arrow(V(x+4,208),V(x+(xs[1]??172)-4,208),`ss11-gap-${x}`,GOLD)}
-  {text(V(x+(xs[1]??172)/2,241),gap,{ltr:true,fill:GOLD,size:24})}
+  {text(V(x+86,44),idx,{ltr:true,fill:Paint.ink,size:27,weight:'bold'})}
+  {arrow(V(x+4,208),V(x+(xs[1]??172)-4,208),`ss11-gap-${x}`,series('amber',GOLD))}
+  {text(V(x+(xs[1]??172)/2,241),gap,{ltr:true,fill:series('amber',GOLD),size:24})}
  </g>;
  return <Fig label="חתך של שני מערכי מישורים מקבילים. המרווח במערך (100) הוא a ובמערך (200) הוא a/2." viewBox="0 -55 560 323">
   {band(54,[0,172],'(100)','d = a')}{band(334,[0,86,172],'(200)','d = a/2')}

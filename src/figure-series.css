@@ -1,0 +1,6 @@
+@media screen {
+ [data-theme='scratchpad'] figure.figure-block[data-scratchpad-art] {
+  --figure-series-blue:var(--figure-p-label);--figure-series-teal:var(--figure-bonding);--figure-series-amber:var(--figure-s-label);
+  --figure-series-red:var(--figure-warning);--figure-series-violet:#623e88;--figure-series-green:#345f29;
+ }
+}

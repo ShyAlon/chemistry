@@ -1,6 +1,7 @@
 import {isDeepStrictEqual} from 'node:util';
 import {conceptEntry,conceptMatches,conceptTextFields} from '../src/concept-terms.js';
 import {arrayMode,blockKey,hash} from './import-lib.mjs';
+import {checkConceptCoverage} from './concept-coverage.mjs';
 
 export const scanConceptBlock=(course,array,block,data,topic)=>conceptTextFields(array,block).flatMap(({field,text})=>conceptMatches(text,course,{data,topic}).map(({form,start,end,slug,ambiguous})=>({field,form,start,end,...(slug?{slug}:{ambiguous})})));
 const authored=b=>{const {conceptRefs,...other}=b;return other};
@@ -35,7 +36,9 @@ export function stageConceptRefs(course,current,correctedFiles){
      if(old?.conceptRefs?.length===0)b.conceptRefs=[];
      else if(detected.length)b.conceptRefs=detected;
     }
-    if(matches.length||Object.hasOwn(b,'conceptRefs')||Object.hasOwn(old??{},'conceptRefs'))audit.push({topic,array,index,key,refs:b.conceptRefs??[],mode:explicit?(b.conceptRefs.length?'explicit':'opt-out'):(b.conceptRefs?.length===0?'preserved-opt-out':'default'),matches});
+    const coverage=checkConceptCoverage(fields,{course,topic,refs:b.conceptRefs});
+    if(coverage.errors.length)throw Error(where+': '+JSON.stringify(coverage.errors));
+    if(matches.length||coverage.review.length||Object.hasOwn(b,'conceptRefs')||Object.hasOwn(old??{},'conceptRefs'))audit.push({topic,array,index,key,refs:b.conceptRefs??[],mode:explicit?(b.conceptRefs.length?'explicit':'opt-out'):(b.conceptRefs?.length===0?'preserved-opt-out':'default'),matches,...(coverage.review.length?{review:coverage.review}:{})});
    });
   }
  }

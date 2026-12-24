@@ -67,7 +67,7 @@ function prepareStaged(){
  return {...staged,correctedFiles,applied,conceptAudit};
 }
 function printConceptAudit(rows){
- for(const a of rows)console.log('  concept '+a.topic+'/'+a.array+'['+a.index+'] '+a.mode+' '+JSON.stringify({refs:a.refs,matches:a.matches}));
+ for(const a of rows)console.log('  concept '+a.topic+'/'+a.array+'['+a.index+'] '+a.mode+' '+JSON.stringify({refs:a.refs,matches:a.matches,...(a.review?{review:a.review}:{})}));
 }
 function writeCourseDocuments(staged,mode){
  const docs=currentDocs();

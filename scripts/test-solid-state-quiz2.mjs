@@ -3,6 +3,8 @@ import {createServer} from 'node:http';
 import {readFile,mkdir,mkdtemp,writeFile,rm} from 'node:fs/promises';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import {guideConceptFields} from './concept-coverage.mjs';
+import {guideConceptBrowserProof} from './guide-concept-browser-proof.mjs';
 import {guide} from '../src/solid-state-quiz2.js';
 
 const dist=path.resolve(process.env.DIST_DIR||'dist-test');
@@ -27,6 +29,7 @@ try{
  });
  const call=(method,params={})=>new Promise((r,j)=>{const n=++id;pending.set(n,[r,j]);ws.send(JSON.stringify({id:n,method,params}))});
  const js=async expression=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value};
+ const proof=guideConceptBrowserProof(js,guideConceptFields('solid-state',guide),{course:'solid-state'});
  const until=async(expression,label=expression)=>{for(let i=0;i<120;i++){try{if(await js(expression))return}catch(e){if(!/Execution context|Cannot find context/.test(e.message))throw e}await new Promise(r=>setTimeout(r,40))}throw Error('Timeout: '+label+(errors.length?'\n'+errors.join('\n'):''))};
  const route=async suffix=>{await js(`location.hash=${JSON.stringify('course/solid-state/'+suffix)}`);await until(`document.querySelector('.app')?.dataset.route===${JSON.stringify('course/solid-state/'+suffix)}`);};
  const noOverflow=async label=>assert.ok(await js('document.documentElement.scrollWidth<=innerWidth+1'),label+' overflow');
@@ -57,6 +60,7 @@ try{
   await call('Emulation.setDeviceMetricsOverride',{width,height:950,deviceScaleFactor:1,mobile:width<600});
   for(const section of ['optics','doping','planes','diffraction']){
    await route('quiz-2/'+section);await until(`!!document.querySelector('.sq2-page .theory-reader') && document.querySelector('.sq2-chapters [aria-current="page"]').getAttribute('href').endsWith('/'+${JSON.stringify(section)})`);
+   if(width===1280)await proof.check(f=>f.key==='intro'||f.key.startsWith(section+'/theory/'),'chapter '+section);
    await noOverflow(section+' '+width);
    assert.ok(await js(`document.querySelectorAll('.sq2-page .concept-pill').length>0`));
    const clipped=await js(`(()=>[...document.querySelectorAll('.sq2-page svg text')].filter(t=>{if(!t.getClientRects().length)return false;const b=t.getBBox(),v=t.ownerSVGElement.viewBox.baseVal;return b.x<v.x-1||b.y<v.y-1||b.x+b.width>v.x+v.width+1||b.y+b.height>v.y+v.height+1}).map(t=>t.textContent))()`);
@@ -80,12 +84,15 @@ try{
   await js(`document.querySelector('.sq2-question>button').click()`);await until(`!!document.querySelector('#sq2-solution')`);
   assert.ok((await js(`document.querySelector('#sq2-solution').textContent`)).length>50);
   await noOverflow('solution '+q.id);
+  await proof.check(f=>f.key.startsWith('solutions/'+q.id+'/'),'solution '+q.id);
   if(q.id===13){assert.equal(await js(`document.querySelectorAll('.sq2-question>.theory-table-block tbody tr').length`),7);if(screenshots){await js(`document.querySelector('#sq2-solution .theory-table-block').scrollIntoView({block:'center'})`);await shot('solution-13-390')}}
   if(q.id===19&&screenshots){await js(`document.querySelector('#sq2-solution').scrollIntoView({block:'center'})`);await shot('solution-19-390')}
   await js(`document.querySelector('.sq2-question>button').click()`);assert.ok(await js(`!document.querySelector('#sq2-solution')`));
  }
- for(const q of guide.practice){await route('quiz-2/practice/'+q.id);await until(`document.querySelector('.sq2-question .exercise-index')?.textContent.endsWith('· '+${q.id})`);await js(`document.querySelector('.sq2-question>button').click()`);await until(`!!document.querySelector('#sq2-solution')`)}
+ for(const q of guide.practice){await route('quiz-2/practice/'+q.id);await until(`document.querySelector('.sq2-question .exercise-index')?.textContent.endsWith('· '+${q.id})`);await js(`document.querySelector('.sq2-question>button').click()`);await until(`!!document.querySelector('#sq2-solution')`);await proof.check(f=>f.key.startsWith('practice/'+q.id+'/'),'practice '+q.id)}
  await route('quiz-2/recall');await until(`!!document.querySelector('.sq2-page .theory-table-block')`);await noOverflow('recall');
+ await proof.check(f=>f.key.startsWith('recall/'),'recall prose');
+ proof.complete();
  await route('SS8');await until(`!!document.querySelector('.sq2-topic-link a')`);assert.match(await js(`document.querySelector('.sq2-topic-link a').getAttribute('href')`),/quiz-2\/doping$/);
  await route('exercises');await until(`!!document.querySelector('#cx-quiz2')`);assert.equal(await js(`document.querySelectorAll('#cx-quiz2 .cx-row a[href*="quiz-2/solutions/"]').length`),19);
  // This stubbed browser has no registered worker. Verify already-loaded guide navigation without networking; the PWA gate covers persistent worker cache behavior.

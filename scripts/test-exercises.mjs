@@ -125,7 +125,7 @@ try{
   assert.ok(await js(`[...document.querySelectorAll('.cx-sheet a')].every(a=>a.getAttribute('href').startsWith('#course/solid-state/'))`));
   await navigate('#course/general-chemistry-2');await wait(`!!document.querySelector('a[href="#course/general-chemistry-2/exercises"]')`);
   await navigate('#course/general-chemistry-2/exercises');await wait(`!!document.querySelector('#cx-hw6')`);
-  const gc2IDs=['ex1','ex2','ex3','rec1','rec2','rec3','rec4','rec5','rec6','rec7','hw1','hw2','hw3','hw4','hw6'];
+  const gc2IDs=['ex1','ex2','ex3','rec1','rec2','rec3','rec4','rec5','rec6','rec7','hw1','hw2','hw3','hw4','hw6','hw7'];
   assert.deepEqual(await js(`[...document.querySelectorAll('.cx-sheet')].map(e=>e.id)`),gc2IDs.map(id=>'cx-'+id));await noOverflow();await shot('gc2-index-'+width);
   await js(`document.querySelector('#cx-rec7').open=true;document.querySelector('#cx-hw6').open=true;true`);
   assert.equal(await js(`document.querySelectorAll('#cx-rec7 .cx-row').length`),5);assert.equal(await js(`document.querySelectorAll('#cx-hw6 .cx-row').length`),7);

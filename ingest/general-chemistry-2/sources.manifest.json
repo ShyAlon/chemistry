@@ -1,6 +1,6 @@
 {
  "course": "general-chemistry-2",
- "version": 2,
+ "version": 3,
  "sources": [
   {
    "file": "01 Ksp-AO1 - תשפה.pdf",
@@ -85,6 +85,10 @@
   {
    "file": "תרגיל בית 6 - חומצות ובסיסים א.pdf",
    "sha256": "0c6caeb38ba98a25b541ccb488569482b8443337b94efc97aa0ae6aac8bd4e8f"
+  },
+  {
+   "file": "תרגיל בית 7 - חומצות ובסיסים ב.pdf",
+   "sha256": "5b0cf8a1b82970649bb380395fddd8653634fd3b8b0e1af51460fc7d6dced0ed"
   }
  ]
 }

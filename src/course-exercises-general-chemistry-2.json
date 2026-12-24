@@ -1780,6 +1780,120 @@
      ]
     }
    ]
+  },
+  {
+   "id": "hw7",
+   "title": "תרגיל בית 7 - חומצות ובסיסים ב",
+   "rows": [
+    {
+     "ref": "Q1",
+     "label": "שאלה 1: הידרוליזה של ארבעה מלחים",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "E4",
+       "kind": "worked",
+       "id": "30"
+      },
+      {
+       "topic": "E4",
+       "kind": "theory",
+       "id": "E4-t30",
+       "label": "לשיטה ולהסבר"
+      }
+     ]
+    },
+    {
+     "ref": "Q2",
+     "label": "שאלה 2: מנתרן אצטט מוצק לנפח תמיסה",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "E4",
+       "kind": "worked",
+       "id": "31"
+      },
+      {
+       "topic": "E4",
+       "kind": "theory",
+       "id": "E4-t30",
+       "label": "לשיטה ולהסבר"
+      }
+     ]
+    },
+    {
+     "ref": "Q3",
+     "label": "שאלה 3: חומצה פורמית לפני ואחרי סתירה",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "E4",
+       "kind": "worked",
+       "id": "32"
+      },
+      {
+       "topic": "E4",
+       "kind": "theory",
+       "id": "E4-t28",
+       "label": "לשיטה ולהסבר"
+      }
+     ]
+    },
+    {
+     "ref": "Q4",
+     "label": "שאלה 4: שני שלבי הפירוק של חומצה גופרתית",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "E4",
+       "kind": "worked",
+       "id": "33"
+      },
+      {
+       "topic": "E4",
+       "kind": "theory",
+       "id": "E4-t26",
+       "label": "לשיטה ולהסבר"
+      }
+     ]
+    },
+    {
+     "ref": "Q5",
+     "label": "שאלה 5: חומצה זרחתית ושלושת האניונים",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "E4",
+       "kind": "worked",
+       "id": "34"
+      },
+      {
+       "topic": "E4",
+       "kind": "theory",
+       "id": "E4-t25",
+       "label": "לשיטה ולהסבר"
+      }
+     ]
+    },
+    {
+     "ref": "Q6",
+     "label": "שאלה 6: קבועי היינון של חומצה אוקסאלית",
+     "use": "data-and-method",
+     "links": [
+      {
+       "topic": "E4",
+       "kind": "worked",
+       "id": "35"
+      },
+      {
+       "topic": "E4",
+       "kind": "theory",
+       "id": "E4-t23",
+       "label": "לשיטה ולהסבר"
+      }
+     ]
+    }
+   ]
   }
  ]
 }

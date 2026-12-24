@@ -43,7 +43,7 @@ const gc2=JSON.parse(fs.readFileSync(new URL('../src/course-exercises-general-ch
 const gc2course=catalogue.courses.find(c=>c.id==='general-chemistry-2');
 const gc2topic=id=>gc2course.topics.find(t=>t.id===id);
 test('GC2 index: each section lists its verified question refs, including companion sources',()=>{
- const expected={ex1:5,ex2:5,ex3:6,rec1:5,rec2:6,rec3:['Q1','Q2','Q3','Q4','Q5א-ב','Q5ג','Q6א','Q6ב-ד'],rec4:['Q1','Q2','Q5א','Q5ב','Q3','Q4'],rec5:6,rec6:['Q1','Q3א','Q3ב'],rec7:5,hw1:8,hw2:7,hw3:7,hw4:16,hw6:7};
+ const expected={ex1:5,ex2:5,ex3:6,rec1:5,rec2:6,rec3:['Q1','Q2','Q3','Q4','Q5א-ב','Q5ג','Q6א','Q6ב-ד'],rec4:['Q1','Q2','Q5א','Q5ב','Q3','Q4'],rec5:6,rec6:['Q1','Q3א','Q3ב'],rec7:5,hw1:8,hw2:7,hw3:7,hw4:16,hw6:7,hw7:6};
  assert.deepEqual(gc2.sheets.map(s=>s.id),Object.keys(expected));
  for(const s of gc2.sheets)assert.deepEqual(s.rows.map(r=>r.ref),Array.isArray(expected[s.id])?expected[s.id]:Array.from({length:expected[s.id]},(_,i)=>'Q'+(i+1)),s.id);
 });

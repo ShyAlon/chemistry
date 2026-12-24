@@ -137,7 +137,7 @@ window.__setField=(el,v)=>{const proto=el.tagName==='TEXTAREA'?HTMLTextAreaEleme
  // Exercise the actual Web Audio scheduling path with an activated document.
  await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:false});
  await call('Page.navigate',{url:origin+'/chemistry/?alarm-proof=1#course/84101'});await ready('.pomo-chip');
- await js(`localStorage.removeItem(${JSON.stringify(KEY)});dispatchEvent(new Event('pomodoro-sync'))`);
+ await js(`localStorage.removeItem(${JSON.stringify(KEY)});dispatchEvent(new StorageEvent('storage',{key:${JSON.stringify(KEY)}}))`);
  await js(`(()=>{window.__toneStarts=[];if(!window.__toneProbe){window.__toneProbe=1;const start=OscillatorNode.prototype.start;OscillatorNode.prototype.start=function(at){window.__toneStarts.push({wall:Date.now(),at});return start.call(this,at)}}})()`);
  await js("document.querySelector('.pomo-chip').click()");await ready('.pomo-settings summary');await js("document.querySelector('.pomo-settings summary').click()");
  await call('Runtime.evaluate',{expression:"document.querySelector('.pomo-check input').click()",userGesture:true});
@@ -147,7 +147,7 @@ window.__setField=(el,v)=>{const proto=el.tagName==='TEXTAREA'?HTMLTextAreaEleme
  await wait(400);await shot('pomodoro-repeat-settings-390');
  const configured=JSON.parse(await js(`localStorage.getItem(${JSON.stringify(KEY)})`)).settings;
  assert.equal(configured.alarmPlays,3);assert.equal(configured.alarmGap,3);
- await js(`(()=>{if(!window.__toneProbe){window.__toneProbe=1;const start=OscillatorNode.prototype.start;OscillatorNode.prototype.start=function(at){window.__toneStarts.push({wall:Date.now(),at});return start.call(this,at)}};window.__toneStarts=[];const o=JSON.parse(localStorage.getItem(${JSON.stringify(KEY)}));o.running=true;o.endsAt=Date.now()+500;localStorage.setItem(${JSON.stringify(KEY)},JSON.stringify(o));dispatchEvent(new Event('pomodoro-sync'))})()`);
+ await js(`(()=>{if(!window.__toneProbe){window.__toneProbe=1;const start=OscillatorNode.prototype.start;OscillatorNode.prototype.start=function(at){window.__toneStarts.push({wall:Date.now(),at});return start.call(this,at)}};window.__toneStarts=[];const o=JSON.parse(localStorage.getItem(${JSON.stringify(KEY)}));o.running=true;o.endsAt=Date.now()+500;localStorage.setItem(${JSON.stringify(KEY)},JSON.stringify(o));dispatchEvent(new StorageEvent('storage',{key:${JSON.stringify(KEY)}}))})()`);
  await ready('.pomo-stop');await shot('pomodoro-alert-stop-390');
  for(let i=0;i<100&&await js('window.__toneStarts.length')<4;i++)await wait(50);
  const notes=await js('window.__toneStarts');assert.equal(notes.length,4,'two two-note cues are scheduled');
@@ -155,7 +155,7 @@ window.__setField=(el,v)=>{const proto=el.tagName==='TEXTAREA'?HTMLTextAreaEleme
  await js("document.querySelector('.pomo-stop').click()");await wait(3250);
  assert.equal(await js('window.__toneStarts.length'),4,'Stop cancels the remaining cue');
  assert.ok(await js("!!document.querySelector('.pomo-toast [role=status]')&&!document.querySelector('.pomo-stop')&&document.activeElement.matches('.pomo-x')"),'completion stays visible and focus moves to dismiss');
- await js(`(()=>{document.querySelector('.pomo-x').click();const o=JSON.parse(localStorage.getItem(${JSON.stringify(KEY)}));o.running=true;o.endsAt=Date.now()-120000;o.mode='focus';localStorage.setItem(${JSON.stringify(KEY)},JSON.stringify(o));dispatchEvent(new Event('pomodoro-sync'))})()`);
+ await js(`(()=>{document.querySelector('.pomo-x').click();const o=JSON.parse(localStorage.getItem(${JSON.stringify(KEY)}));o.running=true;o.endsAt=Date.now()-120000;o.mode='focus';localStorage.setItem(${JSON.stringify(KEY)},JSON.stringify(o));dispatchEvent(new StorageEvent('storage',{key:${JSON.stringify(KEY)}}))})()`);
  await ready('.pomo-toast [role=status]');assert.equal(await js('window.__toneStarts.length'),4,'stale expiration does not sound');
  assert.equal(await js("!!document.querySelector('.pomo-stop')"),false,'no Stop button for stale silent completion');
  // Two tabs share one timer: the hidden tab completes the round, the visible
@@ -178,7 +178,7 @@ window.__setField=(el,v)=>{const proto=el.tagName==='TEXTAREA'?HTMLTextAreaEleme
    for(let i=0;i<100;i++){if(await js2("document.readyState==='complete'&&!!document.querySelector('.pomo-chip')"))break;await wait(50)}
    assert.equal(await js('document.hidden'),false,'tab 1 is the visible tab');
    assert.equal(await js2('document.hidden'),true,'tab 2 is hidden');
-   await js(`(()=>{const o=JSON.parse(localStorage.getItem(${JSON.stringify(KEY)}));o.settings={...o.settings,sound:true,volume:60,alarmPlays:2,alarmGap:3};o.mode='focus';o.running=false;o.completion=null;localStorage.setItem(${JSON.stringify(KEY)},JSON.stringify(o));dispatchEvent(new Event('pomodoro-sync'))})()`);
+   await js(`(()=>{const o=JSON.parse(localStorage.getItem(${JSON.stringify(KEY)}));o.settings={...o.settings,sound:true,volume:60,alarmPlays:2,alarmGap:3};o.mode='focus';o.running=false;o.completion=null;localStorage.setItem(${JSON.stringify(KEY)},JSON.stringify(o));dispatchEvent(new StorageEvent('storage',{key:${JSON.stringify(KEY)}}))})()`);
    await wait(300);
    const probe='window.__toneStarts=[];if(!window.__toneProbe){window.__toneProbe=1;const st=OscillatorNode.prototype.start;OscillatorNode.prototype.start=function(at){window.__toneStarts.push({wall:Date.now(),at});return st.call(this,at)}}';
    await js(`(()=>{${probe}})()`);await js2(`(()=>{${probe}})()`);
@@ -188,7 +188,7 @@ window.__setField=(el,v)=>{const proto=el.tagName==='TEXTAREA'?HTMLTextAreaEleme
    await js(`(()=>{const request=navigator.locks.request.bind(navigator.locks);navigator.locks.request=(key,...args)=>key==='spectra-focus-round-end'?new Promise(resolve=>setTimeout(resolve,2200)).then(()=>request(key,...args)):request(key,...args)})()`);
    await js2(`(()=>{window.__naturalWrites=0;const set=Storage.prototype.setItem;Storage.prototype.setItem=function(key,value){if(key===${JSON.stringify(KEY)}&&JSON.parse(value).completion?.event==='focus-done')window.__naturalWrites++;return set.call(this,key,value)}})()`);
    // Hidden tab 2 finishes the round on its own tick.
-   await js2(`(()=>{const o=JSON.parse(localStorage.getItem(${JSON.stringify(KEY)}));o.running=true;o.endsAt=Date.now()+400;localStorage.setItem(${JSON.stringify(KEY)},JSON.stringify(o));dispatchEvent(new Event('pomodoro-sync'))})()`);
+   await js2(`(()=>{const o=JSON.parse(localStorage.getItem(${JSON.stringify(KEY)}));o.running=true;o.endsAt=Date.now()+400;localStorage.setItem(${JSON.stringify(KEY)},JSON.stringify(o));dispatchEvent(new StorageEvent('storage',{key:${JSON.stringify(KEY)}}))})()`);
    await ready('.pomo-toast [role=status]');
    assert.match(await js("document.querySelector('.pomo-toast [role=status]').textContent"),/הסתיים/,'visible tab announces the completion');
    for(let i=0;i<120&&await js('window.__toneStarts.length')<2;i++)await wait(50);
@@ -214,7 +214,7 @@ window.__setField=(el,v)=>{const proto=el.tagName==='TEXTAREA'?HTMLTextAreaEleme
    assert.equal(await js("!!document.querySelector('.pomo-toast [role=status]')"),false,'skip in another tab shows no completion notice');
    // A second completion rings in tab 1. Switch after the first cue,
    // dismiss the synced notice in tab 2 and verify neither tab revives it.
-   await js(`(()=>{window.__toneStarts=[];const o=JSON.parse(localStorage.getItem(${JSON.stringify(KEY)}));o.settings.alarmGap=5;o.mode='focus';o.running=true;o.endsAt=Date.now()+300;o.completion=null;localStorage.setItem(${JSON.stringify(KEY)},JSON.stringify(o));dispatchEvent(new Event('pomodoro-sync'))})()`);
+   await js(`(()=>{window.__toneStarts=[];const o=JSON.parse(localStorage.getItem(${JSON.stringify(KEY)}));o.settings.alarmGap=5;o.mode='focus';o.running=true;o.endsAt=Date.now()+300;o.completion=null;localStorage.setItem(${JSON.stringify(KEY)},JSON.stringify(o));dispatchEvent(new StorageEvent('storage',{key:${JSON.stringify(KEY)}}))})()`);
    await ready('.pomo-stop');
    assert.equal(await js('window.__toneStarts.length'),2,'owner started precisely one cue before switching');
    await fetch(`http://127.0.0.1:${port}/json/activate/${t2.id}`);
@@ -245,7 +245,7 @@ window.__setField=(el,v)=>{const proto=el.tagName==='TEXTAREA'?HTMLTextAreaEleme
    await call('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',clickCount:1,x,y});
   };
   await tap('.topic-sidebar-trigger');await ready('.topic-sidebar[open]');
-  await js(`(()=>{const o=JSON.parse(localStorage.getItem(${JSON.stringify(KEY)}));o.settings={...o.settings,sound:true,alarmPlays:4,alarmGap:5};o.mode='focus';o.running=true;o.endsAt=Date.now()+300;o.completion=null;localStorage.setItem(${JSON.stringify(KEY)},JSON.stringify(o));dispatchEvent(new Event('pomodoro-sync'))})()`);
+  await js(`(()=>{const o=JSON.parse(localStorage.getItem(${JSON.stringify(KEY)}));o.settings={...o.settings,sound:true,alarmPlays:4,alarmGap:5};o.mode='focus';o.running=true;o.endsAt=Date.now()+300;o.completion=null;localStorage.setItem(${JSON.stringify(KEY)},JSON.stringify(o));dispatchEvent(new StorageEvent('storage',{key:${JSON.stringify(KEY)}}))})()`);
   await ready('.pomo-stop');await shot('pomodoro-sidebar-modal-320');
   await tap('.topic-sidebar-close');
   for(let i=0;i<70&&await js("!!document.querySelector('.topic-sidebar[open]')");i++)await wait(40);

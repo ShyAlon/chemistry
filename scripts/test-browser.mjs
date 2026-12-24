@@ -327,9 +327,9 @@ try{
    if(topicRoute)await ready('.topic-sidebar-trigger');
    const compactNavigation=width<=700||(topicRoute&&width<=1100);
    const navigation=await js(`(()=>{const buttons=[...document.querySelectorAll('.header-tools>.quiet')];return buttons.map(e=>{const r=e.getBoundingClientRect();return {text:e.textContent,display:getComputedStyle(e).display,font:parseFloat(getComputedStyle(e).fontSize),width:r.width,height:r.height,disabled:e.disabled}})})()`);
-   assert.deepEqual(navigation.map(n=>n.text),route.startsWith('course/')?['כל הקורסים','יום לימוד','כלים','מקראות','על המעבדה']:['יום לימוד','כלים','מקראות','על המעבדה'],'All route-appropriate navigation buttons must exist');
+   assert.deepEqual(navigation.map(n=>n.text),route.startsWith('course/')?['כל הקורסים','כלים','מקראות','על המעבדה']:['כלים','מקראות','על המעבדה'],'All route-appropriate navigation buttons must exist');
    if(compactNavigation){const more=await js(`(()=>{const b=document.querySelector('.hd-more-btn');const r=b&&b.getBoundingClientRect();return b?{h:r.height,w:r.width,font:parseFloat(getComputedStyle(b).fontSize)}:null})()`);assert.ok(more&&more.w>0&&more.h>=44&&(width>700||more.font>=18),'compact bar has a reachable More button and preserves phone text size '+JSON.stringify({width,route,more}))}
-   for(const n of navigation){if(compactNavigation&&n.text!=='יום לימוד'&&n.text!=='כלים'){assert.equal(n.display,'none','secondary entries live in More in the compact header');continue}assert.notEqual(n.display,'none',JSON.stringify({viewport:width,route,...n}));assert.ok(n.width>0&&n.height>=44&&!n.disabled,JSON.stringify({viewport:width,route,...n}));if(width<=520)assert.ok(n.font>=18,JSON.stringify({viewport:width,route,...n}))}
+   for(const n of navigation){if(compactNavigation&&n.text!=='כלים'){assert.equal(n.display,'none','secondary entries live in More in the compact header');continue}assert.notEqual(n.display,'none',JSON.stringify({viewport:width,route,...n}));assert.ok(n.width>0&&n.height>=44&&!n.disabled,JSON.stringify({viewport:width,route,...n}));if(width<=520)assert.ok(n.font>=18,JSON.stringify({viewport:width,route,...n}))}
    const geometry=await js(`(()=>{const visible=e=>e&&e.getClientRects().length>0;const nodes=[document.querySelector('.brand'),document.querySelector('.avatar-wrap'),...document.querySelectorAll('.header-tools>.quiet,.topic-sidebar-trigger,.hd-more-btn')].filter(visible);return {width:innerWidth,scroll:document.documentElement.scrollWidth,rects:nodes.map(e=>{const r=e.getBoundingClientRect();return {label:e.textContent,left:r.left,right:r.right,top:r.top,bottom:r.bottom,font:parseFloat(getComputedStyle(e).fontSize)}}),header:document.querySelector('.header').getBoundingClientRect().bottom,footer:document.querySelector('.site-footer').getBoundingClientRect().bottom}})()`);
    for(const r of geometry.rects){assert.ok(r.left>=-1&&r.right<=width+1,JSON.stringify({width,route,...r}));assert.ok(r.bottom<=geometry.header+1)}
    assert.ok(geometry.scroll<=width+1,JSON.stringify({width,route,scroll:geometry.scroll}));
@@ -394,13 +394,6 @@ try{
  // Optional local partition keeps the same default CI gate intact.
  const matrixOnly=process.env.BROWSER_MATRIX_ONLY;assert.ok([undefined,'1'].includes(matrixOnly),'Unknown local matrix mode');
  if(!matrixOnly){
- // The task form and its course filter follow the same catalogue as the site picker.
- await call('Emulation.setDeviceMetricsOverride',{width:320,height:844,deviceScaleFactor:1,mobile:false});
- await call('Page.navigate',{url:origin+'/chemistry/index.html#/study-day'});await ready('.sd-form select');
- const taskCourseOptions=[...data.courses.filter(c=>c.topics?.length).map(c=>[c.id,c.name]),['general','כללי']];
- const studyDayCourseOptions=await js(`['.sd-form .sd-course-select','.sd-filters select'].map(sel=>[...document.querySelector(sel).options].map(o=>[o.value,o.textContent]))`);
- assert.deepEqual(studyDayCourseOptions[0],taskCourseOptions);
- assert.deepEqual(studyDayCourseOptions[1].slice(1),taskCourseOptions);
  // SS6 source-coverage figures on the real production route: identity, order, captions/caveats and zoom-control clearance (independent review ecc75edc item 5). Scoped to the two phone widths the review covered.
  for(const [width,height] of [[320,800],[390,800]]){
   await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});

@@ -245,7 +245,7 @@ export const glossary={
  {slug:'decay-constant',he:'קבוע הדעיכה λ',en:'Decay Constant',topic:'E4',def:'ההסתברות לדעיכה ליחידת זמן. קושר את מחצית החיים לפעילות: T½ = ln2/λ, A = λN.'},
  {slug:'activity',he:'פעילות',en:'Activity',topic:'E4',def:'מספר הדעיכות בשנייה, A = λN, נמדדת בבקרל (Bq). יחידה היסטורית: 1 Ci = 3.7×10¹⁰ Bq.'},
  {slug:'half-life-nuclear',he:'מחצית חיים',en:'Half-life',topic:'E4',def:'T½ = ln2/λ ≈ 0.693/λ — הזמן לדעיכת מחצית הכמות. תכונה של האיזוטופ בלבד; שום תנאי חוץ לא משנים אותה.'},
- {slug:'alpha',he:'חלקיק אלפא',en:'Alpha Particle',topic:'E5',def:'גרעין הליום (2p+2n, מטען 2+) באנרגיה של כ־5 MeV. High LET: נעצר בדף נייר או בכ־50 מיקרון רקמה.'},
+ {slug:'alpha',he:'חלקיק אלפא',en:'Alpha Particle',topic:'E5',aliases:['אלפא'],def:'גרעין הליום (2p+2n, מטען 2+) באנרגיה של כ־5 MeV. High LET: נעצר בדף נייר או בכ־50 מיקרון רקמה.'},
  {slug:'beta',he:'חלקיק בטא',en:'Beta Particle',topic:'E5',aliases:['בטא'],def:'אלקטרון או פוזיטרון מהגרעין, ברצף אנרגיות עד Emax (האנרגיה מתחלקת עם ניטרינו). Low LET, טווח גדול פי מאה מאלפא.'},
  {slug:'gamma',he:'קרני גמא ו־X',en:'Gamma and X-rays',topic:'E5',aliases:['גמא'],def:'פוטונים בלי מסה ומטען; גמא נוצרת בגרעין ו־X מחוצה לו. אין טווח סופי — ירידה מעריכית עם עובי המיגון.'},
  {slug:'let',he:'LET',en:'Linear Energy Transfer',topic:'E5',def:'האנרגיה שהחלקיק מפקיד ליחידת מסלול. אלפא היא High LET (נזק צפוף) ובטא Low LET — הבדל שמסביר את מקדמי המשקל wR.'},

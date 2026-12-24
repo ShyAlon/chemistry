@@ -1,0 +1,4 @@
+/* Shared translucent orbital paint: preserve the original dark/print opacity. */
+@media screen {
+ [data-theme='scratchpad'] figure.figure-block[data-scratchpad-art] {--figure-orbital-lobe-opacity:.72}
+}

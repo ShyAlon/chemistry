@@ -161,6 +161,9 @@ try{
   ...['vsepr-5','vsepr-6'].map(id=>[id,'course/84102/P15/worked/15','0 0 360 390',[]]),
   ['orbital-guide-vsepr','course/84102/P14/worked/8','0 0 440 535',[]],
   ['orbital-guide-oxygen-ions','course/84102/P15/worked/13','0 0 440 465',[]],
+  ['inorg-hf-levels','course/84102/P17','0 -37 360 244',['arrhf-energy']],
+  ['inorg-cis-trans','course/84102/P17','0 -37 360 206',[]],
+  ...['P17','P17/worked/8','P17/worked/10'].map(route=>['inorg-bond-overlap','course/84102/'+route,'0 0 360 401',[]]),
   ...[['h2','P15/worked/10','H₂'],['n2','P15','N₂'],['n2','P15/worked/11','N₂'],['b2','P15/worked/12','B₂'],['o2','P15','O₂'],['f2','P15/worked/14','F₂'],['no','P16/worked/6','NO']]
    .map(([id,route,name])=>['orbital-guide-'+id,'course/84102/'+route,'0 0 440 580',['arrguide-E-'+name]]),
  ];
@@ -179,6 +182,13 @@ try{
    return ratio(style(el).fill,under?effectiveFill(under):canvas);
   });
   const shapes=[...svg.querySelectorAll('rect, line, path, circle, polygon')].map(el=>{const s=style(el);return ratio(el.matches('line,circle')&&s.stroke!=='none'?s.stroke:s.fill,canvas)});
+  if(figure.dataset.scratchpadArt==='inorg-bond-overlap')for(const e of svg.querySelectorAll('ellipse')){
+   const s=style(e),useStroke=s.fill==='none',p=useStroke?s.stroke:s.fill;
+   const alpha=Number(s.opacity)*Number(useStroke?s.strokeOpacity:s.fillOpacity);
+   const rgb=c=>c.match(/\\d+/g).slice(0,3).map(Number);
+   const painted='rgb('+rgb(p).map((v,i)=>Math.round(v*alpha+rgb(canvas)[i]*(1-alpha))).join(', ')+')';
+   shapes.push(ratio(painted,canvas));
+  }
   for(const el of circles){
    if(style(el).stroke==='none')continue;
    // In a ball-and-stick figure the stroke and fill form the same atom, so
@@ -197,7 +207,7 @@ try{
   return {markup:svg.outerHTML,viewBox:svg.getAttribute('viewBox'),markers:[...svg.querySelectorAll('marker')].map(m=>m.id),canvas,
    minText:Math.min(...text,...ui),minShape:Math.min(...shapes),
    phasePaint:[...svg.querySelectorAll('line[stroke^="var(--figure-antibonding,"],line[stroke^="var(--figure-bonding,"]')].map(n=>style(n).stroke),
-   darkArt:[...svg.querySelectorAll('text,rect,line,circle,path,polygon,ellipse')].every(n=>['fill','stroke'].every(k=>!n.hasAttribute(k)||style(n)[k]===('rgb('+n.getAttribute(k).match(/#[a-f0-9]{6}/i)[0].slice(1).match(/../g).map(x=>Number.parseInt(x,16)).join(', ')+')'))),
+   darkArt:[...svg.querySelectorAll('text,rect,line,circle,path,polygon,ellipse')].every(n=>['fill','stroke'].every(k=>!n.hasAttribute(k)||(n.getAttribute(k)==='none'&&style(n)[k]==='none')||style(n)[k]===('rgb('+n.getAttribute(k).match(/#[a-f0-9]{6}/i)?.[0].slice(1).match(/../g).map(x=>Number.parseInt(x,16)).join(', ')+')'))),
    electrons:[...svg.querySelectorAll('text')].filter(n=>n.textContent==='↑'||n.textContent==='↓').length,
    energy:svg.textContent};
  })()`);
@@ -207,7 +217,7 @@ try{
   await size(width,910);
   const floors={};
   for(const [id,route,viewBox,markers] of pilot){
-   if(width===320&&!id.startsWith('orbital-guide-')&&!id.startsWith('vsepr-')&&!['mo-co','mo-no','mo-o2','atom-ion-radii'].includes(id))continue;
+   if(width===320&&route!=='course/84102/P17'&&id!=='inorg-bond-overlap'&&!id.startsWith('orbital-guide-')&&!id.startsWith('vsepr-')&&!['mo-co','mo-no','mo-o2','atom-ion-radii'].includes(id))continue;
    const selector=`.figure-block[data-scratchpad-art="${id}"]`;
    await go(route);
    const worked=route.match(/\/worked\/(\d+)$/);

@@ -1651,89 +1651,131 @@
   },
   {
    "id": "hw6",
-   "title": "תרגיל בית 6: חומצות ובסיסים, חלק א׳",
+   "title": "תרגיל בית 6 - חומצות ובסיסים א",
    "rows": [
     {
      "ref": "Q1",
      "label": "שאלה 1: חומצה חזקה, בסיס חזק וסתירה",
-     "use": "adapted-source",
+     "use": "data-and-method",
      "links": [
       {
        "topic": "E4",
        "kind": "worked",
        "id": "23"
+      },
+      {
+       "topic": "E4",
+       "kind": "theory",
+       "id": "E4-t08",
+       "label": "לשיטה ולהסבר"
       }
      ]
     },
     {
      "ref": "Q2",
-     "label": "שאלה 2: חומצות חלשות: יונים, מולקולות ואחוז יינון (סעיף ב חלופי)",
-     "use": "adapted-source",
+     "label": "שאלה 2: חומצות חלשות: יונים, מולקולות ודרגת פירוק",
+     "use": "data-and-method",
      "links": [
       {
        "topic": "E4",
        "kind": "worked",
        "id": "24"
+      },
+      {
+       "topic": "E4",
+       "kind": "theory",
+       "id": "E4-t12",
+       "label": "לשיטה ולהסבר"
       }
      ]
     },
     {
      "ref": "Q3",
      "label": "שאלה 3: בסיסים חלשים: ריכוזים ושבר פרוטונציה",
-     "use": "adapted-source",
+     "use": "data-and-method",
      "links": [
       {
        "topic": "E4",
        "kind": "worked",
        "id": "25"
+      },
+      {
+       "topic": "E4",
+       "kind": "theory",
+       "id": "E4-t18",
+       "label": "לשיטה ולהסבר"
       }
      ]
     },
     {
      "ref": "Q4",
-     "label": "שאלה 4: חלופה בלבד: חישוב קבוע יינון מנתון pH",
-     "use": "method-only",
+     "label": "שאלה 4: קבוע היינון של חומצה פלואוראצטית",
+     "use": "data-and-method",
      "links": [
       {
        "topic": "E4",
        "kind": "worked",
-       "id": "4"
+       "id": "29"
+      },
+      {
+       "topic": "E4",
+       "kind": "theory",
+       "id": "E4-t20",
+       "label": "לשיטה ולהסבר"
       }
      ]
     },
     {
      "ref": "Q5",
      "label": "שאלה 5: סיווג חומצה לא ידועה לפי pH",
-     "use": "adapted-source",
+     "use": "data-and-method",
      "links": [
       {
        "topic": "E4",
        "kind": "worked",
        "id": "26"
+      },
+      {
+       "topic": "E4",
+       "kind": "theory",
+       "id": "E4-t14",
+       "label": "לשיטה ולהסבר"
       }
      ]
     },
     {
      "ref": "Q6",
      "label": "שאלה 6: אמוניה: מעבר מאחוז מסה לשינוי ב־pH",
-     "use": "adapted-source",
+     "use": "data-and-method",
      "links": [
       {
        "topic": "E4",
        "kind": "worked",
        "id": "27"
+      },
+      {
+       "topic": "E4",
+       "kind": "theory",
+       "id": "E4-t15",
+       "label": "לשיטה ולהסבר"
       }
      ]
     },
     {
      "ref": "Q7",
      "label": "שאלה 7: סתירה כאשר נתונים ערכי pH",
-     "use": "adapted-source",
+     "use": "data-and-method",
      "links": [
       {
        "topic": "E4",
        "kind": "worked",
        "id": "28"
+      },
+      {
+       "topic": "E4",
+       "kind": "theory",
+       "id": "E4-t08",
+       "label": "לשיטה ולהסבר"
       }
      ]
     }

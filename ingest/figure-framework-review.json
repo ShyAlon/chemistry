@@ -2,35 +2,35 @@
  "schema": 1,
  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
  "authoredBy": [
-  "agent-01MAM4JC47ACGK1HJJJAEDFNA1",
+  "codex-gc2-homework6-author",
   "agent-01M89RY0MXDEQWC4Q42F62CKET"
  ],
- "frameworkSha256": "d55bd90fdd778de4a325e21d865abf5003690bd3353ceda33d67273c898fdd37",
+ "frameworkSha256": "a77dca46736013372cf4f987b42f8fa4b7fbd145a43274b938b2f8e2b5cfcaba",
  "evidence": {
-  "baseCommit": "58cf27538d2b20257fe5b9cf3369d0a54d653bc6",
-  "sourceTree": "b0ebdf4e03df2b9d658a3b930cae661e597297e5",
-  "sourcePatchSha256": "01993d53e498db9551cd4123b1c72dd68d9077d19586b76eaca8f7443b61c98c",
-  "reportRef": "agentmsg-01MAMF70WWP6Q61Q24ZKMBM6ES",
-  "priorReportRef": "agentmsg-01MAMAZDAAMFEPFJN3XKMPYJ16",
-  "scope": "Update availability cue, throttled visibility and reconnect checks, and manual avatar-menu checks. The only changed framework input is src/main.jsx.",
-  "contract": "Independent reviewer replayed the five-path patch and verified all 197 framework inputs. The full Chromium PWA test counted application calls and actual worker requests across focus, visibility, reconnect and manual activation.",
-  "focused": "Focus alone made no request; the due foreground and reconnect events each checked once. Manual check reported current, offline, retry and ready; it did not apply or reload. Independent 390px captures show manual feedback and the ready-only rest/peak and steady reduced-motion ring. Study Day fallback and actual offline PDF passed; the reported device flash was not reproduced.",
+  "baseCommit": "81f2f493c9321f2a616ed2f14aa81a3dbc60ca59",
+  "sourceTree": "67ddc5f0e1105cb1e7b96cece2043e8fdd38deef",
+  "sourcePatchSha256": "e0da6ff9d4d133e013082147283e671cfcda07ad2763e4a6a77cc036e44aac37",
+  "reportRef": "agentmsg-01MAMJG5PHBFWE3QSBJPK9ZDNH",
+  "priorReportRef": "agentmsg-01MAMF70WWP6Q61Q24ZKMBM6ES",
+  "scope": "GC2 Homework 6 rollout with seven original teaching figures, glossary and formula contexts, precise theory jumps and unchanged deployed update controls. The retained worksheet attestation matches unchanged statements, givens and source mappings; this is not a fresh inspection of that private worksheet.",
+  "contract": "Independent exact replay and proof verification covered 199 framework inputs, seven teaching figure registrations and the twelve-ID Inorganic regression assertion.",
+  "focused": "Independent review passed 22 focused units, all seven Homework 6 links, reveals, figures, glossary and theory targets, full Exercises at 320/390/1280, and the full PWA browser gate including measured focus-only, explicit apply and offline Quiz 2 PDF.",
   "captures": [
    {
+    "name": "hw6-24-390.png",
+    "sha256": "c964efabd0227b29bb3f5e9fe21109126e6152c9d049ef511c2080a16488fc8d"
+   },
+   {
+    "name": "hw6-29-390.png",
+    "sha256": "d6729f038fa2dde47ee92161933926e2d595a41c649650a915fa2b04fbc5b6b3"
+   },
+   {
+    "name": "inorg-index-390.png",
+    "sha256": "0d1dae2f9a901866ed31f1f1b842c5768e6f17a03d4e289c159e19e1762d956f"
+   },
+   {
     "name": "classic-390-manual-check-ready.png",
-    "sha256": "d074b1361f783c0b546c519c26ff43336983acaa1325117401f41848f47c9028"
-   },
-   {
-    "name": "classic-390-update-pulse-rest.png",
-    "sha256": "dd1fac9d90de6f6ab680a8eb50e8da8dd9142069731e161f7f8343b7498c55ed"
-   },
-   {
-    "name": "classic-390-update-pulse-peak.png",
-    "sha256": "0e813894748a286389a1ee1def7418d97322820c8a95a69c8d7d3affc3d71ac4"
-   },
-   {
-    "name": "classic-390-update-steady-reduced-motion.png",
-    "sha256": "20feda13523b68e5666bab00aada5997ef6e52bfe209425472cdc512ebdb27d8"
+    "sha256": "ee50e615d0b44f425ea3fe1240e9ea2a91ed50a0eb0cc839e5610b086588f95a"
    }
   ]
  }

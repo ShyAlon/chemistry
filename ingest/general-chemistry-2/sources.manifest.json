@@ -1,6 +1,6 @@
 {
  "course": "general-chemistry-2",
- "version": 1,
+ "version": 2,
  "sources": [
   {
    "file": "01 Ksp-AO1 - תשפה.pdf",
@@ -81,6 +81,10 @@
   {
    "file": "תרגיל כיתה 5 - קינטיקה.pdf",
    "sha256": "5395314ff05756f43b7abf82f97478625de0dd0343d1f2b225e763591a6fb1e5"
+  },
+  {
+   "file": "תרגיל בית 6 - חומצות ובסיסים א.pdf",
+   "sha256": "0c6caeb38ba98a25b541ccb488569482b8443337b94efc97aa0ae6aac8bd4e8f"
   }
  ]
 }

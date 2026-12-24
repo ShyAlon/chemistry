@@ -55,7 +55,10 @@ try{
  for(const width of [320,390,1280]){
   await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
   await navigate('#course/84102');await wait(`!!document.querySelector('a[href="#course/84102/exercises"]')`);
-  await navigate('#course/84102/exercises');await wait(`document.querySelectorAll('.cx-sheet').length===10`);await noOverflow();await shot('inorg-index-'+width);
+  const inorganicIDs=['original-practice','original-practice-models','hw1','hw2','hw3','hw4','hw6','hw8','hw9','hw10','rec11','hw11'];
+  await navigate('#course/84102/exercises');await wait(`!!document.querySelector('#cx-hw11')`);
+  assert.deepEqual(await js(`[...document.querySelectorAll('.cx-sheet')].map(e=>e.id)`),inorganicIDs.map(id=>'cx-'+id),'All twelve Inorganic exercise sections render in catalogue order');
+  await noOverflow();await shot('inorg-index-'+width);
   assert.ok(await js(`[...document.querySelectorAll('.cx-sheet a')].every(a=>a.getAttribute('href').startsWith('#course/84102/'))`));
   await js(`document.querySelector('#cx-original-practice > summary').click();true`);
   const original=await js(`[...document.querySelectorAll('#cx-original-practice .cx-row')].map(r=>({label:r.querySelector('strong').textContent,href:r.querySelector('a').getAttribute('href'),kind:r.querySelector('.cx-chip').textContent}))`);
@@ -133,9 +136,9 @@ try{
   await js(`document.querySelectorAll('#cx-rec7 .cx-row a')[2].click();true`);
   await wait(`document.activeElement?.id==='topic-theory-solution-E4-t10'&&document.activeElement.textContent.includes('6.98')`);
   await navigate('#course/general-chemistry-2/exercises');await js(`document.querySelector('#cx-hw6').open=true;true`);
-  assert.ok(await js(`const q=document.querySelectorAll('#cx-hw6 .cx-row')[3];return q.classList.contains('cx-row-method-only')&&q.textContent.includes('חלופה בלבד');`));
-  await js(`document.querySelectorAll('#cx-hw6 .cx-row a')[3].click();true`);
-  await wait(`document.activeElement?.id==='worked-4'&&!document.activeElement.querySelector('.solution')`);
+  assert.ok(await js(`const q=document.querySelectorAll('#cx-hw6 .cx-row')[3];return q.classList.contains('cx-row-data-and-method')&&q.textContent.includes('פלואוראצטית');`));
+  await js(`document.querySelectorAll('#cx-hw6 .cx-row')[3].querySelector('a[href*="/worked/"]').click();true`);
+  await wait(`document.activeElement?.id==='worked-29'&&!document.activeElement.querySelector('.solution')`);
   await navigate('#course/general-chemistry-2/exercises');
   await js(`document.querySelector('#cx-ex3').open=true;true`);
   assert.equal(await js(`document.querySelectorAll('#cx-ex3 .cx-row').length`),6);

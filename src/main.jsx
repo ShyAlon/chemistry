@@ -143,7 +143,7 @@ function CoursePicker({academic,courses,allProgress,onSelect,invalid}){return <m
 
 function Topic({user,homeworkEnabled,course,topic:t,state,record,reset,onHome,onNext,spectral,focus,sidebarMount}){
  const academic=useTheme().theme!=='classic';
- const recitationTheoryAnswer=course==='general-chemistry-2'&&t.id==='E4'&&focus?.kind==='theory'&&focus.id==='E4-t10'?'E4-t10':null;
+ const recitationTheoryAnswer=focus?.kind==='theory'&&t.theory.some(p=>p.id===focus.id)?focus.id:null;
  const [tab,setTab]=useState(focus?.kind||'theory');const columns=useRef(null),[jump,setJump]=useState(()=>focus?.kind==='worked'?{tab:'worked',id:'worked-'+focus.id}:recitationTheoryAnswer?{tab:'theory',id:'topic-theory-solution-'+recitationTheoryAnswer}:null);
  const formulas=!!topicFormulas(course,t.id);
  const inlineToolBlocks=new Set(toolsForTopic(course,t.id).filter(tool=>tool.kind==='figure').map(tool=>tool.block));

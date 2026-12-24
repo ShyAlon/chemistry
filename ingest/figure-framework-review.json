@@ -2,39 +2,35 @@
  "schema": 1,
  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
  "authoredBy": [
-  "agent-01MAM3RGV2TZ7GWD7K374RFSDN",
+  "codex-gc2-homework6-author",
   "agent-01M89RY0MXDEQWC4Q42F62CKET"
  ],
- "frameworkSha256": "622c756324a37429b5f7542d96739c069b4a17233c6976e31749bd51b1b2af67",
+ "frameworkSha256": "a77dca46736013372cf4f987b42f8fa4b7fbd145a43274b938b2f8e2b5cfcaba",
  "evidence": {
-  "baseCommit": "52cf07cd14dabadcfa150b625ea292b1a1e397ea",
-  "sourceTree": "4ba89eb6dcdf254397f4064fc7d5cb886e6e52e8",
-  "sourcePatchSha256": "3112478477ad9a9a56cb0e6c5db89cbe34908ec1452b50eb43ecb995e7397a22",
-  "reportRef": "agentmsg-01MAMAZDAAMFEPFJN3XKMPYJ16",
-  "priorReportRef": "agentmsg-01MAM7ZTBA1H5YEA6D3ZY8XDVX",
-  "scope": "Retire the Study Day page and navigation while preserving owner-only Rules and saved data. The sole changed framework input is src/main.jsx.",
-  "contract": "Independent reviewer replayed the exact patch and verified all 197 framework inputs, the old bookmark fallback and absence at mobile and desktop widths.",
-  "focused": "Independent Planner, Week Plan, standalone Pomodoro, PWA/offline, 55 loopback Rules checks, pH and lesson tools, formula references, exact static PDF and unchanged print rasters passed.",
+  "baseCommit": "81f2f493c9321f2a616ed2f14aa81a3dbc60ca59",
+  "sourceTree": "67ddc5f0e1105cb1e7b96cece2043e8fdd38deef",
+  "sourcePatchSha256": "e0da6ff9d4d133e013082147283e671cfcda07ad2763e4a6a77cc036e44aac37",
+  "reportRef": "agentmsg-01MAMJG5PHBFWE3QSBJPK9ZDNH",
+  "priorReportRef": "agentmsg-01MAMF70WWP6Q61Q24ZKMBM6ES",
+  "scope": "GC2 Homework 6 rollout with seven original teaching figures, glossary and formula contexts, precise theory jumps and unchanged deployed update controls. The retained worksheet attestation matches unchanged statements, givens and source mappings; this is not a fresh inspection of that private worksheet.",
+  "contract": "Independent exact replay and proof verification covered 199 framework inputs, seven teaching figure registrations and the twelve-ID Inorganic regression assertion.",
+  "focused": "Independent review passed 22 focused units, all seven Homework 6 links, reveals, figures, glossary and theory targets, full Exercises at 320/390/1280, and the full PWA browser gate including measured focus-only, explicit apply and offline Quiz 2 PDF.",
   "captures": [
    {
-    "name": "study-day-absent-390.png",
-    "sha256": "8a0de3735518702ddeaf2fbfdf14d2864e0df8d5b669d27321f0bca0ee3aecf0"
+    "name": "hw6-24-390.png",
+    "sha256": "c964efabd0227b29bb3f5e9fe21109126e6152c9d049ef511c2080a16488fc8d"
    },
    {
-    "name": "study-day-absent-1280.png",
-    "sha256": "8e07b646f6ff3fdc649e79e6693dabae2547b21a26fd4857d5405d7bf00bc1f6"
+    "name": "hw6-29-390.png",
+    "sha256": "d6729f038fa2dde47ee92161933926e2d595a41c649650a915fa2b04fbc5b6b3"
    },
    {
-    "name": "retired-bookmark-390.png",
-    "sha256": "f0272f36488dd3c2e0dbb6a22aa29a5a1b22b9175374898e133a852793cb79c3"
+    "name": "inorg-index-390.png",
+    "sha256": "0d1dae2f9a901866ed31f1f1b842c5768e6f17a03d4e289c159e19e1762d956f"
    },
    {
-    "name": "week-plan-1280.png",
-    "sha256": "e27e3e1651435be740403e98dc85fabda7b1ca07298835c0221c4be46c8d5059"
-   },
-   {
-    "name": "pomodoro-panel-390.png",
-    "sha256": "4bf086910488840cf0e8eaa16f2670edf04689f33371f82a0686645847d2f031"
+    "name": "classic-390-manual-check-ready.png",
+    "sha256": "ee50e615d0b44f425ea3fe1240e9ea2a91ed50a0eb0cc839e5610b086588f95a"
    }
   ]
  }

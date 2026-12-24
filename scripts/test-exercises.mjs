@@ -55,7 +55,10 @@ try{
  for(const width of [320,390,1280]){
   await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
   await navigate('#course/84102');await wait(`!!document.querySelector('a[href="#course/84102/exercises"]')`);
-  await navigate('#course/84102/exercises');await wait(`document.querySelectorAll('.cx-sheet').length===10`);await noOverflow();await shot('inorg-index-'+width);
+  const inorganicIDs=['original-practice','original-practice-models','hw1','hw2','hw3','hw4','hw6','hw8','hw9','hw10','rec11','hw11'];
+  await navigate('#course/84102/exercises');await wait(`!!document.querySelector('#cx-hw11')`);
+  assert.deepEqual(await js(`[...document.querySelectorAll('.cx-sheet')].map(e=>e.id)`),inorganicIDs.map(id=>'cx-'+id),'All twelve Inorganic exercise sections render in catalogue order');
+  await noOverflow();await shot('inorg-index-'+width);
   assert.ok(await js(`[...document.querySelectorAll('.cx-sheet a')].every(a=>a.getAttribute('href').startsWith('#course/84102/'))`));
   await js(`document.querySelector('#cx-original-practice > summary').click();true`);
   const original=await js(`[...document.querySelectorAll('#cx-original-practice .cx-row')].map(r=>({label:r.querySelector('strong').textContent,href:r.querySelector('a').getAttribute('href'),kind:r.querySelector('.cx-chip').textContent}))`);

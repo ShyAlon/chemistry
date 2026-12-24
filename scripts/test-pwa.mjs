@@ -5,11 +5,11 @@ import {readFile,mkdtemp,rm,writeFile,mkdir} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-let edition=1,offline=false,requests=0,failInstall=false;
+let edition=1,offline=false,requests=0,workerRequests=0,failInstall=false,failCheck=false;
 const root=path.resolve(process.env.DIST_DIR||'dist'),out=process.env.PWA_SCREENSHOTS;
 if(out)await mkdir(out,{recursive:true});
 const server=createServer(async(req,res)=>{
- requests++;
+ requests++;if(req.url.split('?')[0]==='/chemistry/sw.js'){workerRequests++;if(failCheck){res.statusCode=503;return res.end('Update check interrupted')}}
  if(offline){res.statusCode=503;return res.end('Offline test')}
  try{
   let file=decodeURIComponent(req.url.split('?')[0]).replace(/^\/chemistry\//,'')||'index.html';
@@ -57,17 +57,41 @@ const shot=async name=>{if(out)await writeFile(path.join(out,name+'.png'),Buffer
  const firstVersion=await readVersion();
  assert.match(firstVersion.text,/נטענה לראשונה/,'First version is labeled as such, not an update');
  await shot('classic-390-app-version-initial');await closeAvatar();
- // Exercise genuine registration.update() calls, distinguishing them from browser-initiated registration.
- await js(`window.testCheckCount=0;window.testClockSkew=0;const wall=Date.now,mono=performance.now.bind(performance),update=ServiceWorkerRegistration.prototype.update;Date.now=()=>wall()+window.testClockSkew;performance.now=()=>mono()+window.testClockSkew;ServiceWorkerRegistration.prototype.update=function(){window.testCheckCount++;return update.call(this)};Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>window.testHidden?'hidden':'visible'});Object.defineProperty(navigator,'onLine',{configurable:true,get:()=>!window.testOffline});localStorage.removeItem('spectra-pwa-last-automatic-check-v1');true`);
- const dispatchChecks=()=>js(`for(let i=0;i<5;i++){window.dispatchEvent(new Event('focus'));document.dispatchEvent(new Event('visibilitychange'));window.dispatchEvent(new Event('online'))};true`);
- const checkCount=()=>js(`window.testCheckCount`);
- const settleChecks=()=>js(`await navigator.locks.request('spectra-pwa-last-automatic-check-v1',()=>{});true`);
- await js(`window.testHidden=true;true`);await dispatchChecks();await settleChecks();assert.equal(await checkCount(),0,'Hidden checks are skipped');
- await js(`window.testHidden=false;window.testOffline=true;true`);await dispatchChecks();await settleChecks();assert.equal(await checkCount(),0,'Offline checks are skipped');
- await js(`window.testOffline=false;true`);await dispatchChecks();await settleChecks();assert.equal(await checkCount(),1,'Focus, visible and online bursts yield one request');
- await js(`window.testClockSkew=14*60*1000;true`);await dispatchChecks();await settleChecks();assert.equal(await checkCount(),1,'Returns under 15 minutes do not send another request');
- await js(`window.testClockSkew=15*60*1000;true`);await dispatchChecks();await settleChecks();assert.equal(await checkCount(),2,'Returning after 15 minutes may check again');
- assert.deepEqual(await readVersion(),firstVersion,'Automatic checks do not alter the running version time');await closeAvatar();
+ // Separate focus-only events, a genuine visibility transition, and reconnect.
+ // Count both app calls to the browser API and actual worker requests to the loopback server.
+ await js(`window.testCheckCount=0;window.testClockSkew=0;const wall=Date.now,mono=performance.now.bind(performance),update=ServiceWorkerRegistration.prototype.update;Date.now=()=>wall()+window.testClockSkew;performance.now=()=>mono()+window.testClockSkew;ServiceWorkerRegistration.prototype.update=function(){window.testCheckCount++;return window.testLastCheck=update.call(this)};Object.defineProperty(document,'visibilityState',{configurable:true,get:()=>window.testHidden?'hidden':'visible'});Object.defineProperty(navigator,'onLine',{configurable:true,get:()=>!window.testOffline});localStorage.removeItem('spectra-pwa-last-automatic-check-v1');true`);
+ const dispatchFocus=()=>js(`for(let i=0;i<5;i++)window.dispatchEvent(new Event('focus'));true`);
+ const foreground=()=>js(`window.testHidden=true;document.dispatchEvent(new Event('visibilitychange'));window.testHidden=false;document.dispatchEvent(new Event('visibilitychange'));true`);
+ const settleChecks=()=>js(`await navigator.locks.request('spectra-pwa-last-automatic-check-v1',()=>{});await window.testLastCheck?.catch(()=>{});true`);
+ const workerStart=workerRequests;
+ const countChecks=async(count,network,description)=>{
+  await settleChecks();
+  assert.deepEqual([await js(`window.testCheckCount`),workerRequests-workerStart],[count,network],description);
+  console.log(`Update check evidence: ${description}: app calls=${count}, sw.js requests=${network} (cumulative)`);
+ };
+ await dispatchFocus();await countChecks(0,0,'Focus-only burst does nothing even when a check is due');
+ await js(`window.testHidden=true;document.dispatchEvent(new Event('visibilitychange'));window.dispatchEvent(new Event('online'));true`);await countChecks(0,0,'Hidden tabs do not check');
+ await js(`window.testOffline=true;true`);await foreground();await countChecks(0,0,'Offline foregrounding does not check');
+ await js(`window.testOffline=false;true`);await foreground();await countChecks(1,1,'Foregrounding when due checks once');
+ await js(`window.testClockSkew=14*60*1000;true`);await foreground();await js(`window.dispatchEvent(new Event('online'));true`);await countChecks(1,1,'Foreground and reconnect within 15 minutes are throttled');
+ await js(`window.testClockSkew=15*60*1000;true`);await dispatchFocus();await countChecks(1,1,'Focus still does nothing after 15 minutes');
+ await js(`window.dispatchEvent(new Event('online'));true`);await countChecks(2,2,'Reconnecting after 15 minutes may check once');
+ assert.equal(await js(`!!document.querySelector('.pwa-update-trigger,.pwa-update-dialog,.avatar-refresh-status')`),false,'Background checks do not surface checking UI or offer a current release');
+ assert.deepEqual(await readVersion(),firstVersion,'Automatic checks do not alter the running version time');
+ const refreshStatus=()=>js(`document.querySelector('.avatar-refresh-status')?.textContent`);
+ assert.equal(await refreshStatus(),'','Opening the avatar menu shows no feedback from an automatic check');
+ const clickRefresh=(times=1)=>js(`const button=document.querySelector('.avatar-refresh');button.focus();for(let i=0;i<${times};i++)button.click();true`);
+ await js(`window.testOffline=true;window.manualDraft='unsent manual check note';true`);
+ const manualSession=await js(`[location.hash,performance.timeOrigin,window.manualDraft]`);
+ await clickRefresh();await wait(`document.querySelector('.avatar-refresh-status')?.textContent.startsWith('אין חיבור')`);await countChecks(2,2,'Manual check offline gives feedback without making a request');
+ await js(`window.testOffline=false;true`);await clickRefresh(2);await wait(`document.querySelector('.avatar-refresh-status')?.textContent.startsWith('בודקים')`);
+ await wait(`document.querySelector('.avatar-refresh-status')?.textContent.startsWith('לא נמצא עדכון')`);
+ assert.match(await refreshStatus(),/עדכנית/);await countChecks(3,3,'Manual check bypasses the 15-minute cooldown and reports current');
+ assert.deepEqual(await js(`[location.hash,performance.timeOrigin,window.manualDraft]`),manualSession,'Manual checking does not reload or lose draft state');
+ assert.equal(await js(`localStorage.getItem('spectra-course-84102-progress-v1')`),progress);
+ await shot('classic-390-manual-check-current');
+ failCheck=true;await clickRefresh();await wait(`document.querySelector('.avatar-refresh-status')?.textContent.startsWith('לא ניתן')`);failCheck=false;
+ await countChecks(4,4,'A failed online manual check reports retry without reloading');await closeAvatar();
  await js(`localStorage.removeItem('spectra-pwa-last-automatic-check-v1');true`);
 
  // Installed-app navigation: standalone display mode shows a back button and reopens on the last viewed page.
@@ -150,7 +174,21 @@ const shot=async name=>{if(out)await writeFile(path.join(out,name+'.png'),Buffer
   for(const [w,h] of sizes){await resize(w,h);baseline.set(theme+w,await geometry())}
  }
  assert.equal(await js(`!!document.querySelector('${pwaOffer}')`),false,'No notice when current');
- edition=2;await update();await wait(`!!document.querySelector('${pwaOffer}')`);
+ await selectTheme('classic');await resize(390,844);edition=2;
+ const versionBeforeManual=await readVersion();const manualReloadMarker=await js(`performance.timeOrigin`);
+ await clickRefresh();await wait(`!!document.querySelector('${pwaOffer}')&&document.querySelector('.avatar-refresh-status')?.textContent.startsWith('גרסה חדשה מוכנה')`);
+ assert.equal(await js(`performance.timeOrigin`),manualReloadMarker,'Finding a new worker manually does not reload');
+ assert.deepEqual(versionBeforeManual,firstVersion);await resize(390,844);await shot('classic-390-manual-check-ready');await closeAvatar();
+ await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+ const ring=()=>js(`return (()=>{const ring=getComputedStyle(document.querySelector('${pwaOffer}'),'::after');return [ring.animationName,ring.opacity]})()`);
+ assert.deepEqual(await ring(),['none','0.35'],'Reduced motion gets a steady outline');
+ await shot('classic-390-update-steady-reduced-motion');
+ await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+ const pulseAt=ms=>js(`const pulse=document.getAnimations().find(a=>a.animationName==='pwa-update-pulse');pulse.pause();pulse.currentTime=${ms};true`);
+ await wait(`document.getAnimations().some(a=>a.animationName==='pwa-update-pulse')`);
+ await pulseAt(0);await settle();assert.deepEqual(await ring(),['pwa-update-pulse','0.35']);await shot('classic-390-update-pulse-rest');
+ await pulseAt(1000);await settle();assert.deepEqual(await ring(),['pwa-update-pulse','0.95']);await shot('classic-390-update-pulse-peak');
+ await js(`document.getAnimations().find(a=>a.animationName==='pwa-update-pulse').play();true`);
  assert.equal(await js(`document.querySelector('meta[name=test-edition]').content`),'1','Update cannot reload current study session');
  assert.deepEqual(await readVersion(),firstVersion,'An available update does not change the running version timestamp');await closeAvatar();
  const visibleControls=()=>js(`return (()=>{

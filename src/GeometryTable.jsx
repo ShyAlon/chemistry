@@ -26,7 +26,7 @@ const LP_HEAD=['ללא זוגות לא קושרים','זוג לא קושר אח�
 export function GeometryTable(){
  return <section className="panel ref-topic geo-ref">
   <p className="ref-note">צורה מולקולרית לפי מספר אזורי האלקטרונים סביב האטום המרכזי (קשר כפול או משולש נספר כאזור אחד) ולפי מספר זוגות האלקטרונים הלא קושרים. הכדורים הירוקים הם אטומים קשורים, הגוש הכתום הוא זוג לא קושר.</p>
-  <TableView caption="צורות מולקולריות לפי אזורי אלקטרונים וזוגות לא קושרים" className="geo-scroll" tableClassName="geo-table" dir="rtl">
+  <TableView caption="צורות מולקולריות לפי אזורי אלקטרונים וזוגות לא קושרים" scrollClassName="geo-scroll" tableClassName="geo-table" dir="rtl">
     <thead><tr><th scope="col">אזורי אלקטרונים</th><th scope="col">גיאומטריית זוגות האלקטרונים</th>{LP_HEAD.map(h=><th scope="col" key={h}>{h}</th>)}</tr></thead>
     <tbody>{GEOMETRY_ROWS.map(r=><tr key={r.domains}>
      <th scope="row"><bdi dir="ltr">{r.domains}</bdi></th>

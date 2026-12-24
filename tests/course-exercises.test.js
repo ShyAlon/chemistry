@@ -113,7 +113,7 @@ test('Solid State index: sheets, questions, every link resolves, no locators or 
 const inorg=JSON.parse(fs.readFileSync(new URL('../src/course-exercises-84102.json',import.meta.url),'utf8'));
 const inorgCourse=catalogue.courses.find(c=>c.id==='84102');
 test('Inorganic index: sheets, questions, every link resolves, no locators or topic codes in display text',()=>{
- const expected={hw1:4,hw2:5,hw3:9,hw4:10,hw6:5,hw8:7,rec11:3,hw11:4};
+ const expected={hw1:4,hw2:5,hw3:9,hw4:10,hw6:5,hw8:7,hw9:9,hw10:4,rec11:3,hw11:4};
  assert.deepEqual(inorg.sheets.map(s=>s.id),['original-practice','original-practice-models',...Object.keys(expected)]);
  const check=l=>{const t=inorgCourse.topics.find(x=>x.id===l.topic);assert.ok(t,'topic '+l.topic);const c=t.content||t;
   if(l.kind==='worked')assert.ok(/^\d+$/.test(l.id)&&Number(l.id)>=1&&Number(l.id)<=c.worked.length,'worked '+l.topic+'/'+l.id);

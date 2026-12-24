@@ -1,4 +1,3 @@
-.geo-scroll{direction:rtl}
 .geo-table{min-width:640px}
 .geo-table th,.geo-table td{border:1px solid var(--line,#243044);padding:6px;text-align:center;vertical-align:middle}
 .geo-table thead th{font-size:15px;color:var(--muted,#a4b0c4);font-weight:500}

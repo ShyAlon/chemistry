@@ -1,0 +1,13 @@
+@media screen {
+ [data-theme='scratchpad'] .mixed-practice-page>.practice-session-grid>.practice-session-card,
+ [data-theme='scratchpad'] .mixed-practice-page>.cal-list {
+  color:var(--academic-ink);background:var(--sheet);border-color:#9a8248;
+ }
+ [data-theme='scratchpad'] .mixed-practice-page>.cal-list li {border-color:var(--line)}
+ [data-theme='scratchpad'] .mixed-practice-page>.practice-session-grid .practice-saved {color:#253f9c}
+ [data-theme='scratchpad'] .mixed-practice-page>.practice-session-grid .primary {
+  color:#fff;background:var(--pad-blue);border-color:#203ca5;
+ }
+ [data-theme='scratchpad'] .mixed-practice-page>.practice-session-grid .primary:hover:not(:disabled) {background:#1b3086}
+ [data-theme='scratchpad'] .mixed-practice-page>.practice-session-grid .primary:focus-visible {outline:2px solid var(--academic-ink);outline-offset:3px}
+}

@@ -52,21 +52,45 @@ try{
  const call=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,[resolve,reject]);ws.send(JSON.stringify({id:n,method,params}))});
  const js=async expression=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value};
  const ready=async selector=>{for(let i=0;i<100;i++){if(await js(`document.readyState==='complete' && !!document.querySelector(${JSON.stringify(selector)}) && (!document.querySelector('.app') || (document.querySelector('.app').dataset.route===decodeURIComponent(location.hash.slice(1)) && [...document.querySelectorAll('main')].some(el=>el.offsetParent!==null&&el.getAttribute('role')!=='status')))`)){await js('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');return;}await new Promise(r=>setTimeout(r,50))}throw Error('Missing '+selector)};
+ async function assertTableView(selector,{name,overflow}){
+  await ready(selector);
+  const state=await js(`(()=>{const region=document.querySelector(${JSON.stringify(selector)}),table=region.querySelector('table'),caption=table.caption,title=region.parentElement.querySelector('.table-view-title');return {overflow:region.scrollWidth>region.clientWidth+1,role:region.getAttribute('role'),tabIndex:region.tabIndex,name:table.getAttribute('aria-label')||caption?.textContent,visibleCaption:title&&{text:title.textContent,hiddenFromAT:title.getAttribute('aria-hidden'),fits:title.scrollWidth<=title.clientWidth+1},tableLabelled:caption?table.getAttribute('aria-labelledby')===caption.id:true,regionLabelled:caption?region.getAttribute('aria-labelledby')===caption.id:region.getAttribute('aria-label')===table.getAttribute('aria-label'),hint:!!document.getElementById(region.getAttribute('aria-describedby')),pageFits:document.documentElement.scrollWidth<=innerWidth+1}})()`);
+  assert.equal(state.name,name);
+  assert.ok(state.tableLabelled,'native captions also name the table');
+  if(state.visibleCaption)assert.deepEqual(state.visibleCaption,{text:name,hiddenFromAT:'true',fits:true});
+  if(overflow!==undefined)assert.equal(state.overflow,overflow,'table scrolls only when it cannot fit');
+  assert.equal(state.role,state.overflow?'region':null);
+  assert.equal(state.tabIndex,state.overflow?0:-1);
+  assert.equal(state.hint,state.overflow);
+  assert.equal(state.regionLabelled,state.overflow);
+  assert.ok(state.pageFits,'table must not widen the page');
+ }
+ const aufbauName='סדר מילוי וצבירת אלקטרונים';
+ async function assertTableTheme(){
+  const colors=await js(`(()=>{const root=document.documentElement,prior=root.getAttribute('data-theme'),colors={};for(const theme of ['academic','scratchpad']){root.setAttribute('data-theme',theme);const probe=document.createElement('span');probe.style.backgroundColor='var(--sheet, #203049)';document.body.append(probe);colors[theme]=[getComputedStyle(document.querySelector('.table-view-table thead')).backgroundColor,getComputedStyle(probe).backgroundColor];probe.remove()}if(prior===null)root.removeAttribute('data-theme');else root.setAttribute('data-theme',prior);return colors})()`);
+  for(const [theme,[header,expected]] of Object.entries(colors))assert.equal(header,expected,`table header follows the ${theme} theme`);
+ }
  async function tableViewChecks(){
-  for(const [width,height] of [[320,800],[1280,900]]){
+  for(const [width,height] of [[320,800],[390,844],[1280,900]]){
    await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
-   await call('Page.navigate',{url:origin+'/chemistry/index.html#/references/aufbau'});await ready('.table-view-scroll');
-   const state=await js(`(()=>{const region=document.querySelector('.table-view-scroll'),table=region.querySelector('table');return {overflow:region.scrollWidth>region.clientWidth+1,role:region.getAttribute('role'),tabIndex:region.tabIndex,label:table.getAttribute('aria-label')}})()`);
-   assert.equal(state.label,'סדר מילוי וצבירת אלקטרונים');
-   assert.equal(state.overflow,width===320,'table scrolls only when it cannot fit');
-   assert.equal(state.role==='region',state.overflow);
-   assert.equal(state.tabIndex,state.overflow?0:-1);
-   if(width===320){
-    const themeColors=await js(`(()=>{const root=document.documentElement,prior=root.getAttribute('data-theme'),colors={};for(const theme of ['academic','scratchpad']){root.setAttribute('data-theme',theme);const probe=document.createElement('span');probe.style.backgroundColor='var(--sheet, #203049)';document.body.append(probe);colors[theme]=[getComputedStyle(document.querySelector('.table-view-table thead')).backgroundColor,getComputedStyle(probe).backgroundColor];probe.remove()}if(prior===null)root.removeAttribute('data-theme');else root.setAttribute('data-theme',prior);return colors})()`);
-    for(const [theme,[header,expected]] of Object.entries(themeColors))assert.equal(header,expected,`table header follows the ${theme} theme`);
-   }
+   await call('Page.navigate',{url:origin+'/chemistry/index.html#/references/aufbau'});
+   await assertTableView('.table-view-scroll',{name:aufbauName,overflow:width<480});
+   if(width===320)await assertTableTheme();
+   await js(`document.querySelector('.table-view-block').scrollIntoView({block:'center'})`);
+   await shot('aufbau-table-'+width);
+   await call('Page.navigate',{url:origin+'/chemistry/index.html#/references/geometry'});
+   await assertTableView('.geo-scroll.table-view-scroll',{name:'צורות מולקולריות לפי אזורי אלקטרונים וזוגות לא קושרים',overflow:width<640});
+   await js(`document.querySelector('.table-view-block').scrollIntoView({block:'start'})`);
+   await shot('geometry-table-'+width);
+   await call('Page.navigate',{url:origin+'/chemistry/index.html#/course/general-chemistry-2/E10'});await ready('.tabs button:nth-child(2)');
+   await js(`document.querySelector('.tabs button:nth-child(2)').click()`);
+   await assertTableView('#worked-27 .table-view-scroll',{name:'טבלת נתוני תרגול'});
+   const cells=await js(`[...document.querySelectorAll('#worked-27 .table-view-table tbody tr:first-child > *')].map(c=>[c.textContent,c.querySelector('bdi').dir,c.scope||null])`);
+   assert.deepEqual(cells,[['1','ltr','row'],['120','ltr',null],['100','ltr',null],['2.88','ltr',null]]);
+   await js(`document.querySelector('#worked-27 .table-view-block').scrollIntoView({block:'center'})`);
+   await shot('recitation-table-'+width);
   }
-  console.log('Shared table checks passed: narrow overflow is keyboard-accessible, wide tables fit, and header colors follow both themes.');
+  console.log('Shared table checks passed: reference, geometry and recitation tables fit or scroll locally; names, content, and theme colors are preserved.');
  }
  const shot=async name=>{if(screenshots){await js(`Promise.all((document.querySelector(".source-popover")?.getAnimations()||[]).map(a=>a.finished.catch(()=>{})))`);const r=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await (await import('node:fs/promises')).writeFile(path.join(screenshots,name+'.png'),Buffer.from(r.data,'base64'))}};
  await call('Fetch.enable',{patterns:[{urlPattern:'*'}]});
@@ -236,15 +260,8 @@ try{
     }
    }
    if(route==='references/aufbau'){
-    await ready('.table-view-scroll');await js('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');
-    const tableView=await js(`(()=>{const region=document.querySelector('.table-view-scroll'),table=region.querySelector('table');return {overflow:region.scrollWidth>region.clientWidth+1,role:region.getAttribute('role'),tabIndex:region.tabIndex,label:table.getAttribute('aria-label'),caption:table.querySelector('caption')?.textContent}})()`);
-    assert.equal(tableView.label,'סדר מילוי וצבירת אלקטרונים');
-    assert.equal(tableView.role==='region',tableView.overflow);
-    assert.equal(tableView.tabIndex,tableView.overflow?0:-1);
-    if(width===320){
-     const themeColors=await js(`(()=>{const root=document.documentElement,prior=root.getAttribute('data-theme'),colors={};for(const theme of ['academic','scratchpad']){root.setAttribute('data-theme',theme);const probe=document.createElement('span');probe.style.backgroundColor='var(--sheet, #203049)';document.body.append(probe);colors[theme]=[getComputedStyle(document.querySelector('.table-view-table thead')).backgroundColor,getComputedStyle(probe).backgroundColor];probe.remove()}if(prior===null)root.removeAttribute('data-theme');else root.setAttribute('data-theme',prior);return colors})()`);
-     for(const [theme,[header,expected]] of Object.entries(themeColors))assert.equal(header,expected,`table header follows the ${theme} theme`);
-    }
+    await assertTableView('.table-view-scroll',{name:aufbauName});
+    if(width===320)await assertTableTheme();
    }
    if(route==='course/84102/P7'&&[320,375,380,381].includes(width))await shot('p7-'+width);
    if(route==='course/84102/P7'&&[390,667,1280].includes(width))await shot('p7-'+width);
@@ -890,4 +907,5 @@ await import('./test-worksheet-preview-ci.mjs');
 
 // The native Solid State prep route participates in the standard browser gate.
 await import('./test-solid-state-quiz2.mjs');
+if(!process.env.BROWSER_MATRIX_ONLY)await import('./test-inorganic-quiz-prep.mjs');
 }

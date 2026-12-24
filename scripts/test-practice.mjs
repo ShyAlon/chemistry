@@ -51,6 +51,50 @@ try{
  const js=async expression=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw Error(JSON.stringify(r.exceptionDetails));return r.result.value};
  const ready=async selector=>{for(let i=0;i<100;i++){if(await js(`document.readyState==='complete' && !!document.querySelector(${JSON.stringify(selector)})`)){await js('new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))');return;}await new Promise(r=>setTimeout(r,50))}throw Error('Missing '+selector)};
  const shot=async name=>{if(screenshots){await js(`Promise.all((document.querySelector(".source-popover")?.getAnimations()||[]).map(a=>a.finished.catch(()=>{})))`);const r=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});await (await import('node:fs/promises')).writeFile(path.join(screenshots,name+'.png'),Buffer.from(r.data,'base64'))}};
+ // Check the actual compiled Scratchpad palette, including a saved card after submit.
+ const cardColors=()=>js(`(() => {
+  const luminance=color=>{
+   const rgb=color.match(/[0-9.]+/g).map(Number);
+   if(rgb.length!==3)return null;
+   return rgb.map(v=>v/255).map(s=>s<=.04045?s/12.92:((s+.055)/1.055)**2.4)
+    .reduce((total,v,i)=>total+v*[.2126,.7152,.0722][i],0);
+  };
+  const ratio=(ink,paper)=>{
+   const a=luminance(ink),b=luminance(paper);
+   return a===null||b===null?0:(Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+  };
+  return [...document.querySelectorAll('.practice-session-card,.practice-page>.cal-list')].flatMap(card=>{
+   const fill=getComputedStyle(card).backgroundColor;
+   return [...card.querySelectorAll('h2,p,.primary,summary')].filter(target=>target.getClientRects().length).map(target=>{
+    const css=getComputedStyle(target),button=target.matches('.primary');
+    return {kind:target.className||target.tagName,contrast:ratio(css.color,button?css.backgroundColor:fill)};
+   });
+  });
+ })()`);
+ const checkScratchpad=async (width,saved=false)=>{
+  await js(`localStorage.setItem('chemistry-theme-v1','scratchpad')`);
+  await reloadDocument(call,js);await ready('.practice-session-grid');
+  assert.equal(await js('document.documentElement.dataset.theme'),'scratchpad');
+  assert.ok(await js(`!!document.querySelector('main.mixed-practice-page > .practice-session-grid')`),'Only the mixed-practice list opts into its scoped palette');
+  if(saved){
+   await js(`document.querySelector('.practice-page>.cal-list summary').click()`);
+   await shot('practice-scratchpad-calibration-'+width);
+  }
+  const colors=await cardColors();
+  assert.equal(colors.filter(c=>c.kind==='H2').length,8);
+  assert.equal(colors.filter(c=>c.kind==='primary').length,8);
+  if(saved){
+   assert.ok(colors.some(c=>c.kind==='practice-saved'),'Saved-score text is measured');
+   assert.ok(colors.some(c=>c.kind==='SUMMARY'),'Calibration disclosure is measured');
+   await js(`document.querySelector('.practice-page>.cal-list summary').click();scrollTo(0,document.querySelector('.practice-session-card').offsetTop-140)`);
+   assert.ok(await js(`document.querySelector('.practice-saved + .primary')?.textContent==='ניסיון נוסף'`),'Retry button is present');
+  }
+  await shot('practice-scratchpad-'+(saved?'saved-':'')+width);
+  assert.ok(colors.every(c=>c.contrast>=4.5),`Scratchpad practice cards at ${width}px: ${JSON.stringify(colors)}`);
+  console.log(`Scratchpad practice cards at ${width}px${saved?' with saved scores':''}: ${Math.min(...colors.map(c=>c.contrast)).toFixed(2)}:1 minimum text contrast`);
+  await js(`localStorage.removeItem('chemistry-theme-v1')`);
+  await reloadDocument(call,js);await ready('.practice-session-grid');
+ };
  await call('Fetch.enable',{patterns:[{urlPattern:'*'}]});
  await call('Network.enable');await call('Runtime.enable');await call('Page.enable');await call('Page.addScriptToEvaluateOnNewDocument',{source:`if(navigator.serviceWorker)navigator.serviceWorker.register=()=>Promise.reject(new Error('Workers tested by dedicated PWA suite'))`});
  
@@ -64,6 +108,7 @@ try{
   assert.equal(await js(`document.querySelectorAll('.practice-session-card').length`),8);
   assert.ok(await js('document.documentElement.scrollWidth<=innerWidth+1'));
   await shot('practice-sessions-'+width);
+  await checkScratchpad(width);
   if(width!==390)continue;
   const prior='{"P7":{"complete":true,"score":7,"answers":{"keep":{"correct":true}}}}';
   await js(`localStorage.setItem('spectra-course-84102-progress-v1',${JSON.stringify(prior)})`);
@@ -109,8 +154,22 @@ try{
   assert.equal(await js(`document.querySelector('.cal-list').open`),false);await js(`document.querySelector('.cal-list summary').click()`);assert.ok(await js(`document.querySelector('.cal-list li').textContent.includes('התשובה הנכונה')`));
   assert.ok(await js('document.documentElement.scrollWidth<=innerWidth+1'));await shot('practice-calibration-list-390');
   await shot('practice-saved-sessions-390');
+  await checkScratchpad(390,true);
   await call('Page.navigate',{url:origin+'/chemistry/index.html#course/84102'});await ready('.action-bar');
   await js(`document.querySelector('.action-bar a[href="#course/84102/practice"]').click()`);await ready('.practice-session-grid');
+ }
+ // Related routes reuse the list/card classes but must not opt into the 84102 palette.
+ await js(`localStorage.setItem('chemistry-theme-v1','scratchpad')`);
+ await reloadDocument(call,js);await ready('.practice-session-grid');
+ for(const width of [390,1280]){
+  await call('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:false});
+  for(const route of ['practice','mock-exam']){
+   await call('Page.navigate',{url:origin+'/chemistry/index.html#course/84101/'+route});
+   await ready(route==='practice'?'.practice-session-card .exercise-index':'.practice-session-grid[aria-label="מבחנים"]');
+   assert.equal(await js('document.documentElement.dataset.theme'),'scratchpad');
+   assert.equal(await js(`document.querySelectorAll('.mixed-practice-page').length`),0,`84101 ${route} does not opt in`);
+   await shot('scratchpad-unaffected-84101-'+route+'-'+width);
+  }
  }
  console.log('Practice browser PASSED: 320/390/1280 layouts; '+testedSessions.length+'/'+sessions.length+' sessions taken and saved; scoring, explanations, progress and calibration reloaded.');
 }finally{ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}

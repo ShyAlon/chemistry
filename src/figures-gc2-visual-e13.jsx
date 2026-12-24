@@ -37,7 +37,7 @@ function cellFrame(t,{accent,params}){
   </>;
 }
 export const cellSpec={
-  id:'galvanic-zncu',duration:4,viewBox:'0 -26 560 292',
+  id:'galvanic-zncu',mode:'timeline',duration:4,viewBox:'0 -26 560 292',
   label:()=>'תא גלווני של אבץ ונחושת. האלקטרונים זורמים בחוט מהאנודה של האבץ לקתודה של הנחושת, והמתח התקני הוא 1.10 וולט',
   stages:[{at:0,label:'1. שני חצאי תא'},{at:0.1,label:'2. זרימת אלקטרונים'},{at:0.85,label:'3. המתח'}],
   params:[{id:'run',label:'זרימה: 0 עצור, 1 הפעל',min:0,max:1,step:1,value:1}],
@@ -62,7 +62,7 @@ function nernstFrame(t,{accent,params}){
   </>;
 }
 export const nernstSpec={
-  id:'nernst-cd',duration:5,viewBox:'0 -26 560 292',
+  id:'nernst-cd',mode:'timeline',duration:5,viewBox:'0 -26 560 292',
   label:o=>`פוטנציאל אלקטרודת קדמיום כשהלוגריתם של ריכוז היון הוא ${o.logc}`,
   stages:[{at:0,label:'1. העקומה'},{at:0.1,label:'2. בוחרים ריכוז'},{at:0.8,label:'3. קוראים פוטנציאל'}],
   params:[{id:'logc',label:'log של הריכוז: 0 הוא 1 M, ‏-2 הוא 0.01 M',min:-4,max:0,step:1,value:-2}],

@@ -25,7 +25,7 @@ function millerFrame(_,{accent:legacyAccent,stage}){
   {stage>=2&&<><polygon points={plane} fill={accent} fillOpacity={0.27} stroke={accent} strokeWidth={2}/>{mark(a)}{mark(c2)}{text(V(419,196),'מקביל לציר b',{fill:Paint.ink})}{text(V(419,228),'(1, ∞, ½)',{ltr:true,fill:Paint.ink})}</>}
  </>;
 }
-export const miller102Spec={id:'miller-102',duration:5,poster:0,viewBox:'0 -44 560 329',label:'קובייה עם שלושה צירים; עברו בשלבים כדי למצוא ולהמחיש את החיתוכים של מישור (102).',stages:[{at:0,label:'1. הקובייה והמדדים'},{at:.36,label:'2. חיתוכים: a ו־c/2'},{at:.68,label:'3. המישור מקביל ל־b'}],frame:millerFrame};
+export const miller102Spec={id:'miller-102',mode:'timeline',duration:5,poster:0,viewBox:'0 -44 560 329',label:'קובייה עם שלושה צירים; עברו בשלבים כדי למצוא ולהמחיש את החיתוכים של מישור (102).',stages:[{at:0,label:'1. הקובייה והמדדים'},{at:.36,label:'2. חיתוכים: a ו־c/2'},{at:.68,label:'3. המישור מקביל ל־b'}],frame:millerFrame};
 const Miller102=({accent})=><AnimatedFigure spec={miller102Spec} accent={accent}/>;
 
 function PlaneSets({accent:legacyAccent}){
@@ -66,7 +66,7 @@ function braggFrame(_,{accent:legacyAccent,stage}){
   {stage>=2&&<>{text(V(280,263),'ΔL = 2d sin θ',{ltr:true,size:27,fill:series('amber',GOLD),weight:'bold'})}{text(V(280,293),'התאבכות בונה כאשר ΔL = nλ',{size:22,fill:Paint.ink})}</>}
  </>;
 }
-export const braggPathSpec={id:'bragg-path-difference',duration:6,poster:0,viewBox:'0 -72 560 383',label:'קרניים מתפזרות משני מישורים מקבילים. הזווית θ נמדדת ביחס למישור. עברו בשלבים כדי לזהות את תוספת הדרך.',stages:[{at:0,label:'1. שתי הקרניים וזווית הפגיעה'},{at:.38,label:'2. שני קטעים, כל אחד באורך d·sin θ'},{at:.72,label:'3. חיזוק כאשר הפרש הדרך הוא nλ'}],frame:braggFrame};
+export const braggPathSpec={id:'bragg-path-difference',mode:'timeline',duration:6,poster:0,viewBox:'0 -72 560 383',label:'קרניים מתפזרות משני מישורים מקבילים. הזווית θ נמדדת ביחס למישור. עברו בשלבים כדי לזהות את תוספת הדרך.',stages:[{at:0,label:'1. שתי הקרניים וזווית הפגיעה'},{at:.38,label:'2. שני קטעים, כל אחד באורך d·sin θ'},{at:.72,label:'3. חיזוק כאשר הפרש הדרך הוא nλ'}],frame:braggFrame};
 const BraggPath=({accent})=><AnimatedFigure spec={braggPathSpec} accent={accent}/>;
 export const ss11Figures={'miller-102':Miller102,'plane-spacing-sets':PlaneSets,'bragg-path-difference':BraggPath};
 export const ss11Schematic=new Set(['plane-spacing-sets']);

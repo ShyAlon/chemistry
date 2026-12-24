@@ -27,7 +27,7 @@ function bufferFrame(t,{accent,params}){
   </>;
 }
 export const waterBufSpec={
-  id:'buffer-vs-water',duration:6,viewBox:'0 -26 560 316',
+  id:'buffer-vs-water',mode:'timeline',duration:6,viewBox:'0 -26 560 316',
   label:o=>{const k=Math.round(o.kind),n=Math.round(o.n);return `תוספת של ${n} טיפות של ${k===1?'חומצה חזקה':'בסיס חזק'}: במים החומציות עוברת מ-7.00 ל-${waterPH(k,n).toFixed(2)}, ובבופר מ-${bufferPH(k,0).toFixed(2)} ל-${bufferPH(k,n).toFixed(2)}.`},
   stages:[{at:0,label:'1. לפני התוספת'},{at:0.1,label:'2. התוספת'},{at:0.5,label:'3. התוצאה'}],
   params:[{id:'n',label:'מספר הטיפות',min:1,max:10,step:1,value:1},{id:'kind',label:'סוג התוספת (חומצה 1, בסיס 2)',min:1,max:2,step:1,value:1}],

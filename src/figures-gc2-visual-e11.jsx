@@ -30,7 +30,7 @@ function arrFrame(t,{accent,params}){
   </>;
 }
 export const arrSpec={
-  id:'arrhenius-bars',duration:6,viewBox:'0 -26 560 292',
+  id:'arrhenius-bars',mode:'timeline',duration:6,viewBox:'0 -26 560 292',
   label:o=>`קצב יחסי בחמש טמפרטורות מ-300 עד 340 קלווין עבור אנרגיית אקטיבציה ${o.Ea} קילוג'אול למול`,
   stages:[{at:0,label:'1. בוחרים E_a'},{at:0.1,label:'2. הקצב עולה עם T'},{at:0.8,label:'3. משווים'}],
   params:[{id:'Ea',label:'E_a ב-kJ/mol',min:25,max:100,step:25,value:50},{id:'T',label:'טמפרטורה ב-K',min:300,max:340,step:10,value:310}],
@@ -63,7 +63,7 @@ function catFrame(t,{accent,params}){
   </>;
 }
 export const catSpec={
-  id:'catalyst-profile',duration:5,viewBox:'0 -26 560 292',
+  id:'catalyst-profile',mode:'timeline',duration:5,transportWhen:({params})=>params.cat===1,transportUnavailable:'בחרו מצב עם קטליזטור כדי לראות את המחסום משתנה.',viewBox:'0 -26 560 292',
   label:o=>`פרופיל אנרגיה של תגובה ${Math.round(o.cat)?'עם קטליזטור: מחסום נמוך יותר':'בלי קטליזטור'}, כשההפרש בין מגיבים לתוצרים זהה`,
   stages:[{at:0,label:'1. בלי קטליזטור'},{at:0.1,label:'2. המחסום משתנה'},{at:0.8,label:'3. ΔH זהה'}],
   params:[{id:'cat',label:'קטליזטור: 0 בלי, 1 עם',min:0,max:1,step:1,value:0}],
@@ -92,7 +92,7 @@ function mmFrame(t,{accent,params}){
   </>;
 }
 export const mmSpec={
-  id:'michaelis-curve',duration:5,viewBox:'0 -26 560 292',
+  id:'michaelis-curve',mode:'timeline',duration:5,viewBox:'0 -26 560 292',
   label:o=>`עקומת מיכאליס-מנטן, ריכוז מצע ${o.s} כפול K_M`,
   stages:[{at:0,label:'1. העקומה'},{at:0.1,label:'2. נקודת המצע'},{at:0.8,label:'3. קוראים את הקצב'}],
   params:[{id:'s',label:'[S] ביחידות של K_M',min:0.5,max:10,step:0.5,value:1}],

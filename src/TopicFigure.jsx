@@ -54,7 +54,7 @@ const scratchpadLightArt=new Set(['inorg-s-character','mo-bonding','mo-fill-o2fa
 export function FigureBlock({p,accent,CaptionText=Rich}){
   const [zoom,setZoom]=useState(false);
   const note=((schematicFigures.has(p.figure)||gc2VisualSchematic.has(p.figure)||ss6VisualSchematic.has(p.figure)||ss9Schematic.has(p.figure)||ss10Schematic.has(p.figure)||ss11Schematic.has(p.figure)||ss12Schematic.has(p.figure)||inorg15Schematic.has(p.figure))?' התרשים סכמטי ואינו בקנה מידה.':'')+(animFigureNotes[p.figure]||'');
-  return <figure className={zoom?'figure-block zoomed':'figure-block'} data-scratchpad-art={scratchpadLightArt.has(p.figure)?p.figure:undefined}>
+  return <figure className={zoom?'figure-block zoomed':'figure-block'} data-course-figure={p.figure} data-scratchpad-art={scratchpadLightArt.has(p.figure)?p.figure:undefined}>
     <button type="button" className="fig-zoom" onClick={()=>setZoom(z=>!z)} aria-expanded={zoom} aria-label={zoom?'הקטנת התרשים':'הגדלת התרשים'}>{zoom?'הקטנה ←':'הגדלה +'}</button>
     <div className="fig-scroll"><Figure id={p.figure} accent={accent}/></div>
     <figcaption><CaptionText text={p.text+note}/></figcaption>

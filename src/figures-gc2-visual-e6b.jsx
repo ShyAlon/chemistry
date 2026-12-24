@@ -29,10 +29,10 @@ function errFrame(t,{accent,params}){
   </>;
 }
 export const errSpec={
-  id:'titration-error',duration:6,viewBox:'0 -26 560 300',
+  id:'titration-error',mode:'timeline',duration:6,viewBox:'0 -26 560 300',
   label:o=>{const e=titrationError(o.vf);return `נקודת הסיום ב-${o.vf.toFixed(2)} מיליליטר והשקילות ב-30.00: שגיאת הטיטרציה ${e>=0?'+':'−'}${Math.abs(e).toFixed(2)} אחוז.`},
   stages:[{at:0,label:'1. השקילות'},{at:0.1,label:'2. נקודת הסיום'},{at:0.5,label:'3. השגיאה'}],
-  params:[{id:'vf',label:'נפח בנקודת הסיום',min:29,max:31,step:0.05,value:29.7,unit:'mL'}],
+  params:[{id:'vf',label:'נפח בנקודת הסיום',min:29,max:31,step:0.05,value:29.7,unit:'mL',availableFrom:0.6,unavailable:'התקדמו לשלב השגיאה כדי לשנות את נפח הסיום.'}],
   frame:(t,o)=>errFrame(t,o)
 };
 export const TitrationError=({accent})=><AnimatedFigure spec={errSpec} accent={accent}/>;

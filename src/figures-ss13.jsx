@@ -85,7 +85,7 @@ export const ss13Schematic=new Set(Object.keys(ss13Figures));
 // Keep the control outside the art and keep reviewed shared renderers unchanged.
 export function SS13FigureBlock({p,accent,CaptionText}){
  const [zoom,setZoom]=useState(false),Artwork=ss13Figures[p.figure];
- return <figure className={zoom?'figure-block zoomed':'figure-block'} data-scratchpad-art={p.figure}>
+ return <figure className={zoom?'figure-block zoomed':'figure-block'} data-course-figure={p.figure} data-scratchpad-art={p.figure}>
   <button type="button" className="fig-zoom" style={{position:'static',display:'block',marginInlineEnd:'auto',marginBlockEnd:'.5rem'}} onClick={()=>setZoom(z=>!z)} aria-expanded={zoom} aria-label={zoom?'הקטנת התרשים':'הגדלת התרשים'}>{zoom?'הקטנה ←':'הגדלה +'}</button>
   <div className="fig-scroll"><Artwork accent={accent}/></div>
   <figcaption><CaptionText text={p.text+' התרשים סכמטי ואינו בקנה מידה.'}/></figcaption>

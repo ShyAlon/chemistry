@@ -53,7 +53,7 @@ test('record-review reproduces every recorded review exactly and refuses what it
   for(const f of fs.readdirSync(dir).filter(f=>f.endsWith('.json'))){
    const cov=JSON.parse(fs.readFileSync(path.join(dir,f),'utf8'));const rv=cov.semanticReview;
    if(rv?.status!=='done')continue;
-   const r=run('--course',course,'--topic',f.replace(/\.json$/,''),'--reviewer',rv.reviewer,'--admin-pages',rv.adminPagesAttested.length?rv.adminPagesAttested.join(','):'none');
+   const r=run('--course',course,'--topic',f.replace(/\.json$/,''),'--reviewer',rv.reviewer,'--verify-existing','--admin-pages',rv.adminPagesAttested.length?rv.adminPagesAttested.join(','):'none');
    if(/formatting is not reproducible/.test(r.stderr)){skipped.push(course+'/'+f);continue} // legacy layout: the tool refuses to rewrite it
    assert.equal(r.status,0,course+'/'+f+': '+r.stderr);
    assert.match(r.stdout,/replaced\n(?:\+ |- )?/,r.stdout);

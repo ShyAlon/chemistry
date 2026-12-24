@@ -4,13 +4,14 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import catalogue from '#catalogue';
+import {topicAssets} from '../scripts/lib/review-bindings.mjs';
 import {createHash} from 'node:crypto';
 import {checkTopic,checkAll,contentHash,unitMapHash,figuresHash,adminPages,blockExists,genuineApproval,genuineReviewer,loadPolicy,sourceBindingErrors,parseSpan} from '../scripts/check-coverage.mjs';
 const topic=catalogue.courses.find(c=>c.id==='nuclear').topics.find(t=>t.id==='E5');
 const cov=()=>JSON.parse(fs.readFileSync(new URL('../ingest/nuclear/coverage/E5.json',import.meta.url)));
 const errs=(f,t=topic)=>{const c=cov();f(c);return checkTopic(t,c).errors.join('|')};
 const GOOD_APPROVAL='whatsapp:wamid.HBgMOTcyNTQ1Njc4MzMw';
-function reviewed(c,t=topic){c.semanticReview={status:'done',reviewer:'reviewer.alice',sourceSha256:c.source.sha256,contentSha256:contentHash(t),unitMapSha256:unitMapHash(c),figuresSha256:figuresHash(),adminPagesAttested:adminPages(c)};return c}
+function reviewed(c,t=topic){c.semanticReview={status:'done',reviewer:'reviewer.alice',sourceSha256:c.source.sha256,contentSha256:contentHash(t),unitMapSha256:unitMapHash(c),topicAssetsSha256:topicAssets('nuclear',t,new URL('..',import.meta.url).pathname).hash,adminPagesAttested:adminPages(c)};return c}
 function run(c,{cat=catalogue,requireReview=false}={}){
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'cov-'));
  try{fs.mkdirSync(path.join(dir,'nuclear','coverage'),{recursive:true});fs.writeFileSync(path.join(dir,'nuclear','coverage','E5.json'),JSON.stringify(c));
@@ -139,8 +140,8 @@ test('review must be independent and bound to exact source, content and unit-map
  for(const f of [c=>{c.pages[6].units[0].rationale='changed'},c=>{c.pages[2].units[0].targets=['theory:E5-t02']},c=>{c.pages[0].units.push({id:'p01.u9',kind:'marker',disposition:'admin',label:'extra',rationale:'extra'})}]){
   const c=reviewed(cov());f(c);assert.match(run(c).errors.join('|'),/unit map changed since the review/);
  }
- assert.match(run((()=>{const c=reviewed(cov());c.semanticReview.figuresSha256='0'.repeat(64);return c})()).errors.join('|'),/figure implementation changed/);
- assert.match(run((()=>{const c=reviewed(cov());delete c.semanticReview.figuresSha256;return c})()).errors.join('|'),/figure implementation changed/);
+ assert.match(run((()=>{const c=reviewed(cov());c.semanticReview.topicAssetsSha256='0'.repeat(64);return c})()).errors.join('|'),/topic-local assets changed|not the exact migrated review/);
+ assert.match(run((()=>{const c=reviewed(cov());delete c.semanticReview.topicAssetsSha256;return c})()).errors.join('|'),/topic-local assets changed|not the exact migrated review/);
  assert.match(run((()=>{const c=reviewed(cov());c.semanticReview.adminPagesAttested.pop();return c})()).errors.join('|'),/adminPagesAttested/);
  assert.match(run((()=>{const c=reviewed(cov());delete c.semanticReview.adminPagesAttested;return c})()).errors.join('|'),/adminPagesAttested/);
  assert.match(errs(c=>{delete c.pages[3].imageSha256}),/imageSha256/);

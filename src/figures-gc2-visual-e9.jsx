@@ -45,7 +45,7 @@ function microFrame(t,{accent,params}){
   </>;
 }
 export const microSpec={
-  id:'ent-microstates',duration:6,viewBox:'0 -26 560 322',
+  id:'ent-microstates',mode:'timeline',duration:6,viewBox:'0 -26 560 322',
   label:o=>`מיקרו-מצבים: ${Math.round(o.N)} חלקיקים בשני מיכלים. יש ${Math.pow(2,Math.round(o.N))} חלוקות, והחלוקה המאוזנת היא הרבה יותר נפוצה מכל החלקיקים בצד אחד`,
   stages:[{at:0,label:'1. החלקיקים בשני מיכלים'},{at:0.15,label:'2. סופרים את החלוקות'},{at:0.8,label:'3. ההסתברות לצד אחד'}],
   params:[{id:'N',label:'מספר החלקיקים',min:2,max:10,step:1,value:4}],
@@ -81,7 +81,7 @@ function gibbsFrame(t,{accent,params}){
   </>;
 }
 export const gibbsSpec={
-  id:'gibbs-temp',duration:6,viewBox:'0 -26 560 340',
+  id:'gibbs-temp',mode:'timeline',duration:6,viewBox:'0 -26 560 340',
   label:o=>`אנרגיה חופשית מול טמפרטורה. ΔH ${o.dH} קילו-ג׳אול למול, ΔS ${o.dS} ג׳אול למול קלווין. ΔG שלילי מתחת לציר ומשמעו תהליך ספונטני`,
   stages:[{at:0,label:'1. ΔH ו-ΔS'},{at:0.1,label:'2. הקו של ΔG'},{at:0.8,label:'3. נקודת ההיפוך'}],
   params:[

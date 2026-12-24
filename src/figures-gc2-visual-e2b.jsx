@@ -47,7 +47,7 @@ function stressFrame(t,{accent,params}){
   </>;
 }
 export const stressSpec={
-  id:'eq-stress-table',duration:6,viewBox:'0 -26 560 320',
+  id:'eq-stress-table',mode:'timeline',duration:6,viewBox:'0 -26 560 320',
   label:o=>{const d=pickStress(o.s);return `${d.n}: ${DIRTXT[d.dir]}. ${d.why}.`},
   stages:[{at:0,label:'1. ההפרעה'},{at:0.1,label:'2. Q מול K'},{at:0.5,label:'3. ההסטה'}],
   params:[{id:'s',label:'הפרעה (1 עד 10)',min:1,max:10,step:1,value:5}],
@@ -83,7 +83,7 @@ function volumeFrame(t,{accent,params}){
   </>;
 }
 export const volumeSpec={
-  id:'eq-volume-moles',duration:6,viewBox:'0 -26 560 310',
+  id:'eq-volume-moles',mode:'timeline',duration:6,viewBox:'0 -26 560 310',
   label:o=>`נפח יחסי ${Number(o.v).toFixed(2)}: ${VOLUME_RXN.map(r=>`${r.name} Q/K ${fr(volumeRatio(o.v,r.dn))}`).join('; ')}.`,
   stages:[{at:0,label:'1. שינוי הנפח'},{at:0.1,label:'2. Q מול K'},{at:0.5,label:'3. ההסטה'}],
   params:[{id:'v',label:'נפח יחסי (1 = מקורי)',min:0.5,max:2,step:0.25,value:0.5}],

@@ -187,13 +187,13 @@ function titToolFrame(t,{accent,params}){
   </>;
 }
 export const titCurveSpec={
-  id:'tit-curve-tool',duration:6,viewBox:'0 -26 560 342',
+  id:'tit-curve-tool',mode:'timeline',duration:6,viewBox:'0 -26 560 342',
   label:o=>`עקומת טיטרציה נגררת. ${o.strong>=0.5?'חומצה חזקה':'חומצה חלשה עם pKa '+o.pka}. מזיזים את נפח הבסיס ורואים את ה-pH ואת האזור בעקומה`,
   stages:[{at:0,label:'1. העקומה המלאה'},{at:0.1,label:'2. הזזת הנפח'},{at:0.85,label:'3. ה-pH והאזור'}],
   params:[
     {id:'strong',label:'0 חומצה חלשה, 1 חומצה חזקה',min:0,max:1,step:1,value:0},
-    {id:'pka',label:'pKa של החומצה החלשה',min:2,max:12,step:0.01,value:4.74},
-    {id:'vol',label:'נפח הבסיס שנוסף במיליליטר',min:0,max:50,step:0.5,value:12.5}
+    {id:'pka',label:'pKa של החומצה החלשה',min:2,max:12,step:0.01,value:4.74,requires:({params})=>params.strong===0,unavailable:'בחרו חומצה חלשה כדי לשנות את ערך ה-pKa.'},
+    {id:'vol',label:'נפח הבסיס שנוסף במיליליטר',min:0,max:50,step:0.5,value:12.5,availableFrom:0.2,unavailable:'התקדמו לשלב הוספת הבסיס כדי להזיז את הנקודה בעקומה.'}
   ],
   frame:(t,o)=>titToolFrame(t,o)
 };

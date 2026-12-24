@@ -46,7 +46,7 @@ function pnFrame(t,{accent}){
   </>;
 }
 export const pnSpec={
-  id:'pn-junction',duration:5,viewBox:'0 -26 560 330',
+  id:'pn-junction',mode:'timeline',duration:5,viewBox:'0 -26 560 330',
   label:'מצומת P-N מונפש: תחילה שני אזורים ניטרליים, p עם חורים ויוני מקלט קבועים ו-n עם אלקטרונים ויוני תורם קבועים. אחרי המגע נוצרת שכבת ריקות סביב הגבול, היונים הקבועים שבה יוצרים שדה מובנה, ובשיווי משקל הדיפוזיה והסחיפה מתאזנים והזרם אפס.',
   stages:[{at:0,label:'1. שני האזורים'},{at:0.45,label:'2. אחרי המגע'}],
   frame:(t,o)=>pnFrame(t,o)
@@ -110,9 +110,8 @@ function gapFrame(t,{accent,params}){
   </>;
 }
 export const gapSpec={
-  id:'gap-alloy-map',duration:5,viewBox:'0 -26 560 320',
+  id:'gap-alloy-map',mode:'parameter-only',viewBox:'0 -26 560 320',
   label:o=>{const e=alloyGap(o.x);return `גרף פער אנרגיה מול קבוע סריג למשפחת הסגסוגות GaN-InN. בשבר InN של ${Number(o.x).toFixed(0)} אחוז הפער הוא ${e.toFixed(2)} אלקטרון-וולט ואורך הגל המתאים ${Math.round(1240/e)} ננומטר, בקירוב.`},
-  stages:[{at:0,label:'הסגסוגת'}],
   params:[{id:'x',label:'שבר InN בסגסוגת (%)',min:0,max:100,step:1,value:25}],
   frame:(t,o)=>gapFrame(t,o)
 };

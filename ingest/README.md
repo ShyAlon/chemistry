@@ -565,3 +565,10 @@ first `content` entry and the separate solution only in subsequent entries;
 never use an explanatory first solution step as the problem. The queue is not
 accepted by the content importer and cannot confer approval or publish lessons.
 The default intake and all existing release gates remain unchanged.
+
+## Figures with controls
+
+Use [the figure control contract](../docs/figure-controls.md) when adding or
+updating an interactive teaching figure. An enabled slider or button needs a
+visible teaching result in that state. Register its browser witness, make any
+prerequisite visible, and keep pan/zoom on the artwork rather than the controls.

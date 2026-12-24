@@ -53,7 +53,7 @@ function calToolFrame(t,{accent,params}){
   </>;
 }
 export const calToolSpec={
-  id:'thermo-cal-tool',duration:6,viewBox:'0 -26 560 250',
+  id:'thermo-cal-tool',mode:'timeline',duration:6,viewBox:'0 -26 560 250',
   label:o=>`מחשבון חום. מסה ${o.m} גרם, חום סגולי ${o.c}, שינוי טמפרטורה ${o.dt}. הכלי מחשב את החום q שווה m כפול c כפול דלתא T`,
   stages:[{at:0,label:'1. הגדלים'},{at:0.1,label:'2. החום שנצבר'},{at:0.85,label:'3. התוצאה'}],
   params:[

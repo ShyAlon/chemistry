@@ -66,7 +66,7 @@ function fillFrame(t,{params}){
 }
 const fillStages=[0,1,2,3,4,5].map(i=>({at:i/6,label:'מילוי'}));
 export const moFillSpec={
- id:'mo-fill-o2family',duration:12,viewBox:'0 0 560 250',
+ id:'mo-fill-o2family',mode:'timeline',duration:12,viewBox:'0 0 560 250',
  label:o=>'הנפשה של מילוי אורביטלים מולקולריים במשפחת החמצן, אלקטרון אחרי אלקטרון לפי אאופבאו, פאולי והונד. '+['O₂ עם 12 אלקטרונים: סדר קשר 2 ושני אלקטרונים לא מזווגים ב־π*2p','F₂ עם 14 אלקטרונים: סדר קשר 1 וכל האלקטרונים מזווגים','Ne₂ עם 16 אלקטרונים: סדר קשר 0'][o.mol],
  stages:fillStages,
  stageLabel:(i,o)=>fillLabel(FILL_N[o.mol],(i+1)/6),
@@ -106,7 +106,7 @@ function overlapFrame(t,{accent,params}){
  </>;
 }
 export const moOverlapSpec={
- id:'mo-sigma-pi-overlap',duration:8,viewBox:'0 0 560 300',
+ id:'mo-sigma-pi-overlap',mode:'timeline',duration:8,viewBox:'0 0 560 300',
  label:o=>'חפיפה של אורביטלי p: למעלה pz חופפים ראש בראש ויוצרים σ, למטה px חופפים צידית ויוצרים π. '+(o.phase===1?'מחוץ לפאזה: סימנים הפוכים בין הגרעינים, צומת, אורביטל אנטי־קושר.':'בפאזה: אותו סימן בין הגרעינים, צפיפות אלקטרונית בין הגרעינים, אורביטל קושר.'),
  stages:[{at:0,label:'1. אורביטלים אטומיים רחוקים'},{at:0.3,label:'2. התקרבות וחפיפה'},{at:0.65,label:'3. האורביטל המולקולרי'}],
  stageLabel:(i,o)=>['1. אורביטלים אטומיים רחוקים','2. התקרבות וחפיפה',o.phase===1?'3. מחוץ לפאזה: אנטי־קושר':'3. בפאזה: קושר'][i],
@@ -150,7 +150,7 @@ function sFrame(t,{accent,params}){
  </>;
 }
 export const moSeriesSpec={
- id:'mo-s-series',duration:9,viewBox:'0 0 560 250',
+ id:'mo-s-series',mode:'timeline',duration:9,viewBox:'0 0 560 250',
  label:o=>'דיאגרמת אורביטלים מולקולריים של '+SMOLS[o.mol].f+': שני אורביטלים אטומיים נותנים אורביטל קושר ואנטי־קושר, ממלאים '+SMOLS[o.mol].e+' אלקטרוני ערכיות, סדר הקשר '+(SMOLS[o.mol].e===2?'1':'0')+'.',
  stages:[{at:0,label:'1. האורביטלים האטומיים'},{at:0.34,label:'2. נוצרים אורביטל קושר ואנטי־קושר'},{at:0.67,label:'3. מילוי האלקטרונים וסדר הקשר'}],
  params:[{id:'mol',label:'מולקולה',min:0,max:3,step:1,value:0,options:['H₂','He₂','Li₂','Be₂']}],

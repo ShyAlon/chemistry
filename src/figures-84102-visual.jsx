@@ -1,6 +1,7 @@
 import {bidiElement} from './bidi-react.js';
 import React from 'react';
-import {C,T,L,Dot,Fig,Curve} from './figures-core.jsx';
+import {C,T,L,Dot,Fig,Curve,figurePalette as Paint} from './figures-core.jsx';
+import {series,figureSurface} from './figure-series.js';
 import {AnimatedFigure,seg,lerp} from './anim-core.jsx';
 // Inorganic chemistry visuals for the first topics: photoelectric effect, Bohr jumps, de Broglie wavelength,
 // quantum-number choices, node counting and electron filling. Every number is computed from the lesson's own
@@ -497,20 +498,20 @@ export const DopingCount=({accent})=><AnimatedFigure spec={dopeSpec} accent={acc
 // Solid state SS1 to SS4 (second batch). Every number below is quoted from the lessons.
 export const IONIC_PAIRS=[{name:'NaCl',q:1,r:283,tm:801},{name:'MgO',q:2,r:212,tm:2852},{name:'RbI',q:1,r:372,tm:642}];
 export const coulombPick=k=>{const p=IONIC_PAIRS[Math.max(0,Math.min(2,Math.round(k)-1))],base=IONIC_PAIRS[0],qq=p.q*p.q,f=qq/(p.r*p.r),f0=1/(base.r*base.r);return {...p,qq,rel:f/f0}};
-function coulombFrame(t,{accent,params}){
-  const d=coulombPick(params.k),p=seg(t,0.1,0.55),q=seg(t,0.55,0.97),col=d.rel>1.05?GREEN:d.rel<0.95?BLUE:C.ink;
+function coulombFrame(t,{params}){
+  const d=coulombPick(params.k),p=seg(t,0.1,0.55),q=seg(t,0.55,0.97),col=d.rel>1.05?series('green',GREEN):d.rel<0.95?series('blue',BLUE):Paint.ink;
   const half=d.r*0.28*0.5+10,cy=130;
   return <>
-    <T x={280} y={-10} size={13} fill={C.ink}>משיכה בין היונים וטמפרטורת ההתכה</T>
-    <circle cx={200-half} cy={cy} r={d.q>1?36:30} fill={C.soft} stroke={BLUE} strokeWidth={2}/>
-    <circle cx={200+half} cy={cy} r={d.q>1?30:34} fill="none" stroke={AMBER} strokeWidth={2}/>
-    <T x={200-half} y={cy+4} ltr size={12} fill={C.ink}>{d.q>1?'2+':'+'}</T><T x={200+half} y={cy+4} ltr size={12} fill={C.ink}>{d.q>1?'2−':'−'}</T>
-    <T x={200} y={cy+70} ltr size={13} fill={C.ink}>{d.name}</T>
-    <T x={200} y={cy+92} ltr size={11} fill={C.mut}>r = {d.r} pm</T>
-    <T x={410} y={20} size={11} fill={C.mut}>מכפלת המטענים</T><T x={410} y={40} ltr size={13} fill={C.ink}>{d.qq}</T>
-    <T x={410} y={72} size={11} fill={C.mut}>המשיכה ביחס לנתרן כלורי</T><T x={410} y={92} ltr size={13} fill={col}>{(lerp(1,d.rel,p)).toFixed(1)}×</T>
-    {q>0.2&&<><T x={410} y={124} size={11} fill={C.mut}>טמפרטורת התכה</T><T x={410} y={144} ltr size={13} fill={col}>{d.tm} °C</T></>}
-    {q>0.4&&<T x={280} y={262} size={12} fill={col}>{d.rel>1.05?'מטען גדול ומרחק קצר: משיכה חזקה, התכה גבוהה':d.rel<0.95?'אותו מטען ומרחק גדול יותר: משיכה חלשה יותר, התכה נמוכה יותר':'ההשוואה נעשית מול NaCl'}</T>}
+    <T palette={Paint} x={280} y={-10} size={13} fill={Paint.ink}>משיכה בין היונים וטמפרטורת ההתכה</T>
+    <circle cx={200-half} cy={cy} r={d.q>1?36:30} fill={figureSurface(C.soft)} stroke={series('blue',BLUE)} strokeWidth={2}/>
+    <circle cx={200+half} cy={cy} r={d.q>1?30:34} fill="none" stroke={series('amber',AMBER)} strokeWidth={2}/>
+    <T palette={Paint} x={200-half} y={cy+4} ltr size={12} fill={Paint.ink}>{d.q>1?'2+':'+'}</T><T palette={Paint} x={200+half} y={cy+4} ltr size={12} fill={Paint.ink}>{d.q>1?'2−':'−'}</T>
+    <T palette={Paint} x={200} y={cy+70} ltr size={13} fill={Paint.ink}>{d.name}</T>
+    <T palette={Paint} x={200} y={cy+92} ltr size={11} fill={Paint.mut}>r = {d.r} pm</T>
+    <T palette={Paint} x={410} y={20} size={11} fill={Paint.mut}>מכפלת המטענים</T><T palette={Paint} x={410} y={40} ltr size={13} fill={Paint.ink}>{d.qq}</T>
+    <T palette={Paint} x={410} y={72} size={11} fill={Paint.mut}>המשיכה ביחס לנתרן כלורי</T><T palette={Paint} x={410} y={92} ltr size={13} fill={col}>{(lerp(1,d.rel,p)).toFixed(1)}×</T>
+    {q>0.2&&<><T palette={Paint} x={410} y={124} size={11} fill={Paint.mut}>טמפרטורת התכה</T><T palette={Paint} x={410} y={144} ltr size={13} fill={col}>{d.tm} °C</T></>}
+    {q>0.4&&<T palette={Paint} x={280} y={262} size={12} fill={col}>{d.rel>1.05?'מטען גדול ומרחק קצר: משיכה חזקה, התכה גבוהה':d.rel<0.95?'אותו מטען ומרחק גדול יותר: משיכה חלשה יותר, התכה נמוכה יותר':'ההשוואה נעשית מול NaCl'}</T>}
   </>;
 }
 export const coulombSpec={
@@ -524,17 +525,17 @@ export const CoulombMelting=({accent})=><AnimatedFigure spec={coulombSpec} accen
 
 export const BH_STEPS=[['סובלימציה',107],['יינון',496],['חצי דיסוציאציה',121],['זיקה אלקטרונית',-349],['יצירת סריג',-786]];
 export const bornHaber=n=>{const k=Math.max(0,Math.min(5,Math.round(n)));let run=0;const levels=[0];for(let i=0;i<k;i++){run+=BH_STEPS[i][1];levels.push(run)}return {k,levels,total:run}};
-function bhFrame(t,{accent,params}){
+function bhFrame(t,{params}){
   const d=bornHaber(params.n),p=seg(t,0.1,0.8),Y=v=>170-v*0.17;
   const shown=Math.min(d.k,Math.floor(p*d.k+0.0001+(p>=1?1:0)));
   return <>
-    <T x={280} y={-10} size={13} fill={C.ink}>מעגל בורן-האבר, צעד אחר צעד</T>
-    <L x1={40} y1={Y(0)} x2={520} y2={Y(0)} stroke={C.line} w={1.4} dash="5 4"/>
-    {BH_STEPS.slice(0,d.k).map((st,i)=>{const x=60+i*92,a=Y(d.levels[i]),b=Y(d.levels[i+1]),up=st[1]>0,c=up?AMBER:GREEN,vis=i<shown||p>=1;
+    <T palette={Paint} x={280} y={-10} size={13} fill={Paint.ink}>מעגל בורן-האבר, צעד אחר צעד</T>
+    <L palette={Paint} x1={40} y1={Y(0)} x2={520} y2={Y(0)} stroke={Paint.line} w={1.4} dash="5 4"/>
+    {BH_STEPS.slice(0,d.k).map((st,i)=>{const x=60+i*92,a=Y(d.levels[i]),b=Y(d.levels[i+1]),up=st[1]>0,c=up?series('amber',AMBER):series('green',GREEN),vis=i<shown||p>=1;
       return <g key={i} opacity={vis?1:0.25}><rect x={x} y={Math.min(a,b)} width={56} height={Math.max(Math.abs(b-a),2)} fill={c} opacity={0.75} rx={3}/>
-      <T x={x+28} y={Math.min(a,b)-6} ltr size={11} fill={c}>{st[1]>0?'+':'−'}{Math.abs(st[1])}</T>
-      <T x={x+28} y={i%2?262:278} size={10} fill={C.mut}>{st[0]}</T></g>})}
-    <T x={280} y={304} ltr size={13} fill={d.k===5?GREEN:C.ink}>{d.k===5?'ΔHf = '+(d.total<0?'−':'+')+Math.abs(d.total)+' kJ/mol':'סכום עד כה = '+(d.total<0?'−':'+')+Math.abs(d.total)+' kJ/mol'}</T>
+      <T palette={Paint} x={x+28} y={Math.min(a,b)-6} ltr size={11} fill={c}>{st[1]>0?'+':'−'}{Math.abs(st[1])}</T>
+      <T palette={Paint} x={x+28} y={i%2?262:278} size={10} fill={Paint.mut}>{st[0]}</T></g>})}
+    <T palette={Paint} x={280} y={304} ltr size={13} fill={d.k===5?series('green',GREEN):Paint.ink}>{d.k===5?'ΔHf = '+(d.total<0?'−':'+')+Math.abs(d.total)+' kJ/mol':'סכום עד כה = '+(d.total<0?'−':'+')+Math.abs(d.total)+' kJ/mol'}</T>
   </>;
 }
 export const bhSpec={
@@ -549,19 +550,19 @@ export const BornHaberSteps=({accent})=><AnimatedFigure spec={bhSpec} accent={ac
 export const RATIO_PAIRS=[{name:'CsI',rc:167,ra:220},{name:'NiO',rc:69,ra:140},{name:'KI',rc:138,ra:220},{name:'NiS',rc:69,ra:184}];
 export const RATIO_TABLE=[[0.155,0.225,3,'משולש מישורי'],[0.225,0.414,4,'טטרהדרלי'],[0.414,0.732,6,'אוקטהדרלי'],[0.732,1.0001,8,'קובייתי']];
 export const ratioPick=k=>{const p=RATIO_PAIRS[Math.max(0,Math.min(3,Math.round(k)-1))],rho=p.rc/p.ra,row=RATIO_TABLE.find(r=>rho>=r[0]&&rho<r[1]);return {...p,rho,cn:row?row[2]:null,geo:row?row[3]:'מחוץ לטבלה'}};
-function ratioFrame(t,{accent,params}){
+function ratioFrame(t,{params}){
   const d=ratioPick(params.k),p=seg(t,0.1,0.55),q=seg(t,0.55,0.97),X=v=>60+(v-0.1)*470/0.9;
   return <>
-    <T x={280} y={-10} size={13} fill={C.ink}>יחס הרדיוסים קובע את מספר הקואורדינציה</T>
+    <T palette={Paint} x={280} y={-10} size={13} fill={Paint.ink}>יחס הרדיוסים קובע את מספר הקואורדינציה</T>
     {RATIO_TABLE.map((r,i)=>{const a=X(r[0]),b=X(Math.min(r[1],1));const on=d.cn===r[2]&&q>0.2;return <g key={i}>
-      <rect x={a} y={110} width={b-a-2} height={34} fill={on?GREEN:C.soft} opacity={on?0.8:0.6} rx={3}/>
-      <T x={(a+b)/2} y={132} ltr size={12} fill={C.ink}>CN {r[2]}</T>
-      <T x={a} y={162} anchor="start" ltr size={9} fill={C.mut}>{r[0]}</T></g>})}
-    <T x={X(1)} y={162} ltr size={9} fill={C.mut}>1.0</T>
-    <L x1={X(lerp(0.1,d.rho,p))} y1={90} x2={X(lerp(0.1,d.rho,p))} y2={110} stroke={AMBER} w={2.4}/><Dot cx={X(lerp(0.1,d.rho,p))} cy={88} r={5} fill={AMBER}/>
-    <T x={280} y={22} ltr size={13} fill={C.mut}>{d.name}</T><T x={280} y={46} ltr size={14} fill={C.ink}>ρ = {d.rc}/{d.ra} = {d.rho.toFixed(3)}</T>
-    {q>0.2&&<T x={280} y={206} size={14} fill={GREEN}>{d.cn?'מספר קואורדינציה '+d.cn+', '+d.geo:'מחוץ לטווחי הטבלה'}</T>}
-    {q>0.4&&<T x={280} y={240} size={11} fill={C.mut}>זה קירוב של כדורים קשיחים: חוזה את הסביבה, לא מבטיח את מבנה הגביש</T>}
+      <rect x={a} y={110} width={b-a-2} height={34} fill={on?series('highlight',GREEN):figureSurface(C.soft)} opacity={on?0.8:0.6} rx={3}/>
+      <T palette={Paint} x={(a+b)/2} y={132} ltr size={12} fill={Paint.ink}>CN {r[2]}</T>
+      <T palette={Paint} x={a} y={162} anchor="start" ltr size={9} fill={Paint.mut}>{r[0]}</T></g>})}
+    <T palette={Paint} x={X(1)} y={162} ltr size={9} fill={Paint.mut}>1.0</T>
+    <L palette={Paint} x1={X(lerp(0.1,d.rho,p))} y1={90} x2={X(lerp(0.1,d.rho,p))} y2={110} stroke={series('amber',AMBER)} w={2.4}/><Dot cx={X(lerp(0.1,d.rho,p))} cy={88} r={5} fill={series('amber',AMBER)}/>
+    <T palette={Paint} x={280} y={22} ltr size={13} fill={Paint.mut}>{d.name}</T><T palette={Paint} x={280} y={46} ltr size={14} fill={Paint.ink}>ρ = {d.rc}/{d.ra} = {d.rho.toFixed(3)}</T>
+    {q>0.2&&<T palette={Paint} x={280} y={206} size={14} fill={series('green',GREEN)}>{d.cn?'מספר קואורדינציה '+d.cn+', '+d.geo:'מחוץ לטווחי הטבלה'}</T>}
+    {q>0.4&&<T palette={Paint} x={280} y={240} size={11} fill={Paint.mut}>זה קירוב של כדורים קשיחים: חוזה את הסביבה, לא מבטיח את מבנה הגביש</T>}
   </>;
 }
 export const ratioSpec={
@@ -577,21 +578,21 @@ export const HYDRIDE_PAIRS=[{a:['H₂O',100,'קשר מימן'],b:['H₂S',-60,'�
 export const hydridePick=k=>{const p=HYDRIDE_PAIRS[Math.max(0,Math.min(1,Math.round(k)-1))];return {...p,gap:p.a[1]-p.b[1]}};
 const hydrideLondon='בכל ארבעת החומרים פועלים כוחות פיזור של לונדון';
 const hydrideObserved=d=>[d.a,d.b].map(([name,temp,force])=>`\u2066${name} ${String(temp).replace('-', '−')} °C\u2069 (${force})`).join('; ')+'.';
-function hydrideFrame(t,{accent,params}){
+function hydrideFrame(t,{params}){
   const d=hydridePick(params.k),p=seg(t,0.1,0.6),reveal=t>=0.6,Y=v=>200-(v+100)*0.9;
   const bars=[d.a,d.b];
   return <>
-    <T x={63} y={-8} size={18} fill={C.ink}>רתיחה</T>
-    <T x={280} y={306} size={17} fill={C.mut}>{hydrideLondon}</T>
-    <L x1={80} y1={Y(0)} x2={480} y2={Y(0)} stroke={C.line} w={1} dash="4 4"/><T x={70} y={Y(0)+4} anchor="end" ltr size={13} fill={C.mut}>0 °C</T>
-    {bars.map((b,i)=>{const x=140+i*200,y0=Y(0),y1=Y(lerp(0,b[1],p)),c=i===0?GREEN:BLUE;return <g key={i}>
+    <T palette={Paint} x={63} y={-8} size={18} fill={Paint.ink}>רתיחה</T>
+    <T palette={Paint} x={280} y={306} size={17} fill={Paint.mut}>{hydrideLondon}</T>
+    <L palette={Paint} x1={80} y1={Y(0)} x2={480} y2={Y(0)} stroke={Paint.line} w={1} dash="4 4"/><T palette={Paint} x={70} y={Y(0)+4} anchor="end" ltr size={13} fill={Paint.mut}>0 °C</T>
+    {bars.map((b,i)=>{const x=140+i*200,y0=Y(0),y1=Y(lerp(0,b[1],p)),c=i===0?series('green',GREEN):series('blue',BLUE);return <g key={i}>
       <rect x={x} y={Math.min(y0,y1)} width={70} height={Math.max(Math.abs(y1-y0),2)} fill={c} opacity={0.8} rx={3}/>
-      {reveal&&<T x={x+35} y={Math.min(y0,y1)-8} ltr size={17} fill={c}>{b[1]} °C</T>}
-      <T x={x+35} y={228} ltr size={17} fill={C.ink}>{b[0]}</T>
-      {reveal&&<T x={x+35} y={252} size={17} fill={c}>{b[2]}</T>}</g>})}
+      {reveal&&<T palette={Paint} x={x+35} y={Math.min(y0,y1)-8} ltr size={17} fill={c}>{b[1]} °C</T>}
+      <T palette={Paint} x={x+35} y={228} ltr size={17} fill={Paint.ink}>{b[0]}</T>
+      {reveal&&<T palette={Paint} x={x+35} y={252} size={17} fill={c}>{b[2]}</T>}</g>})}
     {reveal&&<>
-      <T x={280} y={207} size={16} fill={C.mut}>כוחות שמודגשים בהשוואה</T>
-      <T x={280} y={286} size={17} fill={GREEN}>הפער בקירוב: {d.gap} מעלות צלזיוס</T>
+      <T palette={Paint} x={280} y={207} size={16} fill={Paint.mut}>כוחות שמודגשים בהשוואה</T>
+      <T palette={Paint} x={280} y={286} size={17} fill={series('green',GREEN)}>הפער בקירוב: {d.gap} מעלות צלזיוס</T>
     </>}
   </>;
 }

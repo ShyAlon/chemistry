@@ -1,6 +1,10 @@
 @media screen {
  [data-theme='scratchpad'] figure.figure-block[data-scratchpad-art] {
   --figure-series-blue:var(--figure-p-label);--figure-series-teal:var(--figure-bonding);--figure-series-amber:var(--figure-s-label);
-  --figure-series-red:var(--figure-warning);--figure-series-violet:#623e88;--figure-series-green:#345f29;
+  --figure-series-red:var(--figure-warning);--figure-series-violet:#623e88;--figure-series-green:#345f29;--figure-series-highlight:#647c59;
+ }
+ /* Keep the shaded face translucent without fading its essential boundaries. */
+ [data-theme='scratchpad'] figure.figure-block[data-scratchpad-art='miller-steps'] .miller-plane {
+  opacity:1;fill-opacity:.3;stroke-width:2px;vector-effect:non-scaling-stroke;
  }
 }

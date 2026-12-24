@@ -10,7 +10,7 @@ import './nuclear-poster-prep.css';
 export function NuclearPosterPrep(){
  const paper=paperFromRoute(nuclearPaperRoute);
  const prose=text=><PaperProse paper={paper} text={text}/>;
- return <main className="paper-page nuclear-poster-prep">
+ return <main className="paper-page nuclear-poster-prep" data-paper-study="nuclear">
   <a className="back quiet" href={'#'+nuclearPosterLessonRoute}>→ למשימת הפוסטר</a>
   <section className="paper-hero">
    <div className="eyebrow">מבוא לאנרגיה גרעינית / תרגול להצגה</div>

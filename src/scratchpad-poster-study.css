@@ -1,0 +1,57 @@
+/* The Nuclear reading guide and its linked rehearsal share one study palette.
+   Other paper pages and scientific workspaces keep their existing colors. */
+@media screen {
+ [data-theme='scratchpad'] body:has(.app>.paper-page[data-paper-study='nuclear']) {
+  --study-ink:var(--academic-ink);--study-muted:#465169;--study-link:var(--academic-accent);
+  --study-panel:#fff9e5;--study-subpanel:#f8edca;--study-edge:#91733b;
+  --study-blue-bg:#e9effc;--study-blue-edge:#6278a4;
+  --study-teal:#00645f;--study-teal-bg:#e2f1e9;--study-teal-edge:#477968;
+  --study-violet:#623e88;--study-violet-bg:#f0e8fa;
+ }
+ :root[data-theme='scratchpad'] .app>.paper-page[data-paper-study='nuclear'] {
+  color-scheme:light;color:var(--study-ink);background:var(--sheet);border-color:var(--study-edge);
+  --muted:var(--study-muted);--accent:var(--study-link);--line:var(--study-edge);
+ }
+ [data-theme='scratchpad'] body:has(.app>.paper-page[data-paper-study='nuclear']) .paper-page[data-paper-study='nuclear'] {
+  & :is(.panel,.paper-source-figure) {color:var(--study-ink);background:var(--study-panel);border-color:var(--study-edge)}
+  & :is(.quiet,.paper-contents a,.paper-next a:not(.secondary),.source-trigger) {color:var(--study-link);text-decoration-color:currentColor}
+  & :is(.paper-badges span,.secondary,.question-steps button) {color:var(--study-ink);background:var(--study-subpanel);border-color:var(--study-edge)}
+  & :is(.secondary,.question-steps button):hover:not(:disabled) {color:var(--study-link);border-color:var(--study-link)}
+  & .primary {color:#fff;background:var(--pad-blue);border-color:var(--study-link);box-shadow:none}
+  & .primary:hover:not(:disabled) {background:var(--study-link)}
+  & .paper-tabs {border-color:var(--study-edge)}
+  & .paper-tabs button:not(.active),& .paper-tabs button:not(.active)>span {color:var(--study-muted)}
+  & .paper-tabs button.active {color:var(--study-link)}
+  & .paper-tabs button.active::after {box-shadow:none}
+  & .paper-challenge {border-color:var(--study-teal-edge)}
+  & .paper-oral textarea {color:var(--study-ink);background:var(--sheet);border-color:var(--study-edge)}
+  & .paper-oral textarea::placeholder {color:var(--study-muted)}
+  & .solution {color:var(--study-ink);background:var(--study-subpanel);border-color:var(--study-link)}
+  & :is(.el-pill,.nuclear-pills .nuclear-term-trigger,.nuclear-terms .nuclear-term-trigger) {color:var(--study-link);background:var(--study-blue-bg);border-color:var(--study-blue-edge);box-shadow:none}
+  & :is(.el-pill,.nuclear-term-trigger):is(:hover,[aria-expanded='true']) {color:var(--study-link);background:#dce5fa;border-color:var(--study-link)}
+  & .source-trigger:not(.nuclear-term-trigger):is(:hover,[aria-expanded='true']) {color:var(--study-link);background:var(--study-blue-bg)}
+  & :is(a,button,summary,textarea,.el-pill):focus-visible {outline:2px solid var(--study-link);outline-offset:2px}
+  & .nuclear-figure {color:var(--study-ink);background:var(--study-panel);border-color:var(--study-edge);--nuclear-soft:var(--study-muted)}
+  & :is(.nuclear-gamma-band,.nuclear-path-node,.nuclear-hypothesis) {color:var(--study-violet);background:var(--study-violet-bg);border-color:var(--study-violet)}
+  & :is(.nuclear-gamma-arrow,.nuclear-path-arrow) {color:var(--study-violet)}
+  & .nuclear-collapse-note {border-inline-start-color:var(--study-violet)}
+  & :is(.nuclear-cell-part,.nuclear-stages button) {color:var(--study-ink);background:var(--study-blue-bg);border-color:var(--study-blue-edge)}
+  & .nuclear-cell-part:first-child,& .nuclear-stages button[aria-pressed='true'],& .question-steps button.current {color:var(--study-teal);background:var(--study-teal-bg);border-color:var(--study-teal-edge)}
+  & :is(.nuclear-ion-arrow,.nuclear-cell-power,.nuclear-metric strong,.nuclear-paper-equation) {color:var(--study-teal);border-color:var(--study-teal-edge)}
+  & :is(.nuclear-cell-part small,.nuclear-metric small) {color:var(--study-muted)}
+  & .nuclear-metric {background:var(--sheet);border-color:var(--study-edge)}
+  & .nuclear-predict summary {color:var(--study-link)}
+  & .nuclear-droplet svg path:first-child {stroke:var(--study-blue-edge)}
+  & .nuclear-droplet svg path:last-child {fill:var(--study-blue-bg);stroke:var(--study-link)}
+ }
+ /* These disclosures are portaled to body. Do not recolor the global chrome,
+    tool popups or the separate molecule-card diagrams. */
+ [data-theme='scratchpad'] body:has(.app>.paper-page[data-paper-study='nuclear'] .source-trigger[aria-expanded='true'])>.source-popover,
+ [data-theme='scratchpad'] body:has(.app>.paper-page[data-paper-study='nuclear'] .paper-concept-pill[aria-expanded='true'])>.el-card:has(.concept-card) {
+  color-scheme:light;color:var(--study-ink);background:var(--study-panel);border-color:var(--study-edge);box-shadow:0 8px 28px #55420d38;
+  & :is(a,.source-close,.nuclear-term-formula) {color:var(--study-link)}
+  & .el-card-close {border-color:var(--study-edge)}
+  & :is(.source-close,.el-card-close):hover {background:var(--study-subpanel)}
+  & :is(a,.source-close,.el-card-close):focus-visible {outline:2px solid var(--study-link);outline-offset:2px}
+ }
+}

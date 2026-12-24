@@ -356,3 +356,6 @@ try{
  assert.deepEqual(errors,[],'No runtime exceptions on paper journeys');
  console.log('PAPERS PASSED: Nuclear and three Nano routes; '+(fullStudy?'320/390/1280':'390')+'; search, reveals, figures, unchanged progress and real service-worker offline reloads on every guide.');
 }finally{ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}
+
+// Keep the Nuclear study-palette checks in the regular paper test lane.
+await import('./test-scratchpad-poster-study.mjs');

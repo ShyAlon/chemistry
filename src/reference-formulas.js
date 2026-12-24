@@ -433,3 +433,11 @@ export const courses=[
  ]},
 ]},
 ];
+
+export function orderedFormulaTopics(course){
+ return [...course.topics].sort((a,b)=>{
+  const [,aFamily,aNumber]=a.id.match(/^([A-Z]+)(\d+)$/)??[];
+  const [,bFamily,bNumber]=b.id.match(/^([A-Z]+)(\d+)$/)??[];
+  return aFamily.localeCompare(bFamily)||Number(aNumber)-Number(bNumber);
+ });
+}

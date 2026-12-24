@@ -1,7 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {courses} from '../src/reference-formulas.js';
+import {courses,orderedFormulaTopics} from '../src/reference-formulas.js';
 import {compactFormulaTopics,printRowGroups} from '../src/formula-print-data.js';
+
+test('formula topics display and print in numeric ID order without mutating course data',()=>{
+ const before=JSON.stringify(courses);
+ const inorganic=orderedFormulaTopics(courses.find(c=>c.id==='84102'));
+ const general=orderedFormulaTopics(courses.find(c=>c.id==='84101'));
+ assert.deepEqual(inorganic.map(t=>t.id),'P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 P13 P14 P15 P16 P17'.split(' '));
+ assert.deepEqual(general.map(t=>t.id),Array.from({length:16},(_,i)=>'G'+(i+1)));
+ for(const course of courses){
+  const ids=orderedFormulaTopics(course).map(t=>t.id);
+  assert.deepEqual(ids,[...ids].sort((a,b)=>{
+   const [,aFamily,aNumber]=a.match(/^([A-Z]+)(\d+)$/),[,bFamily,bNumber]=b.match(/^([A-Z]+)(\d+)$/);
+   return aFamily.localeCompare(bFamily)||Number(aNumber)-Number(bNumber);
+  }),course.name);
+ }
+ assert.equal(JSON.stringify(courses),before);
+});
 
 test('compact print removes only the worked example and gallery navigation, not topics or core equations',()=>{
  for(const c of courses){const before=JSON.stringify(c),out=compactFormulaTopics(c);assert.equal(out.length,c.topics.length);assert.equal(JSON.stringify(c),before,'Do not mutate screen reference');

@@ -91,3 +91,20 @@ GitHub checks, and deployment verification remain part of the release workflow.
 
 The permanent authoring requirements are in
 [exercise-ingestion.md](exercise-ingestion.md), referenced from `AGENTS.md`.
+
+## PR integration with current main
+
+The task branch was integrated with `58cf275` (current main at preparation time).
+The migrated E4 stamp now uses `topicAssetsSha256` through the current recorder;
+source, content, map and admin-page review evidence is unchanged. All 68 focused
+unit/render/terminology tests pass after integration. The focused homework
+browser checks are rerun against that combined source.
+
+The current release gate has a distinct framework approval requirement. All 87
+reviewed topic records pass, but `framework/figures` fails because
+`src/TopicFigure.jsx` differs from the independently approved framework tree.
+The existing framework approval and tree proof are retained unchanged. The PR
+is a draft pending a fresh independent combined-source framework report and
+its approved anchor/proof, followed by recovery refresh and exact-candidate
+release validation. Earlier unit/build/coverage counts above describe the
+pre-integration content verification, not a passing final release gate.

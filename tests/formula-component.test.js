@@ -30,6 +30,17 @@ test('shared display overrides apply transparently in every variant without sour
  const print=html({text:eq,symbols:['ΔN/N','Mw','exp'],variant:'print'});
  assert.ok(!print.includes('class="math-fraction"'));assert.ok(!print.includes('frac{'));
 });
+test('display formulas keep bracketed ions intact without changing text or parsing nested math early',()=>{
+ const equation='K = [SO₄²⁻]/[H₃O⁺] + [x+y]';
+ const expected=['[SO₄²⁻]','[H₃O⁺]'];
+ const ions=out=>[...out.matchAll(/class="math-ion">([^<]+)<\/span>/g)].map(m=>m[1]);
+ assert.deepEqual(ions(html({text:equation})),expected);
+ assert.deepEqual(ions(html({text:equation,context:{explanation:'Reviewed notation'}})),[...expected,...expected]);
+ assert.deepEqual(ions(html({text:equation,variant:'print'})),[]);
+ const fraction=html({text:'K = frac{[SO₄²⁻]}{[H₃O⁺]}'});
+ assert.match(fraction,/class="math-fraction"/);
+ assert.deepEqual(ions(fraction),[]);
+});
 test('app formula callers never choose legacy popup/plain components or parse notation',()=>{
  for(const file of ['main.jsx','TopicFormulas.jsx','FinalPrepSolution.jsx','references.jsx']){
   const source=fs.readFileSync(new URL('../src/'+file,import.meta.url),'utf8');

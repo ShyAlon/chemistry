@@ -115,6 +115,11 @@ try{
    await assertWidth(id+' worked '+width);
    if(width<=600)assert.deepEqual(await js(`Array.from(document.querySelectorAll('.worked .solution .display-math')).filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>e.textContent.slice(0,40))`),[],id+' worked equations are clipped at '+width);
    if(width<=600){const tok=await js(`(()=>{const t=Array.from(document.querySelectorAll('.worked .solution .display-math .math-token'));return {n:t.length,split:t.filter(e=>e.getClientRects().length>1||!/\\d|sub/.test(e.innerHTML)).map(e=>e.textContent),numeric:t.filter(e=>/^[+−-]?\\d/.test(e.textContent)).length}})()`);assert.ok(tok.n>0,id+' worked equations have no number tokens at '+width);assert.deepEqual(tok.split,[],id+' a number or symbol+subscript token wraps at '+width)}
+   if(id==='G15'&&width<=600){
+    const ions=await js(`Array.from(document.querySelectorAll('.worked .solution .display-math .math-ion')).map(e=>({text:e.textContent,box:e.getClientRects().length,display:getComputedStyle(e).display,wrap:getComputedStyle(e).whiteSpace}))`);
+    for(const text of ['[Na⁺]','[HA⁻]','[H⁺]'])assert.ok(ions.some(ion=>ion.text===text),'G15 ion missing at '+width+': '+text);
+    assert.ok(ions.every(ion=>ion.box===1&&ion.display==='inline-block'&&ion.wrap==='nowrap'),'G15 charged species must not split at '+width+': '+JSON.stringify(ions));
+   }
    if(id==='G15'&&width===390){await js(`Array.from(document.querySelectorAll('.worked')).find(e=>e.querySelector('h3').textContent.includes('פירוק שניוני')).querySelector('.solution').scrollIntoView({block:'start'});scrollBy(0,-110)`);await shot('final-prep-solution-particles-390');}
    // Submit a fresh new numeric question through the real controls and verify storage on reload.
    if(width===390){

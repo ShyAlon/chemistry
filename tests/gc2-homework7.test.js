@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const read=p=>JSON.parse(fs.readFileSync(new URL('../'+p,import.meta.url),'utf8'));
 const topic=read('src/content/general-chemistry-2/topics/E4.json');
+const titration=read('src/content/general-chemistry-2/topics/E6.json');
 const sheet=read('src/course-exercises-general-chemistry-2.json').sheets.find(s=>s.id==='hw7');
 const map=read('ingest/general-chemistry-2/coverage/E4.json');
 const source='תרגיל בית 7 - חומצות ובסיסים ב.pdf';
@@ -15,8 +16,10 @@ test('HW7 exact source question/subpart inventory is linked, illustrated and sou
  assert.equal(pin.sha256,'5b0cf8a1b82970649bb380395fddd8653634fd3b8b0e1af51460fc7d6dced0ed');
  const support=map.supportingSources.find(s=>s.file===source);assert.equal(support.sha256,pin.sha256);
  assert.deepEqual(sheet.rows.map(r=>r.links[0].id),['30','31','32','33','34','35']);
+ assert.deepEqual(sheet.rows.map(r=>r.links.slice(1).map(l=>[l.topic,l.kind,l.id])),
+  ['E4-t29','E4-t30','E6-t21','E4-t26','E4-t25','E4-t23'].map(id=>[[id.split('-')[0],'theory',id]]));
  assert.deepEqual(support.items.map(r=>r.targets),[30,31,32,33,34,35].map(id=>['worked:'+id]));
- for(const row of sheet.rows){const w=topic.content.worked[Number(row.links[0].id)-1];assert.equal(row.use,'data-and-method');assert.equal(w.recitationSolution.filter(b=>b.type==='figure').length,1);assert.ok(w.recitationPrompt.every(b=>b.type!=='figure'));assert.ok(!JSON.stringify(w.recitationPrompt).includes('תשובה:'));assert.ok(topic.content.theory.some(t=>t.id===row.links[1].id));}
+ for(const row of sheet.rows){const w=topic.content.worked[Number(row.links[0].id)-1];assert.equal(row.use,'data-and-method');assert.equal(w.recitationSolution.filter(b=>b.type==='figure').length,1);assert.ok(w.recitationPrompt.every(b=>b.type!=='figure'));assert.ok(!JSON.stringify(w.recitationPrompt).includes('תשובה:'));assert.ok((row.links[1].topic==='E6'?titration:topic).content.theory.some(t=>t.id===row.links[1].id));}
  assert.equal(topic.content.worked[29].recitationPrompt.find(b=>b.type==='table').rows.length,5);
  assert.match(JSON.stringify(topic.content.worked[30].recitationPrompt),/36.9.*9.0/);
  assert.match(JSON.stringify(topic.content.worked[33].recitationPrompt),/7.52×10⁻³.*6.23×10⁻⁸.*2.20×10⁻¹³/);
@@ -55,5 +58,11 @@ test('HW7 phosphate and oxalic inverse calculations use the exact worksheet cons
 test('new formula legends match real formula rows and are explicitly rendered by the homework figures',()=>{
  const contexts=read('src/recitation-formula-contexts.json');const formulas=new Set([30,31,32,33,34,35].flatMap(id=>solution(id).filter(b=>b.type==='formula').map(b=>b.text)));
  const src=fs.readFileSync(new URL('../src/figures-gc2-homework7.jsx',import.meta.url),'utf8');
- for(const [expr,c]of Object.entries(contexts).slice(-4)){assert.ok(formulas.has(expr),expr);assert.ok(src.includes(expr),expr);assert.ok(c.explanation.length>60);}
+ const expressions=[
+  'C = x + x[OH⁻]/K_b ≈ 0.1749925 M',
+  'Kₐ₂ = (0.020+x)x/(0.020−x) = 1.1×10⁻²',
+  '[PO₄³⁻] = Kₐ₃[HPO₄²⁻]/[H₃O⁺] ≈ 4.56×10⁻¹⁹ M',
+  'Kₐ₁ ≈ h²/(C₀−h) ≈ (0.213796)²/(1.05−0.213796) ≈ 5.47×10⁻²',
+ ];
+ for(const expr of expressions){assert.ok(formulas.has(expr),expr);assert.ok(src.includes(expr),expr);assert.equal(contexts[expr]?.kind,'equation',expr);assert.ok(contexts[expr].explanation.length>60,expr);}
 });

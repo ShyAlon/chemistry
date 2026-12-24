@@ -1,40 +1,35 @@
 {
  "schema": 1,
- "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
+ "reviewer": "gc2-hw7-framework-review.1",
  "authoredBy": [
-  "agent-01MAM3RGV2TZ7GWD7K374RFSDN",
-  "agent-01M89RY0MXDEQWC4Q42F62CKET"
+  "codex-gc2-homework7-author",
+  "gc2-hw7-integration"
  ],
- "frameworkSha256": "622c756324a37429b5f7542d96739c069b4a17233c6976e31749bd51b1b2af67",
+ "frameworkSha256": "ea562079c9ceceb63d1d36058f8617f4bedae17d332cef1c27770cb335dee1df",
  "evidence": {
-  "baseCommit": "52cf07cd14dabadcfa150b625ea292b1a1e397ea",
-  "sourceTree": "4ba89eb6dcdf254397f4064fc7d5cb886e6e52e8",
-  "sourcePatchSha256": "3112478477ad9a9a56cb0e6c5db89cbe34908ec1452b50eb43ecb995e7397a22",
-  "reportRef": "agentmsg-01MAMAZDAAMFEPFJN3XKMPYJ16",
-  "priorReportRef": "agentmsg-01MAM7ZTBA1H5YEA6D3ZY8XDVX",
-  "scope": "Retire the Study Day page and navigation while preserving owner-only Rules and saved data. The sole changed framework input is src/main.jsx.",
-  "contract": "Independent reviewer replayed the exact patch and verified all 197 framework inputs, the old bookmark fallback and absence at mobile and desktop widths.",
-  "focused": "Independent Planner, Week Plan, standalone Pomodoro, PWA/offline, 55 loopback Rules checks, pH and lesson tools, formula references, exact static PDF and unchanged print rasters passed.",
+  "baseCommit": "d1ba50ddb56778d1609470c9f5a2aa7467f658b0",
+  "sourceTree": "488a1599a5b650fe8b31514e9b077f4e5962ad45",
+  "sourcePatchSha256": "5a5f7b25365c61654fcce1c938db134879556ac5cf2d89548c6704060e675432",
+  "reportRef": "gc2-hw7-independent-20261224-220645",
+  "scope": "GC2 Homework 7 adds six original diagrams, direct theory links, glossary terms and four formula legends. Bracketed charged species stay together within wrapping display equations and their explanations. Existing E4 entries, questions, givens, and worksheet source pins remain unchanged from their reviewed version. The worksheet source review is retained, not repeated.",
+  "contract": "Independent exact source replay and proof verification covered the figure registrations and shared display renderer; compact print markup and existing nested-fraction parsing were verified unchanged.",
+  "focused": "Independent Chromium checks covered six Homework 7 and seven retained Homework 6 flows, and full Exercises at 320, 390 and 1280 px. Checked tables, glossary, focused method links, formula explanations and Q5 and retained Homework 6 formula wrapping without overflow. Independent Final Prep at 320, 390 and 1280 px confirmed that existing GC1 G15 concentrations also fit and its charged species occupy single nonwrapping boxes at phone widths.",
   "captures": [
    {
-    "name": "study-day-absent-390.png",
-    "sha256": "8a0de3735518702ddeaf2fbfdf14d2864e0df8d5b669d27321f0bca0ee3aecf0"
+    "name": "hw7-34-popup-390.png",
+    "sha256": "3625350f2556110d673876ea91136b68194f94aebcdb0408cde4993caf46cfb4"
    },
    {
-    "name": "study-day-absent-1280.png",
-    "sha256": "8e07b646f6ff3fdc649e79e6693dabae2547b21a26fd4857d5405d7bf00bc1f6"
+    "name": "hw6-29-popup-390.png",
+    "sha256": "dd7f22a07ff0f3d27638a3ac5bade5ccc27ffe04f5a5b251ba19e7822c9bc6ae"
    },
    {
-    "name": "retired-bookmark-390.png",
-    "sha256": "f0272f36488dd3c2e0dbb6a22aa29a5a1b22b9175374898e133a852793cb79c3"
+    "name": "g15-ionic-equation-320.png",
+    "sha256": "0cd100d6b98b3b156fbb4918172d4cce6724061bd133a120a97e5a649855e2e9"
    },
    {
-    "name": "week-plan-1280.png",
-    "sha256": "e27e3e1651435be740403e98dc85fabda7b1ca07298835c0221c4be46c8d5059"
-   },
-   {
-    "name": "pomodoro-panel-390.png",
-    "sha256": "4bf086910488840cf0e8eaa16f2670edf04689f33371f82a0686645847d2f031"
+    "name": "g15-ionic-equation-390.png",
+    "sha256": "e17f1dd0a814e88ffd8a4aff676c9ed13d1a590cfbf280e5b3ad13651e0a86e0"
    }
   ]
  }

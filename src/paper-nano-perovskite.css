@@ -50,3 +50,23 @@
 .pv-retention .pv-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .pv-retention .pv-controls button{min-width:0;padding-inline:.3rem}
 @media print{.pv-retention .pv-controls{display:none}}
+
+/* Match the guide's paper surface without losing the diagram's color groupings. */
+@media screen {
+ [data-theme='scratchpad'] .paper-page .pv-figure {
+  &:not(.panel),& :is(.pv-junction,.pv-metric) {background:var(--study-panel);border-color:var(--study-edge)}
+  & :is(.pv-contact,.pv-metric span,.pv-metric small),&.pv-efficiency h3 {color:var(--study-muted)}
+  & :is(.pv-controls>button,.pv-layer,.pv-material,.pv-current-series div,.pv-terms .pv-term-trigger) {color:var(--study-ink);background:var(--study-blue-bg);border-color:var(--study-blue-edge)}
+  & :is(.pv-controls>button[aria-pressed='true'],.pv-layer.pv-back,.pv-current-series div:last-child,.pv-explain,.pv-paths>div,.pv-predict>p) {color:var(--study-teal);background:var(--study-teal-bg);border-color:var(--study-teal-edge)}
+  & :is(.pv-tag,.pv-molecule) {color:var(--study-violet);background:var(--study-violet-bg)}
+  & .pv-molecule small {color:var(--study-violet)}
+  & .pv-certified .pv-metric {border-color:var(--study-teal-edge)}
+  & :is(.pv-metric strong,.pv-current-series>span) {color:var(--study-teal)}
+  & :is(.pv-energy,.pv-predict>summary,.pv-terms .pv-term-trigger) {color:var(--study-link)}
+  & .pv-terms .pv-term-trigger:is(:hover,[aria-expanded='true']) {color:var(--study-link);background:var(--study-subpanel);border-color:var(--study-link)}
+  & :is(.pv-layer[data-active='true'],:focus-visible) {outline-color:var(--study-link)}
+  &.pv-current input[type=range] {accent-color:var(--study-link)}
+  /* The original retention graphic has light labels; keep its own backdrop. */
+  &.pv-retention>svg {background:#142637;border-radius:.5rem}
+ }
+}

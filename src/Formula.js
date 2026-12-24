@@ -65,10 +65,25 @@ const OPERAND_SIGN=/ (=|\+|−|→|⇒|≈|←) /g;
 const splitOperands=line=>{const parts=[];let last=0,depth=0,m;const marks=[];for(let i=0;i<line.length;i++){const c=line[i];if('([{'.includes(c))depth++;else if(')]}'.includes(c))depth=Math.max(0,depth-1);marks[i]=depth}
  OPERAND_SIGN.lastIndex=0;while((m=OPERAND_SIGN.exec(line))){if(marks[m.index]>0)continue;parts.push(line.slice(last,m.index),m[1]);last=m.index+m[0].length}
  parts.push(line.slice(last));return parts};
+// A short bracketed ion concentration is one unit even in a breakable equation.
+// Don't split explicit fraction, root or exponent bodies before the notation parser.
+const displayIon=/\[[A-Z][A-Za-z0-9₀-₉]*[⁰¹²³⁴⁵⁶⁷⁸⁹]*[⁺⁻]\]/gu;
+const displayMathLine=line=>{
+ const parts=[];let from=0,scan=0,depth=0;
+ for(const match of line.matchAll(displayIon)){
+  while(scan<match.index){const char=line[scan++];if(char==='{'||char==='(')depth++;else if(char==='}'||char===')')depth=Math.max(0,depth-1)}
+  if(depth)continue;
+  parts.push(...displayTokens(mathLine(line.slice(from,match.index))),React.createElement('span',{className:'math-ion'},...mathLine(match[0]).flat(Infinity)));
+  from=match.index+match[0].length;
+ }
+ if(!from)return displayTokens(mathLine(line));
+ parts.push(...displayTokens(mathLine(line.slice(from))));
+ return parts.map((part,i)=>typeof part==='string'?part:React.cloneElement(part,{key:i}));
+};
 const displayLine=line=>{
- if(!/[\u0590-\u05ff]/.test(line))return displayTokens(mathLine(line));
- const parts=splitOperands(line);if(parts.length<3)return displayTokens(mathLine(line));
- const out=[];parts.forEach((p,i)=>{if(i%2){out.push(' ',p,' ')}else out.push(React.createElement('bdi',{key:'o'+i,dir:'rtl'},...displayTokens(mathLine(p))))});
+ if(!/[\u0590-\u05ff]/.test(line))return displayMathLine(line);
+ const parts=splitOperands(line);if(parts.length<3)return displayMathLine(line);
+ const out=[];parts.forEach((p,i)=>{if(i%2){out.push(' ',p,' ')}else out.push(React.createElement('bdi',{key:'o'+i,dir:'rtl'},...displayMathLine(p)))});
  return out};
 function PlainDisplay({text,typeset,variant,card}){if(variant==='compact'||variant==='print')return React.createElement(CompactFace,{text:typeset||text,raw:variant==='print'});return React.createElement('div',{className:card?'display-math eq-card':'display-math',dir:mathDir(text),tabIndex:0,'aria-label':'נוסחה'},...resolveConstants(typeset||text).split(/ {3,}/).map((line,i)=>React.createElement('div',{key:i},...displayLine(line))));}
 

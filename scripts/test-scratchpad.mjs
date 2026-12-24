@@ -159,6 +159,10 @@ try{
   ['atom-ion-radii','course/84102/P13','0 -30 240 360',[]],
   ...['vsepr-2-3','vsepr-4','vsepr-5','vsepr-6'].map(id=>[id,'course/84102/P14','0 0 360 390',[]]),
   ...['vsepr-5','vsepr-6'].map(id=>[id,'course/84102/P15/worked/15','0 0 360 390',[]]),
+  ['orbital-guide-vsepr','course/84102/P14/worked/8','0 0 440 535',[]],
+  ['orbital-guide-oxygen-ions','course/84102/P15/worked/13','0 0 440 465',[]],
+  ...[['h2','P15/worked/10','H₂'],['n2','P15','N₂'],['n2','P15/worked/11','N₂'],['b2','P15/worked/12','B₂'],['o2','P15','O₂'],['f2','P15/worked/14','F₂'],['no','P16/worked/6','NO']]
+   .map(([id,route,name])=>['orbital-guide-'+id,'course/84102/'+route,'0 0 440 580',['arrguide-E-'+name]]),
  ];
  const pilotSample=selector=>js(`(()=>{
   const figure=document.querySelector(${JSON.stringify(selector)}), svg=figure.querySelector('svg');
@@ -174,7 +178,7 @@ try{
    const under=circles.find(c=>c.getAttribute('cx')===el.getAttribute('x')&&Math.abs(Number(c.getAttribute('cy'))-Number(el.getAttribute('y')))<=5);
    return ratio(style(el).fill,under?effectiveFill(under):canvas);
   });
-  const shapes=[...svg.querySelectorAll('rect, line, marker path, circle, polygon')].map(el=>{const s=style(el);return ratio(el.matches('line,circle')&&s.stroke!=='none'?s.stroke:s.fill,canvas)});
+  const shapes=[...svg.querySelectorAll('rect, line, path, circle, polygon')].map(el=>{const s=style(el);return ratio(el.matches('line,circle')&&s.stroke!=='none'?s.stroke:s.fill,canvas)});
   for(const el of circles){
    if(style(el).stroke==='none')continue;
    // In a ball-and-stick figure the stroke and fill form the same atom, so
@@ -193,7 +197,7 @@ try{
   return {markup:svg.outerHTML,viewBox:svg.getAttribute('viewBox'),markers:[...svg.querySelectorAll('marker')].map(m=>m.id),canvas,
    minText:Math.min(...text,...ui),minShape:Math.min(...shapes),
    phasePaint:[...svg.querySelectorAll('line[stroke^="var(--figure-antibonding,"],line[stroke^="var(--figure-bonding,"]')].map(n=>style(n).stroke),
-   darkArt:[...svg.querySelectorAll('text,rect,line,circle,marker path,polygon,ellipse')].every(n=>['fill','stroke'].every(k=>!n.hasAttribute(k)||style(n)[k]===('rgb('+n.getAttribute(k).match(/#[a-f0-9]{6}/i)[0].slice(1).match(/../g).map(x=>Number.parseInt(x,16)).join(', ')+')'))),
+   darkArt:[...svg.querySelectorAll('text,rect,line,circle,path,polygon,ellipse')].every(n=>['fill','stroke'].every(k=>!n.hasAttribute(k)||style(n)[k]===('rgb('+n.getAttribute(k).match(/#[a-f0-9]{6}/i)[0].slice(1).match(/../g).map(x=>Number.parseInt(x,16)).join(', ')+')'))),
    electrons:[...svg.querySelectorAll('text')].filter(n=>n.textContent==='↑'||n.textContent==='↓').length,
    energy:svg.textContent};
  })()`);
@@ -203,13 +207,14 @@ try{
   await size(width,910);
   const floors={};
   for(const [id,route,viewBox,markers] of pilot){
-   if(width===320&&!id.startsWith('vsepr-')&&!['mo-co','mo-no','mo-o2','atom-ion-radii'].includes(id))continue;
+   if(width===320&&!id.startsWith('orbital-guide-')&&!id.startsWith('vsepr-')&&!['mo-co','mo-no','mo-o2','atom-ion-radii'].includes(id))continue;
    const selector=`.figure-block[data-scratchpad-art="${id}"]`;
    await go(route);
-   if(route.endsWith('/worked/15')){
-    const reveal='#worked-15 > button[aria-expanded]';await shown(reveal);
+   const worked=route.match(/\/worked\/(\d+)$/);
+   if(worked){
+    const reveal='#worked-'+worked[1]+' > button[aria-expanded]';await shown(reveal);
     if(await js(`document.querySelector(${JSON.stringify(reveal)}).getAttribute('aria-expanded')==='false'`)){
-     assert.ok(await js(`!document.querySelector(${JSON.stringify(selector)})`),'The VSEPR diagrams stay hidden until the worked solution opens');
+     assert.ok(await js(`!document.querySelector(${JSON.stringify(selector)})`),'The diagrams stay hidden until the worked solution opens');
      await click(reveal);
     }
    }
@@ -223,6 +228,13 @@ try{
    floors[id]=[light.minText,light.minShape];
    if(id==='mo-bonding')assert.deepEqual([...new Set(light.phasePaint)].sort(),['rgb(0, 100, 95)','rgb(161, 44, 70)']);
    await fits(id+' at '+width);
+   if(['orbital-guide-n2','orbital-guide-oxygen-ions','orbital-guide-vsepr'].includes(id)){
+    const key=route.split('/').slice(2).join('-')+'-'+id;
+    if(width===1280)await size(width,1250);
+    await js(`document.querySelector(${JSON.stringify(selector+' svg')}).scrollIntoView({block:'center',behavior:'instant'})`);
+    await shot(`scratchpad-${key}-${width}`);
+    if(width===1280)await size(width,910);
+   }
    if(id.startsWith('vsepr-')){
     const key=route.split('/').slice(2).join('-')+'-'+id;
     assert.ok(await js(`document.querySelector(${JSON.stringify(selector)}).querySelectorAll('svg g>circle[r="12"]').length>=3`));
@@ -246,8 +258,8 @@ try{
     assert.ok(await clearZoom(selector),`${id}: zoom button does not cover art`);
     assert.ok(await js(`(()=>{const e=document.querySelector(${JSON.stringify(selector+' .fig-scroll')});return e.scrollWidth>e.clientWidth})()`),`${id}: enlarged art can pan`);
     await fits(id+' zoomed');
-    if(id==='mo-co'||id==='mo-no'){
-     assert.ok(await js(`(()=>{const scroller=document.querySelector(${JSON.stringify(selector+' .fig-scroll')});scroller.scrollIntoView({block:'center'});scroller.scrollLeft=(scroller.scrollWidth-scroller.clientWidth)/2;return scroller.scrollLeft>0})()`),`${id}: phone zoom pans to the middle of the diagram`);
+    if(id==='mo-co'||id==='mo-no'||(id==='orbital-guide-n2'&&route==='course/84102/P15')){
+     assert.ok(await js(`(()=>{const scroller=document.querySelector(${JSON.stringify(selector+' .fig-scroll')});scroller.scrollIntoView({block:'center',behavior:'instant'});scroller.scrollLeft=(scroller.scrollWidth-scroller.clientWidth)/2;return scroller.scrollLeft>0})()`),`${id}: phone zoom pans to the middle of the diagram`);
      await shot(`scratchpad-${id}-${width}-zoom`);
     }
     await click(selector+' .fig-zoom');

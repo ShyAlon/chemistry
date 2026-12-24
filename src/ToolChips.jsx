@@ -2,12 +2,14 @@
 import {bidiElement} from './bidi-react.js';
 import React from 'react';
 import './tool-links.css';
-import {toolsForTopic,toolById,toolHref,topicHref,TOPIC_LABELS} from './tool-links.js';
-// Chips on a topic page: the tools that belong to this topic.
-export function ToolChips({course,topic}){
+import {toolsForTopic,toolById,toolHref,toolBlockAnchor,topicHref,TOPIC_LABELS} from './tool-links.js';
+// Inline tools share the lesson's tab, scroll, and focus behavior. Standalone tools are links.
+export function ToolChips({course,topic,onJump}){
  const list=toolsForTopic(course,topic);
  if(!list.length)return null;
- return <ul className="tl-chips" aria-label="כלים לנושא"><li className="tl-chips-label">כלים לנושא</li>{list.map(t=><li key={t.id}><a className="tl-chip" href={t.kind==='app'?toolHref(t):toolHref({...t,topics:[{course,topic}]})}>{t.title}</a></li>)}</ul>;
+ return <ul className="tl-chips" aria-label="כלים לנושא"><li className="tl-chips-label">כלים לנושא</li>{list.map(t=><li key={t.id}>{t.kind==='figure'
+  ?<button className="tl-chip" type="button" onClick={()=>onJump({tab:'theory',id:toolBlockAnchor(t.block)})}>{t.title}</button>
+  :<a className="tl-chip" href={toolHref(t)}>{t.title}</a>}</li>)}</ul>;
 }
 // Chips on a tool page: the topics that use this tool.
 export function TopicChips({toolId}){

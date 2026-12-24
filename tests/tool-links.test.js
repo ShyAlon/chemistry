@@ -11,7 +11,14 @@ test('registry ids are unique and every app entry is a real tool page',()=>{
 test('every app tool has at least one topic, and every figure entry sits in a real lesson block',()=>{
  for(const t of TOOLS)assert.ok(TOOL_LINKS.some(x=>x.id===t.id&&x.topics.length),'no topic for '+t.id);
  for(const t of TOOL_LINKS){assert.ok(t.topics.length,t.id);
-  if(t.kind==='figure'){const b=topic(t.topics[0].course,t.topics[0].topic).content.theory.find(x=>x.id===t.block);assert.ok(b&&b.figure===t.figure,t.id+' block');}}
+  if(t.kind==='figure')for(const {course,topic:id} of t.topics){
+   const matches=topic(course,id).content.theory.filter(b=>b.id===t.block);
+   assert.equal(matches.length,1,t.id+' needs one exact block');
+   assert.equal(matches[0].style,'Figure',t.id+' block style');
+   assert.equal(matches[0].figure,t.figure,t.id+' figure');
+   assert.equal(toolHref(t),null,t.id+' must not link back to the lesson route');
+  }
+ }
 });
 test('every topic target exists and its label matches the topic name',()=>{
  for(const t of TOOL_LINKS)for(const x of t.topics){const k=x.course+'/'+x.topic;assert.equal(TOPIC_LABELS[k],topic(x.course,x.topic).name,k)}

@@ -9,7 +9,7 @@ import React,{useState,useEffect,useRef} from 'react';
 import catalogue from '#catalogue';
 import {elements} from './reference-data.js';
 import {ionState} from './ions.js';
-import {constants,courses as formulaCourses} from './reference-formulas.js';
+import {constants,courses as formulaCourses,orderedFormulaTopics} from './reference-formulas.js';
 import {Figure,schematicFigures} from './figures.jsx';
 import {ScientificText} from './scientific-text.js';
 import {Formula} from './Formula.js';
@@ -29,14 +29,14 @@ function Landing(){return <main className="topic-page ref-page"><button classNam
 
 function Formulas({initialCourseId}){
  const [cid,setCid]=useState(formulaCourses.some(c=>c.id===initialCourseId)?initialCourseId:formulaCourses[0].id);
- useEffect(()=>{if(formulaCourses.some(c=>c.id===initialCourseId))setCid(initialCourseId)},[initialCourseId]);const course=formulaCourses.find(c=>c.id===cid);
+ useEffect(()=>{if(formulaCourses.some(c=>c.id===initialCourseId))setCid(initialCourseId)},[initialCourseId]);const course=formulaCourses.find(c=>c.id===cid),topics=orderedFormulaTopics(course);
  const jump=id=>document.getElementById('ref-'+id)?.scrollIntoView({behavior:'smooth',block:'start'});
  return <Shell title="דף נוסחאות">
   <div className="ref-tabs" role="tablist" aria-label="קורס">{formulaCourses.map(c=><button key={c.id} role="tab" aria-selected={c.id===cid} className={c.id===cid?'on':''} onClick={()=>setCid(c.id)}>{c.name}</button>)}</div>
   {cid==='84101'&&<section className="panel professor-sheet-note"><h2>דף נוסחאות נוסף לפי המסמך שסופק</h2><p>גרסה אינטראקטיבית נפרדת לכימיה כללית א׳, לצד הדף הקיים.</p><button className="secondary" onClick={()=>{location.hash='references/chemistry1-sheet'}}>לדף הנוסף ←</button></section>}
   <FormulaPrint key={cid} course={course} constants={constants}/>
-  <nav className="ref-nav" aria-label="קפיצה לנושא">{course.topics.map(t=><button key={t.id} onClick={()=>jump(t.id)}><bdi dir="ltr" className="ref-id">{t.id}</bdi><span>{t.title}</span></button>)}<button onClick={()=>jump('constants')}><bdi dir="ltr" className="ref-id">h, c</bdi><span>קבועים</span></button></nav>
-  <div className="formula-grid">{course.topics.map(t=><section key={t.id} id={'ref-'+t.id} className="panel ref-topic"><h2><bdi dir="ltr" className="ref-id">{t.id}</bdi> {t.title}</h2><dl className="ref-items">{t.items.map(([label,expr,note,symbols],i)=><div key={i}><dt>{label}</dt><dd><Formula expr={expr} symbols={symbols} variant="compact"/>{note&&<small><ScientificText runs={[note]}/></small>}</dd></div>)}</dl></section>)}
+  <nav className="ref-nav" aria-label="קפיצה לנושא">{topics.map(t=><button key={t.id} onClick={()=>jump(t.id)}><bdi dir="ltr" className="ref-id">{t.id}</bdi><span>{t.title}</span></button>)}<button onClick={()=>jump('constants')}><bdi dir="ltr" className="ref-id">h, c</bdi><span>קבועים</span></button></nav>
+  <div className="formula-grid">{topics.map(t=><section key={t.id} id={'ref-'+t.id} className="panel ref-topic"><h2><bdi dir="ltr" className="ref-id">{t.id}</bdi> {t.title}</h2><dl className="ref-items">{t.items.map(([label,expr,note,symbols],i)=><div key={i}><dt>{label}</dt><dd><Formula expr={expr} symbols={symbols} variant="compact"/>{note&&<small><ScientificText runs={[note]}/></small>}</dd></div>)}</dl></section>)}
   <section id="ref-constants" className="panel ref-topic"><h2>קבועים וערכי המרה</h2><dl className="ref-items">{constants.map(([l,e],i)=><div key={i}><dt>{l}</dt><dd><Formula expr={e} variant="compact"/></dd></div>)}</dl></section>
   </div>
   <p className="ref-note">הערכים הם אלה שבקורס. אם דף הנוסחאות של הבוחן נותן ערך אחר, השתמשו בו.</p>

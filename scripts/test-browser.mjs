@@ -75,53 +75,34 @@ try{
  await call('Page.enable');
  await call('Page.addScriptToEvaluateOnNewDocument',{source:`if(navigator.serviceWorker)navigator.serviceWorker.register=()=>Promise.reject(new Error('Workers tested by dedicated PWA suite'))`});
  
- // Compact full-course printing: explicit abridgment, progress-neutral, two A4 pages.
  async function formulaPrintChecks(){
- await call('Page.navigate',{url:origin+'/chemistry/index.html#/references/formulas'});await ready('.formula-grid');
- const formulaStorage=await js('JSON.stringify({...localStorage})');
- for(const ci of [0,1]){
-  await js(`document.querySelectorAll('.ref-tabs button')[${ci}].click()`);await ready('.formula-print-tool');
-  await js(`document.querySelector('.formula-print-tool details').open=true;document.querySelector('.formula-print-tool details .primary').click()`);await ready('.fp-paper');
-  const all=await js(`({rows:document.querySelectorAll('.fp-paper .fp-row').length,source:document.querySelectorAll('.formula-grid .ref-items>div').length,pages:document.querySelectorAll('.fp-paper').length,disabled:document.querySelector('.fp-toolbar .primary').disabled,status:document.querySelector('[role=status]').textContent})`);
-  assert.equal(all.rows,all.source-1,'Only the explicit worked example/navigation omission is allowed');assert.equal(all.pages,2,'Full course must fit two pages');assert.equal(all.disabled,false);
-  const fullBounds=await js(`([...document.querySelectorAll('.fp-paper .fp-column,.fp-paper header')].filter(e=>e.scrollWidth>e.clientWidth+1||e.closest('.fp-columns')&&e.getBoundingClientRect().height>e.parentElement.clientHeight+1).map(e=>e.textContent))`);assert.deepEqual(fullBounds,[],'Full-course content stays in its columns/header');
-  const mixedLayout=await js(`({constantCols:getComputedStyle(document.querySelector('.fp-paper .fp-constant-grid')).gridTemplateColumns.split(' ').length,constantRows:document.querySelectorAll('.fp-paper .fp-constant-grid .fp-row').length,formulaFont:parseFloat(getComputedStyle(document.querySelector('.fp-paper .fp-columns .chip')).fontSize),labelFont:parseFloat(getComputedStyle(document.querySelector('.fp-paper .fp-columns .fp-label')).fontSize),rule:parseFloat(getComputedStyle(document.querySelector('.fp-paper h2')).borderTopWidth),pageBottom:[...document.querySelectorAll('.fp-paper')].map(p=>[...p.querySelectorAll('.fp-row')].every(r=>r.getBoundingClientRect().bottom<=p.getBoundingClientRect().bottom-25))})`);
-  assert.equal(mixedLayout.constantCols,3);assert.equal(mixedLayout.constantRows,14);assert.ok(mixedLayout.formulaFont>=16);assert.ok(mixedLayout.labelFont>=15.3);assert.ok(mixedLayout.rule>0);assert.ok(mixedLayout.pageBottom.every(Boolean));
-  assert.equal(await js(`document.querySelectorAll('.fp-paper>header').length`),0,'No repeated course/scope header');
-  assert.ok(await js(`document.querySelectorAll('.fp-paper .fp-side-by-side').length`)>0,'Short items share horizontal rows');
-  const fullPDF=Buffer.from((await call('Page.printToPDF',{printBackground:true,preferCSSPageSize:true,displayHeaderFooter:false})).data,'base64');assert.equal((fullPDF.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length,2,'Full-course actual PDF is two pages');
-  if(screenshots)await (await import('node:fs/promises')).writeFile(path.join(screenshots,'packed-full-'+ci+'.pdf'),fullPDF);
-  // Synthetic future overflow must fail closed, never clip or silently drop formulas.
-  await js(`document.head.insertAdjacentHTML('beforeend','<style id=print-stress>.fp-measure{height:100mm!important}</style>');document.querySelector('.fp-constants input').click()`);await ready('.fp-overflow');assert.equal(await js(`document.querySelector('.fp-toolbar .primary').disabled`),true);
-  await js(`document.getElementById('print-stress').remove();document.querySelector('.fp-constants input').click()`);await ready('.fp-status');
-  await js(`document.querySelector('.fp-toolbar').scrollIntoView({block:'center'})`);await shot('compact-full-picker-'+ci);
-  const chosen=ci===0?['P2','P9']:['G1','G2'];
-  await js(`document.querySelectorAll('.fp-topic-picker input').forEach(e=>{const keep=${JSON.stringify(chosen)}.includes(e.parentElement.querySelector('bdi').textContent);if(e.checked!==keep)e.click()})`);await ready('.fp-status');
-  const fit=await js(`(()=>{const papers=[...document.querySelectorAll('.fp-paper')],source=${JSON.stringify(chosen)}.map(id=>document.getElementById('ref-'+id).querySelectorAll('.ref-items>div').length).reduce((a,b)=>a+b,0)+document.querySelectorAll('#ref-constants .ref-items>div').length;return {pages:papers.length,rows:document.querySelectorAll('.fp-paper .fp-row').length,source,disabled:document.querySelector('.fp-toolbar .primary').disabled,fonts:[...document.querySelectorAll('.fp-paper .fp-note,.fp-paper .chip,.fp-paper .fp-label')].map(e=>parseFloat(getComputedStyle(e).fontSize)),clipped:[...document.querySelectorAll('.fp-paper .fp-column')].filter(e=>e.scrollWidth>e.clientWidth+1||e.getBoundingClientRect().height>e.parentElement.clientHeight+1).map(e=>e.textContent),headings:[...document.querySelectorAll('.fp-paper h2')].map(e=>e.textContent)}})()`);
-  assert.equal(fit.pages,2);assert.equal(fit.rows,fit.source-(ci===0?1:0));assert.equal(fit.disabled,false);assert.ok(Math.min(...fit.fonts)>=14);assert.deepEqual(fit.clipped,[]);assert.ok(fit.headings.every(t=>chosen.some(id=>t.includes(id+' '))||t.includes('קבועים')));
-  // Actual Chromium print engine, not only screen CSS. Page objects are uncompressed PDF dictionaries.
-  const pdf=Buffer.from((await call('Page.printToPDF',{printBackground:true,preferCSSPageSize:true,displayHeaderFooter:false})).data,'base64');
-  assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length,2,'PDF must contain exactly two pages');
-  if(screenshots)await (await import('node:fs/promises')).writeFile(path.join(screenshots,'formula-print-course-'+ci+'.pdf'),pdf);
-  // Removing constants removes all their rows and keeps source ordering.
-  await js(`document.querySelector('.fp-constants input').click()`);await ready('.fp-status');
-  assert.equal(await js(`document.querySelectorAll('.fp-paper .fp-row').length`),fit.source-14-(ci===0?1:0));
-  assert.equal(await js(`document.querySelector('.fp-paper-scroll').textContent.includes('קבועים וערכי המרה')`),false);
-  await js(`document.querySelector('.fp-constants input').click()`);await ready('.fp-status');
-  for(const width of [1280,390,320]){
-   await call('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:false});
-   await js(`document.querySelector('.formula-print-tool').scrollIntoView({block:'start'});new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))`);
-   assert.ok(await js('document.documentElement.scrollWidth<=innerWidth+1'),'Picker and paper scroll must not widen document');
-   assert.ok(await js(`[...document.querySelectorAll('.fp-topic-picker label,.formula-print-tool button')].filter(e=>e.getBoundingClientRect().height).every(e=>e.getBoundingClientRect().height>=44)`));
-   await shot('formula-print-selected-'+ci+'-'+width);
+  await call('Page.navigate',{url:origin+'/chemistry/index.html#/references/formulas'});await ready('.formula-grid');
+  const formulaStorage=await js('JSON.stringify({...localStorage})');
+  const expected=[
+   'P1 P2 P3 P4 P5 P6 P7 P8 P9 P10 P11 P12 P13 P14 P15 P16 P17'.split(' '),
+   'G1 G2 G3 G4 G5 G6 G7 G8 G9 G10 G11 G12 G13 G14 G15 G16'.split(' '),
+   'E1 E2 E3 E4 E5 E6 E7 E9'.split(' '),
+   'N1 N2 N3 N6 N7 N8 N9 N10'.split(' '),
+   'E1 E2 E3 E4 E5 E6 E7 E8 E9 E10 E11 E12 E13'.split(' ')
+  ];
+  for(let ci=0;ci<expected.length;ci++){
+   await js(`document.querySelectorAll('.ref-tabs button')[${ci}].click()`);await ready('.formula-print-tool');
+   let readyToPrint=false;
+   for(let i=0;i<100;i++){if(await js(`document.querySelectorAll('.ref-tabs button')[${ci}].getAttribute('aria-selected')==='true'&&document.querySelector('.formula-print-tool').getAttribute('aria-busy')==='false'`)){readyToPrint=true;break}await new Promise(r=>setTimeout(r,50))}
+   assert.ok(readyToPrint,'formula PDF ready for course '+ci);
+   const state=await js(`(()=>{const tool=document.querySelector('.formula-print-tool'),ids=[...document.querySelectorAll('.formula-grid>.ref-topic')].map(e=>e.id.replace('ref-','')).filter(id=>id!=='constants'),pdfIds=[...new Set([...tool.querySelectorAll('.fp-paper h2 bdi')].map(e=>e.textContent).filter(id=>/^[A-Z]+\\d+$/.test(id)))],papers=tool.querySelectorAll('.fp-paper');return {ids,pdfIds,button:tool.querySelector('button').textContent,disabled:tool.querySelector('button').disabled,details:tool.querySelectorAll('details').length,inputs:tool.querySelectorAll('input').length,pages:papers.length,rows:tool.querySelectorAll('.fp-paper .fp-row').length,sourceRows:[...document.querySelectorAll('.formula-grid .ref-items')].reduce((n,e)=>n+e.children.length,0),paperDisplay:getComputedStyle(tool.querySelector('.fp-paper-scroll')).display,constants:tool.textContent.includes('קבועים וערכי המרה')}})()`);
+   assert.deepEqual(state.ids,expected[ci],`reference topic order for course ${ci}`);
+   assert.deepEqual(state.pdfIds,expected[ci],`PDF topic order for course ${ci}`);
+   assert.equal(state.button,'הורדת PDF');assert.equal(state.disabled,false);
+   assert.equal(state.details,0,'PDF creation controls removed');assert.equal(state.inputs,0);
+   assert.ok(state.pages>=2);assert.equal(state.paperDisplay,'none');assert.equal(state.constants,true);
+   assert.equal(state.rows,state.sourceRows-(ci===0||ci===1?1:0),'all printable formulas and constants included');
+   assert.equal(await js(`(()=>{let calls=0;window.print=()=>calls++;document.querySelector('.formula-print-tool button').click();return calls})()`),1,'direct PDF action opens the browser PDF flow');
+   const pdf=Buffer.from((await call('Page.printToPDF',{printBackground:true,preferCSSPageSize:true,displayHeaderFooter:false})).data,'base64');
+   assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length,state.pages,'complete formula sheets print to PDF');
   }
-  // Empty selection never enables a blank print, and close exits the print-only view.
-  await js(`document.querySelectorAll('.fp-select-actions button')[1].click();document.querySelector('.fp-constants input').click()`);await ready('.fp-overflow');
-  assert.equal(await js(`document.querySelector('.fp-toolbar .primary').disabled`),true);
-  await js(`document.querySelector('.fp-toolbar button').click()`);assert.equal(await js(`!!document.querySelector('.fp-paper-scroll')`),false);
- }
- assert.equal(await js('JSON.stringify({...localStorage})'),formulaStorage);
- console.log('Formula print gates passed: both full courses fit, explicit compact rows, synthetic overflow, 12pt formulas, three-column constants, section rules, actual two-page PDF, constants toggle, empty selection, 320/390/1280 picker, unchanged progress.');
+  assert.equal(await js('JSON.stringify({...localStorage})'),formulaStorage);
+  console.log('Formula PDF checks passed: all courses use numeric topic order, selection controls are removed, direct PDF printing includes all formulas and constants, and progress is unchanged.');
  }
  if(printOnly){
   await formulaPrintChecks();

@@ -71,6 +71,7 @@ import {wavelengthColor,numericCorrect,parseNumber,configuration,parseRoute} fro
 import './style.css';
 import './theme.css';
 import './theme-popovers.css';
+import './scratchpad-poster-study.css';
 import './scratchpad.css';
 import './scratchpad-practice.css';
 import './theme-status.css';

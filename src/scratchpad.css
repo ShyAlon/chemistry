@@ -72,7 +72,7 @@
  }
  /* Shared dark components need their own light ink. The light theory variants
     above still win, and the formula print preview keeps its paper colors. */
- [data-theme='scratchpad'] :where(.el-pill,.chip:not(.fp-column *):not(svg *),.display-math) {color:#e8edf6}
+ [data-theme='scratchpad'] :where(.el-pill,.chip:not(svg *),.display-math) {color:#e8edf6}
  [data-theme='scratchpad'] .panel.ref-topic {color-scheme:dark;color:#e8edf6;--ink:#e8edf6;--muted:#a4b0c4;--line:#33445f}
  [data-theme='scratchpad'] .landing-panel {background:var(--sheet);border-color:var(--line)}
  [data-theme='scratchpad'] .landing-panel :is(.google-btn,.auth-form input) {background:#fffef8;color:var(--academic-ink);border-color:#a69251}

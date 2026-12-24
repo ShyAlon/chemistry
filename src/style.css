@@ -211,58 +211,7 @@ html{scroll-padding-top:calc(var(--chrome-header) + 12px);scroll-padding-bottom:
 /* Install/offline help is in normal flow, never covering a question. */
 .pwa-controls{width:min(1200px,calc(100% - 40px));margin:24px auto 30px;font-size:18px;color:var(--muted)}.pwa-controls summary{min-height:44px;cursor:pointer;color:var(--ink);padding:10px 0}.pwa-controls p{line-height:1.6}.pwa-update{border:1px solid #a4e7ed;border-radius:12px;padding:14px;margin-bottom:12px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;color:var(--ink)}.pwa-update button{font:inherit;min-height:44px;padding:8px 14px;background:#a4e7ed;color:#10202b;border:0;border-radius:8px;cursor:pointer}.pwa-status{color:#a4e7ed}@media print{.pwa-controls{display:none!important}}
 
-/* The selected-course print preview is the printed artifact, not a second copy. */
-.formula-print-tool{margin:18px 0 24px}.formula-print-tool details{padding:16px 20px;background:#101a2a;border:1px solid var(--line);border-radius:14px}
-.formula-print-tool summary{cursor:pointer;min-height:44px;font-size:22px;color:var(--accent)}
-.formula-print-tool button{font:inherit;font-size:18px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:#162238;color:var(--ink);cursor:pointer}
-.formula-print-tool button.primary{background:#a4e7ed;color:#10202b}.formula-print-tool button:disabled{opacity:.5;cursor:not-allowed}
-.fp-select-actions,.fp-toolbar{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
-.formula-print-tool fieldset{border:1px solid var(--line);border-radius:10px;padding:12px;min-width:0}.formula-print-tool legend{padding:0 8px}
-.fp-topic-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px 20px}
-.fp-topic-picker label,.fp-constants{display:flex;gap:8px;align-items:center;min-height:44px;font-size:18px}.fp-topic-picker input,.fp-constants input{width:22px;height:22px;flex:0 0 auto;accent-color:#72d2d8}
-.fp-constants{margin-top:12px}.fp-selection-summary{font-size:18px;color:var(--muted)}.fp-overflow{padding:14px;border:1px solid #f2b966;border-radius:12px;background:#302314;color:#ffdcad}.fp-status{color:var(--muted);font-size:18px}
-.fp-paper-scroll{overflow:auto;padding:16px 0;background:#26313e}.fp-paper{box-sizing:border-box;width:210mm;height:296mm;padding:8mm;margin:0 auto 20px;background:white;color:#151515;direction:rtl;overflow:hidden;font-family:Arial,sans-serif;font-size:11pt;line-height:1.08;box-shadow:0 2px 10px #0004}
-.fp-paper>header{display:flex;justify-content:space-between;align-items:start;height:14mm;gap:6mm;font-size:11pt;line-height:1.08;border:0;margin:0;padding:0}
-.fp-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6mm;height:277mm;align-items:start}
-.fp-column{box-sizing:border-box;min-width:0;font-family:Arial,sans-serif;font-size:11.5pt;line-height:1.08;direction:rtl;color:#151515}
-.fp-column h2{font:600 12pt/1.08 Arial,sans-serif;color:#174f50;margin:0;padding:4px 0 5px;border-top:.5pt solid #68817f;break-after:avoid}
-.fp-row{box-sizing:border-box;margin:0;padding:0 0 5px;border:0;break-inside:avoid;overflow-wrap:anywhere}
-.fp-label{font-weight:600;margin:0 0 0 5px;display:inline;font-size:11.5pt}.fp-label::after{content:':'}.fp-note{font:400 10.5pt/1.1 Arial,sans-serif;color:#333;margin:1px 0 0}
-.fp-column .chip,.fp-column .chip-text{font-size:12pt;line-height:1.08;padding:0;border:0;border-radius:0;background:none;color:#151515;white-space:normal;overflow:visible;max-width:100%;overflow-wrap:anywhere}
-.fp-column .chips{display:inline-flex;vertical-align:baseline;max-width:100%;gap:1px 7px}.fp-column .ref-prose,.fp-column .scientific-definition{font:400 11.5pt/1.08 Arial,sans-serif;color:#151515}
-.fp-column .scientific-definition p{margin:0 0 3px}.fp-column .scientific-definition .definition-mappings{gap:2px}
-.fp-measure{position:fixed;left:-10000px;top:0;width:94mm;height:277mm;visibility:hidden;pointer-events:none}
-@media print{
- @page{size:A4 portrait;margin:0}
- html:has(.fp-paper-scroll),body:has(.fp-paper-scroll){margin:0!important;padding:0!important;background:white!important}
- body:has(.fp-paper-scroll) *:not(:has(.fp-paper-scroll)):not(.fp-paper-scroll):not(.fp-paper-scroll *):not(.fp-overflow){display:none!important}
- body *:has(.fp-paper-scroll){display:block!important;position:static!important;margin:0!important;padding:0!important;min-height:0!important;height:auto!important;max-width:none!important;width:auto!important;transform:none!important;overflow:visible!important}
- .fp-paper{box-shadow:none!important;margin:0!important;break-after:page;page-break-after:always}
- .fp-paper:last-child{break-after:auto;page-break-after:auto}
- .fp-paper-scroll{position:static;width:210mm;margin:0!important;padding:0!important;overflow:visible!important;background:white!important}
- .fp-paper header{position:static!important;transform:none!important}
- body:has(.fp-overflow) .fp-paper-scroll{display:none!important}
- body:has(.fp-overflow) .fp-overflow{display:block!important;color:black;background:white}
-}
-.fp-scope{font-weight:400;font-size:11pt;margin-top:2px}
-.fp-column .math-definitions{margin:0}.fp-column .math-definitions>div{margin:0;padding:0;gap:4px}
-.fp-column .chain{gap:3px}.fp-column .chain-arrow{color:#151515}
-.fp-paper>header>div{min-width:0;overflow-wrap:anywhere}.fp-scope bdi{white-space:normal}
-
-/* A deterministic three-column band reclaims room for larger topic formulas. */
-.fp-column .ref-prose{display:inline}
-.fp-constant-band{margin-top:10px;font-size:10.5pt}
-.fp-constant-band h2{font-size:12pt;padding-bottom:5px}
-.fp-constant-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 12px}
-.fp-constant-grid .fp-row{padding-bottom:2px;border-bottom:.3pt solid #d4dcda}
-.fp-constant-grid .fp-label{display:block;margin:0;font-size:10.5pt}.fp-constant-grid .fp-label::after{content:none}
-.fp-constant-grid .chip{font-size:10.5pt}
-.fp-constant-grid .fp-row:nth-child(3n+2),.fp-constant-grid .fp-row:nth-child(3n){border-right:.3pt solid #d4dcda;padding-right:6px}
-.fp-constant-measure{position:fixed;left:-12000px;top:0;width:194mm;visibility:hidden;pointer-events:none}
-
-.fp-row-group{break-inside:avoid}.fp-side-by-side{display:grid;grid-template-columns:repeat(var(--cells),minmax(0,1fr));gap:8px}.fp-side-by-side>.fp-row+.fp-row{border-right:.3pt solid #d4dcda;padding-right:6px}.fp-side-by-side .fp-label{display:block}.fp-side-by-side .fp-label::after{content:none}
-
-.orbital-order{direction:ltr;text-align:left;font-size:20px;line-height:1.5;overflow-wrap:normal}.fp-column .orbital-order{font-size:12pt;line-height:1.15;margin-top:2px}
+.orbital-order{direction:ltr;text-align:left;font-size:20px;line-height:1.5;overflow-wrap:normal}
 .practice-page{max-width:1100px}.practice-intro,.practice-page>p,.practice-source{font-size:20px;line-height:1.65}.practice-source{margin-bottom:22px}.practice-source summary{min-height:44px;cursor:pointer}.practice-session-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.practice-session-card{padding:24px}.practice-session-card h2{font-size:26px}.practice-session-card p{font-size:19px;line-height:1.6}.practice-saved{color:#a4e7ed}.practice-session-heading{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin:24px 0}.practice-counter{font-size:20px;color:#a4e7ed}.practice-question{margin:24px 0}.practice-question .choices button:disabled{opacity:1;cursor:default}.practice-submit{padding:24px;margin:28px 0;font-size:20px}.practice-submit button{margin:8px}.practice-submit .primary:disabled{opacity:.5;cursor:not-allowed}.practice-entry{padding:24px;margin-bottom:32px}.practice-entry h2{margin-top:0}.practice-question .feedback a{display:inline-block;min-height:44px;padding:10px 0;color:#a4e7ed}@media(max-width:650px){.practice-session-grid{grid-template-columns:1fr}.practice-session-card{padding:20px}.practice-submit{padding:18px}.practice-submit button{margin:8px 0;max-width:100%;white-space:normal}}
 
 /* Article discussion paths reuse the shared chrome, typography and source tooltips. */
@@ -415,7 +364,8 @@ html{scroll-padding-top:calc(var(--chrome-header) + 12px);scroll-padding-bottom:
 @media print{.formula-pop,.formula-hint{display:none!important}.formula-print-key{display:block;margin:.4em 0 1em;color:#000}.formula-print-key dt,.formula-print-key dd,.formula-print-key .formula-pop-title{color:#000}}
 /* Printing a theory page: plain black on white paper, no site chrome, formulas keep their symbol key. */
 @media print{
- body:not(:has(.fp-paper-scroll)):has(article.theory){background:#fff!important;color:#000!important}
+ @page{size:A4 portrait;margin:0}
+ body:has(article.theory){background:#fff!important;color:#000!important}
  body:has(article.theory) .chat-fab,body:has(article.theory) .chat-panel,body:has(article.theory) .chemistry-backdrop,body:has(article.theory) .header,body:has(article.theory) .site-footer,body:has(article.theory) .tabs,body:has(article.theory) .back,body:has(article.theory) .topic-hero .orbital,body:has(article.theory) .topic-columns aside,body:has(article.theory) .lesson-main>button.primary,body:has(article.theory) .pwa-controls{display:none!important}
  body:has(article.theory) .app,body:has(article.theory) .topic-page,body:has(article.theory) .topic-columns,body:has(article.theory) .lesson-main{display:block!important;background:#fff!important;width:auto!important;max-width:none!important;margin:0!important;padding:0!important}
  body:has(article.theory) .topic-page{padding:0 14mm!important;box-sizing:border-box!important}
@@ -476,10 +426,6 @@ html{scroll-padding-top:calc(var(--chrome-header) + 12px);scroll-padding-bottom:
 .math-fenced{display:inline-flex;align-items:center;vertical-align:middle;white-space:nowrap}
 .math-fence{font-size:2.3em;line-height:.85;font-weight:normal}
 .math-fenced+sup{vertical-align:top;position:relative;top:-.1em}
-/* Keep the fixed-size print edition's typography and measurable two-line grouping. */
-.fp-column .math-fraction{margin-inline:.08em}
-.fp-column .math-fence{font-size:2.1em}
-
 /* Formula owns compact/reference presentation and reuses the same symbol popup. */
 .formula-compact{margin:0}
 .formula-compact .formula-face{display:block}
@@ -490,7 +436,6 @@ html{scroll-padding-top:calc(var(--chrome-header) + 12px);scroll-padding-bottom:
 
 .authored-math-line{display:block;white-space:nowrap}
 @media(min-width:701px){.formula-compact .authored-math-line{display:inline-block}}
-.fp-column .authored-math-line{display:inline-block}
 
 /* Contexts may list several aliases. Never let a wide term collapse its meaning. */
 .formula-pop dl>div{grid-template-columns:minmax(64px,32%) minmax(0,1fr)}

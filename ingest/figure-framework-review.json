@@ -2,44 +2,37 @@
  "schema": 1,
  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
  "authoredBy": [
-  "agent-01MAKKKBRYMCZX28Z7JW336HFE",
+  "ShyAlon",
+  "agent-01MAKWENKDB3AZTYCPK2J9AMQD",
   "agent-01M89RY0MXDEQWC4Q42F62CKET"
  ],
- "frameworkSha256": "fd9a3426b32b9a29ed46a4d6e0f9263e33d54f4e46a8b8701b14a97b2bde4a19",
+ "frameworkSha256": "f72fefb3127862ba2dd21cbdec3a333ffdafa26468f3ede832e8739b03a919fd",
  "evidence": {
-  "baseCommit": "10a0285fb120b3c0d747b243c5668ab4e3cb10b4",
-  "sourceTree": "2eeb89f1664e48386df942bf2ef1677b768c0553",
-  "sourcePatchSha256": "bdd3a5d3b1aae9502de5cb7f0bc4fe47fa243fd614dceff5b28d26666ddae6c1",
-  "reportRef": "agentmsg-01MAKY5J0N1E71WF6VXA9NN782",
-  "scope": "Combined post-scanner figure controls, revised review tooling and both Scratchpad test corrections; no topic content re-reviewed.",
-  "contract": "Independent full inventory passed 83 shared figures, 88 placements on 108 authored routes, 239 diagram response checks and 7 custom reveals on the exact reviewed build bytes. The latest exact-tree review independently matched the fresh stub output byte-for-byte to the prior reviewed runtime.",
-  "focused": "Independent checks passed trusted touch and keyboard, reset, zoom, fixed-clock transport, SS10 contrast and interactions at 320/390/1280, and the separate 285-snapshot Solid State Scratchpad suite. Latest exact-tree review passed stock Scratchpad at 320/390/1280, verified both groups stayed put while the artwork moved, and rejected placing either group inside the artwork scroller.",
+  "baseCommit": "9c41829b8ad25bcd5aac75104084f9570bdb9978",
+  "sourceTree": "05685eb4e84e7cec3af50c7361faea62ed957e30",
+  "sourcePatchSha256": "0cc6c58dbe12fc9a13c830acb4aa463cdb8ba250db6020443c3c64d8e99acc2c",
+  "reportRef": "agentmsg-01MAM2F1Z95TQVE49XBF9YA8K3",
+  "scope": "Exact combined review of the ordered formula reference, removed dynamic PDF builder, and separate static Inorganic Quiz 2 formula sheet. No authored content or figure logic changed.",
+  "contract": "Independent replay matched both supplied patches, all 197 framework inputs and the reviewed source tree. Independently generated ordinary A4 print output for the P15 lesson and separate GC1 reference has 22 and 11 pages respectively; all 33 rendered pages independently matched the deployed base. The full release gate is separate from this source review.",
+  "focused": "Independent exact build passed formula navigation at 320/390/1280, course-specific lesson reference links, constants, shared tables, 11 unit checks, genuine offline worker static download, and two landscape Quiz 2 print pages whose rasters match the static PDF.",
   "captures": [
    {
-    "name": "bond-types-full-390.png",
-    "sha256": "cc1870f42774be23d0ef7f9db692f26d4628a7248d520d767155715947d39ac9"
+    "name": "ordered-inorganic-references-390.png",
+    "sha256": "282d5324ba2340cee2ff3c099b3b34a8c7d8b566c787809a72ee5c379b3a18e4"
    },
    {
-    "name": "bond-types-focused-390.png",
-    "sha256": "67697683c55143d3ec6bceb5c1c6f8b348141bf2629c6195a058a27cb3638414"
+    "name": "inorganic-quiz2-tables-390.png",
+    "sha256": "08f5c6ec4cd7a862683e191dcb6130a137e1de9a54e4fd29ac7f6f1d86282471"
    },
    {
-    "name": "ss10-base-390-BCC.png",
-    "sha256": "efdc9fc218214dbe14ef210639eaccf3ad85ab30ae2c0b824029700f8e9d69d2"
+    "name": "lesson-01.png",
+    "sha256": "44d105858a1315ef73dfe552b1d81dcda31dbf282a6ae6de3473973e25ba900b"
    },
    {
-    "name": "ss10-revised-390-BCC.png",
-    "sha256": "59d2c965df9033138daa5c595a008b2ab13c06b730e2f608dc98a2694b9145dc"
-   },
-   {
-    "name": "mo-zoom-pre-pan-390.png",
-    "sha256": "51f7b5d79e01674c59bb129ab8d142269470b74a0cc54e5c19c1e3b94a0501cf"
-   },
-   {
-    "name": "mo-zoom-panned-390.png",
-    "sha256": "11badae846900264784ed10c6ea0ecc7cd4557fe79b079696cf65e575f4bd603"
+    "name": "gc1-01.png",
+    "sha256": "3bb30a8eef1b7f9d06171680b37e0563747e1e4cd989341b0194e7b16182d20a"
    }
   ],
-  "priorReportRef": "agentmsg-01MAKWR7P0BTTNZASEJVMH23WX"
+  "priorReportRef": "agentmsg-01MAKY5J0N1E71WF6VXA9NN782"
  }
 }

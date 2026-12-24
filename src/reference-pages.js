@@ -1,7 +1,8 @@
 // Reference page metadata, shared by the References shell and the search index.
 // Kept in plain JS (no JSX) so the search module and its unit tests can import it.
 export const pages=[
- {id:'formulas',group:'formulas',title:'דף נוסחאות',desc:'כל הקשרים החשובים לפי נושא, לשני הקורסים, וקבועים במקום אחד.',icon:'∑'},
+ {id:'inorganic-quiz2-sheet',group:'formulas',title:'אי־אורגנית · דף נוסחאות לבוחן 2',desc:'שלוש עמודות עם נוסחאות ומתכוני פתרון: רדיוס, לואיס, צורה, MO ותרמודינמיקה.',icon:'∑'},
+ {id:'formulas',group:'formulas',title:'נוסחאות לפי קורס',desc:'נוסחאות לפי נושא וקבועים לעיון באתר.',icon:'∑'},
  {id:'chemistry1-sheet',group:'formulas',title:'דף הנוסחאות של הקורס · כימיה כללית א׳',desc:'נוסחאות מהדף שסופק לקורס, עם מקרא סמלים, בנפרד מהדף הקיים.',icon:'∑'},
  {id:'periodic',group:'tables',title:'הטבלה המחזורית',desc:'118 יסודות, צביעה לפי קטגוריה, בלוק או אלקטרושליליות, וקונפיגורציה לכל יסוד.',icon:'⌬'},
  {id:'aufbau',group:'tables',title:'נחש האכלוס (Aufbau)',desc:'סדר מילוי תתי־הקליפות, קיבולת וגזים אצילים.',icon:'↙'},

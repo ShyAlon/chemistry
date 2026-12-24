@@ -5,7 +5,7 @@ import {ScientificText} from './scientific-text.js';
 import {Formula} from './Formula.js';
 
 // The per-topic formulas tab: the same reference-formulas.js items that drive
-// the References sheet and the print tool, shown on the topic page for homework.
+// the course reference, shown on the topic page for homework.
 // Formula owns all display and tooltip decisions, including structured items.
 // This page supplies content only and never touches saved progress.
 export function topicFormulas(courseId,topicId){
@@ -28,6 +28,6 @@ export function TopicFormulas({courseId,topic,sidebarAnchor=false}){
    </div>)}</dl>
   </section>
   <p className="ref-note">הערכים הם אלה שבקורס. אם דף הנוסחאות של הבוחן נותן ערך אחר, משתמשים בו.</p>
-  <button className="secondary" onClick={()=>{location.hash='references/formulas'}}>לדף הנוסחאות המלא של הקורס ולהדפסה ←</button>
+  <a className="secondary" href={'#references/formulas/'+courseId}>לרשימת הנוסחאות של הקורס ←</a>
  </>;
 }

@@ -860,4 +860,5 @@ await import('./test-worksheet-preview-ci.mjs');
 
 // The native Solid State prep route participates in the standard browser gate.
 await import('./test-solid-state-quiz2.mjs');
+if(!process.env.BROWSER_MATRIX_ONLY)await import('./test-inorganic-quiz-prep.mjs');
 }

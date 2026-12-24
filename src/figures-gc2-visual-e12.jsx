@@ -33,7 +33,7 @@ function redoxFrame(t,{accent,params}){
   </>;
 }
 export const redoxSpec={
-  id:'redox-numbers',duration:5,viewBox:'0 -26 580 292',
+  id:'redox-numbers',mode:'timeline',duration:5,viewBox:'0 -26 580 292',
   label:o=>'מעקב אחרי מצבי החמצון בתגובה '+REDOX[Math.round(o.rxn)].name,
   stages:[{at:0,label:'1. מצב התחלתי'},{at:0.1,label:'2. המספר משתנה'},{at:0.8,label:'3. חמצון או חיזור'}],
   params:[{id:'rxn',label:'תגובה: 0 ברזל, 1 פרמנגנט, 2 כלור',min:0,max:2,step:1,value:1}],
@@ -66,9 +66,8 @@ function stepFrame(t,{accent,params}){
   </>;
 }
 export const stepSpec={
-  id:'halfreaction-steps',duration:4,viewBox:'0 -26 580 292',
+  id:'halfreaction-steps',mode:'parameter-only',viewBox:'0 -26 580 292',
   label:o=>'שלב '+Math.round(o.step)+' באיזון חצי התגובה של פרמנגנט',
-  stages:[{at:0,label:'1. המשוואה'},{at:0.5,label:'2. בדיקת מטען'}],
   params:[{id:'step',label:'שלב באיזון',min:1,max:5,step:1,value:1}],
   frame:(t,o)=>stepFrame(t,o)
 };

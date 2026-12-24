@@ -29,7 +29,7 @@ function baseFrame(t,{accent,params}){
   </>;
 }
 export const baseSpec={
-  id:'half-acid-to-base',duration:7,viewBox:'0 -26 560 300',
+  id:'half-acid-to-base',mode:'timeline',duration:7,viewBox:'0 -26 560 300',
   label:o=>{const d=pickBase(o.c);return `${d.name}: בסביבה חומצית ${d.acid}, ובסביבה בסיסית ${d.base}.`},
   stages:[{at:0,label:'1. בחומצה'},{at:0.05,label:'2. מוסיפים הידרוקסיד'},{at:0.3,label:'3. יוצרים מים'},{at:0.55,label:'4. מצמצמים'}],
   params:[{id:'c',label:'בחירת חצי תגובה (1 או 2)',min:1,max:2,step:1,value:1}],

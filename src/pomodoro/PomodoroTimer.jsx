@@ -133,9 +133,9 @@ export function PomodoroTimer(){
    if(e.key===STORAGE_KEY)external();
    else if(e.key===DISMISS_KEY&&ref.current.completion&&wasDismissed(ref.current.completion.end))clearNotice();
   };
-  document.addEventListener('visibilitychange',wake);addEventListener('focus',wake);addEventListener('storage',sync);addEventListener('pomodoro-sync',external);
+  document.addEventListener('visibilitychange',wake);addEventListener('focus',wake);addEventListener('storage',sync);
   check();
-  return()=>{mounted.current=false;document.removeEventListener('visibilitychange',wake);removeEventListener('focus',wake);removeEventListener('storage',sync);removeEventListener('pomodoro-sync',external);alarm.current?.();if(audio.current&&audio.current.state!=='closed')audio.current.close().catch(()=>{});audio.current=null;};
+  return()=>{mounted.current=false;document.removeEventListener('visibilitychange',wake);removeEventListener('focus',wake);removeEventListener('storage',sync);alarm.current?.();if(audio.current&&audio.current.state!=='closed')audio.current.close().catch(()=>{});audio.current=null;};
  },[]);
 
  // Ambient plays only while a focus round is running and a scene is chosen. It fades out when the round

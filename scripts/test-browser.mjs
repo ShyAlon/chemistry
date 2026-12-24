@@ -13,14 +13,17 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {bidiElement} from '../src/bidi-react.js';
 import {DisplayMath} from '../src/scientific-text.js';
 import {loadStyles} from './lib/load-styles.mjs';
+import {TOOL_LINKS} from '../src/tool-links.js';
 
 // Real Chromium, local build only: no external network, models, databases or accounts.
 const root=path.resolve(new URL('..',import.meta.url).pathname);
 const screenshots=process.env.SCREENSHOTS;
 const args=process.argv.slice(2);
-const printOnly=args[0]==='--formula-print-only'&&args.length===1;
+const formulaReferencesOnly=args[0]==='--formula-references-only'&&args.length===1;
 const tableOnly=args[0]==='--table-view-only'&&args.length===1;
-assert.ok(args.length===0||printOnly||tableOnly,'Usage: node scripts/test-browser.mjs [--formula-print-only|--table-view-only]');
+const quizSheetOnly=args[0]==='--inorganic-quiz2-sheet-only'&&args.length===1;
+const lessonToolsOnly=args[0]==='--lesson-tools-only'&&args.length===1;
+assert.ok(args.length===0||formulaReferencesOnly||tableOnly||quizSheetOnly||lessonToolsOnly,'Usage: node scripts/test-browser.mjs [--formula-references-only|--table-view-only|--inorganic-quiz2-sheet-only|--lesson-tools-only]');
 if(screenshots)await mkdir(screenshots,{recursive:true});
 const data=structuredClone(catalogueSource);
 const exact=data.courses[0].topics[0].content.theory.find(p=>p.text?.startsWith('החריגים Cr')).text;
@@ -99,59 +102,158 @@ try{
  await call('Page.enable');
  await call('Page.addScriptToEvaluateOnNewDocument',{source:`if(navigator.serviceWorker)navigator.serviceWorker.register=()=>Promise.reject(new Error('Workers tested by dedicated PWA suite'))`});
  
- // Compact full-course printing: explicit abridgment, progress-neutral, two A4 pages.
- async function formulaPrintChecks(){
- await call('Page.navigate',{url:origin+'/chemistry/index.html#/references/formulas'});await ready('.formula-grid');
- const formulaStorage=await js('JSON.stringify({...localStorage})');
- for(const ci of [0,1]){
-  await js(`document.querySelectorAll('.ref-tabs button')[${ci}].click()`);await ready('.formula-print-tool');
-  await js(`document.querySelector('.formula-print-tool details').open=true;document.querySelector('.formula-print-tool details .primary').click()`);await ready('.fp-paper');
-  const all=await js(`({rows:document.querySelectorAll('.fp-paper .fp-row').length,source:document.querySelectorAll('.formula-grid .ref-items>div').length,pages:document.querySelectorAll('.fp-paper').length,disabled:document.querySelector('.fp-toolbar .primary').disabled,status:document.querySelector('[role=status]').textContent})`);
-  assert.equal(all.rows,all.source-1,'Only the explicit worked example/navigation omission is allowed');assert.equal(all.pages,2,'Full course must fit two pages');assert.equal(all.disabled,false);
-  const fullBounds=await js(`([...document.querySelectorAll('.fp-paper .fp-column,.fp-paper header')].filter(e=>e.scrollWidth>e.clientWidth+1||e.closest('.fp-columns')&&e.getBoundingClientRect().height>e.parentElement.clientHeight+1).map(e=>e.textContent))`);assert.deepEqual(fullBounds,[],'Full-course content stays in its columns/header');
-  const mixedLayout=await js(`({constantCols:getComputedStyle(document.querySelector('.fp-paper .fp-constant-grid')).gridTemplateColumns.split(' ').length,constantRows:document.querySelectorAll('.fp-paper .fp-constant-grid .fp-row').length,formulaFont:parseFloat(getComputedStyle(document.querySelector('.fp-paper .fp-columns .chip')).fontSize),labelFont:parseFloat(getComputedStyle(document.querySelector('.fp-paper .fp-columns .fp-label')).fontSize),rule:parseFloat(getComputedStyle(document.querySelector('.fp-paper h2')).borderTopWidth),pageBottom:[...document.querySelectorAll('.fp-paper')].map(p=>[...p.querySelectorAll('.fp-row')].every(r=>r.getBoundingClientRect().bottom<=p.getBoundingClientRect().bottom-25))})`);
-  assert.equal(mixedLayout.constantCols,3);assert.equal(mixedLayout.constantRows,14);assert.ok(mixedLayout.formulaFont>=16);assert.ok(mixedLayout.labelFont>=15.3);assert.ok(mixedLayout.rule>0);assert.ok(mixedLayout.pageBottom.every(Boolean));
-  assert.equal(await js(`document.querySelectorAll('.fp-paper>header').length`),0,'No repeated course/scope header');
-  assert.ok(await js(`document.querySelectorAll('.fp-paper .fp-side-by-side').length`)>0,'Short items share horizontal rows');
-  const fullPDF=Buffer.from((await call('Page.printToPDF',{printBackground:true,preferCSSPageSize:true,displayHeaderFooter:false})).data,'base64');assert.equal((fullPDF.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length,2,'Full-course actual PDF is two pages');
-  if(screenshots)await (await import('node:fs/promises')).writeFile(path.join(screenshots,'packed-full-'+ci+'.pdf'),fullPDF);
-  // Synthetic future overflow must fail closed, never clip or silently drop formulas.
-  await js(`document.head.insertAdjacentHTML('beforeend','<style id=print-stress>.fp-measure{height:100mm!important}</style>');document.querySelector('.fp-constants input').click()`);await ready('.fp-overflow');assert.equal(await js(`document.querySelector('.fp-toolbar .primary').disabled`),true);
-  await js(`document.getElementById('print-stress').remove();document.querySelector('.fp-constants input').click()`);await ready('.fp-status');
-  await js(`document.querySelector('.fp-toolbar').scrollIntoView({block:'center'})`);await shot('compact-full-picker-'+ci);
-  const chosen=ci===0?['P2','P9']:['G1','G2'];
-  await js(`document.querySelectorAll('.fp-topic-picker input').forEach(e=>{const keep=${JSON.stringify(chosen)}.includes(e.parentElement.querySelector('bdi').textContent);if(e.checked!==keep)e.click()})`);await ready('.fp-status');
-  const fit=await js(`(()=>{const papers=[...document.querySelectorAll('.fp-paper')],source=${JSON.stringify(chosen)}.map(id=>document.getElementById('ref-'+id).querySelectorAll('.ref-items>div').length).reduce((a,b)=>a+b,0)+document.querySelectorAll('#ref-constants .ref-items>div').length;return {pages:papers.length,rows:document.querySelectorAll('.fp-paper .fp-row').length,source,disabled:document.querySelector('.fp-toolbar .primary').disabled,fonts:[...document.querySelectorAll('.fp-paper .fp-note,.fp-paper .chip,.fp-paper .fp-label')].map(e=>parseFloat(getComputedStyle(e).fontSize)),clipped:[...document.querySelectorAll('.fp-paper .fp-column')].filter(e=>e.scrollWidth>e.clientWidth+1||e.getBoundingClientRect().height>e.parentElement.clientHeight+1).map(e=>e.textContent),headings:[...document.querySelectorAll('.fp-paper h2')].map(e=>e.textContent)}})()`);
-  assert.equal(fit.pages,2);assert.equal(fit.rows,fit.source-(ci===0?1:0));assert.equal(fit.disabled,false);assert.ok(Math.min(...fit.fonts)>=14);assert.deepEqual(fit.clipped,[]);assert.ok(fit.headings.every(t=>chosen.some(id=>t.includes(id+' '))||t.includes('קבועים')));
-  // Actual Chromium print engine, not only screen CSS. Page objects are uncompressed PDF dictionaries.
-  const pdf=Buffer.from((await call('Page.printToPDF',{printBackground:true,preferCSSPageSize:true,displayHeaderFooter:false})).data,'base64');
-  assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g)||[]).length,2,'PDF must contain exactly two pages');
-  if(screenshots)await (await import('node:fs/promises')).writeFile(path.join(screenshots,'formula-print-course-'+ci+'.pdf'),pdf);
-  // Removing constants removes all their rows and keeps source ordering.
-  await js(`document.querySelector('.fp-constants input').click()`);await ready('.fp-status');
-  assert.equal(await js(`document.querySelectorAll('.fp-paper .fp-row').length`),fit.source-14-(ci===0?1:0));
-  assert.equal(await js(`document.querySelector('.fp-paper-scroll').textContent.includes('קבועים וערכי המרה')`),false);
-  await js(`document.querySelector('.fp-constants input').click()`);await ready('.fp-status');
-  for(const width of [1280,390,320]){
-   await call('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:false});
-   await js(`document.querySelector('.formula-print-tool').scrollIntoView({block:'start'});new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))`);
-   assert.ok(await js('document.documentElement.scrollWidth<=innerWidth+1'),'Picker and paper scroll must not widen document');
-   assert.ok(await js(`[...document.querySelectorAll('.fp-topic-picker label,.formula-print-tool button')].filter(e=>e.getBoundingClientRect().height).every(e=>e.getBoundingClientRect().height>=44)`));
-   await shot('formula-print-selected-'+ci+'-'+width);
+ // The five course references are on-screen lists. The separate Quiz 2 route owns its static PDF.
+ async function formulaReferenceChecks(){
+  await call('Page.navigate',{url:origin+'/chemistry/index.html#/references/formulas'});await ready('.formula-grid');
+  const storage=await js('JSON.stringify({...localStorage})');
+  const count=await js(`document.querySelectorAll('.ref-tabs [role=tab]').length`);
+  assert.equal(count,5);
+  const cmp=(a,b)=>a.localeCompare(b,'en',{numeric:true});
+  for(const width of [320,390,1280]){
+   await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
+   for(let i=0;i<count;i++){
+    await js(`document.querySelectorAll('.ref-tabs [role=tab]')[${i}].click()`);
+    await ready(`.ref-tabs [role=tab]:nth-child(${i+1})[aria-selected=true]`);
+    const state=await js(`({
+     ids:[...document.querySelectorAll('.formula-grid .ref-topic h2 .ref-id')].map(x=>x.textContent.trim()),
+     nav:[...document.querySelectorAll('.ref-nav button:not(:last-child) .ref-id')].map(x=>x.textContent.trim()),
+     constants:document.querySelectorAll('#ref-constants .ref-items>div').length,
+     generated:!!document.querySelector('.formula-print-tool,.fp-paper,.fp-measure'),
+     staticSheet:!!document.querySelector('a[href="#references/inorganic-quiz2-sheet"]'),
+     overflow:document.documentElement.scrollWidth>innerWidth+1
+    })`);
+    assert.ok(state.ids.length>0&&state.ids.every(id=>/^[A-Z]+[0-9]+$/.test(id)));
+    assert.deepEqual(state.ids,[...state.ids].sort(cmp));assert.deepEqual(state.nav,state.ids);
+    assert.equal(state.constants,14);assert.equal(state.generated,false);assert.equal(state.overflow,false);
+    if(state.ids[0]==='P1'){assert.equal(state.ids.at(-1),'P17');assert.equal(state.staticSheet,true);if(width===390)await shot('ordered-inorganic-references-390');}
+   }
   }
-  // Empty selection never enables a blank print, and close exits the print-only view.
-  await js(`document.querySelectorAll('.fp-select-actions button')[1].click();document.querySelector('.fp-constants input').click()`);await ready('.fp-overflow');
-  assert.equal(await js(`document.querySelector('.fp-toolbar .primary').disabled`),true);
-  await js(`document.querySelector('.fp-toolbar button').click()`);assert.equal(await js(`!!document.querySelector('.fp-paper-scroll')`),false);
+  assert.equal(await js('JSON.stringify({...localStorage})'),storage);
+  for(const [course,topic] of [['84101','G3'],['nuclear','E3']]){
+   await call('Page.navigate',{url:origin+`/chemistry/index.html#course/${course}/${topic}`});await ready('.tabs');
+   await js(`Array.from(document.querySelectorAll('.tabs button')).find(b=>b.textContent.includes('נוסחאות')).click()`);
+   const link=`.lesson-main a[href="#references/formulas/${course}"]`;
+   await ready(link);
+   assert.ok(await js(`document.querySelector(${JSON.stringify(link)}).textContent.includes('לרשימת הנוסחאות')`));
+   await js(`document.querySelector(${JSON.stringify(link)}).click()`);await ready('.formula-grid');
+   assert.equal(await js('location.hash'),`#references/formulas/${course}`);
+  }
+  console.log('Formula references passed: five numerically ordered courses at 320/390/1280, matching navigation, constants, no dynamic PDF UI or layout, unchanged progress, and lesson links reopen their own course.');
  }
- assert.equal(await js('JSON.stringify({...localStorage})'),formulaStorage);
- console.log('Formula print gates passed: both full courses fit, explicit compact rows, synthetic overflow, 12pt formulas, three-column constants, section rules, actual two-page PDF, constants toggle, empty selection, 320/390/1280 picker, unchanged progress.');
+ async function inorganicQuiz2SheetChecks(){
+  await call('Page.navigate',{url:origin+'/chemistry/index.html#/references/formulas/84102'});
+  const entry='a[href="#references/inorganic-quiz2-sheet"]';
+  await ready(entry);
+  await js(`document.querySelector(${JSON.stringify(entry)}).click()`);
+  await ready('.iq2-sheet');
+  const download=await js(`(async()=>{const link=document.querySelector('.iq2-download');const response=await fetch(link.href);const bytes=await response.arrayBuffer();const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');return {path:new URL(link.href).pathname,name:link.download,status:response.status,hash}})()`);
+  const {createHash}=await import('node:crypto');
+  const expectedPdf=await readFile(path.join(root,'public','formula-sheets','inorganic-quiz2.pdf'));
+  assert.deepEqual(download,{path:'/chemistry/formula-sheets/inorganic-quiz2.pdf',name:'inorganic-quiz2.pdf',status:200,hash:createHash('sha256').update(expectedPdf).digest('hex')});
+  for(const width of [320,390,1280]){
+   await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});
+   const state=await js(`(()=>{const columns=[...document.querySelectorAll('.iq2-columns')];return {
+    root:document.documentElement.scrollWidth,width:innerWidth,pages:columns.length,
+    columns:columns.map(e=>getComputedStyle(e).gridTemplateColumns.split(' ').length),
+    cells:[...document.querySelectorAll('.iq2-sheet td,.iq2-sheet th')].every(e=>e.scrollWidth<=e.clientWidth+1),
+    links:[...document.querySelectorAll('.iq2-controls a')].map(e=>e.getBoundingClientRect().height)
+   }})()`);
+   assert.equal(state.width,width);
+   assert.ok(state.root<=width+1&&state.cells,JSON.stringify(state));
+   assert.equal(state.pages,2);
+   assert.deepEqual(state.columns,width<600?[1,1]:[3,3]);
+   assert.ok(state.links.every(h=>h>=44));
+   await shot('inorganic-quiz2-'+width);
+   if(width===390){await js(`document.querySelector('.iq2-sheet table:nth-of-type(2)').scrollIntoView({block:'start'})`);await shot('inorganic-quiz2-tables-'+width);await js('scrollTo(0,0)')}
+  }
+  const pdf=Buffer.from((await call('Page.printToPDF',{printBackground:true,preferCSSPageSize:true,displayHeaderFooter:false})).data,'base64');
+  const pdfStructure=pdf.toString('latin1');
+  assert.equal((pdfStructure.match(/\/Type\s*\/Page\b/g)||[]).length,2,'actual print must be two pages');
+  const boxes=[...pdfStructure.matchAll(/\/MediaBox\s*\[0 0 ([\d.]+) ([\d.]+)\]/g)];
+  assert.equal(boxes.length,2);
+  assert.ok(boxes.every(([,w,h])=>Math.abs(Number(w)-842)<2&&Math.abs(Number(h)-595)<2),'both print pages must be A4 landscape');
+  if(screenshots)await (await import('node:fs/promises')).writeFile(path.join(screenshots,'inorganic-quiz2-print.pdf'),pdf);
+  console.log('Inorganic Quiz 2 sheet passed: course link, exact served PDF, 320/390/1280 layouts, visible tables and two printed landscape A4 pages.');
  }
- if(printOnly){
-  await formulaPrintChecks();
+ async function lessonToolChecks(){
+  const enter=async(key,code)=>{
+   const params={key,code:key,windowsVirtualKeyCode:code,nativeVirtualKeyCode:code};
+   await call('Input.dispatchKeyEvent',{type:'keyDown',...params,...(key==='Enter'?{text:'\r',unmodifiedText:'\r'}:{})});
+   await call('Input.dispatchKeyEvent',{type:'keyUp',...params});
+  };
+  const lesson=(course,topic,tab='theory')=>`/chemistry/index.html#course/${course}/${topic}/${tab}`;
+  const chips='.tl-chips[aria-label="כלים לנושא"] .tl-chip';
+  const activate=async(title,touch)=>{
+   const p=await js(`(()=>{const chip=[...document.querySelectorAll(${JSON.stringify(chips)})].find(e=>e.textContent.trim()===${JSON.stringify(title)});if(!chip)return null;if(!${touch}){chip.focus();return true}chip.scrollIntoView({block:'center'});return new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>{const r=chip.getBoundingClientRect();resolve({x:r.x+r.width/2,y:r.y+r.height/2})})))})()`);
+   assert.ok(p,'Missing tool chip: '+title);
+   if(touch){await call('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[p]});await call('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});}
+   else await enter('Enter',13);
+  };
+  const landed=async(tool)=>{
+   const selector=`[data-course-figure="${tool.figure}"]`;
+   await ready(selector);
+   for(let i=0;i<40;i++){
+    if(await js(`(()=>{const f=document.querySelector(${JSON.stringify(selector)}),r=f.getBoundingClientRect(),chrome=document.querySelector('.header').getBoundingClientRect();return f.matches(':focus')&&r.top>=Math.max(0,chrome.bottom)-2&&r.top<Math.max(0,chrome.bottom)+64&&r.bottom>chrome.bottom})()`))return;
+    await new Promise(r=>setTimeout(r,50));
+   }
+   const state=await js(`(()=>{const f=document.querySelector(${JSON.stringify(selector)}),r=f.getBoundingClientRect();return {focus:document.activeElement?.outerHTML.slice(0,170),target:f.id,y:scrollY,top:r.top,bottom:r.bottom,header:document.querySelector('.header').getBoundingClientRect().bottom}})()`);
+   assert.fail(tool.id+' did not focus and scroll to its exact lesson figure: '+JSON.stringify(state));
+  };
+  const inline=TOOL_LINKS.filter(tool=>tool.kind==='figure');
+  const ph=inline.find(tool=>tool.id==='ph-weak-acid-tool');
+  await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+  await call('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
+  const phRoute=origin+lesson('general-chemistry-2','E4');
+  await call('Page.navigate',{url:phRoute});await ready('.topic-sidebar-trigger');
+  // The calculator itself works in the lesson even without using its chip.
+  const pKa='[data-course-figure="ph-weak-acid-tool"] [data-param="pka"]';
+  await ready(pKa);
+  const output=()=>js(`document.querySelector('[data-course-figure="ph-weak-acid-tool"] [data-figure-output="artwork"]').getAttribute('aria-label')`);
+  const before=await output();
+  await js(`document.querySelector(${JSON.stringify(pKa)}).focus()`);
+  await enter('Home',36);
+  assert.match(await output(),/pKa 1,/);
+  assert.notEqual((await output()).match(/pH: ([\d.]+)/)?.[1],before.match(/pH: ([\d.]+)/)?.[1],'pH changes after adjusting pKa directly');
+  console.log('Weak-acid calculator responds when its controls are reached directly.');
+  await js('window.scrollTo(0,0)');
+  await activate(ph.title,true);await landed(ph);await shot('weak-acid-calculator-after-tap');
+  // Cold open on Worked, before the lazy-loaded Theory figures have mounted.
+  const worked=origin+'/chemistry/index.html?lesson-tools=worked#course/general-chemistry-2/E4/worked/1';
+  await call('Page.navigate',{url:worked});await ready('.worked');
+  // Let the initial /worked/1 alignment finish before measuring the chip's touch target.
+  await js('new Promise(resolve=>{let n=8;const tick=()=>n--?requestAnimationFrame(tick):resolve();tick()})');
+  assert.equal(await js(`!!document.querySelector('[data-course-figure="ph-weak-acid-tool"]')`),false);
+  await activate(ph.title,true);await landed(ph);
+  assert.equal(await js('location.href'),worked,'local jump should not add a history entry');
+  await call('Emulation.setTouchEmulationEnabled',{enabled:false});
+  await call('Emulation.setDeviceMetricsOverride',{width:1280,height:900,deviceScaleFactor:1,mobile:false});
+  for(const tool of inline)for(const {course,topic} of tool.topics){
+   const url=origin+lesson(course,topic);
+   await call('Page.navigate',{url});await ready(`[data-course-figure="${tool.figure}"]`);
+   await activate(tool.title,false);await landed(tool);
+   assert.equal(await js('location.href'),url);
+  }
+  for(const tool of TOOL_LINKS.filter(tool=>tool.kind==='app'))for(const {course,topic} of tool.topics){
+   await call('Page.navigate',{url:origin+lesson(course,topic)});await ready(chips);
+   const route=await js(`document.querySelector('.tl-chips a[href="#/tools/${tool.id}"]')?.getAttribute('href')`);
+   assert.equal(route,'#/tools/'+tool.id);
+   await activate(tool.title,false);
+   const opened=await js(`new Promise(resolve=>{const check=n=>{const parts=location.hash.replace(/^#\\/?/,'').split('/');if(parts[0]==='tools'&&parts[1]===${JSON.stringify(tool.id)}&&document.querySelector('.tools-page .tl-chips'))return resolve(true);if(!n)return resolve(false);setTimeout(()=>check(n-1),50)};check(100)})`);
+   assert.ok(opened,tool.id+' did not open from '+course+'/'+topic);
+  }
+  console.log(`Lesson tool gates passed: ${inline.length} inline figures and all standalone-tool links; touch and keyboard; same-tab and cold Worked-to-Theory jump.`);
+ }
+ if(formulaReferencesOnly){
+  await formulaReferenceChecks();
  }else if(tableOnly){
   await tableViewChecks();
+ }else if(quizSheetOnly){
+  await inorganicQuiz2SheetChecks();
+ }else if(lessonToolsOnly){
+  await lessonToolChecks();
  }else{
+ await lessonToolChecks();
+ await inorganicQuiz2SheetChecks();
  // The sticky footer must reach the viewport edge at the end of the document,
  // where clearance for the floating controls used to pull it 104px upward.
  const footerLesson='course/general-chemistry-2/E11';
@@ -225,9 +327,9 @@ try{
    if(topicRoute)await ready('.topic-sidebar-trigger');
    const compactNavigation=width<=700||(topicRoute&&width<=1100);
    const navigation=await js(`(()=>{const buttons=[...document.querySelectorAll('.header-tools>.quiet')];return buttons.map(e=>{const r=e.getBoundingClientRect();return {text:e.textContent,display:getComputedStyle(e).display,font:parseFloat(getComputedStyle(e).fontSize),width:r.width,height:r.height,disabled:e.disabled}})})()`);
-   assert.deepEqual(navigation.map(n=>n.text),route.startsWith('course/')?['כל הקורסים','יום לימוד','כלים','מקראות','על המעבדה']:['יום לימוד','כלים','מקראות','על המעבדה'],'All route-appropriate navigation buttons must exist');
+   assert.deepEqual(navigation.map(n=>n.text),route.startsWith('course/')?['כל הקורסים','כלים','מקראות','על המעבדה']:['כלים','מקראות','על המעבדה'],'All route-appropriate navigation buttons must exist');
    if(compactNavigation){const more=await js(`(()=>{const b=document.querySelector('.hd-more-btn');const r=b&&b.getBoundingClientRect();return b?{h:r.height,w:r.width,font:parseFloat(getComputedStyle(b).fontSize)}:null})()`);assert.ok(more&&more.w>0&&more.h>=44&&(width>700||more.font>=18),'compact bar has a reachable More button and preserves phone text size '+JSON.stringify({width,route,more}))}
-   for(const n of navigation){if(compactNavigation&&n.text!=='יום לימוד'&&n.text!=='כלים'){assert.equal(n.display,'none','secondary entries live in More in the compact header');continue}assert.notEqual(n.display,'none',JSON.stringify({viewport:width,route,...n}));assert.ok(n.width>0&&n.height>=44&&!n.disabled,JSON.stringify({viewport:width,route,...n}));if(width<=520)assert.ok(n.font>=18,JSON.stringify({viewport:width,route,...n}))}
+   for(const n of navigation){if(compactNavigation&&n.text!=='כלים'){assert.equal(n.display,'none','secondary entries live in More in the compact header');continue}assert.notEqual(n.display,'none',JSON.stringify({viewport:width,route,...n}));assert.ok(n.width>0&&n.height>=44&&!n.disabled,JSON.stringify({viewport:width,route,...n}));if(width<=520)assert.ok(n.font>=18,JSON.stringify({viewport:width,route,...n}))}
    const geometry=await js(`(()=>{const visible=e=>e&&e.getClientRects().length>0;const nodes=[document.querySelector('.brand'),document.querySelector('.avatar-wrap'),...document.querySelectorAll('.header-tools>.quiet,.topic-sidebar-trigger,.hd-more-btn')].filter(visible);return {width:innerWidth,scroll:document.documentElement.scrollWidth,rects:nodes.map(e=>{const r=e.getBoundingClientRect();return {label:e.textContent,left:r.left,right:r.right,top:r.top,bottom:r.bottom,font:parseFloat(getComputedStyle(e).fontSize)}}),header:document.querySelector('.header').getBoundingClientRect().bottom,footer:document.querySelector('.site-footer').getBoundingClientRect().bottom}})()`);
    for(const r of geometry.rects){assert.ok(r.left>=-1&&r.right<=width+1,JSON.stringify({width,route,...r}));assert.ok(r.bottom<=geometry.header+1)}
    assert.ok(geometry.scroll<=width+1,JSON.stringify({width,route,scroll:geometry.scroll}));
@@ -292,13 +394,6 @@ try{
  // Optional local partition keeps the same default CI gate intact.
  const matrixOnly=process.env.BROWSER_MATRIX_ONLY;assert.ok([undefined,'1'].includes(matrixOnly),'Unknown local matrix mode');
  if(!matrixOnly){
- // The task form and its course filter follow the same catalogue as the site picker.
- await call('Emulation.setDeviceMetricsOverride',{width:320,height:844,deviceScaleFactor:1,mobile:false});
- await call('Page.navigate',{url:origin+'/chemistry/index.html#/study-day'});await ready('.sd-form select');
- const taskCourseOptions=[...data.courses.filter(c=>c.topics?.length).map(c=>[c.id,c.name]),['general','כללי']];
- const studyDayCourseOptions=await js(`['.sd-form .sd-course-select','.sd-filters select'].map(sel=>[...document.querySelector(sel).options].map(o=>[o.value,o.textContent]))`);
- assert.deepEqual(studyDayCourseOptions[0],taskCourseOptions);
- assert.deepEqual(studyDayCourseOptions[1].slice(1),taskCourseOptions);
  // SS6 source-coverage figures on the real production route: identity, order, captions/caveats and zoom-control clearance (independent review ecc75edc item 5). Scoped to the two phone widths the review covered.
  for(const [width,height] of [[320,800],[390,800]]){
   await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
@@ -772,7 +867,7 @@ try{
   assert.equal(await js(`JSON.stringify({...localStorage})`),snap.storage);
  }
  console.log('Formula-only preview gates passed:2columns1000/1280,1column320/390/820,both courses,18px minimum, no chip/page overflow, unchanged storage.');
- if(deepTest('print'))await formulaPrintChecks();
+ if(deepTest('print'))await formulaReferenceChecks();
  else console.log('Print PDF pack not selected; offline print preview still runs in test-pwa.');
  // Top-bar ranked search: trigger geometry, palette bounds, ranked results, keyboard flow and empty state.
  for(const [width,height] of [[320,800],[390,800],[1280,900]]){
@@ -889,7 +984,7 @@ try{
  }
 }finally{ws?.close();chrome.kill();server.close();await rm(profile,{recursive:true,force:true,maxRetries:5,retryDelay:200})}
 
-if(!printOnly&&!tableOnly){
+if(!formulaReferencesOnly&&!tableOnly&&!quizSheetOnly&&!lessonToolsOnly){
 // Planner browser checks run as part of the same CI step (package.json is bound by coverage reviews, so it stays untouched).
 await import('./test-planner.mjs');
 // The local matrix partitions exercise the same independent drawer suite separately.

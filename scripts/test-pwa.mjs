@@ -93,6 +93,13 @@ const shot=async name=>{if(out)await writeFile(path.join(out,name+'.png'),Buffer
  await leave();await js(`localStorage.setItem('spectra-last-view',JSON.stringify({route:'course/84102/P99',y:0}));true`);
  await navigate('');await wait(`!!document.querySelector('.header')`);
  assert.equal(await js(`location.hash.replace('#','')`),'','A removed topic falls back to the home page');assert.equal(await js(`!!document.querySelector('.pwa-back')`),false,'No back button on the home page');
+ // Retired Study Day bookmarks use the normal invalid-route fallback;
+ // an installed app must not reopen a remembered Study Day screen either.
+ await fresh('#study-day');await wait(`!!document.querySelector('.course-picker .warning')`);
+ assert.equal(await js(`!!document.querySelector('.course-selection')`),true);
+ await leave();await js(`localStorage.setItem('spectra-last-view',JSON.stringify({route:'study-day',y:400}));true`);
+ await navigate('');await wait(`!!document.querySelector('.course-picker')`);
+ assert.equal(await hashNow(),'','Retired Study Day is no longer restorable');
  await fresh('#course/84102');await wait(`!!document.querySelector('.pwa-back')`);
  await js(`location.hash='course/84102/P7';true`);await wait(`document.querySelector('.theory')?.textContent.length>100`);
  await js(`document.querySelector('.pwa-back').click();true`);await wait(`location.hash==='#course/84102'`);
@@ -114,10 +121,14 @@ const shot=async name=>{if(out)await writeFile(path.join(out,name+'.png'),Buffer
  await shot('iphone-offline-solid-state-quiz2');
  await navigate('#references/periodic');await wait(`document.querySelectorAll('.pt-cell[aria-label]').length===118`);
  await navigate('#references/formulas');await wait(`!!document.querySelector('#ref-P9')`);
- await js(`document.querySelector('.formula-print-tool details').open=true;document.querySelector('.formula-print-tool details .primary').click()`);await wait(`document.querySelectorAll('.fp-paper').length===2`);
- assert.equal(await js(`document.querySelector('.fp-toolbar .primary').disabled`),false);
- assert.equal(await js(`document.querySelectorAll('.fp-paper .fp-row').length`),98,'The offline print preview must include every compact row and constant');
- assert.ok(await js(`Array.from(document.querySelectorAll('.fp-paper h2')).some(h=>h.textContent.startsWith('P17 '))`),'P17 must be included in the default print selection');
+ assert.ok(await js(`!!document.querySelector('#ref-P17') && !document.querySelector('.formula-print-tool,.fp-paper,.fp-measure')`),'Offline references retain all topics without dynamic PDF generation');
+ assert.equal(await js(`document.querySelectorAll('#ref-constants .ref-items>div').length`),14);
+ await navigate('#references/inorganic-quiz2-sheet');await wait(`!!document.querySelector('.iq2-download')`);
+ const diskPdf=await readFile(path.join(root,'formula-sheets','inorganic-quiz2.pdf'));
+ const {createHash}=await import('node:crypto');
+ const offlinePdf=await js(`return (async()=>{const res=await fetch(document.querySelector('.iq2-download').href),buffer=await res.arrayBuffer();return {ok:res.ok,hex:[...new Uint8Array(await crypto.subtle.digest('SHA-256',buffer))].map(b=>b.toString(16).padStart(2,'0')).join('')}})()`);
+ assert.deepEqual(offlinePdf,{ok:true,hex:createHash('sha256').update(diskPdf).digest('hex')});
+ await navigate('#references/formulas');await wait(`!!document.querySelector('#ref-P9')`);
  await js(`document.querySelectorAll('.ref-tabs button')[1].click()`);await wait(`!!document.querySelector('#ref-G16')`);
  assert.equal(await js(`localStorage.getItem('spectra-course-84102-progress-v1')`),progress);
  await openOffline();await shot('iphone-offline-status');await js(`document.querySelector('.ra-close').click();true`);
@@ -158,14 +169,13 @@ const shot=async name=>{if(out)await writeFile(path.join(out,name+'.png'),Buffer
    for(const cls of ['topic-sidebar-trigger','search-trigger','pwa-update-trigger'])assert.ok(fit.controls.some(c=>String(c).split(' ').includes(cls)),context);
    if(w<=1240){
     assert.ok(fit.controls.some(c=>c.includes('hd-more-btn')),context);
-    assert.ok(!fit.controls.some(c=>c.includes('hd-study-day')),context);
     if(w===320||w===390||w===521){
      await click('.hd-more-btn');await wait(`!!document.querySelector('.hd-more-panel')`);
      const labels=await js(`[...document.querySelectorAll('.hd-more-item')].filter(e=>e.getClientRects().length).map(e=>e.innerText)`);
-     for(const label of ['יום לימוד','כל הקורסים','מקראות',...([320,521].includes(w)?['כלים']:[])])assert.ok(labels.includes(label),`${context}: missing ${label}`);
+     for(const label of ['כל הקורסים','מקראות',...([320,521].includes(w)?['כלים']:[])])assert.ok(labels.includes(label),`${context}: missing ${label}`);
      await key('Escape',27);await wait(`!document.querySelector('.hd-more-panel')`);
     }
-   }else assert.ok(fit.controls.some(c=>c.includes('hd-study-day'))&&fit.controls.some(c=>c.includes('course-switch')),context);
+   }else assert.ok(fit.controls.some(c=>c.includes('hd-tools'))&&fit.controls.some(c=>c.includes('course-switch')),context);
    if(![320,390,1280].includes(w))continue;
    await shot(`${theme}-${w}-update-offer`);
    await click(pwaOffer);await wait(`!!document.querySelector('${pwaDialog}')`);
@@ -250,5 +260,5 @@ const shot=async name=>{if(out)await writeFile(path.join(out,name+'.png'),Buffer
  await selectTheme('academic');assert.deepEqual(await readVersion(),fourthVersion);await shot('academic-320-app-version-updated');await closeAvatar();
  await call('Target.closeTarget',{targetId});
  await fresh(beforeTimeout[0]);assert.deepEqual(await readVersion(),fourthVersion,'Same-version reload retains the original timestamp');await closeAvatar();
- console.log('PWA PASSED: scoped complete precache, lazy bundles/images, first install readiness, offline reloads and both-course references/printing, update waits for explicit approval, stable header and controls in all themes, deferral and focus, applying, delivery failure, timeout, late activation, explicit retry, cross-tab safety, progress unchanged, automatic check throttle, actual running version timestamp across reloads and offers. Requests:',requests);
+ console.log('PWA PASSED: scoped complete precache, lazy bundles/images, first install readiness, offline reloads and both-course references and offline static Quiz 2 PDF, update waits for explicit approval, stable header and controls in all themes, deferral and focus, applying, delivery failure, timeout, late activation, explicit retry, cross-tab safety, progress unchanged, automatic check throttle, actual running version timestamp across reloads and offers. Requests:',requests);
 }finally{peerSocket?.close();ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}

@@ -127,7 +127,7 @@ function kspToolFrame(t,{accent,params}){
   </>;
 }
 export const kspToolSpec={
-  id:'ksp-tool',duration:6,viewBox:'0 -26 560 268',
+  id:'ksp-tool',mode:'timeline',duration:6,viewBox:'0 -26 560 268',
   label:o=>`מחשבון מסיסות. סוג מלח ${Math.round(o.form)}, Ksp 10 בחזקת ${o.logk}. הכלי מחשב את המסיסות המולרית, ולמלח AB גם עם יון משותף`,
   stages:[{at:0,label:'1. סוג המלח ו-Ksp'},{at:0.1,label:'2. הפתרון של S'},{at:0.85,label:'3. המסיסות'}],
   params:[

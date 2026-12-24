@@ -1,4 +1,4 @@
-/* Narrow top bar: Study Day stays on the bar, the other entries move into the "עוד" menu. */
+/* Narrow top bar: secondary entries move into the "עוד" menu. */
 .hd-more{display:none;position:relative}
 @media(max-width:700px){
  .header .header-tools>.hd-wide{display:none!important}

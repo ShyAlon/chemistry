@@ -33,7 +33,7 @@ function polarityFrame(t,{accent,params}){
   </>;
 }
 export const polaritySpec={
-  id:'galvanic-vs-electrolytic',duration:6,viewBox:'0 -26 560 292',
+  id:'galvanic-vs-electrolytic',mode:'timeline',duration:6,viewBox:'0 -26 560 292',
   label:o=>{const d=pickPolarity(o.mode);return `${d.name}: ${d.how}. ${d.left.role} משמאל ו${d.right.role} מימין, ${d.note}.`},
   stages:[{at:0,label:'1. שתי האלקטרודות'},{at:0.1,label:'2. כיוון האלקטרונים'},{at:0.45,label:'3. התגובות'}],
   params:[{id:'mode',label:'סוג התא (1 גלווני, 2 אלקטרוליטי)',min:1,max:2,step:1,value:1}],

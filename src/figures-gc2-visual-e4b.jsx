@@ -36,7 +36,7 @@ function saltFrame(t,{accent,params}){
   </>;
 }
 export const saltSpec={
-  id:'ph-salt-ph',duration:6,viewBox:'0 -26 560 290',
+  id:'ph-salt-ph',mode:'timeline',duration:6,viewBox:'0 -26 560 290',
   label:o=>{const d=pickSalt(o.s);return `${d.salt} בריכוז 0.10 M: ${d.who}. התמיסה ${d.kindTxt}, pH ${d.pH.toFixed(2)}.`},
   stages:[{at:0,label:'1. המלח'},{at:0.1,label:'2. היון שמגיב'},{at:0.5,label:'3. התוצאה'}],
   params:[{id:'s',label:'מלח (1 עד 3)',min:1,max:3,step:1,value:2}],

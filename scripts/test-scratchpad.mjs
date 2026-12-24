@@ -266,7 +266,24 @@ try{
     await click(selector+' .fig-zoom');
     assert.equal(await js(`document.querySelector(${JSON.stringify(selector+' .fig-zoom')}).getAttribute('aria-expanded')`),'true');
     assert.ok(await clearZoom(selector),`${id}: zoom button does not cover art`);
-    assert.ok(await js(`(()=>{const e=document.querySelector(${JSON.stringify(selector+' .fig-scroll')});return e.scrollWidth>e.clientWidth})()`),`${id}: enlarged art can pan`);
+    const pan=await js(`(()=>{const f=document.querySelector(${JSON.stringify(selector)}),outer=f.querySelector('.fig-scroll'),art=f.querySelector('.anim-artwork'),e=art||outer;
+     const svg=f.querySelector('svg.fig-svg'),groups=[f.querySelector('.anim-controls'),f.querySelector('.anim-params')];
+     if(art&&!art.contains(svg))return null;
+     const outside=!!art&&groups.every(g=>g&&!art.contains(g));
+     const before=e.scrollLeft,gap=e.scrollWidth-e.clientWidth;
+     const controlsBefore=groups.map(g=>g?.getBoundingClientRect().x??null), artBefore=svg.getBoundingClientRect().x;
+     e.scrollLeft=gap/2;
+     const moved=Math.abs(e.scrollLeft-before)>1;
+     const controlsAfter=groups.map(g=>g?.getBoundingClientRect().x??null), artAfter=svg.getBoundingClientRect().x;
+     e.scrollLeft=before;
+     return {moved,gap,inner:!!art,outside,controlsBefore,controlsAfter,artBefore,artAfter,outerGap:outer.scrollWidth-outer.clientWidth};})()`);
+    assert.ok(pan&&pan.gap>0&&pan.moved,`${id}: enlarged art can pan`);
+    if(id==='mo-fill-o2family'){
+     assert.ok(pan.inner&&pan.outerGap<=1,`${id}: only the artwork container can pan`);
+     assert.ok(Math.abs(pan.artAfter-pan.artBefore)>1,`${id}: artwork moves when panned`);
+     assert.ok(pan.outside,`${id}: transport and parameters are both outside the artwork scroller`);
+     assert.ok(pan.controlsBefore.every((x,i)=>x!==null&&pan.controlsAfter[i]!==null&&Math.abs(x-pan.controlsAfter[i])<=0.5),`${id}: transport and parameters remain stationary during the pan`);
+    }
     await fits(id+' zoomed');
     if(id==='mo-co'||id==='mo-no'||(id==='orbital-guide-n2'&&route==='course/84102/P15')){
      assert.ok(await js(`(()=>{const scroller=document.querySelector(${JSON.stringify(selector+' .fig-scroll')});scroller.scrollIntoView({block:'center',behavior:'instant'});scroller.scrollLeft=(scroller.scrollWidth-scroller.clientWidth)/2;return scroller.scrollLeft>0})()`),`${id}: phone zoom pans to the middle of the diagram`);

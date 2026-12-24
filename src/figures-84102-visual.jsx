@@ -42,7 +42,7 @@ function peFrame(t,{accent,params}){
   </>;
 }
 export const peSpec={
-  id:'pe-explorer',duration:6,viewBox:'0 -26 560 340',
+  id:'pe-explorer',mode:'timeline',duration:6,viewBox:'0 -26 560 340',
   label:o=>`אפקט פוטואלקטרי. פוטון באורך גל ${Math.round(o.lam)} ננומטר ופונקציית עבודה ${o.phi.toFixed(1)} אלקטרון-וולט. ${photoelectric(o.lam,o.phi).emits?'יוצא אלקטרון עם אנרגיה קינטית '+photoelectric(o.lam,o.phi).Ek.toFixed(2)+' אלקטרון-וולט':'לא יוצא אלקטרון'}`,
   stages:[{at:0,label:'1. פוטון ופונקציית עבודה'},{at:0.1,label:'2. אנרגיית הפוטון'},{at:0.55,label:'3. מה נשאר לאלקטרון'}],
   params:[
@@ -84,7 +84,7 @@ function bohrFrame(t,{accent,params}){
   </>;
 }
 export const bohrSpec={
-  id:'bohr-jump',duration:6,viewBox:'0 -26 560 356',
+  id:'bohr-jump',mode:'timeline',duration:6,viewBox:'0 -26 560 356',
   label:o=>{const j=bohrJump(Math.round(o.ni),Math.round(o.nf));return `קפיצה באטום מימן מרמה ${Math.round(o.ni)} לרמה ${Math.round(o.nf)}. ${j.kind==='none'?'אין מעבר':(j.kind==='emit'?'פליטה':'בליעה')+' של פוטון באורך גל '+Math.round(j.lam||0)+' ננומטר בתחום '+j.region}`},
   stages:[{at:0,label:'1. הרמות'},{at:0.15,label:'2. הקפיצה'},{at:0.7,label:'3. הפוטון'}],
   params:[
@@ -115,11 +115,11 @@ function dbFrame(t,{accent,params}){
   </>;
 }
 export const dbSpec={
-  id:'debroglie-scale',duration:5,viewBox:'0 -26 560 320',
+  id:'debroglie-scale',mode:'timeline',duration:5,viewBox:'0 -26 560 320',
   label:o=>`אורך גל דה-ברויי. מסה 10 בחזקת ${o.me.toFixed(1)} קילוגרם ומהירות 10 בחזקת ${o.ve.toFixed(1)} מטר לשנייה נותנים אורך גל ${sci(deBroglie(Math.pow(10,o.me),Math.pow(10,o.ve)))} מטר`,
   stages:[{at:0,label:'1. מסה ומהירות'},{at:0.1,label:'2. אורך הגל'},{at:0.8,label:'3. השוואה לאטום'}],
   params:[
-    {id:'me',label:'מסה: החזקה של 10 בק״ג',min:-31,max:0,step:0.1,value:-30.04},
+    {id:'me',label:'מסה: החזקה של 10 בק״ג',min:-31,max:0,step:0.01,value:-30.04},
     {id:'ve',label:'מהירות: החזקה של 10 במ׳/ש׳',min:0,max:8,step:0.1,value:6}
   ],
   frame:(t,o)=>dbFrame(t,o)
@@ -149,7 +149,7 @@ function qnFrame(t,{accent,params}){
   </>;
 }
 export const qnSpec={
-  id:'qn-picker',duration:5,viewBox:'0 -26 560 290',
+  id:'qn-picker',mode:'timeline',duration:5,viewBox:'0 -26 560 290',
   label:o=>{const r=qnPick(Math.round(o.n),Math.round(o.l),Math.round(o.ml));return `בחירת מספרים קוונטיים. n ${r.n}, l ${r.l}, m ${r.ml}. האורביטל ${r.name}, ${r.orbitals} אורביטלים בתת-הקליפה ו-${r.shellOrbitals} ברמה`},
   stages:[{at:0,label:'1. בוחרים n, l ו-mₗ'},{at:0.1,label:'2. תת-הקליפה'},{at:0.7,label:'3. הספירה'}],
   params:[
@@ -179,7 +179,7 @@ function nodeFrame(t,{accent,params}){
   </>;
 }
 export const nodeSpec={
-  id:'node-counter',duration:5,viewBox:'0 -26 560 310',
+  id:'node-counter',mode:'timeline',duration:5,viewBox:'0 -26 560 310',
   label:o=>{const d=nodes(Math.round(o.n),Math.round(o.l));return `נודות של האורביטל ${d.name}: ${d.radial} רדיאליות, ${d.angular} זוויתיות, ${d.total} בסך הכול`},
   stages:[{at:0,label:'1. האורביטל'},{at:0.1,label:'2. הנודות מופיעות'},{at:0.75,label:'3. הספירה'}],
   params:[
@@ -225,7 +225,7 @@ function fillFrame(t,{accent,params}){
   </>;
 }
 export const fillSpec={
-  id:'fill-walk',duration:7,viewBox:'0 -26 560 262',
+  id:'fill-walk',mode:'timeline',duration:7,viewBox:'0 -26 560 262',
   label:o=>`אכלוס אורביטלים ליסוד מספר ${Math.round(o.Z)}: ${fillText(Math.round(o.Z))}`,
   stages:[{at:0,label:'1. בוחרים יסוד'},{at:0.1,label:'2. האלקטרונים נכנסים'},{at:0.85,label:'3. הקונפיגורציה'}],
   params:[{id:'Z',label:'מספר אטומי Z',min:1,max:36,step:1,value:24}],
@@ -257,7 +257,7 @@ function zeffFrame(t,{accent,params}){
   </>;
 }
 export const zeffSpec={
-  id:'zeff-slater',duration:5,viewBox:'0 -26 560 260',
+  id:'zeff-slater',mode:'timeline',duration:5,viewBox:'0 -26 560 260',
   label:o=>{const d=slaterZeff(Math.round(o.Z));return `מיסוך ביסוד מספר ${d.Z}: מיסוך S בערך ${d.S.toFixed(2)} ומטען אפקטיבי Z_eff בערך ${d.Zeff.toFixed(2)}`},
   stages:[{at:0,label:'1. מטען הגרעין Z'},{at:0.1,label:'2. המיסוך S'},{at:0.55,label:'3. מה נשאר: Z_eff'}],
   params:[{id:'Z',label:'מספר אטומי Z',min:3,max:18,step:1,value:11}],
@@ -283,7 +283,7 @@ function jumpFrame(t,{accent,params}){
   </>;
 }
 export const jumpSpec={
-  id:'ie-jump-group',duration:5,viewBox:'0 -26 560 380',
+  id:'ie-jump-group',mode:'timeline',duration:5,viewBox:'0 -26 560 380',
   label:o=>{const g=jumpGroup(Math.round(o.k));return `קפיצה באנרגיות היינון העוקבות אחרי ההוצאה ה-${g.k} מראה ${g.k} אלקטרוני ערכיות, טור ${g.group}`},
   stages:[{at:0,label:'1. אנרגיות יינון עוקבות'},{at:0.1,label:'2. הקפיצה'},{at:0.7,label:'3. הטור'}],
   params:[{id:'k',label:'איפה הקפיצה: אחרי איזו הוצאה',min:1,max:8,step:1,value:3}],
@@ -310,7 +310,7 @@ function xpsFrame(t,{accent,params}){
   </>;
 }
 export const xpsSpec={
-  id:'xps-builder',duration:5,viewBox:'0 -26 560 360',
+  id:'xps-builder',mode:'timeline',duration:5,viewBox:'0 -26 560 360',
   label:o=>{const Z=Math.round(o.Z),pk=xpsPeaks(Z);return `ספקטרום XPS של היסוד מספר ${Z}: ${pk.length} פסגות, תתי-קליפות ${pk.map(d=>d.sub+' עם '+d.count+' אלקטרונים').join(', ')}`},
   stages:[{at:0,label:'1. בוחרים יסוד'},{at:0.1,label:'2. הפסגות'},{at:0.8,label:'3. הספירה'}],
   params:[{id:'Z',label:'מספר אטומי Z',min:3,max:18,step:1,value:12}],
@@ -340,7 +340,7 @@ function eaFrame(t,{accent,params}){
   </>;
 }
 export const eaSpec={
-  id:'ea-sign',duration:5,viewBox:'0 -26 560 330',
+  id:'ea-sign',mode:'timeline',duration:5,viewBox:'0 -26 560 330',
   label:o=>{const d=eaSign(Math.round(o.dE));return `קליטת אלקטרון עם שינוי אנרגיה ${d.dE} קילוג'אול למול. בהגדרה שבה הזיקה האלקטרונית הפוכה לשינוי האנרגיה היא ${d.course}, ובמוסכמה האחרת ${d.other}`},
   stages:[{at:0,label:'1. התהליך'},{at:0.1,label:'2. שינוי האנרגיה'},{at:0.6,label:'3. שתי המוסכמות'}],
   params:[{id:'dE',label:'ΔE בקילוג׳אול למול',min:-400,max:100,step:1,value:-349}],
@@ -374,7 +374,7 @@ function ionFrame(t,{accent,params}){
   </>;
 }
 export const ionSpec={
-  id:'ion-radius-picker',duration:5,viewBox:'0 -26 560 370',
+  id:'ion-radius-picker',mode:'timeline',duration:5,viewBox:'0 -26 560 370',
   label:o=>{const d=ionPick(Math.round(o.g),Math.round(o.m));return `רדיוס האטום ${d.sym} הוא ${d.atom} pm ורדיוס היון ${d.ionName} הוא ${d.ion} pm: ${d.charge>0?'הקטיון קטן':'האניון גדול'} מהאטום`},
   stages:[{at:0,label:'1. האטום'},{at:0.1,label:'2. היון'},{at:0.6,label:'3. ההשוואה'}],
   params:[
@@ -407,10 +407,10 @@ function bandFrame(t,{accent,params}){
   </>;
 }
 export const bandSpec={
-  id:'band-gap-picker',duration:5,viewBox:'0 -26 560 360',
+  id:'band-gap-picker',mode:'timeline',duration:5,viewBox:'0 -26 560 360',
   label:o=>{const c=bandClass(o.Eg);return `פער אנרגיה של ${Number(o.Eg).toFixed(2)} אלקטרון־וולט: ${c==='metal'?'אין פער, החומר מתכת':c==='semi'?'פער קטן, החומר מוליך למחצה':'פער גדול, החומר מבודד'}.`},
   stages:[{at:0,label:'1. הפסים'},{at:0.1,label:'2. הפער'},{at:0.6,label:'3. הסיווג'}],
-  params:[{id:'Eg',label:'הפער Eg ב-eV',min:0,max:6,step:0.05,value:0.67}],
+  params:[{id:'Eg',label:'הפער Eg ב-eV',min:0,max:6,step:0.01,value:0.67}],
   frame:(t,o)=>bandFrame(t,o)
 };
 export const BandGapPicker=({accent})=><AnimatedFigure spec={bandSpec} accent={accent}/>;
@@ -436,7 +436,7 @@ function photonFrame(t,{accent,params}){
   </>;
 }
 export const photonSpec={
-  id:'photon-gap-picker',duration:6,viewBox:'0 -26 560 320',
+  id:'photon-gap-picker',mode:'timeline',duration:6,viewBox:'0 -26 560 320',
   label:o=>{const d=photonGap(o.lam,o.Eg);return d.abs?`פוטון של ${d.E.toFixed(2)} אלקטרון־וולט נבלע: ${d.heat.toFixed(2)} נפלטים כחום ופליטה אפשרית ב-${d.emitNm.toFixed(0)} ננומטר.`:`פוטון של ${d.E.toFixed(2)} אלקטרון־וולט קטן מהפער ${Number(o.Eg).toFixed(2)} ולכן לא נבלע.`},
   stages:[{at:0,label:'1. הפוטון'},{at:0.1,label:'2. עירור'},{at:0.45,label:'3. חום'},{at:0.7,label:'4. פליטה'}],
   params:[{id:'lam',label:'אורך גל ב-nm',min:300,max:1600,step:10,value:620},{id:'Eg',label:'הפער Eg ב-eV',min:0.5,max:4,step:0.05,value:1.7}],
@@ -461,10 +461,10 @@ function carrierFrame(t,{accent,params}){
   </>;
 }
 export const carrierSpec={
-  id:'carrier-temperature',duration:5,viewBox:'0 -26 560 320',
+  id:'carrier-temperature',mode:'timeline',duration:5,viewBox:'0 -26 560 320',
   label:o=>`צפיפות הנושאים האינטרינסית ב-${Math.round(o.T)} קלווין לעומת 300 קלווין, עם פער ${Number(o.Eg).toFixed(2)} אלקטרון־וולט: פי ${sci(niRatio(o.Eg,o.T),1)}.`,
   stages:[{at:0,label:'1. הנתונים'},{at:0.1,label:'2. השינוי'},{at:0.6,label:'3. המשמעות'}],
-  params:[{id:'Eg',label:'הפער Eg ב-eV',min:0.5,max:3,step:0.05,value:1.12},{id:'T',label:'טמפרטורה ב-K',min:250,max:700,step:10,value:400}],
+  params:[{id:'Eg',label:'הפער Eg ב-eV',min:0.5,max:3,step:0.01,value:1.12},{id:'T',label:'טמפרטורה ב-K',min:250,max:700,step:10,value:400}],
   frame:(t,o)=>carrierFrame(t,o)
 };
 export const CarrierTemperature=({accent})=><AnimatedFigure spec={carrierSpec} accent={accent}/>;
@@ -487,7 +487,7 @@ function dopeFrame(t,{accent,params}){
   </>;
 }
 export const dopeSpec={
-  id:'doping-count',duration:5,viewBox:'0 -26 560 320',
+  id:'doping-count',mode:'timeline',duration:5,viewBox:'0 -26 560 320',
   label:o=>{const d=dopantCount(Math.round(o.mant),Math.round(o.exp),Math.round(o.g));return `שבר זיהום ${sci(d.f,1)} בגרמניום נותן בערך ${sci(d.n,2)} ${d.carrier==='e'?'אלקטרונים חופשיים':'חורים'} לסנטימטר מעוקב.`},
   stages:[{at:0,label:'1. השבר'},{at:0.1,label:'2. אטומי המארח'},{at:0.5,label:'3. הנושאים'}],
   params:[{id:'mant',label:'מכפלה (1 עד 9)',min:1,max:9,step:1,value:2},{id:'exp',label:'חזקת 10 של שבר הזיהום',min:-8,max:-4,step:1,value:-6},{id:'g',label:'עמודת הזיהום (1 = 13, 2 = 15)',min:1,max:2,step:1,value:2}],
@@ -515,7 +515,7 @@ function coulombFrame(t,{params}){
   </>;
 }
 export const coulombSpec={
-  id:'coulomb-melting',duration:5,viewBox:'0 -26 560 310',
+  id:'coulomb-melting',mode:'timeline',duration:5,viewBox:'0 -26 560 310',
   label:o=>{const d=coulombPick(o.k);return `${d.name}: מכפלת מטענים ${d.qq}, מרחק ${d.r} pm, משיכה פי ${d.rel.toFixed(1)} מזו של NaCl וטמפרטורת התכה ${d.tm} מעלות.`},
   stages:[{at:0,label:'1. הזוג'},{at:0.1,label:'2. המשיכה'},{at:0.55,label:'3. ההתכה'}],
   params:[{id:'k',label:'תרכובת (1 NaCl, 2 MgO, 3 RbI)',min:1,max:3,step:1,value:2}],
@@ -539,7 +539,7 @@ function bhFrame(t,{params}){
   </>;
 }
 export const bhSpec={
-  id:'born-haber-steps',duration:6,viewBox:'0 -26 560 340',
+  id:'born-haber-steps',mode:'timeline',duration:6,viewBox:'0 -26 560 340',
   label:o=>{const d=bornHaber(o.n);return `מעגל בורן-האבר ל-NaCl אחרי ${d.k} צעדים: הסכום הוא ${d.total} קילוג'אול למול${d.k===5?', אנתלפיית היצירה':''}.`},
   stages:[{at:0,label:'1. הצעדים'},{at:0.1,label:'2. הצטברות'},{at:0.8,label:'3. הסכום'}],
   params:[{id:'n',label:'מספר הצעדים (1 עד 5)',min:1,max:5,step:1,value:5}],
@@ -566,7 +566,7 @@ function ratioFrame(t,{params}){
   </>;
 }
 export const ratioSpec={
-  id:'ratio-pick',duration:5,viewBox:'0 -26 560 280',
+  id:'ratio-pick',mode:'timeline',duration:5,viewBox:'0 -26 560 280',
   label:o=>{const d=ratioPick(o.k);return `${d.name}: יחס רדיוסים ${d.rho.toFixed(3)}, ${d.cn?'מספר קואורדינציה '+d.cn+' ('+d.geo+')':'מחוץ לטווחי הטבלה'}.`},
   stages:[{at:0,label:'1. הרדיוסים'},{at:0.1,label:'2. היחס'},{at:0.55,label:'3. הטבלה'}],
   params:[{id:'k',label:'תרכובת (1 CsI, 2 NiO, 3 KI, 4 NiS)',min:1,max:4,step:1,value:1}],
@@ -598,7 +598,7 @@ function hydrideFrame(t,{params}){
 }
 const hydrideStages=[{at:0,label:'1. הזוג'},{at:0.1,label:'2. מדידה'},{at:0.6,label:'3. השוואה'}];
 export const hydrideSpec={
-  id:'hydride-pairs',duration:5,poster:0,viewBox:'0 -26 560 344',
+  id:'hydride-pairs',mode:'timeline',duration:5,poster:0,viewBox:'0 -26 560 344',
   label:o=>{const d=hydridePick(o.k);return `השוואת רתיחה: ${d.a[0]} מול ${d.b[0]}. ${hydrideLondon}.`},
   stages:hydrideStages,
   stageLabel:(i,o)=>i===2?`${hydrideStages[i].label}: ${hydrideObserved(hydridePick(o.k))}`:hydrideStages[i].label,
@@ -629,7 +629,7 @@ function isoFrame(t,{accent,params}){
   </>;
 }
 export const isoSpec={
-  id:'isotope-count',duration:5,viewBox:'0 -26 560 310',
+  id:'isotope-count',mode:'timeline',duration:5,viewBox:'0 -26 560 310',
   label:o=>{const d=isoCount(o.k,o.q);return `Ne-${d.A}${chargeText(d.charge)}: ${d.Z} פרוטונים, ${d.N} נייטרונים ו-${d.e} אלקטרונים.`},
   stages:[{at:0,label:'1. האיזוטופ'},{at:0.1,label:'2. הספירה'},{at:0.6,label:'3. המטען'}],
   params:[
@@ -676,7 +676,7 @@ function formalChargeFrame(t,{accent,params}){
   </g>;
 }
 export const formalChargeSpec={
-  id:'formal-charge-compare',duration:5,poster:0,viewBox:'106 0 348 635',
+  id:'formal-charge-compare',mode:'timeline',duration:5,poster:0,viewBox:'106 0 348 635',
   label:()=> 'השוואת מטענים פורמליים בשני מבני לואיס של יון הסולפט',
   stages:[{at:0,label:'ניחוש לפי הספירה'},{at:0.56,label:'בדיקת המטענים'}],
   params:[{id:'structure',label:'מבנה לואיס',min:1,max:2,step:1,value:1,options:['קשרים יחידים','גם קשרים כפולים']}],

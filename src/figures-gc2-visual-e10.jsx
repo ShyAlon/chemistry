@@ -54,7 +54,7 @@ function linesFrame(t,{accent,params}){
   </>;
 }
 export const linesSpec={
-  id:'rate-lines',duration:6,viewBox:'0 -26 560 292',
+  id:'rate-lines',mode:'timeline',duration:6,viewBox:'0 -26 560 292',
   label:o=>`שלושה גרפים של אותה תגובה מסדר ${['אפס','ראשון','שני'][Math.round(o.order)]}: ריכוז, לוגריתם הריכוז והופכי הריכוז מול הזמן. רק אחד מהם ישר`,
   stages:[{at:0,label:'1. שלושת הגרפים'},{at:0.1,label:'2. העקומות מתפתחות'},{at:0.8,label:'3. הגרף הישר'}],
   params:[{id:'order',label:'סדר התגובה: 0 אפס, 1 ראשון, 2 שני',min:0,max:2,step:1,value:1}],
@@ -78,7 +78,7 @@ function halvesFrame(t,{accent,params}){
   </>;
 }
 export const halvesSpec={
-  id:'rate-halves',duration:6,viewBox:'0 -26 560 292',
+  id:'rate-halves',mode:'timeline',duration:6,viewBox:'0 -26 560 292',
   label:o=>`זמני מחצית חיים רצופים בתגובה מסדר ${['אפס','ראשון','שני'][Math.round(o.order)]}. בסדר אפס הם מתקצרים, בראשון הם שווים ובשני הם מתארכים`,
   stages:[{at:0,label:'1. התחלת התגובה'},{at:0.1,label:'2. מודדים את מחצית החיים'},{at:0.85,label:'3. משווים'}],
   params:[{id:'order',label:'סדר התגובה: 0 אפס, 1 ראשון, 2 שני',min:0,max:2,step:1,value:1}],

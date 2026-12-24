@@ -50,11 +50,11 @@ try{
  const route='course/solid-state/SS10', course='course/solid-state', target='[data-anim-id="cubic-cells"]';
  const old=process.env.BASELINE==='1';
  const sample=()=>js(`(()=>{
-  const a=document.querySelector(${JSON.stringify(target)}), f=a.closest('figure'), b=document.querySelector('.pwa-back'), p=a.querySelector('.anim-play'), s=getComputedStyle;
+  const a=document.querySelector(${JSON.stringify(target)}), f=a.closest('figure'), b=document.querySelector('.pwa-back'), p=a.querySelector('.anim-param-reset'), s=getComputedStyle;
   const value=(node,fields)=>fields.map(k=>s(node)[k]);
   return {card:value(f,['backgroundColor','borderColor']),back:value(b,['backgroundColor','borderColor','color','position']),
     controls:value(p,['backgroundColor','borderColor','color']),contact:s(a.querySelector('svg line[stroke-dasharray="7 5"]')).stroke,formula:s([...a.querySelectorAll('svg text')].at(-1)).fill,svg:[...a.querySelectorAll('svg text,svg circle,svg line')].map(n=>[n.textContent,...value(n,['fill','stroke'])]),
-    other:[...document.querySelectorAll('.theory figure')].filter(n=>n!==f).map(n=>s(n).backgroundColor)};
+    other:[...document.querySelectorAll('.theory figure')].filter(n=>n!==f).map(n=>[n.dataset.courseFigure,s(n).backgroundColor]).sort(([a],[b])=>a.localeCompare(b))};
  })()`);
  const ratio=(a,b)=>{const y=s=>s.match(/\d+/g).slice(0,3).map(c=>+c/255).map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4).reduce((t,n,i)=>t+n*[.2126,.7152,.0722][i],0);return (Math.max(y(a),y(b))+.05)/(Math.min(y(a),y(b))+.05)};
  const jumpToCard=async()=>{
@@ -72,10 +72,13 @@ try{
    await js(`(()=>{const r=document.querySelector(${JSON.stringify(slider)});Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(r,${JSON.stringify(String(value))});r.dispatchEvent(new Event('input',{bubbles:true}));})()`);
    await until(`document.querySelector(${JSON.stringify(target+' output')}).textContent==='${text}'`);
    assert.equal(await js(`document.querySelectorAll(${JSON.stringify(target+' svg circle')}).length`),count);
+   assert.equal(await js(`!!document.querySelector(${JSON.stringify(target+' .anim-controls')})`),false,'lattice selector does not show inert transport');
    const s=await sample();assert.equal(s.card[0],old?'rgb(16, 24, 39)':'rgb(255, 249, 229)');assert.equal(s.back[0],old?'rgba(10, 18, 28, 0.92)':'rgb(255, 253, 244)');
    assert.equal(s.contact,old?'rgb(240, 201, 120)':'rgb(183, 129, 37)',width+' '+text+' contact line stays gold as named in the caption');
    assert.equal(s.formula,old?'rgb(240, 201, 120)':'rgb(33, 86, 142)',width+' '+text+' formula paint is independent');
-   assert.equal(s.back[3],'sticky');assert.ok(s.other.every(c=>c==='rgb(16, 24, 39)'));
+   assert.equal(s.back[3],'sticky');
+   if(old)assert.ok(s.other.every(([,color])=>color==='rgb(16, 24, 39)'));
+   else assert.deepEqual(s.other,['cubic-directions','miller-steps','packing-ladder','ss10-spacing-bridge'].map(id=>[id,'rgb(255, 249, 229)']), 'the four other SS10 illustrations keep their approved light art');
    if(!old){
     assert.ok(ratio(s.contact,s.card[0])>=3,width+' '+text+' contact line contrast');
     assert.ok(ratio(s.back[0],s.back[2])>=4.5);assert.ok(ratio(s.controls[0],s.controls[2])>=4.5);

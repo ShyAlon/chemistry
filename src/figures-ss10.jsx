@@ -63,9 +63,8 @@ function cellsFrame(t,{accent,params}){
   </>;
 }
 export const cellsSpec={
-  id:'cubic-cells',duration:4,viewBox:'0 -30 560 432',
+  id:'cubic-cells',mode:'parameter-only',viewBox:'0 -30 560 432',
   label:o=>{const lat=LATTICES[Math.max(0,Math.min(2,Math.round(o.l)))];return `תא היחידה של ${lat.name}: ${lat.n} אטומים בתא, ${lat.cn} שכנים קרובים, ${lat.touch}, והקשר ${lat.rel}. הקו המקווקו מסמן את כיוון המגע בין האטומים.`},
-  stages:[{at:0,label:'תא היחידה'}],
   params:[{id:'l',label:'סוג הסריג (SC, BCC, FCC)',min:0,max:2,step:1,value:0,options:['SC','BCC','FCC']}],
   frame:(t,o)=>cellsFrame(t,o)
 };
@@ -147,7 +146,7 @@ function millerFrame(t,{accent:legacyAccent}){
   </>;
 }
 export const millerSpec={
-  id:'miller-steps',duration:5,poster:0,viewBox:'0 0 560 289',
+  id:'miller-steps',mode:'timeline',duration:5,poster:0,viewBox:'0 0 560 289',
   label:'מישור מוצלל בתא יחידה, עם שלושה צירים. עברו בשלבים כדי לזהות את החיתוכים ואת מדדי מילר.',
   stages:[{at:0,label:'1. המישור והצירים'},{at:0.28,label:'2. חיתוכים: 1, ∞, 1'},{at:0.55,label:'3. הופכיים: 1, 0, 1'},{at:0.8,label:'4. המדדים: (101)'}],
   frame:(t,o)=>millerFrame(t,o)

@@ -23,7 +23,7 @@ const StaticLtr=p=><StaticT {...p} ltr/>;
 const staticCenter=(x,y,text)=><><Dot cx={x} cy={y} r={12} fill={Paint.faint} stroke={Paint.line}/><StaticLtr x={x} y={y+4} size={11}>{text}</StaticLtr></>;
 const hfNames=['F 2s','F 2pₓ','F 2pᵧ','F 2p_z'];
 const hfAnswer=['סימטריה מתאימה, פער האנרגיה גדול','חפיפה מתאפסת בגלל הסימטריה','חפיפה מתאפסת בגלל הסימטריה','חפיפה לאורך הציר והתאמת אנרגיה'];
-const hfSpec={id:'inorg-hf-overlap',viewBox:'0 0 360 185',duration:7,poster:0,
+const hfSpec={id:'inorg-hf-overlap',mode:'timeline',viewBox:'0 0 360 185',duration:7,poster:0,
  label:p=>`השוואת H 1s עם ${hfNames[p.orb]} לאורך הציר z. ציור איכותי.`,
  params:[{id:'orb',label:'אורביטל הפלואור',min:0,max:3,step:1,value:0,options:hfNames}],
  stages:[{at:0,label:'בודקים את האורביטלים'},{at:.5,label:'השוואת התנאים'}],
@@ -45,7 +45,7 @@ function HfLevels(){const levels=[[41,'σ*','–',staticPaint.sigma],[129,'σ','
  </Fig>}
 const shapeNames=['sp','sp²','sp³','sp³d','sp³d²'];
 const shapeEnds=[[[95,85],[269,85]],[[128,115],[232,115],[180,25]],[[98,103],[262,103],[162,26],[206,160]],[[86,77],[268,78],[213,112],[180,15],[180,155]],[[106,85],[254,85],[180,19],[180,153],[147,107],[213,63]]];
-const shapeSpec={id:'inorg-hybrid-shapes',viewBox:'0 -37 360 245',duration:7,
+const shapeSpec={id:'inorg-hybrid-shapes',mode:'timeline',viewBox:'0 -37 360 245',duration:7,
  label:p=>`היטל של ${p.groups+2} כיווני הכלאה. ${shapeNames[p.groups]}, ${p.groups>2?'גיאומטריה במודל המבוא.':`נותרו ${2-p.groups} אורביטלי p.`}`,
  params:[{id:'groups',label:'מספר האזורים סביב האטום',min:0,max:4,step:1,value:1,options:['2','3','4','5','6']}],
  stages:[{at:0,label:'אורביטלים על אטום אחד'},{at:.45,label:'כיוונים במרחב'}],
@@ -68,23 +68,22 @@ function BondOverlap(){return <Fig id="inorg-bond-overlap" label="שלושה ח�
  <L x1={57} y1={345} x2={57} y2={387} stroke={staticPaint.phasePlus} w={3}/><L x1={36} y1={366} x2={78} y2={366} stroke={staticPaint.phaseMinus} w={3}/>
  <Dot cx={57} cy={366} r={4} fill={Paint.ink}/><StaticT x={208} y={362} size={14}>מבט קצה בקשר משולש</StaticT><StaticT x={208} y={382} size={13}>שני כיווני π ניצבים</StaticT>
  </Fig>}
-const twistSpec={id:'inorg-pi-twist',viewBox:'0 -37 360 257',duration:8,
+const twistSpec={id:'inorg-pi-twist',mode:'parameter-only',viewBox:'0 -37 360 257',
  label:'מבט קצה לאורך ציר הקשר. פיתול בין אורביטלי p משנה את החפיפה הצידית אך לא את סימטריית הסיגמא סביב הציר.',
  params:[{id:'angle',label:'זווית הפיתול במעלות',min:0,max:90,step:15,value:0}],
- stages:[{at:0,label:'שני אורביטלי p באותו כיוון'},{at:.5,label:'משנים את הזווית בפקד'}],
- frame:(t,{params:p})=>{
- const angle=t>=.5?p.angle:0;
+ frame:(_,{params:p})=>{
+ const angle=p.angle;
  return <>
   <T x={180} y={22} size={15}>מבט לאורך ציר הקשר</T>
   <circle cx="180" cy="92" r="44" fill="none" stroke={sig} strokeWidth="2" strokeDasharray="3 4"/>
   <g transform="rotate(90 180 92)">{orb(151,92,25,pos,.42)}{orb(209,92,25,neg,.42)}</g>
-  <g transform={`rotate(${90+angle} 180 92)`}><ellipse cx="151" cy="92" rx="25" ry="16" fill="none" stroke={pos} strokeWidth="2.5"/><ellipse cx="209" cy="92" rx="25" ry="16" fill="none" stroke={neg} strokeWidth="2.5"/></g>
+  <g data-figure-result='twist-orbital' transform={`rotate(${90+angle} 180 92)`}><ellipse cx="151" cy="92" rx="25" ry="16" fill="none" stroke={pos} strokeWidth="2.5"/><ellipse cx="209" cy="92" rx="25" ry="16" fill="none" stroke={neg} strokeWidth="2.5"/></g>
   <Dot cx={180} cy={92} r={5} fill={C.ink}/>
   <Ltr x={285} y={96} fill={sig} size={17}>{angle}°</Ltr>
   <T x={177} y={158} size={14}>המעגל מסמן את סימטריית σ סביב הציר</T>
   <T x={91} y={185} size={14}>חפיפת π יחסית</T>
   <rect x="167" y="174" width="128" height="13" rx="4" fill="none" stroke={C.mut}/>
-  <rect x="168" y="175" width={angle===90?0:126*Math.cos(angle*Math.PI/180)} height="11" rx="3" fill={pos}/>
+  <rect data-figure-result='overlap-bar' x="168" y="175" width={angle===90?0:126*Math.cos(angle*Math.PI/180)} height="11" rx="3" fill={pos}/>
   <T x={180} y={211} size={12} fill={C.mut}>קירוב צורני בלבד, לא גרף אנרגיה</T>
  </>}};
 function CisTrans(){return <Fig id="inorg-cis-trans" label="שני איזומרים של 1,2־דיכלורואתן. בציס הכלורים באותו צד של הקשר הכפול, בטרנס הם בצדדים מנוגדים." viewBox="0 -37 360 206">

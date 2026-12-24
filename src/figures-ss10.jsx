@@ -1,6 +1,6 @@
 import {bidiElement} from './bidi-react.js';
 import React from 'react';
-import {C,T,L,Arrow,Dot,Box,Fig} from './figures-core.jsx';
+import {C,T,L,Arrow,Dot,Box,Fig,figurePalette as Paint} from './figures-core.jsx';
 import {AnimatedFigure,seg} from './anim-core.jsx';
 
 // Original didactic drawings for SS10 (cubic lattices and Miller indices).
@@ -15,17 +15,16 @@ const ACC='#7aa7f0',HOT='#f0c978';
 const PX=(o,i,j,k)=>o.x+o.s*i+o.d*j;
 const PY=(o,i,j,k)=>o.y+o.s*(1-k)-o.e*j;
 
-function Cell({o,children}){
+function Cell({o,palette=C,children}){
   const P=(i,j,k)=>({x:PX(o,i,j,k),y:PY(o,i,j,k)});
   const edges=[[[0,0,0],[1,0,0]],[[0,0,0],[0,0,1]],[[1,0,0],[1,0,1]],[[0,0,1],[1,0,1]],
     [[0,0,0],[0,1,0]],[[1,0,0],[1,1,0]],[[0,0,1],[0,1,1]],[[1,0,1],[1,1,1]],
     [[0,1,0],[1,1,0]],[[0,1,0],[0,1,1]],[[1,1,0],[1,1,1]],[[0,1,1],[1,1,1]]];
   return <g>
-    {edges.map(([a,b],i)=>{const p1=P(...a),p2=P(...b);return <L key={i} x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} stroke={C.mut} w={1.5}/>})}
+    {edges.map(([a,b],i)=>{const p1=P(...a),p2=P(...b);return <L key={i} x1={p1.x} y1={p1.y} x2={p2.x} y2={p2.y} stroke={palette.mut} w={1.5}/>})}
     {children(P)}
   </g>;
 }
-const Atom=({x,y,r=13,fill=ACC})=><Dot cx={x} cy={y} r={r} fill={fill} stroke="#0d1523"/>;
 
 const LATTICES=[
   {name:'קובייה פשוטה SC',n:'N = 1',cn:'CN = 6',touch:'מגע לאורך המקצוע',rel:'a = 2r',
@@ -43,21 +42,23 @@ const LATTICES=[
 function cellsFrame(t,{accent,params}){
   const i=Math.max(0,Math.min(2,Math.round(params.l))),lat=LATTICES[i];
   const o={x:150,y:83,s:190,d:66,e:47};
+  const contact=`var(--figure-s-band, ${HOT})`, formula=`var(--figure-action, ${HOT})`, atom=`var(--figure-surface, ${ACC})`, atomEdge='var(--figure-ink, #0d1523)';
+  const count=`var(--figure-action, ${accent})`;
   return <>
-    <T x={250} y={-8} size={22} fill={C.ink}>{lat.name}</T>
-    <Cell o={o}>{P=>{
+    <T x={250} y={-8} size={22} fill={Paint.ink}>{lat.name}</T>
+    <Cell o={o} palette={Paint}>{P=>{
       const [a,b]=lat.contact(P);
       return <>
-        <L x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={HOT} w={3.5} dash="7 5"/>
-        {lat.atoms(P).map((p,j)=><Atom key={j} x={p.x} y={p.y}/>)}
+        <L x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={contact} w={3.5} dash="7 5"/>
+        {lat.atoms(P).map((p,j)=><Dot key={j} cx={p.x} cy={p.y} r={13} fill={atom} stroke={atomEdge}/>)}
       </>;
     }}</Cell>
-    <T x={139} y={315} size={19} fill={C.mut}>אטומים בתא</T>
-    <T x={408} y={315} size={19} fill={C.mut}>שכנים קרובים</T>
-    <T x={139} y={344} size={23} ltr fill={accent}>{lat.n}</T>
-    <T x={408} y={344} size={23} ltr fill={accent}>{lat.cn}</T>
-    <T x={158} y={381} size={18} fill={C.ink}>{lat.touch}</T>
-    <T x={408} y={381} size={22} ltr fill={HOT}>{lat.rel}</T>
+    <T x={139} y={315} size={19} fill={Paint.mut}>אטומים בתא</T>
+    <T x={408} y={315} size={19} fill={Paint.mut}>שכנים קרובים</T>
+    <T x={139} y={344} size={23} ltr fill={count}>{lat.n}</T>
+    <T x={408} y={344} size={23} ltr fill={count}>{lat.cn}</T>
+    <T x={158} y={381} size={18} fill={Paint.ink}>{lat.touch}</T>
+    <T x={408} y={381} size={22} ltr fill={formula}>{lat.rel}</T>
   </>;
 }
 export const cellsSpec={

@@ -31,7 +31,7 @@ test('shared display overrides apply transparently in every variant without sour
  assert.ok(!print.includes('class="math-fraction"'));assert.ok(!print.includes('frac{'));
 });
 test('app formula callers never choose legacy popup/plain components or parse notation',()=>{
- for(const file of ['main.jsx','TopicFormulas.jsx','FinalPrepSolution.jsx','references.jsx','FormulaPrint.jsx']){
+ for(const file of ['main.jsx','TopicFormulas.jsx','FinalPrepSolution.jsx','references.jsx']){
   const source=fs.readFileSync(new URL('../src/'+file,import.meta.url),'utf8');
   assert.ok(source.includes('<Formula '),file);
   assert.ok(!/\b(?:DisplayMath|FormulaTip|mathNotation)\b/.test(source),file);

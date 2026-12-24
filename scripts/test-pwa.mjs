@@ -114,10 +114,14 @@ const shot=async name=>{if(out)await writeFile(path.join(out,name+'.png'),Buffer
  await shot('iphone-offline-solid-state-quiz2');
  await navigate('#references/periodic');await wait(`document.querySelectorAll('.pt-cell[aria-label]').length===118`);
  await navigate('#references/formulas');await wait(`!!document.querySelector('#ref-P9')`);
- await js(`document.querySelector('.formula-print-tool details').open=true;document.querySelector('.formula-print-tool details .primary').click()`);await wait(`document.querySelectorAll('.fp-paper').length===2`);
- assert.equal(await js(`document.querySelector('.fp-toolbar .primary').disabled`),false);
- assert.equal(await js(`document.querySelectorAll('.fp-paper .fp-row').length`),98,'The offline print preview must include every compact row and constant');
- assert.ok(await js(`Array.from(document.querySelectorAll('.fp-paper h2')).some(h=>h.textContent.startsWith('P17 '))`),'P17 must be included in the default print selection');
+ assert.ok(await js(`!!document.querySelector('#ref-P17') && !document.querySelector('.formula-print-tool,.fp-paper,.fp-measure')`),'Offline references retain all topics without dynamic PDF generation');
+ assert.equal(await js(`document.querySelectorAll('#ref-constants .ref-items>div').length`),14);
+ await navigate('#references/inorganic-quiz2-sheet');await wait(`!!document.querySelector('.iq2-download')`);
+ const diskPdf=await readFile(path.join(root,'formula-sheets','inorganic-quiz2.pdf'));
+ const {createHash}=await import('node:crypto');
+ const offlinePdf=await js(`return (async()=>{const res=await fetch(document.querySelector('.iq2-download').href),buffer=await res.arrayBuffer();return {ok:res.ok,hex:[...new Uint8Array(await crypto.subtle.digest('SHA-256',buffer))].map(b=>b.toString(16).padStart(2,'0')).join('')}})()`);
+ assert.deepEqual(offlinePdf,{ok:true,hex:createHash('sha256').update(diskPdf).digest('hex')});
+ await navigate('#references/formulas');await wait(`!!document.querySelector('#ref-P9')`);
  await js(`document.querySelectorAll('.ref-tabs button')[1].click()`);await wait(`!!document.querySelector('#ref-G16')`);
  assert.equal(await js(`localStorage.getItem('spectra-course-84102-progress-v1')`),progress);
  await openOffline();await shot('iphone-offline-status');await js(`document.querySelector('.ra-close').click();true`);
@@ -250,5 +254,5 @@ const shot=async name=>{if(out)await writeFile(path.join(out,name+'.png'),Buffer
  await selectTheme('academic');assert.deepEqual(await readVersion(),fourthVersion);await shot('academic-320-app-version-updated');await closeAvatar();
  await call('Target.closeTarget',{targetId});
  await fresh(beforeTimeout[0]);assert.deepEqual(await readVersion(),fourthVersion,'Same-version reload retains the original timestamp');await closeAvatar();
- console.log('PWA PASSED: scoped complete precache, lazy bundles/images, first install readiness, offline reloads and both-course references/printing, update waits for explicit approval, stable header and controls in all themes, deferral and focus, applying, delivery failure, timeout, late activation, explicit retry, cross-tab safety, progress unchanged, automatic check throttle, actual running version timestamp across reloads and offers. Requests:',requests);
+ console.log('PWA PASSED: scoped complete precache, lazy bundles/images, first install readiness, offline reloads and both-course references and offline static Quiz 2 PDF, update waits for explicit approval, stable header and controls in all themes, deferral and focus, applying, delivery failure, timeout, late activation, explicit retry, cross-tab safety, progress unchanged, automatic check throttle, actual running version timestamp across reloads and offers. Requests:',requests);
 }finally{peerSocket?.close();ws?.close();chrome.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:300})}

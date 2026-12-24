@@ -41,7 +41,9 @@ try{
  await call('Page.enable');await call('Runtime.enable');
  const noSW=`if(navigator.serviceWorker)navigator.serviceWorker.register=()=>Promise.reject(Error('No service worker in this focused theme test'))`;
  const baseline=process.env.BASELINE==='1';
- const reading='course/nuclear/papers/co2-to-co',poster=reading+'/poster',other='course/nano/papers/perovskite-tandem-2025';
+ const reading='course/nuclear/papers/co2-to-co',poster=reading+'/poster';
+ const tandem='course/nano/papers/perovskite-tandem-2025';
+ const otherGuides=['course/nano/papers/shape-2026','course/nano/papers/pbse-2017'];
  const selectTheme=async theme=>{
   await click('.avatar-trigger');await shown('.theme-setting select');await js(`{const s=document.querySelector('.theme-setting select');s.value=${JSON.stringify(theme)};s.dispatchEvent(new Event('change',{bubbles:true}));}`);
   await until(`document.documentElement.dataset.theme===${JSON.stringify(theme)}`);await click('.avatar-trigger');
@@ -75,10 +77,30 @@ try{
  await size(390,900);await call('Page.navigate',{url:origin+'/chemistry/#'+reading});await shown('.paper-page');
  await selectTheme('scratchpad');
  for(const width of [320,390,1280]){
-  await size(width,width===1280?960:900);await go(other);await shown('.paper-tabs');await surface('.paper-page',false);
-  if(width===390){await shot('unrelated-nano-390');await capture('unrelated-nano-390');}
+  await size(width,width===1280?960:900);
+  await go(tandem);await shown('.pv-photon');await surface('.paper-page',true);await capture('tandem-reading-'+width);await contrast('.paper-page',`Tandem reading ${width}`);
+  if(width!==320)await shot('tandem-reading-'+width);
+  await click('.pv-photon [data-wave="500"]');await until(`document.querySelector('.pv-stack').dataset.wave==='500'`);
+  await click('.pv-terms .pv-term-trigger');await shown('body>.source-popover');await contrast('body>.source-popover',`Tandem diagram disclosure ${width}`);await click('body>.source-popover .source-close');
+  await click('.paper-tabs button:nth-child(2)');await shown('.pv-retention');await click('.pv-retention [data-baseline="32"]');await until(`document.querySelector('.pv-retention output').textContent.includes('27.84%')`);
+  await contrast('.paper-page',`Tandem evidence ${width}`);await fits('Tandem evidence '+width);
+  if(width===390){await view('.pv-retention');await shot('tandem-figure-'+width);}
+  await click('.paper-tabs button:nth-child(3)');await shown('.paper-question textarea');await click('.paper-reveal');await shown('.paper-oral .solution');
+  await contrast('.paper-page',`Tandem oral and solution ${width}`);await fits('Tandem oral '+width);
+  for(const route of otherGuides){await go(route);await shown('.paper-mechanism');await surface('.paper-page',true);await contrast('.paper-page',route+' '+width);await fits(route+' '+width);}
+  await go('tools');await shown('.tools-page');
+  assert.equal(await js("getComputedStyle(document.body).getPropertyValue('--study-panel').trim()"),'','non-paper workspace has no study palette');
   await go(reading);await shown('.paper-glossary');await surface('.paper-page',true);await capture('reading-'+width);await contrast('.paper-page',`reading ${width}`);await checkEdge('.paper-tabs .active','active reading indicator','::after');
   if(width!==320)await shot('reading-'+width);
+  const nuclearToggle='.co2-energy-toggle';
+  await shown(nuclearToggle);
+  const nuclearPressed=()=>js(`document.querySelector('${nuclearToggle}').getAttribute('aria-pressed')==='true'`);
+  const wasPressed=await nuclearPressed();
+  if(!wasPressed)await click(nuclearToggle);
+  await freeze();
+  const pressedPaint=await js(`(()=>{const c=getComputedStyle(document.querySelector('${nuclearToggle}[aria-pressed="true"]'));return [c.color,c.backgroundColor,c.borderTopColor]})()`);
+  assert.deepEqual(pressedPaint,['rgb(25, 31, 48)','rgb(248, 237, 202)','rgb(145, 115, 59)'],'Nuclear pressed toggle retains its deployed Scratchpad palette');
+  if(!wasPressed)await click(nuclearToggle);
   for(const figure of ['redox','radiation','energy','charge']){
    const selector='[data-co2-visual="'+figure+'"]';
    await contrast(selector,`Scratchpad ${figure} ${width}`);
@@ -110,6 +132,9 @@ try{
  await size(390,900);
  for(const theme of ['classic','academic']){
   await selectTheme(theme);
+  await go(tandem);await shown('.pv-photon');
+  assert.equal(await js("getComputedStyle(document.body).getPropertyValue('--study-panel').trim()"),'',theme+' does not inherit the Scratchpad study palette');
+  assert.equal(await bg('.pv-photon'),'rgb(16, 32, 51)',theme+' keeps the dark Tandem figure');
   await go(poster);await shown('.nuclear-poster-prep');await capture(theme+'-poster');await shot(theme+'-poster');
   await go(reading);await shown('.paper-glossary');await capture(theme+'-reading');await shot(theme+'-reading');
   assert.equal(await bg('.co2-learning-card'),'rgb(19, 44, 59)',theme+' keeps the new figure cards in the existing dark figure palette');
@@ -125,5 +150,5 @@ try{
  await capture('print-poster');await shot('print-poster');
  assert.equal(errors.length,0,JSON.stringify(errors));
  if(out)await writeFile(join(out,'structure.json'),JSON.stringify(save));
- console.log('Nuclear reading, evidence, oral practice and poster rehearsal: contrast, topic-scoped palette, reveals and navigation passed at three widths.');
+ console.log('Nano and Nuclear study guides and poster rehearsal: contrast, paper-scoped palette, reveals and navigation passed at three widths.');
 }finally{ws?.close();chrome?.kill('SIGTERM');server.close();await rm(profile,{recursive:true,force:true,maxRetries:4,retryDelay:200})}

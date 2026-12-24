@@ -113,35 +113,36 @@ export function CubicDirections({accent:legacyAccent}){
 // Miller indices step-by-step for the shaded plane: intercepts, reciprocals, (101).
 const MO={x:57,y:236,s:145,d:79,e:52};
 const MP=(i,j,k)=>({x:MO.x+MO.s*i+MO.d*j,y:MO.y-MO.s*k-MO.e*j});
-function millerFrame(t,{accent}){
+function millerFrame(t,{accent:legacyAccent}){
+  const accent=series('teal',legacyAccent);
   const q1=seg(t,0.28,0.55),q2=seg(t,0.55,0.8),q3=seg(t,0.8,0.97);
   const p100=MP(1,0,0),p110=MP(1,1,0),p011=MP(0,1,1),p001=MP(0,0,1);
   const plane=`M ${p100.x} ${p100.y} L ${p110.x} ${p110.y} L ${p011.x} ${p011.y} L ${p001.x} ${p001.y} Z`;
   const o=MP(0,0,0),ax=MP(1.35,0,0),ay=MP(0,1.2,0),az=MP(0,0,1.25);
   return <>
-    <Arrow x1={o.x} y1={o.y} x2={ax.x} y2={ax.y} stroke={C.mut} id="ml-a1"/>
-    <Arrow x1={o.x} y1={o.y} x2={ay.x} y2={ay.y} stroke={C.mut} id="ml-a2"/>
-    <Arrow x1={o.x} y1={o.y} x2={az.x} y2={az.y} stroke={C.mut} id="ml-a3"/>
-    <T x={ax.x+6} y={ax.y+4} size={20} ltr fill={C.mut}>a₁</T>
-    <T x={ay.x+6} y={ay.y+4} size={20} ltr fill={C.mut}>a₂</T>
-    <T x={az.x-16} y={az.y+4} size={20} ltr fill={C.mut}>a₃</T>
-    <Cell o={{...MO,y:MO.y-MO.s}}>{()=>null}</Cell>
-    <path d={plane} fill={accent} opacity={0.3} stroke={accent} strokeWidth={2}/>
+    <Arrow x1={o.x} y1={o.y} x2={ax.x} y2={ax.y} stroke={Paint.mut} id="ml-a1"/>
+    <Arrow x1={o.x} y1={o.y} x2={ay.x} y2={ay.y} stroke={Paint.mut} id="ml-a2"/>
+    <Arrow x1={o.x} y1={o.y} x2={az.x} y2={az.y} stroke={Paint.mut} id="ml-a3"/>
+    <T palette={Paint} x={ax.x+6} y={ax.y+4} size={20} ltr fill={Paint.mut}>a₁</T>
+    <T palette={Paint} x={ay.x+6} y={ay.y+4} size={20} ltr fill={Paint.mut}>a₂</T>
+    <T palette={Paint} x={az.x-16} y={az.y+4} size={20} ltr fill={Paint.mut}>a₃</T>
+    <Cell o={{...MO,y:MO.y-MO.s}} palette={Paint}>{()=>null}</Cell>
+    <path className="miller-plane" d={plane} fill={accent} opacity={0.3} stroke={accent} strokeWidth={2}/>
     {q1>0&&<g opacity={q1}>
-      <Dot cx={p100.x} cy={p100.y} r={6} fill={HOT}/>
-      <Dot cx={p001.x} cy={p001.y} r={6} fill={HOT}/>
-      <T x={p100.x} y={p100.y+23} size={20} ltr fill={HOT}>1</T>
-      <T x={p001.x-23} y={p001.y+5} size={20} ltr fill={HOT}>1</T>
-      <T x={417} y={79} size={21} fill={HOT}>מקביל לציר a₂</T>
-      <T x={417} y={107} size={18} fill={C.mut}>כלומר חיתוך באינסוף</T>
+      <Dot cx={p100.x} cy={p100.y} r={6} fill={series('amber',HOT)}/>
+      <Dot cx={p001.x} cy={p001.y} r={6} fill={series('amber',HOT)}/>
+      <T palette={Paint} x={p100.x} y={p100.y+23} size={20} ltr fill={series('amber',HOT)}>1</T>
+      <T palette={Paint} x={p001.x-23} y={p001.y+5} size={20} ltr fill={series('amber',HOT)}>1</T>
+      <T palette={Paint} x={417} y={79} size={21} fill={series('amber',HOT)}>מקביל לציר a₂</T>
+      <T palette={Paint} x={417} y={107} size={18} fill={Paint.mut}>כלומר חיתוך באינסוף</T>
     </g>}
     {q2>0&&<g opacity={q2}>
-      <T x={417} y={149} size={20} fill={C.ink}>חיתוכים: 1, ∞, 1</T>
-      <T x={417} y={180} size={20} fill={C.ink}>הופכיים: 1, 0, 1</T>
+      <T palette={Paint} x={417} y={149} size={20} fill={Paint.ink}>חיתוכים: 1, ∞, 1</T>
+      <T palette={Paint} x={417} y={180} size={20} fill={Paint.ink}>הופכיים: 1, 0, 1</T>
     </g>}
     {q3>0&&<g opacity={q3}>
-      <T x={417} y={225} size={30} ltr weight="bold" fill={accent}>(101)</T>
-      <T x={417} y={255} size={17} fill={C.mut}>אפס = המישור מקביל לאותו ציר</T>
+      <T palette={Paint} x={417} y={225} size={30} ltr weight="bold" fill={accent}>(101)</T>
+      <T palette={Paint} x={417} y={255} size={17} fill={Paint.mut}>אפס = המישור מקביל לאותו ציר</T>
     </g>}
   </>;
 }

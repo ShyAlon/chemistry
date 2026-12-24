@@ -50,19 +50,20 @@ export function TwoSpectra({accent:legacyAccent}){
 const lowPlanes=[[1,0,0],[1,1,0],[1,1,1],[2,0,0],[2,1,0],[2,1,1],[2,2,0]];
 const lattices=['SC','BCC','FCC'];
 const allowed=(mode,ijk)=>mode===0|| (mode===1 ? ijk.reduce((s,x)=>s+x,0)%2===0 : ijk.every(x=>x%2===ijk[0]%2));
-function selectionFrame(_,{accent,params}){
+function selectionFrame(_,{accent:legacyAccent,params}){
+  const accent=series('blue',legacyAccent);
  const i=params.l, h=lowPlanes.map(a=>({a,n:a.reduce((s,x)=>s+x*x,0),ok:allowed(i,a)}));
  return <>
-  <T x={222} y={25} size={26} ltr weight="bold" fill={accent}>{lattices[i]}</T>
-  <T x={275} y={63} size={19} fill={C.ink}>{['כל ערך שניתן לכתוב כסכום ריבועים','סכום המדדים זוגי','כל המדדים באותה זוגיות'][i]}</T>
-  <L x1={26} y1={131} x2={535} y2={131} stroke={C.soft} w={2}/>
+  <T palette={Paint} x={222} y={25} size={26} ltr weight="bold" fill={accent}>{lattices[i]}</T>
+  <T palette={Paint} x={275} y={63} size={19} fill={Paint.ink}>{['כל ערך שניתן לכתוב כסכום ריבועים','סכום המדדים זוגי','כל המדדים באותה זוגיות'][i]}</T>
+  <L palette={Paint} x1={26} y1={131} x2={535} y2={131} stroke={Paint.soft} w={2}/>
   {h.map(({a,n,ok})=>{const x=63+(n-1)*62;return <g key={n}>
-    <Dot cx={x} cy={131} r={8} fill={ok?accent:'none'} stroke={ok?accent:C.mut}/>
-    <T x={x} y={104} size={16} ltr fill={ok?C.ink:C.mut}>({a.join('')})</T>
-    <T x={x} y={166} size={20} ltr fill={ok?C.ink:C.mut}>{n}</T>
+    <Dot cx={x} cy={131} r={8} fill={ok?accent:'none'} stroke={ok?accent:Paint.mut}/>
+    <T palette={Paint} x={x} y={104} size={16} ltr fill={ok?Paint.ink:Paint.mut}>({a.join('')})</T>
+    <T palette={Paint} x={x} y={166} size={20} ltr fill={ok?Paint.ink:Paint.mut}>{n}</T>
   </g>})}
-  <T x={516} y={182} size={22} ltr fill={GOLD}>N</T>
-  <T x={274} y={214} size={18} fill={C.mut}>נקודה מלאה: החזרה מותרת</T>
+  <T palette={Paint} x={516} y={182} size={22} ltr fill={series('amber',GOLD)}>N</T>
+  <T palette={Paint} x={274} y={214} size={18} fill={Paint.mut}>נקודה מלאה: החזרה מותרת</T>
  </>;
 }
 export const selectionSpec={id:'xrd-selection-grid',duration:3,viewBox:'0 -68 560 306',label:o=>`${lattices[o.l]}: הערכים המותרים מבין מערכי המישורים המוצגים הם ${lowPlanes.filter(a=>allowed(o.l,a)).map(a=>'('+a.join('')+')').join(', ')}.`,stages:[{at:0,label:'כללי בחירה'}],params:[{id:'l',label:'סוג התא',min:0,max:2,step:1,value:0,options:lattices}],frame:selectionFrame};

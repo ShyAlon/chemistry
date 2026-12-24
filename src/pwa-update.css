@@ -23,10 +23,6 @@
  .app .header:has(.pwa-update-trigger) .header-tools{gap:10px}
  .app .header:has(.pwa-update-trigger) .header-tools>.quiet{white-space:nowrap}
 }
-/* On compact layouts Study Day moves into the same More menu as the other secondary links. */
-@media(max-width:1240px){
- .app .header:has(.pwa-update-trigger) .header-tools>.hd-study-day{display:none!important}
-}
 @media(min-width:701px) and (max-width:1240px){
  .header:has(.pwa-update-trigger) .header-tools>:is(.hd-wide,.progress-state){display:none!important}
  .header:has(.pwa-update-trigger) .hd-more{display:block}

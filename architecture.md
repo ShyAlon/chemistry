@@ -55,7 +55,7 @@ flowchart TD
 
 ### 2. Load feature pages and the topic figure registry lazily
 
-**Decision:** Defer planner, study day, practice, mock exams, exercises, reference pages, glossary, papers, batteries, tools and the topic figure dispatcher. Extract lightweight route helpers so identifying a route does not load its implementation. Preserve existing helper exports, URLs, figure resolution order and captions.
+**Decision:** Defer planner, practice, mock exams, exercises, reference pages, glossary, papers, batteries, tools and the topic figure dispatcher. Extract lightweight route helpers so identifying a route does not load its implementation. Preserve existing helper exports, URLs, figure resolution order and captions.
 
 **Implications:** The shell can render before these features are downloaded or evaluated. Suspense provides a loading state. `RouteBoundary` keeps navigation available after a page-load failure and offers explicit reload recovery; it never reloads unfinished work automatically. Figure loading is deferred as an aggregate registry, rather than splitting every individual figure into its own request.
 

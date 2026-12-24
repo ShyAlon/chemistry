@@ -2,23 +2,39 @@
  "schema": 1,
  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
  "authoredBy": [
-  "agent-01MAM0RTFY56E21HTG287CRM9S",
+  "agent-01MAM3RGV2TZ7GWD7K374RFSDN",
   "agent-01M89RY0MXDEQWC4Q42F62CKET"
  ],
- "frameworkSha256": "a2fca9a872f0dd024125b37a39fbf3c5a9560ee92a036633db6ed4013780fcd2",
+ "frameworkSha256": "622c756324a37429b5f7542d96739c069b4a17233c6976e31749bd51b1b2af67",
  "evidence": {
-  "baseCommit": "75a21f78e53424cd3f63fd8cdf5141e5fa27d15f",
-  "sourceTree": "db3eeaca5c973788a34b2a5d2c22a46cec5c889e",
-  "sourcePatchSha256": "5590cffb965db44f9dc155fd4b794cb30cffd9a4986604fa9868e6a8a05df444",
-  "reportRef": "agentmsg-01MAM7ZTBA1H5YEA6D3ZY8XDVX",
-  "priorReportRef": "agentmsg-01MAM2F1Z95TQVE49XBF9YA8K3",
-  "scope": "Exact deployed-base removal of same-URL in-lesson tool links in favor of precise figure jumps, with standalone destinations and lessons unchanged. Bound paths src/main.jsx and src/TopicFigure.jsx only.",
-  "contract": "Independent replay verified the seven paths, the exact 197-file proof, 9 inline tools, 8 standalone links and both existing formula modes. The wider figure pack passed separately on the release worker build.",
-  "focused": "Independent Chromium pKa change changed pH. Actual 390px touch reaches and focuses the calculator from Theory and from a cold Worked deep link without rewriting that URL. Keyboard opens all inline and standalone tools. Four registry tests passed. The static PDF and both landscape print rasters are unchanged.",
+  "baseCommit": "52cf07cd14dabadcfa150b625ea292b1a1e397ea",
+  "sourceTree": "4ba89eb6dcdf254397f4064fc7d5cb886e6e52e8",
+  "sourcePatchSha256": "3112478477ad9a9a56cb0e6c5db89cbe34908ec1452b50eb43ecb995e7397a22",
+  "reportRef": "agentmsg-01MAMAZDAAMFEPFJN3XKMPYJ16",
+  "priorReportRef": "agentmsg-01MAM7ZTBA1H5YEA6D3ZY8XDVX",
+  "scope": "Retire the Study Day page and navigation while preserving owner-only Rules and saved data. The sole changed framework input is src/main.jsx.",
+  "contract": "Independent reviewer replayed the exact patch and verified all 197 framework inputs, the old bookmark fallback and absence at mobile and desktop widths.",
+  "focused": "Independent Planner, Week Plan, standalone Pomodoro, PWA/offline, 55 loopback Rules checks, pH and lesson tools, formula references, exact static PDF and unchanged print rasters passed.",
   "captures": [
    {
-    "name": "weak-acid-calculator-after-tap.png",
-    "sha256": "cc5997f28e6a46f10ecf3089ce041979818ebd6c84dd93055d3e08abf20be2f0"
+    "name": "study-day-absent-390.png",
+    "sha256": "8a0de3735518702ddeaf2fbfdf14d2864e0df8d5b669d27321f0bca0ee3aecf0"
+   },
+   {
+    "name": "study-day-absent-1280.png",
+    "sha256": "8e07b646f6ff3fdc649e79e6693dabae2547b21a26fd4857d5405d7bf00bc1f6"
+   },
+   {
+    "name": "retired-bookmark-390.png",
+    "sha256": "f0272f36488dd3c2e0dbb6a22aa29a5a1b22b9175374898e133a852793cb79c3"
+   },
+   {
+    "name": "week-plan-1280.png",
+    "sha256": "e27e3e1651435be740403e98dc85fabda7b1ca07298835c0221c4be46c8d5059"
+   },
+   {
+    "name": "pomodoro-panel-390.png",
+    "sha256": "4bf086910488840cf0e8eaa16f2670edf04689f33371f82a0686645847d2f031"
    }
   ]
  }

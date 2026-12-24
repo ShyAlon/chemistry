@@ -93,6 +93,13 @@ const shot=async name=>{if(out)await writeFile(path.join(out,name+'.png'),Buffer
  await leave();await js(`localStorage.setItem('spectra-last-view',JSON.stringify({route:'course/84102/P99',y:0}));true`);
  await navigate('');await wait(`!!document.querySelector('.header')`);
  assert.equal(await js(`location.hash.replace('#','')`),'','A removed topic falls back to the home page');assert.equal(await js(`!!document.querySelector('.pwa-back')`),false,'No back button on the home page');
+ // Retired Study Day bookmarks use the normal invalid-route fallback;
+ // an installed app must not reopen a remembered Study Day screen either.
+ await fresh('#study-day');await wait(`!!document.querySelector('.course-picker .warning')`);
+ assert.equal(await js(`!!document.querySelector('.course-selection')`),true);
+ await leave();await js(`localStorage.setItem('spectra-last-view',JSON.stringify({route:'study-day',y:400}));true`);
+ await navigate('');await wait(`!!document.querySelector('.course-picker')`);
+ assert.equal(await hashNow(),'','Retired Study Day is no longer restorable');
  await fresh('#course/84102');await wait(`!!document.querySelector('.pwa-back')`);
  await js(`location.hash='course/84102/P7';true`);await wait(`document.querySelector('.theory')?.textContent.length>100`);
  await js(`document.querySelector('.pwa-back').click();true`);await wait(`location.hash==='#course/84102'`);
@@ -162,14 +169,13 @@ const shot=async name=>{if(out)await writeFile(path.join(out,name+'.png'),Buffer
    for(const cls of ['topic-sidebar-trigger','search-trigger','pwa-update-trigger'])assert.ok(fit.controls.some(c=>String(c).split(' ').includes(cls)),context);
    if(w<=1240){
     assert.ok(fit.controls.some(c=>c.includes('hd-more-btn')),context);
-    assert.ok(!fit.controls.some(c=>c.includes('hd-study-day')),context);
     if(w===320||w===390||w===521){
      await click('.hd-more-btn');await wait(`!!document.querySelector('.hd-more-panel')`);
      const labels=await js(`[...document.querySelectorAll('.hd-more-item')].filter(e=>e.getClientRects().length).map(e=>e.innerText)`);
-     for(const label of ['יום לימוד','כל הקורסים','מקראות',...([320,521].includes(w)?['כלים']:[])])assert.ok(labels.includes(label),`${context}: missing ${label}`);
+     for(const label of ['כל הקורסים','מקראות',...([320,521].includes(w)?['כלים']:[])])assert.ok(labels.includes(label),`${context}: missing ${label}`);
      await key('Escape',27);await wait(`!document.querySelector('.hd-more-panel')`);
     }
-   }else assert.ok(fit.controls.some(c=>c.includes('hd-study-day'))&&fit.controls.some(c=>c.includes('course-switch')),context);
+   }else assert.ok(fit.controls.some(c=>c.includes('hd-tools'))&&fit.controls.some(c=>c.includes('course-switch')),context);
    if(![320,390,1280].includes(w))continue;
    await shot(`${theme}-${w}-update-offer`);
    await click(pwaOffer);await wait(`!!document.querySelector('${pwaDialog}')`);

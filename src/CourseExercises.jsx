@@ -37,6 +37,7 @@ export function CourseExercises({course,homeworkEnabled=false}){
    return <details key={sheet.id} className="cx-sheet panel" id={'cx-'+sheet.id}>
     <summary><h2>{bidiElement('span',null,sheet.title)}</h2><span className="cx-counts">{counts.map(([k,n])=><span key={k} className={'cx-chip cx-'+k}>{pluralUse(k,n)}</span>)}{!sheet.rows.length&&lessonCount>0&&<span className="cx-chip cx-data-and-method">{lessonCount} נושאים עם הסבר ודוגמאות פתורות</span>}</span></summary>
     {sheet.studyGuide&&<p><a className="action-chip" href={sheet.studyGuide.href}>{sheet.studyGuide.label} ←</a></p>}
+    {sheet.preparation&&<p><a className="action-chip" href={sheet.preparation.href}>{sheet.preparation.label} ←</a></p>}
     <ol className="cx-rows">{sheet.rows.map(r=><li key={r.ref} className={'cx-row cx-row-'+r.use}>
      <div className="cx-q"><strong>{r.label}</strong><span className={'cx-chip cx-'+r.use}>{USE[r.use]}</span></div>
      {r.reason?bidiElement('p',{className:'cx-reason muted'},r.reason):<Links links={r.links} topics={topics} courseId={course.id}/>}{r.studyGuide&&<p><a href={r.studyGuide.href}>{r.studyGuide.label} ←</a></p>}

@@ -30,7 +30,7 @@ function isotopeFrame(t,{params}){
   </>;
 }
 export const isotopeSpec={
-  id:'isotope-average',duration:5,viewBox:'0 -26 560 290',
+  id:'isotope-average',mode:'timeline',duration:5,viewBox:'0 -26 560 290',
   label:o=>{const d=isotopePick(o.k);return `${d.name}: הממוצע המשוקלל של המסות הוא ${d.avg.toFixed(2)} u, קרוב לאיזוטופ השכיח.`},
   stages:[{at:0,label:'1. האיזוטופים'},{at:0.1,label:'2. השכיחות'},{at:0.6,label:'3. הממוצע'}],
   params:[{id:'k',label:'יסוד (1 כלור, 2 ניאון)',min:1,max:2,step:1,value:1}],
@@ -59,7 +59,7 @@ function daltonFrame(t,{params}){
   </>;
 }
 export const daltonSpec={
-  id:'dalton-mix',duration:5,viewBox:'0 -26 560 290',
+  id:'dalton-mix',mode:'timeline',duration:5,viewBox:'0 -26 560 290',
   label:o=>{const d=daltonPick(o.k);return `לחץ כולל ${d.total.toFixed(1)} אטמוספרות: ${d.h.toFixed(1)} ממימן ו-${d.e.toFixed(1)} מהליום.`},
   stages:[{at:0,label:'1. הכלי'},{at:0.1,label:'2. הלחצים החלקיים'},{at:0.6,label:'3. הסכום'}],
   params:[{id:'k',label:'תכולה (1 מימן, 2 הליום, 3 שניהם)',min:1,max:3,step:1,value:3}],
@@ -88,7 +88,7 @@ function vpFrame(t,{params}){
   </>;
 }
 export const vpSpec={
-  id:'vapor-pressure-curve',duration:5,viewBox:'0 -26 560 290',
+  id:'vapor-pressure-curve',mode:'timeline',duration:5,viewBox:'0 -26 560 290',
   label:o=>{const d=vpPick(o.k);return `ב-${d.T} מעלות לחץ האדים של מים כ-${d.P} מילימטר כספית.`},
   stages:[{at:0,label:'1. הצירים'},{at:0.1,label:'2. העקומה'},{at:0.6,label:'3. הרתיחה'}],
   params:[{id:'k',label:'נקודה (1 עד 5: 0, 20, 25, 50, 100)',min:1,max:5,step:1,value:3}],
@@ -117,7 +117,7 @@ function colligFrame(t,{params}){
   </>;
 }
 export const colligSpec={
-  id:'vant-hoff-count',duration:5,viewBox:'0 -26 560 290',
+  id:'vant-hoff-count',mode:'timeline',duration:5,viewBox:'0 -26 560 290',
   label:o=>{const d=colligPick(o.k,o.m);return `${d.name} עם i=${d.i} ומולליות ${d.m.toFixed(2)}: ירידת קיפאון ${d.dTf.toFixed(2)} ועליית רתיחה ${d.dTb.toFixed(2)} קלווין.`},
   stages:[{at:0,label:'1. המומס'},{at:0.1,label:'2. החלקיקים'},{at:0.6,label:'3. השינוי'}],
   params:[{id:'k',label:'מומס (1 גלוקוז, 2 NaCl, 3 CaCl₂)',min:1,max:3,step:1,value:2},{id:'m',label:'מולליות',min:0.05,max:0.5,step:0.05,value:0.5}],

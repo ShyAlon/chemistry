@@ -30,10 +30,10 @@ function qFrame(t,{accent,params}){
   </>;
 }
 export const qSpec={
-  id:'dg-q-direction',duration:6,viewBox:'0 -26 560 296',
+  id:'dg-q-direction',mode:'timeline',duration:6,viewBox:'0 -26 560 296',
   label:o=>{const g=dgRxn(o.lq),d=direction(o.lq);return `הערך הסטנדרטי חיובי, והלוגריתם של Q הוא ${o.lq}: שינוי האנרגיה החופשית ${g.toFixed(1)} קילוג'ול למול, ${d>0?'והתגובה מתקדמת קדימה':d<0?'והתגובה מתקדמת אחורה':'ויש שיווי משקל'}.`},
   stages:[{at:0,label:'1. הערך הסטנדרטי'},{at:0.1,label:'2. הערך הנוכחי'},{at:0.5,label:'3. הכיוון'}],
-  params:[{id:'lq',label:'הלוגריתם של Q',min:-5,max:1,step:0.5,value:-3}],
+  params:[{id:'lq',label:'הלוגריתם של Q',min:-5,max:1,step:0.5,value:-3,availableFrom:0.25,unavailable:'התקדמו בשלב הערך הנוכחי כדי לשנות את Q.'}],
   frame:(t,o)=>qFrame(t,o)
 };
 export const DgQDirection=({accent})=><AnimatedFigure spec={qSpec} accent={accent}/>;

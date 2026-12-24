@@ -27,7 +27,7 @@ function gapFrame(t,{params}){
   </>;
 }
 export const gapSpec={
-  id:'qd-bulk-gap',duration:5,viewBox:'0 -26 560 290',
+  id:'qd-bulk-gap',mode:'timeline',duration:5,viewBox:'0 -26 560 290',
   label:o=>{const d=gapPick(o.k);return `${d.name}: פער בלוק ${d.E.toFixed(2)} אלקטרון-וולט, האור שמתאים לו: ${ZONE_HE[d.zone]}.`},
   stages:[{at:0,label:'1. הטבלה'},{at:0.1,label:'2. הפערים'},{at:0.6,label:'3. האור'}],
   params:[{id:'k',label:'חומר (1 ZnS, 2 ZnSe, 3 ZnTe, 4 GaP, 5 GaAs, 6 GaSb)',min:1,max:6,step:1,value:1}],
@@ -51,7 +51,7 @@ function cdseFrame(t,{params}){
   </>;
 }
 export const cdseSpec={
-  id:'cdse-size-color',duration:5,viewBox:'0 -26 560 290',
+  id:'cdse-size-color',mode:'timeline',duration:5,viewBox:'0 -26 560 290',
   label:o=>{const d=cdsePick(o.k);return `המחשה סכמטית של גביש CdSe בקוטר ${d.d} ננומטר עם פליטה ב-${d.nm} ננומטר, ${d.name}.`},
   stages:[{at:0,label:'1. הגביש'},{at:0.1,label:'2. הגודל'},{at:0.6,label:'3. הצבע'}],
   params:[{id:'k',label:'גודל (1 קטן, 2 גדול)',min:1,max:2,step:1,value:1}],

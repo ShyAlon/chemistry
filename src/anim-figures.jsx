@@ -150,7 +150,7 @@ function halfLifeFrame(t,{accent,params}){
     {(norm?ticks.filter(q=>q.lv!==undefined&&el>=q.x-1e-9).map(q=>({sec:q.lv,lv:q.lv})):dots.map(sec=>({sec,lv:sec/hl}))).map(q=><Dot key={'d'+q.sec} cx={X(q.sec)} cy={Yf(Math.pow(.5,q.lv))} fill={accent}/>)}
     <T x={45} y={55} size={18} ltr>1</T><T x={42} y={155} size={18} ltr>0.5</T><T x={42} y={205} size={18} ltr>0.25</T>
     <T x={130} y={25} size={18} ltr>N / N₀</T><T x={300} y={307} size={20} ltr>{norm?'t / t½':'t (s)'}</T>
-    {stair&&<Curve d={stair} stroke="#f0c978" w={2} dash="0"/>}
+    {stair&&<g data-figure-result='decay-sample'><Curve d={stair} stroke="#f0c978" w={2} dash="0"/></g>}
     {n>0&&<g>
       <T x={540} y={107} size={13} anchor="end" fill="#f0c978">דגימה אקראית אחת (הרצה קבועה)</T>
       <T x={540} y={129} size={13} anchor="end" ltr fill="#f0c978">{left} / {n}</T>
@@ -240,7 +240,7 @@ function lamerFrame(t,{accent,params}){
 }
 export const animations={
   'excite-relax-emit':{
-    id:'excite-relax-emit',duration:9,viewBox:'0 -10 560 250',
+    id:'excite-relax-emit',mode:'timeline',duration:9,viewBox:'0 -10 560 250',
     label:o=>o.photonE>=EG-1e-9?'הנפשה של דוגמת הקורס עם פער 1.7 eV: אלקטרון בולע פוטון של 2 eV ועולה, מאבד 0.3 eV כחום, ואז יכול לפלוט פוטון של 1.7 eV':'הנפשה: פוטון שאנרגיתו נמוכה מהפער 1.7 eV אינו נבלע, והאלקטרון נשאר בפס הערכיות',
     stages:[{at:0,label:'1. בליעה של פוטון'},{at:0.34,label:'2. רגיעה תרמית'},{at:0.67,label:'3. פליטה, אם מתרחשת'}],
     params:[{id:'photonE',label:'אנרגיית הפוטון',min:1.0,max:2.5,step:0.1,value:2.0,unit:'eV'},{id:'count',label:'מספר אלקטרונים (להמחשה)',min:1,max:6,step:1,value:1}],
@@ -248,7 +248,7 @@ export const animations={
     frame:(t,o)=>exciteFrame(t,o)
   },
   'carrier-creation':{
-    id:'carrier-creation',duration:9,viewBox:'0 -96 560 362',
+    id:'carrier-creation',mode:'timeline',duration:9,viewBox:'0 -96 560 362',
     label:o=>'הנפשה: שלוש דרכים ליצור זוג אלקטרון-חור במוליך למחצה - בליעת פוטון, שדה חשמלי חזק וחימום; צפיפות הזוגות התרמית גדלה מעריכית עם הטמפרטורה (ni פרופורציונית ל-T^1.5 כפול e בחזקת מינוס Eg חלקי 2kBT) ואינה מתאפסת באף טמפרטורה; כעת '+Math.round(o.temp)+' קלווין',
     stages:[{at:0,label:'1. עירור אופטי (פוטון)'},{at:0.34,label:'2. עירור חשמלי (שדה חזק)'},{at:0.67,label:'3. עירור תרמי (חימום)'}],
     params:[{id:'temp',label:'הטמפרטורה',min:200,max:500,step:50,value:300,unit:'K'}],
@@ -256,16 +256,16 @@ export const animations={
     frame:(t,o)=>carrierFrame(t,o)
   },
   'nuclear-half-life':{
-    id:'nuclear-half-life',duration:10,viewBox:'0 0 560 320',
+    id:'nuclear-half-life',mode:'timeline',duration:10,viewBox:'0 0 560 320',
     label:o=>(o.halfLife===1?'עקומת דעיכה N חלקי N0 על ציר מנורמל t חלקי זמן מחצית החיים, 0 עד 4 זמני מחצית':'עקומת דעיכה N חלקי N0 בחלון פיזי קבוע של 20 שניות, זמן מחצית '+o.halfLife+' שניות - ככל שזמן המחצית קצר יותר, יותר דעך באותן 20 שניות')+(o.count>0?', עם דגימה אקראית אחת של גרעינים שנדעכים בזמנים אקראיים (הרצה קבועה)':', העקומה האידיאלית בלבד'),
     stages:[{at:0,label:'1. עד זמן מחצית ראשון'},{at:0.25,label:'2. עד זמן מחצית שני'},{at:0.5,label:'3. עד זמן מחצית שלישי'},{at:0.75,label:'4. עד זמן מחצית רביעי'}],
     stageLabel:(i,o)=>o.halfLife===1?['1. עד זמן מחצית ראשון','2. עד זמן מחצית שני','3. עד זמן מחצית שלישי','4. עד זמן מחצית רביעי'][i]:['1. עד 5 שניות','2. עד 10 שניות','3. עד 15 שניות','4. עד 20 שניות'][i],
-    params:[{id:'count',label:'מספר גרעינים בדגימה',min:0,max:400,step:10,value:0},{id:'halfLife',label:'זמן מחצית',min:1,max:10,step:1,value:1,unit:'s'},{id:'run',label:'הרצה אקראית',min:1,max:9,step:1,value:1}],
+    params:[{id:'count',label:'מספר גרעינים בדגימה',min:0,max:400,step:10,value:0},{id:'halfLife',label:'זמן מחצית',min:1,max:10,step:1,value:1,unit:'s'},{id:'run',label:'הרצה אקראית',min:1,max:9,step:1,value:1,availableFrom:0.25,requires:({params})=>params.count>0,unavailable:'בחרו דגימה עם גרעינים והתקדמו על ציר הזמן כדי להשוות הרצות.'}],
     frame:(t,o)=>halfLifeFrame(t,o)
   },
 
   'lamer-burst':{
-    id:'lamer-burst',duration:12,viewBox:'0 -10 560 270',
+    id:'lamer-burst',mode:'timeline',duration:12,viewBox:'0 -10 560 270',
     label:o=>'מודל LaMer, ציור איכותי בלי ערכים מספריים: ריכוז מונומרים מול זמן. '+(o.regime===0?'ייצור מונומרים איטי - הרוויה נשארת מתחת לרמה הקריטית בזמן המוצג: אין פרץ גרעינות ואין אוכלוסיית גרעינים אחידה; אם נוצרים חלקיקים, ההיווצרות הדרגתית ולא אחידה':o.regime===2?'ייצור מונומרים מהיר - ציור סכמטי: הרוויה נבנית שוב ושוב, הגרעינות חוזרת והגדלים אינם אחידים; התוצאה האמיתית תלויה במערכת':'בשלב I הריכוז חוצה את סף הגרעינות, בשלב II פרץ קצר צורך את העודף, ובשלב III גדילה בלבד על הגרעינים הקיימים, ולכן הגדלים דומים'),
     stages:[{at:0,label:'1'},{at:0.3,label:'2'},{at:0.55,label:'3'}],
     stageLabel:(i,o)=>o.regime===0?['1. הרוויה עולה','2. נשארת מתחת לרמה הקריטית','3. בלי פרץ גרעינות'][i]:o.regime===2?['1. עלייה ראשונה','2. פרץ גרעינות ראשון','3. גרעינות חוזרת (סכמטי)'][i]:['1. שלב I - הריכוז עולה','2. שלב II - פרץ גרעינות','3. שלב III - גדילה בלבד'][i],
@@ -273,7 +273,7 @@ export const animations={
     frame:(t,o)=>lamerFrame(t,o)
   },
   'chain-reaction':{
-    id:'chain-reaction',duration:9,viewBox:'0 -90 560 352',
+    id:'chain-reaction',mode:'timeline',duration:9,viewBox:'0 -90 560 352',
     label:o=>'תגובת שרשרת דור אחר דור: תת-קריטית דועכת, קריטית יציבה, על-קריטית גדלה מעריכית; בלוח האמצעי אפשר לשנות את מקדם ההכפלה האפקטיבי בין דורות',
     stages:[{at:0,label:'1. דור ראשון'},{at:0.34,label:'2. דור שני'},{at:0.67,label:'3. דור שלישי'}],
     params:[{id:'k',label:'מקדם הכפלה אפקטיבי בין דורות (לא נייטרונים לביקוע)',min:0.5,max:2,step:0.1,value:1}],

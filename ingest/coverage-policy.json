@@ -1,6 +1,6 @@
 {
  "note": "Topics not yet audited against their sources. A topic not listed here MUST have ingest/<course>/coverage/<topic>.json. Remove an entry when its map lands.",
- "figureNote": "Courses listed here hash the import closure of their figure roots (paths under src/) into figuresSha256. Courses not listed keep the legacy two-file hash (figures-nuclear.jsx + figures.jsx). Roots are checked fail-closed: a missing root or unresolved relative import is an error. GC2 roots are the figure dispatcher (whose import closure includes the shared renderer files, including figures-nuclear.jsx) and the global stylesheet style.css (over-binding by design: any style change requires re-review). extraFiles (repo-root relative) pin the dependency manifest and lockfile. Bare package imports are bound through them. Unsupported dependency forms (require, import.meta.glob/url, non-literal dynamic imports) are rejected, not ignored. CSS @import and relative url() are followed.",
+ "figureNote": "Course roots define additional exact framework-review dependencies. They are not bound to individual topic stamps. figureBinding and topicFigureBinding also preserve the legacy closure definition for cutover audit.",
  "figureBinding": {
   "general-chemistry-2": {
    "roots": [
@@ -38,7 +38,7 @@
    ]
   }
  },
- "topicFigureNote": "Per-topic figure binding for GC1 topics whose figures render through figures-gc1.jsx (a wrapper over figures.jsx plus figures-gc1-extra.jsx). Closure rules as figureBinding. Other 84101 topics keep the legacy two-file hash. 84102/P13 renders its figure through figures-radii.jsx (wired in main.jsx), outside figures.jsx.",
+ "topicFigureNote": "These additional renderer roots enter the single framework dependency closure, not the semantic stamps of the topics listed here.",
  "topicFigureBinding": {
   "84101/G3": {
    "roots": [

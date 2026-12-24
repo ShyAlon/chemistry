@@ -546,3 +546,14 @@ html{scroll-padding-top:calc(var(--chrome-header) + 12px);scroll-padding-bottom:
 .bidi-run.bidi-eq{display:inline-block;max-width:100%;text-align:left;vertical-align:baseline}
 .bidi-eq .math-root{white-space:normal}
 
+
+/* Pan/zoom the artwork, not its controls. In a normal figure, fit the phone. */
+.figure-block>.fig-scroll:has(>.anim){overflow:visible}
+.anim-artwork{min-width:0;overflow-x:auto;direction:ltr}
+.figure-block:not(.zoomed) .anim .anim-artwork .fig-svg{width:100%;min-width:0;max-width:100%}
+.figure-block.zoomed .anim .anim-artwork .fig-svg{width:820px;max-width:none}
+.anim-unavailable{flex-basis:100%;margin:0;color:var(--muted);font-size:.9rem;direction:rtl}
+.anim-param input:disabled{opacity:.5}
+@media print{.anim-unavailable{display:none}}
+.anim input[type=range]{touch-action:pan-y}
+.anim button{touch-action:manipulation}

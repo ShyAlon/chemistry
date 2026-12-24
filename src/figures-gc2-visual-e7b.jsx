@@ -35,7 +35,7 @@ function dissolveFrame(t,{accent,params}){
   </>;
 }
 export const dissolveSpec={
-  id:'ksp-dissolve',duration:6,viewBox:'0 -26 560 340',
+  id:'ksp-dissolve',mode:'timeline',duration:6,viewBox:'0 -26 560 340',
   label:o=>{const d=pickCase(o.c);return `${d.solid} עם ${d.reagent}: ${d.way}, ולכן Q קטן מ-Ksp והמשקע מתמוסס. התרשים סכמטי.`},
   stages:[{at:0,label:'1. המשקע והמגיב'},{at:0.1,label:'2. מה מוסר מהתמיסה'},{at:0.5,label:'3. Q יורד'}],
   params:[{id:'c',label:'בחירת משקע (1 עד 5)',min:1,max:5,step:1,value:1}],

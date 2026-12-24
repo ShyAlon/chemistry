@@ -29,7 +29,7 @@ function mechFrame(t,{accent,params}){
   </>;
 }
 export const mechSpec={
-  id:'mech-rate-step',duration:6,viewBox:'0 -26 560 330',
+  id:'mech-rate-step',mode:'timeline',duration:6,viewBox:'0 -26 560 330',
   label:o=>{const d=pickCase(o.m);return `${d.name}: ${d.note}. חוק הקצב הוא ${d.law}.`},
   stages:[{at:0,label:'1. המנגנון'},{at:0.1,label:'2. חומר הביניים'},{at:0.5,label:'3. חוק הקצב'}],
   params:[{id:'m',label:'בחירת מנגנון (1 עד 3)',min:1,max:3,step:1,value:1}],

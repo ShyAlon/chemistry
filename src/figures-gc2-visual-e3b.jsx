@@ -33,7 +33,7 @@ function electrolyteFrame(t,{accent,params}){
   </>;
 }
 export const electrolyteSpec={
-  id:'ab-electrolyte-particles',duration:6,viewBox:'0 -26 560 310',
+  id:'ab-electrolyte-particles',mode:'timeline',duration:6,viewBox:'0 -26 560 310',
   label:o=>{const d=pickElectrolyte(o.e);return `${d.kind}: ${d.eq}. ${d.note}.`},
   stages:[{at:0,label:'1. החומר המומס'},{at:0.1,label:'2. התפרקות'},{at:0.55,label:'3. מוליכות'}],
   params:[{id:'e',label:'חומר (1 עד 3)',min:1,max:3,step:1,value:2}],
@@ -65,7 +65,7 @@ function pairFrame(t,{accent,params}){
   </>;
 }
 export const pairSpec={
-  id:'ab-pka-pkb',duration:6,viewBox:'0 -26 560 310',
+  id:'ab-pka-pkb',mode:'timeline',duration:6,viewBox:'0 -26 560 310',
   label:o=>{const d=pickPair(o.k);return `${d.a} עם pKa ${d.pKa.toFixed(2)}: הבסיס הצמוד ${d.b} עם pKb ${d.pKb.toFixed(2)}, וביחד 14.`},
   stages:[{at:0,label:'1. החומצה'},{at:0.1,label:'2. pKa'},{at:0.45,label:'3. pKb'}],
   params:[{id:'k',label:'חומצה (1 עד 5)',min:1,max:5,step:1,value:3}],

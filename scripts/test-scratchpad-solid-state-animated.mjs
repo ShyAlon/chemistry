@@ -41,7 +41,7 @@ try{
  await call('Page.enable');await call('Runtime.enable');
  const noSW=`if(navigator.serviceWorker)navigator.serviceWorker.register=()=>Promise.reject(Error('No service worker in this focused theme test'))`;
  const groups={SS1:['coulomb-melting'],SS2:['born-haber-steps'],SS3:['ratio-pick'],SS4:['hydride-pairs'],SS10:['miller-steps'],SS11:['miller-102','bragg-path-difference'],SS12:['xrd-selection-grid']};
- const points={'coulomb-melting':[0,100,350,550,780,1000],'born-haber-steps':[0,100,350,800,1000],'ratio-pick':[0,100,350,550,780,1000],'hydride-pairs':[0,100,350,600,1000],'miller-steps':[0,280,450,550,700,800,1000],'miller-102':[0,360,680,1000],'bragg-path-difference':[0,380,720,1000],'xrd-selection-grid':[0,500,1000]};
+ const points={'coulomb-melting':[0,100,350,550,780,1000],'born-haber-steps':[0,100,350,800,1000],'ratio-pick':[0,100,350,550,780,1000],'hydride-pairs':[0,100,350,600,1000],'miller-steps':[0,280,450,550,700,800,1000],'miller-102':[0,360,680,1000],'bragg-path-difference':[0,380,720,1000],'xrd-selection-grid':[1000]};
  const snapshots=[];
  const baseline=process.env.BASELINE==='1';
  const ratio=(a,b)=>{const y=s=>s.match(/\d+/g).slice(0,3).map(c=>+c/255).map(n=>n<=.04045?n/12.92:((n+.055)/1.055)**2.4).reduce((t,n,i)=>t+n*[.2126,.7152,.0722][i],0);return (Math.max(y(a),y(b))+.05)/(Math.min(y(a),y(b))+.05)};
@@ -83,11 +83,13 @@ try{
     const sliders=await js(`(()=>{const a=document.querySelector(${q}),s=a.querySelector('input[data-param]');return s?{name:s.dataset.param,min:+s.min,max:+s.max,step:+s.step,default:+s.value}:null;})()`);
     const param=sliders?sel+' input[data-param="'+sliders.name+'"]':null;
     const values=sliders?Array.from({length:(sliders.max-sliders.min)/sliders.step+1},(_,i)=>sliders.min+i*sliders.step):[null];
+    const timeline=id!=='xrd-selection-grid';
+    assert.equal(await js(`!!document.querySelector(${q}+' .anim-controls')`),timeline);
     for(const value of values){
      if(param){await setRange(param,value);await until(`JSON.parse(document.querySelector(${q}).dataset.animParams)[${JSON.stringify(sliders.name)}]===${value}`);}
      for(const t of points[id]){
-      await setRange(sel+' .anim-scrub',t);await until(`Math.round(Number(document.querySelector(${q}).dataset.animT)*1000)===${t}`);
-      const {card,button,buttonInk,labels,geometry,...state}=await js(`(()=>{const f=document.querySelector(${q}),svg=f.querySelector('svg'),s=getComputedStyle,b=f.querySelector('.anim-play'),c=svg.cloneNode(true);c.querySelector('.miller-plane')?.removeAttribute('class');for(const node of c.querySelectorAll('*'))for(const prop of ['fill','stroke'])if(node.hasAttribute(prop)&&/^(?:#|var\\(--figure-)/.test(node.getAttribute(prop)))node.setAttribute(prop,'PAINT'); return {card:s(f.closest('figure')).backgroundColor,button:s(b).backgroundColor,buttonInk:s(b).color,labels:[...svg.querySelectorAll('text')].filter(n=>n.textContent.trim()).map(n=>[n.textContent,s(n).fill]),geometry:c.outerHTML,stage:f.dataset.animStage,state:f.dataset.animParams,status:f.querySelector('.anim-stage').textContent,output:f.querySelector('output')?.textContent||'',visible:f.getBoundingClientRect().width};})()`);
+      if(timeline){await setRange(sel+' .anim-scrub',t);await until(`Math.round(Number(document.querySelector(${q}).dataset.animT)*1000)===${t}`);}
+      const {card,button,buttonInk,labels,geometry,...state}=await js(`(()=>{const f=document.querySelector(${q}),svg=f.querySelector('svg'),s=getComputedStyle,b=f.querySelector('.anim-play,.anim-param-reset'),c=svg.cloneNode(true);c.querySelector('.miller-plane')?.removeAttribute('class');for(const node of c.querySelectorAll('*'))for(const prop of ['fill','stroke'])if(node.hasAttribute(prop)&&/^(?:#|var\\(--figure-)/.test(node.getAttribute(prop)))node.setAttribute(prop,'PAINT'); return {card:s(f.closest('figure')).backgroundColor,button:s(b).backgroundColor,buttonInk:s(b).color,labels:[...svg.querySelectorAll('text')].filter(n=>n.textContent.trim()).map(n=>[n.textContent,s(n).fill]),geometry:c.outerHTML,stage:f.dataset.animStage,state:f.dataset.animParams,status:f.querySelector('.anim-stage')?.textContent||'',output:f.querySelector('output')?.textContent||'',visible:f.getBoundingClientRect().width};})()`);
       assert.equal(card,baseline?'rgb(16, 24, 39)':canvas,id+' card');
       if(!baseline){assert.ok(ratio(button,buttonInk)>=4.5,id+' playback contrast');for(const [text,paint] of labels)assert.ok(ratio(paint,canvas)>=4.5,`${id} ${text} ${paint} label contrast`);}
       if(!baseline&&id==='ratio-pick'&&t===1000){
@@ -106,7 +108,7 @@ try{
      }
     }
     if(param){const reset=sel+' .anim-param-reset';if(param&&sliders.default!==values.at(-1)){await click(reset);await until(`JSON.parse(document.querySelector(${q}).dataset.animParams)[${JSON.stringify(sliders.name)}]===${sliders.default}`);}}
-    if(width===390){
+    if(width===390&&timeline){
      await js(`document.querySelector(${q}).scrollIntoView({block:'center',behavior:'instant'})`);
      await setRange(sel+' .anim-scrub',0);
      const prev=sel+' .anim-controls button:first-child',next=sel+' .anim-controls button:nth-child(3)',play=sel+' .anim-play';

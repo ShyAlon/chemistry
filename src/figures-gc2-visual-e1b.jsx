@@ -40,7 +40,7 @@ function algebraFrame(t,{accent,params}){
   </>;
 }
 export const algebraSpec={
-  id:'eq-k-algebra',duration:6,viewBox:'0 -26 560 300',
+  id:'eq-k-algebra',mode:'timeline',duration:6,viewBox:'0 -26 560 300',
   label:o=>{const d=kAlgebra(o.op);return `${d.rule}. מ-${d.before} מקבלים ${d.after}, וה-K החדש הוא ${sci(d.K1)}.`},
   stages:[{at:0,label:'1. התגובה הכתובה'},{at:0.1,label:'2. הכלל'},{at:0.55,label:'3. ה-K החדש'}],
   params:[{id:'op',label:'פעולה (1 עד 4)',min:1,max:4,step:1,value:1}],
@@ -75,10 +75,10 @@ function shiftFrame(t,{accent,params}){
   </>;
 }
 export const shiftSpec={
-  id:'eq-k-unchanged',duration:6,viewBox:'0 -26 560 340',
+  id:'eq-k-unchanged',mode:'timeline',duration:6,viewBox:'0 -26 560 340',
   label:o=>{const d=shiftAdd(o.a);return `הוספת ${d.add.toFixed(2)} מול לליטר H₂ לתערובת H₂ ו-I₂ ו-HI בשיווי משקל. ריכוזי שיווי המשקל החדשים ${d.end.H.toFixed(2)}, ${d.end.I.toFixed(2)} ו-${d.end.HI.toFixed(2)}, ו-K נשאר ${d.Kend.toFixed(1)}.`},
   stages:[{at:0,label:'1. שיווי המשקל'},{at:0.1,label:'2. ההוספה'},{at:0.45,label:'3. שיווי משקל חדש'}],
-  params:[{id:'a',label:'H₂ שמוסיפים (mol/L)',min:0,max:2,step:0.25,value:1}],
+  params:[{id:'a',label:'H₂ שמוסיפים (mol/L)',min:0,max:2,step:0.25,value:1,availableFrom:0.2,unavailable:'התקדמו לשלב ההוספה כדי לשנות את הכמות.'}],
   frame:(t,o)=>shiftFrame(t,o)
 };
 export const EqKUnchanged=({accent})=><AnimatedFigure spec={shiftSpec} accent={accent}/>;
@@ -111,7 +111,7 @@ function speciesFrame(t,{accent,params}){
   </>;
 }
 export const speciesSpec={
-  id:'eq-species',duration:5,viewBox:'0 -26 560 250',
+  id:'eq-species',mode:'timeline',duration:5,viewBox:'0 -26 560 250',
   label:o=>{const d=pickSpecies(o.r);return `${d.name}: ${d.sp.filter(s=>s[4]).map(s=>s[0]+' ('+s[1]+')').join(', ')} נכנסים לביטוי של הקבוע, והביטוי הוא ${d.expr}.`},
   stages:[{at:0,label:'1. החומרים'},{at:0.1,label:'2. הפאזות'},{at:0.5,label:'3. הביטוי'}],
   params:[{id:'r',label:'תגובה (1 עד 6)',min:1,max:6,step:1,value:4}],

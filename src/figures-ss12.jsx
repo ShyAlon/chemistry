@@ -66,7 +66,7 @@ function selectionFrame(_,{accent:legacyAccent,params}){
   <T palette={Paint} x={274} y={214} size={18} fill={Paint.mut}>נקודה מלאה: החזרה מותרת</T>
  </>;
 }
-export const selectionSpec={id:'xrd-selection-grid',duration:3,viewBox:'0 -68 560 306',label:o=>`${lattices[o.l]}: הערכים המותרים מבין מערכי המישורים המוצגים הם ${lowPlanes.filter(a=>allowed(o.l,a)).map(a=>'('+a.join('')+')').join(', ')}.`,stages:[{at:0,label:'כללי בחירה'}],params:[{id:'l',label:'סוג התא',min:0,max:2,step:1,value:0,options:lattices}],frame:selectionFrame};
+export const selectionSpec={id:'xrd-selection-grid',mode:'parameter-only',viewBox:'0 -68 560 306',label:o=>`${lattices[o.l]}: הערכים המותרים מבין מערכי המישורים המוצגים הם ${lowPlanes.filter(a=>allowed(o.l,a)).map(a=>'('+a.join('')+')').join(', ')}.`,params:[{id:'l',label:'סוג התא',min:0,max:2,step:1,value:0,options:lattices}],frame:selectionFrame};
 const Selection=({accent})=><AnimatedFigure spec={selectionSpec} accent={accent}/>;
 export const ss12Figures={'xrd-tube':Tube,'xrd-two-spectra':TwoSpectra,'xrd-selection-grid':Selection};
 export const ss12Schematic=new Set(['xrd-tube','xrd-two-spectra']);

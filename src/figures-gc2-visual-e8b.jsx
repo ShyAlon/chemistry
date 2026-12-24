@@ -32,7 +32,7 @@ function gapFrame(t,{accent,params}){
   </>;
 }
 export const dhduSpec={
-  id:'thermo-dh-du',duration:6,viewBox:'0 -26 560 312',
+  id:'thermo-dh-du',mode:'timeline',duration:6,viewBox:'0 -26 560 312',
   label:o=>{const d=pickRxn(o.r);return `התגובה ${d.rxn}: שינוי מולי הגז ${d.dn}, ולכן ההפרש בין האנתלפיה לאנרגיה הפנימית הוא ${d.gap.toFixed(2)} קילוג'ול למול. התרשים סכמטי.`},
   stages:[{at:0,label:'1. התגובה'},{at:0.1,label:'2. מולי הגז'},{at:0.5,label:'3. ההפרש'}],
   params:[{id:'r',label:'בחירת תגובה (1 עד 4)',min:1,max:4,step:1,value:1}],

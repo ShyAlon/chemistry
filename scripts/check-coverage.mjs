@@ -7,14 +7,22 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 import catalogue from '#catalogue';
+import {frameworkBinding,frameworkReviewErrors,legacyReviewKey,topicAssets} from './lib/review-bindings.mjs';
+import {verifyFrameworkTree} from './lib/framework-tree-proof.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const TOP_KEYS=new Set(['schema','course','topic','source','authoredBy','semanticReview','pages','lessonAdditions','supportingSources']);
 const ADDITION_KEYS=new Set(['id','targets','rationale']);
-const REVIEW_KEYS=new Set(['status','reviewer','sourceSha256','contentSha256','unitMapSha256','figuresSha256','adminPagesAttested']);
+const REVIEW_KEYS=new Set(['status','reviewer','sourceSha256','contentSha256','unitMapSha256','figuresSha256','topicAssetsSha256','adminPagesAttested']);
 const ADMIN_KINDS=new Set(['title','outline','divider','marker']);
 const PH_WORDS=['pending','tbd','todo','dummy','placeholder','fake','sample','example','none','unknown','test','needed'];
 // Placeholder check is per token and by prefix, so a random legitimate id that merely contains these letters passes.
 const isPlaceholder=v=>String(v).split(/[^A-Za-z0-9]+/).filter(Boolean).some(tok=>PH_WORDS.some(w=>tok.toLowerCase().startsWith(w)));
+export function expandAuthorIds(authors,aliases=[]){
+ const ids=new Set(authors.map(normId));
+ let size;
+ do{size=ids.size;for(const g of aliases){const group=g.map(normId);if(group.some(i=>ids.has(i)))group.forEach(i=>ids.add(i))}}while(ids.size!==size);
+ return ids;
+}
 export const normId=v=>String(v??'').trim().toLowerCase().replace(/^(chat|agent)-/,'');// chat-<ULID> and agent-<ULID> of the same actor compare equal
 // Format screen only. An approval ref is evidence that must be verified externally against the owner's message; the regex cannot prove it.
 export const genuineApproval=a=>typeof a==='string'&&/^(whatsapp|imessage|email):[A-Za-z0-9._=@-]{12,}$/.test(a)&&!isPlaceholder(a.split(':')[1]);
@@ -32,12 +40,15 @@ export const figuresHash=(files=['figures-nuclear.jsx','figures.jsx'].map(f=>pat
 // Per-course figure binding (policy.figureBinding[courseId]={roots:[...]}). The hash covers the import closure
 // of the roots under src/, so an imported renderer file cannot be left out. Fails closed on a missing root or
 // an unresolvable relative import. Courses without a binding keep the legacy two-file hash above.
-export function figureClosure(roots,srcDir=path.join(root,'src'),extra=[],baseDir=path.dirname(srcDir)){
+export function figureClosure(roots,srcDir=path.join(root,'src'),extra=[],baseDir=path.dirname(srcDir),{allowProofScriptUrls=false}={}){
  const seen=new Map(),errs=[];
+ const staticUrl=/new URL\(\s*(['"])(\.[^'"]*)\1\s*,\s*import\.meta\.url\s*\)/g;
+ const proofFile=f=>allowProofScriptUrls&&!f.startsWith('src/');
+ const allowedDir=(f,value)=>(f==='scripts/test-figure-controls.mjs'&&value==='../src/')||(f==='scripts/content-store.mjs'&&value==='../src/content/');
  const unsupported=(f,text)=>{
   const bad=[];
   if(/\brequire\s*\(/.test(text))bad.push('require()');
-  if(/import\.meta\.(glob|url)/.test(text))bad.push('import.meta.glob/url');
+  if(/import\.meta\.glob/.test(text)||/import\.meta\.url/.test(proofFile(f)?text.replace(staticUrl,''):text))bad.push('import.meta.glob/url');
   for(const m of text.matchAll(/\bimport\s*\(\s*([^)]*)\)/g))if(!/^(['"])\.[^'"]*\1\s*$/.test(m[1].trim())&&!/^(['"])[^.'"][^'"]*\1\s*$/.test(m[1].trim()))bad.push('non-literal dynamic import');
   if(/\bimport\s*\(\s*`/.test(text))bad.push('template-literal dynamic import');
   for(const b of new Set(bad))errs.push('unsupported dependency form in '+f+': '+b);
@@ -53,9 +64,12 @@ export function figureClosure(roots,srcDir=path.join(root,'src'),extra=[],baseDi
    for(const m of text.matchAll(/url\(\s*['"]?([^'")\s]+)/g))if(!/^(data:|https?:|#|\/)/.test(m[1]))rels.push(m[1]);
   }else{
    unsupported(f,text);
+   if(proofFile(f))for(const m of text.matchAll(staticUrl))if(!allowedDir(f,m[2]))rels.push(m[2]);
    for(const m of text.matchAll(/\b(?:import|export)\b[^;'"`]*?\bfrom\s*['"]([^'"]+)['"]|\bimport\s*['"]([^'"]+)['"]|\bimport\(\s*['"]([^'"]+)['"]\s*\)/g))rels.push(m[1]||m[2]||m[3]);
   }
   for(const rel of rels){
+   // Vite and Node resolve this one known alias to the two separately bound loaders.
+   if(allowProofScriptUrls&&rel==='#catalogue')continue;
    if(/^(#|\/|~|@\/)/.test(rel)||/\?/.test(rel)){errs.push('unsupported dependency form in '+f+': alias/absolute/query specifier '+rel);continue}
    if(!rel.startsWith('.'))continue; // bare package: bound through package.json and the lockfile
    const t=path.normalize(path.join(path.dirname(f),rel));
@@ -68,6 +82,7 @@ export function figureClosure(roots,srcDir=path.join(root,'src'),extra=[],baseDi
  for(const x of extra){const full=path.join(baseDir,x);if(!fs.existsSync(full))errs.push('figure dependency missing: '+x);else extras.set(x,fs.readFileSync(full,'utf8'))}
  return {files:[...seen.keys()].sort(),texts:seen,extras,errors:errs};
 }
+// Legacy binding: retained for auditing the pre-split baseline, not used by the review gate.
 export function figuresHashFor(courseId,policy,srcDir=path.join(root,'src'),topicId){
  // Per-topic binding (policy.topicFigureBinding['<course>/<topic>']): same closure rule, for topics whose figures
  // render through a module outside the course-wide binding. Other topics keep their recorded hashes.
@@ -261,7 +276,47 @@ export function sourceBindingErrors({decks,manifest,partition}){
  return e;
 }
 export function loadPolicy(dir=path.join(root,'ingest')){return JSON.parse(fs.readFileSync(path.join(dir,'coverage-policy.json'),'utf8'))}
+const recordPath=name=>path.join(root,'ingest',name);
+const readRecord=name=>JSON.parse(fs.readFileSync(recordPath(name),'utf8'));
+const CUTOVER_BASE='cca62a37ccb26daa7aace12f977678d7744d16cf';
+const CUTOVER_SHA256='c4e098376f4a5163ff06dc4709d1ce746cd7fe4f7fe9196ece808fe0ff72cf3b';
+export function verifyTopicReviewMigration(raw){
+ if(sha(raw)!==CUTOVER_SHA256)throw new Error('topic review migration differs from the one-time audited cutover table');
+ const migration=JSON.parse(String(raw));
+ if(migration.schema!==1||migration.baselineCommit!==CUTOVER_BASE||!migration.topics||Array.isArray(migration.topics))throw new Error('invalid topic review migration schema or baseline');
+ return migration;
+}
+export const loadTopicReviewMigration=()=>verifyTopicReviewMigration(fs.readFileSync(recordPath('topic-review-migration.json')));
+// Fixed trust anchors from the independently checked reports. Do not change
+// these as part of refreshing a digest. Review approval is external to CI.
+const FRAMEWORK_APPROVAL=Object.freeze({
+ reviewer:'agent-01M8GEVBDSEA5PPXE7N970KQYF',
+ reportRef:'agentmsg-01MAKY5J0N1E71WF6VXA9NN782',
+ sourceTree:'2eeb89f1664e48386df942bf2ef1677b768c0553',
+ frameworkSha256:'fd9a3426b32b9a29ed46a4d6e0f9263e33d54f4e46a8b8701b14a97b2bde4a19',
+ recordSha256:'523dd1f73dd3fe010c5ccdc91a151084da4f57e1c1f60b6e43ee9c019c9d5ac7',
+});
+export function checkFrameworkApproval(binding,review,proof,policy){
+ const e=frameworkReviewErrors(binding,review,{normId,genuineReviewer,expandAuthorIds,aliases:policy.authorAliases,anchor:FRAMEWORK_APPROVAL});
+ if(!binding.errors.length){
+  const proofError=verifyFrameworkTree(binding,FRAMEWORK_APPROVAL.sourceTree,proof);
+  if(proofError)e.push(proofError);
+ }
+ return e;
+}
+export function topicReviewAssetErrors(course,topic,review,migration,base=root){
+ const assets=topicAssets(course,topic,base);
+ if(assets.errors.length)return assets.errors;
+ if(Object.hasOwn(review,'topicAssetsSha256')){
+  if(Object.hasOwn(review,'figuresSha256'))return ['semantic review mixes legacy and topic asset bindings'];
+  return review.topicAssetsSha256===assets.hash?[]:['topic-local assets changed since the review; re-review required'];
+ }
+ const pin=migration.topics[course+'/'+topic.id];
+ if(!pin||pin.reviewSha256!==legacyReviewKey(review))return ['legacy figure stamp is not the exact migrated review; record a new independent review'];
+ return pin.assetsSha256===assets.hash?[]:['topic-local assets changed since the legacy review cutover; re-review required'];
+}
 export function checkAll({cat=catalogue,dir=path.join(root,'ingest'),requireReview=false,policy=loadPolicy(dir)}={}){
+ const migration=loadTopicReviewMigration();
  const allow=new Set(policy.legacyUnaudited||[]);
  const rows=[];
  for(const c of cat.courses)for(const t of c.topics){
@@ -271,20 +326,17 @@ export function checkAll({cat=catalogue,dir=path.join(root,'ingest'),requireRevi
   if(listed){rows.push({course:c.id,topic:t.id,status:'fail',errors:['has a coverage map but is still on the legacy-unaudited allowlist; remove it']});continue}
   const cov=JSON.parse(fs.readFileSync(f,'utf8'));
   const r=checkTopic(t,cov,{loadTopic:tid=>((cat.courses.find(x=>x.id===c.id)||{}).topics||[]).find(x=>x.id===tid)}),errors=[...r.errors];
-  {const fb=figuresHashFor(c.id,policy,undefined,t.id);for(const m of fb.errors)errors.push(m)}
   if(cov.course!==c.id||cov.topic!==t.id)errors.push('course/topic mismatch');
   const rv=cov.semanticReview||{};
   const reviewed=rv.status==='done';
   if(reviewed){
    if(!genuineReviewer(rv.reviewer))errors.push('reviewer is missing or a placeholder');
-   const authors=new Set((cov.authoredBy||[]).map(normId));
-   for(const g of policy.authorAliases||[]){const ids=g.map(normId);if(ids.some(i=>authors.has(i)))ids.forEach(i=>authors.add(i))}
+   const authors=expandAuthorIds(cov.authoredBy||[],policy.authorAliases);
    if(authors.has(normId(rv.reviewer)))errors.push('self-review: reviewer is also an author');
    if(rv.sourceSha256!==cov.source?.sha256)errors.push('review is not bound to this source hash');
    if(rv.contentSha256!==contentHash(t))errors.push('lesson content changed since the review; re-review required');
    if(JSON.stringify([...(rv.adminPagesAttested||[])].sort((a,b)=>a-b))!==JSON.stringify(adminPages(cov)))errors.push('adminPagesAttested must list exactly the all-admin pages the reviewer viewed');
-   const fh=figuresHashFor(c.id,policy,undefined,t.id);
-   if(!fh.errors.length&&rv.figuresSha256!==fh.hash)errors.push('figure implementation changed since the review; re-review required');
+   errors.push(...topicReviewAssetErrors(c.id,t,rv,migration));
    if(rv.unitMapSha256!==unitMapHash(cov))errors.push('unit map changed since the review; re-review required');
   }else if(rv.status!=='pending')errors.push('semanticReview.status must be pending or done');
   if(requireReview){
@@ -315,6 +367,9 @@ export function checkAll({cat=catalogue,dir=path.join(root,'ingest'),requireRevi
    if(errs.length)rows.push({course:c.id,topic:'*',status:'fail',errors:errs});
   }
  }
+ const frameErrors=checkFrameworkApproval(frameworkBinding(policy,root,figureClosure),readRecord('figure-framework-review.json'),readRecord('figure-framework-tree-proof.json'),policy);
+ if(frameErrors.length)rows.push({course:'framework',topic:'figures',status:'fail',errors:frameErrors});
+ for(const k of Object.keys(policy.topicFigureBinding||{}))if(!cat.courses.some(c=>c.topics.some(t=>c.id+'/'+t.id===k)))rows.push({course:k.split('/')[0],topic:k.split('/')[1],status:'fail',errors:['topicFigureBinding names a topic that does not exist']});
  for(const k of Object.keys(policy.figureBinding||{}))if(!cat.courses.some(c=>c.id===k))rows.push({course:k,topic:'*',status:'fail',errors:['figureBinding names a course that does not exist']});
  for(const k of allow)if(!cat.courses.some(c=>c.topics.some(t=>c.id+'/'+t.id===k)))rows.push({course:k.split('/')[0],topic:k.split('/')[1],status:'fail',errors:['allowlist entry names a topic that does not exist']});
  return rows;

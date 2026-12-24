@@ -54,7 +54,7 @@ function phCalcFrame(t,{accent,params}){
 }
 export const phCalcSpec={
   // Leave room above the readout for the figure zoom button at phone widths.
-  id:'ph-weak-acid-tool',duration:6,viewBox:'0 -96 560 408',
+  id:'ph-weak-acid-tool',mode:'timeline',duration:6,viewBox:'0 -96 560 408',
   label:o=>{const d=phReadout(o);return `מחשבון pH לחומצה חלשה. pKa ${o.pka}, ריכוז החומצה: 10 בחזקת ${o.logc} מולר. אחוז החומצה שעברה יינון: ${formatIonizedPercent(d.acidPercent)}%. pH: ${d.pH.toFixed(2)}. ריכוז ההידרוניום הכולל: ${fmtSci(d.h)} מולר. קירוב השורש: ${fmtSci(d.approx)} מולר, פער יחסי ${d.approxError.toFixed(1)}% ביחס לריכוז ההידרוניום הכולל. ${d.waterMatters?'יש להביא בחשבון את היינון העצמי של המים: ריכוז ההידרוקסיד עולה על 1% מריכוז ההידרוניום.':'ריכוז ההידרוקסיד אינו עולה על 1% מריכוז ההידרוניום.'} ${d.largeDepletion?'יותר מ־5% מהחומצה עברו יינון, ולכן לא מזניחים את הירידה בריכוז החומצה.':'עד 5% מהחומצה עברו יינון, ולכן הירידה בריכוז החומצה קטנה לפי כלל האצבע.'}`},
   stages:[{at:0,label:'1. קבוע היינון וריכוז החומצה'},{at:0.1,label:'2. אחוז החומצה שעברה יינון'},{at:0.8,label:'3. חישוב pH ובדיקת שני הקירובים'}],
   params:[
@@ -402,7 +402,7 @@ function bufferFrame(t,{accent,params}){
   </>;
 }
 export const bufferSpec={
-  id:'buffer-tool',duration:6,viewBox:'0 -26 560 312',
+  id:'buffer-tool',mode:'timeline',duration:6,viewBox:'0 -26 560 312',
   label:o=>`מחשבון בופר. pKa ${o.pka}, יחס התחלתי 10 בחזקת ${o.logr}, תוספת ${o.add} אחוז. הכלי מחשב את ה-pH לפני ואחרי הוספת חומצה או בסיס חזק לפי היחס החדש`,
   stages:[{at:0,label:'1. הרכב הבופר ההתחלתי'},{at:0.15,label:'2. הוספת חומצה או בסיס'},{at:0.85,label:'3. ה-pH החדש'}],
   params:[

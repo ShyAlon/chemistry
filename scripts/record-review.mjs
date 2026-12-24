@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Record a reviewer's finished semantic review in a coverage map.
-// The tool computes the bindings (source, content, unit map, figures) with the checker's own functions.
+// The tool computes the bindings (source, content, unit map, topic assets) with the checker's own functions.
 // It never decides that a review happened: the reviewer id and the admin pages they actually viewed
 // are required inputs from the human/independent reviewer's own report, and the tool stops if they
 // are missing, a placeholder, an author, or do not match the map's all-admin pages.
@@ -12,7 +12,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import catalogue from '#catalogue';
-import {adminPages,contentHash,figuresHashFor,genuineReviewer,loadPolicy,normId,unitMapHash} from './check-coverage.mjs';
+import {adminPages,contentHash,expandAuthorIds,genuineReviewer,loadPolicy,loadTopicReviewMigration,normId,topicReviewAssetErrors,unitMapHash} from './check-coverage.mjs';
+import {topicAssets} from './lib/review-bindings.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const arg=n=>{const i=process.argv.indexOf('--'+n);return i<0?null:process.argv[i+1]};
 const fail=m=>{console.error('STOP: '+m);process.exit(1)};
@@ -30,9 +31,8 @@ const indentMatch=raw.match(/^\{\n( +)"/);const indent=indentMatch?indentMatch[1
 const ser=o=>JSON.stringify(o,null,indent)+'\n';
 if(ser(cov)!==raw)fail('map formatting is not reproducible by the tool; fix formatting in a separate commit first');
 if(!genuineReviewer(reviewer))fail('reviewer id is missing or a placeholder');
-const authors=new Set((cov.authoredBy||[]).map(normId));
 const policy=loadPolicy();
-for(const g of policy.authorAliases||[]){const ids=g.map(normId);if(ids.some(i=>authors.has(i)))ids.forEach(i=>authors.add(i))}
+const authors=expandAuthorIds(cov.authoredBy||[],policy.authorAliases);
 if(authors.has(normId(reviewer)))fail('reviewer is also an author (self-review)');
 const viewed=pagesArg==='none'?[]:pagesArg.split(',').map(x=>Number(x.trim()));
 if(viewed.some(n=>!Number.isInteger(n)))fail('--admin-pages must be integers');
@@ -40,9 +40,18 @@ const need=adminPages(cov);
 if(JSON.stringify([...viewed].sort((a,b)=>a-b))!==JSON.stringify(need))fail('admin pages viewed ['+viewed+'] must equal the map\'s all-admin pages ['+need+']; the reviewer must view each one, the tool will not attest pages');
 const c=catalogue.courses.find(x=>x.id===course),t=c&&c.topics.find(x=>x.id===topicId);
 if(!t)fail('topic not in the catalogue');
-const fh=figuresHashFor(course,policy,undefined,topicId);
-if(fh.errors.length)fail('figure binding: '+fh.errors.join('; '));
-const review={status:'done',reviewer,sourceSha256:cov.source.sha256,contentSha256:contentHash(t),unitMapSha256:unitMapHash(cov),figuresSha256:fh.hash,adminPagesAttested:need};
+const fh=topicAssets(course,t,root);
+if(fh.errors.length)fail('topic asset binding: '+fh.errors.join('; '));
+const common={status:'done',reviewer,sourceSha256:cov.source.sha256,contentSha256:contentHash(t),unitMapSha256:unitMapHash(cov)};
+let review={...common,topicAssetsSha256:fh.hash,adminPagesAttested:need};
+if(process.argv.includes('--verify-existing')){
+ if(write)fail('--verify-existing is read-only');
+ const existing=cov.semanticReview;
+ if(Object.keys(common).some(k=>existing?.[k]!==common[k])||JSON.stringify(existing?.adminPagesAttested)!==JSON.stringify(need))fail('current review no longer matches the topic, source, map or reviewer');
+ const errors=topicReviewAssetErrors(course,t,existing,loadTopicReviewMigration());
+ if(errors.length)fail(errors.join('; '));
+ review=existing;
+}
 const next={...cov,semanticReview:review};
 const out=ser(next);
 // Show the diff (line based, semanticReview block only by construction).

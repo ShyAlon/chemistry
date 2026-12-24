@@ -161,7 +161,7 @@ function explorerFrame(t,{accent,params}){
   </>;
 }
 export const eqExplorerSpec={
-  id:'eq-explorer',duration:8,viewBox:'0 -26 560 356',
+  id:'eq-explorer',mode:'timeline',duration:8,viewBox:'0 -26 560 356',
   label:o=>`סימולטור שיווי משקל לתגובה H₂ + I₂ ⇌ 2HI עם K = 50. ריכוזים התחלתיים: H₂ ${o.h2}, I₂ ${o.i2}, HI ${o.hi} mol/L. העמודות מראות את ההתקדמות לשיווי משקל`,
   stages:[{at:0,label:'1. מצב התחלתי'},{at:0.12,label:'2. התקדמות לשיווי משקל'},{at:0.86,label:'3. שיווי משקל'}],
   params:[
@@ -343,7 +343,7 @@ function extractFrame(t,{accent,params}){
   </>;
 }
 export const eqExtractSpec={
-  id:'eq-extract',duration:6,viewBox:'0 -52 560 324',
+  id:'eq-extract',mode:'timeline',duration:6,viewBox:'0 -52 560 324',
   label:o=>`מחשבון מיצוי: D = ${o.D}, נפח המים ${o.V1} מיליליטר, נפח כולל של ממס אורגני ${o.V2} מיליליטר, ${o.n} מנות. העמודות משוות כמה חומר נשאר במים אחרי מנה אחת לעומת ${o.n} מנות`,
   stages:[{at:0,label:'1. התחלה'},{at:0.12,label:'2. מיצוי'},{at:0.86,label:'3. מה נשאר'}],
   params:[
@@ -427,7 +427,7 @@ function lcFrame(t,{accent,params}){
   </>;
 }
 export const lcSpec={
-  id:'eq-le-chatelier',duration:8,viewBox:'0 -52 560 388',
+  id:'eq-le-chatelier',mode:'timeline',duration:8,viewBox:'0 -52 560 388',
   label:o=>`סימולטור עקרון לה שטלייה לתגובה N₂ + 3H₂ ⇌ 2NH₃, אקסותרמית. הפרעות: תוספת N₂ ${o.dN} מול, תוספת NH₃ ${o.dA} מול, שינוי נפח פי ${o.v}, שינוי טמפרטורה ${o.dT} קלווין. העמודות מראות התקדמות לשיווי משקל חדש`,
   stages:[{at:0,label:'1. מיד אחרי ההפרעה'},{at:0.12,label:'2. התקדמות'},{at:0.86,label:'3. שיווי משקל חדש'}],
   params:[
@@ -726,7 +726,7 @@ function directionFrame(t,{accent,params}){
   </>;
 }
 export const abDirectionSpec={
-  id:'ab-direction-tool',duration:7,viewBox:'0 -26 560 312',
+  id:'ab-direction-tool',mode:'timeline',duration:7,viewBox:'0 -26 560 312',
   label:o=>`כלי חיזוי כיוון לתגובת חומצה בסיס. pKa של HA1 הוא ${o.pka1} ושל HA2 הוא ${o.pka2}. שיווי המשקל נוטה לצד החומצה החלשה`,
   stages:[{at:0,label:'1. בחירת שתי חומצות'},{at:0.15,label:'2. העברת הפרוטון'},{at:0.86,label:'3. צד שיווי המשקל'}],
   params:[

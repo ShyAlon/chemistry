@@ -107,11 +107,11 @@ test('css @import and relative url() are followed; extraFiles are pinned and mus
  fs.rmSync(path.join(dd,'package.json'));
  assert.match(figuresHashFor('gc2',p2,path.join(dd,'src')).errors.join('|'),/missing: package\.json/);
 });
-test('binding errors surface in checkAll even while a review is only pending',async()=>{
+test('framework binding errors surface independently even while a topic review is pending',async()=>{
  const {checkAll}=await import('../scripts/check-coverage.mjs');
  const {default:catalogue}=await import('#catalogue');
  const pol={...loadPolicy(),figureBinding:{nuclear:{roots:['does-not-exist.jsx']}}};
- const row=checkAll({policy:pol}).find(r=>r.course==='nuclear'&&r.topic==='E5');
+ const row=checkAll({policy:pol}).find(r=>r.course==='framework'&&r.topic==='figures');
  assert.equal(row.status,'fail');assert.match(row.errors.join('|'),/missing: does-not-exist\.jsx/);
 });
 

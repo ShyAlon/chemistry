@@ -83,8 +83,11 @@ try{
    }
   }
  }
- await route('quiz-prep/radii');await until(`document.querySelector('#iqp-chapter')?.value==='radii'`);
- await js(`document.querySelector('.iqp-page .concept-pill').focus()`);await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});await call('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});await until(`!!document.querySelector('.el-card .concept-card a[href*="glossary"]')`);await js(`document.querySelector('.el-card').focus()`);await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});await until(`!document.querySelector('.el-card')`);
+ // Clear any inherited section focus so we observe the new route's focus handoff.
+ await js(`document.getElementById('iqp-content')?.blur()`);
+ await route('quiz-prep/radii');
+ await until(`document.querySelector('#iqp-chapter')?.value==='radii'&&document.activeElement===document.getElementById('iqp-content')`);
+ assert.ok(await js(`(()=>{const pill=document.querySelector('.iqp-page .concept-pill');pill?.focus();return !!pill&&document.activeElement===pill})()`),'radii glossary pill must have focus before trusted Enter');await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});await call('Input.dispatchKeyEvent',{type:'keyUp',key:'Enter',code:'Enter',windowsVirtualKeyCode:13});await until(`!!document.querySelector('.el-card .concept-card a[href*="glossary"]')`);await js(`document.querySelector('.el-card').focus()`);await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Escape',code:'Escape',windowsVirtualKeyCode:27});await until(`!document.querySelector('.el-card')`);
  await js(`document.querySelector('.iqp-page .formula-face [tabindex]').focus()`);await until(`!!document.querySelector('.iqp-page .formula-tip.open')`);assert.ok(await js(`document.querySelector('.iqp-page .formula-tip.open .formula-explanation').textContent.length>20`));
  await js(`document.querySelector('.lesson-intro .source-trigger').click()`);await until(`!!document.querySelector('.source-popover')`);assert.ok(await js(`document.querySelector('.source-popover a').href.startsWith('https://')`));await js(`document.querySelector('.source-close').click()`);
  await route('quiz-prep/bond-types');await until(`!!document.querySelector('#iqp-orbitals')`);

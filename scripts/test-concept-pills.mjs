@@ -191,6 +191,25 @@ try{
   await click('.concept-card a');await wait(`location.hash==='#course/${gc2}/glossary/arrhenius'&&!!document.querySelector('#g-arrhenius')`);
   assert.deepEqual(await text('#g-arrhenius dd p:not(.g-say)'),[arrheniusDef],'same definition in the card and its own course glossary');
  }
+ // Reproduce the phone's shielding paragraph, not a synthetic example.
+ await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+ await go('E9','.theory','nuclear');
+ await click('.avatar-trigger');await wait("!!document.querySelector('.theme-setting select')");
+ await js("{const select=document.querySelector('.theme-setting select');select.value='scratchpad';select.dispatchEvent(new Event('change',{bubbles:true}));}");
+ await wait("document.documentElement.dataset.theme==='scratchpad'");await click('.avatar-trigger');
+ const nuclearAlpha=await js(`(()=>{const p=[...document.querySelectorAll('.theory p')].find(el=>el.textContent.includes('אלפא, בטא, גמא'));if(!p)return [];window.__alpha=[...p.querySelectorAll('.concept-pill')].find(el=>el.textContent==='אלפא');window.__alpha?.scrollIntoView({block:'center',behavior:'instant'});return [...p.querySelectorAll('.concept-pill')].map(el=>el.textContent)})()`);
+ assert.deepEqual(nuclearAlpha,['אלפא','בטא','גמא','אלפא','בטא','גמא']);
+ assert.ok(await withinWidth(),'Nuclear E9 fits at phone width');
+ await shot('nuclear-e9-alpha-inline-390');
+ await wait(`(()=>{const r=window.__alpha.getBoundingClientRect();return window.__alpha.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))})()`);
+ const alphaPoint=await js(`(()=>{const r=window.__alpha.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()`);
+ await call('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:1});
+ await call('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[alphaPoint]});await call('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+ await wait(cardFits);
+ assert.equal(await js("document.querySelector('.concept-card a').getAttribute('href')"),'#course/nuclear/glossary/alpha');
+ await shot('nuclear-e9-alpha-card-390');
+ await click('.el-card:has(.concept-card) > .el-card-close');
+ await call('Emulation.setTouchEmulationEnabled',{enabled:false});
  await go('N3','.theory','nano');
  const nanoGibbs=await js(`(()=>{const b=[...document.querySelectorAll('.theory ${trig}')].find(e=>e.textContent==='באנרגיה החופשית של גיבס');b?.click();return !!b;})()`);
  assert.ok(nanoGibbs);await wait(`!!document.querySelector('.concept-card-expanded')`);

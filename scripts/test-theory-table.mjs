@@ -39,9 +39,9 @@ try{
  const poll=async expr=>{try{return await js(expr)}catch(e){if(/-32000|navigated or closed|Execution context/.test(String(e.message)))return false;throw e}};
  const wait=ms=>new Promise(r=>setTimeout(r,ms));
  const until=async(expr,label=expr)=>{for(let i=0;i<130;i++){if(await poll(expr))return;await wait(40);}throw Error('Timed out: '+label);};
- const sel='.theory-table-scroll', geometry=`(()=>{
+ const sel='.theory-table-block .table-view-scroll', geometry=`(()=>{
   const e=document.querySelector('${sel}'),t=e.querySelector('table'),rect=e.getBoundingClientRect();
-  return {left:rect.left,right:rect.right,top:rect.top,bottom:rect.bottom,width:e.clientWidth,scrollWidth:e.scrollWidth,scrollLeft:e.scrollLeft,pageWidth:document.documentElement.scrollWidth,innerWidth,bodyX:scrollX,hint:!!document.querySelector('.theory-table-hint'),role:e.getAttribute('role'),tabindex:e.getAttribute('tabindex'),dir:getComputedStyle(t).direction};
+  return {left:rect.left,right:rect.right,top:rect.top,bottom:rect.bottom,width:e.clientWidth,scrollWidth:e.scrollWidth,scrollLeft:e.scrollLeft,pageWidth:document.documentElement.scrollWidth,innerWidth,bodyX:scrollX,hint:!!document.querySelector('.theory-table-block .table-view-hint'),role:e.getAttribute('role'),tabindex:e.getAttribute('tabindex'),dir:getComputedStyle(t).direction};
  })()`;
  const keyboard=async (key,code,modifiers=0)=>{for(const type of ['keyDown','keyUp'])await call('Input.dispatchKeyEvent',{type,key,code:key,windowsVirtualKeyCode:code,modifiers});};
  let didOverflow=false;
@@ -74,9 +74,10 @@ try{
    const moved=await js(geometry);assert.equal(moved.bodyX,g.bodyX);assert.equal(moved.pageWidth,g.pageWidth);
    await wait(250); await shot(`Spectra-SS3-table-${width}-swiped`);
    await call('Emulation.setTouchEmulationEnabled',{enabled:false});
-   await js(`(()=>{const e=document.querySelector('${sel}');e.scrollLeft=0;e.closest('.theory-table-block').nextElementSibling.querySelector('button').focus({preventScroll:true});})()`);
+   await js(`(()=>{const e=document.querySelector('${sel}');e.scrollLeft=0;const after=document.createElement('button');after.type='button';e.after(after);after.focus({preventScroll:true});})()`);
    await keyboard('Tab',9,8);
    assert.ok(await js(`document.activeElement.matches('${sel}')`),'Shift+Tab reaches the scrollable region');
+   await js(`document.querySelector('${sel}').nextElementSibling.remove()`);
    await keyboard('ArrowLeft',37);
    await until(`Math.abs(document.querySelector('${sel}').scrollLeft)>5`,'ArrowLeft moves the focused RTL table');
    assert.equal((await js(geometry)).bodyX,g.bodyX);

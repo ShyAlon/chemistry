@@ -1,6 +1,7 @@
 import {GeometryTable} from './GeometryTable.jsx';
 import {TableView} from './TableView.jsx';
 import {ProfessorFormulaSheet} from './ProfessorFormulaSheet.jsx';
+import {InorganicQuiz2Sheet} from './InorganicQuiz2Sheet.jsx';
 import {FormulaPrint} from './FormulaPrint.jsx';
 import {PageTitle} from './PageTitle.jsx';
 import {bidiElement} from './bidi-display.js';
@@ -34,6 +35,7 @@ function Formulas({initialCourseId}){
  return <Shell title="דף נוסחאות">
   <div className="ref-tabs" role="tablist" aria-label="קורס">{formulaCourses.map(c=><button key={c.id} role="tab" aria-selected={c.id===cid} className={c.id===cid?'on':''} onClick={()=>setCid(c.id)}>{c.name}</button>)}</div>
   {cid==='84101'&&<section className="panel professor-sheet-note"><h2>דף נוסחאות נוסף לפי המסמך שסופק</h2><p>גרסה אינטראקטיבית נפרדת לכימיה כללית א׳, לצד הדף הקיים.</p><button className="secondary" onClick={()=>{location.hash='references/chemistry1-sheet'}}>לדף הנוסף ←</button></section>}
+  {cid==='84102'&&<section className="panel professor-sheet-note"><h2>דף נוסחאות לבוחן 2 · שלוש עמודות</h2><p>נוסחאות ומתכוני פתרון: קישור, צורה, אורביטלים ותרמודינמיקה.</p><a href="#references/inorganic-quiz2-sheet">לפתיחת הדף ולהדפסה ←</a></section>}
   <FormulaPrint key={cid} course={course} constants={constants}/>
   <nav className="ref-nav" aria-label="קפיצה לנושא">{course.topics.map(t=><button key={t.id} onClick={()=>jump(t.id)}><bdi dir="ltr" className="ref-id">{t.id}</bdi><span>{t.title}</span></button>)}<button onClick={()=>jump('constants')}><bdi dir="ltr" className="ref-id">h, c</bdi><span>קבועים</span></button></nav>
   <div className="formula-grid">{course.topics.map(t=><section key={t.id} id={'ref-'+t.id} className="panel ref-topic"><h2><bdi dir="ltr" className="ref-id">{t.id}</bdi> {t.title}</h2><dl className="ref-items">{t.items.map(([label,expr,note,symbols],i)=><div key={i}><dt>{label}</dt><dd><Formula expr={expr} symbols={symbols} variant="compact"/>{note&&<small><ScientificText runs={[note]}/></small>}</dd></div>)}</dl></section>)}
@@ -151,4 +153,4 @@ function Diagrams(){const [cid,setCid]=useState('84102');const groups=galleryGro
 
 export function References({route}){const r=parseReferenceRoute(route)||{page:'',valid:true};
  if(!r.valid)return <Landing/>;
- return r.page==='geometry'?<Shell title="גאומטריה מולקולרית"><GeometryTable/></Shell>:r.page==='chemistry1-sheet'?<ProfessorFormulaSheet/>:r.page==='formulas'?<Formulas initialCourseId={r.courseId}/>:r.page==='periodic'?<Periodic/>:r.page==='aufbau'?<Aufbau/>:r.page==='diagrams'?<Diagrams/>:<Landing/>}
+ return r.page==='geometry'?<Shell title="גאומטריה מולקולרית"><GeometryTable/></Shell>:r.page==='inorganic-quiz2-sheet'?<InorganicQuiz2Sheet/>:r.page==='chemistry1-sheet'?<ProfessorFormulaSheet/>:r.page==='formulas'?<Formulas initialCourseId={r.courseId}/>:r.page==='periodic'?<Periodic/>:r.page==='aufbau'?<Aufbau/>:r.page==='diagrams'?<Diagrams/>:<Landing/>}

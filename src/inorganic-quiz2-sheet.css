@@ -1,0 +1,32 @@
+/* Two explicitly composed landscape A4 pages. No title, introduction, or app chrome. */
+body:has(.iq2-sheet) :is(.header,.site-footer,.chat-fab,.pomo-dock,.pomo-chip,.pomo-toast,.chemistry-backdrop){display:none!important}
+body:has(.iq2-sheet) .app{padding:0;max-width:none}
+.iq2-sheet-page{max-width:none!important;width:100%!important;margin:0!important;padding:0!important;box-sizing:border-box;overflow-x:auto}
+.iq2-sheet{--ink:#182731;--muted:#425362;--border:#bbc7ce;background:#fff;color:#182731;font-family:Arial,sans-serif}
+.iq2-paper{box-sizing:border-box;width:281mm;height:194mm;background:#fff;color:#182731;margin:0 auto 10mm;padding:0;break-after:page}
+.iq2-paper:last-child{break-after:auto;margin-bottom:0}
+.iq2-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4mm;align-items:start;height:100%;direction:rtl}
+.iq2-column{min-width:0}
+.iq2-column section{break-inside:avoid;border-top:1px solid #182731;padding-top:1mm;margin-top:2.5mm}
+.iq2-column section:first-child{margin-top:0}
+.iq2-sheet :is(h2,p,li,th,td,caption){color:#182731}
+.iq2-column h2{font-size:10.5pt;line-height:1.2;margin:0 0 1.5mm}
+.iq2-equation{text-align:center;font:9.5pt/1.3 Arial,sans-serif;overflow-wrap:anywhere}
+.iq2-legend{font-size:8pt;line-height:1.3;margin:1.5mm 0}
+.iq2-column ol{padding-inline-start:4mm;font-size:9pt;line-height:1.3;margin:1.5mm 0}
+.iq2-column li{margin-bottom:1.1mm}
+.iq2-sheet table{width:100%;border-collapse:collapse;font-size:8pt;line-height:1.3;margin:1.5mm 0;table-layout:auto}
+.iq2-sheet :is(th,td){border:1px solid #b4c3cc;padding:1mm .7mm;text-align:center;overflow-wrap:anywhere}
+.iq2-sheet th{background:#e9f0f4;font-weight:700}
+.iq2-sheet caption{font-weight:700;text-align:right;font-size:8.5pt;margin-bottom:1mm}
+.iq2-aufbau svg{display:block;max-width:65mm;width:100%;height:32mm;margin:0 auto}
+.iq2-aufbau .iq2-equation{font-size:8pt}
+.iq2-sheet :is(.el-pill,.concept-pill){color:inherit!important;background:transparent!important;border:0!important;border-radius:0;padding:0;margin:0;box-shadow:none}
+.iq2-controls{display:flex;justify-content:center;gap:16px;padding:12px;font-size:14px}
+.iq2-controls .iq2-download{background:#fff;color:#182731;border:1px solid #899ba7;padding:5px 12px}
+@media print{
+ @page{size:A4 landscape;margin:8mm}
+ body:has(.iq2-sheet) *:not(:has(.iq2-sheet)):not(.iq2-sheet):not(.iq2-sheet *){display:none!important}
+ body:has(.iq2-sheet),body *:has(.iq2-sheet){margin:0!important;padding:0!important;width:auto!important;max-width:none!important;min-height:0!important;background:white!important;overflow:visible!important}
+ .iq2-paper{margin:0!important;box-shadow:none;print-color-adjust:exact}
+}

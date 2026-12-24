@@ -70,6 +70,7 @@ import './style.css';
 import './theme.css';
 import './theme-popovers.css';
 import './scratchpad.css';
+import './scratchpad-practice.css';
 import './theme-status.css';
 import {APP_NAME,ThemeProvider,useTheme} from './theme.jsx';
 import './floating-clearance.css';

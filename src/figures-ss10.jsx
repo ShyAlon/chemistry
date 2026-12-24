@@ -1,6 +1,7 @@
 import {bidiElement} from './bidi-react.js';
 import React from 'react';
 import {C,T,L,Arrow,Dot,Box,Fig,figurePalette as Paint} from './figures-core.jsx';
+import {series,figureSurface} from './figure-series.js';
 import {AnimatedFigure,seg} from './anim-core.jsx';
 
 // Original didactic drawings for SS10 (cubic lattices and Miller indices).
@@ -71,7 +72,8 @@ export const cellsSpec={
 export const CubicCells=({accent})=><AnimatedFigure spec={cellsSpec} accent={accent}/>;
 
 // Packing factors of the three cubic lattices, side by side (static, declarative).
-export function PackingLadder({accent}){
+export function PackingLadder({accent:legacyAccent}){
+  const accent=series('teal',legacyAccent);
   const rows=[
     {name:'SC',apf:0.524,note:'מגע לאורך המקצוע',n:'N = 1, CN = 6'},
     {name:'BCC',apf:0.680,note:'מגע לאורך אלכסון הגוף',n:'N = 2, CN = 8'},
@@ -79,31 +81,32 @@ export function PackingLadder({accent}){
   ];
   return <Fig label="מקדמי האריזה של שלושת הסריגים הקובייתיים באותו רדיוס אטומי: קובייה פשוטה 52.4 אחוז, קובייה מרוכזת גוף 68 אחוז וקובייה מרוכזת פאות 74 אחוז. בכל שורה מצוינים מספר האטומים בתא, מספר הקואורדינציה וכיוון המגע" viewBox="0 0 560 278">
     {rows.map((r,i)=>{const y=59+i*68,w=r.apf*420;return <g key={r.name}>
-      <T x={56} y={y+21} size={20} ltr fill={accent} weight="bold">{r.name}</T>
-      <Box x={110} y={y} w={420} h={30} fill="#1b2940" stroke="none" rx={5}/>
-      <Box x={110} y={y} w={w} h={30} fill={accent} stroke="none" rx={5} opacity={0.85}/>
-      <T x={151+w} y={y+21} size={19} ltr fill={C.ink}>{(r.apf*100).toFixed(1)}%</T>
-      <T x={110} y={y+52} size={18} anchor="start" ltr fill={C.mut}>{r.n}</T>
-      <T x={390} y={y+52} size={18} fill={C.mut}>{r.note}</T>
+      <T palette={Paint} x={56} y={y+21} size={20} ltr fill={accent} weight="bold">{r.name}</T>
+      <Box palette={Paint} x={110} y={y} w={420} h={30} fill={figureSurface('#1b2940')} stroke="none" rx={5}/>
+      <Box palette={Paint} x={110} y={y} w={w} h={30} fill={accent} stroke="none" rx={5} opacity={0.85}/>
+      <T palette={Paint} x={151+w} y={y+21} size={19} ltr fill={Paint.ink}>{(r.apf*100).toFixed(1)}%</T>
+      <T palette={Paint} x={110} y={y+52} size={18} anchor="start" ltr fill={Paint.mut}>{r.n}</T>
+      <T palette={Paint} x={390} y={y+52} size={18} fill={Paint.mut}>{r.note}</T>
     </g>})}
-    <T x={280} y={272} size={17} fill={C.dim}>ההשוואה באותו רדיוס אטומי r</T>
+    <T palette={Paint} x={280} y={272} size={17} fill={Paint.dim}>ההשוואה באותו רדיוס אטומי r</T>
   </Fig>;
 }
 
-export function CubicDirections({accent}){
+export function CubicDirections({accent:legacyAccent}){
+  const accent=series('teal',legacyAccent);
   const o={x:104,y:68,s:172,d:86,e:44};
   return <Fig label="שלושה וקטורים באותה מערכת צירים: מ-(1, 0, 0) ל-(1, 1, 0) הכיוון [010]; מ-(1, 0, 0) ל-(0, 1, 0) הכיוון [−1 1 0]; ומהראשית ל-(1, 1, 1) הכיוון [111]" viewBox="0 0 560 270">
-    <Cell o={o}>{P=>{
+    <Cell o={o} palette={Paint}>{P=>{
       const [o,x,y,z]=[P(0,0,0),P(1,0,0),P(0,1,0),P(0,0,1)];
       const draw=(a,b,color,id)=><Arrow x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={color} id={id}/>;
       return <>
-        {draw(x,P(1,1,0),'#86d9a7','dir-a')}{draw(x,y,'#f8aa92','dir-b')}{draw(o,P(1,1,1),accent,'dir-c')}
-        <T x={o.x-15} y={o.y+8} ltr>O</T><T x={x.x+12} y={x.y+15} ltr>x</T><T x={y.x-15} y={y.y-2} ltr>y</T><T x={z.x-12} y={z.y-2} ltr>z</T>
+        {draw(x,P(1,1,0),series('green','#86d9a7'),'dir-a')}{draw(x,y,series('red','#f8aa92'),'dir-b')}{draw(o,P(1,1,1),accent,'dir-c')}
+        <T palette={Paint} x={o.x-15} y={o.y+8} ltr>O</T><T palette={Paint} x={x.x+12} y={x.y+15} ltr>x</T><T palette={Paint} x={y.x-15} y={y.y-2} ltr>y</T><T palette={Paint} x={z.x-12} y={z.y-2} ltr>z</T>
       </>;
     }}</Cell>
-    <T x={470} y={96} ltr size={18} fill="#86d9a7">[010]</T>
-    <T x={470} y={143} ltr size={18} fill="#f8aa92">[−1 1 0]</T>
-    <T x={470} y={190} ltr size={18} fill={accent}>[111]</T>
+    <T palette={Paint} x={470} y={96} ltr size={18} fill={series('green','#86d9a7')}>[010]</T>
+    <T palette={Paint} x={470} y={143} ltr size={18} fill={series('red','#f8aa92')}>[−1 1 0]</T>
+    <T palette={Paint} x={470} y={190} ltr size={18} fill={accent}>[111]</T>
   </Fig>;
 }
 
@@ -151,13 +154,14 @@ export const millerSpec={
 export const MillerSteps=({accent})=><AnimatedFigure spec={millerSpec} accent={accent}/>;
 
 // A top view of three cubic plane sets through squares drawn at the same scale.
-function SpacingBridge({accent}){
+function SpacingBridge({accent:legacyAccent}){
+  const accent=series('teal',legacyAccent);
  const n=78, clip=(x,y,c)=>{const x1=Math.max(0,c-n),x2=Math.min(n,c);return {x1:x+x1,y1:y+n-c+x1,x2:x+x2,y2:y+n-c+x2}};
  return <Fig viewBox="0 0 338 187" label="חתכים במערכי מישורים קובייתיים. המערכים 110 ו־220 מקבילים, וצפיפות הקווים במערך 220 כפולה.">
   {[[14,'(100)',n],[130,'(110)',n],[246,'(220)',n/2]].map(([x,label,d],i)=><g key={label} transform="translate(0 55)">
-   <rect x={x} y={12} width={n} height={n} rx={2} fill={C.faint} stroke={C.line}/>
-   {i===0?[0,n].map(z=><L key={z} x1={x+z} x2={x+z} y1={12} y2={12+n} stroke={accent} w={2.5}/>):Array.from({length:2*n/d},(_,k)=>(k+.5)*d).map(c=><L key={c} {...clip(x,12,c)} stroke={accent} w={2.5}/>)}
-   <T x={x+n/2} y={116} ltr fill={C.ink} size={20}>{label}</T>
+   <rect x={x} y={12} width={n} height={n} rx={2} fill={Paint.faint} stroke={Paint.line}/>
+   {i===0?[0,n].map(z=><L palette={Paint} key={z} x1={x+z} x2={x+z} y1={12} y2={12+n} stroke={accent} w={2.5}/>):Array.from({length:2*n/d},(_,k)=>(k+.5)*d).map(c=><L palette={Paint} key={c} {...clip(x,12,c)} stroke={accent} w={2.5}/>)}
+   <T palette={Paint} x={x+n/2} y={116} ltr fill={Paint.ink} size={20}>{label}</T>
   </g>)}
  </Fig>;
 }

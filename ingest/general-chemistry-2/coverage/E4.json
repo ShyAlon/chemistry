@@ -22,12 +22,12 @@
   "codex-gc2-homework6-author"
  ],
  "semanticReview": {
-  "status": "pending",
-  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
-  "sourceSha256": "db242da4c0fe35fc9d0d1e3356a86373402c520d7626d66e3610f7a82f1751e1",
-  "contentSha256": "2c9e55019cd7bd3552c3a334c28ad291aa5acf5822a41e28158dfed23198ec54",
-  "unitMapSha256": "6f293073a84fbdb0717c8b543c1de4db2d8bf85c8ad1d7f1b646234851025fea",
-  "figuresSha256": "27974c60e7f0ad9e57dfb320e690ec8c039ec87648c0ef0da26f1f81f7eb7c44",
+  "status": "done",
+  "reviewer": "root.source_review",
+  "sourceSha256": "0f62e88fae50458e2f31d18fed795cb2535619181721d4cf1da1c79ee8be4b6e",
+  "contentSha256": "203dbcc99ce0d61ae7f09063fbb4961c5db33e3643381cb287a0d5969f980f33",
+  "unitMapSha256": "0c20a97987b08740baeda96c3f3d7eb088cd3d4905af98232d9ce2e492139046",
+  "figuresSha256": "0907a52f33d9d266d3681e03989c27d1a1bcb110f4140fe88af21b5a3b5fb094",
   "adminPagesAttested": [
    16
   ]
@@ -978,7 +978,7 @@
     "worked:28",
     "worked:29"
    ],
-   "rationale": "Original explanations, fully derived solutions, ideal concentration-model assumptions at 25 C, added ammonia molar mass, and seven computed teaching diagrams for Homework 6 Q1–Q7. Exact worksheet givens are mapped separately in supportingSources; Q2(b) uses the original HCN data and Q4 uses the original fluoroacetic-acid data. No private source pages reproduced."
+   "rationale": "Own explanations, ideal-model assumptions at 25 C, ammonia molar mass, seven computed diagrams and formula legends for Homework 6. Exact original givens are mapped in supportingSources."
   }
  ],
  "supportingSources": [

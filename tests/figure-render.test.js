@@ -17,7 +17,7 @@ const esbuild=await import('esbuild');
 await esbuild.build({
  entryPoints:['figures-gc2-homework6.jsx','figures-core.jsx','figures-orbital-guide.jsx','figures-nano-concepts.jsx','figures-gc1.jsx','figures-gc1-visual.jsx','figures-nano-visual.jsx','figures-nano-pv.jsx','figures-nano-pv-materials.jsx','figures-84102-visual.jsx','figures-radii.jsx','figures-lewis.jsx','figures-vsepr.jsx','figures-mo.jsx','figures-mo-hetero.jsx','figures-gc2-visual.jsx','figures-gc2-visual-e45.jsx','figures-gc2-visual-e6.jsx','figures-gc2-visual-e7.jsx','figures-gc2-visual-e8.jsx','figures-gc2-visual-e9.jsx','figures-gc2-visual-e10.jsx','figures-gc2-visual-e11.jsx','figures-gc2-visual-kinetics.jsx','figures-gc2-visual-e12.jsx','figures-gc2-visual-e13.jsx','figures-gc2-visual-e1b.jsx','figures-gc2-visual-e2b.jsx','figures-gc2-visual-e3b.jsx','figures-gc2-visual-e4b.jsx','figures-gc2-visual-e5b.jsx','figures-gc2-visual-e6b.jsx','figures-gc2-visual-e7b.jsx','figures-gc2-visual-e8b.jsx','figures-gc2-visual-e9b.jsx','figures-gc2-visual-e11b.jsx','figures-gc2-visual-e12b.jsx','figures-gc2-visual-e13b.jsx','figures-ss6-visual.jsx','figures-ss9.jsx','figures-ss10.jsx','figures-ss11.jsx','figures-ss12.jsx','figures-ss13.jsx','figures-inorg15.jsx'].map(f=>'src/'+f),
  outdir:tmp,bundle:true,format:'esm',platform:'node',logLevel:'silent',
- jsxFactory:'bidiElement',jsxFragment:'React.Fragment',external:['react'],
+ jsxFactory:'bidiElement',jsxFragment:'React.Fragment',external:['react','react-dom'],
 });
 const {C,figurePalette}=await import(path.join(tmp,'figures-core.js'));
 const {Figure:Gc1Figure}=await import(path.join(tmp,'figures-gc1.js'));
@@ -65,6 +65,7 @@ assert.ok(main.includes("import('./figures-ss13.jsx').then(m=>({default:m.SS13Fi
 const {gc2E13Figures,E0:E0e13,cellE0,nernst,cdElectrode,cellSpec,nernstSpec}=await import(path.join(tmp,'figures-gc2-visual-e13.js'));
 const {inorg15Figures}=await import(path.join(tmp,'figures-inorg15.js'));
 const {orbitalGuideState,orbitalGuideFigures}=await import(path.join(tmp,'figures-orbital-guide.js'));
+const {gc2Homework6Figures}=await import(path.join(tmp,'figures-gc2-homework6.js'));
 fs.rmSync(tmp,{recursive:true,force:true});
 
 const mainSrc=fs.readFileSync(new URL('../src/TopicFigure.jsx',import.meta.url),'utf8');
@@ -72,7 +73,6 @@ test('the test resolver mirrors the production chain in TopicFigure.jsx',()=>{
  assert.ok(mainSrc.includes('radiiFigures[props.id]||gc2VisualFigures[props.id]||lewisFigures[props.id]||vseprFigures[props.id]||moFigures[props.id]||heteroMoFigures[props.id]'),
   'TopicFigure.jsx resolver chain changed; update figure-render.test.js to match');
 });
-const {gc2Homework6Figures}=await import(path.join(tmp,'figures-gc2-homework6.js'));
 const resolve=id=>gc2Homework6Figures[id]||nanoConceptFigures[id]||inorg15Figures[id]||ss13Figures[id]||ss12Figures[id]||ss11Figures[id]||ss10Figures[id]||ss9Figures[id]||ss6VisualFigures[id]||inorgVisualFigures[id]||gc1VisualFigures[id]||nanoVisualFigures[id]||nanoPvFigures[id]||nanoPvMaterialsFigures[id]||radiiFigures[id]||gc2VisualFigures[id]||gc2E45Figures[id]||gc2E6Figures[id]||gc2E7Figures[id]||gc2E8Figures[id]||gc2E9Figures[id]||gc2E10Figures[id]||gc2E11Figures[id]||gc2KineticsFigures[id]||gc2E12Figures[id]||gc2E13Figures[id]||gc2E1bFigures[id]||gc2E2bFigures[id]||gc2E3bFigures[id]||gc2E4bFigures[id]||gc2E5bFigures[id]||gc2E6bFigures[id]||gc2E7bFigures[id]||gc2E8bFigures[id]||gc2E9bFigures[id]||gc2E11bFigures[id]||gc2E12bFigures[id]||gc2E13bFigures[id]||gc2E13Figures[id]||gc2E12Figures[id]||gc2E11Figures[id]||lewisFigures[id]||vseprFigures[id]||moFigures[id]||heteroMoFigures[id];
 
 test('every topic-inline figure resolves and renders to an svg',()=>{

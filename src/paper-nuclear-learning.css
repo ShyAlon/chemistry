@@ -1,0 +1,56 @@
+/* The new learning figures use their own colors in the existing dark study
+   workspace and adopt the shared light palette only in Nuclear Scratchpad. */
+.co2-learning {
+ --co2-card:#132c3b;--co2-card-edge:#527286;--co2-muted:#bdcfde;
+ --co2-accent:#9ee6d1;--co2-catalyzed:#7ae0c0;--co2-uncatalyzed:#d5b5fa;
+ --co2-axes:#bacddd;--co2-bar-rest:#283b52;
+ min-width:0;
+}
+.co2-learning h3{margin-block:.25rem .8rem}
+.co2-learning-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-block:1rem}
+.co2-learning-card{min-width:0;border:1px solid var(--co2-card-edge);border-radius:10px;padding:.9rem;background:var(--co2-card);text-align:center;overflow-wrap:anywhere}
+.co2-learning-card strong,.co2-learning-card output{display:block}
+.co2-learning-card p{margin:.6rem 0 0}
+.co2-learning-card small{display:block;color:var(--co2-muted);direction:ltr}
+.co2-molecule,.co2-learning-card output{font-size:1.6rem;color:var(--co2-accent);font-weight:700}
+.co2-electrons{border-style:dashed}
+.co2-radiation-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;padding-inline-start:1.5rem}
+.co2-radiation-flow li{padding:.6rem;border-block-start:2px solid var(--co2-uncatalyzed);min-width:0}
+.co2-radiation-flow p{margin:.6rem 0 0}
+.co2-energy-toggle{min-height:44px}
+.co2-energy-toggle[aria-pressed=true]{border-color:var(--co2-accent);font-weight:700}
+.co2-energy-chart{max-width:36rem;margin:.8rem auto 0}
+.co2-energy-axis-y{text-align:left;padding-inline-end:.25rem}
+.co2-energy-axis-x{text-align:center;color:var(--co2-muted)}
+.co2-learning svg.co2-energy-svg{height:auto;width:100%;direction:ltr}
+.co2-energy-svg path{fill:none;stroke-width:3;stroke-linecap:round}
+.co2-energy-svg .co2-energy-axes{stroke:var(--co2-axes);stroke-width:1.5}
+.co2-energy-endpoint{fill:var(--co2-axes)}
+.co2-energy-svg .co2-energy-uncatalyzed{stroke:var(--co2-uncatalyzed)}
+.co2-energy-svg .co2-energy-catalyzed{stroke:var(--co2-catalyzed);stroke-dasharray:8 5}
+.co2-energy-endpoints{display:flex;justify-content:space-between;direction:ltr;padding-inline:8%;color:var(--co2-muted)}
+.co2-energy-key{display:flex;justify-content:center;flex-wrap:wrap;gap:.25rem 1.25rem;list-style:none;margin-block:.85rem;padding:0}
+.co2-energy-key li{display:flex;align-items:center;gap:.45rem}
+.co2-energy-key li span{width:1.25rem;border-block-start:3px solid var(--co2-uncatalyzed)}
+.co2-energy-key li .co2-energy-catalyzed{border-block-start:3px dashed var(--co2-catalyzed)}
+.co2-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.co2-controls label{display:block}
+.co2-controls input{display:block;width:100%;min-height:44px;direction:ltr;accent-color:var(--co2-catalyzed)}
+.co2-controls input:focus-visible{outline:2px solid var(--co2-accent);outline-offset:2px;border-radius:3px}
+.co2-charge-bar{height:28px;border:1px solid var(--co2-axes);border-radius:5px;background:var(--co2-bar-rest);overflow:hidden;direction:ltr}
+.co2-charge-bar span{display:block;height:100%;background:var(--co2-catalyzed)}
+.co2-bar-key{font-size:.9rem;color:var(--co2-muted)}
+.co2-charge-swatch{display:inline-block;width:.75em;height:.75em;border-radius:2px;background:var(--co2-catalyzed)}
+.co2-learning-links{display:flex;flex-wrap:wrap;gap:.7rem;margin-block:1rem}
+.co2-learning-links a{min-height:44px;display:inline-flex;align-items:center}
+.co2-equation{margin-block:1rem}
+@media(max-width:650px){.co2-learning-grid,.co2-radiation-flow,.co2-controls{grid-template-columns:1fr}}
+@media screen {
+ [data-theme='scratchpad'] .app>.paper-page[data-paper-study='nuclear'] .co2-learning {
+  --co2-card:var(--study-subpanel);--co2-card-edge:var(--study-edge);--co2-muted:var(--study-muted);
+  --co2-accent:var(--study-teal);--co2-catalyzed:var(--study-teal);--co2-uncatalyzed:var(--study-violet);
+  --co2-axes:var(--study-edge);--co2-bar-rest:var(--study-teal-bg);
+ }
+ [data-theme='scratchpad'] .app>.paper-page[data-paper-study='nuclear'] :is(.co2-learning-links a,.co2-manuscript-link) {color:var(--study-link)}
+ [data-theme='scratchpad'] .app>.paper-page[data-paper-study='nuclear'] .co2-energy-toggle[aria-pressed=true] {color:var(--study-teal);background:var(--study-teal-bg);border-color:var(--study-teal-edge)}
+}

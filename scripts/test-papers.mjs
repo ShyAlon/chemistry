@@ -1,3 +1,4 @@
+import {nuclearCo2Paper} from '../src/paper-nuclear-co2.js';
 import {deepTest} from './lib/test-lanes.mjs';
 import {spawn} from 'node:child_process';
 import {launchChrome} from './launch-chrome.mjs';
@@ -284,6 +285,31 @@ try{
   await center('.nuclear-cell');await noOverflow();await shot('nuclear-cell-'+width);
   assert.equal(await js(`document.querySelector('.nuclear-radical')?.textContent`),'CO₂•−');
   await center('.nuclear-hypothesis');await noOverflow();await shot('nuclear-mechanism-'+width);
+  assert.equal(await js(`document.querySelectorAll('.paper-reading>.paper-section').length`),nuclearCo2Paper.sections.length);
+  for(const visual of ['redox','radiation','energy','charge']){
+   await center('[data-co2-visual="'+visual+'"]');await noOverflow();await shot('nuclear-foundation-'+visual+'-'+width);
+  }
+  const energyFits=await js(`const chart=document.querySelector('.co2-energy-chart'),svg=chart.querySelector('svg');const r=chart.getBoundingClientRect(),v=svg.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+.5&&v.width<=r.width+.5&&chart.scrollWidth<=chart.clientWidth+1`);
+  assert.ok(energyFits,'energy diagram fits the page without panning');
+  await center('.co2-energy-chart');await shot('nuclear-learning-energy-'+width);
+  await js(`document.querySelector('.co2-energy-toggle').click();true`);
+  await wait(`document.querySelector('.co2-energy-toggle').getAttribute('aria-pressed')==='false'&&!document.querySelector('svg .co2-energy-catalyzed')`);
+  await js(`document.querySelector('.co2-energy-toggle').click();true`);
+  await wait(`document.querySelector('.co2-energy-toggle').getAttribute('aria-pressed')==='true'&&!!document.querySelector('svg .co2-energy-catalyzed')`);
+  assert.equal(await js(`document.querySelector('[data-co2-amount]').textContent`),'2.49 mmol');
+  // Real keyboard input exercises the slider's accessible native controls.
+  await js(`document.querySelector('[data-co2-fe]').focus();true`);
+  await call('Input.dispatchKeyEvent',{type:'keyDown',key:'End',code:'End',windowsVirtualKeyCode:35});
+  await call('Input.dispatchKeyEvent',{type:'keyUp',key:'End',code:'End',windowsVirtualKeyCode:35});
+  await wait(`document.querySelector('[data-co2-fe]').value==='100'`);
+  await wait(`document.querySelector('[data-co2-amount]').textContent==='3.11 mmol'`);
+  await call('Input.dispatchKeyEvent',{type:'keyDown',key:'Home',code:'Home',windowsVirtualKeyCode:36});
+  await call('Input.dispatchKeyEvent',{type:'keyUp',key:'Home',code:'Home',windowsVirtualKeyCode:36});
+  await wait(`document.querySelector('[data-co2-amount]').textContent==='0.00 mmol'`);
+  assert.equal(await js(`document.querySelector('[data-co2-charge]').textContent`),'600 C');
+  await js(`document.querySelector('[data-co2-fe]').blur();true`);
+  assert.equal(await js(`new Set([...document.querySelectorAll('.paper-reading [data-source-figure]')].map(x=>x.dataset.sourceFigure)).size`),6);
+
   const term='.nuclear-pills .nuclear-term-trigger';
   if(width<600){await tap(term)}else{
    await call('Input.dispatchMouseEvent',{type:'mouseMoved',x:4,y:4});
@@ -303,6 +329,8 @@ try{
   await clickTab(1);await wait(`!!document.querySelector('.nuclear-experiment')`);
   assert.equal(await js(`!!document.querySelector('.paper-comparison')`),false);
   assert.equal(await js(`document.querySelectorAll('.paper-evidence').length`),4);
+  assert.equal(await js(`document.querySelectorAll('.paper-evidence .paper-source-figure a').length`),5);
+  assert.equal(await js(`document.querySelector('.co2-manuscript-link').href`),'https://www.osti.gov/servlets/purl/2503499');
   for(const [i,stage] of ['baseline','first','off','late'].entries()){
    const sel='.nuclear-stages button:nth-child('+(i+1)+')';
    if(width<600)await tap(sel);else await js(`document.querySelector('${sel}').click();true`);
@@ -318,12 +346,12 @@ try{
   await center('.nuclear-droplet');await shot('nuclear-wetting-'+width);
   await js(`document.querySelector('.nuclear-predict summary').click();true`);
   assert.ok(await js(`document.querySelector('.nuclear-predict').open`));
-  for(let i=0;i<3;i++){
+  for(let i=0;i<nuclearCo2Paper.examples.length;i++){
    await js(`document.querySelectorAll('.paper-example-list summary')[${i}].click();true`);
    assert.ok(await js(`document.querySelectorAll('.paper-example-list details')[${i}].open`));
   }
   await clickTab(2);await wait(`!!document.querySelector('.paper-oral')`);
-  for(let i=0;i<4;i++){
+  for(let i=0;i<nuclearCo2Paper.oral.length;i++){
    await js(`document.querySelectorAll('.paper-oral .question-steps button')[${i}].click();true`);
    assert.equal(await js(`document.querySelector('.paper-reveal').getAttribute('aria-expanded')`),'false');
    await js(`document.querySelector('.paper-reveal').click();true`);
@@ -346,6 +374,11 @@ try{
  offline=true;await call('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
  for(const route of ['course/nano/papers/shape-2026','course/nano/papers/pbse-2017',perovskiteRoute,nuclearRoute]){
   await navigate('#'+route);await wait(`!!document.querySelector('.paper-reading')`);await clickTab(1);await wait(`document.querySelectorAll('.paper-evidence').length===4`);await clickTab(2);await js(`document.querySelector('.paper-reveal').click();true`);await wait(`!!document.querySelector('[aria-label="נקודות בדיקה"]')`);
+  if(route===nuclearRoute){
+   await clickTab(0);await wait(`document.querySelectorAll('[data-co2-visual]').length===4`);
+   assert.equal(await js(`document.querySelector('[data-co2-amount]').textContent`),'2.49 mmol');
+   await clickTab(1);await wait(`document.querySelectorAll('.paper-evidence .paper-source-figure a').length===5`);
+  }
   if(route===perovskiteRoute){
    await clickTab(1);
    await wait(`document.querySelectorAll('.paper-source-figure a').length===5&&!!document.querySelector('.pv-current input')&&!!document.querySelector('.pv-retention svg')`);

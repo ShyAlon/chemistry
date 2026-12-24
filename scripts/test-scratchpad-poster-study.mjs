@@ -79,9 +79,20 @@ try{
   if(width===390){await shot('unrelated-nano-390');await capture('unrelated-nano-390');}
   await go(reading);await shown('.paper-glossary');await surface('.paper-page',true);await capture('reading-'+width);await contrast('.paper-page',`reading ${width}`);await checkEdge('.paper-tabs .active','active reading indicator','::after');
   if(width!==320)await shot('reading-'+width);
+  for(const figure of ['redox','radiation','energy','charge']){
+   const selector='[data-co2-visual="'+figure+'"]';
+   await contrast(selector,`Scratchpad ${figure} ${width}`);
+   if(figure==='energy'||(figure==='charge'&&width!==320)){await view(figure==='energy'?'.co2-energy-chart':'.co2-charge-bar');await shot('scratchpad-'+figure+'-'+width);}
+  }
+  if(!baseline){
+   const paints=await js(`(()=>{const q=s=>document.querySelector(s),css=e=>getComputedStyle(e);const chart=q('[data-co2-visual="energy"]'),bar=q('.co2-charge-bar');return [css(chart).backgroundColor,css(q('.co2-energy-svg .co2-energy-axes')).stroke,css(q('.co2-energy-svg .co2-energy-uncatalyzed')).stroke,css(q('.co2-energy-svg .co2-energy-catalyzed')).stroke,css(bar).backgroundColor,css(bar.firstElementChild).backgroundColor]})()`);
+   for(const stroke of paints.slice(1,4))assert.ok(ratio(stroke,paints[0])>=3,`Energy chart line contrast: ${stroke} on ${paints[0]}`);
+   assert.ok(ratio(...paints.slice(4))>=3,'The two parts of the charge bar are distinguishable');
+  }
+
   await openDetails('.paper-glossary details');await contrast('.paper-glossary',`open glossary ${width}`);await click('.paper-glossary summary');
   await click('.paper-hero .source-trigger');await shown('body>.source-popover');await contrast('body>.source-popover',`source disclosure ${width}`);await click('body>.source-popover .source-close');
-  await click('.paper-hero .paper-concept-pill');await shown('body>.el-card');await contrast('body>.el-card',`concept disclosure ${width}`);await click('body>.el-card .el-card-close');
+  await shown('.paper-reading .paper-concept-pill');await click('.paper-reading .paper-concept-pill');await shown('body>.el-card');await contrast('body>.el-card',`concept disclosure ${width}`);await click('body>.el-card .el-card-close');
   await click('.paper-tabs button:nth-child(2)');await shown('.nuclear-stages');await click('.nuclear-stages button:nth-child(2)');await until(`document.querySelector('.nuclear-experiment [data-stage]').dataset.stage==='first'`);
   await openDetails('.paper-example-list details');await contrast('.paper-page',`evidence and solution ${width}`);await capture('evidence-'+width);await checkEdge('.nuclear-stages [aria-pressed=true]','selected stage border');
   if(width!==320){await view('.nuclear-experiment');await shot('evidence-'+width);}
@@ -101,6 +112,10 @@ try{
   await selectTheme(theme);
   await go(poster);await shown('.nuclear-poster-prep');await capture(theme+'-poster');await shot(theme+'-poster');
   await go(reading);await shown('.paper-glossary');await capture(theme+'-reading');await shot(theme+'-reading');
+  assert.equal(await bg('.co2-learning-card'),'rgb(19, 44, 59)',theme+' keeps the new figure cards in the existing dark figure palette');
+  await contrast('[data-co2-visual="energy"]',theme+' energy 390');await contrast('[data-co2-visual="charge"]',theme+' charge 390');
+  await view('.co2-energy-chart');await shot(theme+'-energy-390');
+
  }
  await selectTheme('scratchpad');await call('Emulation.setEmulatedMedia',{media:'print'});await freeze();
  assert.equal(await js("getComputedStyle(document.body).getPropertyValue('--study-panel').trim()"),'','print has no study palette');

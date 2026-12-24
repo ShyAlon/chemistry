@@ -63,6 +63,7 @@ export function collectDocs(catalogue=defaultCatalogue){
     ...(paper.oral||[]).map(q=>typeof q==='string'?q:(q.q||q.prompt||'')),
     ...(nuclear?paper.figures.flatMap(f=>[f.observe,f.claim,f.limit]):[]),
     ...(nuclear?paper.examples.flatMap(e=>[e.prompt,e.answer]):[]),
+    ...(nuclear?paper.terms.flatMap(t=>[t.term,t.definition,...(t.aliases||[])]):[]),
    ],
   }));
  }

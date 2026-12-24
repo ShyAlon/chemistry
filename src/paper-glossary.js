@@ -30,10 +30,7 @@ const paperTerms={
   ['הבשלת אוסטוולד','תהליך שבו חלקיקים קטנים מתמוססים וחומר מהם עובר לחלקיקים גדולים יותר. המאמר בוחן את חשיבותו בתנאים מסוימים.','Ostwald ripening'],
   ['צריבת חור ספקטרלי חולפת','ניסוי שבו עירור בטווח אנרגיות צר בוחר תת־אוכלוסייה, ומעקב אחר שינוי הבליעה מסייע להפריד תרומה פנימית מרוחב האוסף.','transient spectral hole burning','hole burning'],
  ],
- 'co2-to-co':[
-  ['רדיוליזה','שינוי כימי הנגרם מקליטת קרינה מייננת בחומר. במים נוצרים בין היתר מינים תגובתיים שיכולים להשפיע על תגובות החיזור.'],
-  ['אלקטרוקטליזה','האצת תגובה אלקטרוכימית באמצעות זרז בממשק האלקטרודה והאלקטרוליט. הזרז משפיע על קצב התגובה ועל בחירת התוצרים.'],
- ],
+
 };
 const cache=new WeakMap();
 const forms=entry=>[entry.he,entry.en,...(entry.aliases??[]),...(entry.pillForms??[])].filter(value=>typeof value==='string'&&value.trim());
@@ -49,7 +46,7 @@ const paperProse=paper=>[
 ].filter(text=>typeof text==='string');
 export function paperGlossary(paper){
  if(cache.has(paper))return cache.get(paper);
- const authored=[...(paper.terms??[]).map((t,i)=>({slug:'paper-'+i,he:t.term,def:t.definition,aliases:[t.term.replace(/\s*\([^)]*\)/gu,''),...(t.term.startsWith('EQE ')?['EQE']:[]),...Array.from(t.term.matchAll(/\(([^)]+)\)/gu),match=>match[1])]})),
+ const authored=[...(paper.terms??[]).map((t,i)=>({slug:'paper-'+i,he:t.term,def:t.definition,aliases:[t.term.replace(/\s*\([^)]*\)/gu,''),...(t.aliases??[]),...(t.term.startsWith('EQE ')?['EQE']:[]),...Array.from(t.term.matchAll(/\(([^)]+)\)/gu),match=>match[1])]})),
  ...[...(paperTerms[paper.id]??[]),...(paper.id==='perovskite-tandem-2025'?perovskiteTerms:[])].map(([he,def,...aliases],i)=>({slug:'extra-'+i,he,def,aliases}))];
  const localNames=new Set(authored.flatMap(forms).map(normalized));
  const courseEntries=(glossary[paper.courseId]??[]).flatMap(entry=>{

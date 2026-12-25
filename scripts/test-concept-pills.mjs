@@ -191,14 +191,14 @@ try{
   await click('.concept-card a');await wait(`location.hash==='#course/${gc2}/glossary/arrhenius'&&!!document.querySelector('#g-arrhenius')`);
   assert.deepEqual(await text('#g-arrhenius dd p:not(.g-say)'),[arrheniusDef],'same definition in the card and its own course glossary');
  }
- // Reproduce the phone's shielding paragraph, not a synthetic example.
+ // Check the three named radiation types in the standalone lesson's penetration paragraph.
  await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
  await go('E9','.theory','nuclear');
  await click('.avatar-trigger');await wait("!!document.querySelector('.theme-setting select')");
  await js("{const select=document.querySelector('.theme-setting select');select.value='scratchpad';select.dispatchEvent(new Event('change',{bubbles:true}));}");
  await wait("document.documentElement.dataset.theme==='scratchpad'");await click('.avatar-trigger');
- const nuclearAlpha=await js(`(()=>{const p=[...document.querySelectorAll('.theory p')].find(el=>el.textContent.includes('אלפא, בטא, גמא'));if(!p)return [];window.__alpha=[...p.querySelectorAll('.concept-pill')].find(el=>el.textContent==='אלפא');window.__alpha?.scrollIntoView({block:'center',behavior:'instant'});return [...p.querySelectorAll('.concept-pill')].map(el=>el.textContent)})()`);
- assert.deepEqual(nuclearAlpha,['אלפא','בטא','גמא','אלפא','בטא','גמא']);
+ const nuclearAlpha=await js(`(()=>{const p=[...document.querySelectorAll('.theory p')].find(el=>el.textContent.startsWith('טווח החדירה אינו תכונה קבועה'));if(!p)return [];window.__alpha=[...p.querySelectorAll('.concept-pill')].find(el=>el.textContent==='אלפא');window.__alpha?.scrollIntoView({block:'center',behavior:'instant'});return [...p.querySelectorAll('.concept-pill')].map(el=>el.textContent)})()`);
+ assert.deepEqual(nuclearAlpha,['אלפא','בטא','גמא']);
  assert.ok(await withinWidth(),'Nuclear E9 fits at phone width');
  await shot('nuclear-e9-alpha-inline-390');
  await wait(`(()=>{const r=window.__alpha.getBoundingClientRect();return window.__alpha.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))})()`);

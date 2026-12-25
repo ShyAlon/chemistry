@@ -5,6 +5,7 @@ import {restoreInorganicWording} from './inorganic-wording-fixture.js';
 // keyed by course, topic and JSON path, so the older baselines can still be reconstructed byte for byte.
 const solidStateBefore=JSON.parse(readFileSync(new URL('./fixtures/solid-state-before-expansion.json',import.meta.url)));
 const nanoBefore=JSON.parse(readFileSync(new URL('./fixtures/nano-before-expansion.json',import.meta.url)));
+const nuclearE9Before=JSON.parse(readFileSync(new URL('./fixtures/nuclear-E9-before-standalone.json',import.meta.url)));
 const before=JSON.parse(readFileSync(new URL('./fixtures/content-text-before.json',import.meta.url)));
 const baselineFigures=new Set(JSON.parse(readFileSync(new URL('./fixtures/content-text-baseline-figures.json',import.meta.url))));
 // A removed topic-level source line comes back right after the title, where it sat in the reviewed baseline.
@@ -22,7 +23,8 @@ export function revertContentText(topic,courseId){
  // Keep the exact pre-expansion courses for historical baseline proofs.
  // Live-content tests separately protect the expanded lessons and assessments.
  const solidHistorical=(/^SS\d+$/.test(topic.id)&&(!courseId||courseId==='solid-state'))?solidStateBefore.topics.find(t=>t.id===topic.id):null;
- const historical=solidHistorical||((/^N\d+$/.test(topic.id)&&(!courseId||courseId==='nano'))?nanoBefore.topics.find(t=>t.id===topic.id):null);
+ const isNuclearE9=topic.id==='E9'&&(!courseId||courseId==='nuclear')&&topic.title===nuclearE9Before.title;
+ const historical=solidHistorical||((/^N\d+$/.test(topic.id)&&(!courseId||courseId==='nano'))?nanoBefore.topics.find(t=>t.id===topic.id):null)||(isNuclearE9?nuclearE9Before:null);
  const t=structuredClone(historical||topic);
  restoreInorganicWording(t,courseId);
  // Figure blocks added after the baseline list was frozen sit mid-array; the fixture paths address the array without them. Every figure id not in the frozen baseline list is therefore removed, so later additive figures need no registration here.

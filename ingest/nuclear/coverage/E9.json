@@ -10,39 +10,11 @@
  },
  "lessonAdditions": [
   {
-   "id": "a01",
+   "id": "a06",
    "targets": [
-    "theory:E9-t21"
+    "theory:E9-t212"
    ],
-   "rationale": "מקדמי רקמה=wT, מקדמי קרינה=wR; ICRP 103 (2007): ec.europa.eu/health/scientific_committees/opinions_layman/security-scanners/en/figtableboxes/tissue-weighting-factors.htm"
-  },
-  {
-   "id": "a02",
-   "targets": [
-    "theory:E9-t22"
-   ],
-   "rationale": "אלפא גורמת פי 20 נזק מבטא/פוטונים באותה מנה, wR=20: atsdr.cdc.gov/pha-guidance/resources/ATSDR-Radiation-Intro-508.pdf"
-  },
-  {
-   "id": "a03",
-   "targets": [
-    "theory:E9-t60"
-   ],
-   "rationale": "הקהילה מניחה שמרנית שכל מנה מסכנת; NRC מקבלת LNT כמודל שמרני: nrc.gov/about-nrc/radiation/health-effects/rad-exposure-cancer.html"
-  },
-  {
-   "id": "a04",
-   "targets": [
-    "theory:E9-t86"
-   ],
-   "rationale": "טסיות אינן תאי דם אדומים; NCBI Bookshelf: ncbi.nlm.nih.gov/books/NBK2263/ ו-ncbi.nlm.nih.gov/books/NBK279392/"
-  },
-  {
-   "id": "a05",
-   "targets": [
-    "theory:E9-t187"
-   ],
-   "rationale": "Rn-222: מחצית חיים 3.8 ימים; Po-218 כ-3 דקות: epa.gov/radtown/radtown-radon-activity-4-half-life-radon"
+   "rationale": "בדיקת סיום לפי גודל, יחידה, תקופה ואוכלוסייה."
   }
  ],
  "authoredBy": [
@@ -50,18 +22,19 @@
  ],
  "semanticReview": {
   "status": "done",
-  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
+  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
   "sourceSha256": "dce4016a7248fe97e5295021c1d5d4de36049092d26990efe2b2054d0c4a65af",
-  "contentSha256": "ff02d19f7eb450f0640a38cedeb2d6a095099f9ec3f3fefaf0f6c23d82367dfc",
-  "unitMapSha256": "00f59e1fe02327a63a39cfaf94b27352b554f65c931203a80fc58b7af794b501",
-  "figuresSha256": "012965fb81436540d45cce932f2b7a1e020cfd1ea35d80c3e5a6179c9d3d7835",
+  "contentSha256": "17119a8598dbc981d63fc9fd2718e849b54ce32010c2de118d1282fc2a5294d7",
+  "unitMapSha256": "5d8d33dc8c6dc1f264742f3a1949744de1f8b1481aa39b8feb578fabba96d307",
+  "topicAssetsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
   "adminPagesAttested": [
    1,
    2,
    3,
    15,
    30,
-   39
+   39,
+   47
   ]
  },
  "pages": [
@@ -111,13 +84,15 @@
     {
      "id": "p04.u1",
      "kind": "figure",
-     "disposition": "covered",
-     "label": "טווחי החדירה בחומר ותמונת נייר, אלומיניום, עופרת ומים",
+     "disposition": "adapted",
+     "label": "חדירות קרינה בחומרים שונים",
      "targets": [
       "theory:E9-t01",
       "theory:E9-t02",
-      "theory:E9-t03"
-     ]
+      "theory:E9-t03",
+      "theory:E9-penetration-context"
+     ],
+     "rationale": "טווח וחדירות מוצגים כהשוואה איכותית התלויה בחומר ובאנרגיה, לא כטבלת מיגון."
     }
    ]
   },
@@ -128,13 +103,14 @@
     {
      "id": "p05.u1",
      "kind": "figure",
-     "disposition": "covered",
-     "label": "חשיפה חיצונית, זיהום חיצוני וזיהום פנימי",
+     "disposition": "adapted",
+     "label": "הקרנה חיצונית לעומת זיהום חיצוני ופנימי",
      "targets": [
       "theory:E9-t04",
       "theory:E9-t05",
       "theory:E9-t06"
-     ]
+     ],
+     "rationale": "טבלה מקורית מחליפה את תמונת שלושת המצבים; חומר מחוץ לגוף אינו בהכרח על הגוף."
     }
    ]
   },
@@ -145,11 +121,12 @@
     {
      "id": "p06.u1",
      "kind": "concept",
-     "disposition": "covered",
-     "label": "סדר אלפא, בטא וגמא בחשיפה חיצונית ופנימית",
+     "disposition": "corrected",
+     "label": "תלות ההשפעה בדרך החשיפה ובסוג הקרינה",
      "targets": [
       "theory:E9-t07"
-     ]
+     ],
+     "rationale": "דירוגי נזק גורפים מוחלפים בהבחנה לפי חדירות, מנה, רקמה ודרך החשיפה."
     }
    ]
   },
@@ -160,11 +137,12 @@
     {
      "id": "p07.u1",
      "kind": "concept",
-     "disposition": "covered",
-     "label": "מקור חתום ומקור פתוח",
+     "disposition": "corrected",
+     "label": "חומר במקור חתום או בלתי חתום",
      "targets": [
       "theory:E9-t08"
-     ]
+     ],
+     "rationale": "מקור חתום ושלם מיועד לכלוא את החומר. אין ערובה מוחלטת במקור שניזוק."
     }
    ]
   },
@@ -176,7 +154,7 @@
      "id": "p08.u1",
      "kind": "concept",
      "disposition": "covered",
-     "label": "חשיפה תעסוקתית, רפואית וציבורית",
+     "label": "חשיפות תעסוקתיות, רפואיות ושל הציבור",
      "targets": [
       "theory:E9-t08"
      ]
@@ -191,10 +169,11 @@
      "id": "p09.u1",
      "kind": "concept",
      "disposition": "covered",
-     "label": "אקטיביות ובקרל",
+     "label": "אקטיביות ויחידות בקרל וקירי",
      "targets": [
       "theory:E9-t09",
-      "theory:E9-t10"
+      "theory:E9-t10",
+      "theory:E9-t23"
      ]
     }
    ]
@@ -207,9 +186,10 @@
      "id": "p10.u1",
      "kind": "concept",
      "disposition": "covered",
-     "label": "מנה נבלעת וגריי",
+     "label": "אנרגיה ליחידת מסה: גריי וראד",
      "targets": [
-      "theory:E9-t11"
+      "theory:E9-t11",
+      "theory:E9-t23"
      ]
     }
    ]
@@ -221,13 +201,15 @@
     {
      "id": "p11.u1",
      "kind": "equation",
-     "disposition": "covered",
-     "label": "מנה שקולה ואפקטיבית וזיורט",
+     "disposition": "corrected",
+     "label": "שקלול מנה לפי סוג הקרינה ולפי רקמה",
      "targets": [
       "theory:E9-t12",
       "theory:E9-t13",
-      "theory:E9-t14"
-     ]
+      "theory:E9-t14",
+      "theory:E9-t23"
+     ],
+     "rationale": "נפרדות מנה שקולה ומנה אפקטיבית; מנה אפקטיבית אינה חישוב נזק אישי."
     }
    ]
   },
@@ -238,16 +220,19 @@
     {
      "id": "p12.u1",
      "kind": "table",
-     "disposition": "covered",
-     "label": "מקדמי wR ו-wT ועקומת ניטרונים",
+     "disposition": "corrected",
+     "label": "משקלי קרינה ורקמות להערכת מנה",
      "targets": [
       "theory:E9-t15",
       "theory:E9-t16",
       "theory:E9-t17",
       "theory:E9-t18",
       "theory:E9-t19",
-      "theory:E9-t20"
-     ]
+      "theory:E9-t20",
+      "theory:E9-t21",
+      "theory:E9-t22"
+     ],
+     "rationale": "מוסיף ושט ומבהיר את קבוצת השאר ואת תלות מקדם הניטרונים באנרגיה לפי ICRP 103; לא משתמש בטווח מקורב כערך קבוע."
     }
    ]
   },
@@ -258,16 +243,17 @@
     {
      "id": "p13.u1",
      "kind": "table",
-     "disposition": "covered",
-     "label": "טבלת סיכום גדלים ויחידות ישנות",
+     "disposition": "adapted",
+     "label": "סיכום גדלים ויחידות, לרבות יחידות היסטוריות",
      "targets": [
+      "theory:E9-t10",
+      "theory:E9-t11",
+      "theory:E9-t12",
+      "theory:E9-t13",
       "theory:E9-t23",
-      "theory:E9-t24",
-      "theory:E9-t25",
-      "theory:E9-t26",
-      "theory:E9-t27",
-      "theory:E9-t28"
-     ]
+      "theory:E9-t27"
+     ],
+     "rationale": "מקשר את יחידות השיטה הישנה להגדרותיהן; רנטגן אינו יחידת מנה נבלעת."
     }
    ]
   },
@@ -278,20 +264,17 @@
     {
      "id": "p14.u1",
      "kind": "table",
-     "disposition": "covered",
-     "label": "מנות טיפוסיות",
+     "disposition": "corrected",
+     "label": "השוואות מנה לעומת ערכי הגנה",
      "targets": [
       "theory:E9-t29",
       "theory:E9-t30",
-      "theory:E9-t31",
-      "theory:E9-t32",
-      "theory:E9-t33",
-      "theory:E9-t34",
-      "theory:E9-t35",
-      "theory:E9-t36",
       "theory:E9-t37",
-      "theory:E9-t38"
-     ]
+      "theory:E9-t38",
+      "theory:E9-t104",
+      "theory:E9-t105"
+     ],
+     "rationale": "דוגמאות רחבות מוצגות כערכי המחשה. גבולות להגנה מרוכזים בנפרד, עם תנאים ותקופה."
     }
    ]
   },
@@ -316,7 +299,7 @@
      "id": "p16.u1",
      "kind": "concept",
      "disposition": "covered",
-     "label": "מקורות המידע על נזקי קרינה",
+     "label": "מקורות אפידמיולוגיים לנזקי קרינה",
      "targets": [
       "theory:E9-t39",
       "theory:E9-t40",
@@ -337,13 +320,15 @@
     {
      "id": "p17.u1",
      "kind": "table",
-     "disposition": "covered",
-     "label": "אפקט סטוכסטי מול דטרמיניסטי",
+     "disposition": "corrected",
+     "label": "תגובות רקמה לעומת אפקטים סטוכסטיים",
      "targets": [
       "theory:E9-t47",
       "theory:E9-t48",
-      "theory:E9-t49"
-     ]
+      "theory:E9-t49",
+      "theory:E9-t81"
+     ],
+     "rationale": "תגובה אינה בהכרח מוקדמת. ההשוואה בין חומרה להסתברות וההנחה ב-LNT מוצגות בנפרד."
     }
    ]
   },
@@ -354,13 +339,13 @@
     {
      "id": "p18.u1",
      "kind": "figure",
-     "disposition": "covered",
-     "label": "מאטום לגוף שלם",
+     "disposition": "adapted",
+     "label": "מהיינון והמולקולה עד רקמה ואיבר",
      "targets": [
       "theory:E9-t50",
-      "theory:E9-t51",
-      "theory:E9-t52"
-     ]
+      "theory:E9-t51"
+     ],
+     "rationale": "הקשר הרב-שלבי ממוספר במילים במקום להישען על סדר תצלומים."
     }
    ]
   },
@@ -371,12 +356,14 @@
     {
      "id": "p19.u1",
      "kind": "concept",
-     "disposition": "covered",
-     "label": "איך נוצר סרטן",
+     "disposition": "adapted",
+     "label": "סרטן כתהליך רב-שלבי",
      "targets": [
       "theory:E9-t53",
-      "theory:E9-t54"
-     ]
+      "theory:E9-t54",
+      "theory:E9-t71"
+     ],
+     "rationale": "נשמר הקשר בין שינויים בתאים, גורמים נוספים והבדלים בחביון."
     }
    ]
   },
@@ -388,8 +375,9 @@
      "id": "p20.u1",
      "kind": "figure",
      "disposition": "covered",
-     "label": "נזק ל-DNA",
+     "label": "דוגמאות לפגיעות בדנ״א",
      "targets": [
+      "theory:E9-t51",
       "theory:E9-t55"
      ]
     }
@@ -402,13 +390,15 @@
     {
      "id": "p21.u1",
      "kind": "figure",
-     "disposition": "covered",
-     "label": "גרף סיכון לינארי עד 2 Sv",
+     "disposition": "corrected",
+     "label": "הסתברות עודפת בגרף לדוגמה",
      "targets": [
       "theory:E9-t56",
       "theory:E9-t57",
-      "theory:E9-t58"
-     ]
+      "theory:E9-t58",
+      "theory:E9-t66"
+     ],
+     "rationale": "מבהיר ש-100 mSv הוא סמן המחשה, לא נקודת סף; שיפוע מובא כתנאי תרגיל."
     }
    ]
   },
@@ -419,11 +409,13 @@
     {
      "id": "p22.u1",
      "kind": "figure",
-     "disposition": "covered",
-     "label": "מודל LNT",
+     "disposition": "adapted",
+     "label": "המשך קו LNT עד למנה נוספת אפס",
      "targets": [
+      "theory:E9-t57",
       "theory:E9-t59"
-     ]
+     ],
+     "rationale": "מנסח במפורש מה מראים שני הצירים והמשך הקו עד הראשית."
     }
    ]
   },
@@ -434,15 +426,14 @@
     {
      "id": "p23.u1",
      "kind": "figure",
-     "disposition": "covered",
-     "label": "עקומה ירוקה קעורה על גרף LNT",
+     "disposition": "adapted",
+     "label": "השערה לעודף סיכון גדול מן הקירוב הלינארי",
      "targets": [
       "theory:E9-t61",
       "theory:E9-t62",
-      "theory:E9-t63",
-      "theory:E9-t64",
       "theory:E9-t65"
-     ]
+     ],
+     "rationale": "מתואר מיקום העקומה ביחס לקו; הצבע המקורי אינו דרוש."
     }
    ]
   },
@@ -453,15 +444,14 @@
     {
      "id": "p24.u1",
      "kind": "figure",
-     "disposition": "covered",
-     "label": "עקומה צהובה קמורה על גרף LNT",
+     "disposition": "adapted",
+     "label": "השערה לעודף סיכון קטן אך חיובי",
      "targets": [
       "theory:E9-t61",
-      "theory:E9-t62",
       "theory:E9-t63",
-      "theory:E9-t64",
       "theory:E9-t65"
-     ]
+     ],
+     "rationale": "מתואר המרווח בין האפס לקו הלינארי בלי להסתמך על מקרא."
     }
    ]
   },
@@ -472,15 +462,14 @@
     {
      "id": "p25.u1",
      "kind": "figure",
-     "disposition": "covered",
-     "label": "עקומה כחולה מתחת לאפס על גרף LNT",
+     "disposition": "corrected",
+     "label": "השערה מתמטית להפרש שלילי מסיכון הבסיס",
      "targets": [
       "theory:E9-t61",
-      "theory:E9-t62",
-      "theory:E9-t63",
       "theory:E9-t64",
       "theory:E9-t65"
-     ]
+     ],
+     "rationale": "מציין שזה מודל אפשרי להמחשה, לא ראיה לתועלת מחשיפה."
     }
    ]
   },
@@ -491,15 +480,13 @@
     {
      "id": "p26.u1",
      "kind": "table",
-     "disposition": "covered",
-     "label": "טבלת סיכון: 1 Sv, 1 mSv ו-2 mSv",
+     "disposition": "adapted",
+     "label": "דוגמה לשיפוע ולנקודות אחוז במודל LNT",
      "targets": [
       "theory:E9-t66",
-      "theory:E9-t67",
-      "theory:E9-t68",
-      "theory:E9-t69",
       "theory:E9-t70"
-     ]
+     ],
+     "rationale": "שלוש שורות החישוב נכללות. ערך הבסיס והשיפוע מקבלים מעמד של הנחות תרגיל."
     }
    ]
   },
@@ -510,11 +497,13 @@
     {
      "id": "p27.u1",
      "kind": "figure",
-     "disposition": "covered",
-     "label": "גרף שנות הופעת סרטן בהירושימה",
+     "disposition": "adapted",
+     "label": "הבדלים בחביון בין לוקמיה לגידולים מוצקים",
      "targets": [
+      "theory:E9-t54",
       "theory:E9-t71"
-     ]
+     ],
+     "rationale": "הסבר על תזמון במחקרי אוכלוסייה מבחין בין חביון, עלייה חשודה ועלייה שנצפתה; אין תחזית לגידול מסוים."
     }
    ]
   },
@@ -525,20 +514,16 @@
     {
      "id": "p28.u1",
      "kind": "figure",
-     "disposition": "covered",
-     "label": "עקומת תמותה וסיכויי מוות עם טיפול ובלעדיו",
+     "disposition": "corrected",
+     "label": "פירוש עקומת תמותה, סף ו-LD50",
      "targets": [
       "theory:E9-t72",
       "theory:E9-t73",
       "theory:E9-t74",
       "theory:E9-t75",
-      "theory:E9-t76",
-      "theory:E9-t77",
-      "theory:E9-t78",
-      "theory:E9-t79",
-      "theory:E9-t80",
       "theory:E9-t81"
-     ]
+     ],
+     "rationale": "גריי למנה נבלעת. שיעורי התמותה המספריים תלויי תרחיש, ולכן אינם נלמדים כערכי סף או חיזוי אישיים."
     }
    ]
   },
@@ -549,8 +534,8 @@
     {
      "id": "p29.u1",
      "kind": "table",
-     "disposition": "covered",
-     "label": "מחלת קרינה חריפה: איברים וזמני הופעה",
+     "disposition": "corrected",
+     "label": "תסמונת קרינה חריפה, מערכות גוף ותסמינים",
      "targets": [
       "theory:E9-t82",
       "theory:E9-t83",
@@ -558,17 +543,10 @@
       "theory:E9-t85",
       "theory:E9-t87",
       "theory:E9-t88",
-      "theory:E9-t89",
       "theory:E9-t90",
-      "theory:E9-t91",
-      "theory:E9-t92",
-      "theory:E9-t93",
-      "theory:E9-t94",
-      "theory:E9-t95",
-      "theory:E9-t96",
-      "theory:E9-t97",
-      "theory:E9-t98"
-     ]
+      "theory:E9-t91"
+     ],
+     "rationale": "סימני דם, מעי ועור נשמרים. מושמטים זמני ודאות וטעות הזיהוי של טסיות עם תאי דם אדומים."
     }
    ]
   },
@@ -593,7 +571,7 @@
      "id": "p31.u1",
      "kind": "concept",
      "disposition": "covered",
-     "label": "שלושת עקרונות ההגנה",
+     "label": "עקרונות הצדקה, אופטימיזציה והגבלת מנה",
      "targets": [
       "theory:E9-t99",
       "theory:E9-t100",
@@ -611,12 +589,9 @@
      "id": "p32.u1",
      "kind": "concept",
      "disposition": "covered",
-     "label": "הצדקה: תועלת גדולה מהנזק",
+     "label": "משמעות ההצדקה: תועלת לעומת נזק",
      "targets": [
-      "theory:E9-t99",
-      "theory:E9-t100",
-      "theory:E9-t101",
-      "theory:E9-t102"
+      "theory:E9-t100"
      ]
     }
    ]
@@ -628,14 +603,13 @@
     {
      "id": "p33.u1",
      "kind": "concept",
-     "disposition": "covered",
-     "label": "אופטימיזציה: האם יש תחליף",
+     "disposition": "adapted",
+     "label": "בדיקת חלופה כחלק מהצדקה ומהפחתת חשיפה",
      "targets": [
-      "theory:E9-t99",
       "theory:E9-t100",
-      "theory:E9-t101",
-      "theory:E9-t102"
-     ]
+      "theory:E9-t101"
+     ],
+     "rationale": "השאלה על חלופה נשמרת בלי להעתיק צילום קישוטי."
     }
    ]
   },
@@ -647,12 +621,9 @@
      "id": "p34.u1",
      "kind": "concept",
      "disposition": "covered",
-     "label": "ALARA",
+     "label": "אופטימיזציה לפי ALARA",
      "targets": [
-      "theory:E9-t99",
-      "theory:E9-t100",
-      "theory:E9-t101",
-      "theory:E9-t102"
+      "theory:E9-t101"
      ]
     }
    ]
@@ -664,14 +635,12 @@
     {
      "id": "p35.u1",
      "kind": "concept",
-     "disposition": "covered",
-     "label": "חסמי מנה",
+     "disposition": "corrected",
+     "label": "חסם למקור אחד לעומת גבול מצטבר",
      "targets": [
-      "theory:E9-t99",
-      "theory:E9-t100",
-      "theory:E9-t101",
       "theory:E9-t102"
-     ]
+     ],
+     "rationale": "מבחין בין כלי תכנון למקור לבין הגבול החל על החשיפה המצטברת."
     }
    ]
   },
@@ -682,15 +651,16 @@
     {
      "id": "p36.u1",
      "kind": "table",
-     "disposition": "covered",
-     "label": "גבולות מנה לציבור, לעובדים ולעובדות בהיריון",
+     "disposition": "corrected",
+     "label": "גבולות לציבור ולעובדים והגנה בהיריון",
      "targets": [
       "theory:E9-t103",
       "theory:E9-t104",
       "theory:E9-t105",
       "theory:E9-t106",
       "theory:E9-t107"
-     ]
+     ],
+     "rationale": "מציין את מסגרת IAEA, תקופת המיצוע והחריג הרפואי. ערך בהיריון מתייחס לעובר לאחר הודעה."
     }
    ]
   },
@@ -701,14 +671,14 @@
     {
      "id": "p37.u1",
      "kind": "table",
-     "disposition": "covered",
-     "label": "גבולות מנה לעובדי חירום",
+     "disposition": "corrected",
+     "label": "הבחנה בין משימות חירום ובין תנאי ההגנה",
      "targets": [
       "theory:E9-t108",
       "theory:E9-t109",
-      "theory:E9-t110",
-      "theory:E9-t111"
-     ]
+      "theory:E9-t110"
+     ],
+     "rationale": "סולם הערכים הסתמי מוחלף במסגרת IAEA לפי משימה ותנאים. אין מלמדים מנת חירום כהיתר כללי."
     }
    ]
   },
@@ -719,14 +689,15 @@
     {
      "id": "p38.u1",
      "kind": "concept",
-     "disposition": "covered",
-     "label": "מיגון, מרחק וזמן",
+     "disposition": "corrected",
+     "label": "תלות במיגון, מרחק וזמן",
      "targets": [
       "theory:E9-t112",
       "theory:E9-t113",
       "theory:E9-t114",
       "theory:E9-t115"
-     ]
+     ],
+     "rationale": "שלושת הקשרים מוסברים עם תנאי המודל: אלומה ישירה, מקור נקודתי וקצב קבוע."
     }
    ]
   },
@@ -750,12 +721,13 @@
     {
      "id": "p40.u1",
      "kind": "concept",
-     "disposition": "covered",
-     "label": "מקורות טבעיים לקרינת הרקע",
+     "disposition": "adapted",
+     "label": "קרינה טבעית ממקור קוסמי, קרקע וחשיפה פנימית",
      "targets": [
       "theory:E9-t116",
       "theory:E9-t117"
-     ]
+     ],
+     "rationale": "נשמר ההבדל בין גרעינים ראשוניים, תוצרים קוסמוגניים וחשיפה פנימית וחיצונית."
     }
    ]
   },
@@ -766,20 +738,17 @@
     {
      "id": "p41.u1",
      "kind": "figure",
-     "disposition": "covered",
-     "label": "קרינה קוסמית וגרף קצב מנה לפי גובה",
+     "disposition": "adapted",
+     "label": "קרינה קוסמית, אטמוספרה והשפעת גובה",
      "targets": [
       "theory:E9-t118",
       "theory:E9-t119",
       "theory:E9-t120",
       "theory:E9-t121",
       "theory:E9-t122",
-      "theory:E9-t123",
-      "theory:E9-t124",
-      "theory:E9-t125",
-      "theory:E9-t126",
       "theory:E9-t127"
-     ]
+     ],
+     "rationale": "חמש נקודות הגרף בטבלה מתוארכת להמחשה בלבד; אינן הערכת מנה לטיסה."
     }
    ]
   },
@@ -790,52 +759,18 @@
     {
      "id": "p42.u1",
      "kind": "table",
-     "disposition": "covered",
-     "label": "רדיונוקלידים קוסמוגניים וראשוניים",
+     "disposition": "corrected",
+     "label": "פעילות היסטורית של נוקלידים קוסמוגניים וראשוניים",
      "targets": [
       "theory:E9-t128",
       "theory:E9-t129",
-      "theory:E9-t130",
-      "theory:E9-t131",
-      "theory:E9-t132",
-      "theory:E9-t133",
-      "theory:E9-t134",
-      "theory:E9-t135",
-      "theory:E9-t136",
-      "theory:E9-t137",
-      "theory:E9-t138",
-      "theory:E9-t139",
-      "theory:E9-t140",
-      "theory:E9-t141",
-      "theory:E9-t142",
-      "theory:E9-t143",
-      "theory:E9-t144",
-      "theory:E9-t145",
-      "theory:E9-t146",
-      "theory:E9-t147",
-      "theory:E9-t148",
-      "theory:E9-t149",
-      "theory:E9-t150",
       "theory:E9-t151",
       "theory:E9-t152",
       "theory:E9-t153",
       "theory:E9-t154",
-      "theory:E9-t155",
-      "theory:E9-t156",
-      "theory:E9-t157",
-      "theory:E9-t158",
-      "theory:E9-t159",
-      "theory:E9-t160",
-      "theory:E9-t161",
-      "theory:E9-t162",
-      "theory:E9-t163",
-      "theory:E9-t164",
-      "theory:E9-t165",
-      "theory:E9-t166",
-      "theory:E9-t167",
-      "theory:E9-t168",
       "theory:E9-t169"
-     ]
+     ],
+     "rationale": "שתי טבלאות פעילות שומרות על רשימות האיזוטופים והיחידות; P-33 לא משויך בביטחון. דוגמאות מודרניות במקום שדות דעיכה ישנים לא מאומתים."
     }
    ]
   },
@@ -846,11 +781,15 @@
     {
      "id": "p43.u1",
      "kind": "figure",
-     "disposition": "covered",
-     "label": "שרשראות דעיכה ורדיום במים",
+     "disposition": "corrected",
+     "label": "שלוש משפחות דעיכה והבדל בין שני נתוני רדיום",
      "targets": [
-      "theory:E9-t170"
-     ]
+      "theory:E9-t170",
+      "theory:E9-natural-chains",
+      "theory:E9-radium-water",
+      "theory:E9-t180"
+     ],
+     "rationale": "טבלת אב, ראדון ותוצר עופרת יציב מחליפה תרשימי מסלול. תקן מי השתייה האמריקאי מתייחס לסכום Ra-226 ו-Ra-228."
     }
    ]
   },
@@ -861,18 +800,16 @@
     {
      "id": "p44.u1",
      "kind": "figure",
-     "disposition": "covered",
-     "label": "מפת רקע באירופה ועוגת הרקע בישראל",
+     "disposition": "corrected",
+     "label": "הבדלים גאוגרפיים ופירוק אומדן רקע בישראל",
      "targets": [
+      "theory:E9-t104",
       "theory:E9-t171",
       "theory:E9-t172",
       "theory:E9-t173",
-      "theory:E9-t174",
-      "theory:E9-t175",
-      "theory:E9-t176",
-      "theory:E9-t177",
       "theory:E9-t178"
-     ]
+     ],
+     "rationale": "דוגמת מפה מוסברת באמצעות אטלס JRC; טבלת ישראל נסמכת על מחקר חשיפה 2017, לא על ציטוט 2014 של סקר דירות."
     }
    ]
   },
@@ -884,7 +821,7 @@
      "id": "p45.u1",
      "kind": "concept",
      "disposition": "corrected",
-     "label": "גז הראדון",
+     "label": "ראדון ותוצריו: מקור, הצטברות ורמת פעולה",
      "targets": [
       "theory:E9-t179",
       "theory:E9-t180",
@@ -893,9 +830,10 @@
       "theory:E9-t183",
       "theory:E9-t184",
       "theory:E9-t185",
-      "theory:E9-t186"
+      "theory:E9-t186",
+      "theory:E9-t187"
      ],
-     "rationale": "השקופית כותבת מחצית חיים של דקות; ראדון 222 הוא 3.8 ימים, ובנותיו כמו Po-218 כ-3 דקות: epa.gov/radtown/radtown-radon-activity-4-half-life-radon"
+     "rationale": "ראדון 222 דועך ב-3.8 ימים; פולוניום 218 בכשלוש דקות. רמת 200 היא ממוצע שנתי בבתי מגורים."
     }
    ]
   },
@@ -906,34 +844,14 @@
     {
      "id": "p46.u1",
      "kind": "table",
-     "disposition": "covered",
-     "label": "מנה ממוצעת בארצות הברית 2006: עוגה וטבלה",
+     "disposition": "adapted",
+     "label": "נתוני ייחוס היסטוריים לארצות הברית בשנת 2006",
      "targets": [
       "theory:E9-t188",
       "theory:E9-t189",
-      "theory:E9-t190",
-      "theory:E9-t191",
-      "theory:E9-t192",
-      "theory:E9-t193",
-      "theory:E9-t194",
-      "theory:E9-t195",
-      "theory:E9-t196",
-      "theory:E9-t197",
-      "theory:E9-t198",
-      "theory:E9-t199",
-      "theory:E9-t200",
-      "theory:E9-t201",
-      "theory:E9-t202",
-      "theory:E9-t203",
-      "theory:E9-t204",
-      "theory:E9-t205",
-      "theory:E9-t206",
-      "theory:E9-t207",
-      "theory:E9-t208",
-      "theory:E9-t209",
-      "theory:E9-t210",
       "theory:E9-t211"
-     ]
+     ],
+     "rationale": "הטבלה מראה את חלק כל מקור ואת המנה. מבהיר את המכנים ואת ההבדל בין שנת הנתונים לשנת הפרסום."
     }
    ]
   },
@@ -943,12 +861,10 @@
    "units": [
     {
      "id": "p47.u1",
-     "kind": "concept",
-     "disposition": "covered",
-     "label": "שקופית סיום והכותבים, הכיתוב: סוף נושא שבע",
-     "targets": [
-      "theory:E9-t212"
-     ]
+     "kind": "marker",
+     "disposition": "admin",
+     "label": "עמוד סיום וקרדיט, ללא תוכן נלמד",
+     "rationale": "עמוד סיום בלבד; הכיתוב של נושא שבע אינו תוכן E9 ואינו מוצג ללומד."
     }
    ]
   }

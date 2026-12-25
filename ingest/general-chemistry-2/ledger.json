@@ -2,7 +2,7 @@
  "course": "general-chemistry-2",
  "kind": "ingested",
  "ledgerVersion": 2,
- "recordedAt": "2026-12-24T12:09:47.442Z",
+ "recordedAt": "2026-12-24T17:46:53.341Z",
  "note": "Post-reconciliation state of record.",
  "blocks": {
   "E1": {
@@ -1404,6 +1404,30 @@
     {
      "base": "70bc3a9cbe4da110f71813c57823157dac56a593d310f0933bee317f1d1a28e7",
      "final": "70bc3a9cbe4da110f71813c57823157dac56a593d310f0933bee317f1d1a28e7"
+    },
+    {
+     "base": "e5143f9be15edd4b27a4ed047552b1eec90257015bba3889211abdb230e8957f",
+     "final": "e5143f9be15edd4b27a4ed047552b1eec90257015bba3889211abdb230e8957f"
+    },
+    {
+     "base": "0661cf540b395b9373af21b7aece367b505a126f9862063f9983312b44589698",
+     "final": "0661cf540b395b9373af21b7aece367b505a126f9862063f9983312b44589698"
+    },
+    {
+     "base": "fcdd27b466576d2d62a5c1c21345c8a785ca5813b39f28256882759075defedf",
+     "final": "fcdd27b466576d2d62a5c1c21345c8a785ca5813b39f28256882759075defedf"
+    },
+    {
+     "base": "87e78a46f101126434a768255e8d9d47966b171db0c56c728207304424e6e462",
+     "final": "87e78a46f101126434a768255e8d9d47966b171db0c56c728207304424e6e462"
+    },
+    {
+     "base": "4d7fb800052aadfc6d03279c3724180c9ddab352be446143c042158f94cb2773",
+     "final": "4d7fb800052aadfc6d03279c3724180c9ddab352be446143c042158f94cb2773"
+    },
+    {
+     "base": "1c52e490557747dc27710151feda29cdac5c7c54b139400c69f176dea1073d6f",
+     "final": "1c52e490557747dc27710151feda29cdac5c7c54b139400c69f176dea1073d6f"
     }
    ],
    "quiz": [

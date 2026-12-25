@@ -19,14 +19,15 @@
  "authoredBy": [
   "chat-01M877TRRM1K3AAJ49C7A13K0A",
   "agent-01M89RY0MXDEQWC4Q42F62CKET",
-  "codex-gc2-homework6-author"
+  "codex-gc2-homework6-author",
+  "codex-gc2-homework7-author"
  ],
  "semanticReview": {
   "status": "done",
-  "reviewer": "root.source_review",
+  "reviewer": "root.hw7_hebrew",
   "sourceSha256": "0f62e88fae50458e2f31d18fed795cb2535619181721d4cf1da1c79ee8be4b6e",
-  "contentSha256": "203dbcc99ce0d61ae7f09063fbb4961c5db33e3643381cb287a0d5969f980f33",
-  "unitMapSha256": "0c20a97987b08740baeda96c3f3d7eb088cd3d4905af98232d9ce2e492139046",
+  "contentSha256": "4dbc91e5dcd17ba6139a8e1fac24ae9cfa15e9f76e2677754d17e3c8d8f49355",
+  "unitMapSha256": "73d501c9363364ec950fcc12406542100bf3b4e6bfcf4e820dad76d290668a5b",
   "topicAssetsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
   "adminPagesAttested": [
    16
@@ -979,6 +980,18 @@
     "worked:29"
    ],
    "rationale": "Own explanations, ideal-model assumptions at 25 C, ammonia molar mass, seven computed diagrams and formula legends for Homework 6. Exact original givens are mapped in supportingSources."
+  },
+  {
+   "id": "a16",
+   "targets": [
+    "worked:30",
+    "worked:31",
+    "worked:32",
+    "worked:33",
+    "worked:34",
+    "worked:35"
+   ],
+   "rationale": "Own solutions, ideal-model assumptions, checks of water and sequential ionization, six original diagrams and reviewed formula legends. Final solution volume is distinguished from exact water volume."
   }
  ],
  "supportingSources": [
@@ -1033,6 +1046,54 @@
      "use": "data-and-method",
      "targets": [
       "worked:28"
+     ]
+    }
+   ]
+  },
+  {
+   "file": "תרגיל בית 7 - חומצות ובסיסים ב.pdf",
+   "sha256": "5b0cf8a1b82970649bb380395fddd8653634fd3b8b0e1af51460fc7d6dced0ed",
+   "items": [
+    {
+     "ref": "Q1",
+     "use": "data-and-method",
+     "targets": [
+      "worked:30"
+     ]
+    },
+    {
+     "ref": "Q2",
+     "use": "data-and-method",
+     "targets": [
+      "worked:31"
+     ]
+    },
+    {
+     "ref": "Q3",
+     "use": "data-and-method",
+     "targets": [
+      "worked:32"
+     ]
+    },
+    {
+     "ref": "Q4",
+     "use": "data-and-method",
+     "targets": [
+      "worked:33"
+     ]
+    },
+    {
+     "ref": "Q5",
+     "use": "data-and-method",
+     "targets": [
+      "worked:34"
+     ]
+    },
+    {
+     "ref": "Q6",
+     "use": "data-and-method",
+     "targets": [
+      "worked:35"
      ]
     }
    ]

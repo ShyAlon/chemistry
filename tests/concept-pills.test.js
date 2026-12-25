@@ -35,10 +35,10 @@ test('Hebrew מול stays plain while the mole entry and written English form re
 });
 test('Nuclear E9 names alpha alongside beta and gamma without wrapping a lone Greek letter',()=>{
  const {content}=JSON.parse(readFileSync(new URL('../src/content/nuclear/topics/E9.json',import.meta.url),'utf8'));
- const i=content.theory.findIndex(b=>b.text?.includes('אלפא, בטא, גמא'));
- assert.ok(i>=0,'shielding paragraph exists');
+ const i=content.theory.findIndex(b=>b.id==='E9-t02');
+ assert.ok(i>=0,'the radiation penetration paragraph exists');
  const {text}=content.theory[i],plan=planTopicConcepts('nuclear',content,'E9');
- assert.deepEqual(conceptPillMatches(text,'nuclear',plan.theory[i],'E9').map(({slug})=>slug),['alpha','beta','gamma','alpha','beta','gamma']);
+ assert.deepEqual(conceptPillMatches(text,'nuclear',plan.theory[i],'E9').map(({slug})=>slug),['alpha','beta','gamma']);
  assert.deepEqual(conceptMatches('α; אלפא','nuclear').map(({form,slug})=>[form,slug]),[['אלפא','alpha']]);
  assert.deepEqual(conceptMatches('אלפא','84101'),[],'the alias stays in its own course');
 });

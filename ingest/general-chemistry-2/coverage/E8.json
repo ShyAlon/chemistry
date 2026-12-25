@@ -31,9 +31,9 @@
   "status": "done",
   "reviewer": "01M8GEVBDSEA5PPXE7N970KQYF",
   "sourceSha256": "c20933f5d5a38663503baf32a085a30696310db8fe7a6a5237e820151cafd569",
-  "contentSha256": "63c912b7e82df35eaad038bcee99fab1a366bedd02dbf48359cf612f773288a1",
-  "unitMapSha256": "f33d8260ee64eb1068c11e549e202e9c30bfdf0a11d24b9053de5486145217bf",
-  "figuresSha256": "4ea907287fdcea0399c67f2e65c534f738d8ed7354baa04262210753e18e97af",
+  "contentSha256": "9b33ebba4f5a9a58abc13a5d793b6265d5a47a0ed2260bbe33034bfe7e0e83d0",
+  "unitMapSha256": "009bbc9f4a3773fdb46ebfd0b5694fe76e155354900c483c53ded160a00cb3a3",
+  "topicAssetsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
   "adminPagesAttested": [
    1
   ]
@@ -1305,6 +1305,13 @@
     "worked:36"
    ],
    "rationale": "Authored worked adaptations for the course homework index. No original worksheet pages are reproduced; prompt changes and alternate practice are labeled in the course index."
+  },
+  {
+   "id": "a15",
+   "targets": [
+    "worked:37"
+   ],
+   "rationale": "Authored Recitation 3 Q5(c) gas-benzene / water-vapor worked variant. The older liquid-benzene example and its source mapping stay intact."
   }
  ],
  "supportingSources": [

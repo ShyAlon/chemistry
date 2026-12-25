@@ -641,13 +641,13 @@
     },
     {
      "ref": "Q5ג",
-     "label": "תרגיל 5, סעיף ג",
-     "use": "adapted-source",
+     "label": "תרגיל 5, סעיף ג: בנזן גזי",
+     "use": "data-and-method",
      "links": [
       {
        "topic": "E8",
        "kind": "worked",
-       "id": "23"
+       "id": "37"
       }
      ]
     },

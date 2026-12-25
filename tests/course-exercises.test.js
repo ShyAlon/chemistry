@@ -48,7 +48,7 @@ test('GC2 index: each section lists its verified question refs, including compan
  for(const s of gc2.sheets)assert.deepEqual(s.rows.map(r=>r.ref),Array.isArray(expected[s.id])?expected[s.id]:Array.from({length:expected[s.id]},(_,i)=>'Q'+(i+1)),s.id);
 });
 test('GC2 recitation provenance matches the index and distinguishes adaptations from reuse',()=>{
- const expected={rec3:['data-and-method','data-and-method','data-and-method','data-and-method','data-and-method','adapted-source','data-and-method','data-and-method'],rec4:['data-and-method','adapted-source','adapted-source','adapted-source','adapted-source','data-and-method'],rec5:['adapted-source','adapted-source','adapted-source','data-and-method','adapted-source','adapted-source'],rec6:['adapted-source','adapted-source','adapted-source']};
+ const expected={rec3:['data-and-method','data-and-method','data-and-method','data-and-method','data-and-method','data-and-method','data-and-method','data-and-method'],rec4:['data-and-method','adapted-source','adapted-source','adapted-source','adapted-source','data-and-method'],rec5:['adapted-source','adapted-source','adapted-source','data-and-method','adapted-source','adapted-source'],rec6:['adapted-source','adapted-source','adapted-source']};
  for(const [i,id] of ['rec3','rec4','rec5','rec6'].entries()){
   const topic=['E8','E9','E10','E11'][i];
   const sheet=gc2.sheets.find(s=>s.id===id);
@@ -56,6 +56,11 @@ test('GC2 recitation provenance matches the index and distinguishes adaptations 
   const items=map.supportingSources[0].items;
   assert.deepEqual(sheet.rows.map(r=>r.use),expected[id]);
   for(const r of sheet.rows){
+   if(id==='rec3'&&r.ref==='Q5ג'){
+    assert.deepEqual(items.find(x=>x.ref===r.ref),{ref:'Q5ג',use:'adapted-source',targets:['worked:23']});
+    assert.deepEqual(map.lessonAdditions.find(x=>x.id==='a15').targets,r.links.map(l=>l.kind+':'+l.id));
+    continue;
+   }
    // Recitation 4's deck and two-page handout are companions; the handout supplies Q4.
    const item=(id==='rec4'&&r.ref==='Q4')?map.supportingSources.find(s=>s.file==='תרגיל כיתה 4 - תרמודינמיקה.pdf').items.find(x=>x.ref==='Q4'):items.find(x=>x.ref===r.ref);assert.equal(item.use,r.use);
    assert.deepEqual(id==='rec4'&&r.ref==='Q4'?item.targets.filter(t=>t.startsWith('worked:')):item.targets,r.links.map(l=>l.kind+':'+l.id));
@@ -65,7 +70,7 @@ test('GC2 recitation provenance matches the index and distinguishes adaptations 
 });
 test('GC2 Recitation 3 exposes complete benzene tasks and a balancing prompt, not their answers',()=>{
  const r3=gc2.sheets.find(s=>s.id==='rec3'), worked=gc2topic('E8').content.worked;
- assert.deepEqual(r3.rows.map(r=>r.links.map(l=>l.id)),[['19'],['20'],['21'],['22'],['23'],['23'],['24'],['22']]);
+ assert.deepEqual(r3.rows.map(r=>r.links.map(l=>l.id)),[['19'],['20'],['21'],['22'],['23'],['37'],['24'],['22']]);
  const [bz,eth]=worked.slice(22);
  const [benzPrompt,ethPrompt]=[bz,eth].map(w=>JSON.stringify(w.recitationPrompt));
  assert.match(benzPrompt,/−3267\.4 kJ/);
@@ -75,6 +80,11 @@ test('GC2 Recitation 3 exposes complete benzene tasks and a balancing prompt, no
  assert.match(ethPrompt,/___ C₂H₅OH\(l\) \+ ___ O₂\(g\) → ___ CO₂\(g\) \+ ___ H₂O\(l\)/);
  assert.doesNotMatch(ethPrompt,/3O₂|2CO₂|3H₂O/);
  assert.ok(eth.recitationSolution.some(b=>b.text==='C₂H₅OH(l) + 3O₂(g) → 2CO₂(g) + 3H₂O(l)'));
+ const gas=worked[36], gasPrompt=JSON.stringify(gas.recitationPrompt), gasSolution=JSON.stringify(gas.recitationSolution);
+ assert.match(gasPrompt,/C₆H₆\(g\) \+ 15\/2 O₂\(g\) → 6CO₂\(g\) \+ 3H₂O\(g\)/);
+ assert.match(gasPrompt,/\+33\.6 kJ\/mol/);assert.doesNotMatch(gasPrompt,/3169\.0|132\.0/);
+ assert.match(gasSolution,/C₆H₆\(g\) → C₆H₆\(l\); ΔH° = −33\.6 kJ/);
+ assert.match(gasSolution,/−33\.6 − 3267\.4 \+ 132\.0 = −3169\.0 kJ/);
 });
 test('GC2 index: every link resolves, every row has a link or a stated reason, no locators in display text',()=>{
  const check=l=>{const t=gc2topic(l.topic);assert.ok(t,'topic '+l.topic);const c=t.content||t;

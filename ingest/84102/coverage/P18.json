@@ -20,7 +20,15 @@
   "chat-01MAYJBPHFKHZ5E20R8VP4FQ6X"
  ],
  "semanticReview": {
-  "status": "pending"
+  "status": "done",
+  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
+  "sourceSha256": "c1cc57af9fff77aed4138c5276b30dada9e56f297d79501f3f0f462d9833720e",
+  "contentSha256": "24f7a6b15b428ec17f4d0abc7e66d1c5e4e525986c302ff7720ee1ee5d688cb7",
+  "unitMapSha256": "01051273e36a5e2b5779a4d2bdf3f5ed96fe1c988a42317fdea0e0c78b19dce8",
+  "topicAssetsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "adminPagesAttested": [
+   1
+  ]
  },
  "pages": [
   {

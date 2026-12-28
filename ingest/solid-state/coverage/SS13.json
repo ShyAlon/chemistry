@@ -278,7 +278,12 @@
      "targets": [
       "theory:SS13-planar",
       "theory:SS13-volume",
-      "theory:SS13-extended-art"
+      "theory:SS13-extended-art",
+      "theory:SS13-volume-3d",
+      "theory:SS13-volume-types",
+      "theory:SS13-volume-distinguish",
+      "theory:SS13-volume-art",
+      "theory:SS13-volume-example"
      ],
      "rationale": "Uses original explanatory diagrams and preserves the polycrystalline copper and metal rivet contexts in words."
     }
@@ -381,7 +386,8 @@
      "label": "Six defect classes with signs, benefits and limitations",
      "targets": [
       "theory:SS13-effects",
-      "theory:SS13-effects-note"
+      "theory:SS13-effects-note",
+      "theory:SS13-volume-effects"
      ]
     }
    ]

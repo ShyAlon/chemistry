@@ -79,7 +79,24 @@ function Selection(){return <Fig viewBox="0 0 410 246" label="גרף סכמטי 
  ['D',green,'M55 199 C128 157 187 147 256 146',275,148]
  ].map(([label,color,d,x,y])=><g key={label}><Curve d={d} stroke={color} w={3}/><T palette={Paint} x={x} y={y} fill={color} ltr weight="bold" size={20}>{label}</T></g>)}
  </Fig>}
-export const ss13Figures={'ss13-points':Points,'ss13-ionic':Ionic,'ss13-energy':Energy,'ss13-edge':Edge,'ss13-extended':Extended,'ss13-stress':Stress,'ss13-selection':Selection};
+function Volume(){
+ const grid=(x0,y0)=>Array.from({length:16},(_,i)=>[x0+(i%4)*18,y0+Math.floor(i/4)*18]);
+ return <Fig viewBox="0 0 470 148" label="ארבעה פגמים נפחיים: נקבובית ריקה, תכליל זר, משקע של פאזה נוספת וסדק">
+ {['נקבובית','תכליל','משקע','סדק'].map((label,i)=>{
+  const x0=8+114*i,cx=x0+53,cy=64;
+  const near=([x,y],r)=>Math.hypot(x-cx,y-cy)<r;
+  return <g key={label}>
+  {panel(x0,8,106,124)}
+  <T palette={Paint} x={cx} y={120} fill={Paint.ink} size={17}>{label}</T>
+  {grid(x0+20,28).filter(([x,y])=>!(i===0&&near([x,y],20))&&!(i===1&&near([x,y],17))&&!(i===2&&Math.abs(x-cx)<19&&Math.abs(y-cy)<19)).map(([x,y],k)=><Dot key={k} cx={x} cy={y} r={3.4} fill={cyan}/>)}
+  {i===0&&<ellipse cx={cx} cy={cy} rx={16} ry={13} fill={Paint.faint} stroke={Paint.mut} strokeWidth="2" strokeDasharray="3 3"/>}
+  {i===1&&<circle cx={cx} cy={cy} r={13} fill={gold}/>}
+  {i===2&&<><path d={`M${cx-17} ${cy-17} H${cx+17} V${cy+17} H${cx-17} Z`} fill="none" stroke={gold} strokeWidth="2"/>{[[-9,-9],[9,-9],[-9,9],[9,9]].map(([dx,dy],k)=><Dot key={k} cx={cx+dx} cy={cy+dy} r={3.4} fill={gold}/>)}</>}
+  {i===3&&<polygon points={`${cx-24},${cy} ${cx-6},${cy-7} ${cx+10},${cy-4} ${cx+24},${cy+2} ${cx+6},${cy+6} ${cx-8},${cy+4}`} fill={Paint.faint} stroke={Paint.mut} strokeWidth="2"/>}
+  </g>;
+ })}
+ </Fig>}
+export const ss13Figures={'ss13-points':Points,'ss13-ionic':Ionic,'ss13-energy':Energy,'ss13-edge':Edge,'ss13-extended':Extended,'ss13-stress':Stress,'ss13-selection':Selection,'ss13-volume':Volume};
 export const ss13Schematic=new Set(Object.keys(ss13Figures));
 
 // Keep the control outside the art and keep reviewed shared renderers unchanged.

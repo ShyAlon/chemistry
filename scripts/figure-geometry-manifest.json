@@ -1984,5 +1984,27 @@
   "labels": [],
   "allowContainment": false,
   "allowOverlaps": []
+ },
+ "ss13-volume": {
+  "labels": [
+   {
+    "text": "נקבובית",
+    "box": 0
+   },
+   {
+    "text": "תכליל",
+    "box": 1
+   },
+   {
+    "text": "משקע",
+    "box": 2
+   },
+   {
+    "text": "סדק",
+    "box": 3
+   }
+  ],
+  "allowContainment": false,
+  "allowOverlaps": []
  }
 }

@@ -2,45 +2,33 @@
  "schema": 1,
  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
  "authoredBy": [
-  "agent-01MAXSFFQ9D8WH6W26YPE68S29"
+  "agent-01M89RY0MXDEQWC4Q42F62CKET"
  ],
- "frameworkSha256": "efdd1abd37e1f8514e421bcaa2eb893ed9d751efaadb773037170a1b2b644f94",
+ "frameworkSha256": "a54733fa76371e357730e3c2caf9a45f373b0f2c47521118db0b54088002341b",
  "evidence": {
-  "baseCommit": "ebb1dccd43e613b78e5f1d5b9cd7c5df65f755bb",
-  "sourceTree": "05d46cb665f85825aac81efda29c759bab05aeb6",
-  "sourcePatchSha256": "bceecc3dc0887aedeb94db373dc1c8b68ebbd05a46ab09fff9093619d64a318d",
-  "reportRef": "acid-base-framework-independent-20261228-1013",
-  "scope": "Exact acid-base tool addition on live main: one new Tools page (acid-base) with a new src/tools/acid-base-logic.js, its page inside src/tools/ToolsApp.jsx, one additive registry entry and one route branch in src/tools/vsepr-logic.js, one topic link on general-chemistry-2/E4 and its tests. The figure layer, every existing tool and every prior registry entry are unchanged. Independent figure-framework approval only; not lesson coverage, deck attribution, publishing or release approval.",
-  "contract": "Independent exact replay of the supplied patch on ebb1dccd and a byte-identical portable proof verified 200 bound framework inputs with framework digest efdd1abd37e1f8514e421bcaa2eb893ed9d751efaadb773037170a1b2b644f94. Fresh Chromium figure-control contract passed with the same inventory as the previous approval: 83 shared figures, 88 interactive placements on 108 authored routes, 239 diagram response checks and 7 custom lesson reveals, including touch, keyboard, zoom and fixed-clock transport.",
-  "focused": "Independent audit of the bound change: the base binding reproduces the previous approved digest ea562079, and the only bound input that differs from ebb1dccd is src/tools/vsepr-logic.js (one TOOLS entry and one parseToolsRoute branch; the new logic module stays outside the figure closure). The test build passed and 38 focused unit tests passed (acid-base, vsepr, lewis, tool-links, catalogue). I recomputed the chemistry independently: salt hydrolysis 9.02, 11.25, 4.98, 7.00, 8.24 and 8.37, the target-pH volume 2.499 L, weak acid 2.54, equivalence point 8.22, buffer 4.74 and excess strong base 12.52 all agree with the tool. All four modes rendered at 320, 390 and 1280 px with the expected results, no horizontal overflow and no runtime exceptions, and the general-chemistry-2/E4 topic page links to the tool.",
+  "baseCommit": "21ccaaedcaa18f8a52503bca02cc0194fe270466",
+  "sourceTree": "49b93d03513616b3fd2b4800dded959e91c80291",
+  "sourcePatchSha256": "b03420f2d6b303eb7e497a16ef28eed87f502a3e469dbccbeaef4556e7e6c443",
+  "reportRef": "ss13-3d-defects-framework-independent-20261228-1437",
+  "scope": "Exact SS13 three-dimensional volume-defect addition on live main: a new 3D volume-defect heading with four theory blocks, one original four-panel figure ss13-volume registered in the figure geometry manifest, and the matching coverage targets on the deck's 3D and summary pages. Existing SS13 theory blocks, worked examples and quiz bytes, the shared figure renderer and every other bound figure file are unchanged. Independent figure-framework approval only; not release or publication approval.",
+  "contract": "Independent exact replay of the supplied plain diff on 21ccaaed and a byte-identical portable proof verified 200 bound framework inputs with framework digest a54733fa76371e357730e3c2caf9a45f373b0f2c47521118db0b54088002341b. Fresh Chromium figure-control contract passed with the same inventory as the previous approval: 83 shared figures, 88 interactive placements on 108 authored routes, 239 diagram response checks and 7 custom lesson reveals, including touch, keyboard, zoom and fixed-clock transport.",
+  "focused": "Independent audit of the bound change: the base binding reproduces the previously approved digest efdd1abd, and the only bound input that differs from 21ccaaed is src/figures-ss13.jsx (one additive Volume figure and its registry entry; the shared renderer is unchanged). The geometry manifest gains one ss13-volume entry whose four labels match the rendered panels. The candidate also re-keys two already-reviewed formula-coverage records whose theory indexes moved with the inserted blocks (same expression, symbols and context digest, verified record by record); without that re-key the formula-coverage suite fails on the moved records. The test build passed and 72 focused tests passed (solid-state recitation 11, figure binding, figure control proof, figure render, solid-state lessons, catalogue). I checked the new blocks against the deck's page 14 (2D and 3D extended defects: pores, inclusions and precipitates occupy a finite volume; inclusions in a metal rivet; defects can strengthen a material or promote failure) and its page 20 summary (3D volume defect: void or second phase; precipitate strengthening against crack initiation). The four types, the pore/inclusion/precipitate/crack distinction, stress concentration, precipitation hardening with coarsening and the rivet example are consistent with those pages; the crack type is a stated extension of the deck's crack-initiation drawback. The figure renders at 320, 390 and 1280 px with all four labels and its alt text, no horizontal overflow and no runtime exceptions, and I inspected the captures.",
   "captures": [
    {
-    "name": "ab2-320-salt.png",
-    "sha256": "ad2e47baaa2376d482e71dc5e78089d6906910ed2e550b80fb5ade7cf9547f42"
+    "name": "ss13-320-volume-figure.png",
+    "sha256": "7d3fc3e2e77cc75e568887f1dd1d143940e21ea00540b3f59b0cd772f8803797"
    },
    {
-    "name": "ab2-320-volume.png",
-    "sha256": "bd55c14aca47defbe24180eec338bebe9ec36497db8a89494d0d89e6092f8d8d"
+    "name": "ss13-320-volume-section.png",
+    "sha256": "18f52f22068935a602bcf04f246d9780de2fe150e8a09bc750e0bd1798ce8bfd"
    },
    {
-    "name": "ab2-320-acid.png",
-    "sha256": "9aecf225b1ff89def5324ae935dba5cd2d10a1d67516a16d1ba339addaccf7ab"
+    "name": "ss13-390-volume-figure.png",
+    "sha256": "2b401b26f714ab1f6ae7d66383a4dea11a127dab5f6564a6e7fceaf71b09d148"
    },
    {
-    "name": "ab2-320-mix.png",
-    "sha256": "01fb57231e3cc84c675e02fb08081a6c39a099a53f8cd996d2a8b254fd1042fe"
-   },
-   {
-    "name": "ab2-390-e4-tool-link.png",
-    "sha256": "d6c97bed4b772c762f8c952f751bd55daa6e5694bc2beecdbd10f88d583e3610"
-   },
-   {
-    "name": "ab2-1280-salt.png",
-    "sha256": "22a459e23a61b32e081d46e00158bd4696ee9e2d9af5a46b3aee3d2a9ad9a8a7"
-   },
-   {
-    "name": "ab2-1280-mix.png",
-    "sha256": "0bc90e193d87d86e86d3e195a6a50a47644136c2a19bd2598d43405d553c87ea"
+    "name": "ss13-1280-volume-figure.png",
+    "sha256": "2395035f26cd552050a4045268c64504c1532b9f2fec4092f0b9f6cc900801b5"
    }
   ]
  }

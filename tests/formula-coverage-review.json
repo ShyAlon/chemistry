@@ -76,7 +76,7 @@
    ],
    "note": "Explicit SS13 symbol bindings and function notation; independent lesson review remains separate."
   },
-  "solid-state/SS13/theory/25": {
+  "solid-state/SS13/theory/31": {
    "expression": "σ = F/A₀",
    "contextDigest": "e8f927569ae3909fa8eb654ca2ee75426e4a2ecd3a558451343bdf848cd80124",
    "bindings": {
@@ -92,7 +92,7 @@
    ],
    "note": "Explicit SS13 symbol bindings and function notation; independent lesson review remains separate."
   },
-  "solid-state/SS13/theory/26": {
+  "solid-state/SS13/theory/32": {
    "expression": "ε = ΔL/L₀",
    "contextDigest": "e8f927569ae3909fa8eb654ca2ee75426e4a2ecd3a558451343bdf848cd80124",
    "bindings": {

@@ -1,6 +1,7 @@
 import {deepTest} from './lib/test-lanes.mjs';
 import {reloadDocument} from './browser-page.mjs';
 import catalogueSource from '#catalogue';
+import {courses as formulaSheetCourses} from '../src/reference-formulas.js';
 import {spawn} from 'node:child_process';
 import {launchChrome} from './launch-chrome.mjs';
 import {createServer} from 'node:http';
@@ -107,7 +108,8 @@ try{
   await call('Page.navigate',{url:origin+'/chemistry/index.html#/references/formulas'});await ready('.formula-grid');
   const storage=await js('JSON.stringify({...localStorage})');
   const count=await js(`document.querySelectorAll('.ref-tabs [role=tab]').length`);
-  assert.equal(count,5);
+  // One tab per course that has a formula sheet; the list grows as courses gain curated sheets.
+  assert.equal(count,formulaSheetCourses.length);
   const cmp=(a,b)=>a.localeCompare(b,'en',{numeric:true});
   for(const width of [320,390,1280]){
    await call('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<600});

@@ -16,6 +16,7 @@ export const TOOL_LINKS=[
  {id:'mo',kind:'app',title:'אורביטלים מולקולריים (MO)',topics:[{course:'84102',topic:'P15'},{course:'84102',topic:'P16'}]},
  {id:'gas',kind:'app',title:'גז אידיאלי',topics:[{course:'84101',topic:'G9'}]},
  {id:'gas-real',kind:'app',title:'גז אמיתי (ואן דר ואלס)',topics:[{course:'84101',topic:'G10'}]},
+ {id:'acid-base',kind:'app',title:'חומצה-בסיס: pH של תמיסות',topics:[{course:'general-chemistry-2',topic:'E4'}]},
 ];
 export const toolHref=t=>t.kind==='app'?'#/tools/'+t.id:null;
 export const toolBlockAnchor=block=>'topic-tool-'+block;

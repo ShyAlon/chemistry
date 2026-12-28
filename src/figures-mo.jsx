@@ -31,4 +31,24 @@ export function MoO2(){
   <T x={390} y={148} size={15} fill={Paint.electron} ltr>2 unpaired e−</T>
  </svg>;
 }
-export const moFigures={...orbitalGuideFigures,'mo-o2':MoO2,...moSeriesFigures};
+export const moFigures={...orbitalGuideFigures,'mo-o2':MoO2,'p18-mo-level-order':MoLevelOrder,...moSeriesFigures};
+
+// P18 (Inorganic quiz 2 review): the two row-2 level orders side by side.
+// Left: B2/C2/N2 with pi2p below sigma2p from s-p mixing. Right: O2/F2 with sigma2p below pi2p.
+// Energy grows upward. No occupancy arrows: the figure shows level order only.
+export function MoLevelOrder(){
+ const rows=[['σ*2p',70],['π*2p',106],['σ2p',142],['π2p',178]];
+ const rowsZ=[['σ*2p',70],['π*2p',106],['π2p',142],['σ2p',178]];
+ const panel=(x0,title,sub,rows2)=> <g>
+  {rows2.map(([label,y])=><g key={label}>
+    <L x1={x0+6} y1={y} x2={x0+62} y2={y} stroke={Paint.ink} w={2.4}/>
+    <T x={x0+70} y={y+6} size={16} fill={Paint.ink} anchor="start" ltr>{label}</T>
+   </g>)}
+  <T x={x0+44} y={226} size={17} fill={Paint.ink} anchor="middle">{title}</T>
+  <T x={x0+44} y={250} size={15} fill={Paint.mut} anchor="middle" ltr>{sub}</T>
+ </g>;
+ return <svg viewBox="0 0 470 266" role="img" aria-label="שני סדרי הרמות של אורביטלים מולקולריים במחזור 2: B2, C2 ו-N2 שבהם פי2p נמוך מסיגמא2p, ו-O2 ו-F2 שבהם סיגמא2p נמוך מפי2p" className="fig-svg">
+  {panel(10,'B₂, C₂, N₂','Z < 8',rows)}
+  {panel(248,'O₂, F₂','Z ≥ 8',rowsZ)}
+ </svg>;
+}

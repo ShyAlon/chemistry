@@ -4,31 +4,27 @@
  "authoredBy": [
   "agent-01M89RY0MXDEQWC4Q42F62CKET"
  ],
- "frameworkSha256": "a54733fa76371e357730e3c2caf9a45f373b0f2c47521118db0b54088002341b",
+ "frameworkSha256": "22e7135974c4c8abb8837b861e89ffc445a7f7d8bd7ebe4da44414f1a8aa4b70",
  "evidence": {
-  "baseCommit": "21ccaaedcaa18f8a52503bca02cc0194fe270466",
-  "sourceTree": "49b93d03513616b3fd2b4800dded959e91c80291",
-  "sourcePatchSha256": "b03420f2d6b303eb7e497a16ef28eed87f502a3e469dbccbeaef4556e7e6c443",
-  "reportRef": "ss13-3d-defects-framework-independent-20261228-1437",
-  "scope": "Exact SS13 three-dimensional volume-defect addition on live main: a new 3D volume-defect heading with four theory blocks, one original four-panel figure ss13-volume registered in the figure geometry manifest, and the matching coverage targets on the deck's 3D and summary pages. Existing SS13 theory blocks, worked examples and quiz bytes, the shared figure renderer and every other bound figure file are unchanged. Independent figure-framework approval only; not release or publication approval.",
-  "contract": "Independent exact replay of the supplied plain diff on 21ccaaed and a byte-identical portable proof verified 200 bound framework inputs with framework digest a54733fa76371e357730e3c2caf9a45f373b0f2c47521118db0b54088002341b. Fresh Chromium figure-control contract passed with the same inventory as the previous approval: 83 shared figures, 88 interactive placements on 108 authored routes, 239 diagram response checks and 7 custom lesson reveals, including touch, keyboard, zoom and fixed-clock transport.",
-  "focused": "Independent audit of the bound change: the base binding reproduces the previously approved digest efdd1abd, and the only bound input that differs from 21ccaaed is src/figures-ss13.jsx (one additive Volume figure and its registry entry; the shared renderer is unchanged). The geometry manifest gains one ss13-volume entry whose four labels match the rendered panels. The candidate also re-keys two already-reviewed formula-coverage records whose theory indexes moved with the inserted blocks (same expression, symbols and context digest, verified record by record); without that re-key the formula-coverage suite fails on the moved records. The test build passed and 72 focused tests passed (solid-state recitation 11, figure binding, figure control proof, figure render, solid-state lessons, catalogue). I checked the new blocks against the deck's page 14 (2D and 3D extended defects: pores, inclusions and precipitates occupy a finite volume; inclusions in a metal rivet; defects can strengthen a material or promote failure) and its page 20 summary (3D volume defect: void or second phase; precipitate strengthening against crack initiation). The four types, the pore/inclusion/precipitate/crack distinction, stress concentration, precipitation hardening with coarsening and the rivet example are consistent with those pages; the crack type is a stated extension of the deck's crack-initiation drawback. The figure renders at 320, 390 and 1280 px with all four labels and its alt text, no horizontal overflow and no runtime exceptions, and I inspected the captures.",
+  "baseCommit": "5a63ab90cf1e5a9dc39304739efb9d12377246ba",
+  "sourceTree": "edf96ed2342b85cf8e7350539f910d9eeec0f85d",
+  "sourcePatchSha256": "7235e541d632e174d4950aa973c109910b513fadbd9de3f17f18400692a44dbf",
+  "reportRef": "p18-quiz2-framework-independent-20261228-1735",
+  "scope": "Exact P18 quiz-2 review topic on live main: a new Inorganic topic with an 83-block guide, eleven worked answers, forty original multiple-choice questions, a five-row formula sheet section, and one new original figure p18-mo-level-order in the shared MO registry, with the topic's source pin and coverage map. Existing lessons, quizzes and figures are unchanged. Independent figure-framework approval only; not publication or release approval.",
+  "contract": "Independent exact replay of the supplied commit on 5a63ab90 and a byte-identical portable proof verified 200 bound framework inputs with framework digest 22e7135974c4c8abb8837b861e89ffc445a7f7d8bd7ebe4da44414f1a8aa4b70. Fresh Chromium figure-control contract passed: 83 shared figures, 88 interactive placements on 109 authored routes, 239 diagram response checks and 7 custom lesson reveals, including touch, keyboard, zoom and fixed-clock transport.",
+  "focused": "Independent audit of the bound change: the base binding reproduces the previous approved digest a54733fa, and four bound inputs differ from base - src/figures-mo.jsx, src/formula-exercise-contexts.json, src/formula-metadata.json and src/reference-formulas.js - all additive, with the shared renderer untouched. Test build passed. I checked the five new formula rows against the topic and the course rules: FC = v - N_nb - B gives +1 for H3O+, BO = (n_b - n_a)/2 gives 2 for O2 and 1.5 for O2-, SN = X + E gives T-shaped ClF3, the dipole charge conversion reproduces 1.94e-20 C = 0.121 e for HBr, and the MO row states pi2p below sigma2p for B/C/N with the reversal from O/F and sigma*2p above pi*2p in both cases. I also re-solved all forty quiz items and eleven worked questions against the deck, with no disagreements. Figure label spacing, measured on the rendered figure in the browser at 1280, 390 and 320 px: every level label is start-anchored to the right of its line with an 8-unit gap (11.9 px at 1280, 4.2 px at 390, 3.5 px at 320), vertically centred on the line, no ink touching any line and no horizontal overflow. The earlier revision drew the labels with the default middle anchor, which put their left half over the line ends; that defect is gone on this tree. Level order is correct in both panels - sigma*2p, pi*2p, sigma2p, pi2p for B2/C2/N2 and sigma*2p, pi*2p, pi2p, sigma2p for O2/F2 - with the panel titles and Z conditions below the lines. Residual, pre-existing site behaviour: at 320 px the shared zoom button overlays the top-right corner of the figure and clips the right panel's sigma*2p label; the same overlay appears on five other topics and is not introduced here.",
   "captures": [
    {
-    "name": "ss13-320-volume-figure.png",
-    "sha256": "7d3fc3e2e77cc75e568887f1dd1d143940e21ea00540b3f59b0cd772f8803797"
+    "name": "p18d-figure-1280.png",
+    "sha256": "b4be403f8b7597c740156753faf393fe0d7eedf2bbba82f5c24cf3db4ae906bf"
    },
    {
-    "name": "ss13-320-volume-section.png",
-    "sha256": "18f52f22068935a602bcf04f246d9780de2fe150e8a09bc750e0bd1798ce8bfd"
+    "name": "p18d-figure-390.png",
+    "sha256": "aaa45e683f0432bfc858ff9d723a3d4e18dce3913e6c0e4724646ce93e36682e"
    },
    {
-    "name": "ss13-390-volume-figure.png",
-    "sha256": "2b401b26f714ab1f6ae7d66383a4dea11a127dab5f6564a6e7fceaf71b09d148"
-   },
-   {
-    "name": "ss13-1280-volume-figure.png",
-    "sha256": "2395035f26cd552050a4045268c64504c1532b9f2fec4092f0b9f6cc900801b5"
+    "name": "p18d-figure-320.png",
+    "sha256": "eae923971c8d81eb6e1bed7c5f269d0c8c3335485462f6fc31374d00f78409ef"
    }
   ]
  }

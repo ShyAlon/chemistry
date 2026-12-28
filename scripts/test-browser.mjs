@@ -125,7 +125,7 @@ try{
     assert.ok(state.ids.length>0&&state.ids.every(id=>/^[A-Z]+[0-9]+$/.test(id)));
     assert.deepEqual(state.ids,[...state.ids].sort(cmp));assert.deepEqual(state.nav,state.ids);
     assert.equal(state.constants,14);assert.equal(state.generated,false);assert.equal(state.overflow,false);
-    if(state.ids[0]==='P1'){assert.equal(state.ids.at(-1),'P17');assert.equal(state.staticSheet,true);if(width===390)await shot('ordered-inorganic-references-390');}
+    if(state.ids[0]==='P1'){const expectedLast=data.courses.find(c=>c.id==='84102').topics.map(t=>t.id).sort(cmp).at(-1);assert.equal(state.ids.at(-1),expectedLast);assert.equal(state.staticSheet,true);if(width===390)await shot('ordered-inorganic-references-390');}
    }
   }
   assert.equal(await js('JSON.stringify({...localStorage})'),storage);

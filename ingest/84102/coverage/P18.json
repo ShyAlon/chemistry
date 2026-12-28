@@ -1,0 +1,708 @@
+{
+ "schema": 2,
+ "course": "84102",
+ "topic": "P18",
+ "source": {
+  "sha256": "c1cc57af9fff77aed4138c5276b30dada9e56f297d79501f3f0f462d9833720e",
+  "kind": "single-file-deck",
+  "pageCount": 31,
+  "locatorScheme": "deck-page: page N is PDF page N of the reviewer's quiz-2 review deck, rendered by pdftoppm -png -r 100; PDF never committed.",
+  "files": [
+   {
+    "file": "Inorganic quiz 2 review deck.pdf",
+    "sha256": "c33ca5cf88566f59e989ec9a7a630ad44f58b6797e24e162156a511b9e1bd082",
+    "pages": "1-31",
+    "firstPage": 1
+   }
+  ]
+ },
+ "authoredBy": [
+  "chat-01MAYJBPHFKHZ5E20R8VP4FQ6X"
+ ],
+ "semanticReview": {
+  "status": "pending"
+ },
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "1c89f13e720637e4f56bde2e3bc28ed19476f10d2a91e3e661e4d7c5fedeb940",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "title",
+     "disposition": "admin",
+     "label": "Deck cover: course and review title",
+     "rationale": "Identification only; no chemistry teaching."
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "86699ffd8628617bee0008e75f47418d9525cdb6c28f64f8eb6a492e1d89a847",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Atomic radius: three factors, the diagonal rule and isoelectronic series",
+     "targets": [
+      "theory:P18-t06",
+      "theory:P18-t07",
+      "theory:P18-t08",
+      "theory:P18-t09"
+     ]
+    },
+    {
+     "id": "p02.u2",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "Comparison checklist by question type",
+     "targets": [
+      "theory:P18-t10"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "9e3dc13b3bed117a06ff0017d2c02bfdf7edf30e57703ff1c266081e3559fe37",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Electron affinity: convention, three principles, carbon against nitrogen",
+     "targets": [
+      "theory:P18-t12",
+      "theory:P18-t13",
+      "theory:P18-t14"
+     ]
+    },
+    {
+     "id": "p03.u2",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "Stability judged against the ground-state configuration",
+     "targets": [
+      "theory:P18-t15"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "imageSha256": "9af5df4d8ff9dbe82b54263b7cb7786fbc58a4f57922a0e8df266c1503cf5ea3",
+   "units": [
+    {
+     "id": "p04.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Ionic bond: charge product and distance, no calculation",
+     "targets": [
+      "theory:P18-t17",
+      "theory:P18-t18"
+     ]
+    },
+    {
+     "id": "p04.u2",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "Two lattices compared with the same checklist",
+     "targets": [
+      "theory:P18-t19"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "imageSha256": "5ffeb54ce1be8c5c7c6f5f7de88c1d910ef0731ff0fa90a3dc5d1b9c527ca399",
+   "units": [
+    {
+     "id": "p05.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Covalent bond strength: three factors and worked comparisons",
+     "targets": [
+      "theory:P18-t21",
+      "theory:P18-t22",
+      "theory:P18-t24",
+      "theory:P18-t25",
+      "theory:P18-t26",
+      "theory:P18-t27"
+     ]
+    },
+    {
+     "id": "p05.u2",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "The three factors that strengthen a covalent bond",
+     "targets": [
+      "theory:P18-t23"
+     ]
+    },
+    {
+     "id": "p05.u3",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "Reference values are illustration, not course data",
+     "targets": [
+      "theory:P18-t28"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "imageSha256": "81c50cfbe29f75082522a1fc7b4acfbe500affb127af1ebbaf5a4e50fe3d4c77",
+   "units": [
+    {
+     "id": "p06.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Lewis counting the course way, with the expanded and incomplete octet fallbacks",
+     "targets": [
+      "theory:P18-t30",
+      "theory:P18-t31",
+      "theory:P18-t32",
+      "theory:P18-t33",
+      "theory:P18-t34"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "imageSha256": "5017c24b23b5d421251b8fca1885fb2b85425a9d724d0ad947c0593e719cbf86",
+   "units": [
+    {
+     "id": "p07.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Formal charge and the natural-state shortcut",
+     "targets": [
+      "theory:P18-t36",
+      "theory:P18-t37",
+      "theory:P18-t39"
+     ]
+    },
+    {
+     "id": "p07.u2",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "Natural states with zero formal charge",
+     "targets": [
+      "theory:P18-t38"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "imageSha256": "e0200ce741950440626b69bdb16587acb66e4784d2897ef532b58dff367c26f0",
+   "units": [
+    {
+     "id": "p08.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Octet obligations and who is excused",
+     "targets": [
+      "theory:P18-t41",
+      "theory:P18-t42"
+     ]
+    },
+    {
+     "id": "p08.u2",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "The four octet exceptions",
+     "targets": [
+      "theory:P18-t43"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "imageSha256": "eb8062c46de3218b7652371917a037ed4e83bcab041c162afce1c75ba524748b",
+   "units": [
+    {
+     "id": "p09.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Resonance: the signal, the stability rule and the average bond order",
+     "targets": [
+      "theory:P18-t45",
+      "theory:P18-t46",
+      "theory:P18-t47"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "imageSha256": "7462996223e3c3af867b537b43a11019fb3c68ced72d87ac0f5d5d7817af0681",
+   "units": [
+    {
+     "id": "p10.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "VSEPR: steric number, per central atom, most stable contributor",
+     "targets": [
+      "theory:P18-t49"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 11,
+   "imageSha256": "4205ce6e87b508d7310d0a1d415c2a502c87df725d1e58b1ae2bb698ecbcb4cb",
+   "units": [
+    {
+     "id": "p11.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "Shape table including lone pairs, from two to six regions",
+     "targets": [
+      "theory:P18-t50",
+      "theory:P18-t51",
+      "theory:P18-t52"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 12,
+   "imageSha256": "475f04cf9da534b98dc711d521bdbe8b7e2a93ad74741287a1c5e3f934e4b1c9",
+   "units": [
+    {
+     "id": "p12.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Polarity: two conditions, the checklist, the arrow and unit conversion",
+     "targets": [
+      "theory:P18-t54",
+      "theory:P18-t55",
+      "theory:P18-t57",
+      "theory:P18-t58"
+     ]
+    },
+    {
+     "id": "p12.u2",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "Polarity checklist in three questions",
+     "targets": [
+      "theory:P18-t56"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "imageSha256": "2bd1df30663c8181f23d88b03b5398af18f9e0844e892df9c78854c3165937ca",
+   "units": [
+    {
+     "id": "p13.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Bond order from bonding and antibonding counts",
+     "targets": [
+      "theory:P18-t60"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 14,
+   "imageSha256": "5e7fbf3a70a15cc4791001aeee4c1b8aab0139a1df4c7d685aa9e137edf5c1f4",
+   "units": [
+    {
+     "id": "p14.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "MO level order by Z, nonbonding levels and naming",
+     "targets": [
+      "theory:P18-t63",
+      "theory:P18-t64",
+      "theory:P18-t66",
+      "theory:P18-t67"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 15,
+   "imageSha256": "fd14dfc9e590a90a16871e380ab9e2573450846752828b37fa856676f8f7203f",
+   "units": [
+    {
+     "id": "p15.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "Two MO diagrams, one per level order",
+     "targets": [
+      "theory:P18-t65"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 16,
+   "imageSha256": "90328a9cdbdefaf06a336fa15fb19f519765179f60b73bb88da6f66d12de76e0",
+   "units": [
+    {
+     "id": "p16.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Paramagnetic and diamagnetic species",
+     "targets": [
+      "theory:P18-t61"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 17,
+   "imageSha256": "3a3f562994ed31d0806a7c2f64a2388f0651fa959c6ef79c9ef41318839b7cde",
+   "units": [
+    {
+     "id": "p17.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Hybridization from the steric number, with the course labels",
+     "targets": [
+      "theory:P18-t69",
+      "theory:P18-t71"
+     ]
+    },
+    {
+     "id": "p17.u2",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "Hybrid, geometry and base angle by steric number",
+     "targets": [
+      "theory:P18-t70"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 18,
+   "imageSha256": "b4da3426cb3e6062845206a80be31d60a5c2e31831904bf3b632b8fd2f82ff0c",
+   "units": [
+    {
+     "id": "p18.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Sigma bonds: one per bonded pair, and they set the geometry",
+     "targets": [
+      "theory:P18-t73"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 19,
+   "imageSha256": "1adfa7146e417326b97d1bf6bc57bc05e663d557cebc3d64bc8b3ed7ed21701c",
+   "units": [
+    {
+     "id": "p19.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Pi bonds: side-on overlap, density off the axis, resonance link",
+     "targets": [
+      "theory:P18-t74",
+      "theory:P18-t76"
+     ]
+    },
+    {
+     "id": "p19.u2",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "Sigma and pi counts for single, double and triple bonds",
+     "targets": [
+      "theory:P18-t75"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 20,
+   "imageSha256": "09782c0d22c4d853028396047e4512a894974c03c3099256be235fe79c6de1ac",
+   "units": [
+    {
+     "id": "p20.u1",
+     "kind": "exercise",
+     "disposition": "adapted",
+     "label": "Practice question on ion radii",
+     "targets": [
+      "theory:P18-t06",
+      "theory:P18-t08"
+     ],
+     "rationale": "Deck practice question; re-authored as worked example 1 with our own wording."
+    }
+   ]
+  },
+  {
+   "page": 21,
+   "imageSha256": "8449fcff15095103b07c6dd5a0fcc3a04295eefa97895a332a40517fb491833b",
+   "units": [
+    {
+     "id": "p21.u1",
+     "kind": "exercise",
+     "disposition": "adapted",
+     "label": "Practice question on electron affinity of carbon and nitrogen",
+     "targets": [
+      "theory:P18-t13",
+      "theory:P18-t14"
+     ],
+     "rationale": "Deck practice question; re-authored as worked example 2."
+    }
+   ]
+  },
+  {
+   "page": 22,
+   "imageSha256": "ceccdd9b9e6f7fb4f7670f944d37bb7e62c98c09f897273958bf431134fa1ba9",
+   "units": [
+    {
+     "id": "p22.u1",
+     "kind": "exercise",
+     "disposition": "adapted",
+     "label": "Practice question on charge and shape from a Lewis structure",
+     "targets": [
+      "theory:P18-t30",
+      "theory:P18-t34",
+      "theory:P18-t49"
+     ],
+     "rationale": "Deck practice question; re-authored as worked example 3."
+    }
+   ]
+  },
+  {
+   "page": 23,
+   "imageSha256": "fc547c1171757da914d5794e540de286c3ebcac1e3c1a92765de99013002bd2a",
+   "units": [
+    {
+     "id": "p23.u1",
+     "kind": "exercise",
+     "disposition": "adapted",
+     "label": "Practice question on resonance and average bond order",
+     "targets": [
+      "theory:P18-t47"
+     ],
+     "rationale": "Deck practice question; re-authored as worked example 4."
+    }
+   ]
+  },
+  {
+   "page": 24,
+   "imageSha256": "7d7f5ab62befb367cafe20f5f2b70e73b6ecd6fb26317320026077565395665c",
+   "units": [
+    {
+     "id": "p24.u1",
+     "kind": "exercise",
+     "disposition": "adapted",
+     "label": "Practice question on octet exceptions",
+     "targets": [
+      "theory:P18-t42",
+      "theory:P18-t43"
+     ],
+     "rationale": "Deck practice question; re-authored as worked example 5."
+    }
+   ]
+  },
+  {
+   "page": 25,
+   "imageSha256": "ab91a2ef238a668f4482b83e506505278752421122110861a1c786bd9368f3e5",
+   "units": [
+    {
+     "id": "p25.u1",
+     "kind": "exercise",
+     "disposition": "adapted",
+     "label": "Practice question on shape and dipole cancellation",
+     "targets": [
+      "theory:P18-t50",
+      "theory:P18-t54"
+     ],
+     "rationale": "Deck practice question; re-authored as worked example 6."
+    }
+   ]
+  },
+  {
+   "page": 26,
+   "imageSha256": "feadf0d3dcaae30bc294b07d383b5608d4e1777d7f42a40d0441bc4fcdfad397",
+   "units": [
+    {
+     "id": "p26.u1",
+     "kind": "exercise",
+     "disposition": "adapted",
+     "label": "Practice question on partial charge from a dipole moment",
+     "targets": [
+      "theory:P18-t58"
+     ],
+     "rationale": "Deck practice question; re-authored as worked example 7."
+    }
+   ]
+  },
+  {
+   "page": 27,
+   "imageSha256": "a29b06717fef547d3c8e8c18aed4e7182c7b98d71357f6d52da30e7bf8e34899",
+   "units": [
+    {
+     "id": "p27.u1",
+     "kind": "exercise",
+     "disposition": "adapted",
+     "label": "Practice question on ionization and bond order",
+     "targets": [
+      "theory:P18-t60"
+     ],
+     "rationale": "Deck practice question; re-authored as worked example 8."
+    }
+   ]
+  },
+  {
+   "page": 28,
+   "imageSha256": "4d99d59777de0a96acaf87177f4434ae650f14c6068dafeaca3e22bf79526379",
+   "units": [
+    {
+     "id": "p28.u1",
+     "kind": "exercise",
+     "disposition": "adapted",
+     "label": "Practice question on filling, magnetism and bond length",
+     "targets": [
+      "theory:P18-t60",
+      "theory:P18-t63"
+     ],
+     "rationale": "Deck practice question; re-authored as worked example 9."
+    }
+   ]
+  },
+  {
+   "page": 29,
+   "imageSha256": "8509b23a507b3f378978606c4d530d324b26c2457f135df82e46cabf6d0984f4",
+   "units": [
+    {
+     "id": "p29.u1",
+     "kind": "exercise",
+     "disposition": "adapted",
+     "label": "Practice question on comparing bond angles",
+     "targets": [
+      "theory:P18-t51"
+     ],
+     "rationale": "Deck practice question; re-authored as worked example 10."
+    }
+   ]
+  },
+  {
+   "page": 30,
+   "imageSha256": "f1b5ed8437be7c79d51316bae4933c7a2175055cdbdc9695acd676d84d004c57",
+   "units": [
+    {
+     "id": "p30.u1",
+     "kind": "exercise",
+     "disposition": "adapted",
+     "label": "Practice question on two ionic lattices",
+     "targets": [
+      "theory:P18-t18",
+      "theory:P18-t19"
+     ],
+     "rationale": "Deck practice question; re-authored as worked example 11."
+    }
+   ]
+  },
+  {
+   "page": 31,
+   "imageSha256": "5cbc4021f6f5f1584eb7458e98cfac27de14f2e51a2f7ac93fe05d10218c6aa0",
+   "units": [
+    {
+     "id": "p31.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Six checks before marking an answer",
+     "targets": [
+      "theory:P18-t78",
+      "theory:P18-t79",
+      "theory:P18-t80",
+      "theory:P18-t81",
+      "theory:P18-t82",
+      "theory:P18-t83"
+     ]
+    }
+   ]
+  }
+ ],
+ "lessonAdditions": [
+  {
+   "id": "a01",
+   "targets": [
+    "worked:1",
+    "worked:2",
+    "worked:3",
+    "worked:4",
+    "worked:5",
+    "worked:6",
+    "worked:7",
+    "worked:8",
+    "worked:9",
+    "worked:10",
+    "worked:11"
+   ],
+   "rationale": "Eleven worked answers re-authored from the deck's practice questions, with our own wording and reasoning."
+  },
+  {
+   "id": "a02",
+   "targets": [
+    "quiz:1",
+    "quiz:2",
+    "quiz:3",
+    "quiz:4",
+    "quiz:5",
+    "quiz:6",
+    "quiz:7",
+    "quiz:8",
+    "quiz:9",
+    "quiz:10",
+    "quiz:11",
+    "quiz:12",
+    "quiz:13",
+    "quiz:14",
+    "quiz:15",
+    "quiz:16",
+    "quiz:17",
+    "quiz:18",
+    "quiz:19",
+    "quiz:20",
+    "quiz:21",
+    "quiz:22",
+    "quiz:23",
+    "quiz:24",
+    "quiz:25",
+    "quiz:26",
+    "quiz:27",
+    "quiz:28",
+    "quiz:29",
+    "quiz:30",
+    "quiz:31",
+    "quiz:32",
+    "quiz:33",
+    "quiz:34",
+    "quiz:35",
+    "quiz:36",
+    "quiz:37",
+    "quiz:38",
+    "quiz:39",
+    "quiz:40"
+   ],
+   "rationale": "Forty original multiple-choice questions in the deck's style; no deck wording or option set reused."
+  },
+  {
+   "id": "a03",
+   "targets": [
+    "theory:P18-t02",
+    "theory:P18-t03",
+    "theory:P18-t04"
+   ],
+   "rationale": "Authoring frame: what the topic is, and that these questions are original practice, not the quiz."
+  }
+ ]
+}

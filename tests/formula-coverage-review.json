@@ -10236,6 +10236,102 @@
     }
    ],
    "allowedSymbols": []
+  },
+  "84102/P18/מטען פורמלי": {
+   "expression": "FC = v − N_nb − B",
+   "contextDigest": "e8f927569ae3909fa8eb654ca2ee75426e4a2ecd3a558451343bdf848cd80124",
+   "allowedSymbols": [
+    "p14:formal-charge",
+    "p14:nonbonding-electrons",
+    "p14:bond-order-sum"
+   ],
+   "bindings": {
+    "FC": "p14:formal-charge",
+    "N_nb": "p14:nonbonding-electrons",
+    "B": "p14:bond-order-sum"
+   },
+   "literals": [
+    {
+     "text": "v",
+     "kind": "label"
+    }
+   ]
+  },
+  "84102/P18/סדר קשר": {
+   "expression": "BO = (n_b − n_a)/2",
+   "contextDigest": "e8f927569ae3909fa8eb654ca2ee75426e4a2ecd3a558451343bdf848cd80124",
+   "allowedSymbols": [
+    "p16:model-bond-order"
+   ],
+   "bindings": {
+    "BO": "p16:model-bond-order"
+   },
+   "literals": [
+    {
+     "text": "n_b",
+     "kind": "label"
+    },
+    {
+     "text": "n_a",
+     "kind": "label"
+    }
+   ]
+  },
+  "84102/P18/מספר סטרי וצורה": {
+   "expression": "SN = X + E",
+   "contextDigest": "8aa5a75231a9a20ce245696c2ed45a82d4a2e55674f2e0849f18499bec692c9e",
+   "allowedSymbols": [],
+   "bindings": {},
+   "literals": [
+    {
+     "text": "SN",
+     "kind": "label"
+    },
+    {
+     "text": "X",
+     "kind": "label"
+    },
+    {
+     "text": "E",
+     "kind": "label"
+    }
+   ]
+  },
+  "84102/P18/מטען חלקי ממומנט דיפול": {
+   "expression": "δ = μ / r",
+   "contextDigest": "e8f927569ae3909fa8eb654ca2ee75426e4a2ecd3a558451343bdf848cd80124",
+   "allowedSymbols": [
+    "p15:delta"
+   ],
+   "bindings": {
+    "δ": "p15:delta"
+   },
+   "literals": [
+    {
+     "text": "μ",
+     "kind": "label"
+    },
+    {
+     "text": "r",
+     "kind": "label"
+    }
+   ]
+  },
+  "84102/P18/סדר רמות MO": {
+   "expression": "π2p < σ2p",
+   "contextDigest": "7a0b0c5e9961d456096acbb2652665a000f75b7a0a44aed132a4d99f2bde86f1",
+   "allowedSymbols": [],
+   "bindings": {},
+   "literals": [
+    {
+     "text": "π2p",
+     "kind": "label"
+    },
+    {
+     "text": "σ2p",
+     "kind": "label"
+    }
+   ]
   }
  },
  "legacyUnreviewed": {

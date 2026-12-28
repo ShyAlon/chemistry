@@ -150,7 +150,7 @@ try{
   await js(`[...document.querySelectorAll('.tool-bar .tool-btn')].find(b=>b.textContent.includes('חזרה')).click()`);await wait(500);
   assert.ok((await js('location.hash')).includes('references/geometry'),'back returns to the geometry table');
   await call('Page.navigate',{url:origin+'/chemistry/index.html#/tools'});await ready('.tools-filter');await wait(300);
-  assert.equal(await js(`document.querySelectorAll('.tool-card').length`),5);
+  assert.equal(await js(`document.querySelectorAll('.tool-card').length`),6);
   await js(`(()=>{const i=document.querySelector('.tools-filter');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,'zzz');i.dispatchEvent(new Event('input',{bubbles:true}))})()`);await wait(200);
   assert.equal(await js(`document.querySelectorAll('.tool-card').length`),0,'filter hides non-matching tools');
   await js(`(()=>{const i=document.querySelector('.tools-filter');Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(i,'צורה');i.dispatchEvent(new Event('input',{bubbles:true}))})()`);await wait(200);

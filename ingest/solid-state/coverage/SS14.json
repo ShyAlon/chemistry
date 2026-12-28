@@ -26,7 +26,13 @@
   "agent-01MAYSBYA20B175TFG3FXT36BH"
  ],
  "semanticReview": {
-  "status": "pending"
+  "status": "done",
+  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
+  "sourceSha256": "1325212a189a1209ee5b7ce2d268edf01c71a705e5797f5a10e52bed39e13203",
+  "contentSha256": "6b468102b4b893b2f022aa7ae44e8f5162d7d82cb34e3b6e7bab47de105afe7b",
+  "unitMapSha256": "7c3db3f4cf45771dffde50c61e8c86f521bb25faffa4aabdadb35495412598f7",
+  "topicAssetsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "adminPagesAttested": []
  },
  "pages": [
   {

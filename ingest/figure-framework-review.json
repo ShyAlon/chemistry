@@ -2,29 +2,37 @@
  "schema": 1,
  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
  "authoredBy": [
-  "agent-01M89RY0MXDEQWC4Q42F62CKET"
+  "agent-01MAYSBYA20B175TFG3FXT36BH"
  ],
- "frameworkSha256": "22e7135974c4c8abb8837b861e89ffc445a7f7d8bd7ebe4da44414f1a8aa4b70",
+ "frameworkSha256": "cdafdc7f92d3c76c5ef3776698336256ead8aeea64a0c253dc6225121d0d5c67",
  "evidence": {
-  "baseCommit": "5a63ab90cf1e5a9dc39304739efb9d12377246ba",
-  "sourceTree": "edf96ed2342b85cf8e7350539f910d9eeec0f85d",
-  "sourcePatchSha256": "7235e541d632e174d4950aa973c109910b513fadbd9de3f17f18400692a44dbf",
-  "reportRef": "p18-quiz2-framework-independent-20261228-1735",
-  "scope": "Exact P18 quiz-2 review topic on live main: a new Inorganic topic with an 83-block guide, eleven worked answers, forty original multiple-choice questions, a five-row formula sheet section, and one new original figure p18-mo-level-order in the shared MO registry, with the topic's source pin and coverage map. Existing lessons, quizzes and figures are unchanged. Independent figure-framework approval only; not publication or release approval.",
-  "contract": "Independent exact replay of the supplied commit on 5a63ab90 and a byte-identical portable proof verified 200 bound framework inputs with framework digest 22e7135974c4c8abb8837b861e89ffc445a7f7d8bd7ebe4da44414f1a8aa4b70. Fresh Chromium figure-control contract passed: 83 shared figures, 88 interactive placements on 109 authored routes, 239 diagram response checks and 7 custom lesson reveals, including touch, keyboard, zoom and fixed-clock transport.",
-  "focused": "Independent audit of the bound change: the base binding reproduces the previous approved digest a54733fa, and four bound inputs differ from base - src/figures-mo.jsx, src/formula-exercise-contexts.json, src/formula-metadata.json and src/reference-formulas.js - all additive, with the shared renderer untouched. Test build passed. I checked the five new formula rows against the topic and the course rules: FC = v - N_nb - B gives +1 for H3O+, BO = (n_b - n_a)/2 gives 2 for O2 and 1.5 for O2-, SN = X + E gives T-shaped ClF3, the dipole charge conversion reproduces 1.94e-20 C = 0.121 e for HBr, and the MO row states pi2p below sigma2p for B/C/N with the reversal from O/F and sigma*2p above pi*2p in both cases. I also re-solved all forty quiz items and eleven worked questions against the deck, with no disagreements. Figure label spacing, measured on the rendered figure in the browser at 1280, 390 and 320 px: every level label is start-anchored to the right of its line with an 8-unit gap (11.9 px at 1280, 4.2 px at 390, 3.5 px at 320), vertically centred on the line, no ink touching any line and no horizontal overflow. The earlier revision drew the labels with the default middle anchor, which put their left half over the line ends; that defect is gone on this tree. Level order is correct in both panels - sigma*2p, pi*2p, sigma2p, pi2p for B2/C2/N2 and sigma*2p, pi*2p, pi2p, sigma2p for O2/F2 - with the panel titles and Z conditions below the lines. Residual, pre-existing site behaviour: at 320 px the shared zoom button overlays the top-right corner of the figure and clips the right panel's sigma*2p label; the same overlay appears on five other topics and is not introduced here.",
+  "baseCommit": "b5b28e6b0894ddcf551c72a34e282b0891f1fded",
+  "sourceTree": "c07d7c2c9796016d2eb4b57740ab19ff9b45beaf",
+  "sourcePatchSha256": "5ef6230c911c3bf3e96818e4e2628ff5c3e30fd83b4a79dce7bbc60d4d488fd7",
+  "reportRef": "ss14-ss15-framework-independent-20261228-2145",
+  "scope": "Exact SS14 and SS15 review topics on live main: surface energy, grain boundaries and grain size, and the mechanical-properties topic on bond elasticity, slip systems and the four strengthening mechanisms, with two original schematic figures each, three worked answers and ten and eleven original multiple-choice questions per topic, and a notes-and-transcript coverage map per topic whose source pages are a private notes DOCX and a private automatic lecture transcript. Independent figure-framework approval only; not publication or release approval.",
+  "contract": "Independent exact replay of the supplied diff on b5b28e6 and a byte-identical portable proof verified 202 bound framework inputs with framework digest cdafdc7f92d3c76c5ef3776698336256ead8aeea64a0c253dc6225121d0d5c67. Fresh Chromium figure-control contract passed on an earlier revision of the same figure code: 83 shared figures, 88 interactive placements on 111 authored routes, 239 diagram response checks and 7 custom lesson reveals, with touch, keyboard, zoom and fixed-clock transport. The four new figures are schematic and correctly outside the interactive set, and TopicFigure.jsx registers both new modules and adds both ids to the schematic-note list.",
+  "focused": "Independent audit of the bound change. Source binding: both private files hash as the map records them (notes DOCX 048f66cf..., transcript 88da50cc...), and all four page fingerprints reproduce from the pinned files under the written rule - page 1 3b36f738 (21 Dec paragraph through the one before Metallurgy), page 2 087e7bf5 (Metallurgy through the 'Action items' paragraph), page 3 the transcript's own sha256. Semantic check of both maps: each unit label was read against its source section and its targets; the ionic-defect unit has a lesson block (t36) that states Schottky, Frenkel and charge neutrality, and the metallurgy, colour-centre and boundary-precipitate items are corrected. Science: I re-solved every worked answer and quiz key in both topics - 488/1000 = 48.8% and 5,988,008/1e9 = 0.599%, sigma 250 MPa, epsilon 0.002, E 125 GPa, planar densities 4/(sqrt3 a^2) = 17.8 and 2/a^2 = 15.4 per nm^2 with ratio 2/sqrt3, FCC 111 / BCC 110 / SC 100 and 4x3 = 12 slip systems - and checked the transcript's garbles: the slip-plane framing is quoted as the lecture's wording and then given the correct shortest-translation reason, solution versus precipitation hardening is separated in t41, and fatigue and resonance are kept apart in t43. Figures: a mechanical overlap check (every text getBBox against every line, sampled path, polygon, circle and content rect in the same SVG) returns zero collisions on all four figures at 1280, and the pixel renders confirm it: panel titles clear the atoms, the grain-boundary lines stop above the bottom caption, the arrow label clears the arrowhead, the (111) label sits off the cube, and the r0 labels sit under or beside their own dotted marker lines in both panels while the repulsion label sits in the positive-force region of the force panel. Residual, site-level and not introduced here: at 320 and 390 the shared zoom button covers the panel title of ss14-grain-size and ss15-slip and the zero-energy label of ss15-bond; the same button covers figure text on other topics. At 1280 there is no such overlap.",
   "captures": [
    {
-    "name": "p18d-figure-1280.png",
-    "sha256": "b4be403f8b7597c740156753faf393fe0d7eedf2bbba82f5c24cf3db4ae906bf"
+    "name": "SS14-fig1-1280.png",
+    "sha256": "20dcb66f5f979d3c16721a63e8aff8fcae7122a2f3909cf1c3f21375aed5e688"
    },
    {
-    "name": "p18d-figure-390.png",
-    "sha256": "aaa45e683f0432bfc858ff9d723a3d4e18dce3913e6c0e4724646ce93e36682e"
+    "name": "SS14-fig2-1280.png",
+    "sha256": "950da9e504fafad91fe102aac0304fb4efaf836f11eaad9f247cc4a4010be080"
    },
    {
-    "name": "p18d-figure-320.png",
-    "sha256": "eae923971c8d81eb6e1bed7c5f269d0c8c3335485462f6fc31374d00f78409ef"
+    "name": "SS15-fig1-1280.png",
+    "sha256": "f8218e7550f05528b65f314f5891a39cb7b8e8f387b9c066549e86771528241e"
+   },
+   {
+    "name": "SS15-fig2-1280.png",
+    "sha256": "8b303b3c32c82b39c5a2098a502b4bca06ac17286a8d456d7c9ff2e33ba4734f"
+   },
+   {
+    "name": "SS15-fig1-320.png",
+    "sha256": "19f5f9deb752d0c3002b39e8573deb4f7e33e77f96a3041f2f3d02b111c9620a"
    }
   ]
  }

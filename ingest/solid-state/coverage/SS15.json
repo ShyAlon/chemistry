@@ -1,0 +1,277 @@
+{
+ "schema": 2,
+ "course": "solid-state",
+ "topic": "SS15",
+ "source": {
+  "sha256": "0472061bddd1090a4dd7ca530eb80aa3bbeaf47eca217fdd172c4bcefbc15795",
+  "kind": "notes-docx",
+  "pageCount": 2,
+  "locatorScheme": "notes-section: page 1 is the '21 Dec 2026' section of Shy's exported notes DOCX up to the paragraph 'Metallurgy'; page 2 is the rest of that section to its last paragraph; page 3 is the automatic lecture transcript of 28 Dec 2026. The DOCX has no slide pages, so a page fingerprint is a byte-exact slice hash of the pinned file itself, which needs no text extraction: split word/document.xml on '</w:p>', take the page's paragraphs in document order, re-append '</w:p>' to each, concatenate, encode UTF-8, sha256. The independent reviewer's text extraction of the same ranges gives different values because the extraction differs, not the boundaries (their page 2 is 1f1e092bf5a7b230eee2c7987269dbad7d306815f46f12a9581aa8545c6bea63); the slice values recorded here reproduce from the pinned DOCX with the rule above alone. Page 3 is the whole transcript file, so its fingerprint is the file's own sha256. Neither file is committed; only their hashes are. Page 2 of the notes is shared with SS15.",
+  "files": [
+   {
+    "file": "Shy solid state notes export 2026-12-28.docx",
+    "sha256": "048f66cf9045ea2679ba531f2c73011d5f888462649713f7f3c7814ce2d25d5b",
+    "pages": "2-2",
+    "firstPage": 1
+   },
+   {
+    "file": "Solid State lecture transcript 2026-12-28 (automatic).txt",
+    "sha256": "88da50cc9215833f904d9a15a96f9ccc2fb79e0c0b523cfa626e3e40e77593aa",
+    "pages": "1-1",
+    "firstPage": 2
+   }
+  ]
+ },
+ "authoredBy": [
+  "agent-01MAYSBYA20B175TFG3FXT36BH"
+ ],
+ "semanticReview": {
+  "status": "pending"
+ },
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "087e7bf5dc7be0dab09e2bf01ff881e7857b9fec151f598a8014190ad41733b7",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "עיוות אלסטי הפיך וקיים רק תחת מאמץ, ועיוות פלסטי קבוע",
+     "targets": [
+      "theory:SS15-t13",
+      "theory:SS15-t14"
+     ]
+    },
+    {
+     "id": "p01.u2",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "חוק הוק F = -k·העתקה, עם תחום אלסטי ותחום פלסטי כמו קפיץ",
+     "targets": [
+      "theory:SS15-t07"
+     ]
+    },
+    {
+     "id": "p01.u3",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "הכוח הוא הנגזרת של האנרגיה לפי המרחק",
+     "targets": [
+      "theory:SS15-t06"
+     ]
+    },
+    {
+     "id": "p01.u4",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "עיוות פלסטי הוא שינוי צורה קבוע, ומשיכות היא עיוות בלי שבר",
+     "targets": [
+      "theory:SS15-t15"
+     ]
+    },
+    {
+     "id": "p01.u5",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מערכת החלקה: מישורים צפופים וכיוונים צפופים; אטומים מחליקים ונקעים גולשים",
+     "targets": [
+      "theory:SS15-t18",
+      "theory:SS15-t23",
+      "theory:SS15-t27"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "88da50cc9215833f904d9a15a96f9ccc2fb79e0c0b523cfa626e3e40e77593aa",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אלסטיות ועיוות פלסטי נגזרים מעקומת האנרגיה בין האטומים; חוק הוק מהמינימום",
+     "targets": [
+      "theory:SS15-t05",
+      "theory:SS15-t07"
+     ]
+    },
+    {
+     "id": "p02.u2",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "קשיחות אלסטית פנימית ואינה משתנה עם גודל גרעין, בעוד חוזק הכניעה משתנה",
+     "targets": [
+      "theory:SS15-t09",
+      "theory:SS15-t10",
+      "theory:SS15-t11"
+     ]
+    },
+    {
+     "id": "p02.u3",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "משיכות מול שבירות; עקומת המאמץ והעיבור נקראת בנושא אחר",
+     "targets": [
+      "theory:SS15-t15",
+      "theory:SS15-t16"
+     ]
+    },
+    {
+     "id": "p02.u4",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "הכוח החיצוני מתפרק ברמת האטום, אחרת בכל כיוון גרעין",
+     "targets": [
+      "theory:SS15-t26"
+     ]
+    },
+    {
+     "id": "p02.u5",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "מישור ההחלקה הוא המישור עם הכי הרבה קשרים ליחידת שטח: FCC 111, BCC 110, SC 100",
+     "targets": [
+      "theory:SS15-t18",
+      "theory:SS15-t19",
+      "theory:SS15-t20",
+      "theory:SS15-t21",
+      "theory:SS15-t25"
+     ]
+    },
+    {
+     "id": "p02.u6",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "כיוונים צפופים; אטומים מחליקים, נקעים גולשים, והמישור החלש אינו זה שנשבר ראשון",
+     "targets": [
+      "theory:SS15-t23",
+      "theory:SS15-t27",
+      "theory:SS15-t28"
+     ]
+    },
+    {
+     "id": "p02.u7",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "מנגנוני חיזוק: הקטנת גרעין, עיבוד קר, תמיסה מוצקה, פיזור או הרסקה",
+     "targets": [
+      "theory:SS15-t30",
+      "theory:SS15-t31",
+      "theory:SS15-t32",
+      "theory:SS15-t33",
+      "theory:SS15-t34",
+      "theory:SS15-t36"
+     ]
+    },
+    {
+     "id": "p02.u8",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "דוגמת Al-Cu לכנף מטוס: משקעים מעכבים תנועת גבולות גרעין",
+     "targets": [
+      "theory:SS15-t38",
+      "theory:SS15-t39"
+     ]
+    },
+    {
+     "id": "p02.u9",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "פחמן בברזל נותן פלדה",
+     "targets": [
+      "theory:SS15-t40"
+     ]
+    },
+    {
+     "id": "p02.u10",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "ההרצאה מערבבת בין הקשיה בתמיסה מוצקה להקשיה בהרסקה",
+     "targets": [
+      "theory:SS15-t41"
+     ]
+    },
+    {
+     "id": "p02.u11",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "גדילת משקעים בחימום מחלישה את החומר",
+     "targets": [
+      "theory:SS15-t42"
+     ]
+    },
+    {
+     "id": "p02.u12",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "עייפות, התפשטות סדק ותהודה הוצגו כתופעות נפרדות",
+     "targets": [
+      "theory:SS15-t43"
+     ]
+    },
+    {
+     "id": "p02.u13",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "ב-FCC ארבעה מישורי {111} ושלושה כיוונים בכל מישור",
+     "targets": [
+      "theory:SS15-t24"
+     ]
+    }
+   ]
+  }
+ ],
+ "lessonAdditions": [
+  {
+   "id": "a01",
+   "targets": [
+    "theory:SS15-t02",
+    "theory:SS15-t03"
+   ],
+   "rationale": "פתיח שמסביר את הקשר ל-SS13 ומהיכן הנושא, כולל העובדה שלא הופצו שקופיות."
+  },
+  {
+   "id": "a02",
+   "targets": [
+    "theory:SS15-t08",
+    "theory:SS15-t22"
+   ],
+   "rationale": "שני איורים מקוריים: אנרגיה וכוח של הקשר, ומישור (111) מול צפיפות מישורית. אינם שקופיות."
+  },
+  {
+   "id": "a03",
+   "targets": [
+    "theory:SS15-t35"
+   ],
+   "rationale": "טבלת סיכום של ארבעת מנגנוני החיזוק והמחיר של כל אחד; סינתזה של המחבר."
+  },
+  {
+   "id": "a04",
+   "targets": [
+    "worked:1",
+    "worked:2",
+    "worked:3"
+   ],
+   "rationale": "שלושה תרגילים מקוריים: מאמץ, עיבור ומודול יאנג; צפיפות מישורית; עיבוד קר מול חישול."
+  },
+  {
+   "id": "a05",
+   "targets": [
+    "quiz:1",
+    "quiz:2",
+    "quiz:3",
+    "quiz:4",
+    "quiz:5",
+    "quiz:6",
+    "quiz:7",
+    "quiz:8",
+    "quiz:9",
+    "quiz:10",
+    "quiz:11"
+   ],
+   "rationale": "אחת עשרה שאלות אמריקאיות מקוריות לבדיקת ההבנה; אינן שאלות של הבוחן."
+  }
+ ]
+}

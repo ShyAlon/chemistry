@@ -10332,6 +10332,158 @@
      "kind": "label"
     }
    ]
+  },
+  "solid-state/SS14/חלק האטומים בפני השטח": {
+   "expression": "f_s = [n³ − (n−2)³]/n³",
+   "contextDigest": "21ef06715cfabebd2cbc770ef9a54cfa15692ff4f33147d4858ab32e275acbe2",
+   "allowedSymbols": [],
+   "bindings": {},
+   "literals": [
+    {
+     "text": "f_s",
+     "kind": "label"
+    },
+    {
+     "text": "n³",
+     "kind": "label"
+    },
+    {
+     "text": "n",
+     "kind": "label"
+    }
+   ]
+  },
+  "solid-state/SS14/יחס פני שטח לנפח": {
+   "expression": "A/V = 6/d",
+   "contextDigest": "f351ab042c7de2190b31b1d219ba17f6ab5dff05b69c0aa66f1fde59d4428ace",
+   "allowedSymbols": [],
+   "bindings": {},
+   "literals": [
+    {
+     "text": "A",
+     "kind": "label"
+    },
+    {
+     "text": "V",
+     "kind": "label"
+    },
+    {
+     "text": "d",
+     "kind": "label"
+    }
+   ]
+  },
+  "solid-state/SS15/מאמץ הנדסי": {
+   "expression": "σ = F/A₀",
+   "contextDigest": "e4dc5f5cd9a9c7c60c00f1aea27c817fe021f271c266a1e6db2047776e3a7c06",
+   "allowedSymbols": [],
+   "bindings": {},
+   "literals": [
+    {
+     "text": "σ",
+     "kind": "label"
+    },
+    {
+     "text": "F",
+     "kind": "label"
+    },
+    {
+     "text": "A₀",
+     "kind": "label"
+    }
+   ]
+  },
+  "solid-state/SS15/עיבור הנדסי": {
+   "expression": "ε = ΔL/L₀",
+   "contextDigest": "7cbb5dfbde2f06c826ececd8c03a6f25abac02199b55939e6aade99e9bcd0c9f",
+   "allowedSymbols": [],
+   "bindings": {},
+   "literals": [
+    {
+     "text": "ε",
+     "kind": "label"
+    },
+    {
+     "text": "ΔL",
+     "kind": "label"
+    },
+    {
+     "text": "L₀",
+     "kind": "label"
+    }
+   ]
+  },
+  "solid-state/SS15/מודול יאנג": {
+   "expression": "E = σ/ε",
+   "contextDigest": "cc86d3f3e5bd71c875b25fcc079db772f4a759e7baede8854d30dee14d43b166",
+   "allowedSymbols": [],
+   "bindings": {},
+   "literals": [
+    {
+     "text": "E",
+     "kind": "label"
+    },
+    {
+     "text": "σ",
+     "kind": "label"
+    },
+    {
+     "text": "ε",
+     "kind": "label"
+    }
+   ]
+  },
+  "solid-state/SS15/חוק הוק לקשר": {
+   "expression": "F = −dE/dr",
+   "contextDigest": "47687c8500a9f323d80c40b1f5a7838d36c48f08f68530a030f98f208d8199f9",
+   "allowedSymbols": [],
+   "bindings": {},
+   "literals": [
+    {
+     "text": "F",
+     "kind": "label"
+    },
+    {
+     "text": "dE",
+     "kind": "label"
+    },
+    {
+     "text": "dr",
+     "kind": "label"
+    }
+   ]
+  },
+  "solid-state/SS15/צפיפות מישורית": {
+   "expression": "ρ_hkl = N_plane/A_plane",
+   "contextDigest": "618e002247835eaf9fb48e6a62a697d813770d0b1771ec65cc2b63b6dc6f655d",
+   "allowedSymbols": [],
+   "bindings": {},
+   "literals": [
+    {
+     "text": "ρ_hkl",
+     "kind": "label"
+    },
+    {
+     "text": "N_plane",
+     "kind": "label"
+    },
+    {
+     "text": "A_plane",
+     "kind": "label"
+    }
+   ]
+  },
+  "solid-state/SS15/מערכות החלקה ב-FCC": {
+   "expression": "n_slip = 4 × 3 = 12",
+   "contextDigest": "11d097ab51f2e79e3954b9a3afd8d0bf5efa90110d683760fc09e7f4e132cf8a",
+   "allowedSymbols": [],
+   "bindings": {},
+   "literals": [
+    {
+     "text": "n_slip",
+     "kind": "label"
+    }
+   ]
   }
  },
  "legacyUnreviewed": {

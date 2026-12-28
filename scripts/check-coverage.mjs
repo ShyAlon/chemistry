@@ -290,11 +290,11 @@ export const loadTopicReviewMigration=()=>verifyTopicReviewMigration(fs.readFile
 // Fixed trust anchors from the independently checked reports. Do not change
 // these as part of refreshing a digest. Review approval is external to CI.
 const FRAMEWORK_APPROVAL=Object.freeze({
- reviewer:'gc2-hw7-framework-review.1',
- reportRef:'gc2-hw7-independent-20261224-220645',
- sourceTree:'488a1599a5b650fe8b31514e9b077f4e5962ad45',
- frameworkSha256:'ea562079c9ceceb63d1d36058f8617f4bedae17d332cef1c27770cb335dee1df',
- recordSha256:'a448a45018ec1ab93aa3b55f5039059d1c779fd01c402b5c43c68190de450526',
+ reviewer:'agent-01M8GEVBDSEA5PPXE7N970KQYF',
+ reportRef:'acid-base-framework-independent-20261228-1013',
+ sourceTree:'05d46cb665f85825aac81efda29c759bab05aeb6',
+ frameworkSha256:'efdd1abd37e1f8514e421bcaa2eb893ed9d751efaadb773037170a1b2b644f94',
+ recordSha256:'0b3292d2da13d10fa5174822c20457ca25b19a9334f090eedf015b39c5aa40fc',
 });
 export function checkFrameworkApproval(binding,review,proof,policy){
  const e=frameworkReviewErrors(binding,review,{normId,genuineReviewer,expandAuthorIds,aliases:policy.authorAliases,anchor:FRAMEWORK_APPROVAL});

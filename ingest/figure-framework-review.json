@@ -1,35 +1,46 @@
 {
  "schema": 1,
- "reviewer": "gc2-hw7-framework-review.1",
+ "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
  "authoredBy": [
-  "codex-gc2-homework7-author",
-  "gc2-hw7-integration"
+  "agent-01MAXSFFQ9D8WH6W26YPE68S29"
  ],
- "frameworkSha256": "ea562079c9ceceb63d1d36058f8617f4bedae17d332cef1c27770cb335dee1df",
+ "frameworkSha256": "efdd1abd37e1f8514e421bcaa2eb893ed9d751efaadb773037170a1b2b644f94",
  "evidence": {
-  "baseCommit": "d1ba50ddb56778d1609470c9f5a2aa7467f658b0",
-  "sourceTree": "488a1599a5b650fe8b31514e9b077f4e5962ad45",
-  "sourcePatchSha256": "5a5f7b25365c61654fcce1c938db134879556ac5cf2d89548c6704060e675432",
-  "reportRef": "gc2-hw7-independent-20261224-220645",
-  "scope": "GC2 Homework 7 adds six original diagrams, direct theory links, glossary terms and four formula legends. Bracketed charged species stay together within wrapping display equations and their explanations. Existing E4 entries, questions, givens, and worksheet source pins remain unchanged from their reviewed version. The worksheet source review is retained, not repeated.",
-  "contract": "Independent exact source replay and proof verification covered the figure registrations and shared display renderer; compact print markup and existing nested-fraction parsing were verified unchanged.",
-  "focused": "Independent Chromium checks covered six Homework 7 and seven retained Homework 6 flows, and full Exercises at 320, 390 and 1280 px. Checked tables, glossary, focused method links, formula explanations and Q5 and retained Homework 6 formula wrapping without overflow. Independent Final Prep at 320, 390 and 1280 px confirmed that existing GC1 G15 concentrations also fit and its charged species occupy single nonwrapping boxes at phone widths.",
+  "baseCommit": "ebb1dccd43e613b78e5f1d5b9cd7c5df65f755bb",
+  "sourceTree": "05d46cb665f85825aac81efda29c759bab05aeb6",
+  "sourcePatchSha256": "bceecc3dc0887aedeb94db373dc1c8b68ebbd05a46ab09fff9093619d64a318d",
+  "reportRef": "acid-base-framework-independent-20261228-1013",
+  "scope": "Exact acid-base tool addition on live main: one new Tools page (acid-base) with a new src/tools/acid-base-logic.js, its page inside src/tools/ToolsApp.jsx, one additive registry entry and one route branch in src/tools/vsepr-logic.js, one topic link on general-chemistry-2/E4 and its tests. The figure layer, every existing tool and every prior registry entry are unchanged. Independent figure-framework approval only; not lesson coverage, deck attribution, publishing or release approval.",
+  "contract": "Independent exact replay of the supplied patch on ebb1dccd and a byte-identical portable proof verified 200 bound framework inputs with framework digest efdd1abd37e1f8514e421bcaa2eb893ed9d751efaadb773037170a1b2b644f94. Fresh Chromium figure-control contract passed with the same inventory as the previous approval: 83 shared figures, 88 interactive placements on 108 authored routes, 239 diagram response checks and 7 custom lesson reveals, including touch, keyboard, zoom and fixed-clock transport.",
+  "focused": "Independent audit of the bound change: the base binding reproduces the previous approved digest ea562079, and the only bound input that differs from ebb1dccd is src/tools/vsepr-logic.js (one TOOLS entry and one parseToolsRoute branch; the new logic module stays outside the figure closure). The test build passed and 38 focused unit tests passed (acid-base, vsepr, lewis, tool-links, catalogue). I recomputed the chemistry independently: salt hydrolysis 9.02, 11.25, 4.98, 7.00, 8.24 and 8.37, the target-pH volume 2.499 L, weak acid 2.54, equivalence point 8.22, buffer 4.74 and excess strong base 12.52 all agree with the tool. All four modes rendered at 320, 390 and 1280 px with the expected results, no horizontal overflow and no runtime exceptions, and the general-chemistry-2/E4 topic page links to the tool.",
   "captures": [
    {
-    "name": "hw7-34-popup-390.png",
-    "sha256": "3625350f2556110d673876ea91136b68194f94aebcdb0408cde4993caf46cfb4"
+    "name": "ab2-320-salt.png",
+    "sha256": "ad2e47baaa2376d482e71dc5e78089d6906910ed2e550b80fb5ade7cf9547f42"
    },
    {
-    "name": "hw6-29-popup-390.png",
-    "sha256": "dd7f22a07ff0f3d27638a3ac5bade5ccc27ffe04f5a5b251ba19e7822c9bc6ae"
+    "name": "ab2-320-volume.png",
+    "sha256": "bd55c14aca47defbe24180eec338bebe9ec36497db8a89494d0d89e6092f8d8d"
    },
    {
-    "name": "g15-ionic-equation-320.png",
-    "sha256": "0cd100d6b98b3b156fbb4918172d4cce6724061bd133a120a97e5a649855e2e9"
+    "name": "ab2-320-acid.png",
+    "sha256": "9aecf225b1ff89def5324ae935dba5cd2d10a1d67516a16d1ba339addaccf7ab"
    },
    {
-    "name": "g15-ionic-equation-390.png",
-    "sha256": "e17f1dd0a814e88ffd8a4aff676c9ed13d1a590cfbf280e5b3ad13651e0a86e0"
+    "name": "ab2-320-mix.png",
+    "sha256": "01fb57231e3cc84c675e02fb08081a6c39a099a53f8cd996d2a8b254fd1042fe"
+   },
+   {
+    "name": "ab2-390-e4-tool-link.png",
+    "sha256": "d6c97bed4b772c762f8c952f751bd55daa6e5694bc2beecdbd10f88d583e3610"
+   },
+   {
+    "name": "ab2-1280-salt.png",
+    "sha256": "22a459e23a61b32e081d46e00158bd4696ee9e2d9af5a46b3aee3d2a9ad9a8a7"
+   },
+   {
+    "name": "ab2-1280-mix.png",
+    "sha256": "0bc90e193d87d86e86d3e195a6a50a47644136c2a19bd2598d43405d553c87ea"
    }
   ]
  }

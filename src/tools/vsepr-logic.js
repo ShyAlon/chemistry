@@ -53,6 +53,8 @@ export function parseToolsRoute(route){
  if(p[1]==='mo')return {tool:'mo',formula:cleanFormula(p[2]),compare:cleanFormula(p[3])};
  if(p[1]==='gas')return {tool:'gas'};
  if(p[1]==='gas-real')return {tool:'gas-real'};
+ // The acid-base tool parses its own state from these segments, so this module stays free of its data and code.
+ if(p[1]==='acid-base')return {tool:'acid-base',segments:p.slice(2)};
  if(p[1]!=='vsepr')return {tool:'',invalid:true};
  const m=/^(\d)-(\d)$/.exec(p[2]||'');
  const x=m?+m[1]:DEFAULT_INPUT.x,e=m?+m[2]:DEFAULT_INPUT.e;
@@ -65,6 +67,7 @@ export const TOOLS=[
  ,{id:'mo',title:'אורביטלים מולקולריים (MO)',blurb:'דיאגרמת MO של מולקולה דו־אטומית או יון: מילוי, סדר קשר ומגנטיות, עם השוואה בין חלקיקים.',input:'כותבים מולקולה דו־אטומית או יון',keywords:'mo מסלולים אורביטלים מולקולריים סדר קשר פאראמגנטי דיאמגנטי σ π אנטי קושר n2 o2 co no'}
  ,{id:'gas',title:'גז אידיאלי',blurb:'חישוב לחץ, נפח, כמות חומר או טמפרטורה לפי PV = nRT, עם הצבה ויחידות.',input:'בוחרים את הנעלם וממלאים את שלושת הנתונים',keywords:'gas גז אידיאלי pv nrt לחץ נפח טמפרטורה מולים קלווין אטמוספרה r'}
  ,{id:'gas-real',title:'גז אמיתי (ואן דר ואלס)',blurb:'לחץ ומקדם דחיסות לפי משוואת ואן דר ואלס, או a ממקדם דחיסות, עם הצבה ויחידות.',input:'כותבים n, V, T, a ו־b',keywords:'gas real גז אמיתי ואן דר ואלס van der waals מקדם דחיסות z a b לחץ'}
+ ,{id:'acid-base',title:'חומצה-בסיס: pH של תמיסות',blurb:'מלח במים, חומצה חלשה או ערבוב עם בסיס חזק: פירוק ליונים, הידרוליזה, pH ו-pOH, ריכוזים ושלבי פתרון.',input:'בוחרים מלח או חומצה וממלאים ריכוז, מסה או נפחים',keywords:'acid base חומצה בסיס מלח מלחים הידרוליזה ph poh ריכוזים ka kb אצטט אמוניום ציאניד פלואוריד בופר סתירה ערבוב נפח מים'}
 ];
 export function filterTools(q){
  const s=q.trim().toLowerCase();

@@ -9,6 +9,8 @@ import {lewisResult,EXAMPLES as LEWIS_EXAMPLES} from './lewis-logic.js';
 import {gasResult,VARS,SYM,NAMES,UNITS,DEFAULT_UNITS,EXAMPLES as GAS_EXAMPLES} from './gas-logic.js';
 import {realGasResult,MODES,KNOWN_GASES,REAL_EXAMPLES,REAL_UNITS,DEFAULT_REAL_UNITS,BAD_NAMES} from './real-gas-logic.js';
 import {moResult,compareResult,parseSpecies,formulaOf,EXAMPLES as MO_EXAMPLES} from './mo-logic.js';
+import {saltResult,volumeResult,acidResult,mixResult,acidBasePath,parseAcidBase,findSalt,saltById,acidById,asciiText,SALTS,ACIDS,STRONG_BASES} from './acid-base-logic.js';
+import {fmt} from './gas-logic.js';
 import {MoDiagram} from './MoDiagram.jsx';
 import './tools.css';
 import './mo.css';
@@ -314,8 +316,127 @@ function MoTool({initial}){
  </main>;
 }
 
+// Acid-base tool: a salt in water, the volume needed for a target pH, a weak acid, and mixing a weak acid with a
+// strong base. Formulas and numbers are left-to-right runs inside the Hebrew labels, as on every other tool page.
+const AB_MODES=[{id:'salt',label:'מלח במים'},{id:'volume',label:'נפח ל-pH יעד'},{id:'acid',label:'חומצה חלשה'},{id:'mix',label:'ערבוב עם בסיס חזק'}];
+const AB_BAD={need:'צריך למלא את השדה',thousands:'בלי מפריד אלפים: כותבים 1000 ולא 1,000',num:'כתבו מספר בלבד',pos:'צריך מספר גדול מ־0',range:'ה-pH בין 0 ל־14'};
+const AB_NOANSWER={
+ neutral:'המלח הזה מתפרק ליונים צופים בלבד, ולכן התמיסה נייטרלית בכל ריכוז. אין נפח שמשיג pH אחר.',
+ amphiprotic:'ה-pH של מלח אמפוטרי כמעט אינו תלוי בריכוז, ולכן אין נפח שמשיג pH אחר.',
+ side:'המלח הזה נותן תמיסה בכיוון ההפוך: ה-pH המבוקש נמצא בצד השני של 7.'
+};
+const AB_UNKNOWN='המלח הזה מחוץ למערכת של הנושא. אפשר לבחור אחד מהמלחים שלמטה.';
+const AB_ACID_UNKNOWN='החומצה הזו מחוץ למערכת של הנושא. אפשר לבחור אחת מהחומצות שלמטה.';
+
+function AcidBaseTool({initial}){
+ const start=initial||{};
+ const [mode,setMode]=useState(start.mode||'salt');
+ const [saltText,setSaltText]=useState((saltById(start.saltId)||SALTS[2]).formula);
+ const [acidText,setAcidText]=useState((acidById(start.acidId)||ACIDS[1]).formula);
+ const [conc,setConc]=useState(start.conc||'0.20');
+ const [mass,setMass]=useState(start.mass||'');
+ const [target,setTarget]=useState(start.pH||'');
+ const [acidC,setAcidC]=useState(start.acidC||'0.10');
+ const [acidV,setAcidV]=useState(start.acidV||'100');
+ const [baseV,setBaseV]=useState(start.baseV||'100');
+ const [baseC,setBaseC]=useState(start.baseC||'0.10');
+ const [baseId,setBaseId]=useState('NaOH');
+ const [kText,setKText]=useState('');
+ const [mText,setMText]=useState('');
+ useEffect(()=>{markSeen('acid-base')},[]);
+ useEffect(()=>{setMode(start.mode||'salt');if(start.saltId)setSaltText((saltById(start.saltId)||SALTS[2]).formula);if(start.acidId)setAcidText((acidById(start.acidId)||ACIDS[1]).formula);
+  if(start.conc)setConc(start.conc);if(start.mass)setMass(start.mass);if(start.pH)setTarget(start.pH);
+  if(start.acidC)setAcidC(start.acidC);if(start.acidV)setAcidV(start.acidV);if(start.baseV)setBaseV(start.baseV);if(start.baseC)setBaseC(start.baseC)},[start.mode,start.saltId,start.acidId,start.conc,start.mass,start.pH,start.acidC,start.acidV,start.baseV,start.baseC]);
+ const salt=findSalt(saltText);
+ const acid=ACIDS.find(a=>asciiText(a.formula)===asciiText(acidText))||null;
+ const r=mode==='salt'?(salt?saltResult({saltId:salt.id,conc,kText}):{status:'unknown'})
+  :mode==='volume'?(salt?volumeResult({saltId:salt.id,mass,pH:target,kText,mText}):{status:'unknown'})
+  :mode==='acid'?(acid?acidResult({acidId:acid.id,conc,kText}):{status:'unknown'})
+  :(acid?mixResult({acidId:acid.id,acidC,acidV,baseV,baseC,baseId,kText}):{status:'unknown'});
+ const sharePath=mode==='salt'?acidBasePath({mode:'salt',saltId:salt&&salt.id,conc})
+  :mode==='volume'?acidBasePath({mode:'volume',saltId:salt&&salt.id,mass,pH:target})
+  :mode==='acid'?acidBasePath({mode:'acid',acidId:acid&&acid.id,conc})
+  :acidBasePath({mode:'mix',acidId:acid&&acid.id,acidC,acidV,baseV,baseC});
+ useEffect(()=>{setLiveLink(sharePath)},[sharePath]);
+ const back=()=>{if(history.length>1)history.back();else location.hash='tools'};
+ const reset=()=>{setConc('0.20');setMass('');setTarget('');setAcidC('0.10');setAcidV('100');setBaseV('100');setBaseC('0.10');setKText('');setMText('')};
+ const badOf=k=>r.status==='invalid'?r.bad.find(b=>b.k===k):null;
+ const err=k=>{const b=badOf(k);return b?<p className="gas-err">{AB_BAD[b.why]||AB_BAD.num}</p>:null};
+ const numRow=(id,label,value,onChange,unit,errKey,extra)=>{
+  const [name,sym]=label;
+  return <div className="gas-row" key={id}>
+   <label className="lbl" htmlFor={id}>{name}{sym&&<> (<bdi dir="ltr">{sym}</bdi>)</>}</label>
+   <input id={id} className="tools-filter gas-in" dir="ltr" type="text" inputMode="decimal" value={value} onChange={e=>onChange(e.target.value)} autoComplete="off" aria-invalid={!!badOf(errKey)} aria-describedby={badOf(errKey)?id+'-err':undefined}/>
+   <span className="gas-unit-fixed" dir="ltr">{unit}</span>
+   {err(errKey)}{extra}
+  </div>;
+ };
+ const kField=<div className="gas-row">
+  <label className="lbl" htmlFor="ab-k">קבוע מהינתון (<bdi dir="ltr">Ka</bdi> או <bdi dir="ltr">Kb</bdi>)</label>
+  <input id="ab-k" className="tools-filter gas-in" dir="ltr" type="text" value={kText} onChange={e=>setKText(e.target.value)} placeholder="לפי ברירת המחדל" autoComplete="off"/>
+  <span className="gas-unit-fixed" dir="ltr">M</span>
+ </div>;
+ const saltChips=<div className="tool-chips" role="group" aria-label="מלחים">{SALTS.map(s=><button key={s.id} className="tool-chip" aria-pressed={salt&&salt.id===s.id} onClick={()=>setSaltText(s.formula)}><bdi dir="ltr">{s.formula}</bdi></button>)}</div>;
+ const acidChips=<div className="tool-chips" role="group" aria-label="חומצות">{ACIDS.map(a=><button key={a.id} className="tool-chip" aria-pressed={acid&&acid.id===a.id} onClick={()=>setAcidText(a.formula)}><bdi dir="ltr">{a.formula}</bdi></button>)}</div>;
+ const steps=r.status==='ok'?r.steps:null;
+ return <main className="topic-page ref-page tools-page">
+  <PageTitle className="ref-title">חומצה-בסיס: pH של תמיסות</PageTitle><TopicChips toolId="acid-base"/>
+  <div className="tool-bar">
+   <button className="tool-btn" onClick={back}>→ חזרה</button>
+   <button className="tool-btn" onClick={reset}>איפוס</button>
+  </div>
+  {r.status==='ok'&&<ShareBar path={sharePath} text={'חומצה-בסיס: pH = '+r.pH+(r.mode==='volume'?' , '+r.answerText:'')}/>}
+  <section className="tool-inputs panel" aria-label="קלט">
+   <div className="gas-pick" role="group" aria-label="מה מחשבים"><span className="lbl">מה מחשבים?</span>
+    <div className="tool-chips">{AB_MODES.map(m=><button key={m.id} className="tool-chip" aria-pressed={mode===m.id} onClick={()=>setMode(m.id)}>{m.label}</button>)}</div>
+   </div>
+   {(mode==='salt'||mode==='volume')&&<label className="tool-field"><span className="lbl">מלח</span>
+    <input className="tools-filter tool-formula" dir="ltr" type="text" value={saltText} onChange={e=>setSaltText(e.target.value)} placeholder="CH3COONa" autoComplete="off" autoCapitalize="off" spellCheck={false} aria-describedby="ab-salt-hint"/></label>}
+   {(mode==='salt'||mode==='volume')&&<p className="tool-hint" id="ab-salt-hint">הנוסחה של המלח. מספרים אחרי אות הופכים לתחתיים, וסוגריים אינם נדרשים.</p>}
+   {(mode==='salt'||mode==='volume')&&saltChips}
+   {(mode==='acid'||mode==='mix')&&<label className="tool-field"><span className="lbl">חומצה חלשה</span>
+    <input className="tools-filter tool-formula" dir="ltr" type="text" value={acidText} onChange={e=>setAcidText(e.target.value)} placeholder="HCOOH" autoComplete="off" autoCapitalize="off" spellCheck={false}/></label>}
+   {(mode==='acid'||mode==='mix')&&acidChips}
+   {mode==='salt'&&numRow('ab-c',['ריכוז המלח','c'],conc,setConc,'M','c')}
+   {mode==='volume'&&numRow('ab-m',['מסה של מלח מוצק','m'],mass,setMass,'g','mass')}
+   {mode==='volume'&&numRow('ab-ph',['pH מבוקש','pH'],target,setTarget,'','pH')}
+   {mode==='volume'&&<div className="gas-row">
+     <label className="lbl" htmlFor="ab-mm">מסה מולרית (<bdi dir="ltr">M</bdi>)</label>
+     <input id="ab-mm" className="tools-filter gas-in" dir="ltr" type="text" value={mText} onChange={e=>setMText(e.target.value)} placeholder="לפי הטבלה" autoComplete="off"/>
+     <span className="gas-unit-fixed" dir="ltr">g/mol</span>
+    </div>}
+   {mode==='acid'&&numRow('ab-ac',['ריכוז החומצה','C'],conc,setConc,'M','c')}
+   {mode==='mix'&&<>
+    {numRow('ab-acidc',['ריכוז החומצה','C'],acidC,setAcidC,'M','acidC')}
+    {numRow('ab-acidv',['נפח החומצה','V'],acidV,setAcidV,'mL','acidV')}
+    {numRow('ab-basec',['ריכוז הבסיס החזק','C'],baseC,setBaseC,'M','baseC')}
+    {numRow('ab-basev',['נפח הבסיס החזק','V'],baseV,setBaseV,'mL','baseV')}
+    <div className="tool-chips" role="group" aria-label="בסיס חזק">{STRONG_BASES.map(b=><button key={b.id} className="tool-chip" aria-pressed={baseId===b.id} onClick={()=>setBaseId(b.id)}><bdi dir="ltr">{b.formula}</bdi></button>)}</div>
+   </>}
+   {mode!=='mix'&&kField}
+   <p className="tool-hint">ברירת המחדל של הקבוע היא הערך של הנושא. אם בתרגיל ניתן קבוע אחר, מזינים אותו כאן, וכל השלבים יתחשבו בו.</p>
+  </section>
+  {r.status==='unknown'&&<section className="tool-result panel"><p className="tools-empty">{mode==='acid'||mode==='mix'?AB_ACID_UNKNOWN:AB_UNKNOWN}</p></section>}
+  {r.status==='noanswer'&&<section className="tool-result panel" aria-live="polite"><p className="tools-empty">{AB_NOANSWER[r.why]||AB_NOANSWER.side}</p></section>}
+  {r.status==='ok'&&<section className="tool-result panel" aria-live="polite" aria-label="תוצאה">
+   <div className="tool-answer">
+    <h2 dir="ltr">{r.mode==='volume'?'V = '+fmt(r.V,3)+' L':'pH = '+r.pH}</h2>
+    <div><dl>
+     {r.mode==='volume'?<><dt>pH מבוקש</dt><dd dir="ltr">{r.pH}</dd><dt>ריכוז המלח</dt><dd dir="ltr">{fmt(r.C,4)} M</dd></>
+      :<><dt>pOH</dt><dd dir="ltr">{r.pOH}</dd>{r.mode==='salt'&&r.kind!=='neutral'?<><dt>שיעור הידרוליזה</dt><dd dir="ltr">{fmt(r.percent,3)}%</dd></>:null}</>}
+    </dl></div>
+   </div>
+   {r.notes&&r.notes.length>0&&<ul className="tool-notes">{r.notes.map((n,i)=><li key={i}>{n}</li>)}</ul>}
+   {r.species&&r.species.length>0&&<dl className="ab-species" aria-label="ריכוזים בשיווי משקל">{r.species.map((s,i)=><React.Fragment key={i}><dt dir="ltr">{s.label}</dt><dd dir="ltr">{s.value}</dd></React.Fragment>)}</dl>}
+   <div className="tool-steps mo-steps">{steps.map((s,i)=><details className="tool-step" key={i+s.title} open><summary><span className="n" dir="ltr">{i+1}</span>{s.title}</summary>
+    {s.lines.map((l,j)=><p className="line" key={j}><Line text={l}/></p>)}<p className="why">{s.why}</p></details>)}</div>
+  </section>}
+  <nav className="tool-links" aria-label="קישורים"><a href="#/course/general-chemistry-2/E4">הנושא: pH, חומצות ובסיסים חלשים</a><a href="#/tools">כל הכלים</a></nav>
+ </main>;
+}
+
 export function ToolsApp({route}){
  const r=parseToolsRoute(route)||{tool:''};
- return r.tool==='vsepr'?<VseprTool initial={r}/>:r.tool==='lewis'?<LewisTool initial={r}/>:r.tool==='mo'?<MoTool initial={r}/>:r.tool==='gas'?<GasTool/>:r.tool==='gas-real'?<RealGasTool/>:<Landing/>;
+ return r.tool==='vsepr'?<VseprTool initial={r}/>:r.tool==='lewis'?<LewisTool initial={r}/>:r.tool==='mo'?<MoTool initial={r}/>:r.tool==='gas'?<GasTool/>:r.tool==='gas-real'?<RealGasTool/>:r.tool==='acid-base'?<AcidBaseTool initial={parseAcidBase(r.segments||[])}/>:<Landing/>;
 }
 export {isToolsRoute} from '../route-matchers.js';

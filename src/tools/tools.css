@@ -42,3 +42,8 @@
 .lewis-form .lewis-svg{width:min(100%,260px);height:auto}
 .lewis-arrow{font-size:28px;color:var(--muted)}
 .tool-notes{margin:12px 0 0;padding-inline-start:22px;line-height:1.6}
+/* Acid-base tool: equilibrium concentrations under the answer, one species per row. */
+.ab-species{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;margin:12px 0 0;line-height:1.5}
+.ab-species dt{color:var(--muted);white-space:nowrap}
+.ab-species dd{margin:0;font-weight:700}
+@media(max-width:420px){.ab-species{grid-template-columns:minmax(0,1fr)}}

@@ -1346,12 +1346,26 @@
     ],
     "correct": 1,
     "answer": "ב. K⁺ גדול יותר כי n גבוה יותר. בררנות בתעלות אשלגן תלויה גם במספר אטומי החמצן שמקיפים את היון, ולא רק בגודל."
+   },
+   {
+    "id": 12,
+    "type": "mcq",
+    "prompt": "שני יסודות ממחזור 3 יוצרים את התרכובת היונית X₂Y, שבה X מהקבוצה ה־1 ו־Y מהקבוצה ה־16. איך משווים את הרדיוסים של X ו־Y כאטומים נייטרליים, וכפי שהם בתרכובת?",
+    "options": [
+     "אטומים: X < Y; יונים: X < Y",
+     "אטומים: X < Y; יונים: X > Y",
+     "אטומים: X = Y; יונים: X < Y",
+     "אטומים: X > Y; יונים: X > Y",
+     "אטומים: X > Y; יונים: X < Y"
+    ],
+    "correct": 4,
+    "answer": "X הוא Na (191 pm) ו־Y הוא S (104 pm), ולכן כאטומים X גדול מ־Y. בתרכובת Na מאבד אלקטרון והופך Na⁺ (116 pm), ואילו S קולט שני אלקטרונים והופך S²⁻ (170 pm), ולכן בין היונים הסדר מתהפך: X < Y. ארבעת הערכים מטבלאות הקורס."
    }
   ]
  },
  "provenance": {
   "answerAuthority": "independently-computed-not-official",
-  "sourceReferences": "Inorganic Chemistry lesson 9 (slides 30-38) and lesson 10 (slides 4-7), Dr. Hannah-Noa Barad. Supplied privately; source PDFs and slide artwork are not redistributed.",
+  "sourceReferences": "Inorganic Chemistry lesson 9 (slides 30-38) and lesson 10 (slides 4-7), Dr. Hannah-Noa Barad. Supplied privately; source PDFs and slide artwork are not redistributed. Recap lesson 2, Inorganic Chemistry 84102 (Dr. Hannah-Noa Barad), 46 slides, PowerPoint export dated 29 December 2026, sha256 c6fc98db3de1e8f032e7ba387a37f9fdd5403ef49f308b84ea808d0d6e047e12 (third-period X₂Y radii concept check on slide 5). Supplied privately; the deck itself is not redistributed.",
   "verificationSources": [
    "https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties",
    "https://pmc.ncbi.nlm.nih.gov/articles/PMC1989715/",

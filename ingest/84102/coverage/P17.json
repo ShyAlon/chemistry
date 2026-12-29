@@ -22,11 +22,11 @@
  ],
  "semanticReview": {
   "status": "done",
-  "reviewer": "groups-independent-review",
+  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
   "sourceSha256": "6474b134559253bbe186d98259dfd23539a09b4d7315a4ecf6bb53b9c8ef12ea",
-  "contentSha256": "cc6469a95d3478e6d4cd520d2fedfb03db20e71be58016317daf665c8722a74c",
-  "unitMapSha256": "3a262479bb45df31f2d56dc371d34fd388d77a91c34f0f6358447155b254db3f",
-  "figuresSha256": "15bf5e40ba180c7059ba1424bbfaf9b47fef9ac83a2bf7a5a3184bba036adc00",
+  "contentSha256": "eae34834a402702a0f2884b36affc9638330b32ea3758b2b1b97099cf5fdd2f4",
+  "unitMapSha256": "c771f3aa6c9fe027be720b389a7be15d1f3bc02b8fe2775602b889abcd602c76",
+  "topicAssetsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
   "adminPagesAttested": [
    1,
    43
@@ -2197,6 +2197,25 @@
     "worked:17"
    ],
    "rationale": "Reviewed Homework 11 adaptations with original text-based molecular maps, retaining the intended labels, chemistry and source wording discrepancy."
+  },
+  {
+   "id": "a7",
+   "targets": [
+    "theory:P17-t32",
+    "theory:P17-t33",
+    "theory:P17-t34",
+    "theory:P17-t35",
+    "theory:P17-t36",
+    "theory:P17-t37"
+   ],
+   "rationale": "Recap lesson 2 slide 46: the course C-H length and bond-energy table across hybridization, with the unhybridized row. Authored here."
+  },
+  {
+   "id": "a8",
+   "targets": [
+    "theory:P17-t38"
+   ],
+   "rationale": "Recap lesson 2 slide 45: 2-butene as the course cis/trans example, beside the existing figure. Authored here."
   }
  ],
  "supportingSources": [

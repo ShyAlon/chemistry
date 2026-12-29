@@ -1,35 +1,60 @@
-/* Assessment path: one page, one list, one next step. */
+/* Assessment path: one page, one list, one next step.
+   The cards and links take their paint from the tokens below, so the page follows
+   the active theme the way the course cards and the lesson surfaces do. Classic
+   keeps its own values here; a theme only fills the same tokens. */
+:root {
+ --prep-surface:#101827;--prep-card-edge:#28354a;--prep-edge:#243044;--prep-ink:#e8edf6;--prep-quiet:#a4b0c4;
+ --prep-accent:#71e4f4;--prep-accent-ink:#06202a;--prep-hover:#ffffff08;
+ --prep-done:#7ee2b0;--prep-done-edge:#2f5b4c;
+ --prep-cta:#9ce5ee;--prep-cta-ink:#05141d;--prep-cta-edge:#a5edf6;--prep-cta-hover:#c0f7ff;
+}
+@media screen {
+ :root[data-theme='academic'] {
+  --prep-surface:var(--sheet);--prep-card-edge:var(--line);--prep-edge:var(--line);--prep-ink:var(--academic-ink);--prep-quiet:var(--muted);
+  --prep-accent:var(--academic-accent);--prep-accent-ink:#131a20;--prep-hover:#ffffff0f;
+  --prep-done:#8fd8b8;--prep-done-edge:#3f6f5e;
+ }
+ :root[data-theme='scratchpad'] {
+  --prep-surface:var(--sheet);--prep-card-edge:#9a8248;--prep-edge:var(--line);--prep-ink:var(--academic-ink);--prep-quiet:var(--muted);
+  --prep-accent:var(--pad-blue);--prep-accent-ink:#fff;--prep-hover:#0000000a;
+  --prep-done:#1f6b47;--prep-done-edge:#2f7a55;
+  --prep-cta:var(--pad-blue);--prep-cta-ink:#fff;--prep-cta-edge:#203ca5;--prep-cta-hover:#1b3086;
+ }
+}
 .prep-page{max-width:960px}
-.prep-lead{color:var(--muted);font-size:16px;margin:10px 0 0;max-width:62ch}
-.prep-page .topic-hero .eyebrow{white-space:nowrap}
+.prep-lead{color:var(--prep-quiet);font-size:16px;margin:10px 0 0;max-width:62ch}
+.prep-page .topic-hero .eyebrow{white-space:nowrap;color:var(--prep-accent)}
 .prep-continue{display:inline-flex;align-items:center;gap:8px;margin:22px 0 26px}
+.prep-page>.prep-continue{background:var(--prep-cta);border-color:var(--prep-cta-edge);color:var(--prep-cta-ink)}
+.prep-page>.prep-continue:hover:not(:disabled){background:var(--prep-cta-hover)}
+.prep-page>.prep-continue:focus-visible{outline-color:var(--prep-accent)}
 .prep-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.prep-step{padding:0;overflow:hidden}
+.prep-step{padding:0;overflow:hidden;color:var(--prep-ink);background:var(--prep-surface);border-color:var(--prep-card-edge)}
 .prep-step>a{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:16px;padding:14px 18px;color:inherit;text-decoration:none}
-.prep-step>a:hover,.prep-step>a:focus-visible{background:#ffffff08}
-.prep-step-num{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;border:1px solid var(--line);font-size:15px;font-weight:600;color:var(--muted)}
+.prep-step>a:hover,.prep-step>a:focus-visible{background:var(--prep-hover)}
+.prep-step-num{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;border:1px solid var(--prep-edge);font-size:15px;font-weight:600;color:var(--prep-quiet)}
 .prep-step-body{display:grid;gap:4px;min-width:0}
-.prep-step-name{font-size:17px;font-weight:600}
-.prep-step-meta{font-size:13.5px;color:var(--muted)}
-.prep-step-state{font-size:13.5px;color:var(--muted);white-space:nowrap}
-.prep-step-next{border-color:var(--accent)}
-.prep-step-next .prep-step-num{background:var(--accent);border-color:var(--accent);color:#06202a}
-.prep-step-next .prep-step-state{color:var(--accent)}
-.prep-step.done .prep-step-num{border-color:#2f5b4c;color:#7ee2b0}
-.prep-step.done .prep-step-state{color:#7ee2b0}
+.prep-step-name{font-size:17px;font-weight:600;color:var(--prep-ink)}
+.prep-step-meta{font-size:13.5px;color:var(--prep-quiet)}
+.prep-step-state{font-size:13.5px;color:var(--prep-quiet);white-space:nowrap}
+.prep-step-next{border-color:var(--prep-accent)}
+.prep-step-next .prep-step-num{background:var(--prep-accent);border-color:var(--prep-accent);color:var(--prep-accent-ink)}
+.prep-step-next .prep-step-state{color:var(--prep-accent)}
+.prep-step.done .prep-step-num{border-color:var(--prep-done-edge);color:var(--prep-done)}
+.prep-step.done .prep-step-state{color:var(--prep-done)}
 .prep-step-final{border-style:dashed}
 .prep-extras{display:flex;flex-wrap:wrap;gap:8px 22px;margin:24px 0 0;font-size:14px}
-.prep-extras a{color:var(--muted);text-decoration:none}
-.prep-extras a:hover,.prep-extras a:focus-visible{color:var(--accent)}
+.prep-extras a{color:var(--prep-quiet);text-decoration:none}
+.prep-extras a:hover,.prep-extras a:focus-visible{color:var(--prep-accent)}
 /* Inside a step: where you are, and the way on, above the lesson tabs. */
-.prep-strip{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin:0 0 16px;font-size:14px;color:var(--muted)}
-.prep-strip-where bdi{color:var(--accent);font-weight:600}
-.prep-strip-next{color:var(--accent);font-weight:600;text-decoration:none}
+.prep-strip{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;border:1px solid var(--prep-edge);border-radius:14px;padding:10px 16px;margin:0 0 16px;font-size:14px;color:var(--prep-quiet)}
+.prep-strip-where bdi{color:var(--prep-accent);font-weight:600}
+.prep-strip-next{color:var(--prep-accent);font-weight:600;text-decoration:none}
 .prep-strip-next:hover,.prep-strip-next:focus-visible{text-decoration:underline}
 /* The course page: one entry for the assessment, the rest as quiet links. */
 .action-secondary{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:10px 0 0;padding:0;list-style:none;font-size:14px}
-.action-secondary a{color:var(--muted);text-decoration:none}
-.action-secondary a:hover,.action-secondary a:focus-visible{color:var(--accent)}
+.action-secondary a{color:var(--prep-quiet);text-decoration:none}
+.action-secondary a:hover,.action-secondary a:focus-visible{color:var(--prep-accent)}
 @media (max-width:560px){
  .prep-step>a{grid-template-columns:36px 1fr;gap:12px 14px}
  .prep-step-state{grid-column:2}

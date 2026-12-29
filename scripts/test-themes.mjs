@@ -45,6 +45,12 @@ try{
   await click('.avatar-trigger');
  };
  const fits=async label=>assert.ok(await js(`document.documentElement.scrollWidth<=innerWidth+1`),label+' page must not scroll horizontally');
+ // WCAG contrast of every ink selector against the nearest painted paper selector.
+ const readable=(ink,paper)=>js(`(()=>{
+  const l=c=>{const rgb=c.match(/\\d+/g).slice(0,3).map(n=>Number(n)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722};
+  const b=${JSON.stringify(paper)},samples=[...document.querySelectorAll(${JSON.stringify(ink)})];
+  return samples.length>0&&samples.every(el=>{let bg=el.closest(b);while(bg&&getComputedStyle(bg).backgroundColor==='rgba(0, 0, 0, 0)')bg=bg.parentElement;const a=l(getComputedStyle(el).color),z=l(getComputedStyle(bg).backgroundColor);return (Math.max(a,z)+.05)/(Math.min(a,z)+.05)>=4.5});
+ })()`);
  const progress=()=>js(`JSON.stringify(Object.entries(localStorage).filter(([k])=>k.startsWith('spectra-account-progress-v1:')))`);
  await call('Page.enable');await call('Runtime.enable');
  await call('Page.addScriptToEvaluateOnNewDocument',{source:`if(navigator.serviceWorker)navigator.serviceWorker.register=()=>Promise.reject(Error('No service worker in this focused theme test'))`});
@@ -85,6 +91,22 @@ try{
  assert.equal(await js("document.querySelector('article.theory').innerText"),theory,'switching keeps the actual lesson text');
  assert.equal(await progress(),initial,'theme switch does not write learning progress');
  await size(320,780);await fits('Classic lesson at 320px');
+ // The assessment path page builds its own cards and its own strip. They take
+ // the active theme's surface, ink and accent, and Classic keeps its paint.
+ for(const [theme,surface] of [['classic','rgb(16, 24, 39)'],['academic','rgb(26, 34, 42)'],['scratchpad','rgb(255, 253, 244)']]){
+  await choose(theme);
+  for(const width of [320,390,1280]){
+   await size(width,900);await go('course/84102/quiz-2');await shown('.prep-step .prep-step-name');
+   assert.equal(await js("getComputedStyle(document.querySelector('.prep-step')).backgroundColor"),surface,`prep path step cards take the ${theme} surface at ${width}`);
+   assert.ok(await readable('.prep-step-name,.prep-step-meta,.prep-step-state','.prep-step'),`prep path step text meets 4.5:1 on ${theme} at ${width}`);
+   assert.ok(await readable('.prep-lead,.prep-page .topic-hero .eyebrow,.prep-extras a','.prep-page'),`prep path intro, eyebrow and links meet 4.5:1 on ${theme} at ${width}`);
+   assert.ok(await readable('.prep-continue','.prep-continue'),`prep path button meets 4.5:1 on ${theme} at ${width}`);
+   await fits(`prep path ${theme} at ${width}`);await shot(`chemistry-${theme}-prep-path-${width}`);
+  }
+  await size(390,880);await go('course/84102/P13');await shown('.prep-strip .prep-strip-next');
+  assert.ok(await readable('.prep-strip-where,.prep-strip-next','.prep-strip'),`prep step strip meets 4.5:1 on ${theme}`);
+  await fits(`prep strip ${theme} at 390`);await shot(`chemistry-${theme}-prep-strip-390`);
+ }
  await choose('academic');await js('window.__setStubUser(null)');await shown('.auth-form');
  assert.equal(await js("document.querySelector('.landing-name').textContent"),'Chemistry');
  await size(390,850);await shot('chemistry-academic-sign-in-phone');

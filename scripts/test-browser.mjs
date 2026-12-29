@@ -15,6 +15,7 @@ import {bidiElement} from '../src/bidi-react.js';
 import {DisplayMath} from '../src/scientific-text.js';
 import {loadStyles} from './lib/load-styles.mjs';
 import {TOOL_LINKS} from '../src/tool-links.js';
+import {isReviewTopic} from '../src/prep-paths.js';
 
 // Real Chromium, local build only: no external network, models, databases or accounts.
 const root=path.resolve(new URL('..',import.meta.url).pathname);
@@ -846,8 +847,8 @@ try{
  assert.equal(Object.keys(persisted['84102~P11'].answers).length,6);assert.equal(Object.keys(persisted['84102~P12'].answers).length,20);
  assert.ok(Object.values(persisted['84102~P11'].answers).every(a=>a.correct));assert.ok(Object.values(persisted['84102~P12'].answers).every(a=>a.correct));
  await call('Page.navigate',{url:origin+'/chemistry/index.html#/course/84102'});await ready('.topic-grid');
- assert.equal(await js(`document.querySelectorAll('.topic-card').length`),data.courses.find(c=>c.id==='84102').topics.length);
- assert.equal(await js(`document.querySelectorAll('.topic-card.completed').length`),2);
+ assert.equal(await js(`document.querySelectorAll('.topic-card').length`),data.courses.find(c=>c.id==='84102').topics.filter(t=>!isReviewTopic('84102',t.id)).length);
+ assert.equal(await js(`document.querySelectorAll('.topic-card.completed').length`),1,'the completed review topic is not in the lesson map');
  await shot('recap-course-progress-390');
  console.log('Inorganic recap checks passed: 36 topic/viewports, source mapping, new diagrams/solutions at 320/390/1280, all 26 answers marked via UI, P11/P12 complete after reload and existing P7/P3 answers unchanged.');
  for(const width of [1280,1000,820,390,320]){

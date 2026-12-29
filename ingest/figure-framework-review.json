@@ -4,35 +4,51 @@
  "authoredBy": [
   "agent-01MAYSBYA20B175TFG3FXT36BH"
  ],
- "frameworkSha256": "cdafdc7f92d3c76c5ef3776698336256ead8aeea64a0c253dc6225121d0d5c67",
+ "frameworkSha256": "d8d3653f7f278258f383540cb368b5976b3027c6409dd3790bc4032cc63ed2bb",
  "evidence": {
-  "baseCommit": "b5b28e6b0894ddcf551c72a34e282b0891f1fded",
-  "sourceTree": "c07d7c2c9796016d2eb4b57740ab19ff9b45beaf",
-  "sourcePatchSha256": "5ef6230c911c3bf3e96818e4e2628ff5c3e30fd83b4a79dce7bbc60d4d488fd7",
-  "reportRef": "ss14-ss15-framework-independent-20261228-2145",
+  "baseCommit": "1c3c77ec73e8d1e01d2af773156ee9f2ebf37ea4",
+  "sourceTree": "9bb19dac4022751e07cbc801fc0ced1d596d7d2f",
+  "sourcePatchSha256": "f5d4ed9e234fa29d63aeb307f7c7b4bc1a4b594cba25f6cb9c6dee3f2f971141",
+  "reportRef": "prep-paths-framework-independent-20261229-1240",
   "scope": "Exact SS14 and SS15 review topics on live main: surface energy, grain boundaries and grain size, and the mechanical-properties topic on bond elasticity, slip systems and the four strengthening mechanisms, with two original schematic figures each, three worked answers and ten and eleven original multiple-choice questions per topic, and a notes-and-transcript coverage map per topic whose source pages are a private notes DOCX and a private automatic lecture transcript. Independent figure-framework approval only; not publication or release approval.",
-  "contract": "Independent exact replay of the supplied diff on b5b28e6 and a byte-identical portable proof verified 202 bound framework inputs with framework digest cdafdc7f92d3c76c5ef3776698336256ead8aeea64a0c253dc6225121d0d5c67. Fresh Chromium figure-control contract passed on an earlier revision of the same figure code: 83 shared figures, 88 interactive placements on 111 authored routes, 239 diagram response checks and 7 custom lesson reveals, with touch, keyboard, zoom and fixed-clock transport. The four new figures are schematic and correctly outside the interactive set, and TopicFigure.jsx registers both new modules and adds both ids to the schematic-note list.",
-  "focused": "Independent audit of the bound change. Source binding: both private files hash as the map records them (notes DOCX 048f66cf..., transcript 88da50cc...), and all four page fingerprints reproduce from the pinned files under the written rule - page 1 3b36f738 (21 Dec paragraph through the one before Metallurgy), page 2 087e7bf5 (Metallurgy through the 'Action items' paragraph), page 3 the transcript's own sha256. Semantic check of both maps: each unit label was read against its source section and its targets; the ionic-defect unit has a lesson block (t36) that states Schottky, Frenkel and charge neutrality, and the metallurgy, colour-centre and boundary-precipitate items are corrected. Science: I re-solved every worked answer and quiz key in both topics - 488/1000 = 48.8% and 5,988,008/1e9 = 0.599%, sigma 250 MPa, epsilon 0.002, E 125 GPa, planar densities 4/(sqrt3 a^2) = 17.8 and 2/a^2 = 15.4 per nm^2 with ratio 2/sqrt3, FCC 111 / BCC 110 / SC 100 and 4x3 = 12 slip systems - and checked the transcript's garbles: the slip-plane framing is quoted as the lecture's wording and then given the correct shortest-translation reason, solution versus precipitation hardening is separated in t41, and fatigue and resonance are kept apart in t43. Figures: a mechanical overlap check (every text getBBox against every line, sampled path, polygon, circle and content rect in the same SVG) returns zero collisions on all four figures at 1280, and the pixel renders confirm it: panel titles clear the atoms, the grain-boundary lines stop above the bottom caption, the arrow label clears the arrowhead, the (111) label sits off the cube, and the r0 labels sit under or beside their own dotted marker lines in both panels while the repulsion label sits in the positive-force region of the force panel. Residual, site-level and not introduced here: at 320 and 390 the shared zoom button covers the panel title of ss14-grain-size and ss15-slip and the zero-energy label of ss15-bond; the same button covers figure text on other topics. At 1280 there is no such overlap.",
+  "contract": "Independent exact replay of the supplied diff on 1c3c77ec produced tree 9bb19dac, and a portable tree proof generated on that checkout verifies against it: 203 bound framework inputs, 0 binding errors, framework digest d8d3653f. Against the previous signed tree c56601ea the only file that differs is scripts/test-practice.mjs, which is not a bound input, so no bound input moved at any point in this lane and the digest the author reported reproduces independently. The changed bound inputs of the original patch remain src/main.jsx, src/prep-paths.js and src/search-documents.js; no figure module, figure style, figure data file or topic figure set changed in any revision of this lane. The browser test change widens the practice entry selector to the chip and the secondary link and asserts the course page still links practice; it touches no rendered code. A fresh Chromium figure-control contract passed on this tree: 83 shared figures, 88 interactive placements on 111 authored routes, 239 diagram response checks and 7 custom lesson reveals, with touch, keyboard, zoom and fixed-clock transport.",
+  "focused": "Independent audit of the new tree and re-verification of the rendered surface. The figures this lane signed are byte-identical across every tree in this lane (c07d7c2c, a72f4f0b, c56601ea, 9bb19dac), so the earlier mechanical overlap result carries, and fresh renders of figure-bearing routes on this tree (the P18 final step and the P13 first step at 1280, 390 and 320) show them painting inside their cards with no console exception. Re-rendered at all three widths and re-read: the meta line carries only the question count (11, 6, 21, 24, 20, 8) with no worked-count zero anywhere on the path page, the opening line is a full sentence matching what the steps do, and the eyebrow sits on one line at 1280 through a rule scoped to .prep-page so no other route is repainted. The 7 steps stay in order and end in the ★ בוחן מסכם card with step 1 marked 'ממשיכים כאן', the map shows 16 topics without the two review topics, CourseActions shows one primary chip plus secondary links, and the four extras links are unchanged. No residual defect on the new strings or on the rendered pages.",
   "captures": [
    {
-    "name": "SS14-fig1-1280.png",
-    "sha256": "20dcb66f5f979d3c16721a63e8aff8fcae7122a2f3909cf1c3f21375aed5e688"
+    "name": "path-1280.png",
+    "sha256": "e09534a2be5394bbee5f358b57b340bd89659bf9e74161b27792484e194b7102"
    },
    {
-    "name": "SS14-fig2-1280.png",
-    "sha256": "950da9e504fafad91fe102aac0304fb4efaf836f11eaad9f247cc4a4010be080"
+    "name": "step1-1280.png",
+    "sha256": "e7a0d89f341e583b9261f2c0c2aa1edd2190b18f3c7c68169cc5abb9231518a5"
    },
    {
-    "name": "SS15-fig1-1280.png",
-    "sha256": "f8218e7550f05528b65f314f5891a39cb7b8e8f387b9c066549e86771528241e"
+    "name": "final-1280.png",
+    "sha256": "7f6bbf4035b3b225e49fb2ac2a83e56c450399b5010ba1009268fa69a4003ffb"
    },
    {
-    "name": "SS15-fig2-1280.png",
-    "sha256": "8b303b3c32c82b39c5a2098a502b4bca06ac17286a8d456d7c9ff2e33ba4734f"
+    "name": "path-390.png",
+    "sha256": "fc5799076d2cd47a9d41f18c836de951865e7b8aa420a078a070f2f06608e982"
    },
    {
-    "name": "SS15-fig1-320.png",
-    "sha256": "19f5f9deb752d0c3002b39e8573deb4f7e33e77f96a3041f2f3d02b111c9620a"
+    "name": "step1-390.png",
+    "sha256": "2f00875a77a2f4a526227cf29226fe12652d59e1bb376fa6c3e7e9b66f66adc5"
+   },
+   {
+    "name": "final-390.png",
+    "sha256": "5236ab3012974fcc309e9b57042c58df5b33f406b3293a0778bf0afdb335070e"
+   },
+   {
+    "name": "path-320.png",
+    "sha256": "9997aa90f6ffb82d16c0abc0c013e40eeddc9493e8428806bfc23c865ab4b1fa"
+   },
+   {
+    "name": "step1-320.png",
+    "sha256": "5c352c179a369e7b2aa114c0ad0655ad291bf6e799f9919edbf78bc81f00a4e5"
+   },
+   {
+    "name": "final-320.png",
+    "sha256": "1127c2361bc09e187cbcbf5604ceaceedc0f5d3bc3ba59e11cbded7664167039"
    }
   ]
  }

@@ -8,6 +8,7 @@ import {pages as referencePages} from '../src/reference-pages.js';
 import {glossaryDocs} from '../src/glossary-data.js';
 import {solidStateQuiz2Docs} from '../src/solid-state-quiz2.js';
 import {inorganicPrepDocs} from '../src/inorganic-quiz-prep.js';
+import {prepPathDocs} from '../src/prep-paths.js';
 
 const catalogue=structuredClone(catalogueSource);
 const PRACTICE_ROUTES=['course/84102/practice','course/84101/practice'];
@@ -31,7 +32,7 @@ test('index covers every course, topic, glossary term, paper, practice and refer
  const routes=new Set(docs.map(d=>d.route));
  const topics=catalogue.courses.reduce((n,c)=>n+c.topics.length,0);
  const terms=glossaryDocs();
- assert.equal(docs.length,topics+catalogue.courses.length+papers.length+PRACTICE_ROUTES.length+referencePages.length+terms.length+solidStateQuiz2Docs().length+inorganicPrepDocs().length);
+ assert.equal(docs.length,topics+catalogue.courses.length+papers.length+PRACTICE_ROUTES.length+referencePages.length+terms.length+solidStateQuiz2Docs().length+inorganicPrepDocs().length+prepPathDocs().length);
  for(const c of catalogue.courses){
   assert.ok(routes.has('course/'+c.id));
   for(const t of c.topics)assert.ok(routes.has('course/'+c.id+'/'+t.id));

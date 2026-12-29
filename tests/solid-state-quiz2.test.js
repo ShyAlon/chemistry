@@ -87,7 +87,8 @@ test('course exercise index links each question to its actual guide route and gl
   const matches=guide.theory[section.id].filter(b=>['Normal','Callout'].includes(b.style)&&!b.layout&&!b.table).flatMap(b=>conceptMatches(b.text,'solid-state'));
   assert.ok(matches.some(m=>m.slug),'real glossary matches in '+section.id);
  }
- assert.equal(searchSite('בוחן 2')[0].route,solidStateQuiz2Route);
+ // Two courses now carry a quiz 2 path, so the query must still return the solid-state guide.
+ assert.ok(searchSite('בוחן 2').some(doc=>doc.route===solidStateQuiz2Route));
 });
 
 test('the two diffraction tables use the synthetic dataset and the plane table solves each indexed plane',()=>{

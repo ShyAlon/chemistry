@@ -22,7 +22,7 @@
    },
    {
     "style": "Normal",
-    "text": "השאלות כאן נכתבו עבור האתר לפי הכללים שבחומרי התרגול. הן אינן שאלות הבוחן, אין להן מפתח רשמי, ומטרתן לבדוק שהופעל הכלל הנכון – לא לחזות מה יופיע.",
+    "text": "השאלות כאן נכתבו עבור האתר לפי הכללים שבחומרי התרגול. אחת עשרה השאלות שמופיעות בחומרי התרגול נפתרות כאן שלב אחר שלב, והתשובות הושוו לתשובות המתרגל בגרסה המעודכנת של החומרים מ־29 בדצמבר 2026. ארבעים השאלות האמריקאיות בסוף הנושא נכתבו באתר ואין להן מפתח רשמי. אף אחת מהשאלות אינה שאלת הבוחן, והמטרה היא לבדוק שהופעל הכלל הנכון – לא לחזות מה יופיע.",
     "emphasis": false,
     "enrich": true,
     "id": "P18-t03"
@@ -696,7 +696,7 @@
    },
    {
     "style": "Normal",
-    "text": "סדר קשר: BO = (אלקטרוני קושר − אלקטרוני אנטי־קושר)/2. סדר קשר 0 פירושו שהחלקיק אינו קיים. ככל שסדר הקשר גבוה יותר, הקשר חזק וקצר יותר.",
+    "text": "סדר קשר: BO = (אלקטרוני קושר − אלקטרוני אנטי־קושר)/2. סדר קשר 0 פירושו שהחלקיק אינו קיים. ככל שסדר הקשר גבוה יותר, הקשר חזק וקצר יותר. יינון: הסרת אלקטרון מרמה קושרת מורידה את סדר הקשר בחצי, והסרת אלקטרון מרמה אנטי־קושרת מעלה אותו בחצי. לכן בשאלת יינון קודם מזהים מהי הרמה המאוכלסת הגבוהה ביותר בכל חלקיק, ורק אחר כך מחשבים שוב.",
     "emphasis": false,
     "enrich": true,
     "id": "P18-t60"
@@ -1741,13 +1741,13 @@
  },
  "provenance": {
   "answerAuthority": "independently-computed-not-official",
-  "sourceReferences": "TA review deck for Inorganic Chemistry quiz 2, 31 pages, PowerPoint export dated 27 December 2026, sha256 c33ca5cf88566f59e989ec9a7a630ad44f58b6797e24e162156a511b9e1bd082. Supplied privately; the deck itself is not redistributed.",
+  "sourceReferences": "TA review deck for Inorganic Chemistry quiz 2, 31 pages, PowerPoint export dated 27 December 2026, sha256 c33ca5cf88566f59e989ec9a7a630ad44f58b6797e24e162156a511b9e1bd082; the lesson structure here was built from that version. Reissued 29 December 2026 as a 43-page export, sha256 a01755e086f646a7108f6d9a64987d767ca7b114c094169f037ce1f6982ef4b1, which adds the TA answer slides for the eleven questions, splits the shape table into two slides and moves each question next to its section. The eleven worked answers here were compared on 29 December 2026 against those answer slides and agree with all eleven. Supplied privately; the deck itself is not redistributed.",
   "verificationSources": [
    "https://openstax.org/books/chemistry-2e/pages/6-5-periodic-variations-in-element-properties",
    "https://openstax.org/books/chemistry-2e/pages/7-5-strengths-of-ionic-and-covalent-bonds",
    "https://openstax.org/books/chemistry-2e/pages/7-6-molecular-structure-and-polarity",
    "https://openstax.org/books/chemistry-2e/pages/8-4-molecular-orbital-theory"
   ],
-  "edition": "inorganic-quiz2-deck-2026-12-28"
+  "edition": "inorganic-quiz2-deck-2026-12-29"
  }
 }

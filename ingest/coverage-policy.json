@@ -61,12 +61,26 @@
    ]
   },
   "84102/P9": {
-   "roots": ["figures.jsx", "figures-84102-visual.jsx", "style.css"],
-   "extraFiles": ["package.json", "package-lock.json"]
+   "roots": [
+    "figures.jsx",
+    "figures-84102-visual.jsx",
+    "style.css"
+   ],
+   "extraFiles": [
+    "package.json",
+    "package-lock.json"
+   ]
   },
   "84102/P10": {
-   "roots": ["figures.jsx", "figures-84102-visual.jsx", "style.css"],
-   "extraFiles": ["package.json", "package-lock.json"]
+   "roots": [
+    "figures.jsx",
+    "figures-84102-visual.jsx",
+    "style.css"
+   ],
+   "extraFiles": [
+    "package.json",
+    "package-lock.json"
+   ]
   },
   "84102/P13": {
    "roots": [
@@ -177,8 +191,15 @@
    ]
   },
   "general-chemistry-2/E8": {
-   "roots": ["figures.jsx", "style.css", "figures-gc2-visual-e8.jsx"],
-   "extraFiles": ["package.json", "package-lock.json"]
+   "roots": [
+    "figures.jsx",
+    "style.css",
+    "figures-gc2-visual-e8.jsx"
+   ],
+   "extraFiles": [
+    "package.json",
+    "package-lock.json"
+   ]
   },
   "general-chemistry-2/E9": {
    "roots": [
@@ -259,6 +280,24 @@
     "figures-gc2-visual-e11.jsx",
     "figures-gc2-visual-e11b.jsx",
     "figures-gc2-visual-kinetics.jsx"
+   ],
+   "extraFiles": [
+    "package.json",
+    "package-lock.json"
+   ]
+  },
+  "solid-state/SS14": {
+   "roots": [
+    "figures-ss14.jsx"
+   ],
+   "extraFiles": [
+    "package.json",
+    "package-lock.json"
+   ]
+  },
+  "solid-state/SS15": {
+   "roots": [
+    "figures-ss15.jsx"
    ],
    "extraFiles": [
     "package.json",

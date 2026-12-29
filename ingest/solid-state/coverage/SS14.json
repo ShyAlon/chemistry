@@ -1,0 +1,312 @@
+{
+ "schema": 2,
+ "course": "solid-state",
+ "topic": "SS14",
+ "source": {
+  "sha256": "1325212a189a1209ee5b7ce2d268edf01c71a705e5797f5a10e52bed39e13203",
+  "kind": "notes-docx",
+  "pageCount": 3,
+  "locatorScheme": "notes-section: page 1 is the '21 Dec 2026' section of Shy's exported notes DOCX up to the paragraph 'Metallurgy'; page 2 is the rest of that section to its last paragraph; page 3 is the automatic lecture transcript of 28 Dec 2026. The DOCX has no slide pages, so a page fingerprint is a byte-exact slice hash of the pinned file itself, which needs no text extraction: split word/document.xml on '</w:p>', take the page's paragraphs in document order, re-append '</w:p>' to each, concatenate, encode UTF-8, sha256. The independent reviewer's text extraction of the same ranges gives different values because the extraction differs, not the boundaries (their page 2 is 1f1e092bf5a7b230eee2c7987269dbad7d306815f46f12a9581aa8545c6bea63); the slice values recorded here reproduce from the pinned DOCX with the rule above alone. Page 3 is the whole transcript file, so its fingerprint is the file's own sha256. Neither file is committed; only their hashes are. Page 2 of the notes is shared with SS15.",
+  "files": [
+   {
+    "file": "Shy solid state notes export 2026-12-28.docx",
+    "sha256": "048f66cf9045ea2679ba531f2c73011d5f888462649713f7f3c7814ce2d25d5b",
+    "pages": "1-2",
+    "firstPage": 1
+   },
+   {
+    "file": "Solid State lecture transcript 2026-12-28 (automatic).txt",
+    "sha256": "88da50cc9215833f904d9a15a96f9ccc2fb79e0c0b523cfa626e3e40e77593aa",
+    "pages": "1-1",
+    "firstPage": 3
+   }
+  ]
+ },
+ "authoredBy": [
+  "agent-01MAYSBYA20B175TFG3FXT36BH"
+ ],
+ "semanticReview": {
+  "status": "done",
+  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
+  "sourceSha256": "1325212a189a1209ee5b7ce2d268edf01c71a705e5797f5a10e52bed39e13203",
+  "contentSha256": "6b468102b4b893b2f022aa7ae44e8f5162d7d82cb34e3b6e7bab47de105afe7b",
+  "unitMapSha256": "7c3db3f4cf45771dffde50c61e8c86f521bb25faffa4aabdadb35495412598f7",
+  "topicAssetsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "adminPagesAttested": []
+ },
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "3b36f738dac601cb6628eb32b420f81a196d2a468c46d8e29eea59dd2f032177",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "סיווג פגמים: זיהומים, סימום וסגסוג, ואחר כך 0D עד 3D",
+     "targets": [
+      "theory:SS14-t31"
+     ]
+    },
+    {
+     "id": "p01.u2",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "דוגמאות סגסוג: Mg ב-Al, Ni ב-Au, C ב-Fe, H ב-LaNi5",
+     "targets": [
+      "theory:SS14-t32"
+     ]
+    },
+    {
+     "id": "p01.u3",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "אנרגיית יצירת אתר ריק, ולכן לפני השטח אנרגיה גבוהה; ב-FCC נדרשים 12 קשרים",
+     "targets": [
+      "theory:SS14-t06"
+     ]
+    },
+    {
+     "id": "p01.u4",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "פגמים יוניים: שוטקי ופרנקל עם שמירה על ניטרליות מטען",
+     "targets": [
+      "theory:SS14-t36"
+     ]
+    },
+    {
+     "id": "p01.u5",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "ממשק הוא פני שטח פנימיים, ולפני השטח אנרגיה גבוהה",
+     "targets": [
+      "theory:SS14-t05",
+      "theory:SS14-t08"
+     ]
+    },
+    {
+     "id": "p01.u6",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "גבולות גרעין; פגמים מהיקשרות: חלל, צבר זיהומים ומשקעים מבוקרים",
+     "targets": [
+      "theory:SS14-t18",
+      "theory:SS14-t33"
+     ]
+    },
+    {
+     "id": "p01.u7",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "נקע הוא פגם קווי שמאפשר עיוות בלי לגזור מישור שלם",
+     "targets": [
+      "theory:SS14-t21"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "087e7bf5dc7be0dab09e2bf01ff881e7857b9fec151f598a8014190ad41733b7",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "claim",
+     "disposition": "adapted",
+     "label": "מטלורגיה בשני צדדים: כימי מהעפר למתכת ופיזי של שינוי צורה",
+     "targets": [
+      "theory:SS14-t27"
+     ],
+     "rationale": "מסגרת המטלורגיה שבהערה משמשת רק כדי להסביר שליטה בגודל גרעין; הנושא עצמו אינו עוסק בהפקת מתכת."
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "88da50cc9215833f904d9a15a96f9ccc2fb79e0c0b523cfa626e3e40e77593aa",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "אטום בפנים ב-FCC עם 12 שכנים, ובפני השטח פחות, ולכן קשרים תלויים",
+     "targets": [
+      "theory:SS14-t06"
+     ]
+    },
+    {
+     "id": "p03.u2",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "תגובתיות פני שטח: קטליזה מול קורוזיה, וחומר ננו עם הרבה פני שטח",
+     "targets": [
+      "theory:SS14-t09",
+      "theory:SS14-t11"
+     ]
+    },
+    {
+     "id": "p03.u3",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "פני שטח מתמלאים בקבוצות פונקציונליות או בחמצן",
+     "targets": [
+      "theory:SS14-t10"
+     ]
+    },
+    {
+     "id": "p03.u4",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "גביש יחיד מול רב־גביש, וההבדל בין גרעינים הוא כיוון הסריג",
+     "targets": [
+      "theory:SS14-t13",
+      "theory:SS14-t14"
+     ]
+    },
+    {
+     "id": "p03.u5",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "התכונות הנמדדות ברב־גביש הן ממוצע, קבוע כל עוד ההרכב וגודל הגרעין לא משתנים",
+     "targets": [
+      "theory:SS14-t15"
+     ]
+    },
+    {
+     "id": "p03.u6",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "גביש יחיד הוא שלמות יקרה",
+     "targets": [
+      "theory:SS14-t16"
+     ]
+    },
+    {
+     "id": "p03.u7",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "בגבול גרעין הקשרים בכיוונים שונים ולכן פחות מסודרים",
+     "targets": [
+      "theory:SS14-t18"
+     ]
+    },
+    {
+     "id": "p03.u8",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "דיפוזיה מהירה לאורך גבולות, והשפעה אפשרית על מוליכות חשמלית",
+     "targets": [
+      "theory:SS14-t19",
+      "theory:SS14-t20"
+     ]
+    },
+    {
+     "id": "p03.u9",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "גבולות עוצרים נקעים: גרעין קטן חזק, גרעין גדול משיך",
+     "targets": [
+      "theory:SS14-t21",
+      "theory:SS14-t23",
+      "theory:SS14-t24"
+     ]
+    },
+    {
+     "id": "p03.u10",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "אפשר לשלוט בגודל הגרעין בתהליכים תרמיים",
+     "targets": [
+      "theory:SS14-t27"
+     ]
+    },
+    {
+     "id": "p03.u11",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "החיפוש אחר חומרים ננו־גבישיים לחוזק",
+     "targets": [
+      "theory:SS14-t28"
+     ]
+    },
+    {
+     "id": "p03.u12",
+     "kind": "claim",
+     "disposition": "covered",
+     "label": "בחירת חומר לפי שימוש: לעיצוב צריך משיכות, ולכן גם לחוזק יש מחיר",
+     "targets": [
+      "theory:SS14-t26"
+     ]
+    },
+    {
+     "id": "p03.u13",
+     "kind": "claim",
+     "disposition": "adapted",
+     "label": "מרכז צבע: אתר ריק עם אלקטרון, ולא דוגמת הבורון ביהלום",
+     "targets": [
+      "theory:SS14-t37"
+     ],
+     "rationale": "השיעור מלמד את מרכז הצבע כפגם שנותן צבע; דוגמת הבורון ביהלום נשמטה כדי לא להוסיף דוגמה בלי מקור מדויק."
+    }
+   ]
+  }
+ ],
+ "lessonAdditions": [
+  {
+   "id": "a01",
+   "targets": [
+    "theory:SS14-t02",
+    "theory:SS14-t03"
+   ],
+   "rationale": "פתיח שמסביר מהיכן הנושא ושהוא נבנה מהערות והרצאה בלי שקופיות, ושאלות מקוריות."
+  },
+  {
+   "id": "a02",
+   "targets": [
+    "theory:SS14-t07",
+    "theory:SS14-t25"
+   ],
+   "rationale": "שני איורים מקוריים של האתר: אטום פנים מול אטום פני שטח, וגרעין קטן מול גרעין גדול. אינם שקופיות."
+  },
+  {
+   "id": "a03",
+   "targets": [
+    "theory:SS14-t29"
+   ],
+   "rationale": "אזהרה עצמאית מפני המסקנה שגרעין קטן תמיד עדיף; ההרצאה לא ניסחה אותה."
+  },
+  {
+   "id": "a04",
+   "targets": [
+    "theory:SS14-t35"
+   ],
+   "rationale": "סיום שמפנה לנושא ההמשך ומסביר מה נשאר מחוץ לנושא הזה."
+  },
+  {
+   "id": "a05",
+   "targets": [
+    "worked:1",
+    "worked:2",
+    "worked:3"
+   ],
+   "rationale": "שלושה תרגילים מקוריים: חלק האטומים בפני השטח, השוואת שתי דגימות, וחישול מול מודול יאנג."
+  },
+  {
+   "id": "a06",
+   "targets": [
+    "quiz:1",
+    "quiz:2",
+    "quiz:3",
+    "quiz:4",
+    "quiz:5",
+    "quiz:6",
+    "quiz:7",
+    "quiz:8",
+    "quiz:9",
+    "quiz:10"
+   ],
+   "rationale": "עשר שאלות אמריקאיות מקוריות לבדיקת ההבנה; אינן שאלות של הבוחן."
+  }
+ ]
+}

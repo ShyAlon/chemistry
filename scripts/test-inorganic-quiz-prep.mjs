@@ -115,7 +115,7 @@ try{
   await js(`document.querySelector('.iqp-submit').click()`);await until(`!!document.querySelector('.iqp-question .feedback.correct')`);await noOverflow('question '+q.id);
   await proof.check(f=>f.key.startsWith('practice/'+q.id+'/'),'practice feedback '+q.id);
  }
- assert.ok(await js(`document.querySelector('.quiz-progress').textContent.includes('42 מתוך 42')`));
+ assert.ok(await js(`document.querySelector('.quiz-progress').textContent.includes('46 מתוך 46')`));
  await js(`document.querySelector('.avatar-trigger').click()`);await until(`!!document.querySelector('.theme-setting select')`);
  await js(`(()=>{const s=document.querySelector('.theme-setting select');s.value='scratchpad';s.dispatchEvent(new Event('change',{bubbles:true}));})()`);await until(`document.documentElement.dataset.theme==='scratchpad'`);await js(`document.querySelector('.avatar-trigger').click()`);
  await route('quiz-prep/practice/13');await until(`!!document.querySelector('.iqp-question[data-question="13"] .feedback.correct')`);await noOverflow('Scratchpad question 13');
@@ -135,5 +135,5 @@ try{
  await call('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});await reloadDocument(call,js);await until(`!!document.querySelector('#iqp-chapter')&&document.querySelector('#iqp-chapter').value==='valence-bond'`);
  await route('quiz-prep/bond-types');await until(`!!document.querySelector('#iqp-orbitals')`);await route('quiz-prep/enthalpy');await until(`document.querySelector('#iqp-chapter')?.value==='enthalpy'&&!!document.querySelector('[data-prep-figure] svg')`);
  assert.equal(await js(`localStorage.getItem('spectra-account-progress-v1:stub-learner:cache')`),progress,'preparation never changes account scores');assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
- console.log('INORGANIC PREP PASSED: 12 chapters at 320/390/1280; 29 worked examples; 42 graded questions; all 9 overlap cases; native pills/tooltips; local delta glossary; SVG bounds; lesson/exercise links; real offline reload; unchanged account progress.');
+ console.log('INORGANIC PREP PASSED: 12 chapters at 320/390/1280; 29 worked examples; 46 graded questions; all 9 overlap cases; native pills/tooltips; local delta glossary; SVG bounds; lesson/exercise links; real offline reload; unchanged account progress.');
 }finally{ws?.close();chrome.kill('SIGKILL');server.closeAllConnections();await new Promise(r=>server.close(r));await rm(profile,{recursive:true,force:true,maxRetries:5,retryDelay:100})}

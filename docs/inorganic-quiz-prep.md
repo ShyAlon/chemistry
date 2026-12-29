@@ -1,6 +1,6 @@
 # Inorganic quiz preparation
 
-The guide lives at `#course/84102/quiz-prep`, linked from the inorganic course actions, relevant lessons, and exercise sheets. It contains 12 chapters, 29 worked examples with revealable solutions, 42 graded questions, a glossary, a recall sheet, and a nine-case orbital-overlap classifier. Search indexes chapters, question prompts without the answers, and local glossary entries.
+The guide lives at `#course/84102/quiz-prep`, linked from the inorganic course actions, relevant lessons, and exercise sheets. It contains 12 chapters, 29 worked examples with revealable solutions, 46 graded questions, a glossary, a recall sheet, and a nine-case orbital-overlap classifier. Search indexes chapters, question prompts without the answers, and local glossary entries.
 
 ## Teaching emphasis
 
@@ -9,6 +9,12 @@ The standalone valence-bond primer begins with the distinction between an orbita
 The bond-types chapter compares σ, π, and δ relative to an explicitly defined internuclear axis. It explains symmetry, nodal planes containing the axis, orientation, energy matching, phase, overlap, occupancy, and the distinction between bonding and antibonding. Ten questions and nine interactive orbital pairs reinforce those distinctions. Delta bonding is an extension, explicitly separated from the course's core σ/π coverage. Hypervalent sp³d labels are identified as the course's formal model rather than proof of d-orbital participation.
 
 Four SVG teaching illustrations supplement existing native course figures: electron pairing, overlap symmetry, an energy ledger, and heat flow. No publisher images or private course PDFs are bundled.
+
+## Recap lesson 2 fold-in
+
+The recap-2 additions audited in [inorganic-recap-2.md](inorganic-recap-2.md) are carried into the guide rather than restated as course references. The C-H bond-length and bond-energy table with its "more s character means shorter and stronger" conclusion sits in `hybridization`; 2-butene joins the cis/trans condition in `bond-types`; the charged-rod demonstration with the dielectric constants of water and acetone is in `dipoles`; the note that every material is diamagnetic to some degree and that unpaired electrons make paramagnetism dominate is in `molecular-orbitals`; and the atom-versus-ion ordering of an X2Y compound is in `radii`. Four practice questions cover the deck's concept checks (X2Y radii, the N2O Lewis structure, the SO2/NO2- geometry pair, allene), written for the guide and answered from the same tables and electron counts.
+
+Practice answers, scores and drafts stay temporary component state, so these questions are not part of the published quiz catalogue and add no saved-progress IDs.
 
 ## Source scope
 

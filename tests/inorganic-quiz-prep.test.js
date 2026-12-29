@@ -14,7 +14,7 @@ const allBlocks=[...Object.values(guide.chapters).flatMap(c=>[...c.blocks,...c.e
 test('the supplied scope has a native complete path, including latest thermodynamics and the requested VB emphasis',()=>{
  assert.equal(inorganicPrepChapters.length,12);
  assert.deepEqual(Object.keys(guide.chapters).sort(),inorganicPrepChapters.map(c=>c.id).sort());
- assert.deepEqual(guide.questions.map(q=>q.id),Array.from({length:42},(_,i)=>i+1));
+ assert.deepEqual(guide.questions.map(q=>q.id),Array.from({length:46},(_,i)=>i+1));
  assert.equal(Object.values(guide.chapters).reduce((n,c)=>n+c.examples.length,0),29);
  for(const c of inorganicPrepChapters){
   assert.ok(guide.chapters[c.id].blocks.length>=10,c.id);
@@ -27,6 +27,7 @@ test('the supplied scope has a native complete path, including latest thermodyna
  assert.ok(guide.chapters['valence-bond'].blocks.length>=20);
  assert.equal(guide.questions.filter(q=>q.chapter==='valence-bond').length,6);
  assert.equal(guide.questions.filter(q=>q.chapter==='bond-types').length,10);
+ for(const [id,n] of [['radii',3],['lewis',3],['geometry',4],['hybridization',4]])assert.equal(guide.questions.filter(q=>q.chapter===id).length,n,id);
  const thermo=JSON.stringify([guide.chapters.enthalpy,guide.chapters.entropy]);
  for(const phrase of ['אנתלפיית היווצרות','חוק הס','החוק השלישי','אנטרופיה','מצבי צבירה'])assert.ok(thermo.includes(phrase));
  for(const id of ['P13','P11','P14','P15','P16','P17'])assert.ok(inorganicPrepForTopic(id).length);
@@ -34,7 +35,7 @@ test('the supplied scope has a native complete path, including latest thermodyna
 
 test('all search destinations parse as native routes and invalid question/child paths fail',()=>{
  for(const doc of inorganicPrepDocs())assert.ok(parseInorganicPrepRoute(doc.route),doc.route);
- for(const bad of ['practice/0','practice/43','practice/01','practice/1/extra','radii/extra','unknown','terms/../radii'])assert.equal(parseInorganicPrepRoute(inorganicPrepRoute+'/'+bad),null,bad);
+ for(const bad of ['practice/0','practice/47','practice/01','practice/1/extra','radii/extra','unknown','terms/../radii'])assert.equal(parseInorganicPrepRoute(inorganicPrepRoute+'/'+bad),null,bad);
  assert.equal(parseInorganicPrepRoute('course/84101/quiz-prep'),null);
  assert.deepEqual(parseInorganicPrepRoute(inorganicPrepRoute),{tab:'map'});
  assert.ok(searchSite('הכנה לבוחן באי אורגנית').some(d=>d.route===inorganicPrepRoute));
@@ -80,7 +81,7 @@ test('sigma/pi/delta are classified by axis symmetry, independently of an s/p/d 
  assert.deepEqual(Object.fromEntries(overlapCases.map(c=>[c.id,c.kind])),classifications);
  const bondChapter=guide.chapters['bond-types'].blocks.map(b=>b.text).join(' ');
  for(const phrase of ['σ*','π*','δ*','סימטריה','פאזה','אכלוס','שני מישורי צומת'])assert.ok(bondChapter.includes(phrase),phrase);
- const expected={14:1,15:2,16:3,17:0,18:2,19:1,20:3,21:0,35:1,36:3};
+ const expected={14:1,15:2,16:3,17:0,18:2,19:1,20:3,21:0,35:1,36:3,43:1,44:1,45:2,46:3};
  for(const [id,correct]of Object.entries(expected))assert.equal(question(Number(id)).correct,correct,id);
 });
 
@@ -105,6 +106,23 @@ test('numeric keys and displayed calculations agree with independent arithmetic 
  assert.match(question(13).solution[0].text,/≈ 1\.51 D$/);
  const H=guide.chapters.enthalpy.examples.flatMap(e=>e.solution).map(b=>b.text).join(' ');assert.match(H,/−113/);assert.match(H,/−283/);
  const S=guide.chapters.entropy.examples.flatMap(e=>e.solution).map(b=>b.text).join(' ');assert.match(S,/126\.0/);assert.match(S,/0\.833/);
+});
+
+test('the recap lesson 2 additions are carried into the chapters and the practice set',()=>{
+ const table=guide.chapters.hybridization.blocks.find(b=>b.id==='iqp-hybridization-ch-table');
+ assert.deepEqual(table.table.rows,[['2p, לא מוכלא','1.12','80 (335)'],['sp³, אתאן','1.10','101 (422)'],['sp², אתן','1.08','106 (444)'],['sp, אתין','1.06','121 (506)']]);
+ for(const row of table.table.rows){const [kcal,kj]=row[2].match(/(\d+) \((\d+)\)/).slice(1);assert.ok(Math.abs(Number(kcal)*4.184-Number(kj))<1,'kcal to kJ: '+row.join('/'))}
+ assert.deepEqual(table.table.rows.map(r=>Number(r[1])),[1.12,1.10,1.08,1.06],'lengths shorten as s character rises');
+ const prose=id=>guide.chapters[id].blocks.map(b=>b.text).join(' ');
+ assert.match(prose('dipoles'),/דיאלקטרי/);assert.match(prose('dipoles'),/כ־80/);assert.match(prose('dipoles'),/כ־21/);
+ assert.match(prose('molecular-orbitals'),/כל חומר דיאמגנטי/);assert.match(prose('molecular-orbitals'),/גוברת/);
+ assert.match(prose('bond-types'),/2־בוטן/);assert.match(prose('bond-types'),/ציס/);assert.match(prose('bond-types'),/טרנס/);
+ assert.match(prose('radii'),/X₂Y/);assert.match(prose('lewis'),/N₂O/);
+ assert.match(question(43).solution[0].text,/Na⁺ \(116 pm\)/);
+ assert.match(question(43).solution[0].text,/S²⁻ \(170 pm\)/);
+ assert.match(question(44).solution[0].text,/\+1/);assert.match(question(45).solution[0].text,/AX₂E/);
+ assert.match(question(46).solution[0].text,/180°/);
+ assert.deepEqual([43,44,45,46].map(id=>question(id).chapter),['radii','lewis','geometry','hybridization']);
 });
 
 test('the latest exercise links preserve existing rows and resolve to real native worked examples',()=>{

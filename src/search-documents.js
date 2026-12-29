@@ -8,6 +8,7 @@ import {exam84101} from './exam-84101.js';
 import {glossaryDocs} from './glossary-data.js';
 import {solidStateQuiz2Docs} from './solid-state-quiz2.js';
 import {inorganicPrepDocs} from './inorganic-quiz-prep.js';
+import {prepPathDocs} from './prep-paths.js';
 
 
 function makeDoc({route,kind,context,title,head=[],body=[],titleBoost}){
@@ -92,5 +93,6 @@ export function collectDocs(catalogue=defaultCatalogue){
  }
  for(const doc of solidStateQuiz2Docs())docs.push(makeDoc(doc));
  for(const doc of inorganicPrepDocs())docs.push(makeDoc(doc));
+ for(const doc of prepPathDocs())docs.push(makeDoc(doc));
  return docs;
 }

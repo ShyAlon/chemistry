@@ -128,7 +128,7 @@ try{
  await route('quiz-prep/recall');await until(`!!document.querySelector('.iqp-page .theory-table-block')`);await noOverflow('recall');
  await proof.check(f=>f.key.startsWith('recall/'),'recall prose');
  proof.complete();
- await route('P17');await until(`!!document.querySelector('a[href="#course/84102/quiz-prep/valence-bond"]')`);
+ await route('P17');await until(`!!document.querySelector('.prep-strip a[href="#course/84102/P18"]')`);assert.ok(await js(`document.querySelector('.prep-strip').textContent.includes('מתוך')`),'the step strip names the place in the path');
  await route('exercises');await until(`!!document.querySelector('#cx-hw10')`);assert.ok(await js(`!!document.querySelector('#cx-hw11 a[href="#course/84102/quiz-prep/hybridization"]')`));
  // Verify a real service-worker-controlled offline reload, not the previous DOM.
  await route('quiz-prep/valence-bond');await until(`!!document.querySelector('.iqp-page .theory-reader')`);await js('navigator.serviceWorker.ready.then(()=>true)');await reloadDocument(call,js);await until(`!!navigator.serviceWorker.controller&&!!document.querySelector('.iqp-page .theory-reader')`);

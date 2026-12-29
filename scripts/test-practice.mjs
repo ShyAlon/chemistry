@@ -156,7 +156,10 @@ try{
   await shot('practice-saved-sessions-390');
   await checkScratchpad(390,true);
   await call('Page.navigate',{url:origin+'/chemistry/index.html#course/84102'});await ready('.action-bar');
-  await js(`document.querySelector('.action-bar a[href="#course/84102/practice"]').click()`);await ready('.practice-session-grid');
+  // The quiz-1 practice link is one of the course's secondary links, not a chip.
+  const practiceLink='.action-bar a[href="#course/84102/practice"],.action-secondary a[href="#course/84102/practice"]';
+  assert.ok(await js(`!!document.querySelector(${JSON.stringify(practiceLink)})`),'the course page links the practice sessions');
+  await js(`document.querySelector(${JSON.stringify(practiceLink)}).click()`);await ready('.practice-session-grid');
  }
  // Related routes reuse the list/card classes but must not opt into the 84102 palette.
  await js(`localStorage.setItem('chemistry-theme-v1','scratchpad')`);

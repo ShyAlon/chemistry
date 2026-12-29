@@ -377,6 +377,26 @@
     "id": "P15-t53"
    },
    {
+    "id": "P15-t110",
+    "style": "Normal",
+    "text": "הדגמת הקורס לקוטביות: זרם דק של נוזל עובר בין שני מוטות טעונים. מולקולות קוטביות מסתדרות לאורך השדה והזרם מוסט, ומולקולות לא קוטביות כמעט אינן מושפעות."
+   },
+   {
+    "id": "P15-t111",
+    "style": "List Bullet",
+    "text": "CCl₄: ארבעה קשרי C−Cl קוטביים, אבל המולקולה טטרהדרית וסימטרית והדיפולים מתבטלים — הזרם לא מוסט."
+   },
+   {
+    "id": "P15-t112",
+    "style": "List Bullet",
+    "text": "אצטון, CH₃COCH₃: יש דיפול מולקולרי, והזרם מוסט מעט. מים: הקבוע הדיאלקטרי גדול בהרבה (כ־80 מול כ־21), ולכן התגובה לשדה חזקה יותר."
+   },
+   {
+    "id": "P15-t113",
+    "style": "Callout",
+    "text": "המסקנה: קוטביות נמדדת על המולקולה השלמה, לא על קשר בודד. קשרים קוטביים עם סימטריה מבטלת נותנים מולקולה לא קוטבית, כמו CCl₄."
+   },
+   {
     "style": "Heading",
     "text": "דיפול בשדה חשמלי: הקבל",
     "emphasis": false,
@@ -501,6 +521,11 @@
     "emphasis": false,
     "enrich": true,
     "id": "P15-t71"
+   },
+   {
+    "id": "P15-t114",
+    "style": "Normal",
+    "text": "בחומרי הקורס מודגש שכל החומרים דיאמגנטיים במידה כלשהי, ושאלקטרונים לא־מזווגים הופכים חומר לפאראמגנטי משום שהפאראמגנטיות גוברת על הדיאמגנטיות. הסיווג בניסוי הוא אפוא מה שגובר, ולא היעדר מוחלט של התנהגות דיאמגנטית."
    },
    {
     "style": "Normal",
@@ -2094,12 +2119,40 @@
     "type": "written",
     "prompt": "מדוע מבנה לואיס של O₂ סותר את המדידה המגנטית, ואיך תורת MO פותרת את הסתירה?",
     "answer": "מבנה לואיס הפשוט של O₂ אינו מתאר את האלקטרונים הלא־מזווגים הנדרשים להסבר הפאראמגנטיות במדידה. בתורת MO שני האלקטרונים האחרונים נכנסים לשני אורביטלי π*2p שווי אנרגיה. לפי כלל הונד הם נכנסים אחד לכל אורביטל, בספינים מקבילים, ונשארים לא מזווגים. המודל נותן סדר קשר BO = 2 ומסביר את הפאראמגנטיות."
+   },
+   {
+    "id": 25,
+    "type": "mcq",
+    "prompt": "לניטרוס אוקסיד (N₂O, גז הצחוק) יש שלד N–N–O. במבנה לואיס הטוב ביותר, מהו הקשר בין שני אטומי החנקן ומה המטענים הפורמליים על N, N ו־O (משמאל לימין)?",
+    "options": [
+     "קשר כפול; −1, +1, 0",
+     "קשר משולש; 0, +1, −1",
+     "קשר יחיד; −2, +1, +1",
+     "קשר כפול; 0, 0, 0",
+     "קשר משולש; −1, +1, 0"
+    ],
+    "correct": 1,
+    "answer": "N≡N–O: לחנקן השמאלי שלושה קשרים וזוג לא קושר, ולכן FC = 5 − 2 − 3 = 0; לחנקן האמצעי ארבעה קשרים, FC = 5 − 0 − 4 = +1; לחמצן קשר יחיד ושלושה זוגות לא קושרים, FC = 6 − 6 − 1 = −1. הסכום 0 כמטען המולקולה, וכל שלושת האטומים באוקטט."
+   },
+   {
+    "id": 26,
+    "type": "mcq",
+    "prompt": "באיזה זוג לשני המינים אותה צורה מולקולרית?",
+    "options": [
+     "CO₂ ו־H₂O",
+     "NH₃ ו־BF₃",
+     "SO₂ ו־NO₂⁻",
+     "CCl₄ ו־ICl₄⁻",
+     "PCl₅ ו־BrF₅"
+    ],
+    "correct": 2,
+    "answer": "ל־SO₂ ול־NO₂⁻ יש 18 אלקטרוני ערכיות כל אחד, ולכן AX₂E וצורה זוויתית. CO₂ קווית מול H₂O זוויתית; NH₃ פירמידה טריגונלית מול BF₃ משולש מישורי; CCl₄ טטרהדרון מול ICl₄⁻ מרובע מישורי; PCl₅ דו־פירמידה משולשת מול BrF₅ פירמידה ריבועית."
    }
   ]
  },
  "provenance": {
   "answerAuthority": "independently-computed-not-official",
-  "sourceReferences": "Inorganic Chemistry lesson 13 (Dr. Hannah-Noa Barad), 85 slides, sha256 8b6da24949264e0cf140a5797eb011ecbdc6abe654c72804ed5b2dd2dd93aa2f",
+  "sourceReferences": "Inorganic Chemistry lesson 13 (Dr. Hannah-Noa Barad), 85 slides, sha256 8b6da24949264e0cf140a5797eb011ecbdc6abe654c72804ed5b2dd2dd93aa2f Recap lesson 2, Inorganic Chemistry 84102 (Dr. Hannah-Noa Barad), 46 slides, PowerPoint export dated 29 December 2026, sha256 c6fc98db3de1e8f032e7ba387a37f9fdd5403ef49f308b84ea808d0d6e047e12 (charged-rod polarity demonstration on slide 26 and the paramagnetic versus diamagnetic note on slide 29, plus the N₂O and same-geometry concept checks on slides 17 and 25). Supplied privately; the deck itself is not redistributed.",
   "verificationSources": [
    "OpenStax Chemistry 2e: VSEPR, dipole moments, molecular orbital theory",
    "Independent recomputation of every numeric example (dipole charges, bond orders, electron counts)"

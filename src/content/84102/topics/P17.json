@@ -5,7 +5,7 @@
  "source": "נגזר מחומר הלימוד. התרשימים נבנו מחדש, והפתרונות אינם מפתח רשמי.",
  "provenance": {
   "answerAuthority": "independently-computed-not-official",
-  "sourceReferences": "Inorganic Chemistry lesson 15, 115 PDF pages, sha256 f3dac7dff7e27de2ba7e7d202d71484c6620de2371f71d23e847cc5be8a5f245",
+  "sourceReferences": "Inorganic Chemistry lesson 15, 115 PDF pages, sha256 f3dac7dff7e27de2ba7e7d202d71484c6620de2371f71d23e847cc5be8a5f245 Recap lesson 2, Inorganic Chemistry 84102 (Dr. Hannah-Noa Barad), 46 slides, PowerPoint export dated 29 December 2026, sha256 c6fc98db3de1e8f032e7ba387a37f9fdd5403ef49f308b84ea808d0d6e047e12 (C−H bond length and bond energy table on slide 46, cis/trans 2-butene on slide 45, allene concept check on slide 44). Supplied privately; the deck itself is not redistributed.",
   "verificationSources": [
    "Independent electron counts, orbital symmetry and model checks",
    "https://openstax.org/books/chemistry-2e/pages/8-2-hybrid-atomic-orbitals",
@@ -213,6 +213,11 @@
     "figure": "inorg-cis-trans"
    },
    {
+    "id": "P17-t38",
+    "style": "Normal",
+    "text": "הדוגמה שבחומרי הקורס לאיזומרים גאומטריים היא 2־בוטן, CH₃−CH=CH−CH₃: כששתי קבוצות המתיל באותו צד של הקשר הכפול זו ציס (cis), וכשהן משני הצדדים זו טרנס (trans). הנימוק זהה לזה שבתרשים של 1,2־דיכלורואתן: על כל פחמן של הקשר הכפול צריכים לשבת שני תחליפים שונים, ואחרת אין זוג איזומרים."
+   },
+   {
     "style": "Normal",
     "text": "אופי s הוא החלק של s באורביטל מוכלא: ב־sp הוא 50%, ב־sp² כ־33%, וב־sp³ הוא 25%. יותר אופי s מרכז צפיפות קרוב יותר לגרעין. בהשוואת קשרים מתאימים הוא נוטה לקצר ולחזק את תרומת ה־σ; לשם השוואה שומרים במידת האפשר על אותם אטומים וסביבה דומה.",
     "emphasis": false,
@@ -233,6 +238,36 @@
     "emphasis": false,
     "enrich": true,
     "id": "P17-t28"
+   },
+   {
+    "id": "P17-t32",
+    "style": "Normal",
+    "text": "בחומרי הקורס אותה השוואה מובאת כטבלה עם אורך קשר וגם אנרגיית קשר לאותו קשר C−H בארבעה מצבים: אורביטל 2p לא מוכלא, sp³, sp² ו-sp. בכל שורה משתנה רק ההכלאה של הפחמן, ולכן ההשוואה מבודדת את השפעת אופי ה-s. האורכים ב־Å והאנרגיות בקק״ל למול, ובסוגריים קילו־ג׳ול למול (1 קק״ל = 4.184 kJ)."
+   },
+   {
+    "id": "P17-t33",
+    "style": "List Bullet",
+    "text": "2p–1s, פחמן לא מוכלא (התווך [CH₂]): אורך 1.12 Å, אנרגיית קשר 80 קק״ל למול (335 kJ/mol)."
+   },
+   {
+    "id": "P17-t34",
+    "style": "List Bullet",
+    "text": "sp³–1s (אתאן, CH₃CH₃): אורך 1.10 Å, 101 קק״ל למול (422 kJ/mol)."
+   },
+   {
+    "id": "P17-t35",
+    "style": "List Bullet",
+    "text": "sp²–1s (אתן, CH₂=CH₂): אורך 1.08 Å, 106 קק״ל למול (444 kJ/mol)."
+   },
+   {
+    "id": "P17-t36",
+    "style": "List Bullet",
+    "text": "sp–1s (אתין, HC≡CH): אורך 1.06 Å, 121 קק״ל למול (506 kJ/mol)."
+   },
+   {
+    "id": "P17-t37",
+    "style": "Normal",
+    "text": "המסקנה שבחומרי הקורס: יותר אופי s = קשר קצר יותר וחזק יותר, כלומר הכלאה יוצרת קשרים חזקים יותר. זו מגמה בתוך אותה שורת השוואה ולא נוסחה כללית: בטבלה הזו משתנה רק ההכלאה, ואילו במולקולה שלמה נוספים גם קשרי π והשפעות הסביבה."
    },
    {
     "style": "Normal",
@@ -1298,6 +1333,20 @@
     ],
     "correct": 1,
     "answer": "פחמן הקשר הכפול הוא sp² ובעל יותר אופי s מפחמן המתיל (sp³). זה מנבא קשר C−H קצר יותר בתנאים דומים."
+   },
+   {
+    "id": 9,
+    "type": "mcq",
+    "prompt": "לאלין (H₂C=C=CH₂) שלושה אטומי פחמן. מהי ההכלאה שלהם משמאל לימין, ומהי זווית C−C−C?",
+    "options": [
+     "sp², sp², sp²; 120°",
+     "sp³, sp, sp³; 180°",
+     "sp², sp, sp²; 120°",
+     "sp², sp, sp²; 180°",
+     "sp, sp², sp; 120°"
+    ],
+    "correct": 3,
+    "answer": "לכל פחמן קצה שלושה אזורי אלקטרונים (שני קשרי σ וקשר π לפחמן האמצעי), ולכן הוא sp²; לפחמן האמצעי שני אזורים בלבד, ולכן הוא sp, עם שני קשרי π במישורים ניצבים. שני מרכזי ה־sp² מחייבים את שלושת הפחמנים על קו אחד, ולכן הזווית 180°."
    }
   ]
  }

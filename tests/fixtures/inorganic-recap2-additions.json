@@ -1,0 +1,106 @@
+{
+ "P13": {
+  "quiz": [
+   {
+    "id": 12,
+    "sha256": "21ab780a309d8a1837547860874d848c36aec38805d6c68e8bdfced8a87ddb12"
+   }
+  ],
+  "provenance": {
+   "path": [
+    "provenance",
+    "sourceReferences"
+   ],
+   "before": "Inorganic Chemistry lesson 9 (slides 30-38) and lesson 10 (slides 4-7), Dr. Hannah-Noa Barad. Supplied privately; source PDFs and slide artwork are not redistributed.",
+   "after": "Inorganic Chemistry lesson 9 (slides 30-38) and lesson 10 (slides 4-7), Dr. Hannah-Noa Barad. Supplied privately; source PDFs and slide artwork are not redistributed. Recap lesson 2, Inorganic Chemistry 84102 (Dr. Hannah-Noa Barad), 46 slides, PowerPoint export dated 29 December 2026, sha256 c6fc98db3de1e8f032e7ba387a37f9fdd5403ef49f308b84ea808d0d6e047e12 (third-period X₂Y radii concept check on slide 5). Supplied privately; the deck itself is not redistributed."
+  }
+ },
+ "P15": {
+  "theory": [
+   {
+    "id": "P15-t110",
+    "sha256": "fe92b97a532e2faad654d4aea25c986b3e80164ff18767538c907a240c3d1528"
+   },
+   {
+    "id": "P15-t111",
+    "sha256": "fd8020dc624822fa93e7ce3b2b1f86fc90a5bffb19e058beb5e9f4924518b51e"
+   },
+   {
+    "id": "P15-t112",
+    "sha256": "d2b542da45f05dc07da26d110df49e1bfa588570bca60c3d2077362373180bf9"
+   },
+   {
+    "id": "P15-t113",
+    "sha256": "5350a62dbdc7ae0fe302f19964732edd6955a7d86ecbb2b7e8d4cba1da5bf2a2"
+   },
+   {
+    "id": "P15-t114",
+    "sha256": "f8a213043e68a262cb93f1dd2b5aa343064ac6e8b37448061d176aeca2ca8877"
+   }
+  ],
+  "quiz": [
+   {
+    "id": 25,
+    "sha256": "afc08d7ac905e1aa87499dcb922c1e63ece13e37a4f1eb10e47b1216e2e955f5"
+   },
+   {
+    "id": 26,
+    "sha256": "c70fe6e98d588e7a1f39184696f46d3638fe8fcd235ae37978c23e792a88f83d"
+   }
+  ],
+  "provenance": {
+   "path": [
+    "provenance",
+    "sourceReferences"
+   ],
+   "before": "Inorganic Chemistry lesson 13 (Dr. Hannah-Noa Barad), 85 slides, sha256 8b6da24949264e0cf140a5797eb011ecbdc6abe654c72804ed5b2dd2dd93aa2f",
+   "after": "Inorganic Chemistry lesson 13 (Dr. Hannah-Noa Barad), 85 slides, sha256 8b6da24949264e0cf140a5797eb011ecbdc6abe654c72804ed5b2dd2dd93aa2f Recap lesson 2, Inorganic Chemistry 84102 (Dr. Hannah-Noa Barad), 46 slides, PowerPoint export dated 29 December 2026, sha256 c6fc98db3de1e8f032e7ba387a37f9fdd5403ef49f308b84ea808d0d6e047e12 (charged-rod polarity demonstration on slide 26 and the paramagnetic versus diamagnetic note on slide 29, plus the N₂O and same-geometry concept checks on slides 17 and 25). Supplied privately; the deck itself is not redistributed."
+  }
+ },
+ "P17": {
+  "theory": [
+   {
+    "id": "P17-t38",
+    "sha256": "c4a1155a383dfae0e10a431e1844824bacd94cb5fa4a28c5e9f241a730f93c03"
+   },
+   {
+    "id": "P17-t32",
+    "sha256": "308d0b3c1aefea6579a66c52735963d54868730d31706aa1a6438e8792653ca9"
+   },
+   {
+    "id": "P17-t33",
+    "sha256": "fcd18f7bd376a57cbdfbe98f9932851a18662cb22c66251a2f600647a62884fa"
+   },
+   {
+    "id": "P17-t34",
+    "sha256": "35194d807e938852d14c88ef9b5d7a799afc3be3b51aed75e80132d4e3ef4474"
+   },
+   {
+    "id": "P17-t35",
+    "sha256": "39c8936a262e8e7f71c32cd38328f70a4c4fb5f3fd7ff1091e4d0aa5c1bb5245"
+   },
+   {
+    "id": "P17-t36",
+    "sha256": "a3e9d6103423f7ce390e20ed13024e4036703103c92d65cf8e5ef2304187332b"
+   },
+   {
+    "id": "P17-t37",
+    "sha256": "f150ea61c4a99075707d3b0ebbcd429064e4214f1e6b2a78579cf1b041a8722c"
+   }
+  ],
+  "quiz": [
+   {
+    "id": 9,
+    "sha256": "6772b45b19e8b3663d545de1dfae2a8f21987cfb8dcabf2c361b9cf360b1042c"
+   }
+  ],
+  "provenance": {
+   "path": [
+    "provenance",
+    "sourceReferences"
+   ],
+   "before": "Inorganic Chemistry lesson 15, 115 PDF pages, sha256 f3dac7dff7e27de2ba7e7d202d71484c6620de2371f71d23e847cc5be8a5f245",
+   "after": "Inorganic Chemistry lesson 15, 115 PDF pages, sha256 f3dac7dff7e27de2ba7e7d202d71484c6620de2371f71d23e847cc5be8a5f245 Recap lesson 2, Inorganic Chemistry 84102 (Dr. Hannah-Noa Barad), 46 slides, PowerPoint export dated 29 December 2026, sha256 c6fc98db3de1e8f032e7ba387a37f9fdd5403ef49f308b84ea808d0d6e047e12 (C−H bond length and bond energy table on slide 46, cis/trans 2-butene on slide 45, allene concept check on slide 44). Supplied privately; the deck itself is not redistributed."
+  }
+ }
+}

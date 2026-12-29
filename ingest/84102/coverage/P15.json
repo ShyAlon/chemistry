@@ -23,11 +23,11 @@
  ],
  "semanticReview": {
   "status": "done",
-  "reviewer": "groups-independent-review",
+  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
   "sourceSha256": "fba4aa9cb117c1f82408fa44877879527f80356690266ff30db4cf94b929a6f4",
-  "contentSha256": "ef5f523461de5796489a61f39c3f4b36630fade1214c3a125c02088ff89dae1a",
-  "unitMapSha256": "cbcb2e169ff8f0e3e9c5cd4fe15227bf2cba321c1924f672454827642e476bc1",
-  "figuresSha256": "96a6267813024d193be35660c59cdc42f0fdf87aa703a3dfae48c89c99cc8b79",
+  "contentSha256": "73fcc0e8d34b93f7ae229afa4282ed87787f4f987e5f93c52f7c5b20de17054d",
+  "unitMapSha256": "c87807954fcd92c349096a5ab3d3119e3c7a5a3e60a51ba6896d9b9b396e234e",
+  "topicAssetsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
   "adminPagesAttested": [
    1,
    49
@@ -1473,6 +1473,17 @@
     "worked:16"
    ],
    "rationale": "Original practice: solve a four-vector tetrahedral dipole model with author-chosen magnitudes and a schematic projection. No source question or figure is reproduced or claimed as covered."
+  },
+  {
+   "id": "a6",
+   "targets": [
+    "theory:P15-t110",
+    "theory:P15-t111",
+    "theory:P15-t112",
+    "theory:P15-t113",
+    "theory:P15-t114"
+   ],
+   "rationale": "Recap lesson 2 slides 26 and 29: charged-rod demonstration and the every-material-is-diamagnetic note. Authored here; the recap deck is pinned but is not a mapped source."
   }
  ],
  "supportingSources": [

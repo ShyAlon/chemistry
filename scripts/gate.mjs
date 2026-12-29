@@ -40,6 +40,7 @@ const steps=[
  {id:'mock-exam',...sh('npm run test:mock-exam',{DIST_DIR:'dist-test'})},
  {id:'papers',...sh('npm run test:papers',{DIST_DIR:'dist-test'})},
  {id:'final-prep',...sh('npm run test:final-prep',{DIST_DIR:'dist-test'})},
+ {id:'themes',...sh('npm run test:themes',{DIST_DIR:'dist-test'})},
  {id:'figures',...sh('npm run test:figures')},
  {id:'served-dist-test',...sh('npm run test:served',{DIST_DIR:'dist-test'})},
 ];
@@ -50,7 +51,7 @@ if(arg('only')){const ids=arg('only').split(',');const bad=ids.filter(i=>!steps.
 if(process.argv.includes('--base')&&!arg('base')){console.error('--base needs a commit or ref');process.exit(2)}
 const selected=process.argv.includes('--deep')?{lanes:[...laneNames],reason:'explicit deep gate'}:selectLocalTestLanes(arg('base')??undefined);
 const profile=formatTestLanes(selected.lanes);
-if(run.some(s=>s.id==='browser'||['papers','practice','final-prep'].includes(s.id)))console.log('Browser profile: '+profile+' ('+selected.reason+'). Routine checks always run.');
+if(run.some(s=>s.id==='browser'||['papers','practice','final-prep','themes'].includes(s.id)))console.log('Browser profile: '+profile+' ('+selected.reason+'). Routine checks always run.');
 const git=(...a)=>execFileSync('git',a,{cwd:root,encoding:'utf8'}).trim();
 const dirty=git('status','--porcelain','--untracked-files=no').split('\n').filter(Boolean);
 console.log('commit '+git('rev-parse','HEAD')+'\ntree   '+git('rev-parse','HEAD^{tree}')+(dirty.length?'\nWARNING: '+dirty.length+' tracked file(s) differ from HEAD; this is not an exact-commit result':''));

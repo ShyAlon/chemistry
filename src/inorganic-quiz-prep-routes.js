@@ -22,7 +22,7 @@ export function parseInorganicPrepRoute(route){
  if(parts.length===4&&['map','recall'].includes(parts[3]))return {tab:parts[3]};
  if(parts[3]==='practice'&&parts.length<=5){
   if(parts.length===4)return {tab:'practice',question:1};
-  if(/^[1-9]\d?$/.test(parts[4])&&Number(parts[4])<=42)return {tab:'practice',question:Number(parts[4])};
+  if(/^[1-9]\d?$/.test(parts[4])&&Number(parts[4])<=46)return {tab:'practice',question:Number(parts[4])};
  }
  if(parts[3]==='terms'&&(parts.length===4||parts.length===5&&/^[a-z][a-z0-9-]*$/.test(parts[4])))return {tab:'terms',slug:parts[4]||null};
  return null;

@@ -49,6 +49,10 @@ ethene and ethyne, and rotation barriers (P17).
 All four quiz questions are written for this site; they use the deck's molecules
 and reasoning, not its wording, and the answers were computed here.
 
+## Guide fold-in
+
+The in-app quiz-preparation guide (`#course/84102/quiz-prep`) carries the same material in its own chapters, because the guide is broader than the recap and is the surface he studies from: `hybridization` gains the C-H table and its conclusion, `bond-types` the 2-butene example, `dipoles` the charged-rod demonstration with the dielectric constants, `molecular-orbitals` the para/diamagnetism note, and `radii` the atom-versus-ion ordering note. The deck's four concept checks appear there as four new practice questions (43-46), written for the guide. Guide practice answers are temporary component state and are not published to the quiz catalogue, so no progress IDs are added by the guide.
+
 ## Slide map
 
 | Slide | Content | Disposition |

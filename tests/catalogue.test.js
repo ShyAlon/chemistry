@@ -12,7 +12,7 @@ test('split manifest preserves ordered course/topic identity and complete conten
  assert.deepEqual(catalogue.courses.map(c=>[c.id,c.topics.length]),[['84102',18],['84101',16],['nano',28],['nuclear',10],['solid-state',15],['general-chemistry-2',13]]);
  assert.deepEqual(catalogue.courses[0].topics.map(t=>t.id),['P7','P9','P10','P3','P2','P5','P6','P8','P1','P4','P11','P12','P13','P14','P15','P16','P17','P18']);
  assert.equal(catalogue.courses.flatMap(c=>c.topics).length,100);
- assert.equal(catalogue.courses.flatMap(c=>c.topics.flatMap(t=>t.content.quiz)).length,1214);
+ assert.equal(catalogue.courses.flatMap(c=>c.topics.flatMap(t=>t.content.quiz)).length,1220);
  assert.deepEqual(loadCatalogue(),catalogue);
  assert.equal(Object.keys(readDocuments()).length,107); // Six per-course indexes, top-level index, 100 topic files.
 });

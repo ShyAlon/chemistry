@@ -4,47 +4,47 @@
  "authoredBy": [
   "agent-01MAYSBYA20B175TFG3FXT36BH"
  ],
- "frameworkSha256": "7c1519f9d451af1e03296f2ebbf25c40722c51fe9fed9d33affcdac40fc9cf04",
+ "frameworkSha256": "1a1defa6cb773b7c3e5000dfef12fb2b78eb02039f8a381e6e35c2a59df1d1be",
  "evidence": {
-  "baseCommit": "e8dc6b39c82eaf978c63e731c4cc676e94e16b28",
-  "sourceTree": "61bd1dd1ea542a286030a7f77f7e1fc1a7f6ec7a",
-  "sourcePatchSha256": "c61fe6772d1ffd5aed781184cac61fca591f092a76c902b0a7eb529cc9b6c1c6",
-  "reportRef": "ss16-framework-independent-20261230-1308",
-  "scope": "Exact Solid State patch on main e8dc6b39: a new topic SS16 built from the TA 12 deck, 65 theory blocks, three worked examples, eleven practice questions with keys spread 3/3/3/2, twelve original schematic SVG figures, a 31-page coverage map with per-page image hashes, and the catalogue at 101 topics, 1231 quiz items and 108 documents. Independent figure-framework approval only; not publication or release approval.",
-  "contract": "I replayed the patch from scratch onto main e8dc6b39 (patch sha256 c61fe677, 14 files +1322/-13) with no conflict, and the applied index tree is 61bd1dd1 exactly. A portable tree proof on that checkout verifies 204 bound framework inputs with 0 binding errors and digest 7c1519f9, the same digest as the SS16 replay I reviewed at 12:55, because src/TopicFigure.jsx (blob 4cead98e) and src/figures-ss16.jsx (blob f49de5db) are byte-identical in both trees. Full suite on this tree: 1019 tests, 1014 pass, 4 fail, 1 skipped before these records, and the four failures were the two signatures recorded here. Catalogue on this tree: 101 topics, 1231 quiz items, 108 documents; SS16 has 65 theory blocks, three worked examples and eleven questions. I did not re-run the browser figure-control matrix on this tree; the renderer and figure module are byte-identical to the bytes I ran it on, and the only content change since is one reworded sentence.",
-  "focused": "Independent figure review of the twelve new figures, not an eyeball pass: I captured each SVG at 1280 in a 2x device scale and read them in groups. All twelve draw inside their blocks with labels outside the artwork: the classification diagram, the three lattice-site panels, the vacancy free-energy plot with H, -TS and G curves meeting at the equilibrium fraction, the site-fraction pair, the edge-dislocation line with the view along the line, glide against uniform shear, the FCC slip panels with (111) 2.31/a2, (110) 1.41/a2 and (100) 2/a2, the free-surface and grain-boundary pair, the five-stage tensile curve, the unload line running from the peak to the permanent strain with the plastic strain band marked, the toughness comparison with both areas shaded, the slow and rapid cooling curves, and the three defect-engineering panels. A mechanical text-against-shape scan over every SVG on the page returned 40 overlaps; reading them, every rect hit is a label plate drawn behind its own label, and the path hits are curve labels that sit on their own plate, which the captures confirm visually. The figure module and renderer are byte-identical on this tree, so those captures still describe these bytes. Science: I read all 31 slides of the deck and the eleven questions are correct in substance, with keys spread 3/3/3/2 so always-first scores 3 of 11, and the three worked examples recompute cleanly including E = 150 MPa / 0.0015 = 100 GPa. The one sentence reworded since my last pass, that both structures come from the same atoms in the same ratio so heat treatment is part of the design, is correct for pearlite and martensite formed from one steel composition.",
+  "baseCommit": "54f8a5210dd77e206f91fe6232983b0aa92d25f5",
+  "sourceTree": "e1b0d3a4365c913a0fac8fe45f922409a644ccd3",
+  "sourcePatchSha256": "7e6b717bd57126eb03822d1c49ade60748d912a073924c0a2ca06c5b710f19f2",
+  "reportRef": "theme-prA-framework-independent-20261230-1550",
+  "scope": "Exact Theme PR A patch rebased onto main 54f8a521 (GC2, SS16 and the catalogue removal all merged): the classic and academic themes moved onto shared colour tokens across 20 stylesheets, main.jsx theme wiring, the workflow file, and the new token check and config. Independent figure-framework approval only; not publication or release approval.",
+  "contract": "I replayed the corrected patch (sha256 7e6b717b, 28 files +1420/-73) onto main 54f8a521 with no conflict, and the applied index tree is e1b0d3a4 exactly. All 28 files the patch touches are byte-identical to the tree I reviewed earlier at b6f277d0 on base 27b56dd9, so that review carries unchanged. A portable tree proof on this checkout verifies 204 bound framework inputs with 0 binding errors and digest 1a1defa6; the digest moved from 7c1519f9 only because style.css and concept-pills.css are bound inputs and this patch rewrites them. check-theme-tokens passes: no new colour literals, 958 remain in 45 files. tests/tooling.test.js is 5/5. Full suite before these records: 1024 tests, 1019 pass, 4 fail, 1 skipped, and all four failures are the coverage and framework tests that depend on this approval.",
+  "focused": "The token migration itself: every colour literal that the patch removes is replaced by a theme token whose classic value reproduces the previous literal, the two themes stay distinguishable in the token table, and no component keeps a hard-coded colour on a tokenised surface. Two findings from my earlier pass are unchanged in these bytes and still stand as wording notes rather than defects: the token lint covers CSS only, so literals in JSX or inline styles are outside its reach, and SVG fill and stroke values are handled by hand rather than by the token map, which is why the contrast lane needs the built site to check them. I captured both themes on this build at 1280 and 390, home and a lesson, and read them: the classic and academic surfaces both render the header, the course cards, the lesson step nav, the theory card and the math runs with no unreadable text, no unstyled control and no surface left on a literal colour.",
   "captures": [
    {
-    "name": "fig02.png",
-    "sha256": "706c2d3fb6e6d0ae6e2f97ada9428808c1a3a03c9594223291cf000f07f001a3"
+    "name": "academic-home-1280.png",
+    "sha256": "9bb331b4c6e789b249541957dd9ab4acc843ccfff44d866c2b421585d6b2e90c"
    },
    {
-    "name": "fig06.png",
-    "sha256": "8e27c314a3c85dbba13b7c0965d27617805c13a53c0a257e9eb15334be74e7e6"
+    "name": "academic-home-390.png",
+    "sha256": "0b340bc36794f6e6bb28ebfe9b7e958ccfaa5cd0c04fc1d893c67fdb836a9600"
    },
    {
-    "name": "fig09.png",
-    "sha256": "0b7fcf173ca06ab630c4bcfa9d451cbc8015137d29c7a5020cec44a3199e853e"
+    "name": "academic-lesson-1280.png",
+    "sha256": "b19880170a5c797fb2010eeb9c23cef68997eabe1eca7baa0b0c621a1e0635b7"
    },
    {
-    "name": "fig11.png",
-    "sha256": "e6a9289e2f3a635da9f0ed4545f8bc73e3776f55e3ae46b89f28721c6af69a55"
+    "name": "academic-lesson-390.png",
+    "sha256": "6e073e979fa6c208b23f6e8e4ccdf2c8e981d9ef37f4fede1632bedcdfd623a4"
    },
    {
-    "name": "fig12.png",
-    "sha256": "02571bd29cad24aa2d7f20c6dc04152482e0aa3a528f616036992ff95791d201"
+    "name": "classic-home-1280.png",
+    "sha256": "02a431e1d6daa7609364e99781c2157d4d819d22341f53780c1d2a0bbfbb4487"
    },
    {
-    "name": "fig13.png",
-    "sha256": "9f4e9468947285013a7c335643af197376ef7cc1011a52dfb05e2830d462c9bd"
+    "name": "classic-home-390.png",
+    "sha256": "a9adc7d5a151c2e64e053a59e91d2a396cdf22890a4609aa59d10d5a010a551c"
    },
    {
-    "name": "ss16-1280.png",
-    "sha256": "6e6ed94adc1de3104444724a7bb20150807b8440f68ef898bad6dcacb32f36b3"
+    "name": "classic-lesson-1280.png",
+    "sha256": "223a531b62a17100b28ac9a5e3a6c5efc4b3555d29b1620d6eb9dc3bd8020e17"
    },
    {
-    "name": "ss16-320.png",
-    "sha256": "6cc51a4aae2bb598a725ac08901a860d8a2f76be6eae6a51bd469066c52e466c"
+    "name": "classic-lesson-390.png",
+    "sha256": "e9a478d8534b9cd024fcef27063523d91ef51b5c660e06d6f69cc87dfd3d3704"
    }
   ]
  }

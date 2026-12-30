@@ -1,7 +1,7 @@
 /* Screen-only overrides. Classic and existing print styles keep their own palette. */
 @media screen {
  .theme-setting {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;color:#d5e0e7;font-size:17px}
- .theme-setting select {min-height:44px;max-width:100%;padding:4px 8px;border:1px solid #516174;border-radius:5px;background:#0c1420;color:#eef5fa;font:inherit;color-scheme:dark}
+ .theme-setting select {min-height:44px;max-width:100%;padding:4px 8px;border:1px solid #516174;border-radius:5px;background:#0c1420;color:var(--text-strong);font:inherit;color-scheme:dark}
  .theme-setting select:focus-visible {outline:2px solid #9ce5ee;outline-offset:2px}
  /* Chemistry needs a tighter wordmark than Spectra in the 521px compact bar,
     where the brand and the lesson controls share one row. */

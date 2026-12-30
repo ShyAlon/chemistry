@@ -17,13 +17,13 @@
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 /* Voice and speed settings dialog, opened from the avatar menu. */
 .ra-overlay{position:fixed;inset:0;background:rgba(4,10,18,.72);z-index:80;display:grid;place-items:center;padding:16px}
-.ra-dialog{max-width:430px;width:100%;background:#101827;border:1px solid #527385;border-radius:14px;padding:20px;display:grid;gap:14px}
+.ra-dialog{max-width:430px;width:100%;background:var(--surface-card);border:1px solid #527385;border-radius:14px;padding:20px;display:grid;gap:14px}
 .ra-dialog h2{margin:0;font-size:22px}
 .ra-dialog label{display:grid;gap:6px;font-size:18px}
 .ra-dialog select{width:100%;min-height:44px;font-size:18px}
 .ra-dialog .ra-close{justify-self:start;min-height:44px;padding:8px 18px}
 .ra-dialog label.ra-toggle{display:flex;align-items:center;gap:10px;flex-wrap:wrap;cursor:pointer}
-.ra-toggle input{width:22px;height:22px;accent-color:#71e4f4;flex:none}
+.ra-toggle input{width:22px;height:22px;accent-color:var(--accent-base);flex:none}
 .ra-toggle-hint{flex-basis:100%;font-size:14px;color:#b6c8da;line-height:1.5}
 .ra-note{font-size:15px;color:#b6c8da;line-height:1.6;margin:0}
 .theory-reading-block{position:relative;border-radius:6px;cursor:text;box-shadow:inset -3px 0 transparent;padding-inline:10px;margin-inline:-10px}

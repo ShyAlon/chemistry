@@ -1,0 +1,78 @@
+/* Theme tokens: the single source of truth for colour in the app.
+   Only this file may contain colour literals; every other rule refers to a role.
+   A role answers "what is this colour for", never "which shade is it", so a theme
+   is a set of role values rather than a list of selector overrides.
+
+   Surfaces pair with the ink that is legible on them: --surface-card with --text,
+   --surface-contrast with --text-on-contrast, --surface-sheet with --text-on-sheet.
+   A block that paints a surface is expected to paint its ink with the paired role.
+
+   Classic is the default (no data-theme attribute). Academic and Scratchpad are
+   declared below as their own values for the same roles. Until the surface and ink
+   pairing lands, the Academic and Scratchpad blocks repeat Classic's values for the
+   shared roles, so this file describes the current paint exactly. */
+:root {
+ --surface-page: #080d17;
+ --surface-card: #101827;
+ --surface-raised: #0b1322;
+ --surface-accent-soft: #12304a;
+ --surface-contrast: #101827;
+ --surface-sheet: #fffdf4;
+ --surface-pad: #fdefa3;
+
+ --text: #e8edf6;
+ --text-muted: #a4b0c4;
+ --text-strong: #eef5fa;
+ --text-on-contrast: #e8edf6;
+ --text-on-sheet: #191f30;
+
+ --accent-base: #71e4f4;
+ --accent-ink: #a4e6f1;
+ --edge: #243044;
+ --edge-strong: #28354a;
+ --focus-ring: #e7faff;
+}
+
+[data-theme='academic'] {
+ --surface-page: #080d17;
+ --surface-card: #101827;
+ --surface-raised: #0b1322;
+ --surface-accent-soft: #12304a;
+ --surface-contrast: #101827;
+ --surface-sheet: #fffdf4;
+ --surface-pad: #fdefa3;
+
+ --text: #e8edf6;
+ --text-muted: #a4b0c4;
+ --text-strong: #eef5fa;
+ --text-on-contrast: #e8edf6;
+ --text-on-sheet: #191f30;
+
+ --accent-base: #71e4f4;
+ --accent-ink: #a4e6f1;
+ --edge: #243044;
+ --edge-strong: #28354a;
+ --focus-ring: #e7faff;
+}
+
+[data-theme='scratchpad'] {
+ --surface-page: #080d17;
+ --surface-card: #101827;
+ --surface-raised: #0b1322;
+ --surface-accent-soft: #12304a;
+ --surface-contrast: #101827;
+ --surface-sheet: #fffdf4;
+ --surface-pad: #fdefa3;
+
+ --text: #e8edf6;
+ --text-muted: #a4b0c4;
+ --text-strong: #eef5fa;
+ --text-on-contrast: #e8edf6;
+ --text-on-sheet: #191f30;
+
+ --accent-base: #71e4f4;
+ --accent-ink: #a4e6f1;
+ --edge: #243044;
+ --edge-strong: #28354a;
+ --focus-ring: #e7faff;
+}

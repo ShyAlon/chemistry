@@ -55,25 +55,25 @@
  [data-theme='scratchpad'] .theory :is(.display-math,.formula-tip,.long-formula-row,.callout) {--accent:#2447a6;color:#19243f;border-color:#a3acd8;background:#e9edfc;box-shadow:none}
  [data-theme='scratchpad'] .theory :is(.el-pill:not(figure *),.inline-formula-trigger:not(figure *)) {color:var(--pad-blue);border-color:#8393cf;background:#edf0fc;box-shadow:none}
  [data-theme='scratchpad'] :is(.lesson-main .worked,.lesson-main .question) {
-  --muted:#a4b0c4;--line:#243044;--accent:var(--lesson-accent,#71e4f4);color:#e8edf6;background:#101827;border-color:#3d4d62;
+  --muted:var(--text-muted);--line:var(--edge);--accent:var(--lesson-accent,var(--accent-base));color:var(--text-on-contrast);background:var(--surface-contrast);border-color:#3d4d62;
  }
  [data-theme='scratchpad'] .theory .callout-icon {color:#8f5b02}
- [data-theme='scratchpad'] .theory figure {--muted:#a4b0c4;--line:#243044;--accent:var(--lesson-accent,#71e4f4);color:#e8edf6;background:#101827;border-color:#3d4d62}
+ [data-theme='scratchpad'] .theory figure {--muted:var(--text-muted);--line:var(--edge);--accent:var(--lesson-accent,var(--accent-base));color:var(--text-on-contrast);background:var(--surface-contrast);border-color:#3d4d62}
  [data-theme='scratchpad'] .theory figure :is(p,li,dd) {color:#d8e4ee}
  [data-theme='scratchpad'] .theory figure :is(a,.source-trigger) {color:#aaeaf5}
  [data-theme='scratchpad'] :is(.topic-columns .side-card,.about,.avatar-menu,.hd-more-panel,.search-panel,.source-popover,.formula-pop,.ra-dialog,.chat-panel,.pomo,.pwa-controls) {
-  color-scheme:dark;--muted:#a4b0c4;--line:#243044;--accent:var(--lesson-accent,#71e4f4);color:#e8edf6;
+  color-scheme:dark;--muted:var(--text-muted);--line:var(--edge);--accent:var(--lesson-accent,var(--accent-base));color:var(--text-on-contrast);
  }
  /* Dark scientific workspaces hold their established text and diagram contrast.
     The paper grid still frames them and the same light site chrome stays visible. */
  [data-theme='scratchpad'] .app>main:not(.course-picker,.topic-page,.route-loading):not(:has(.academic-course-head)) {
-  color-scheme:dark;--muted:#a4b0c4;--line:#243044;--accent:var(--lesson-accent,#71e4f4);
-  color:#e8edf6;background:#101827;border:1px solid #3d4d62;border-radius:12px;padding-inline:clamp(10px,2.3vw,26px);margin-block-start:14px;
+  color-scheme:dark;--muted:var(--text-muted);--line:var(--edge);--accent:var(--lesson-accent,var(--accent-base));
+  color:var(--text-on-contrast);background:var(--surface-contrast);border:1px solid #3d4d62;border-radius:12px;padding-inline:clamp(10px,2.3vw,26px);margin-block-start:14px;
  }
  /* Shared dark components need their own light ink. The light theory variants
     above still win, and the formula print preview keeps its paper colors. */
- [data-theme='scratchpad'] :where(.el-pill,.chip:not(svg *),.display-math) {color:#e8edf6}
- [data-theme='scratchpad'] .panel.ref-topic {color-scheme:dark;color:#e8edf6;--ink:#e8edf6;--muted:#a4b0c4;--line:#33445f}
+ [data-theme='scratchpad'] :where(.el-pill,.chip:not(svg *),.display-math) {color:var(--text-on-contrast)}
+ [data-theme='scratchpad'] .panel.ref-topic {color-scheme:dark;color:var(--text-on-contrast);--ink:var(--text-on-contrast);--muted:var(--text-muted);--line:#33445f}
  [data-theme='scratchpad'] .landing-panel {background:var(--sheet);border-color:var(--line)}
  [data-theme='scratchpad'] .landing-panel :is(.google-btn,.auth-form input) {background:#fffef8;color:var(--academic-ink);border-color:#a69251}
  [data-theme='scratchpad'] .landing-panel :is(label,.landing-toggle) {color:var(--academic-ink)}

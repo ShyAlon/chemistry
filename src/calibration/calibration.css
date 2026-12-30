@@ -8,6 +8,6 @@
 .cal-list{padding:18px 22px;margin:22px 0}
 .cal-list summary{min-height:44px;cursor:pointer;font-size:20px}
 .cal-list ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
-.cal-list li{border-top:1px solid #28354a;padding-top:14px;min-width:0;overflow-wrap:anywhere}
+.cal-list li{border-top:1px solid var(--edge-strong);padding-top:14px;min-width:0;overflow-wrap:anywhere}
 .cal-list p{font-size:19px;margin:0 0 10px}
 @media(max-width:650px){.cal-tap-q{flex-basis:100%}.cal-tap button{flex:1}.cal-list{padding:14px 16px}}

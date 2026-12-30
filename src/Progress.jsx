@@ -1,9 +1,12 @@
 import React,{useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {bidiElement} from './bidi-display.js';
-import {sessions} from './practice-sessions.js';import {buildManifest,recordId} from './progress-model.js';import {createProgressStore} from './progress-store.js';import {auth,db} from './firebase-init.js';import {firebaseProgressGateway} from './progress-firebase.js';import {diagnostics} from './diagnostics/save-log.js';
+import {sessions} from './practice-sessions.js';import {buildManifest,recordId} from './progress-model.js';import {createProgressStore,progressPrefix} from './progress-store.js';import {auth,db} from './firebase-init.js';import {firebaseProgressGateway} from './progress-firebase.js';import {diagnostics} from './diagnostics/save-log.js';
 const empty={phase:'loading',progress:{},pending:0,storageFailed:false,error:''};
 export function useProgress(uid,courses){const [state,setState]=useState(empty),manifest=useMemo(()=>buildManifest(uid,courses,sessions),[uid,courses]);const store=useMemo(()=>{let storage;try{storage=localStorage}catch{storage={getItem(){throw Error('storage')},setItem(){throw Error('storage')}}}return createProgressStore({uid,storage,manifest,online:()=>navigator.onLine,gateway:firebaseProgressGateway(uid,manifest,{db,account:()=>auth.currentUser}),changed:setState,log:diagnostics.log});},[uid,manifest]);
- useEffect(()=>{diagnostics.attach({uid});diagnostics.attachStore(store);void store.start();const refresh=()=>void store.sync(),unload=e=>{if(store.snapshot().volatile){e.preventDefault();e.returnValue='';}};for(const event of ['online','offline','focus'])addEventListener(event,refresh);addEventListener('beforeunload',unload);return()=>{diagnostics.detachStore(store);store.close();for(const event of ['online','offline','focus'])removeEventListener(event,refresh);removeEventListener('beforeunload',unload);};},[uid,store]);
+ useEffect(()=>{diagnostics.attach({uid});diagnostics.attachStore(store);void store.start();const refresh=()=>void store.sync(),unload=e=>{if(store.snapshot().volatile){e.preventDefault();e.returnValue='';}};for(const event of ['online','offline','focus'])addEventListener(event,refresh);addEventListener('beforeunload',unload);
+ // Another tab of the same account: take its answers and its queued work instead of overwriting them.
+ const cacheKey=progressPrefix(uid)+'cache',onStorage=e=>{if(e.key===null||e.key===cacheKey)store.storageChanged()};addEventListener('storage',onStorage);
+ return()=>{diagnostics.detachStore(store);store.close();for(const event of ['online','offline','focus'])removeEventListener(event,refresh);removeEventListener('beforeunload',unload);removeEventListener('storage',onStorage);};},[uid,store]);
  return {state,store,saveAnswer:(course,topic,question,value)=>store.enqueue(recordId(uid,course,topic),question,value),savePractice:(course,session,value)=>{const m=manifest[recordId(uid,course,session)];return store.enqueue(recordId(uid,course,session),'result',{choices:Object.keys(m.questions).map(q=>value.answers[q]),score:value.score,at:value.at});}};
 }
 export const progressLabels={loading:'טוענים התקדמות',syncing:'מסנכרנים',saved:'נשמר בחשבון',device:'נשמר במכשיר',attention:'נדרשת בדיקה'};
@@ -47,6 +50,7 @@ function ProgressOverlay({state,store}){
  const deniedOnly=state.blocked>0&&blockedItems.length>0&&blockedItems.every(item=>item.code==='permission-denied');
  const where=first?`${first.record}${first.question?' · שאלה '+first.question:''}`:'';
  const message=state.error.includes('reset')?'האיפוס לא אושר כהושלם. התחברו לרשת, סנכרנו ונסו שוב.'
+  :state.error==='progress/unsupported-size'?'מספר רשומות ההתקדמות בחשבון גדול מהנתמך בגרסה הזאת. התשובות נשמרות במכשיר ולא אבדו. עדכנו או רעננו את האתר ונסו שוב.'
   :state.error.includes('permission')&&deniedOnly?`השרת דחה את השמירה בחשבון${where?' ('+where+')':''} בקוד ${first.code}. התשובה שמורה במכשיר ולא אבדה. אם זה נמשך, ייתכן שהאתר לא מעודכן: רענון ועדכון פותרים בדרך כלל.`
   :state.error.includes('permission')?'אין כרגע הרשאה לשמירה בחשבון. התוצאות לא אבדו והן שמורות במכשיר.'
   :state.error.includes('progress/')&&state.pending>0&&state.blocked>0?'חלק מהתוצאות נשמרו במכשיר אך לא נשמרו בחשבון. הן לא אבדו. אפשר לנסות שוב ידנית, וננסה גם בביקור הבא.'

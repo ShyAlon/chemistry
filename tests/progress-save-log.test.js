@@ -26,13 +26,18 @@ test('a refused save is logged with its code, and the retry that succeeds is log
 });
 
 test('a failed load is logged with its reason instead of only changing the label',async()=>{
- const f=fixture(request=>request.load?'progress/unsupported-size':null);
- await f.store.start();await settle();
- const row=f.rows.find(entry=>entry.k==='load');
+ const transient=fixture(request=>request.load?'unavailable':null);
+ await transient.store.start();await settle();
+ assert.equal(transient.store.snapshot().phase,'device','a network failure reads as device-saved');
+ assert.equal(transient.rows.find(entry=>entry.k==='load').c,'unavailable');
+ const structural=fixture(request=>request.load?'progress/unsupported-size':null);
+ await structural.store.start();await settle();
+ const row=structural.rows.find(entry=>entry.k==='load');
  assert.ok(row,'the load failure is logged');
  assert.equal(row.o,'error');assert.equal(row.c,'progress/unsupported-size');
- assert.equal(f.store.snapshot().phase,'device');
- f.store.close();
+ assert.equal(structural.store.snapshot().phase,'attention','a data problem is not reported as a connection problem');
+ assert.equal(structural.store.snapshot().error,'progress/unsupported-size');
+ transient.store.close();structural.store.close();
 });
 
 test('a rejected enqueue is logged instead of vanishing',async()=>{

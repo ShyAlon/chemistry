@@ -3,8 +3,8 @@
    the active theme the way the course cards and the lesson surfaces do. Classic
    keeps its own values here; a theme only fills the same tokens. */
 :root {
- --prep-surface:#101827;--prep-card-edge:#28354a;--prep-edge:#243044;--prep-ink:#e8edf6;--prep-quiet:#a4b0c4;
- --prep-accent:#71e4f4;--prep-accent-ink:#06202a;--prep-hover:#ffffff08;
+ --prep-surface:var(--surface-card);--prep-card-edge:var(--edge-strong);--prep-edge:var(--edge);--prep-ink:var(--text);--prep-quiet:var(--text-muted);
+ --prep-accent:var(--accent-base);--prep-accent-ink:#06202a;--prep-hover:#ffffff08;
  --prep-done:#7ee2b0;--prep-done-edge:#2f5b4c;
  --prep-cta:#9ce5ee;--prep-cta-ink:#05141d;--prep-cta-edge:#a5edf6;--prep-cta-hover:#c0f7ff;
 }

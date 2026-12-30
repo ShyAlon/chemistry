@@ -5,7 +5,7 @@
 .long-formula-punctuation{align-self:end}
 .long-formula-legend{margin-top:.35em;line-height:1.25}
 .long-formula-legend .source-trigger.long-formula-trigger{min-height:44px;padding:.22em .75em;font-size:15px;line-height:1.25;color:#ace9f2;border-radius:1.35em;border:1px solid #55768a;background:#1b3043}
-.long-formula-legend .source-trigger:is(:hover,:focus-visible,[aria-expanded=true]){background:#2b4a5e;color:#e7faff}
+.long-formula-legend .source-trigger:is(:hover,:focus-visible,[aria-expanded=true]){background:#2b4a5e;color:var(--focus-ring)}
 .source-popover.long-formula-pop{scrollbar-width:thin;scrollbar-color:#587088 #101e30}
 .source-popover.long-formula-pop dl>div{grid-template-columns:minmax(4.4rem,auto) minmax(0,1fr);}
 .source-popover.long-formula-pop :is(dt,dd){overflow-wrap:anywhere}

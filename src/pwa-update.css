@@ -37,8 +37,8 @@
  .header:has(.pwa-update-trigger) .hd-more{display:block}
  .header:has(.pwa-update-trigger) .hd-more-btn.quiet{min-width:80px;min-height:44px;padding:6px 12px;border:1px solid var(--update-secondary-edge);border-radius:22px}
  .header:has(.pwa-update-trigger) .hd-more-panel{position:fixed;top:calc(var(--chrome-header) + 4px);inset-inline-end:12px;width:min(320px,calc(100vw - 24px));padding:6px;background:#101c2c;border:1px solid #426071;border-radius:14px;box-shadow:0 22px 70px #000a;z-index:60;text-align:start}
- .header:has(.pwa-update-trigger) .hd-more-item{display:block;width:100%;min-height:44px;padding:6px 14px;font:inherit;text-align:start;background:none;border:0;border-radius:8px;color:#e8edf6}
- .header:has(.pwa-update-trigger) .hd-more-item+.hd-more-item{border-top:1px solid #243044}
+ .header:has(.pwa-update-trigger) .hd-more-item{display:block;width:100%;min-height:44px;padding:6px 14px;font:inherit;text-align:start;background:none;border:0;border-radius:8px;color:var(--text)}
+ .header:has(.pwa-update-trigger) .hd-more-item+.hd-more-item{border-top:1px solid var(--edge)}
  .header:has(.pwa-update-trigger) .hd-more-status{margin:6px 14px 4px;font-size:14px;color:var(--muted)}
 }
 @media(max-width:700px){

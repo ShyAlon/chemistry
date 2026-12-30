@@ -20,7 +20,15 @@
   "ss16-lesson-author"
  ],
  "semanticReview": {
-  "status": "pending"
+  "status": "done",
+  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
+  "sourceSha256": "09faee9eeba86746f98ac938ab0927c955baa45204f3e268274e59f3309a15ec",
+  "contentSha256": "339f6ef9f064151a9886152ea1590b5264fb71e8760ebff9419238e34923b7e1",
+  "unitMapSha256": "84bda01e32bc8b20a4863746e0fe38d794677d3ed4727f9dc2a459051d109443",
+  "topicAssetsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "adminPagesAttested": [
+   31
+  ]
  },
  "pages": [
   {

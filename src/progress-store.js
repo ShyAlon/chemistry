@@ -1,4 +1,4 @@
-import {SCHEMA,clone,apply,toView,validValue,matchesScope} from './progress-model.js';
+import {SCHEMA,clone,apply,toView,validValue,matchesScope,legacyKeyIndex} from './progress-model.js';
 // One small account cache. Last successful same-answer write wins.
 export const progressPrefix=uid=>'spectra-account-progress-v1:'+encodeURIComponent(uid)+':';
 // Errors about this one entry (rules or data): isolate it. Everything else (network, auth, quota, unknown) is not entry-specific.
@@ -10,7 +10,17 @@ export const BLOCK_COOLDOWN_MS=10*60*1000;
 export const coolingDown=(at,t)=>{const d=t-at;return d>=0&&d<BLOCK_COOLDOWN_MS;};
 export function createProgressStore({uid,storage,gateway,manifest,changed=()=>{},id=()=>crypto.randomUUID(),online=()=>true,now=()=>Date.now()}){
  const key=progressPrefix(uid)+'cache';let closed=false,busy=false,resetting=false,again=false,records={},pending={},state={phase:'loading',storageFailed:false,error:''};
- try{const c=JSON.parse(storage.getItem(key));if(c?.schema===SCHEMA&&c.uid===uid){records=Object.fromEntries(Object.entries(c.records||{}).filter(([record])=>Object.hasOwn(manifest,record)));for(const [k,o] of Object.entries(c.pending||{}))if(validValue(manifest[o.record],o.item,o.value))pending[k]={id:o.id,record:o.record,item:o.item,value:o.value};}}catch{state.storageFailed=true;}
+ // Keys written before the quiz catalogue was removed still load, and a queued
+ // answer keeps its place: it is retried under the current hash key.
+ const legacyKeys=legacyKeyIndex(manifest),translate=record=>Object.hasOwn(manifest,record)?record:legacyKeys[record];
+ let translated=false;
+ try{const c=JSON.parse(storage.getItem(key));if(c?.schema===SCHEMA&&c.uid===uid){
+  for(const [raw,record] of Object.entries(c.records||{})){const id=translate(raw);if(!id)continue;if(id!==raw)translated=true;records[id]=record;}
+  for(const o of Object.values(c.pending||{})){const record=translate(o.record);if(!record||!validValue(manifest[record],o.item,o.value))continue;if(record!==o.record)translated=true;pending[record+'/'+o.item]={id:o.id,record,item:o.item,value:o.value};}
+ }}catch{state.storageFailed=true;}
+ // A device that queued work under the old document ids keeps that work and
+ // rewrites its cache under the current keys before anything else happens.
+ if(translated)persist();
  function persist(){try{storage.setItem(key,JSON.stringify({schema:SCHEMA,uid,records,pending}));state.storageFailed=false;}catch{state.storageFailed=true;}}
  function snapshot(){const visible=clone(records);for(const o of Object.values(pending))visible[o.record]=apply(visible[o.record],o,manifest[o.record]);return {...state,pending:Object.keys(pending).length,blocked:Object.values(pending).filter(o=>o.blocked).length,volatile:state.storageFailed&&Object.keys(pending).length>0,progress:toView(visible,manifest)};}
  const emit=()=>{if(!closed)changed(snapshot());};

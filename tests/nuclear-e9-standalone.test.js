@@ -32,8 +32,8 @@ test('replaced questions cannot inherit old answers; unaffected E9 answers remai
  const retired=new Set([9,11,13,14,15]);
  const replacement=new Map([[9,20],[11,21],[13,22],[14,23],[15,24]]);
  assert.deepEqual(current.quiz.map(q=>q.id),oldQuiz.map(q=>replacement.get(q.id)??q.id));
- const manifest=buildManifest([{id:'nuclear',topics:[{id:'E9',quiz:current.quiz}]}],[]);
- const id=recordId('nuclear','E9');
+ const manifest=buildManifest('test-uid',[{id:'nuclear',topics:[{id:'E9',quiz:current.quiz}]}],[]);
+ const id=recordId('test-uid','nuclear','E9');
  const at='2026-12-24T05:00:00.000Z';
  const old=Object.fromEntries(oldQuiz.map(q=>[q.id,{correct:true,kind:q.type,at}]));
  const state=toView({[id]:{answers:old}},manifest).nuclear.E9;

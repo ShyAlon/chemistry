@@ -291,10 +291,10 @@ export const loadTopicReviewMigration=()=>verifyTopicReviewMigration(fs.readFile
 // these as part of refreshing a digest. Review approval is external to CI.
 const FRAMEWORK_APPROVAL=Object.freeze({
  reviewer:'agent-01M8GEVBDSEA5PPXE7N970KQYF',
- reportRef:'theme-prA-framework-independent-20261230-1550',
- sourceTree:'e1b0d3a4365c913a0fac8fe45f922409a644ccd3',
- frameworkSha256:'1a1defa6cb773b7c3e5000dfef12fb2b78eb02039f8a381e6e35c2a59df1d1be',
- recordSha256:'85cdef9fbbf72fac38c04d34d6f146e5065a8d8f8f36ef0207fd70ac8cdef85f',
+ reportRef:'save-log-framework-independent-20261231-0828',
+ sourceTree:'9dc9e88e543e3df529074a616d2429f8b8d5c245',
+ frameworkSha256:'7b53e331beb6469ef84c39bfaafdc32c3060de09c66215afccbd8c49eb19b148',
+ recordSha256:'493fea5fc851e019414d1f8da2714348a4b225ba2f6d9456f598a24f66e0dc7c',
 });
 export function checkFrameworkApproval(binding,review,proof,policy){
  const e=frameworkReviewErrors(binding,review,{normId,genuineReviewer,expandAuthorIds,aliases:policy.authorAliases,anchor:FRAMEWORK_APPROVAL});

@@ -4,47 +4,63 @@
  "authoredBy": [
   "agent-01MAYSBYA20B175TFG3FXT36BH"
  ],
- "frameworkSha256": "1a1defa6cb773b7c3e5000dfef12fb2b78eb02039f8a381e6e35c2a59df1d1be",
+ "frameworkSha256": "7b53e331beb6469ef84c39bfaafdc32c3060de09c66215afccbd8c49eb19b148",
  "evidence": {
-  "baseCommit": "54f8a5210dd77e206f91fe6232983b0aa92d25f5",
-  "sourceTree": "e1b0d3a4365c913a0fac8fe45f922409a644ccd3",
-  "sourcePatchSha256": "7e6b717bd57126eb03822d1c49ade60748d912a073924c0a2ca06c5b710f19f2",
-  "reportRef": "theme-prA-framework-independent-20261230-1550",
-  "scope": "Exact Theme PR A patch rebased onto main 54f8a521 (GC2, SS16 and the catalogue removal all merged): the classic and academic themes moved onto shared colour tokens across 20 stylesheets, main.jsx theme wiring, the workflow file, and the new token check and config. Independent figure-framework approval only; not publication or release approval.",
-  "contract": "I replayed the corrected patch (sha256 7e6b717b, 28 files +1420/-73) onto main 54f8a521 with no conflict, and the applied index tree is e1b0d3a4 exactly. All 28 files the patch touches are byte-identical to the tree I reviewed earlier at b6f277d0 on base 27b56dd9, so that review carries unchanged. A portable tree proof on this checkout verifies 204 bound framework inputs with 0 binding errors and digest 1a1defa6; the digest moved from 7c1519f9 only because style.css and concept-pills.css are bound inputs and this patch rewrites them. check-theme-tokens passes: no new colour literals, 958 remain in 45 files. tests/tooling.test.js is 5/5. Full suite before these records: 1024 tests, 1019 pass, 4 fail, 1 skipped, and all four failures are the coverage and framework tests that depend on this approval.",
-  "focused": "The token migration itself: every colour literal that the patch removes is replaced by a theme token whose classic value reproduces the previous literal, the two themes stay distinguishable in the token table, and no component keeps a hard-coded colour on a tokenised surface. Two findings from my earlier pass are unchanged in these bytes and still stand as wording notes rather than defects: the token lint covers CSS only, so literals in JSX or inline styles are outside its reach, and SVG fill and stroke values are handled by hand rather than by the token map, which is why the contrast lane needs the built site to check them. I captured both themes on this build at 1280 and 390, home and a lesson, and read them: the classic and academic surfaces both render the header, the course cards, the lesson step nav, the theory card and the math runs with no unreadable text, no unstyled control and no surface left on a literal colour.",
+  "baseCommit": "b2148cacc9e1e2c18976dcbac013297401c9417d",
+  "sourceTree": "9dc9e88e543e3df529074a616d2429f8b8d5c245",
+  "sourcePatchSha256": "cf7357a20b816d6b786a3aed67d7b06399faebd3e1ea716258d36985484072bf",
+  "reportRef": "save-log-framework-independent-20261231-0828",
+  "scope": "Exact save-log pair on main b2148cac, after Theme PR A merged, with all three amendments: PR 1 (patch dae6445a) adds the per-account save ring buffer, the optional log callback through the progress, calibration and mock-exam stores, the save-log dialog on the avatar menu and #debug/log, and the save-log browser lane in the npm wiring; PR 2 (patch 44f84020) adds the two-tab cache merge with its done set and the unsupported-size load state; the harness amendment (patch d96f6a8e) makes two waits return booleans; the wiring amendment (patch ac8506b6) fixes the clock default and puts the account id in the header; the theme-role amendment (patch cf7357a2) paints the dialog with surface and ink token pairs. Independent figure-framework approval only; not publication or release approval.",
+  "contract": "I replayed the whole chain from scratch onto main b2148cac: PR 1 fbe39456, PR 2 55bfa2bd, harness b0e53ba7, wiring 0895ec5d, theme roles 9dc9e88e, each reproducing the stated patch hashes. A portable tree proof on that checkout verifies 204 bound framework inputs with 0 binding errors and digest 7b53e331. That digest is unchanged by the last three amendments, which confirms src/diagnostics/save-log.css, src/diagnostics/save-log.js and scripts/test-save-log.mjs are not bound inputs; the move off the theme-tree value remains package.json from the pair. Full suite on this tree before these records: 1042 tests, 1037 pass, 4 fail, 1 skipped, and the four are the coverage and framework tests that follow from this unsigned digest. I built the tree and drove it headless on the merged base in all three themes.",
+  "focused": "The dialog in every theme, measured rather than eyeballed. With the theme-role amendment the panel paints its own surface and ink pair, so the same colours come out in classic, academic and scratchpad: panel background rgb(16,24,39), title ink rgb(238,245,250), which is 16.1:1 for the title, 8.1:1 for the state line and 17.9:1 for the log rows in all three. Before the amendment the panel kept a dark card while inheriting the root ink, and in the dark-root themes the title, state line, textarea and rows nearly vanished. I read the captures at 1280 and 390 for all three themes and both routes: the actions stay reachable, the log text stays readable, the note about identifiers is legible. The token lint confirms the same at the source: with the old file it fails naming src/diagnostics/save-log.css and reports 967 literals in 46 files, with the amendment it passes at 958 in 45 files and no allowlist entry was added, since the patch touches only that stylesheet. The log itself stays identifier only and the wiring test still drives the real app path, which I ran both ways: 2 of 2 failures against the pre-fix save-log module, 2 of 2 passes with it.",
   "captures": [
    {
-    "name": "academic-home-1280.png",
-    "sha256": "9bb331b4c6e789b249541957dd9ab4acc843ccfff44d866c2b421585d6b2e90c"
-   },
-   {
-    "name": "academic-home-390.png",
-    "sha256": "0b340bc36794f6e6bb28ebfe9b7e958ccfaa5cd0c04fc1d893c67fdb836a9600"
-   },
-   {
     "name": "academic-lesson-1280.png",
-    "sha256": "b19880170a5c797fb2010eeb9c23cef68997eabe1eca7baa0b0c621a1e0635b7"
+    "sha256": "ab0cd7bc56685892b2c72f16cd9b37f81a0e1774a893923f582378aee307a0da"
    },
    {
     "name": "academic-lesson-390.png",
-    "sha256": "6e073e979fa6c208b23f6e8e4ccdf2c8e981d9ef37f4fede1632bedcdfd623a4"
+    "sha256": "0371245a86f84ba013495eff3c07e34f77b751c33dccb30578ed5d23a72643bb"
    },
    {
-    "name": "classic-home-1280.png",
-    "sha256": "02a431e1d6daa7609364e99781c2157d4d819d22341f53780c1d2a0bbfbb4487"
+    "name": "academic-savelog-1280.png",
+    "sha256": "d42ba1784ed407642d34babcdc72b920cf6b94d2b1fe99461d806765383f3aab"
    },
    {
-    "name": "classic-home-390.png",
-    "sha256": "a9adc7d5a151c2e64e053a59e91d2a396cdf22890a4609aa59d10d5a010a551c"
+    "name": "academic-savelog-390.png",
+    "sha256": "26ce7768f079568572644d20fbbc09ef20584c8f08d802926d68f7d41557fca9"
    },
    {
     "name": "classic-lesson-1280.png",
-    "sha256": "223a531b62a17100b28ac9a5e3a6c5efc4b3555d29b1620d6eb9dc3bd8020e17"
+    "sha256": "87417e66de0d5d89bc243103d802c2a9c5e939bc8a71e9ffd4a97313cd865b5f"
    },
    {
     "name": "classic-lesson-390.png",
-    "sha256": "e9a478d8534b9cd024fcef27063523d91ef51b5c660e06d6f69cc87dfd3d3704"
+    "sha256": "dfd02f5592c014c62d07304500498525d62bec1f432f5fdf9d6ebfc6e7225f69"
+   },
+   {
+    "name": "classic-savelog-1280.png",
+    "sha256": "84481d5a20aae1ded5f9bad6339323eabdd3c59bdc69f3b2fbe8ef15e649b9e9"
+   },
+   {
+    "name": "classic-savelog-390.png",
+    "sha256": "01d2f45cddde94949d7a4b3e36c9182bc0462f313a8c871a5c3516993e0c3ae4"
+   },
+   {
+    "name": "scratchpad-lesson-1280.png",
+    "sha256": "fa9a711e94f43d535f854bca00eb6341751c6a11032755de08dc61eebab769dc"
+   },
+   {
+    "name": "scratchpad-lesson-390.png",
+    "sha256": "3e262365ebb7849f172785ad18dc4dcc8c07c612d16da554b0b4281acfa8efef"
+   },
+   {
+    "name": "scratchpad-savelog-1280.png",
+    "sha256": "9d17fa5849503f7f97e1347e618aadd3305b681a8e1e0ed528946777c35620e5"
+   },
+   {
+    "name": "scratchpad-savelog-390.png",
+    "sha256": "074bb35f05a830d28375ebe1b4b25fbfadfa81da0324962f78b901936b3d0484"
    }
   ]
  }

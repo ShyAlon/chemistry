@@ -9,20 +9,11 @@
   "locatorScheme": "pdf-page"
  },
  "authoredBy": [
-  "chat-01M877TRRM1K3AAJ49C7A13K0A"
+  "chat-01M877TRRM1K3AAJ49C7A13K0A",
+  "agent-01MB2VYCG2R9T1N4S6DY8W47DN"
  ],
  "semanticReview": {
-  "status": "done",
-  "reviewer": "chat-01M8GEVBD0NR4269JYKVJK42BA",
-  "sourceSha256": "b97d2ec77fdbd93a9fc9486f7a00e3377c3d158a63f55554cd6ddd2dbfc1107c",
-  "contentSha256": "448766e76f16d2e6483c59c540bcf474752379b021f595feffe9ac92695297e4",
-  "unitMapSha256": "79a3cee772dc12f2ed1fa34af86fb7108439a87d6c5795666759b72c6206deb8",
-  "figuresSha256": "f0704c314f312b951251f361fb58cba923b471916ef7937214fe40fd19b781ba",
-  "adminPagesAttested": [
-   7,
-   17,
-   18
-  ]
+  "status": "pending"
  },
  "pages": [
   {
@@ -784,6 +775,94 @@
     "theory:E6-t48"
    ],
    "rationale": "סימולטור של המחבר לשגיאת טיטרציה: נקודת הסיום מול נקודת השקילות (30.00 mL) והשגיאה באחוזים לפי הנוסחה של הנושא. אינו שקופית."
+  },
+  {
+   "id": "a12",
+   "targets": [
+    "quiz:20",
+    "quiz:21",
+    "quiz:22"
+   ],
+   "rationale": "Own practice items for indicator choice by equivalence pH and for Ka from a partial titration; not the deck's exercises."
+  }
+ ],
+ "supportingSources": [
+  {
+   "file": "חומצות ובסיסים ג - תרגול 9.pdf",
+   "sha256": "f2020fb05f2b3cba136a1cf44c9b10c029b468a51f337c68713d058af838e571",
+   "items": [
+    {
+     "ref": "p8",
+     "use": "adapted-source",
+     "targets": [
+      "theory:E6-t49",
+      "theory:E6-t50",
+      "theory:E6-t51",
+      "theory:E6-t52"
+     ]
+    },
+    {
+     "ref": "p9",
+     "use": "method-only",
+     "targets": [
+      "theory:E6-t19",
+      "theory:E6-t20",
+      "theory:E6-t44"
+     ]
+    },
+    {
+     "ref": "p10",
+     "use": "method-only",
+     "targets": [
+      "theory:E6-t27",
+      "theory:E6-t45"
+     ]
+    },
+    {
+     "ref": "p11-12",
+     "use": "method-only",
+     "targets": [
+      "theory:E6-t26",
+      "theory:E6-t28"
+     ]
+    },
+    {
+     "ref": "p13-18",
+     "use": "adapted-source",
+     "targets": [
+      "worked:10"
+     ]
+    },
+    {
+     "ref": "p19",
+     "use": "method-only",
+     "targets": [
+      "theory:E6-t38",
+      "theory:E6-t39",
+      "theory:E6-t53",
+      "theory:E6-t54",
+      "theory:E6-t55",
+      "theory:E6-t56"
+     ]
+    },
+    {
+     "ref": "p20-25",
+     "use": "adapted-source",
+     "targets": [
+      "worked:11"
+     ]
+    },
+    {
+     "ref": "p5-7",
+     "use": "not-covered",
+     "reason": "Buffer definitions, Henderson-Hasselbalch and the conditions for a good buffer are taught in topic E5, which maps them from its own deck."
+    },
+    {
+     "ref": "p26-35",
+     "use": "not-covered",
+     "reason": "pH and solubility material belongs to topic E7, whose map credits these pages."
+    }
+   ]
   }
  ]
 }

@@ -9,18 +9,11 @@
   "locatorScheme": "pdf-page"
  },
  "authoredBy": [
-  "chat-01M877TRRM1K3AAJ49C7A13K0A"
+  "chat-01M877TRRM1K3AAJ49C7A13K0A",
+  "agent-01MB2VYCG2R9T1N4S6DY8W47DN"
  ],
  "semanticReview": {
-  "status": "done",
-  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
-  "sourceSha256": "dc3bb08a6e7186cd4825676c0d4397e1f3beb40fbc1192fb12b808965d0c48c2",
-  "contentSha256": "f706c24ec76472166091964af9a01d7035bcf0226fdbd01f68a062397daef8e7",
-  "unitMapSha256": "ddde2e1c9a5f3298143ea524c8ca4b0d2460d857f64ada75f293875b814941a1",
-  "figuresSha256": "ecee08363098d7c23c51257952bd2a5701968395c3ccfd90fd0f96225d83dbad",
-  "adminPagesAttested": [
-   1
-  ]
+  "status": "pending"
  },
  "pages": [
   {
@@ -1388,6 +1381,55 @@
     "theory:E7-t71"
    ],
    "rationale": "Original schematic of one salt approaching its solubility limit at fixed temperature and amount of water; no numerical data or source artwork reproduced."
+  },
+  {
+   "id": "a15",
+   "targets": [
+    "quiz:18",
+    "quiz:19",
+    "quiz:20"
+   ],
+   "rationale": "Own practice items on solubility at a fixed pH and on Q against Ksp with a weak base; not the deck's exercises."
+  }
+ ],
+ "supportingSources": [
+  {
+   "file": "חומצות ובסיסים ג - תרגול 9.pdf",
+   "sha256": "f2020fb05f2b3cba136a1cf44c9b10c029b468a51f337c68713d058af838e571",
+   "items": [
+    {
+     "ref": "p26",
+     "use": "method-only",
+     "targets": [
+      "theory:E7-t19",
+      "theory:E7-t20",
+      "theory:E7-t21",
+      "theory:E7-t22"
+     ]
+    },
+    {
+     "ref": "p27-31",
+     "use": "adapted-source",
+     "targets": [
+      "worked:21",
+      "theory:E7-t17"
+     ]
+    },
+    {
+     "ref": "p32-35",
+     "use": "adapted-source",
+     "targets": [
+      "worked:22",
+      "theory:E7-t12",
+      "theory:E7-t15"
+     ]
+    },
+    {
+     "ref": "p3-25",
+     "use": "not-covered",
+     "reason": "Acid-base, buffer and titration theory and exercises belong to topics E3 to E6; no new exercise here."
+    }
+   ]
   }
  ]
 }

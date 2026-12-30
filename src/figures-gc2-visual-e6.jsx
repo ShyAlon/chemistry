@@ -199,9 +199,74 @@ export const titCurveSpec={
 };
 export const TitCurveTool=({accent})=><AnimatedFigure spec={titCurveSpec} accent={accent}/>;
 
+// Weak acid titrated with a weak base: both partners are weak, so the pH slides through the equivalence
+// point instead of jumping. Every point is solved from the charge balance of the two weak systems.
+export const titWeakWeak=(Kb,Ka,cn,vn,ca,va)=>{
+  const V=vn+va,CN=cn*vn/V,CA=ca*va/V,KaN=KW/Kb;
+  const f=pH=>{const h=Math.pow(10,-pH);return h+CN*h/(h+KaN)-KW/h-CA*Ka/(h+Ka)};
+  let lo=0,hi=14;
+  for(let i=0;i<90;i++){const mid=(lo+hi)/2;if(f(mid)>0)lo=mid;else hi=mid}
+  return (lo+hi)/2;
+};
+
+// 25.00 mL of 0.100 M ammonia (Kb = 1.76e-5) vs 0.100 M acetic acid (Ka = 1.8e-5): pH 11.12 at the start,
+// 9.25 at half-equivalence, 7.00 at equivalence, then a slow fall to 4.75.
+export function TitWeakWeak({accent}){
+  const Kb=1.76e-5,Ka=1.8e-5,X=v=>70+v/50*400,Y=p=>250-p/14*200;
+  const f=v=>titWeakWeak(Kb,Ka,0.1,25,0.1,v);
+  return <Fig viewBox="0 -26 560 324" label="עקומת טיטרציה של אמוניה 0.1 מולר בחומצה אצטית 0.1 מולר: התחלה ב-pH 11.12, חצי שקילות ב-12.5 מיליליטר עם pH 9.25, שקילות ב-25 מיליליטר עם pH 7.00, וירידה מתונה ל-4.75. אין קפיצה חדה">
+    <T x={280} y={8} size={13} fill={C.ink}>חומצה חלשה עם בסיס חלש: בלי קפיצה</T>
+    <L x1={70} y1={250} x2={470} y2={250} stroke={C.line}/><L x1={70} y1={50} x2={70} y2={250} stroke={C.line}/>
+    {[0,7,14].map(p=><g key={p}><T x={60} y={Y(p)+4} anchor="end" ltr size={10} fill={C.mut}>{p}</T></g>)}
+    {[0,12.5,25,37.5,50].map(v=><g key={v}><T x={X(v)} y={264} ltr size={10} fill={C.mut}>{v}</T></g>)}
+    <T x={270} y={280} ltr size={11} fill={C.mut}>mL חומצה אצטית</T>
+    <T x={46} y={34} ltr size={11} fill={C.mut}>pH</T>
+    <L x1={X(12.5)} y1={250} x2={X(12.5)} y2={50} stroke={C.dim} dash="4 4"/>
+    <L x1={X(25)} y1={250} x2={X(25)} y2={50} stroke={C.dim} dash="4 4"/>
+    <Curve d={pathOf(f,0,50,X,Y)} stroke={accent||BLUE} w={2.5}/>
+    <Dot cx={X(12.5)} cy={Y(9.25)} r={4} fill={C.ink}/>
+    <Dot cx={X(25)} cy={Y(7.00)} r={4} fill={C.ink}/>
+    <Dot cx={X(37.5)} cy={Y(5.05)} r={4} fill={C.ink}/>
+    <T x={X(12.5)-8} y={Y(9.25)-10} anchor="end" ltr size={10} fill={C.mut}>9.25</T>
+    <T x={X(25)+8} y={Y(7.00)-10} anchor="start" ltr size={10} fill={C.mut}>7.00</T>
+    <T x={X(37.5)+10} y={Y(5.05)+16} anchor="start" ltr size={10} fill={C.mut}>5.05</T>
+    <T x={X(25)} y={Y(11.6)} size={11} fill={C.ink}>נקודת השקילות</T>
+    <T x={280} y={294} size={11} fill={C.mut}>העקומה נפתרת ממאזן המטענים של שתי המערכות החלשות</T>
+  </Fig>;
+}
+
+// Indicator pK values against the three equivalence pH values of the choice exercise. A vertical pK line
+// that crosses a window means that indicator works for that case.
+export function TitIndicatorChoice({accent}){
+  const X=p=>70+(p-4)/8*400;
+  const pks=[[1,'מתיל אדום',5.2],[2,'ברומותימול כחול',6.8],[3,'קרסול אדום',8.0],[4,'פנולפתלאין',9.1],[5,'אליזרין צהוב R',11.0]];
+  const rows=[[150,'א',5.60,'מתיל אדום',BLUE],[200,'ב',7.00,'ברומותימול כחול',GREEN],[250,'ג',11.30,'אליזרין צהוב R',C.warn]];
+  return <Fig viewBox="0 -26 560 330" label="בחירת אינדיקטור לפי pH השקילות: שלושה טווחי pKIn פלוס מינוס 1 סביב pH 5.60, 7.00 ו-11.30, וחמישה קווי pKIn. מתיל אדום מתאים למקרה הראשון, ברומותימול כחול לשני, ואליזרין צהוב R לשלישי">
+    <T x={280} y={8} size={13} fill={C.ink}>איזה אינדיקטור מתאים לאיזו שקילות</T>
+    <T x={64} y={44} anchor="end" ltr size={10} fill={C.mut}>pKIn</T>
+    {pks.map(([n,name,pk])=><g key={n}>
+      <T x={X(pk)} y={44} ltr size={10} fill={C.mut}>{pk.toFixed(1)}</T>
+      <L x1={X(pk)} y1={52} x2={X(pk)} y2={250} stroke={C.dim} dash="4 4"/>
+    </g>)}
+    <L x1={X(4)} y1={70} x2={X(12)} y2={70} stroke={C.line}/>
+    {[4,6,8,10,12].map(p=><g key={p}>
+      <L x1={X(p)} y1={70} x2={X(p)} y2={64} stroke={C.line}/>
+      <T x={X(p)} y={88} ltr size={10} fill={C.mut}>{p}</T>
+    </g>)}
+    <T x={X(12)+14} y={74} anchor="start" ltr size={11} fill={C.mut}>pH</T>
+    {rows.map(([y,letter,ph,name,col])=><g key={letter}>
+      <L x1={X(ph-1)} y1={y} x2={X(ph+1)} y2={y} stroke={col} w={9} opacity={0.9}/>
+      <T x={X(ph)} y={y-12} ltr size={10} fill={C.ink}>{ph.toFixed(2)}</T>
+      <T x={X(ph)} y={y+22} size={11} fill={col}>{name}</T>
+      <T x={62} y={y+4} anchor="end" size={12} fill={C.ink}>{letter}</T>
+    </g>)}
+    <T x={280} y={292} size={10} fill={C.mut}>הפס הוא טווח pKIn ± 1 סביב ה-pH בשקילות, והקו המקווקו הוא ה-pKIn של כל אינדיקטור</T>
+  </Fig>;
+}
+
 export const gc2E6Figures={
   'tit-strong-strong':TitStrongStrong,'tit-concentration':TitConcentration,'tit-weak-strong':TitWeakStrongFig,
   'tit-weakbase-acid':TitWeakBaseAcid,'tit-polyprotic':TitPolyProtic,'tit-indicator-ladder':TitIndicatorLadder,
-  'tit-curve-tool':TitCurveTool
+  'tit-curve-tool':TitCurveTool,'tit-weak-weak':TitWeakWeak,'tit-indicator-choice':TitIndicatorChoice
 };
 export const gc2E6Schematic=new Set(['tit-indicator-ladder']);

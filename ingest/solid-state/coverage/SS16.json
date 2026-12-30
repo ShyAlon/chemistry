@@ -1,0 +1,546 @@
+{
+ "schema": 2,
+ "course": "solid-state",
+ "topic": "SS16",
+ "source": {
+  "sha256": "09faee9eeba86746f98ac938ab0927c955baa45204f3e268274e59f3309a15ec",
+  "kind": "multi-file-deck",
+  "pageCount": 31,
+  "locatorScheme": "deck-page: physical PDF pages; footer numbers are not locators. Per-page imageSha256 = SHA-256 of the 100-dpi PNG render (pdftoppm -r 100 -png). source.sha256 = sha256(JSON.stringify(source.files)).",
+  "files": [
+   {
+    "file": "TA 12 - defects and mechanical properties.pdf",
+    "sha256": "98f8b6fb26d8e262e1853b217aac61b91a1978469151a20519d2445e291f1540",
+    "pages": "1-31",
+    "firstPage": 1
+   }
+  ]
+ },
+ "authoredBy": [
+  "ss16-lesson-author"
+ ],
+ "semanticReview": {
+  "status": "pending"
+ },
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "d00a3d34a7a960f390a7f0ec2c14714c040dd9f0057d2f285a32a29b7c88698d",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "title",
+     "disposition": "admin",
+     "label": "Recitation opening and title",
+     "rationale": "Opening identification; the pictured material is mapped separately on this page."
+    },
+    {
+     "id": "p01.u2",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Opening illustrations of point defects and grain boundaries",
+     "targets": [
+      "theory:SS16-classify-art",
+      "theory:SS16-surface-art"
+     ],
+     "rationale": "Original teaching figures and explanation replace the source images."
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "c7eb637c2566f0f2cca1fa86edc490f3bf9eda3110d3fd269e7142ed4ac181d7",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Classification of defects by dimension and by material class",
+     "targets": [
+      "theory:SS16-axes"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "6f2f3032bed8e1c2017b3310945b76c6c987049332a8ddbd161586fd98ee9888",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "A missing atom does not reveal where it went",
+     "targets": [
+      "theory:SS16-missing"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "imageSha256": "482f38b501dce732053440362d8c39fb7c64be676b20d4c10c0a9059d546ca89",
+   "units": [
+    {
+     "id": "p04.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Self-interstitial, substitutional and vacancy at one site",
+     "targets": [
+      "theory:SS16-sites-text",
+      "theory:SS16-sites-art"
+     ],
+     "rationale": "Original figure replaces the source lattice drawing."
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "imageSha256": "1cba19e9a5c35699cfea8876a7bcdc8071980622e48bd02ffd2263cb9a15eb2f",
+   "units": [
+    {
+     "id": "p05.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Charge-balanced vacancy sets and Frenkel pairs",
+     "targets": [
+      "theory:SS16-schottky"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "imageSha256": "a191cd8c77d8bbf1a025c7593540b3dcf74d7637ac669a11821567d17b3228ee",
+   "units": [
+    {
+     "id": "p06.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Free-energy minimum at a small vacancy fraction",
+     "targets": [
+      "theory:SS16-fe-text",
+      "theory:SS16-fe-art"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "imageSha256": "b159d341d549ed540cdb3cf269068da965950c5c5fa0345f759a4ea57e56c52d",
+   "units": [
+    {
+     "id": "p07.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "From a point defect to a line defect",
+     "targets": [
+      "theory:SS16-line-text"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "imageSha256": "9a9f4c9351267bf6c4e20f448a594b4dd6ad14846cd41280134a4e1e14159b7c",
+   "units": [
+    {
+     "id": "p08.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "The extra half-plane and the end-on view of a dislocation",
+     "targets": [
+      "theory:SS16-line-art",
+      "theory:SS16-line-more"
+     ],
+     "rationale": "Original figures replace the source card model and the cob analogy."
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "imageSha256": "50aa3e62ddf97ac78c761254f577a9b22cf271d911f18fed378083cdd3d94b2d",
+   "units": [
+    {
+     "id": "p09.u1",
+     "kind": "figure",
+     "disposition": "adapted",
+     "label": "Dislocation glide compared with uniform shear",
+     "targets": [
+      "theory:SS16-glide-text",
+      "theory:SS16-glide-art"
+     ],
+     "rationale": "Original figure replaces the source lattice pair."
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "imageSha256": "4c75c848c37fa778a412ba638357aec9fb90d5b8a26232dc065293ce476c68b0",
+   "units": [
+    {
+     "id": "p10.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Slip system, planar densities and the twelve FCC systems",
+     "targets": [
+      "theory:SS16-slip-text",
+      "theory:SS16-slip-density",
+      "theory:SS16-slip-art"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 11,
+   "imageSha256": "2514cbe6995bb5b68fa373864698abcb9246d93bc66662ca67c7e6fa41962663",
+   "units": [
+    {
+     "id": "p11.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Metallic versus ionic bonding, and orientation dependence",
+     "targets": [
+      "theory:SS16-copper-text",
+      "theory:SS16-orientation"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 12,
+   "imageSha256": "ddb6c16211a8223cd702bb8ca3c33a5be83196508072b6bb416de199a71e2983",
+   "units": [
+    {
+     "id": "p12.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "A free surface as an unavoidable planar defect",
+     "targets": [
+      "theory:SS16-surface-text"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "imageSha256": "45f1d5e6e45eb4b5928ba4de811745e4687f06214a946d05bdff2bfafb247cec",
+   "units": [
+    {
+     "id": "p13.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "Free surfaces and grain boundaries in a polycrystal",
+     "targets": [
+      "theory:SS16-surface-art",
+      "theory:SS16-surface-text"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 14,
+   "imageSha256": "58dfc12b97f966b5b1e5b17e2dce649cb13e526bac7e3166ea897507debc747f",
+   "units": [
+    {
+     "id": "p14.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "Pores, inclusions and local stress concentration",
+     "targets": [
+      "theory:SS16-volume-text",
+      "theory:SS16-stress-concentration"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 15,
+   "imageSha256": "49ebbf225eb73b4a20732daed97fa5745918209508ee19b409ae88d9f4588507",
+   "units": [
+    {
+     "id": "p15.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Engineering stress and strain definitions",
+     "targets": [
+      "theory:SS16-tensile-text"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 16,
+   "imageSha256": "f67e9f798895ef18df2b7be21489178ceabff0e0b27b38887e6793527414bc49",
+   "units": [
+    {
+     "id": "p16.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "Elastic and plastic regimes on the tensile curve",
+     "targets": [
+      "theory:SS16-elastic",
+      "theory:SS16-yield"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 17,
+   "imageSha256": "5c49798cde7d7affb955cab5e22484058989b81c850cfddf34fa90dceaa584a1",
+   "units": [
+    {
+     "id": "p17.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "What remains after unloading",
+     "targets": [
+      "theory:SS16-yield"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 18,
+   "imageSha256": "2f59013204aebc3b5185c17fa45a1909650463cd15620616a74e96527e26e1b0",
+   "units": [
+    {
+     "id": "p18.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "Reading the five stages of the test",
+     "targets": [
+      "theory:SS16-five-text",
+      "theory:SS16-five-art"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 19,
+   "imageSha256": "ddd572fc2613db41f888872e5cae1b32e7b1d7133227620fd327a05be2e84361",
+   "units": [
+    {
+     "id": "p19.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "What a tensile test reports, and toughness as curve area",
+     "targets": [
+      "theory:SS16-necking",
+      "theory:SS16-toughness-text",
+      "theory:SS16-toughness-art",
+      "theory:SS16-selection-text"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 20,
+   "imageSha256": "342d3e7a33926acbb9ea0994d4d6361a4167203273be0cf9d74e42a4b0af446e",
+   "units": [
+    {
+     "id": "p20.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "Work hardening and the unload line",
+     "targets": [
+      "theory:SS16-hardening-text",
+      "theory:SS16-unload-art"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 21,
+   "imageSha256": "3037b73271222956b0f8e0cd50aeddcb53163dd6cdb501a001a7e67a3225bb64",
+   "units": [
+    {
+     "id": "p21.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "Exercise: material choice from four curves",
+     "targets": [
+      "worked:2"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 22,
+   "imageSha256": "b82fbabca35e1c5c9f545bba754ff78c5b4487af779a7583bb2d9d252c1bf55c",
+   "units": [
+    {
+     "id": "p22.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "Solution: strength and ductility by application",
+     "targets": [
+      "worked:2"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 23,
+   "imageSha256": "a45ef9360459c85659b451a9280509a964d16be821cab5e2507537704254e642",
+   "units": [
+    {
+     "id": "p23.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Stiffness, bending and fatigue in a loaded blade",
+     "targets": [
+      "theory:SS16-fatigue",
+      "theory:SS16-elastic"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 24,
+   "imageSha256": "2dd5a8facef8b5a1b33277fb07a502e5b1ff802e5b5c39e9ae9e76a190287568",
+   "units": [
+    {
+     "id": "p24.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "Cooling rate from austenite to room temperature",
+     "targets": [
+      "theory:SS16-cooling-text",
+      "theory:SS16-cooling-art"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 25,
+   "imageSha256": "9ad36eed9ced44b3faef585e6bc2e2df6bbb66cdd6f509cbe95a57bd70fe024d",
+   "units": [
+    {
+     "id": "p25.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "Exercise: annealing against quenching",
+     "targets": [
+      "worked:3"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 26,
+   "imageSha256": "4fcb3fc70d240642ea73dcaf541de50aa6254195d98fbb54af933a6abd313d3b",
+   "units": [
+    {
+     "id": "p26.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "Solution: pearlite against martensite",
+     "targets": [
+      "worked:3",
+      "theory:SS16-microstructure"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 27,
+   "imageSha256": "09af6ec43687f923c0d5a9969b84ac930e85d625623b97215e35fe10fb3d887b",
+   "units": [
+    {
+     "id": "p27.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "Defects, their useful effect and their drawback",
+     "targets": [
+      "theory:SS16-help-text",
+      "theory:SS16-help-table"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 28,
+   "imageSha256": "5e25599a4f9d6c20d8c06116c32966fd4aaba592c41f2b6384a422486a48dd11",
+   "units": [
+    {
+     "id": "p28.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Deliberate defects in silicon and in diamond",
+     "targets": [
+      "theory:SS16-eng-silicon",
+      "theory:SS16-eng-nv"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 29,
+   "imageSha256": "ffa0178e6ceb4b8ff0a45f5e74145583f9a821ceb4dc3dea5c0ef9601bbaa220",
+   "units": [
+    {
+     "id": "p29.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Three objects that rely on controlled defects",
+     "targets": [
+      "theory:SS16-eng-steel",
+      "theory:SS16-eng-art"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 30,
+   "imageSha256": "405039dbc9ca45d2fee284d5eea1ad857ecd549a5a83e79e7c89d3f90a9a9331",
+   "units": [
+    {
+     "id": "p30.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "Defect type, concentration and location chosen by the job",
+     "targets": [
+      "theory:SS16-eng-steel"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 31,
+   "imageSha256": "fa4ce391a1498212c9a15905418aeb078e4859204816079801c8ba77678f86ce",
+   "units": [
+    {
+     "id": "p31.u1",
+     "kind": "marker",
+     "disposition": "admin",
+     "label": "Closing slide",
+     "rationale": "Closing joke with no teaching content."
+    }
+   ]
+  }
+ ],
+ "lessonAdditions": [
+  {
+   "id": "a1",
+   "targets": [
+    "theory:SS16-intro"
+   ],
+   "rationale": "Opening framing that connects the defect picture to the mechanical properties covered here."
+  },
+  {
+   "id": "a2",
+   "targets": [
+    "theory:SS16-fe-rate"
+   ],
+   "rationale": "The quantitative equilibrium fraction is authored from the reviewed relation, which the graph alone does not state."
+  },
+  {
+   "id": "a3",
+   "targets": [
+    "theory:SS16-close-text"
+   ],
+   "rationale": "Closing summary written for this topic."
+  }
+ ]
+}

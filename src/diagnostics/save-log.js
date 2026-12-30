@@ -64,7 +64,7 @@ function buildVersion(){
  try{return document.querySelector('meta[name="chemistry-app-version"]')?.content||''}catch{return ''}
 }
 // A log for one account. `storage` is injected so unit tests can use a fake.
-export function createSaveLog({uid='anon',storage=safeStorage(),build=buildVersion(),session=sessionId(),now=Date.now()}={}){
+export function createSaveLog({uid='anon',storage=safeStorage(),build=buildVersion(),session=sessionId(),now=Date.now}={}){
  const key=logKey(uid);
  let entries=[];
  try{const raw=storage?.getItem(key);if(raw)entries=parseLog(raw,now())}catch{}
@@ -88,7 +88,7 @@ export function createSaveLog({uid='anon',storage=safeStorage(),build=buildVersi
  }
  function clear(){entries=[];try{storage?.removeItem(key)}catch{}notify()}
  function read(){return entries.slice()}
- function text(extra={}){return logText({entries,build,session,...extra})}
+ function text(extra={}){return logText({entries,uid,build,session,...extra})}
  return {record,clear,entries:read,text,subscribe(listener){listeners.add(listener);return()=>listeners.delete(listener)},get storageFailed(){return storageFailed},get uid(){return uid}};
 }
 

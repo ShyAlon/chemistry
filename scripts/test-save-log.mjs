@@ -33,7 +33,7 @@ try{
 
  // A refused save: the row, the named notice, the disabled retry.
  await js("window.__progressTest.fail('permission-denied')");await openQuiz();await answer();
- await until("document.querySelector('.progress-state[data-state=\"attention\"]')");
+ await until("!!document.querySelector('.progress-state[data-state=\"attention\"]')");
  const notice=await noticeText();
  assert.match(notice,/השרת דחה את השמירה בחשבון/,'the notice says the server refused the save');
  assert.ok(notice.includes(String(question)),'the notice names the question');
@@ -59,7 +59,7 @@ try{
  // Clearing empties it, and a save that succeeds leaves a saved row.
  await openLog();await js("[...document.querySelectorAll('.save-log-actions .secondary')].find(b=>b.textContent.includes('ניקוי')).click()");await until("document.querySelector('.save-log-text').value.includes('entries: 0')",'clear');
  await js("document.querySelector('.save-log-close').click()");await until("!document.querySelector('.save-log')");
- await js("window.__progressTest.fail(null);document.querySelector('.progress-notice .quiet')?.click()");await until("document.querySelector('.progress-state[data-state=\"saved\"]')");
+ await js("window.__progressTest.fail(null);document.querySelector('.progress-notice .quiet')?.click()");await until("!!document.querySelector('.progress-state[data-state=\"saved\"]')");
  await openLog();assert.ok((await logText()).includes('saved'),'an accepted save is logged as saved');
  await js("document.querySelector('.save-log-close').click()");await until("!document.querySelector('.save-log')");
 

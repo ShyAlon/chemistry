@@ -13,7 +13,17 @@
   "agent-01MB2VYCG2R9T1N4S6DY8W47DN"
  ],
  "semanticReview": {
-  "status": "pending"
+  "status": "done",
+  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
+  "sourceSha256": "b97d2ec77fdbd93a9fc9486f7a00e3377c3d158a63f55554cd6ddd2dbfc1107c",
+  "contentSha256": "90b5acec7e40e2d981ff0766296104beac3b29291163022c3f43fe9918ea51f2",
+  "unitMapSha256": "576424447906355bf81a1bfe8b5ae8b7b52c608dd0da4ac513bab0d196b67475",
+  "topicAssetsSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+  "adminPagesAttested": [
+   7,
+   17,
+   18
+  ]
  },
  "pages": [
   {
@@ -784,6 +794,19 @@
     "quiz:22"
    ],
    "rationale": "Own practice items for indicator choice by equivalence pH and for Ka from a partial titration; not the deck's exercises."
+  },
+  {
+   "id": "a13",
+   "targets": [
+    "theory:E6-t50",
+    "theory:E6-t51",
+    "theory:E6-t52",
+    "theory:E6-t53",
+    "theory:E6-t54",
+    "theory:E6-t55",
+    "theory:E6-t56"
+   ],
+   "rationale": "Weak-weak titration and indicator choice adapted from Recap recitation 9 deck pages 8 and 19; authored here, the deck is a pinned supporting source."
   }
  ],
  "supportingSources": [

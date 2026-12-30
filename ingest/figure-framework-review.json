@@ -4,55 +4,31 @@
  "authoredBy": [
   "agent-01MAYSBYA20B175TFG3FXT36BH"
  ],
- "frameworkSha256": "382693c6e45da824dcb06c2c325887b7034e682e2d2c683dcc405967bafc573f",
+ "frameworkSha256": "4261fc16a171c872e2890d3b448d99a375945760a5042a951228d0e356e2c09d",
  "evidence": {
-  "baseCommit": "2a73c5a9afa2bc1f6d26d1fcd0cbe84cecb93da9",
-  "sourceTree": "2e17d0da94482b163c6cfaaca9f9b6508c99a362",
-  "sourcePatchSha256": "d44e84a85f147f3d0e5ad26f134331c0f621728db12e15dea36ed54fa95102b9",
-  "reportRef": "recap2-guide-framework-independent-20261229-1955",
-  "scope": "Exact in-app quiz-preparation guide patch on live main 2a73c5a9: the Recap lesson 2 material folded into the guide's own voice (the C-H length and bond-energy table in hybridization, 2-butene in bond types, the charged-rod demonstration with dielectric constants in dipoles, the paramagnetism and diamagnetism note in molecular orbitals, the X2Y atom-versus-ion ordering note in radii, and a Lewis structure-priority note with N2O) plus four graded practice questions with worked solutions. Independent figure-framework approval only; not publication or release approval.",
-  "contract": "Independent exact replay of the supplied diff on 2a73c5a9 produced tree 2e17d0da, and a portable tree proof generated on that checkout verifies against it: 203 bound framework inputs, 0 binding errors, framework digest 382693c6. The digest moved from 366fbd6c for one reason: src/inorganic-quiz-prep-data.json is a bound input and gained eight theory blocks, one table block and four graded questions. No figure module, figure style, figure data file or topic figure set changed, and no dependency moved. Stub build passes on this tree; the guide's own browser test passes on it (12 chapters at 320, 390 and 1280, 29 worked examples, 46 graded questions, all nine overlap cases); the figure-control contract passes: 83 shared figures, 88 interactive placements on 111 authored routes, 239 diagram response checks and 7 custom lesson reveals, with touch, keyboard, zoom and fixed-clock transport.",
-  "focused": "Independent audit of the bound change and of the rendered guide. The new table renders inside the hybridization chapter with the right right-to-left column order (hybridization, length, energy) and the four rows in the deck's order; the dipoles chapter now gives the dielectric-constant reason for water against acetone instead of a dipole comparison; the radii note states the atom-versus-ion reversal; the molecular-orbitals note states that every material is diamagnetic to some degree. The four new practice questions render with worked solutions and their keys are right: X2Y radii (Na 191 and S 104 as atoms, Na+ 116 and S2- 170 as ions, order reversed), N2O as N=N-O with 0, +1, -1, SO2 and NO2- as the same-shape pair, and allene as sp2, sp, sp2 at 180 degrees. Each matches the deck concept check it came from (slides 5, 17, 25 and 44) and agrees with the catalogue's P13 question 12, P15 questions 25 and 26 and P17 question 9. The guide text names no source deck. No figure moved: the figures this lane signed are byte-identical, and figure-bearing routes re-rendered on this tree show them unchanged with no console exception.",
+  "baseCommit": "27b56dd9d83c5a7cb4143819843abf773afbd236",
+  "sourceTree": "040eb85699e965142a0dded2aebfe381b5d7d108",
+  "sourcePatchSha256": "60a404f9937a91d63bae9f316c45e33a680ade8c20d24444ab64503518deaa2b",
+  "reportRef": "gc2-rec9-framework-independent-20261230-1210",
+  "scope": "Exact General Chemistry II patch on live main 27b56dd9: the acids-and-bases C recitation 9 deck mapped onto E6 and E7, with eight new theory blocks and a five-indicator table on weak-weak titration and indicator choice in E6, two worked examples in each topic, two new schematic SVG figures (weak acid with weak base titration curve, indicator choice by pKIn), six new practice items, the catalogue pin moved to 1220 and the recitation deck pinned as a supporting source. Independent figure-framework approval only; not publication or release approval.",
+  "contract": "Independent exact replay of the supplied diff on 27b56dd9 produced tree 040eb856, and a portable tree proof generated on that checkout verifies against it: 203 bound framework inputs, 0 binding errors, framework digest 4261fc16. The digest moved because src/figures-gc2-visual-e6.jsx is a bound input and gained the two new figure components and their registration. Stub build passes on this tree and the two new figures render inside their lesson blocks. Figure-control contract on this tree: 83 shared figures, 88 interactive placements on 111 authored routes, 239 diagram response checks and 7 custom lesson reveals, with touch, keyboard, zoom and fixed-clock transport; both new figures are schematic and correctly outside the interactive set.",
+  "focused": "Independent audit of the bound change and of the science behind it. I recomputed the titration curve the first figure draws, NH3 0.100 M against acetic acid 0.100 M: start 11.12, half-equivalence 9.25, equivalence 7.00 (the two conjugate constants cancel exactly), 5.05 at 37.5 mL and 4.75 at 50 mL, which is what the buffer ratio predicts after equivalence, so the labels, the drawn curve and the lesson text agree. Indicator choice: the equivalence pH values 5.60, 7.00 and 11.30 with pKIn plus or minus one select methyl red, bromothymol blue and alizarin yellow R, and the same numbers appear in the worked example and in the new practice items. Worked examples recomputed: Ka from the partial titration 0.818 ratio giving 4.1e-5, the indicator cases 5.60 and 11.30, Mg(OH)2 solubility 7.1e-8 M at pH 12 and 1.21e-4 M in pure water with the 1.7e3 ratio, and the ammonia case where the quadratic gives [OH-] 1.91e-5 and Q 7.3e-14 against Ksp 1.6e-13, so no precipitate. The six new practice items are correct: methyl red for pH 5.6, Ka 5.3e-5 from the 6 of 9 ratio, no sharp jump for weak with weak, Mg(OH)2 7.1e-6 M at pH 11, CaF2 solubility rising as pH falls, and ammonia hydroxide computed from Kb rather than from the ammonia concentration. Renders of both topics at 1280 and 320 show the figures and the table inside their blocks with no console exception.",
   "captures": [
    {
-    "name": "path-1280.png",
-    "sha256": "43433bcdb52ef893dfdc31f84c76c7fb4d3579395dd8e941d8dedbe170ab89fa"
+    "name": "e6-1280.png",
+    "sha256": "b5c251af3a1cf0538f0e66f07a34c80ac28fd445828e99120974d0e466225adc"
    },
    {
-    "name": "step1-1280.png",
-    "sha256": "e7a0d89f341e583b9261f2c0c2aa1edd2190b18f3c7c68169cc5abb9231518a5"
+    "name": "e6-320.png",
+    "sha256": "0de1eb7e6dac2e99ddce1382990cb24d22250ebf1ba935c31913d03ca4cffc3f"
    },
    {
-    "name": "final-1280.png",
-    "sha256": "7f6bbf4035b3b225e49fb2ac2a83e56c450399b5010ba1009268fa69a4003ffb"
+    "name": "e7-1280.png",
+    "sha256": "0b37dd655286acc4e07698564d2eef0aa0aa80b14751e0ee49ca4ed5587861c8"
    },
    {
-    "name": "path-320.png",
-    "sha256": "4734c5e72271b7bb55cca7d996bfc350025baee52d4704e80124b37ac4937791"
-   },
-   {
-    "name": "step1-320.png",
-    "sha256": "5c352c179a369e7b2aa114c0ad0655ad291bf6e799f9919edbf78bc81f00a4e5"
-   },
-   {
-    "name": "final-320.png",
-    "sha256": "1127c2361bc09e187cbcbf5604ceaceedc0f5d3bc3ba59e11cbded7664167039"
-   },
-   {
-    "name": "guide-hyb-table.png",
-    "sha256": "b7ece4922d5d893f0c32ef83ea8599ee79c2ce1de0c32f352bdefe2485026405"
-   },
-   {
-    "name": "guide-dipoles.png",
-    "sha256": "f59747aca4dce9a4469f84d5128fd12dadf2cba8e9d1ea23a16cb9749412fcf8"
-   },
-   {
-    "name": "guide-q46.png",
-    "sha256": "06f1028a20b62681ab1e65e3f08d856729ae0d7e03590704bbb1119ec05d6cf8"
-   },
-   {
-    "name": "guide-q43.png",
-    "sha256": "fc09bbc7c8e07503e3ff33d32becf23fa875ea917157ad832061e55d6741cb1f"
+    "name": "e7-320.png",
+    "sha256": "890cc4c6861834c11bcee28a89486b2a97d6339215836ca6d13b35b7b027c0a2"
    }
   ]
  }

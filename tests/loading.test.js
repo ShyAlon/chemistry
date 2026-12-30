@@ -15,7 +15,7 @@ import {catalogueSummary} from '../scripts/catalogue-summary.mjs';
 test('navigation summary preserves progress IDs and question types without lesson bodies',()=>{
  const summary=summarizeCatalogue(catalogue);
  const flattened=data=>data.courses.map(c=>({...c,topics:c.topics.map(t=>({...t,...t.content}))}));
- assert.deepEqual(buildManifest(flattened(summary),sessions),buildManifest(flattened(catalogue),sessions));
+ assert.deepEqual(buildManifest('test-uid',flattened(summary),sessions),buildManifest('test-uid',flattened(catalogue),sessions));
  assert.ok(JSON.stringify(summary).length<JSON.stringify(catalogue).length/8);
  for(const course of summary.courses)for(const topic of course.topics){
   assert.deepEqual(topic.content.theory,[]);assert.deepEqual(topic.content.worked,[]);

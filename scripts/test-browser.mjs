@@ -1,6 +1,7 @@
 import {deepTest} from './lib/test-lanes.mjs';
 import {reloadDocument} from './browser-page.mjs';
 import catalogueSource from '#catalogue';
+import {recordId} from '../src/progress-model.js';
 import {courses as formulaSheetCourses} from '../src/reference-formulas.js';
 import {spawn} from 'node:child_process';
 import {launchChrome} from './launch-chrome.mjs';
@@ -843,9 +844,10 @@ try{
  const legacy=await js(`JSON.parse(localStorage.getItem('spectra-course-84102-progress-v1'))`);
  assert.deepEqual(legacy,previous,'Unowned legacy progress untouched');
  const persisted=await js(`JSON.parse(localStorage.getItem('spectra-account-progress-v1:stub-learner:cache')).records`);
- assert.equal(persisted['84102~P7'],undefined);assert.equal(persisted['84102~P3'],undefined);
- assert.equal(Object.keys(persisted['84102~P11'].answers).length,6);assert.equal(Object.keys(persisted['84102~P12'].answers).length,20);
- assert.ok(Object.values(persisted['84102~P11'].answers).every(a=>a.correct));assert.ok(Object.values(persisted['84102~P12'].answers).every(a=>a.correct));
+ const record=id=>recordId('stub-learner','84102',id);
+ assert.equal(persisted[record('P7')],undefined);assert.equal(persisted[record('P3')],undefined);
+ assert.equal(Object.keys(persisted[record('P11')].answers).length,6);assert.equal(Object.keys(persisted[record('P12')].answers).length,20);
+ assert.ok(Object.values(persisted[record('P11')].answers).every(a=>a.correct));assert.ok(Object.values(persisted[record('P12')].answers).every(a=>a.correct));
  await call('Page.navigate',{url:origin+'/chemistry/index.html#/course/84102'});await ready('.topic-grid');
  assert.equal(await js(`document.querySelectorAll('.topic-card').length`),data.courses.find(c=>c.id==='84102').topics.filter(t=>!isReviewTopic('84102',t.id)).length);
  assert.equal(await js(`document.querySelectorAll('.topic-card.completed').length`),1,'the completed review topic is not in the lesson map');

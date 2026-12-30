@@ -1,6 +1,7 @@
 import {deepTest} from './lib/test-lanes.mjs';
 import {reloadDocument} from './browser-page.mjs';
 import catalogueSource from '#catalogue';
+import {recordId} from '../src/progress-model.js';
 import {spawn} from 'node:child_process';
 import {launchChrome} from './launch-chrome.mjs';
 import {createServer} from 'node:http';
@@ -135,7 +136,7 @@ try{
     await ready('.progress-state[data-state="saved"]');
     const stored=JSON.parse(await js(`localStorage.getItem('spectra-account-progress-v1:stub-learner:cache')`)).records;
     assert.equal(await js(`localStorage.getItem('spectra-course-84101-progress-v1')`),prior,'Legacy keys remain untouched');
-    assert.equal(stored['84101~'+id].answers[q.id].correct,true);
+    assert.equal(stored[recordId('stub-learner','84101',id)].answers[q.id].correct,true);
     await reloadDocument(call,js);await ready('.theory');await ready('.progress-state[data-state="saved"]');
     const reloaded=JSON.parse(await js(`localStorage.getItem('spectra-account-progress-v1:stub-learner:cache')`)).records;assert.deepEqual(Object.keys(reloaded).sort(),Object.keys(stored).sort());for(const key of Object.keys(stored))assert.deepEqual(reloaded[key].answers,stored[key].answers);
 

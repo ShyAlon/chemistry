@@ -4,31 +4,47 @@
  "authoredBy": [
   "agent-01MAYSBYA20B175TFG3FXT36BH"
  ],
- "frameworkSha256": "4261fc16a171c872e2890d3b448d99a375945760a5042a951228d0e356e2c09d",
+ "frameworkSha256": "7c1519f9d451af1e03296f2ebbf25c40722c51fe9fed9d33affcdac40fc9cf04",
  "evidence": {
-  "baseCommit": "27b56dd9d83c5a7cb4143819843abf773afbd236",
-  "sourceTree": "040eb85699e965142a0dded2aebfe381b5d7d108",
-  "sourcePatchSha256": "60a404f9937a91d63bae9f316c45e33a680ade8c20d24444ab64503518deaa2b",
-  "reportRef": "gc2-rec9-framework-independent-20261230-1210",
-  "scope": "Exact General Chemistry II patch on live main 27b56dd9: the acids-and-bases C recitation 9 deck mapped onto E6 and E7, with eight new theory blocks and a five-indicator table on weak-weak titration and indicator choice in E6, two worked examples in each topic, two new schematic SVG figures (weak acid with weak base titration curve, indicator choice by pKIn), six new practice items, the catalogue pin moved to 1220 and the recitation deck pinned as a supporting source. Independent figure-framework approval only; not publication or release approval.",
-  "contract": "Independent exact replay of the supplied diff on 27b56dd9 produced tree 040eb856, and a portable tree proof generated on that checkout verifies against it: 203 bound framework inputs, 0 binding errors, framework digest 4261fc16. The digest moved because src/figures-gc2-visual-e6.jsx is a bound input and gained the two new figure components and their registration. Stub build passes on this tree and the two new figures render inside their lesson blocks. Figure-control contract on this tree: 83 shared figures, 88 interactive placements on 111 authored routes, 239 diagram response checks and 7 custom lesson reveals, with touch, keyboard, zoom and fixed-clock transport; both new figures are schematic and correctly outside the interactive set.",
-  "focused": "Independent audit of the bound change and of the science behind it. I recomputed the titration curve the first figure draws, NH3 0.100 M against acetic acid 0.100 M: start 11.12, half-equivalence 9.25, equivalence 7.00 (the two conjugate constants cancel exactly), 5.05 at 37.5 mL and 4.75 at 50 mL, which is what the buffer ratio predicts after equivalence, so the labels, the drawn curve and the lesson text agree. Indicator choice: the equivalence pH values 5.60, 7.00 and 11.30 with pKIn plus or minus one select methyl red, bromothymol blue and alizarin yellow R, and the same numbers appear in the worked example and in the new practice items. Worked examples recomputed: Ka from the partial titration 0.818 ratio giving 4.1e-5, the indicator cases 5.60 and 11.30, Mg(OH)2 solubility 7.1e-8 M at pH 12 and 1.21e-4 M in pure water with the 1.7e3 ratio, and the ammonia case where the quadratic gives [OH-] 1.91e-5 and Q 7.3e-14 against Ksp 1.6e-13, so no precipitate. The six new practice items are correct: methyl red for pH 5.6, Ka 5.3e-5 from the 6 of 9 ratio, no sharp jump for weak with weak, Mg(OH)2 7.1e-6 M at pH 11, CaF2 solubility rising as pH falls, and ammonia hydroxide computed from Kb rather than from the ammonia concentration. Renders of both topics at 1280 and 320 show the figures and the table inside their blocks with no console exception.",
+  "baseCommit": "e8dc6b39c82eaf978c63e731c4cc676e94e16b28",
+  "sourceTree": "61bd1dd1ea542a286030a7f77f7e1fc1a7f6ec7a",
+  "sourcePatchSha256": "c61fe6772d1ffd5aed781184cac61fca591f092a76c902b0a7eb529cc9b6c1c6",
+  "reportRef": "ss16-framework-independent-20261230-1308",
+  "scope": "Exact Solid State patch on main e8dc6b39: a new topic SS16 built from the TA 12 deck, 65 theory blocks, three worked examples, eleven practice questions with keys spread 3/3/3/2, twelve original schematic SVG figures, a 31-page coverage map with per-page image hashes, and the catalogue at 101 topics, 1231 quiz items and 108 documents. Independent figure-framework approval only; not publication or release approval.",
+  "contract": "I replayed the patch from scratch onto main e8dc6b39 (patch sha256 c61fe677, 14 files +1322/-13) with no conflict, and the applied index tree is 61bd1dd1 exactly. A portable tree proof on that checkout verifies 204 bound framework inputs with 0 binding errors and digest 7c1519f9, the same digest as the SS16 replay I reviewed at 12:55, because src/TopicFigure.jsx (blob 4cead98e) and src/figures-ss16.jsx (blob f49de5db) are byte-identical in both trees. Full suite on this tree: 1019 tests, 1014 pass, 4 fail, 1 skipped before these records, and the four failures were the two signatures recorded here. Catalogue on this tree: 101 topics, 1231 quiz items, 108 documents; SS16 has 65 theory blocks, three worked examples and eleven questions. I did not re-run the browser figure-control matrix on this tree; the renderer and figure module are byte-identical to the bytes I ran it on, and the only content change since is one reworded sentence.",
+  "focused": "Independent figure review of the twelve new figures, not an eyeball pass: I captured each SVG at 1280 in a 2x device scale and read them in groups. All twelve draw inside their blocks with labels outside the artwork: the classification diagram, the three lattice-site panels, the vacancy free-energy plot with H, -TS and G curves meeting at the equilibrium fraction, the site-fraction pair, the edge-dislocation line with the view along the line, glide against uniform shear, the FCC slip panels with (111) 2.31/a2, (110) 1.41/a2 and (100) 2/a2, the free-surface and grain-boundary pair, the five-stage tensile curve, the unload line running from the peak to the permanent strain with the plastic strain band marked, the toughness comparison with both areas shaded, the slow and rapid cooling curves, and the three defect-engineering panels. A mechanical text-against-shape scan over every SVG on the page returned 40 overlaps; reading them, every rect hit is a label plate drawn behind its own label, and the path hits are curve labels that sit on their own plate, which the captures confirm visually. The figure module and renderer are byte-identical on this tree, so those captures still describe these bytes. Science: I read all 31 slides of the deck and the eleven questions are correct in substance, with keys spread 3/3/3/2 so always-first scores 3 of 11, and the three worked examples recompute cleanly including E = 150 MPa / 0.0015 = 100 GPa. The one sentence reworded since my last pass, that both structures come from the same atoms in the same ratio so heat treatment is part of the design, is correct for pearlite and martensite formed from one steel composition.",
   "captures": [
    {
-    "name": "e6-1280.png",
-    "sha256": "b5c251af3a1cf0538f0e66f07a34c80ac28fd445828e99120974d0e466225adc"
+    "name": "fig02.png",
+    "sha256": "706c2d3fb6e6d0ae6e2f97ada9428808c1a3a03c9594223291cf000f07f001a3"
    },
    {
-    "name": "e6-320.png",
-    "sha256": "0de1eb7e6dac2e99ddce1382990cb24d22250ebf1ba935c31913d03ca4cffc3f"
+    "name": "fig06.png",
+    "sha256": "8e27c314a3c85dbba13b7c0965d27617805c13a53c0a257e9eb15334be74e7e6"
    },
    {
-    "name": "e7-1280.png",
-    "sha256": "0b37dd655286acc4e07698564d2eef0aa0aa80b14751e0ee49ca4ed5587861c8"
+    "name": "fig09.png",
+    "sha256": "0b7fcf173ca06ab630c4bcfa9d451cbc8015137d29c7a5020cec44a3199e853e"
    },
    {
-    "name": "e7-320.png",
-    "sha256": "890cc4c6861834c11bcee28a89486b2a97d6339215836ca6d13b35b7b027c0a2"
+    "name": "fig11.png",
+    "sha256": "e6a9289e2f3a635da9f0ed4545f8bc73e3776f55e3ae46b89f28721c6af69a55"
+   },
+   {
+    "name": "fig12.png",
+    "sha256": "02571bd29cad24aa2d7f20c6dc04152482e0aa3a528f616036992ff95791d201"
+   },
+   {
+    "name": "fig13.png",
+    "sha256": "9f4e9468947285013a7c335643af197376ef7cc1011a52dfb05e2830d462c9bd"
+   },
+   {
+    "name": "ss16-1280.png",
+    "sha256": "6e6ed94adc1de3104444724a7bb20150807b8440f68ef898bad6dcacb32f36b3"
+   },
+   {
+    "name": "ss16-320.png",
+    "sha256": "6cc51a4aae2bb598a725ac08901a860d8a2f76be6eae6a51bd469066c52e466c"
    }
   ]
  }

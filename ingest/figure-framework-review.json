@@ -4,63 +4,55 @@
  "authoredBy": [
   "agent-01MAYSBYA20B175TFG3FXT36BH"
  ],
- "frameworkSha256": "7b53e331beb6469ef84c39bfaafdc32c3060de09c66215afccbd8c49eb19b148",
+ "frameworkSha256": "309178f9a89ea34971381762c9b329f8fc78b261a86a8555dd686d77b296c44a",
  "evidence": {
-  "baseCommit": "b2148cacc9e1e2c18976dcbac013297401c9417d",
-  "sourceTree": "9dc9e88e543e3df529074a616d2429f8b8d5c245",
-  "sourcePatchSha256": "cf7357a20b816d6b786a3aed67d7b06399faebd3e1ea716258d36985484072bf",
-  "reportRef": "save-log-framework-independent-20261231-0828",
-  "scope": "Exact save-log pair on main b2148cac, after Theme PR A merged, with all three amendments: PR 1 (patch dae6445a) adds the per-account save ring buffer, the optional log callback through the progress, calibration and mock-exam stores, the save-log dialog on the avatar menu and #debug/log, and the save-log browser lane in the npm wiring; PR 2 (patch 44f84020) adds the two-tab cache merge with its done set and the unsupported-size load state; the harness amendment (patch d96f6a8e) makes two waits return booleans; the wiring amendment (patch ac8506b6) fixes the clock default and puts the account id in the header; the theme-role amendment (patch cf7357a2) paints the dialog with surface and ink token pairs. Independent figure-framework approval only; not publication or release approval.",
-  "contract": "I replayed the whole chain from scratch onto main b2148cac: PR 1 fbe39456, PR 2 55bfa2bd, harness b0e53ba7, wiring 0895ec5d, theme roles 9dc9e88e, each reproducing the stated patch hashes. A portable tree proof on that checkout verifies 204 bound framework inputs with 0 binding errors and digest 7b53e331. That digest is unchanged by the last three amendments, which confirms src/diagnostics/save-log.css, src/diagnostics/save-log.js and scripts/test-save-log.mjs are not bound inputs; the move off the theme-tree value remains package.json from the pair. Full suite on this tree before these records: 1042 tests, 1037 pass, 4 fail, 1 skipped, and the four are the coverage and framework tests that follow from this unsigned digest. I built the tree and drove it headless on the merged base in all three themes.",
-  "focused": "The dialog in every theme, measured rather than eyeballed. With the theme-role amendment the panel paints its own surface and ink pair, so the same colours come out in classic, academic and scratchpad: panel background rgb(16,24,39), title ink rgb(238,245,250), which is 16.1:1 for the title, 8.1:1 for the state line and 17.9:1 for the log rows in all three. Before the amendment the panel kept a dark card while inheriting the root ink, and in the dark-root themes the title, state line, textarea and rows nearly vanished. I read the captures at 1280 and 390 for all three themes and both routes: the actions stay reachable, the log text stays readable, the note about identifiers is legible. The token lint confirms the same at the source: with the old file it fails naming src/diagnostics/save-log.css and reports 967 literals in 46 files, with the amendment it passes at 958 in 45 files and no allowlist entry was added, since the patch touches only that stylesheet. The log itself stays identifier only and the wiring test still drives the real app path, which I ran both ways: 2 of 2 failures against the pre-fix save-log module, 2 of 2 passes with it.",
+  "baseCommit": "5064deaa2a9c1567f9d976bb3903bf3cee8de41c",
+  "sourceTree": "0e4885127b6d31cf2984b46f2f69c0126d1951a1",
+  "sourcePatchSha256": "0c012c7ff49c82927343ea41cdbaf7753653ba5d5a0671c0e2b692a4e31b7780",
+  "reportRef": "theme-prB-framework-independent-20261231-0800",
+  "scope": "Exact Theme PR B patch on main 5064deaa: Scratchpad moved onto a light palette with surface and ink role pairs, the four dark carve-outs removed, the save-log dialog moved to the paired roles and off a fixed dark colour scheme, topic accent separated from the theme accent role in main.jsx, and the contrast manifest extended to 33 routes including the worked-exercise tab and the opened save-log dialog. Independent figure-framework approval only; not publication or release approval.",
+  "contract": "I replayed the patch onto main 5064deaa and the applied index tree is 0e488512 exactly, matching the patch hash. A portable tree proof on that checkout verifies 204 bound framework inputs with 0 binding errors and digest 309178f9, which moved from the previous value because src/main.jsx is a bound input and the patch renames the inline accent role there. Full suite on this tree before these records: 1042 tests, 1037 pass, 4 fail, 1 skipped, and the four are the coverage and framework tests that follow from this unsigned digest. I built both the base and the patched tree and drove them headless with animations and transitions frozen and a full reload per route, then compared pixels: on home, lesson and quiz at 1280 and 390, Classic and Academic differ by exactly zero pixels. The only rendered change outside Scratchpad is the save-log dialog itself.",
+  "focused": "Scratchpad as a light theme, and the dialog in all three. The token table shows Classic and Academic keeping every existing value (17 roles before, 36 after, 0 changed, 19 added) while Scratchpad changes 13 roles to a light set. Measured on the built tree, the dialog title is 16.1:1 in Classic, 16.1:1 in Academic and 17.0:1 in Scratchpad, with the state line at 8.1 and 8.2, so the light theme is not a readability regression. The contrast lane runs clean against its manifest: 222 failures against a baseline of 222, Classic 0/16/17 by width, Academic 0/0/0, Scratchpad 63/63/63, which matches the author numbers exactly and records the improvement from 430/430/455 on the old manifest. The manifest click state is real: the save-log route clicks the avatar trigger and the log item and the run fails loudly if .save-log never opens, so the dialog was measured, not the page behind it. Captures are Scratchpad home, lesson, quiz and dialog at both widths plus the dialog in Classic and Academic.",
   "captures": [
    {
-    "name": "academic-lesson-1280.png",
-    "sha256": "ab0cd7bc56685892b2c72f16cd9b37f81a0e1774a893923f582378aee307a0da"
+    "name": "academic-log-1280.png",
+    "sha256": "78f2ebfbd20253e41f7472bc93362e3af6a7113cf172fae5583cd52bc5ef32e4"
    },
    {
-    "name": "academic-lesson-390.png",
-    "sha256": "0371245a86f84ba013495eff3c07e34f77b751c33dccb30578ed5d23a72643bb"
+    "name": "classic-log-1280.png",
+    "sha256": "36ef28284ddd2e8c6de0123c81c3d8b57683ff5f29aff2abdc0046a6b007d671"
    },
    {
-    "name": "academic-savelog-1280.png",
-    "sha256": "d42ba1784ed407642d34babcdc72b920cf6b94d2b1fe99461d806765383f3aab"
+    "name": "scratchpad-home-1280.png",
+    "sha256": "ad0e866cdee39eb219a7c7b01147b328ef39262a5586a4bf4f39d85421158c7e"
    },
    {
-    "name": "academic-savelog-390.png",
-    "sha256": "26ce7768f079568572644d20fbbc09ef20584c8f08d802926d68f7d41557fca9"
-   },
-   {
-    "name": "classic-lesson-1280.png",
-    "sha256": "87417e66de0d5d89bc243103d802c2a9c5e939bc8a71e9ffd4a97313cd865b5f"
-   },
-   {
-    "name": "classic-lesson-390.png",
-    "sha256": "dfd02f5592c014c62d07304500498525d62bec1f432f5fdf9d6ebfc6e7225f69"
-   },
-   {
-    "name": "classic-savelog-1280.png",
-    "sha256": "84481d5a20aae1ded5f9bad6339323eabdd3c59bdc69f3b2fbe8ef15e649b9e9"
-   },
-   {
-    "name": "classic-savelog-390.png",
-    "sha256": "01d2f45cddde94949d7a4b3e36c9182bc0462f313a8c871a5c3516993e0c3ae4"
+    "name": "scratchpad-home-390.png",
+    "sha256": "b23ab5751736d0aed23ff3b74242328972341fd33d2e7e1b02aa7f3d544e698a"
    },
    {
     "name": "scratchpad-lesson-1280.png",
-    "sha256": "fa9a711e94f43d535f854bca00eb6341751c6a11032755de08dc61eebab769dc"
+    "sha256": "42186a3a3a6b68155f03ab334cb3a4b77c0ffe33efc6c280578816a9b9f0db1f"
    },
    {
     "name": "scratchpad-lesson-390.png",
-    "sha256": "3e262365ebb7849f172785ad18dc4dcc8c07c612d16da554b0b4281acfa8efef"
+    "sha256": "94c1b27dde764578df41290bbd918893608b43259d05a1c6b0e56f5f744024a7"
    },
    {
-    "name": "scratchpad-savelog-1280.png",
-    "sha256": "9d17fa5849503f7f97e1347e618aadd3305b681a8e1e0ed528946777c35620e5"
+    "name": "scratchpad-log-1280.png",
+    "sha256": "357cb9403b2f3f34f22fed7dbdcb317e23f4f8c94bb279ed9b6b6396820b3350"
    },
    {
-    "name": "scratchpad-savelog-390.png",
-    "sha256": "074bb35f05a830d28375ebe1b4b25fbfadfa81da0324962f78b901936b3d0484"
+    "name": "scratchpad-log-390.png",
+    "sha256": "572be560fda96a4b839cd409a31de989a2cd4e0874977cc02c92177187b297a3"
+   },
+   {
+    "name": "scratchpad-quiz-1280.png",
+    "sha256": "0e0a89525fd370286b392c570ff422ddf1451f86a58042dc8af7b98cd5f1c6b3"
+   },
+   {
+    "name": "scratchpad-quiz-390.png",
+    "sha256": "d73fe1bde39c999f53a60af27757f508d471b346113e2ebb61e002bfa189e6ea"
    }
   ]
  }

@@ -37,7 +37,11 @@ const started=Date.now();
 const results=[];
 for(const s of steps){
  const t0=Date.now();
- const r=spawnSync('bash',['-c',s.cmd],{cwd:root,env:process.env,stdio:'inherit'});
+ // npm puts node_modules/.bin on PATH for a script; running the same commands through bash
+ // directly does not, so give every step the PATH npm would have given it.
+ const bin=path.join(root,'node_modules','.bin');
+ const env={...process.env,PATH:bin+path.delimiter+(process.env.PATH??'')};
+ const r=spawnSync('bash',['-c',s.cmd],{cwd:root,env,stdio:'inherit'});
  const sec=Math.round((Date.now()-t0)/1000);
  results.push({id:s.id,code:r.status??1,sec});
  console.log(`\n[build] ${(r.status===0?'ok   ':'FAIL ')+s.id.padEnd(24)}${String(sec).padStart(4)}s`);

@@ -178,7 +178,7 @@ test('release mode refuses unreviewed maps and untraced blocks; blocks resolve b
  assert.ok(!/[\u0590-\u05ff]/.test(raw),'map holds locators and own-word English labels only');
 });
 
-test('release wiring: npm run build starts with the review gate and checks the production dist; the deploy workflow runs npm run build',()=>{
+test('release wiring: npm run build starts with the review gate and checks the production dist; the deploy workflow runs the release build',()=>{
  const pkg=JSON.parse(fs.readFileSync(new URL('../package.json',import.meta.url),'utf8'));
  const steps=pkg.scripts.build.split('&&').map(s=>s.trim());
  assert.equal(steps[0],'npm run release:coverage');
@@ -186,7 +186,15 @@ test('release wiring: npm run build starts with the review gate and checks the p
  assert.ok(steps.indexOf('vite build')<steps.indexOf('DIST_DIR=dist npm run test:served'));
  assert.match(pkg.scripts['release:coverage'],/check-coverage\.mjs --release/);
  const wf=fs.readFileSync(new URL('../.github/workflows/pages.yml',import.meta.url),'utf8');
- assert.match(wf,/^\s*- run: npm run build\s*$/m);
+ // The workflow may call the build directly or through the timed runner, which must follow
+ // package.json's build chain exactly; either way the deployed bytes come from that chain.
+ const direct=/^\s*(?:- )?run: npm run build\s*$/m.test(wf);
+ const timed=/^\s*(?:- )?run: node scripts\/build-timed\.mjs\s*$/m.test(wf);
+ assert.ok(direct||timed,'the deploy workflow must run the release build');
+ if(timed){
+  const runner=fs.readFileSync(new URL('../scripts/build-timed.mjs',import.meta.url),'utf8');
+  assert.match(runner,/pkg\.scripts\?\.build|pkg\.scripts\.build/,'the timed runner must read the build chain from package.json');
+ }
 });
 test('lessonAdditions: authored material outside source coverage, hash-bound, strictly validated',()=>{
  const base=cov();

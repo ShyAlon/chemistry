@@ -19,6 +19,8 @@ const EqChunk=({children})=>{const ref=React.useRef(null);const [wide,setWide]=R
 const Prose=({text,Rich,prefixOnly})=><>{gluePunct(splitIslands(solutionDisplayText(text))).map((part,i)=>part.equation?<bdi key={i} dir="ltr" className="inline-equation">{part.text.split(/(?<=\u200b)/).flatMap(c=>c.length>24?breakMath(c).split(/(?<=\u200b)/):[c]).map((c,k)=><EqChunk key={k}>{c}</EqChunk>)}</bdi>:<Plain key={i} text={part.text} Rich={Rich} prefixOnly={prefixOnly}/>)}</>;
 // A reaction written inside a Hebrew sentence is shown as its own left-to-right block, so its terms keep their order and never
 // split from their subscripts. Text without a reaction arrow is rendered exactly as before.
+// Hebrew names of the particles that appear as a species at the end of a reaction line.
+const REACTION_SPECIES=new Set(['אלפא','בטא','גמא','אלקטרון']);
 export function splitReactionRuns(text){
   const out=[];let last=0;const re=/[^\u0590-\u05FF\n]+/g;let m;
   while((m=re.exec(text))){
@@ -26,7 +28,13 @@ export function splitReactionRuns(text){
     const lead=run.match(/^[\s,;:.\-–]*/)[0].length;const core=run.slice(lead).replace(/\s+$/,'');if(!core)continue;
     const start=m.index+lead;if(start>last)out.push({text:text.slice(last,start)});
     const spaced=core.replace(/\s*→\s*/g,' → ').replace(/(?<=[A-Za-z0-9₀-₉)\]])\+(?=[A-Za-z0-9(])/g,' + ');
-    out.push({text:spaced,reaction:true});last=start+core.length;
+    // A radiation-particle label that names a species in the reaction ("… + β⁻ + גמא") belongs to the reaction, not to the sentence:
+    // left outside the block it can wrap onto a line of its own and read as if it were not part of the equation. Only this closed set
+    // of Hebrew particle names is absorbed, and only when the reaction itself ends in a plus ("… + גמא"); a reaction that ends a
+    // sentence ("… Q = 4.270 MeV.") keeps every Hebrew word in the sentence, where it belongs.
+    const word=text.slice(start+core.length).match(/^\s+([\u0590-\u05FF]+)(?=\s|$)/u);
+    const keep=word&&REACTION_SPECIES.has(word[1])&&/\+$/.test(core);
+    out.push({text:keep?spaced+' '+word[1]:spaced,reaction:true});last=start+core.length+(keep?word[0].length:0);
   }
   if(last<text.length)out.push({text:text.slice(last)});
   return out;

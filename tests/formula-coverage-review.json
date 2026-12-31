@@ -10484,6 +10484,50 @@
      "kind": "label"
     }
    ]
+  },
+  "84102/P11/theory/4": {
+   "expression": "ΔE_attach = −EA",
+   "contextDigest": "e8f927569ae3909fa8eb654ca2ee75426e4a2ecd3a558451343bdf848cd80124",
+   "bindings": {
+    "ΔE_attach": "ΔE_attach",
+    "EA": "EA"
+   },
+   "literals": [],
+   "allowedSymbols": [
+    "ΔE_attach",
+    "EA"
+   ],
+   "note": "Electron affinity in the course sign convention: EA = −ΔE_attach, positive for an exothermic attachment. Reviewed with the standard EA symbol after the minted EA_course subscript was removed; independent lesson review remains separate."
+  },
+  "84102/P11/מוסכמת הקורס": {
+   "expression": "EA = −ΔE_attach",
+   "contextDigest": "e8f927569ae3909fa8eb654ca2ee75426e4a2ecd3a558451343bdf848cd80124",
+   "bindings": {
+    "ΔE_attach": "ΔE_attach",
+    "EA": "EA"
+   },
+   "literals": [],
+   "allowedSymbols": [
+    "ΔE_attach",
+    "EA"
+   ],
+   "note": "Reference row states the sign convention in words beside the standard EA symbol instead of a minted EA_course label. Reviewed binding: EA is electron affinity, ΔE_attach the system energy change on attachment."
+  },
+  "84102/P11/קירוב Mulliken": {
+   "expression": "χ_M = (IE + EA)/2",
+   "contextDigest": "e8f927569ae3909fa8eb654ca2ee75426e4a2ecd3a558451343bdf848cd80124",
+   "bindings": {
+    "χ_M": "χ_M",
+    "IE": "IE",
+    "EA": "EA"
+   },
+   "literals": [],
+   "allowedSymbols": [
+    "χ_M",
+    "IE",
+    "EA"
+   ],
+   "note": "Mulliken approximation with the standard EA symbol; both terms in the same energy units. Reviewed after the minted EA_course label was removed."
   }
  },
  "legacyUnreviewed": {
@@ -10494,7 +10538,6 @@
   "84102/P8/theory/11": "c744fa1d55bfcf8192d2521cfb7e1d369a27fdb82756d05ea96191e1c619b4fc",
   "84102/P4/theory/3": "8b963d23cf403cedcae41cbd0a3820cec12a9892a522d41da319f153aa374d97",
   "84102/P4/theory/12": "4df785911be2922a746d52a9dc453993a96b1ed50616bdb75a9f4a1a989ca17b",
-  "84102/P11/theory/4": "a8e6761094419e72d7f48b5ee6027105372b423eabd126c3b5d4448c9e28e970",
   "84101/G1/theory/6": "80c226290bad192be62a044817d9f87f78a55facd806e8916c259450c825e224",
   "84101/G1/theory/17": "f8a78282bcc64d79580e3dd4f4e4ae3d88303bcacfe6be129fa26834508c8d09",
   "84101/G1/theory/20": "317422c867e65d9fe20907a86f4320f1aa1f02eceb585f48d3740727b5f52e45",
@@ -10640,8 +10683,6 @@
   "84102/P9/קפיצה": "dd2265082db2c93ae52ee0149b4b0b90ff84776b4f5bd19aff94eaa96e5add7e",
   "84102/P9/השוואת יינון": "4d408bb795f430554578199e20ac34f92a051a65d2b6b80e1254dd190c82a1fd",
   "84102/P11/תהליך קליטה": "95a4b90f25adebb7cba676286b57f35731f9580c3adea4477dfad1dfd51ec7f3",
-  "84102/P11/מוסכמת הקורס": "38b8c6d5110067c9472fa7f9d74ac599a793a30e731769f1abe69b001d29670a",
-  "84102/P11/קירוב Mulliken": "e01bb9dabe7fd4263294f932fe46cc5f45e740328bf46555d6bc074c43309cf7",
   "84102/P12/מספר אלקטרונים": "f00716924512ed37962355ad9ac348f60ca8bbf45170923bee8616a9b1395b9e",
   "84102/P12/מסה מתוך גל": "51a8e130d6f26787d92e3da2ea4fabcc55ebf1157a35cba7dc83ec872f8f296e",
   "84102/P12/גל מתוך קינטיקה": "1fa539502a07b85d2c96200af3b886e414160ff78b845234102843742a5201c3",

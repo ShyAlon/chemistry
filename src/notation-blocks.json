@@ -2766,5 +2766,21 @@
    }
   ],
   "finalPrep": false
+ },
+ {
+  "course": "84102",
+  "topic": "P11",
+  "before": "ΔE_attach = −EA_course",
+  "blocks": [
+   {
+    "text": "ΔE_attach = −EA",
+    "style": "Normal",
+    "layout": "equation",
+    "symbols": [
+     "ΔE_attach",
+     "EA"
+    ]
+   }
+  ]
  }
 ]

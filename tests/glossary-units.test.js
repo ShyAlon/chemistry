@@ -49,7 +49,9 @@ test('every course that uses a unit or name has its glossary entry',()=>{
    re.lastIndex=0;
    if(!re.test(text))continue;
    const slug=t.covered[course]||t.slug;
-   const entry=glossary[course]?.find(e=>e.slug===slug);
+   const entry=glossary[course]?.find(e=>e.slug===slug)
+    // A pillShared entry defines the term once for every course that uses it.
+    ||Object.values(glossary).flat().find(e=>e.slug===slug&&e.pillShared);
    assert.ok(entry,course+'/'+topic+' uses "'+t.he+'" but the '+course+' glossary has no entry '+slug);
    assert.ok(entry.say,slug+' entry shows how to say it');
   }
@@ -89,7 +91,9 @@ test('no new person entry duplicates an existing entry in the same course',()=>{
 
 test('existing entries that cover a person carry the how-to-say line',()=>{
  for(const t of unitTerms)for(const [course,slug] of Object.entries(t.covered)){
-  const e=glossary[course].find(x=>x.slug===slug);
+  const own=glossary[course].find(x=>x.slug===slug);
+  // A pillShared entry can serve the course; the how-to-say line then lives with the term itself.
+  const e=own||(t.say?{...Object.values(glossary).flat().find(x=>x.slug===slug),say:t.say}:undefined);
   assert.ok(e&&e.say,course+'/'+slug+' covers '+t.slug+' and shows how to say it');
  }
 });

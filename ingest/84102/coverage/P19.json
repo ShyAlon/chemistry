@@ -1,0 +1,1144 @@
+{
+ "schema": 2,
+ "course": "84102",
+ "topic": "P19",
+ "source": {
+  "sha256": "0d51d3f2e4985dcd3547509082519cfe968ba72f935eea20c715c181c2bad828",
+  "kind": "single-file-deck",
+  "pageCount": 62,
+  "locatorScheme": "deck-page: page N is PDF page N of Inorganic Chemistry lesson 19.pdf, rendered by pdftoppm -png -r 100; PDF never committed.",
+  "files": [
+   {
+    "file": "Inorganic Chemistry lesson 19.pdf",
+    "sha256": "9c6af301e71ccb309bf0da21983db6047eba5a5ad1fa388c3442d6d432297c8c",
+    "pages": "1-62",
+    "firstPage": 1
+   }
+  ]
+ },
+ "authoredBy": [
+  "agent-01MB5WA65F6628XGHGYW3CWP87"
+ ],
+ "semanticReview": {
+  "status": "pending"
+ },
+ "pages": [
+  {
+   "page": 1,
+   "imageSha256": "ba2bca58962b556643a5b7fd5b6b494891561c8e132b3709af95eb1f7033c11d",
+   "units": [
+    {
+     "id": "p01.u1",
+     "kind": "title",
+     "disposition": "admin",
+     "label": "שער השיעור: כימיה אי־אורגנית 84102, שיעור 19",
+     "rationale": "כתוב רק זיהוי הקורס והשיעור, בלי תוכן כימי."
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "imageSha256": "271d05055d3f9b9b5909a740b40f8609fbcfe14c138ac4312d496155c60920e8",
+   "units": [
+    {
+     "id": "p02.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אנתרופיה, החוק השני והחוק השלישי",
+     "targets": [
+      "theory:P19-t02",
+      "theory:P19-t03"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "imageSha256": "6dd489e4b5fe76eaf6bc71816339a635a38add900e23b2aa004fcd2168596b9d",
+   "units": [
+    {
+     "id": "p03.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "גיבס, סימן ΔG וטמפרטורת מעבר",
+     "targets": [
+      "theory:P19-t04",
+      "theory:P19-t05",
+      "theory:P19-t06"
+     ]
+    },
+    {
+     "id": "p03.u2",
+     "kind": "claim",
+     "disposition": "adapted",
+     "label": "הבחנה בין כיוון תרמודינמי לקצב תגובה",
+     "targets": [
+      "theory:P19-t09"
+     ],
+     "rationale": "ההבחנה בין ספונטניות לקצב נוספה כהסבר ואינה מופיעה בשקף."
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "imageSha256": "2d09bb440bb6f810b60474c71242733625aa283a44725153e15055d7f05664d9",
+   "units": [
+    {
+     "id": "p04.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "טבלת סימני ΔG לפי ΔH ו־ΔS",
+     "targets": [
+      "theory:P19-t08",
+      "theory:P19-t07"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 5,
+   "imageSha256": "280bf08457d183fcbb402404ac7186c7a4c5a74af0be0abaca698514f888414c",
+   "units": [
+    {
+     "id": "p05.u1",
+     "kind": "divider",
+     "disposition": "admin",
+     "label": "שקופית מעבר: כימיה של יסודות ראשיים",
+     "rationale": "שקופית כותרת בלבד."
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "imageSha256": "0662941e2920581b8d8de97bd437e822e3e8008e87d9c117c853c9bc8d49553a",
+   "units": [
+    {
+     "id": "p06.u1",
+     "kind": "outline",
+     "disposition": "admin",
+     "label": "מתאר השיעור: קבוצות 1 ו־2 עם קישורים ליסודות",
+     "rationale": "רשימת נושאים וקישורי PowerPoint, בלי תוכן לימודי."
+    }
+   ]
+  },
+  {
+   "page": 7,
+   "imageSha256": "fe3b4e4b7b6310211c70f0efdb7349441d15eb8f4b0e3dfd0855376e4f55f251",
+   "units": [
+    {
+     "id": "p07.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "שכיחות מתכות אלקליות בקרום",
+     "targets": [
+      "theory:P19-t15",
+      "theory:P19-t14"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "imageSha256": "4b2de94e9043ca8a3213eb20b2ab2bf922c46b07e51bfb301efbaecbcc0594ee",
+   "units": [
+    {
+     "id": "p08.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "צפיפות, רכות וצבע להבה של מתכות אלקליות",
+     "targets": [
+      "theory:P19-t16",
+      "theory:P19-t19",
+      "theory:P19-t17",
+      "theory:P19-t20",
+      "theory:P19-t21"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "imageSha256": "13ebef2163295f359d649dd05cadae6183c43feed745a80354971aeceac31b94",
+   "units": [
+    {
+     "id": "p09.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "טבלת תכונות של מתכות אלקליות",
+     "targets": [
+      "theory:P19-t18",
+      "theory:P19-t20",
+      "theory:P19-t21"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "imageSha256": "c2e6a6846cae8b9f03b7e81ef777d999c09ce1256404709820b8035d78232751",
+   "units": [
+    {
+     "id": "p10.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "שכיחות מתכות אלקליות־עפרוריות והמינרלים שלהן",
+     "targets": [
+      "theory:P19-t23",
+      "theory:P19-t24"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 11,
+   "imageSha256": "c477a04985957ed8639e75a65d6179d372bb0f3cbd34031a2c477f683afec3e0",
+   "units": [
+    {
+     "id": "p11.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "טבלת תכונות של מתכות אלקליות־עפרוריות",
+     "targets": [
+      "theory:P19-t25"
+     ]
+    },
+    {
+     "id": "p11.u2",
+     "kind": "claim",
+     "disposition": "adapted",
+     "label": "החריגות של בריליום בקבוצה",
+     "targets": [
+      "theory:P19-t26"
+     ],
+     "rationale": "הטבלה מראה שאין צבע להבה ל-Be ול-Mg; ההסבר על אופי קוולנטי ורדיוס קטן נוסף ממקורות."
+    }
+   ]
+  },
+  {
+   "page": 12,
+   "imageSha256": "407f816751872a365cac7d9a607b20cd8b2f6a97a7723463fec7a74e7e3520b3",
+   "units": [
+    {
+     "id": "p12.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מסירת אלקטרוני s ופעילות לאורך הקבוצה",
+     "targets": [
+      "theory:P19-t28"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "imageSha256": "7d2a0d9d726abbbe2e0e7959c79f7980aee457d30a63a388bada7612beccd70f",
+   "units": [
+    {
+     "id": "p13.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "משוואות התגובה עם מים",
+     "targets": [
+      "theory:P19-t29",
+      "theory:P19-t30",
+      "theory:P19-t31"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 14,
+   "imageSha256": "3f2c819238cb908fe1376d5f194792b1af867ae8a29b12087f54b077677eb529",
+   "units": [
+    {
+     "id": "p14.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אלימות התגובה, בריליום ומגנזיום, ומתכות מחזירות",
+     "targets": [
+      "theory:P19-t32",
+      "theory:P19-t33"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 15,
+   "imageSha256": "869c956f88c470091f11ce0a15966afebca116a86cf7835b427698fc883258f8",
+   "units": [
+    {
+     "id": "p15.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "היווצרות הידרידים ואופיים",
+     "targets": [
+      "theory:P19-t34",
+      "theory:P19-t35",
+      "theory:P19-t36",
+      "theory:P19-t37"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 16,
+   "imageSha256": "4b872b0464ba8deb21b22f097c4d7db55160deabc4d42111257dc9d575715600",
+   "units": [
+    {
+     "id": "p16.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "הידרידים כתרכיבי מטתזה",
+     "targets": [
+      "theory:P19-t38"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 17,
+   "imageSha256": "6d2d2dd6c50663e80e7dc90f6cb62396d8b356f6f23481e1c0a31c0c5e486192",
+   "units": [
+    {
+     "id": "p17.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "תגובה עם הלוגנים",
+     "targets": [
+      "theory:P19-t39"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 18,
+   "imageSha256": "49b195dd3c16077a60fb55eb28d13be0816922cd2bea5e68cdd4ecb9942cb388",
+   "units": [
+    {
+     "id": "p18.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "קרבונטים וסולפטים של קבוצות 1 ו־2",
+     "targets": [
+      "theory:P19-t40",
+      "theory:P19-t41"
+     ]
+    },
+    {
+     "id": "p18.u2",
+     "kind": "claim",
+     "disposition": "adapted",
+     "label": "תבנית התגובה עם עודף חומצה או מלח",
+     "targets": [
+      "theory:P19-t42"
+     ],
+     "rationale": "התבנית והיציאה של HCl כגז נוספו כהסבר לתצפית בשקף."
+    }
+   ]
+  },
+  {
+   "page": 19,
+   "imageSha256": "6283e4ac479b4f391852e8cdc07c7322864659f5409b1f9fe5e6485994d38b67",
+   "units": [
+    {
+     "id": "p19.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "תחמוצת, פרוקסיד וסופראוקסיד עם חמצן",
+     "targets": [
+      "theory:P19-t44",
+      "theory:P19-t45",
+      "theory:P19-t46"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 20,
+   "imageSha256": "522f4d7ecdea7d38ec84f9dcca4c913734d1f738b16b0f0356909895662ccb2c",
+   "units": [
+    {
+     "id": "p20.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "קשר O−O ומכשירי נשימה",
+     "targets": [
+      "theory:P19-t47",
+      "theory:P19-t48"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 21,
+   "imageSha256": "eb5b2deb558a1330b651a2bf580595f991ea457357c76424f4a556521599f5ff",
+   "units": [
+    {
+     "id": "p21.u1",
+     "kind": "equation",
+     "disposition": "covered",
+     "label": "תחמוצות של קבוצה 2 ובעירת מגנזיום",
+     "targets": [
+      "theory:P19-t49"
+     ]
+    },
+    {
+     "id": "p21.u2",
+     "kind": "claim",
+     "disposition": "adapted",
+     "label": "מדוע בעירת מגנזיום ממשיכה מעצמה",
+     "targets": [
+      "theory:P19-t50"
+     ],
+     "rationale": "השקף מציין תגובה אלימה; ההסבר על האנרגיה המשמרת והאור החזק נוסף ממקורות."
+    }
+   ]
+  },
+  {
+   "page": 22,
+   "imageSha256": "9ac9be57c033d581c6fc9014e172251a2c1c278d1cd71623d8dc41b6767c9c3d",
+   "units": [
+    {
+     "id": "p22.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אנרגיית סריג, Ksp ומלחים עקשנים",
+     "targets": [
+      "theory:P19-t52",
+      "theory:P19-t53",
+      "theory:P19-t54"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 23,
+   "imageSha256": "05aa902fd3bc2162baad29d743c6623b6911d40d08d4fd75d70a7f1b106fcae1",
+   "units": [
+    {
+     "id": "p23.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מערות אבן גיר, נטיפים וזקיפים",
+     "targets": [
+      "theory:P19-t55",
+      "theory:P19-t56",
+      "theory:P19-t57"
+     ]
+    },
+    {
+     "id": "p23.u2",
+     "kind": "equation",
+     "disposition": "corrected",
+     "label": "איזון משוואת ההמסה של קלציט",
+     "targets": [
+      "theory:P19-t58"
+     ],
+     "rationale": "הנוסח המאוזן מוצג במקום הנוסח הלא מאוזן שעל השקופית; ההבדל מוסבר כאיוזן, בלי להצביע על שגיאה במקור."
+    }
+   ]
+  },
+  {
+   "page": 24,
+   "imageSha256": "36d4b993f1875c43eb7e97526c206e0a5a3b95d78e1eaaf3b664984237c0b0ff",
+   "units": [
+    {
+     "id": "p24.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מתכות מעבר ואלקטרוני d",
+     "targets": [
+      "theory:P19-t60"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 25,
+   "imageSha256": "de1e860f7e84668a4cb6a37566d195ab0e183b5692e82bf21da45aad1317e715",
+   "units": [
+    {
+     "id": "p25.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "טבלת תכונות של הטור הראשון במתכות מעבר",
+     "targets": [
+      "theory:P19-t61"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 26,
+   "imageSha256": "8471417e3a4da73a4964818d6dc7041f02078343b4a5673845d9fb04f0ea64b9",
+   "units": [
+    {
+     "id": "p26.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מצבי חמצון חיוביים ומצב 2+ הנפוץ",
+     "targets": [
+      "theory:P19-t62"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 27,
+   "imageSha256": "14f3c4dee913a9a5d381c14c6e49487e788d58c28cbfdc931dd774a932e03ec3",
+   "units": [
+    {
+     "id": "p27.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "סדר איבוד האלקטרונים: s לפני d",
+     "targets": [
+      "theory:P19-t63"
+     ]
+    },
+    {
+     "id": "p27.u2",
+     "kind": "claim",
+     "disposition": "adapted",
+     "label": "המלכודת בין סדר האכלוס לסדר היינון",
+     "targets": [
+      "theory:P19-t64"
+     ],
+     "rationale": "הניסוח של המלכודת נוסף כהסבר פדגוגי על בסיס הדוגמה בשקף."
+    }
+   ]
+  },
+  {
+   "page": 28,
+   "imageSha256": "da4fdcdafa4f9b9c8af442ce81e30d0a0796d0845cff9e7c8ec771559ff29ba5",
+   "units": [
+    {
+     "id": "p28.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "דיאמגנטיות ופאראמגנטיות",
+     "targets": [
+      "theory:P19-t66"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 29,
+   "imageSha256": "0d2278f6b6b54145255e14a067d4e77244baa0708180e4a2ec22a41ccc89a0cd",
+   "units": [
+    {
+     "id": "p29.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "פרומגנטיות ותחמוצות הקלטה",
+     "targets": [
+      "theory:P19-t67"
+     ]
+    },
+    {
+     "id": "p29.u2",
+     "kind": "claim",
+     "disposition": "adapted",
+     "label": "מומנט מגנטי ומגנטון בוהר",
+     "targets": [
+      "theory:P19-t69",
+      "theory:P19-t68"
+     ],
+     "rationale": "השקף מציג שלושה סוגים בלבד; חישוב המומנט והיחידות נוספו ממקורות."
+    }
+   ]
+  },
+  {
+   "page": 30,
+   "imageSha256": "6987aabe4e5475a1a60b4d56c590fe365163d18a3d7136d816be3c17a526e7f8",
+   "units": [
+    {
+     "id": "p30.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "טיטניום: אכלוס, מקורות ושימושים",
+     "targets": [
+      "theory:P19-t71"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 31,
+   "imageSha256": "0084dd8658219f77e699f3bd4b6fc6e910ce26bed8358895e068743b9e636ca6",
+   "units": [
+    {
+     "id": "p31.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "כרום: אכלוס, מקורות וצבעים",
+     "targets": [
+      "theory:P19-t72"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 32,
+   "imageSha256": "70d2d91a6ac52d127b308808f367552e674eba7075a46d7a9537f74de2e0e8e1",
+   "units": [
+    {
+     "id": "p32.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "ברזל: אכלוס, מקורות ותחמוצות",
+     "targets": [
+      "theory:P19-t73"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 33,
+   "imageSha256": "374a7db8c4c9f6f79a5e7087cb4422f155e3549190ff2c5df1ced69cbae4ff12",
+   "units": [
+    {
+     "id": "p33.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "נחושת: שני יוני נחושת ומסיסותם",
+     "targets": [
+      "theory:P19-t74"
+     ]
+    },
+    {
+     "id": "p33.u2",
+     "kind": "claim",
+     "disposition": "adapted",
+     "label": "דיאמגנטיות של Cu⁺ מול פאראמגנטיות של Cu²⁺",
+     "targets": [
+      "theory:P19-t75"
+     ],
+     "rationale": "השקף מונה את העובדות; הקישור בין האכלוס למגנטיות ולמסיסות נוסף כהסבר."
+    }
+   ]
+  },
+  {
+   "page": 34,
+   "imageSha256": "8036dfd56b6341dc8913a479e428b18597f89fd31d93cf0257f87ce8f8d452cd",
+   "units": [
+    {
+     "id": "p34.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "הגדרת תרכובת קואורדינציה ודוגמאותיה",
+     "targets": [
+      "theory:P19-t77"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 35,
+   "imageSha256": "2b29b9b2f066967f56d8dd1f0f840230cc5515f3aebd84c268f757c6f2d5dfd7",
+   "units": [
+    {
+     "id": "p35.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "הגדרת תרכובת קואורדינציה ודוגמאותיה",
+     "targets": [
+      "theory:P19-t77"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 36,
+   "imageSha256": "1d42c71be460df6abd2122d55518222e71c70cca405f424c0df2ad7ca2606ddc",
+   "units": [
+    {
+     "id": "p36.u1",
+     "kind": "concept",
+     "disposition": "adapted",
+     "label": "שקופית בנייה חוזרת של דוגמאות הקומפלקס",
+     "targets": [
+      "theory:P19-t77"
+     ],
+     "rationale": "השקופית חוזרת על התוכן של השקופית הקודמת ומוסיפה רק את הסימון \"complex ions\"."
+    }
+   ]
+  },
+  {
+   "page": 37,
+   "imageSha256": "ce17a8b2a1a5fffb24f3872227df99502d589853ceff42f0b7c5a1974e9de244",
+   "units": [
+    {
+     "id": "p37.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "הגדרת תרכובת קואורדינציה ודוגמאותיה",
+     "targets": [
+      "theory:P19-t77"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 38,
+   "imageSha256": "29cde9211199c2a2507ac3b43af3da0bf52d08bb932a3ce67ac64441730fd491",
+   "units": [
+    {
+     "id": "p38.u1",
+     "kind": "concept",
+     "disposition": "adapted",
+     "label": "שקופית בנייה חוזרת של דוגמאות הקומפלקס",
+     "targets": [
+      "theory:P19-t77"
+     ],
+     "rationale": "השקופית חוזרת על התוכן של השקופית הקודמת ומוסיפה רק את הסימון \"complex ions\"."
+    }
+   ]
+  },
+  {
+   "page": 39,
+   "imageSha256": "e190eedb64f371c86f89e52c468f471cd7ceeee259328445b3a1258fc6ec0302",
+   "units": [
+    {
+     "id": "p39.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "יון מרכזי, ליגנד וקשר קואורדינטיבי",
+     "targets": [
+      "theory:P19-t78"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 40,
+   "imageSha256": "479d6245116b937f7bdf1dae48354915f74a6b3e57c305cea28b8a7795ca2408",
+   "units": [
+    {
+     "id": "p40.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מספר חמצון מול מספר קואורדינציה",
+     "targets": [
+      "theory:P19-t79",
+      "theory:P19-t80"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 41,
+   "imageSha256": "2b33fcfa9664f581cdb29b9b42aacd0c381675c3d5c8ae2ae6147986a399005f",
+   "units": [
+    {
+     "id": "p41.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "פירוק [Cu(H₂O)₆]SO₄ לרכיביו",
+     "targets": [
+      "theory:P19-t81"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 42,
+   "imageSha256": "50d4e5af00d44415b95a193ad818a92573f13154090fece1a45fda3fb94d124b",
+   "units": [
+    {
+     "id": "p42.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "יון הברזל בציאניד כדוגמה שנייה",
+     "targets": [
+      "theory:P19-t81"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 43,
+   "imageSha256": "c47f3e63c0e238497296c2bb25ab5b81f8d05dab4439ea8eed7bec9c2ae1d3a7",
+   "units": [
+    {
+     "id": "p43.u1",
+     "kind": "concept",
+     "disposition": "adapted",
+     "label": "חזרה על דוגמת הציאניד",
+     "targets": [
+      "theory:P19-t81"
+     ],
+     "rationale": "השקופית חוזרת על הדוגמה הקודמת בלי תוכן חדש."
+    }
+   ]
+  },
+  {
+   "page": 44,
+   "imageSha256": "2b68fe63d0c414da16bee47963c47a6a827459c61d4500095051703aa3f1c326",
+   "units": [
+    {
+     "id": "p44.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "אורביטלי d ו־4s ריקים, חומצת לואיס",
+     "targets": [
+      "theory:P19-t82"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 45,
+   "imageSha256": "612f2dba620264a765848688e3ef8bb653191456ced6079fc17761b76ff2a130",
+   "units": [
+    {
+     "id": "p45.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "הקשר הקואורדינטיבי L → M",
+     "targets": [
+      "theory:P19-t83"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 46,
+   "imageSha256": "30ba71b00672740272d4f93c29f0c14df4cd104f2be32e16ad43d7f82d8033f6",
+   "units": [
+    {
+     "id": "p46.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "הגבול בין קואורדינציה לקוולנטי",
+     "targets": [
+      "theory:P19-t84"
+     ]
+    },
+    {
+     "id": "p46.u2",
+     "kind": "claim",
+     "disposition": "adapted",
+     "label": "מספר קואורדינציה סופר אתרי תרומה",
+     "targets": [
+      "theory:P19-t85"
+     ],
+     "rationale": "ההבחנה בין CN למספר הליגנדים נוספה כהסבר ואינה כתובה בשקף."
+    }
+   ]
+  },
+  {
+   "page": 47,
+   "imageSha256": "0535b5500f693ce7d948355c71526d22cc75414d7943ce8e089bf1126846f18b",
+   "units": [
+    {
+     "id": "p47.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "שני כללי מצב חמצון ראשונים",
+     "targets": [
+      "theory:P19-t87",
+      "theory:P19-t88",
+      "theory:P19-t89"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 48,
+   "imageSha256": "bbe9fe41463b1a85e0e0ace3991e3a45a900c21fc376722d4e1de5cfb6c2876b",
+   "units": [
+    {
+     "id": "p48.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "הכלל של פלואור והלוגנים",
+     "targets": [
+      "theory:P19-t90"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 49,
+   "imageSha256": "e90c4dea2d4561f47bbca7e6e897029891dbecf8461ce4e276d69557320d7591",
+   "units": [
+    {
+     "id": "p49.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מתכות קבוצה 1 ו־2 במצבי חמצון",
+     "targets": [
+      "theory:P19-t91"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 50,
+   "imageSha256": "422c15d771ecd564851ec732bd0b619ce4bb28a887c424244f761c3f4bd67401",
+   "units": [
+    {
+     "id": "p50.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "מימן וחמצן וחריגיהם",
+     "targets": [
+      "theory:P19-t92",
+      "theory:P19-t93"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 51,
+   "imageSha256": "670c3a67f3fd9e0cbc74c6a113140f64f9109677d24ce7a53d389016053439dc",
+   "units": [
+    {
+     "id": "p51.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "דוגמת חומצה פורמית",
+     "targets": [
+      "theory:P19-t94"
+     ]
+    },
+    {
+     "id": "p51.u2",
+     "kind": "claim",
+     "disposition": "adapted",
+     "label": "מצב חמצון של חמצן בפרוקסיד ובסופראוקסיד",
+     "targets": [
+      "theory:P19-t95"
+     ],
+     "rationale": "השקף מפרט את הכלל; היישום על פרוקסיד וסופראוקסיד נוסף כאן."
+    }
+   ]
+  },
+  {
+   "page": 52,
+   "imageSha256": "81b71146b99a8867a3e7ab0770bf408ef446579e05c5bf054209d9efd6ce6762",
+   "units": [
+    {
+     "id": "p52.u1",
+     "kind": "table",
+     "disposition": "covered",
+     "label": "טבלת הליגנדים לפי דנטטיות",
+     "targets": [
+      "theory:P19-t97",
+      "theory:P19-t98"
+     ]
+    },
+    {
+     "id": "p52.u2",
+     "kind": "concept",
+     "disposition": "adapted",
+     "label": "דנטטיות של en, אוקסלט ו־EDTA",
+     "targets": [
+      "theory:P19-t99"
+     ],
+     "rationale": "הטבלה מציגה מבנים; ספירת אתרי התרומה נוספה בטקסט."
+    }
+   ]
+  },
+  {
+   "page": 53,
+   "imageSha256": "71794451cb0117b98544ac0029068c6f20f426069ea1c2897462f22c6f40f6d8",
+   "units": [
+    {
+     "id": "p53.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "גיאומטריות וזוויות",
+     "targets": [
+      "theory:P19-t101",
+      "theory:P19-t102"
+     ]
+    },
+    {
+     "id": "p53.u2",
+     "kind": "table",
+     "disposition": "adapted",
+     "label": "התאמת מספר קואורדינציה לגיאומטריה ולזווית",
+     "targets": [
+      "theory:P19-t103"
+     ],
+     "rationale": "השקף מצייר ארבע גיאומטריות; הטבלה המסכמת נוספה ממקורות."
+    }
+   ]
+  },
+  {
+   "page": 54,
+   "imageSha256": "8ece43d10d7055726c89e0669fe44a29d2ea9ba0c210c85ebb385e4412fcb188",
+   "units": [
+    {
+     "id": "p54.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "המבנה של EDTA החופשי",
+     "targets": [
+      "theory:P19-t105",
+      "theory:P19-t106"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 55,
+   "imageSha256": "1e6d7f51c3dbba01c55245d8fb37f271c415ca6cacd175def17943203ca4bb9f",
+   "units": [
+    {
+     "id": "p55.u1",
+     "kind": "exercise",
+     "disposition": "covered",
+     "label": "השאלה על הוספת EDTA ל־[Ni(H₂O)₆]²⁺",
+     "targets": [
+      "worked:8"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 56,
+   "imageSha256": "fba176d45f7ad0a422fc43c5677fe9d86dc30021b02b561c13d01daf680a8cd1",
+   "units": [
+    {
+     "id": "p56.u1",
+     "kind": "exercise",
+     "disposition": "adapted",
+     "label": "אותה שאלה על EDTA",
+     "targets": [
+      "worked:8"
+     ],
+     "rationale": "השקופית חוזרת על השאלה של השקופית הקודמת."
+    }
+   ]
+  },
+  {
+   "page": 57,
+   "imageSha256": "f353846d8c8a2a06059b5bcedddae3a78a39764de0d6efe3ba044fd7d9e71a9b",
+   "units": [
+    {
+     "id": "p57.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "EDTA שעוטף יון מתכת",
+     "targets": [
+      "theory:P19-t107"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 58,
+   "imageSha256": "be984021b66edd69722ccf3cf57dbcd4ad3d2264d3435e93b218dd6812fcafa4",
+   "units": [
+    {
+     "id": "p58.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "איזומריה מבנית",
+     "targets": [
+      "theory:P19-t110"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 59,
+   "imageSha256": "f3b34b1d9c005e51a0a5c669a7077653cf0e93291ba95220f803e726d9b0b05a",
+   "units": [
+    {
+     "id": "p59.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "סטריאואיזומריה",
+     "targets": [
+      "theory:P19-t111"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 60,
+   "imageSha256": "6c19c7dc2474e80de35a42299f779d1becaee8d13f9c525dd96a2a76b94e5c0f",
+   "units": [
+    {
+     "id": "p60.u1",
+     "kind": "concept",
+     "disposition": "covered",
+     "label": "cisplatin מול transplatin",
+     "targets": [
+      "theory:P19-t112"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 61,
+   "imageSha256": "0e0f81e163d16137ade4df5e3d3c7337cd63f66c3fc22c760e76d408210feb13",
+   "units": [
+    {
+     "id": "p61.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "איזומריה בגיאומטריה מרובעת־מישורית",
+     "targets": [
+      "theory:P19-t114",
+      "theory:P19-t113"
+     ]
+    }
+   ]
+  },
+  {
+   "page": 62,
+   "imageSha256": "078c4d2831ee4d7f2a8db8d4ea4dab0d280f3ad6aded9b9f9e17e84bf7589138",
+   "units": [
+    {
+     "id": "p62.u1",
+     "kind": "figure",
+     "disposition": "covered",
+     "label": "איזומריה בגיאומטריה אוקטהדרלית",
+     "targets": [
+      "theory:P19-t115",
+      "theory:P19-t113"
+     ]
+    },
+    {
+     "id": "p62.u2",
+     "kind": "claim",
+     "disposition": "adapted",
+     "label": "כלל ספירה מהיר לאיזומרים",
+     "targets": [
+      "theory:P19-t116"
+     ],
+     "rationale": "כלל הספירה בסיבוב נוסף ככלי עבודה."
+    }
+   ]
+  }
+ ],
+ "lessonAdditions": [
+  {
+   "id": "a1",
+   "rationale": "הצגת היקף השיעור ומקומו בקורס; שקופית המעבר עצמה אינה נלמדת.",
+   "targets": [
+    "theory:P19-t11"
+   ]
+  },
+  {
+   "id": "a2",
+   "rationale": "החוט המקשר בין מסירת אלקטרוני s לפעילות ולתמיסה הבסיסית; הסבר פדגוגי.",
+   "targets": [
+    "theory:P19-t12"
+   ]
+  },
+  {
+   "id": "a3",
+   "rationale": "אפקט הקלאט אינו מוסבר בשקפים; נוסף כהסבר לתופעה שהשקף שואל עליה.",
+   "targets": [
+    "theory:P19-t108"
+   ]
+  }
+ ]
+}

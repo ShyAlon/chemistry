@@ -10528,6 +10528,24 @@
     "EA"
    ],
    "note": "Mulliken approximation with the standard EA symbol; both terms in the same energy units. Reviewed after the minted EA_course label was removed."
+  },
+  "84102/P19/אנרגיה חופשית של גיבס": {
+   "expression": "ΔG = ΔH − T·ΔS",
+   "contextDigest": "e8f927569ae3909fa8eb654ca2ee75426e4a2ecd3a558451343bdf848cd80124",
+   "bindings": {
+    "ΔG": "p19:dG",
+    "ΔH": "p19:dH",
+    "T": "T",
+    "ΔS": "p19:dS"
+   },
+   "literals": [],
+   "allowedSymbols": [
+    "p19:dG",
+    "p19:dH",
+    "T",
+    "p19:dS"
+   ],
+   "note": "P19 formula-sheet row reuses the reviewed Gibbs symbol set; the lesson's own derivation is covered by the topic review."
   }
  },
  "legacyUnreviewed": {

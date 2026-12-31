@@ -303,6 +303,15 @@
     "package.json",
     "package-lock.json"
    ]
+  },
+  "84102/P19": {
+   "roots": [
+    "figures-inorg19.jsx"
+   ],
+   "extraFiles": [
+    "package.json",
+    "package-lock.json"
+   ]
   }
  },
  "legacyUnaudited": [

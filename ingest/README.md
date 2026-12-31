@@ -113,6 +113,16 @@ characters, split a chemical symbol into letters, or move mixed runs whose
 boundaries or notation are uncertain. Preserve authored wording and existing
 boxes. Do not add rows or symbol hints to unrevealed assessment prompts.
 
+A formula that takes its own line must not break a sentence. Put it after a
+sentence ends or before the next one begins, and keep the sentence's own words
+together on either side of it. A row that lands between a subject and its
+predicate, or between a sentence's opening and its verb, reads as a hole in the
+lesson. This applies both to an equation block you author and to a long formula
+the renderer moves onto its own row automatically: when the formula belongs
+inside a sentence, rewrite the sentence so the formula closes it or opens the
+next one, and never leave a dangling fragment such as a colon and a single word
+around the new row.
+
 Add a context-specific legend when ingesting a long formula. Identify each
 parameter and its units or dimensionless status, and explain notation such as
 an integration variable, limits or a sum when it affects interpretation. Use

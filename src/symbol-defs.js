@@ -3,6 +3,10 @@
 // Meanings are lists of runs: Hebrew strings, {math} (left-to-right) and {const}
 // (a constant from constants.js, so its precision is also edited in one place).
 export const SYMBOLS={
+ "p19:dG":{"sym":"ΔG","meaning":["שינוי אנרגיה חופשית של גיבס, ביחידות ",{"math":"kJ/mol"}]},
+ "p19:dH":{"sym":"ΔH","meaning":["שינוי אנתלפיה, ביחידות ",{"math":"kJ/mol"}]},
+ "p19:dS":{"sym":"ΔS","meaning":["שינוי אנטרופיה, ביחידות ",{"math":"J/(mol·K)"}]},
+
  "ρ_A, ρ_B":{"sym": "ρ_A, ρ_B", "meaning": ["הצפיפויות של שני הרכיבים"]},
  "V_A, V_B":{"sym": "V_A, V_B", "meaning": ["הנפחים של שני הרכיבים"]},
  "m_total, V_total":{"sym": "m_total, V_total", "meaning": ["המסה והנפח של התערובת"]},

@@ -1,0 +1,8 @@
+/* The tab row pins under the header instead of sliding beneath it: mid-scroll it used to be cut
+   by the sticky header, and the floating back chip could land on the active tab. The top offset
+   repeats the header's own height expression, so it tracks the scroll shrink.
+   No z-index on purpose: a stacking level here paints the row above the fixed formula popup and
+   the popup stops opening (scripts/test-inline-formulas.mjs). isolation keeps the row a stacking
+   context so it still paints over the cards it has scrolled past, without taking a level. */
+.tabs:not(.paper-tabs){position:sticky;top:calc(var(--header-base,84px) - var(--header-shrink,20px)*var(--scroll-progress,0));background:var(--surface-page);isolation:isolate}
+/* The paper-reading tab row sits on the paper page's own dark surface, so it is left alone. */

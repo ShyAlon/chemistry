@@ -80,13 +80,21 @@ try{
   await js(`document.querySelector('.avatar-trigger').click()`);
   for(const width of manifest.widths){
    await size(width,width<500?900:930);
-   for(const [name,route] of manifest.routes){
+   for(const [name,route,openSelector,waitSelector] of manifest.routes){
     await js(`location.hash=${JSON.stringify(route)};scrollTo(0,0)`);
     await until(`document.querySelector('.app')?.dataset.route===${JSON.stringify(route)}`);
     await until(`![...document.querySelectorAll('main')].some(el=>el.getAttribute('role')==='status')`);
+    if(openSelector){
+     for(const one of openSelector.split(',')){
+      await js(`document.querySelector(${JSON.stringify(one)})?.click()`);
+      await new Promise(r=>setTimeout(r,180));
+     }
+     if(waitSelector&&!await until(`!!document.querySelector(${JSON.stringify(waitSelector)})`,80))throw Error('state did not open: '+waitSelector);
+    }
     await new Promise(r=>setTimeout(r,180));
     const m=JSON.parse(await js(MEASURE));
     results.push({theme,width,name,fails:m.fails.length,svg:m.svg,worst:m.fails.reduce((a,f)=>Math.min(a,f.ratio),99),sample:m.fails.slice(0,3)});
+    if(openSelector)await js(`document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));document.querySelector('.save-log-backdrop')?.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))`);
     if(out)await writeFile(join(out,`${theme}-${width}-${name}.json`),JSON.stringify(m.fails,null,1));
    }
   }

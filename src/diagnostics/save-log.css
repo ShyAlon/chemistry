@@ -1,13 +1,15 @@
-/* The log is its own surface, so it paints the ink that belongs to that surface:
+/* The log is its own surface and takes the page's colour scheme, so its textarea and
+   scrollbars follow the theme instead of staying dark inside a light dialog.
+   The log is its own surface, so it paints the ink that belongs to that surface:
    --surface-card with --text. Without the pairing the panel keeps the dark card
    while the text inherits the page ink, and in the themes that set a dark root ink
    (academic, scratchpad) the title, state line, textarea and rows all but vanish.
    Every colour here is a role from theme/tokens.css; there is no literal to drift. */
 .save-log-backdrop{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:clamp(8px,3vw,24px);background:color-mix(in srgb,var(--surface-page) 72%,transparent);backdrop-filter:blur(6px)}
-.save-log{width:min(680px,100%);max-height:min(88vh,760px);display:flex;flex-direction:column;gap:10px;padding:clamp(12px,3vw,20px);overflow:auto;text-align:start;color-scheme:dark;background:var(--surface-card);color:var(--text);--muted:var(--text-muted);--line:var(--edge);--accent:var(--accent-base)}
+.save-log{width:min(680px,100%);max-height:min(88vh,760px);display:flex;flex-direction:column;gap:10px;padding:clamp(12px,3vw,20px);overflow:auto;text-align:start;background:var(--surface-card);color:var(--text);--muted:var(--text-muted);--line:var(--edge);--accent:var(--accent-base)}
 .save-log-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .save-log-head h2{margin:0;font-size:clamp(18px,4.4vw,22px);color:var(--text-strong)}
-.save-log-close{min-width:44px;min-height:44px;font-size:18px;color:var(--text-muted)}
+.save-log .save-log-close{min-width:44px;min-height:44px;font-size:18px;color:var(--text-muted)}
 .save-log-close:hover{color:var(--text-strong)}
 .save-log-state{margin:0;font-size:14px;color:var(--text-muted)}
 .save-log-groups{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:14px}

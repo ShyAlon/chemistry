@@ -144,7 +144,11 @@ try{
   await shown('.topic-page h1');
   assert.ok(await js("!document.querySelector('.route-loading')"),'loading status goes away when lesson is ready');
   await go('planner');await shown('.app > main.planner .planner-form');
-  assert.equal(await js("getComputedStyle(document.querySelector('.app > main.planner')).backgroundColor"),'rgb(16, 24, 39)','a real dark workspace keeps its panel');
+  // The planner is a study form, not a scientific workspace: on paper it paints the
+  // page surface and its own card, and its ink must be legible on that card.
+  assert.equal(await js("getComputedStyle(document.querySelector('.app > main.planner')).backgroundColor"),'rgba(0, 0, 0, 0)','the planner leaves the paper visible');
+  assert.equal(await js("getComputedStyle(document.querySelector('.planner-form')).backgroundColor"),'rgb(255, 253, 244)','the planner card takes the paper surface');
+  assert.ok(await js("(()=>{const l=c=>{const v=c.match(/\\d+/g).slice(0,3).map(n=>Number(n)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]};const el=document.querySelector('.planner-form label');const a=l(getComputedStyle(el).color),b=l(getComputedStyle(document.querySelector('.planner-form')).backgroundColor);return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=4.5})()"),'planner labels are legible on the paper card');
   await shot('scratchpad-planner-dark-'+width);
  }
  await choose('academic');assert.equal(await js("getComputedStyle(document.documentElement).colorScheme"),'dark');await choose('classic');

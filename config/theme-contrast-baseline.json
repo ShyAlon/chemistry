@@ -1,10 +1,27 @@
 {
- "_note": "Contrast failures recorded on base 27b56dd9, the state PR A must not change. Report-only until the surface/ink pairing lands; the numbers may only go down.",
+ "_note": "Contrast failures after the surface/ink pairing (PR B) on the 33-route manifest, which now includes the worked-exercise tab and the save-log dialog. Classic and Academic are unchanged from base. Scratchpad went from 430/430/455 on 29 routes to 63/63/63; the rest is the figure conversion and the leftover grey literals listed in the PR. The numbers may only go down.",
  "base": "27b56dd9",
  "counts": {
-  "classic": {"320": 0, "390": 16, "1280": 17},
-  "academic": {"320": 0, "390": 0, "1280": 0},
-  "scratchpad": {"320": 430, "390": 430, "1280": 455}
+  "classic": {
+   "320": 0,
+   "390": 16,
+   "1280": 17
+  },
+  "academic": {
+   "320": 0,
+   "390": 0,
+   "1280": 0
+  },
+  "scratchpad": {
+   "320": 63,
+   "390": 63,
+   "1280": 63
+  }
  },
- "routesAffected": {"classic": 1, "academic": 0, "scratchpad": 19}
+ "routesAffected": {
+  "classic": 1,
+  "academic": 0,
+  "scratchpad": 7
+ },
+ "routes": 33
 }

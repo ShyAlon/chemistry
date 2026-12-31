@@ -108,3 +108,32 @@ test('display equations keep numbers and symbol+subscript pairs as atomic tokens
  const text=raw.replace(/<[^>]+>/g,'');
  assert.ok(text.includes('2.0925/(1.86·0.468750)'),text);
 });
+
+test('a Hebrew subscript renders as a subscript in formulas, never as a literal underscore',()=>{
+ const text='d = (m_מלא − m_ריק) / V';
+ for(const node of [React.createElement(DisplayMath,{text}),React.createElement('span',null,...mathNotation(text))]){
+  const html=render(node);
+  assert.ok(/<sub[^>]*>מלא<\/sub>/.test(html),html);
+  assert.ok(/<sub[^>]*>ריק<\/sub>/.test(html),html);
+ }
+ for(const t of ['C = n_מומס / V','P_גז = P_כולל','M_אמפירית = 5·12.011','k = M_נמדדת','E°_תא = E°_קתודה']){
+  const html=render(React.createElement(DisplayMath,{text:t}));
+  assert.ok(html.includes('<sub'),t+': '+html);
+  assert.ok(!/_[\u0590-\u05FF]/.test(html.replace(/<[^>]*>/g,'')),'no literal underscore before a Hebrew subscript: '+t);
+ }
+});
+
+test('brackets around Hebrew subscripts keep their sides',()=>{
+ const text='ρ = (m_מלא − m_ריק) / V';
+ const html=render(React.createElement(DisplayMath,{text}));
+ const ltr=html.indexOf('\u2066');
+ assert.ok(ltr>=0,'the formula is one left-to-right expression: '+html);
+ assert.ok(ltr<html.indexOf('('),'the opening bracket is inside that run: '+html);
+ assert.ok(html.indexOf('(')<html.indexOf('m<sub'),'the opening bracket stays before its group: '+html);
+ assert.ok(html.lastIndexOf(')')>html.lastIndexOf('<sub'),'the closing bracket stays after its group: '+html);
+ for(const t of ['C = (n_מומס / V_תמיסה) · 100','b = (n_מומס / m_ממס)','P_גז = (P_כולל − P_אדי מים)']){
+  const h=render(React.createElement(DisplayMath,{text:t}));
+  assert.ok(h.indexOf('\u2066')>=0&&h.indexOf('\u2066')<h.indexOf('('),t+': '+h);
+ }
+});
+

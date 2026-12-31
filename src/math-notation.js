@@ -3,7 +3,14 @@ import React from 'react';
 // (for example H_vap). Convert only the subscript suffix, never source data.
 // A short temperature quantity is atomic even inside a longer, breakable relation.
 function quantities(text){return text.split(/([+−-]?\d+(?:\.\d+)?[ \u00a0]?°[CF])/g).map((part,i)=>i%2?React.createElement('span',{key:i,className:'math-unit'},part):part)}
-function subscripts(part){return part.split(/(_(?:\{[A-Za-z0-9]+\}|[A-Za-z0-9]+))/g).map((p,i)=>i%2?React.createElement('sub',{key:i},p.slice(1).replace(/[{}]/g,'')):quantities(p))}
+// A subscript may be Hebrew: the formula sheets name a species in Hebrew ("m_מלא", "P_גז"), and an unparsed
+// underscore used to render as a literal "_" with the word reordered to the far side of the letter.
+const glueSubscript=part=>part.replace(/_\u2069\u2067?([\u0590-\u05FF]+)\u2069?/gu,'_$1');
+function subscripts(part){return glueSubscript(part).split(/(_(?:\{[A-Za-z0-9\u0590-\u05FF]+\}|[A-Za-z0-9\u0590-\u05FF]+))/g).map((p,i)=>{
+  if(i%2===0)return quantities(p);
+  const body=p.slice(1).replace(/[{}]/g,'');
+  // A Hebrew subscript is its own isolated run, so its letters cannot reorder the brackets around the formula.
+  return React.createElement('sub',/^[\u0590-\u05FF]+$/.test(body)?{key:i,dir:'rtl'}:{key:i},body)})}
 // Caret exponents mirror subscripts: ^(…), ^{…} or a bare short token render as a
 // superscript. Parenthesized bodies are balanced, so nested bodies stay whole; an
 // unbalanced ^ keeps its literal glyph. Authored strings keep the caret; only

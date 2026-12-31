@@ -202,3 +202,15 @@ test('regenerating the enrichment layer restores the converted blocks exactly, a
  for(const f of ['exam-84101.js','final-prep-84101.js']){const src=readFileSync(new URL('../src/'+f,import.meta.url),'utf8');
   const lines=src.split('\n').filter(l=>re.test(l)&&!/"layout": "equation"|"notationOf"|"text": "[^"]*\{/.test(l));assert.deepEqual(lines,[],f)}
 });
+
+test('a notation entry that names another course replays on that course and leaves GC1 alone',async()=>{
+ const {applyNotation}=await import('../src/notation-apply.js');
+ const entries=JSON.parse(readFileSync(new URL('../src/notation-blocks.json',import.meta.url)));
+ const p11=entries.find(e=>e.topic==='P11'&&e.course==='84102');assert.ok(p11,'the P11 electron-affinity entry names its course');
+ const build=()=>({courses:[{id:'84101',topics:[{id:'P11',content:{theory:[{text:p11.before}]}}]},{id:'84102',topics:[{id:'P11',content:{theory:[{text:p11.before}]}}]}]});
+ const copy=build();
+ assert.equal(applyNotation(copy,[p11]),1,'the P11 entry applies instead of being inert');
+ assert.equal(copy.courses.find(c=>c.id==='84102').topics[0].content.theory[0].text,'\u0394E_attach = \u2212EA');
+ assert.equal(copy.courses.find(c=>c.id==='84101').topics[0].content.theory[0].text,p11.before,'a 84102 entry never rewrites GC1');
+ const dflt=build();assert.equal(applyNotation(dflt,[{topic:'P11',before:p11.before,blocks:p11.blocks}]),1,'an entry without a course keeps defaulting to GC1');
+});

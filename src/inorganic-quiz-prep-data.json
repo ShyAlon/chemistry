@@ -268,8 +268,8 @@
     {
      "style": "Normal",
      "layout": "equation",
-     "text": "X(g) + e⁻ → X⁻(g) ; EA_course = −ΔE_attach",
-     "explanation": "EA_course היא הזיקה במוסכמת האנרגיה הנפלטת; ΔE_attach הוא שינוי אנרגיית המערכת בהוספת האלקטרון.",
+     "text": "X(g) + e⁻ → X⁻(g) ; EA = −ΔE_attach",
+     "explanation": "EA היא הזיקה האלקטרונית; מוסכמת הקורס EA=−ΔE_attach, ולכן EA חיובית כשהתהליך אקסותרמי. ΔE_attach הוא שינוי אנרגיית המערכת בהוספת האלקטרון.",
      "speech": "בהוספת אלקטרון לאטום גזי נוצר אניון. זיקת הקורס שווה למינוס שינוי האנרגיה של ההוספה.",
      "id": "iqp-affinity-ionic-4"
     },

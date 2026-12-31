@@ -4,91 +4,23 @@
  "authoredBy": [
   "agent-01MAYSBYA20B175TFG3FXT36BH"
  ],
- "frameworkSha256": "fcf11f6f8dfc58d2cec94490c4b9ef326cf42f2f309ca40a02c28284f00c6a0a",
+ "frameworkSha256": "465ea7ebefaf437edaba397e9cf2810cbfa4d78760cb35346604fa8fe46a29ff",
  "evidence": {
-  "baseCommit": "a68934b31c9cb44da300f4aa88849afc3546e6dc",
-  "sourceTree": "41c9bdd87ce417eb6033bc4976f436ad02dcd5fa",
-  "sourcePatchSha256": "be8dabb1c296b03c71e21f39bb123b1859061d808a7ea9a50cc788935458f93a",
-  "reportRef": "theme-ui-pair-independent-20261231-1311",
-  "scope": "Exact four-patch UI PR on main a68934b3: the lesson tabs row pins under the header while scrolling, reaction equations wrap as their own run behind a closed species set that must end the reaction core with a plus, Hebrew subscripts render as real subscripts so the measuring-vessel density keeps its brackets in place, and the formula trigger sits in the band between the pinned row and the header so neither the popover nor the chip is drawn in the wrong layer. Independent figure-framework approval only; not publication or release approval.",
-  "contract": "Chain replayed from main a68934b3: sticky-tabs v3 aeacc48e, reaction-wrap f5736496, Hebrew-subscript/brackets 4e2cb002 and the pinned-tabs fix be8dabb1, combined tree 41c9bdd8, each patch hash matching the stated value. The portable tree proof verifies 204 bound framework inputs with 0 binding errors and digest fcf11f6f8dfc58d2cec94490c4b9ef326cf42f2f309ca40a02c28284f00c6a0a. Local steps of the pages build job on this tree: check-theme-tokens passes at 925 literals in 45 files; test-inline-formulas passes (E9 at 1280/390/320, independent E7 inheritance, RTL, hover, focus, Enter/Space/Escape, touch, print, concepts, assessments and the GC1 legend); test-pinned-tabs passes with its own new header assertion, so nothing from the lesson paints inside the pinned row band or over the header, the row is opaque and on top of the content and pins at the header edge at 320/390/1280 in Classic and Scratchpad, and the popover stays above the row; the contrast report runs to 222 failures against a baseline of 222, Classic 0/16/17, Academic 0/0/0, Scratchpad 63/63/63; sticky geometry is unchanged. Full suite after these records: 1047 tests, 1046 pass, 0 fail, 1 skipped. Not run locally: npm run test:rules (needs the loopback Firebase emulator) and scripts/test-browser.mjs in full.",
-  "focused": "The stacking band is now exact: the pinned row takes 36, the formula trigger 38, the header 40, and the popover 1000. With a formula chip scrolled into the header band, its box spanning y 30 to 72 against a header ending at 64, document.elementFromPoint at the chip centre returns the header on this tree at 1280 and at 390, where the header ends at 88; on the previous delta it returned the chip, which painted over the header chrome, and on the pre-delta tree e1036e54 the same probe returned the header. Sticky: tabs top equals the header bottom at 64 on 1280 and 820 and at 88 on 390 and 320, with no overlap at scroll 0, 200, 900 and 2000, and the bar paints the page surface token. Formula fix: 26977 unique candidate strings rendered through the base and the patched notation path, 28 changed and all 28 are Hebrew-subscript strings, 0 non-Hebrew formula changed, no Hebrew underscore left literal, and the G1 measuring-vessel row renders m with isolated RTL subscripts מלא and ריק inside brackets that stay on their own sides. Reaction wrap: all 326 arrow strings through the shipped splitter give 0 reaction runs containing Hebrew.",
+  "baseCommit": "ec230d520dd9e69526e1db91a5594861b89a2ecc",
+  "sourceTree": "bcb3907ac65ea9b8c373c2df1e904d9e9c9ba5c1",
+  "sourcePatchSha256": "27fa9ee8da730c701610e81a852e9307a066c1d47ca46bed861e0cfa0d907504",
+  "reportRef": "ea-notation-ci-independent-20261231-1455",
+  "scope": "Exact EA notation fix plus the CI timing step on main ec230d52: the course affinity symbol becomes EA everywhere it is shown (topic theory, formula metadata, print notes, quiz-prep data, reference formulas, symbol definitions) while the course convention EA = -dE_attach stays stated, and the pages build job runs the same chain through scripts/build-timed.mjs with the duplicate test-themes run removed. Independent figure-framework approval only; not publication or release approval.",
+  "contract": "Chain replayed from main ec230d52: one patch 27fa9ee8 gives tree bcb3907a, matching the stated hashes. The portable tree proof verifies 204 bound framework inputs with 0 binding errors and digest 465ea7ebefaf437edaba397e9cf2810cbfa4d78760cb35346604fa8fe46a29ff, which moved from the base because src/formula-metadata.json and src/inorganic-quiz-prep-data.json are bound inputs. Local steps of the pages build job on this tree: check-theme-tokens passes at 925 literals in 45 files; build:test succeeds; test-scratchpad exits 0; test-themes exits 0; test-inline-formulas passes; contrast measured 222 failures against a baseline of 222 on this content (that run was on ca7b2576, and the only differences to bcb3907a are tests/coverage-check.test.js and the recovery snapshot identity line, so no style or content byte changed). Full suite after these records: 1048 tests, 1047 pass, 0 fail, 1 skipped. Not run locally: npm run test:rules (loopback emulator), scripts/test-browser.mjs in full, and the pwa/practice/mock-exam/papers/final-prep suites on this tree.",
+  "focused": "Notation: on the P11 theory page the rendered text contains no EA_course, the callout states the course convention as EA = -dE_attach, and the delta-E equation below it is unchanged. Content diff against ec230d52: the numeral multiset is identical at 36 values, EA_course falls from 5 occurrences to 0, and exactly 1 of 6 quiz answers changed, that one only in the symbol. notation-blocks carries one 84102/P11 entry replaying the old string to the new one, and applyNotation resolves the course from the entry, defaults to 84101, and skips an entry whose course or topic is absent instead of throwing. CI: scripts/build-timed.mjs reads the build chain from package.json and its --list output equals the 13 chain segments command for command, so the same commands run in the same order with the same exit codes; the workflow keeps 15 steps, with the build replaced by the timed runner and the theme step reduced to test-scratchpad because test-themes already runs inside the chain, so no gate is lost and test-themes runs once. The release-wiring test now accepts either entry point and, when the timed runner is used, asserts that it reads the chain from package.json.",
   "captures": [
    {
-    "name": "academic-home-1280.png",
-    "sha256": "c6234367af5be38f7941d2276ec6982cd29c8991a5bf362e1b3c44cd31d6f211"
+    "name": "ea-p11-theory-v2.png",
+    "sha256": "2556aa547f52ff99f7c11f4da46666473a04bfc301e78f5d7969e494cff61e0b"
    },
    {
-    "name": "academic-home-390.png",
-    "sha256": "9bfe00529523b4dbd42dca54b41f6c62f30dcceda782212d5e602ab89a9dfff8"
-   },
-   {
-    "name": "academic-lesson-1280.png",
-    "sha256": "672c5eb12bed77fbaf3c6f06158a3b014c15dfbdfc6dbba4974b8d57363ff7c6"
-   },
-   {
-    "name": "academic-lesson-390.png",
-    "sha256": "dcb8d64c0eabc11a036d951ce452b696aec20c46ad37bb5635e297816d3ff0c1"
-   },
-   {
-    "name": "academic-log-1280.png",
-    "sha256": "e31ecc6853877f14864bef5d06b11b56143edad35f8c1aa710ca70cd7c6198d1"
-   },
-   {
-    "name": "academic-log-390.png",
-    "sha256": "cf282bbda9731d5a5861bef6be49687a236d114c5ea841b22b89f0b437153891"
-   },
-   {
-    "name": "academic-quiz-1280.png",
-    "sha256": "c26f214b0995c86b0873d8708b9b07ea0ee2355e3ee63ce7526c2548899f5be7"
-   },
-   {
-    "name": "academic-quiz-390.png",
-    "sha256": "6148718ae2657a52c7471000d1d87c7d35192a5f2eeab063778648881b7f3810"
-   },
-   {
-    "name": "classic-home-1280.png",
-    "sha256": "02a431e1d6daa7609364e99781c2157d4d819d22341f53780c1d2a0bbfbb4487"
-   },
-   {
-    "name": "classic-home-390.png",
-    "sha256": "48426300bb21ba6206140a6e40a4df5ed114d0597149cca7d83fad31b57d141b"
-   },
-   {
-    "name": "classic-lesson-1280.png",
-    "sha256": "2ff381689c3f11df7b7063e349172b3c6a6c139592c4ac6f851a125190ae0fec"
-   },
-   {
-    "name": "classic-lesson-390.png",
-    "sha256": "7cdd9fe24b2a017c2450da325b66b5027e435a9541159d8cae4250be724b7524"
-   },
-   {
-    "name": "classic-log-1280.png",
-    "sha256": "c411ba21c46ce2777ae8ac437fe4b3b42255ddaf1c24fb9769351c0894e1a41d"
-   },
-   {
-    "name": "classic-log-390.png",
-    "sha256": "32e0b8bf97071ee5d351000916fea8b3c7e04369c7435d23c6239542e206e91f"
-   },
-   {
-    "name": "classic-quiz-1280.png",
-    "sha256": "a00ceebf3d2e9e2530bd6072abd47194f074df323ef1e9f5925141632c68c58f"
-   },
-   {
-    "name": "classic-quiz-390.png",
-    "sha256": "c4a99f1d4001ba334f933d69a3bafe38db660c9d92b1ac850b985afc7a5a2b63"
-   },
-   {
-    "name": "sticky-1280.png",
-    "sha256": "758bf5dd163dc0c2d3362faa3816a4351d4278c9e9a3dd1e21e517a5d3f5e414"
-   },
-   {
-    "name": "sticky-390.png",
-    "sha256": "eb977eb0eeaab1a55d2b545b47b89a8b267d052a7dabbdda0e93f725af3efc90"
-   },
-   {
-    "name": "zcheck-ui7-full.png",
-    "sha256": "d87e7efa9dbc81f4043eda207e615cddac0d4e82691dc05eac4b98164bed6bb5"
+    "name": "ea-p11-full-v2.png",
+    "sha256": "611c736d0e3f12c0066882bd581d439f722365b401f52cd386fde8041303dd0d"
    }
   ]
  }

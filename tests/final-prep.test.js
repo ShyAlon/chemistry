@@ -137,6 +137,18 @@ test('final preparation is append-only on exact reviewed main; every other byte 
  {const n=original.courses.find(c=>c.id==='84102');n.topics=n.topics.filter(t=>!['P13','P14','P15','P17','P18'].includes(t.id));}
  // 84102/P3 isotope-abundance example rephrased (pill-adjacent parentheses); the baseline keeps the pre-repair sentence.
  {const b=original.courses.find(c=>c.id==='84102').topics.find(t=>t.id==='P3').content.theory[7];b.text='איזוטופים (isotopes): אותו Z, A שונה. דוגמה: Ne-20 (90.5%), Ne-21 (0.3%), Ne-22 (9.2%).';}
+ // 84102/P11 electron affinity now uses the standard EA symbol with the sign convention in words instead of the minted EA_course label; the baseline keeps the pre-fix strings.
+ {const p=original.courses.find(c=>c.id==='84102').topics.find(t=>t.id==='P11');
+  p.content.theory[4].text='ΔE_attach = −EA_course';
+  p.content.theory[5].text='דוגמת הקורס לכלור: ΔE≈−349 kJ/mol ולכן EA_course≈+349 kJ/mol. מקורות אחרים, ובהם OpenStax, מכנים את ΔE עצמו EA. לכן כותבים את התהליך ואת הגדרת הסימן בכל פתרון, במקום להשוות מספרים בעלי סימנים שונים.';
+  p.content.worked[0].content[1]='EA_course=−ΔE=+349 kJ/mol. התהליך אקסותרמי. מקור שמשתמש ב-EA=ΔE ירשום −349 לאותו תהליך; אין סתירה פיזיקלית.';
+  p.content.worked[1].content[0]='תהליך הוספת אלקטרון דורש 24 kJ/mol. רשמו ΔE ו-EA_course.';
+  p.content.worked[1].content[1]='ΔE=+24 kJ/mol כי יש להשקיע אנרגיה. EA_course=−24 kJ/mol. זו אינה אנרגיית יינון, מפני שאלקטרון נוסף ולא מוסר.';
+  p.content.worked[2].content[0]='לצורך מודל בלבד נתונים IE=10 eV ו-EA_course=2 eV. חשבו (IE+EA)/2.';
+  p.content.worked[2].content[1]='הממוצע הוא 6 eV. אם במקום EA_course ניתן ΔE_attach=−2 eV, יש להפוך תחילה את הסימן. אין לרשום 6 כערך Pauling חסר יחידות.';
+  p.content.quiz[1].prompt='בתהליך הוספת אלקטרון נדרשים 24 kJ/mol. מה EA_course=−ΔE?';
+  p.content.quiz[1].answer='המערכת קולטת אנרגיה: ΔE=+24 ולכן EA_course=−24 kJ/mol.';
+  p.content.quiz[4].prompt='במודל Mulliken היפותטי IE=10 eV ו-EA_course=2 eV. חשבו (IE+EA)/2 ביחידות eV.';}
  for(const c of original.courses)for(const t of c.topics){
   if(c.id==='84101'&&t.id==='G15')for(const b of t.content.theory)fixT40(b);
   if(c.id==='84101')t.content.theory=undoNotation(t).content.theory;

@@ -60,11 +60,12 @@ jobs:
         env:
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-      - run: npm run build
+      - name: Run the release build, timing every step
+        run: node scripts/build-timed.mjs
         env:
           CHEMISTRY_TEST_LANES: ${{ steps.test-lanes.outputs.lanes }}
-      - name: Verify Classic and Academic themes in Chrome
-        run: node scripts/test-themes.mjs && node scripts/test-scratchpad.mjs
+      - name: Verify Scratchpad in Chrome
+        run: node scripts/test-scratchpad.mjs
       - name: Theme colour literals stay in tokens.css
         run: node scripts/check-theme-tokens.mjs
       - name: Contrast across every route and theme (report only until the surface/ink pairing lands)

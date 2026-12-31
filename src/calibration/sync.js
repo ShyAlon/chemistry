@@ -28,7 +28,9 @@ export function prune(entries,now){
 function readSynced(storage,uid){try{const d=JSON.parse(storage.getItem(syncedKey(uid)));return d&&d.v===1&&d.m&&typeof d.m==='object'?d.m:{}}catch{return {}}}
 function writeSynced(storage,uid,m){try{storage.setItem(syncedKey(uid),JSON.stringify({v:1,m}));return true}catch{return false}}
 
-export function createCalibrationStore({uid,storage,gateway,online=()=>true,changed=()=>{},now=()=>Date.now()}){
+export function createCalibrationStore({uid,storage,gateway,online=()=>true,changed=()=>{},now=()=>Date.now(),log=()=>{}}){
+ // A diagnostic must never fail a save.
+ const trace=event=>{try{log(event)}catch{}};
  let closed=false,busy=false,again=false,lastOk=-Infinity;
  let entries=latestByItem(loadLog(storage,uid,now())).sort((a,b)=>a.t-b.t);
  let synced=readSynced(storage,uid),blocked=new Map();
@@ -54,7 +56,7 @@ export function createCalibrationStore({uid,storage,gateway,online=()=>true,chan
    // 2) Push what the server lacks or has older, skipping items the server refused recently.
    const push=merged.filter(e=>(serverT.get(e.k)??-1)<e.t&&docId(e.k)&&!(blocked.has(e.k)&&coolingDown(blocked.get(e.k).at,now())));
    const refused=new Set();
-   for(const e of push){try{await gateway.save(docId(e.k),e)}catch(err){if(closed)return;if(!isItemError(err))throw err;blocked.set(e.k,{code:String(err.code).replace(/^firestore\//,''),at:now()});refused.add(e.k)}}
+   for(const e of push){try{await gateway.save(docId(e.k),e)}catch(err){if(closed)return;if(!isItemError(err))throw err;const code=String(err.code).replace(/^firestore\//,'');blocked.set(e.k,{code,at:now()});refused.add(e.k);trace({k:'calibration',r:e.k,o:'denied',c:code})}}
    // 3) Remove pruned rows from the server.
    const gone=drop.map(e=>docId(e.k)).filter(Boolean).filter((id,i,a)=>a.indexOf(id)===i);
    if(gone.length)await gateway.remove(gone);
@@ -68,6 +70,7 @@ export function createCalibrationStore({uid,storage,gateway,online=()=>true,chan
    state.phase=state.storageFailed||blocked.size?'attention':'synced';lastOk=now();
   }catch(e){
    if(closed)return;
+   trace({k:'calibration',o:'error',c:e?.code||e?.message||'error'});
    state.error=e.code||'calibration/unavailable';
    state.phase=state.storageFailed||String(state.error).includes('permission')?'attention':'device';
   }finally{busy=false;emit();if(again&&!closed){again=false;void sync()}}
@@ -77,7 +80,7 @@ export function createCalibrationStore({uid,storage,gateway,online=()=>true,chan
   if(closed)throw Error('Store closed');
   const before=entries.length;
   entries=latestByItem(recordOutcomes(entries,items,now())).sort((a,b)=>a.t-b.t).slice(-MAX_ENTRIES);
-  persist();state.phase=state.storageFailed?'attention':'device';emit();void sync();
+  persist();state.phase=state.storageFailed?'attention':'device';trace({k:'calibration',o:'queued',pe:entries.length});emit();void sync();
   return before;
  }
  // Focus and online events: skip the server read when nothing is waiting and the last good sync is recent.

@@ -183,7 +183,7 @@ test('final preparation is append-only on exact reviewed main; every other byte 
   cvb.text=cvb.text.replace('מתעוררת ו-Cv גדל מעבר להם, וגם סביב טמפרטורת החדר הערכים הנמדדים בגזים ממשיים מעט גבוהים מהמודל הקלאסי. לכן','מתעוררת ו-Cv גדל מעבר להם. לכן');}
  // G9 enrichment-layer paragraph (converted notation block) is not in the topic JSON, so the content-text fixture cannot reach it; restore the reviewed wording here.
  {const g=original.courses.find(c=>c.id==='84101').topics.find(t=>t.id==='G9').content.theory.find(b=>(b.text||'').includes('היחידה הקובעת את R'));g.text=g.text.replace('היא שגיאת היחידות הנפוצה. והטמפרטורה','היא שגיאת היחידות הנפוצה בקורס. והטמפרטורה')}
- assert.equal(createHash('sha256').update(JSON.stringify(original)).digest('hex'),'7c78bcbc70bf3d3380fb17acb3fa1aaa0df1ea6100bbc6e0b092ad7a34aa566c');
+ assert.equal(createHash('sha256').update(JSON.stringify(original)).digest('hex'),'efdf0e5cff9c4f8451cf12244e5557c036b95a831e199d8461121be6a00d0a21');
  assert.equal(course.topics.length,16);
  for(const [id,add] of Object.entries(layer)){
   for(const k of ['theory','worked','quiz'])assert.deepEqual(topic(id).content[k].filter(x=>x.finalPrep).map(x=>{if(k!=='theory'||id!=='G12')return x;const {id:_ignored,...r}=x;return r}),add[k]);

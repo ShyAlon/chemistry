@@ -41,7 +41,14 @@ function CompactFace({text,raw}){
 // 'כליאה ∝ 1/R²') get an RTL paragraph direction, with each math run LTR-isolated
 // by normalizeBidiText so reciprocals and operators keep their order and meaning.
 const mathDir=text=>/[\u0590-\u05ff]/.test(text)?'rtl':'ltr';
-const mathLine=(line,raw)=>{const text=raw?line:normalizeSuperscripts(line);return /[\u0590-\u05ff]/.test(text)?mathNotation(normalizeBidiText(text)):mathNotation(text)};
+const mathLine=(line,raw)=>{const text=raw?line:normalizeSuperscripts(line);
+ if(!/[\u0590-\u05ff]/.test(text))return mathNotation(text);
+ const normalized=normalizeBidiText(text);
+ // A formula whose Hebrew appears only as a subscript ("(m_מלא − m_ריק) / V") is one left-to-right expression.
+ // Isolated as a whole, its brackets keep their sides; left in the RTL paragraph the pair mirrors and the
+ // opening bracket is drawn on the wrong side of the group.
+ if(!/_[\u2069\u2067]*[\u0590-\u05FF]/.test(normalized))return mathNotation(normalized);
+ return mathNotation('\u2066'+normalized.replace(/[\u2066-\u2069]/g,'')+'\u2069')};
 // Display equations wrap on phones (equation-wrap.css). Numbers, signs and a symbol with its subscript stay whole tokens, so
 // a break can fall between operands but never inside 0.468750 or m_solvent. Text content is unchanged.
 const displayTokens=nodes=>{

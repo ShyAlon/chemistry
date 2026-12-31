@@ -1,0 +1,5 @@
+/* The tab row pins under the header instead of sliding beneath it: mid-scroll it used to be cut
+   by the sticky header, and the floating back chip could land on the active tab. The top offset
+   repeats the header's own height expression, so it tracks the scroll shrink. */
+.tabs:not(.paper-tabs){position:sticky;top:calc(var(--header-base,84px) - var(--header-shrink,20px)*var(--scroll-progress,0));z-index:36;background:var(--surface-page)}
+/* The paper-reading tab row sits on the paper page's own dark surface, so it is left alone. */

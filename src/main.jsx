@@ -85,6 +85,7 @@ import './lewis.css';
 import './glossary-say.css';
 import './header-more.css';
 import './pwa-nav.css';
+import './sticky-tabs.css';
 import './prep-path.css';
 import './theme/tokens.css';
 import {PwaNav} from './PwaNav.jsx';

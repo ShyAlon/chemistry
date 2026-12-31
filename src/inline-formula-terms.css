@@ -5,6 +5,10 @@
 .inline-formula-print{display:none}
 /* Use the standing formula palette, legend rows and fraction styling. The
    portal is the same disclosure infrastructure as other page overlays. */
+/* The lesson tab row pins under the header at z-index 36 and the header sits at 40, so the formula
+   trigger owns the band between them: above the pinned row, still below the header. Without a level
+   the popover is painted, and hit-tested, below the row; above 40 the chip paints over the header. */
+.inline-formula{position:relative;z-index:38}
 .source-popover:is(.inline-formula-pop,.long-formula-pop){position:fixed;z-index:1000;visibility:visible;opacity:1;inset-inline:auto;max-height:min(60dvh,540px);padding:10px 16px 15px;animation:inline-formula-show 1s ease;color:var(--text)}
 @keyframes inline-formula-show{from{opacity:0}to{opacity:1}}
 :is(.inline-formula-pop,.long-formula-pop) .source-popover-head{margin-bottom:4px;min-height:24px;position:relative;color:#9ce5ee}

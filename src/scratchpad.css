@@ -68,8 +68,8 @@
  [data-theme='scratchpad'] .panel {color:var(--text-on-card)}
  /* Diagrams that were not converted to the paper palette keep their own dark canvas,
     so their light inks stay legible. Conversion is separate work, one figure at a time. */
- [data-theme='scratchpad'] figure.figure-block:not([data-scratchpad-art]) {background:var(--surface-contrast-dark);border-color:#3d4d62;color:var(--text-inverse);--muted:#a4b0c4;--line:#243044;--accent:var(--lesson-accent,var(--accent-base))}
- [data-theme='scratchpad'] figure.figure-block:not([data-scratchpad-art]) :is(.el-pill,.el-pill-formula,.el-pill-inert,.chip){background:#0f1a2c;border-color:#2c3c55;color:var(--text-inverse)}
+ [data-theme='scratchpad'] figure.figure-block:not([data-scratchpad-art]) {background:var(--surface-contrast-dark);border-color:var(--edge-contrast);color:var(--text-inverse);--muted:var(--text-muted-inverse);--line:var(--edge-inverse);--accent:var(--lesson-accent,var(--accent-base))}
+ [data-theme='scratchpad'] figure.figure-block:not([data-scratchpad-art]) :is(.el-pill,.el-pill-formula,.el-pill-inert,.chip){background:var(--surface-chip-dark);border-color:var(--edge-chip-dark);color:var(--text-inverse)}
  [data-theme='scratchpad'] figure.figure-block:not([data-scratchpad-art]) :is(figcaption,figcaption p,figcaption li,figcaption dd){color:var(--text-inverse)}
  [data-theme='scratchpad'] figure.figure-block:not([data-scratchpad-art]) :is(figcaption a,figcaption .source-trigger){color:var(--accent-ink)}
  [data-theme='scratchpad'] .theory figure {--muted:var(--text-muted);--line:var(--edge);--accent:var(--lesson-accent,var(--accent-base));color:var(--text-on-contrast);background:var(--surface-contrast);border-color:var(--edge-strong)}
@@ -77,7 +77,7 @@
  [data-theme='scratchpad'] .theory figure :is(a,.source-trigger) {color:var(--accent-ink)}
  /* Overlays stay dark in every theme, so they keep the dark ink. */
  [data-theme='scratchpad'] :is(.topic-columns .side-card,.about,.avatar-menu,.hd-more-panel,.search-panel,.source-popover,.formula-pop,.ra-dialog,.chat-panel,.pomo,.pwa-controls) {
-  color-scheme:dark;--muted:#a4b0c4;--line:#243044;--accent:var(--lesson-accent,var(--accent-base));color:var(--text-inverse);
+  color-scheme:dark;--muted:var(--text-muted-inverse);--line:var(--edge-inverse);--accent:var(--lesson-accent,var(--accent-base));color:var(--text-inverse);
  }
  /* Shared dark components need their own light ink. The light theory variants
     above still win, and the formula print preview keeps its paper colors. */

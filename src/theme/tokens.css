@@ -44,6 +44,11 @@
  --surface-contrast-dark: #101827;
  --text-label: #b7c8d8;
  --text-on-card-body: #d6dfeb;
+ --surface-chip-dark: #0f1a2c;
+ --edge-chip-dark: #2c3c55;
+ --edge-inverse: #243044;
+ --text-muted-inverse: #a4b0c4;
+ --edge-contrast: #3d4d62;
  --surface-secondary: #111b2a;
  --edge-secondary: #344358;
  --text-on-secondary: #e0eaf4;
@@ -85,6 +90,11 @@
  --surface-contrast-dark: #101827;
  --text-label: #b7c8d8;
  --text-on-card-body: #d6dfeb;
+ --surface-chip-dark: #0f1a2c;
+ --edge-chip-dark: #2c3c55;
+ --edge-inverse: #243044;
+ --text-muted-inverse: #a4b0c4;
+ --edge-contrast: #3d4d62;
  --surface-secondary: #111b2a;
  --edge-secondary: #344358;
  --text-on-secondary: #e0eaf4;
@@ -126,6 +136,11 @@
  --surface-contrast-dark: #101827;
  --text-label: #4b4e56;
  --text-on-card-body: #28324a;
+ --surface-chip-dark: #0f1a2c;
+ --edge-chip-dark: #2c3c55;
+ --edge-inverse: #243044;
+ --text-muted-inverse: #a4b0c4;
+ --edge-contrast: #3d4d62;
  --surface-secondary: #fffdf4;
  --edge-secondary: #a5892c;
  --text-on-secondary: #191f30;

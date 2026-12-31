@@ -4,15 +4,15 @@
  "authoredBy": [
   "agent-01MAYSBYA20B175TFG3FXT36BH"
  ],
- "frameworkSha256": "52cdf9267b170f33e76e982b7ecfbbdfe39c7f166a93eef748ef9b17965baea8",
+ "frameworkSha256": "fcf11f6f8dfc58d2cec94490c4b9ef326cf42f2f309ca40a02c28284f00c6a0a",
  "evidence": {
-  "baseCommit": "5064deaa2a9c1567f9d976bb3903bf3cee8de41c",
-  "sourceTree": "99a29f4bd7c4935f766b0532d5e1b22589583f13",
-  "sourcePatchSha256": "9c3209efbff8a2428de97e3b2402db3eaf59633aa81e564fdcd0f32ff04f0dcb",
-  "reportRef": "theme-prB-framework-independent-20261231-0903",
-  "scope": "Exact Theme PR B with both deltas on main 5064deaa: Scratchpad on a light palette with surface and ink role pairs, the four dark carve-outs removed, the save-log dialog on the paired roles, topic accent separated from the theme accent, the contrast manifest at 33 routes, element pills scoped back to dark inside unconverted dark figures, the planner assertion replaced by a paper-surface and 4.5:1 legibility check, and the colour allowlist brought back in line with the roles the patch introduced. Independent figure-framework approval only; not publication or release approval.",
-  "contract": "Chain replayed from main 5064deaa: PR B gives 0e488512, the first delta 4c6e351f, the lint delta 99a29f4bd7c4935f766b0532d5e1b22589583f13, each matching the stated patch hashes. A portable tree proof verifies 204 bound framework inputs with 0 binding errors and digest 52cdf926, which moved because src/style.css and src/theme/tokens.css are bound inputs. I ran every local step in the pages workflow build job on this tree: check-theme-tokens passes at 925 literals in 45 files with the allowlist down from 958 entries to 925, so it only shrank; test-scratchpad.mjs exits 0 through theme persistence, switchover, light shell, figures, tables, zoom and page fit; test-themes.mjs exits 0 on the full Classic and switch pass; the contrast report runs to 222 failures against a baseline of 222, Classic 0/16/17, Academic 0/0/0, Scratchpad 63/63/63. Full suite: 1042 tests, 1037 pass, 4 fail, 1 skipped before these records, the four being the coverage and framework tests that follow from an unsigned digest.",
-  "focused": "Classic and Academic still cannot move, checked at the pixel level again after the deltas: with animations frozen and a full reload per route, home, lesson and quiz at 1280 and 390 are pixel-identical to the PR B tree, which I had already shown pixel-identical to the base, so nothing outside Scratchpad changed but the save-log dialog. Scratchpad renders as light paper with dark ink, and the save-log dialog is readable in all three themes. The planner change is honest: the old assertion pinned a dark literal, the new one asserts the planner leaves the paper visible, paints the paper card and keeps its labels at or above 4.5:1, which is a legibility property and a stronger one. The colour lint, which was the blocker I reported, now passes with the allowlist strictly smaller, and the two pill literals the delta introduced are gone in favour of the chip roles.",
+  "baseCommit": "a68934b31c9cb44da300f4aa88849afc3546e6dc",
+  "sourceTree": "41c9bdd87ce417eb6033bc4976f436ad02dcd5fa",
+  "sourcePatchSha256": "be8dabb1c296b03c71e21f39bb123b1859061d808a7ea9a50cc788935458f93a",
+  "reportRef": "theme-ui-pair-independent-20261231-1311",
+  "scope": "Exact four-patch UI PR on main a68934b3: the lesson tabs row pins under the header while scrolling, reaction equations wrap as their own run behind a closed species set that must end the reaction core with a plus, Hebrew subscripts render as real subscripts so the measuring-vessel density keeps its brackets in place, and the formula trigger sits in the band between the pinned row and the header so neither the popover nor the chip is drawn in the wrong layer. Independent figure-framework approval only; not publication or release approval.",
+  "contract": "Chain replayed from main a68934b3: sticky-tabs v3 aeacc48e, reaction-wrap f5736496, Hebrew-subscript/brackets 4e2cb002 and the pinned-tabs fix be8dabb1, combined tree 41c9bdd8, each patch hash matching the stated value. The portable tree proof verifies 204 bound framework inputs with 0 binding errors and digest fcf11f6f8dfc58d2cec94490c4b9ef326cf42f2f309ca40a02c28284f00c6a0a. Local steps of the pages build job on this tree: check-theme-tokens passes at 925 literals in 45 files; test-inline-formulas passes (E9 at 1280/390/320, independent E7 inheritance, RTL, hover, focus, Enter/Space/Escape, touch, print, concepts, assessments and the GC1 legend); test-pinned-tabs passes with its own new header assertion, so nothing from the lesson paints inside the pinned row band or over the header, the row is opaque and on top of the content and pins at the header edge at 320/390/1280 in Classic and Scratchpad, and the popover stays above the row; the contrast report runs to 222 failures against a baseline of 222, Classic 0/16/17, Academic 0/0/0, Scratchpad 63/63/63; sticky geometry is unchanged. Full suite after these records: 1047 tests, 1046 pass, 0 fail, 1 skipped. Not run locally: npm run test:rules (needs the loopback Firebase emulator) and scripts/test-browser.mjs in full.",
+  "focused": "The stacking band is now exact: the pinned row takes 36, the formula trigger 38, the header 40, and the popover 1000. With a formula chip scrolled into the header band, its box spanning y 30 to 72 against a header ending at 64, document.elementFromPoint at the chip centre returns the header on this tree at 1280 and at 390, where the header ends at 88; on the previous delta it returned the chip, which painted over the header chrome, and on the pre-delta tree e1036e54 the same probe returned the header. Sticky: tabs top equals the header bottom at 64 on 1280 and 820 and at 88 on 390 and 320, with no overlap at scroll 0, 200, 900 and 2000, and the bar paints the page surface token. Formula fix: 26977 unique candidate strings rendered through the base and the patched notation path, 28 changed and all 28 are Hebrew-subscript strings, 0 non-Hebrew formula changed, no Hebrew underscore left literal, and the G1 measuring-vessel row renders m with isolated RTL subscripts מלא and ריק inside brackets that stay on their own sides. Reaction wrap: all 326 arrow strings through the shipped splitter give 0 reaction runs containing Hebrew.",
   "captures": [
    {
     "name": "academic-home-1280.png",
@@ -24,27 +24,27 @@
    },
    {
     "name": "academic-lesson-1280.png",
-    "sha256": "b19880170a5c797fb2010eeb9c23cef68997eabe1eca7baa0b0c621a1e0635b7"
+    "sha256": "672c5eb12bed77fbaf3c6f06158a3b014c15dfbdfc6dbba4974b8d57363ff7c6"
    },
    {
     "name": "academic-lesson-390.png",
-    "sha256": "bd5d4a30b578321f8b05add84e33fa9e1a1dfa340757d378b85c254ddf12630a"
+    "sha256": "dcb8d64c0eabc11a036d951ce452b696aec20c46ad37bb5635e297816d3ff0c1"
    },
    {
     "name": "academic-log-1280.png",
-    "sha256": "da3092f35b61ef23f2f93273c68d2c1b462f433a3b90fb51276e410c8258ecbb"
+    "sha256": "e31ecc6853877f14864bef5d06b11b56143edad35f8c1aa710ca70cd7c6198d1"
    },
    {
     "name": "academic-log-390.png",
-    "sha256": "c41622a398a0341827571036abcb06af63ea5a3d906bdd813f0dbe1369422a93"
+    "sha256": "cf282bbda9731d5a5861bef6be49687a236d114c5ea841b22b89f0b437153891"
    },
    {
     "name": "academic-quiz-1280.png",
-    "sha256": "2202eb173435a22cefac5d58a76c6c28148cf01670a100e119fde15fba8e5e44"
+    "sha256": "c26f214b0995c86b0873d8708b9b07ea0ee2355e3ee63ce7526c2548899f5be7"
    },
    {
     "name": "academic-quiz-390.png",
-    "sha256": "bb2f15ce19419e0b9183f1ee73589524c473bbf96830a7a0fd1b4c6c77949ef7"
+    "sha256": "6148718ae2657a52c7471000d1d87c7d35192a5f2eeab063778648881b7f3810"
    },
    {
     "name": "classic-home-1280.png",
@@ -56,59 +56,39 @@
    },
    {
     "name": "classic-lesson-1280.png",
-    "sha256": "223a531b62a17100b28ac9a5e3a6c5efc4b3555d29b1620d6eb9dc3bd8020e17"
+    "sha256": "2ff381689c3f11df7b7063e349172b3c6a6c139592c4ac6f851a125190ae0fec"
    },
    {
     "name": "classic-lesson-390.png",
-    "sha256": "6fdd46f9fec1fe2fee56111a87589b38975ce7d5956c448d5c997475105aef8d"
+    "sha256": "7cdd9fe24b2a017c2450da325b66b5027e435a9541159d8cae4250be724b7524"
    },
    {
     "name": "classic-log-1280.png",
-    "sha256": "5d7ae334b0f3e9b01022cb00eee8a83fa2b4324a9576bf84e6ab86e5ae7fe061"
+    "sha256": "c411ba21c46ce2777ae8ac437fe4b3b42255ddaf1c24fb9769351c0894e1a41d"
    },
    {
     "name": "classic-log-390.png",
-    "sha256": "0f35ae8f493c64b1049adb726923c55ef908fd0e2f7d89d1e7e8e1eb7e1722df"
+    "sha256": "32e0b8bf97071ee5d351000916fea8b3c7e04369c7435d23c6239542e206e91f"
    },
    {
     "name": "classic-quiz-1280.png",
-    "sha256": "3091b6ef062d70c92142f5f7f7b0e887757b787c845177ab4b28c33e0a4f1ba2"
+    "sha256": "a00ceebf3d2e9e2530bd6072abd47194f074df323ef1e9f5925141632c68c58f"
    },
    {
     "name": "classic-quiz-390.png",
-    "sha256": "336905922d571daf2c68a437e4d9500fc245cee11b6532cd3eb8248c4017d7f6"
+    "sha256": "c4a99f1d4001ba334f933d69a3bafe38db660c9d92b1ac850b985afc7a5a2b63"
    },
    {
-    "name": "scratchpad-home-1280.png",
-    "sha256": "ad0e866cdee39eb219a7c7b01147b328ef39262a5586a4bf4f39d85421158c7e"
+    "name": "sticky-1280.png",
+    "sha256": "758bf5dd163dc0c2d3362faa3816a4351d4278c9e9a3dd1e21e517a5d3f5e414"
    },
    {
-    "name": "scratchpad-home-390.png",
-    "sha256": "b23ab5751736d0aed23ff3b74242328972341fd33d2e7e1b02aa7f3d544e698a"
+    "name": "sticky-390.png",
+    "sha256": "eb977eb0eeaab1a55d2b545b47b89a8b267d052a7dabbdda0e93f725af3efc90"
    },
    {
-    "name": "scratchpad-lesson-1280.png",
-    "sha256": "42186a3a3a6b68155f03ab334cb3a4b77c0ffe33efc6c280578816a9b9f0db1f"
-   },
-   {
-    "name": "scratchpad-lesson-390.png",
-    "sha256": "94c1b27dde764578df41290bbd918893608b43259d05a1c6b0e56f5f744024a7"
-   },
-   {
-    "name": "scratchpad-log-1280.png",
-    "sha256": "54cb894f613ca9a7f4b5ada3edbfcea4623cc66e6f4953ce199fa57dc4d5da54"
-   },
-   {
-    "name": "scratchpad-log-390.png",
-    "sha256": "ffaca0778dce48a010eab2b34d0d3517963a21f93a383c9a0cc360201b7961b8"
-   },
-   {
-    "name": "scratchpad-quiz-1280.png",
-    "sha256": "0e0a89525fd370286b392c570ff422ddf1451f86a58042dc8af7b98cd5f1c6b3"
-   },
-   {
-    "name": "scratchpad-quiz-390.png",
-    "sha256": "d73fe1bde39c999f53a60af27757f508d471b346113e2ebb61e002bfa189e6ea"
+    "name": "zcheck-ui7-full.png",
+    "sha256": "d87e7efa9dbc81f4043eda207e615cddac0d4e82691dc05eac4b98164bed6bb5"
    }
   ]
  }

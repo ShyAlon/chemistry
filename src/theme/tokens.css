@@ -26,8 +26,17 @@
  --text-on-contrast: #e8edf6;
  --text-on-card: #e8edf6;
  --text-on-card-muted: #a4b0c4;
+ --spectrum-ink: #b7c8db;
+ --quiet-ink: #b0bdcc;
+ --field-label-ink: #b7c8d8;
+ --lead-ink: #abbdd0;
+ --battery-ink: #bdd6e9;
+ --battery-takeaway-ink: #b4efbc;
  --text-on-sheet: #191f30;
  --text-inverse: #e8edf6;
+ --notice-ink: #e8edf6;
+ --ink-on-swatch: #ffffff;
+ --ink-on-fixed-swatch: #edfbff;
  --hint-ink: #9ce5ee;
 
  --accent-base: #71e4f4;
@@ -72,8 +81,17 @@
  --text-on-contrast: #e8edf6;
  --text-on-card: #eef2f4;
  --text-on-card-muted: #b7c4ce;
+ --spectrum-ink: #b7c8db;
+ --quiet-ink: #b0bdcc;
+ --field-label-ink: #b7c8d8;
+ --lead-ink: #abbdd0;
+ --battery-ink: #bdd6e9;
+ --battery-takeaway-ink: #b4efbc;
  --text-on-sheet: #191f30;
  --text-inverse: #eef2f4;
+ --notice-ink: #e8edf6;
+ --ink-on-swatch: #ffffff;
+ --ink-on-fixed-swatch: #edfbff;
  --hint-ink: #9ce5ee;
 
  --accent-base: #71e4f4;
@@ -118,8 +136,17 @@
  --text-on-contrast: #191f30;
  --text-on-card: #191f30;
  --text-on-card-muted: #4b4e56;
+ --spectrum-ink: #4b4e56;
+ --quiet-ink: #4b4e56;
+ --field-label-ink: #28324a;
+ --lead-ink: #28324a;
+ --battery-ink: #4b4e56;
+ --battery-takeaway-ink: #253f9c;
  --text-on-sheet: #191f30;
  --text-inverse: #e8edf6;
+ --notice-ink: #e8edf6;
+ --ink-on-swatch: #ffffff;
+ --ink-on-fixed-swatch: #edfbff;
  --hint-ink: #253f9c;
 
  --accent-base: #2747bb;

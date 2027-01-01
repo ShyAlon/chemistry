@@ -65,25 +65,22 @@
  /* A card paints its own ink: on paper the card is light, so it must not inherit the
     page ink. Classic and Academic keep their current inheritance (their cards already
     sit on a page with the same ink), so this stays scoped until PR C makes it universal. */
- [data-theme='scratchpad'] .panel {color:var(--text-on-card)}
- /* Diagrams that were not converted to the paper palette keep their own dark canvas,
+  /* Diagrams that were not converted to the paper palette keep their own dark canvas,
     so their light inks stay legible. Conversion is separate work, one figure at a time. */
  [data-theme='scratchpad'] figure.figure-block:not([data-scratchpad-art]) {background:var(--surface-contrast-dark);border-color:var(--edge-contrast);color:var(--text-inverse);--muted:var(--text-muted-inverse);--line:var(--edge-inverse);--accent:var(--lesson-accent,var(--accent-base))}
  [data-theme='scratchpad'] figure.figure-block:not([data-scratchpad-art]) :is(.el-pill,.el-pill-formula,.el-pill-inert,.chip){background:var(--surface-chip-dark);border-color:var(--edge-chip-dark);color:var(--text-inverse)}
- [data-theme='scratchpad'] figure.figure-block:not([data-scratchpad-art]) :is(figcaption,figcaption p,figcaption li,figcaption dd){color:var(--text-inverse)}
+ [data-theme='scratchpad'] figure.figure-block:not([data-scratchpad-art]) :is(figcaption,figcaption p,figcaption li,figcaption dd,.sq2-figure-hint){color:var(--text-inverse)}
  [data-theme='scratchpad'] figure.figure-block:not([data-scratchpad-art]) :is(figcaption a,figcaption .source-trigger){color:var(--accent-ink)}
  [data-theme='scratchpad'] .theory figure {--muted:var(--text-muted);--line:var(--edge);--accent:var(--lesson-accent,var(--accent-base));color:var(--text-on-contrast);background:var(--surface-contrast);border-color:var(--edge-strong)}
  [data-theme='scratchpad'] .theory figure :is(p,li,dd) {color:var(--text-muted)}
  [data-theme='scratchpad'] .theory figure :is(a,.source-trigger) {color:var(--accent-ink)}
  /* Overlays stay dark in every theme, so they keep the dark ink. */
- [data-theme='scratchpad'] :is(.topic-columns .side-card,.about,.avatar-menu,.hd-more-panel,.search-panel,.source-popover,.formula-pop,.ra-dialog,.chat-panel,.pomo,.pwa-controls) {
+ [data-theme='scratchpad'] :is(.about,.avatar-menu,.hd-more-panel,.search-panel,.source-popover,.formula-pop,.ra-dialog,.chat-panel,.pomo,.pwa-controls) {
   color-scheme:dark;--muted:var(--text-muted-inverse);--line:var(--edge-inverse);--accent:var(--lesson-accent,var(--accent-base));color:var(--text-inverse);
  }
  /* Shared dark components need their own light ink. The light theory variants
     above still win, and the formula print preview keeps its paper colors. */
- [data-theme='scratchpad'] :where(.el-pill,.chip:not(svg *),.display-math) {color:var(--text-on-contrast)}
- [data-theme='scratchpad'] .panel.ref-topic {color:var(--text-on-card);--ink:var(--text-on-card);--muted:var(--text-muted);--line:var(--edge)}
- [data-theme='scratchpad'] .landing-panel {background:var(--sheet);border-color:var(--line)}
+   [data-theme='scratchpad'] .landing-panel {background:var(--sheet);border-color:var(--line)}
  [data-theme='scratchpad'] .landing-panel :is(.google-btn,.auth-form input) {background:#fffef8;color:var(--academic-ink);border-color:#a69251}
  [data-theme='scratchpad'] .landing-panel :is(label,.landing-toggle) {color:var(--academic-ink)}
  [data-theme='scratchpad'] .landing-panel .auth-submit {background:var(--pad-blue);color:#fff;border-color:#203ca5}

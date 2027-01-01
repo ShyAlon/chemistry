@@ -20,7 +20,7 @@ function Lesson({id}){
     <path d="M55 138V67H176m48 0h121v71" stroke="#bdd6e9" strokeWidth="5" fill="none"></path>
     <circle cx="200" cy="67" r="22" fill="#ffd486" stroke="#794e23" strokeWidth="3"></circle>
     <path d="M189 56l22 22m0-22-22 22" stroke="#794e23" strokeWidth="3"></path>
-    <text x="200" y="34" className="svglabel bright">נורה</text>
+    <text x="200" y="34" className="svglabel bright on-card">נורה</text>
     <text x="200" y="181" className="svglabel bright">אלקטרוליט</text>
     <text x="55" y="183" className="svgnum" fill="#122238">−</text>
     <text x="345" y="183" className="svgnum" fill="#122238">+</text>
@@ -59,7 +59,7 @@ function Lesson({id}){
     <path d="M55 138V67H168m64 0h113v71" fill="none" stroke="#bdd6e9" strokeWidth="5"></path>
     <rect x="168" y="47" width="64" height="40" rx="7" fill="#ffd486" stroke="#794e23" strokeWidth="3"></rect>
     <path d="M203 50l-11 17h16l-11 17" fill="none" stroke="#794e23" strokeWidth="4"></path>
-    <text x="200" y="34" className="svglabel bright">מטען</text>
+    <text x="200" y="34" className="svglabel bright on-card">מטען</text>
     <text x="200" y="181" className="svglabel bright">אלקטרוליט</text>
     <text x="55" y="183" className="svgnum">−</text>
     <text x="345" y="183" className="svgnum">+</text>

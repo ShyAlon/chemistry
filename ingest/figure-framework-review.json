@@ -2,25 +2,33 @@
  "schema": 1,
  "reviewer": "agent-01M8GEVBDSEA5PPXE7N970KQYF",
  "authoredBy": [
-  "agent-01MB5WA65F6628XGHGYW3CWP87"
+  "agent-01MAYSBYA20B175TFG3FXT36BH"
  ],
- "frameworkSha256": "961d765198126e13ec4578be091fcad576461943cab029cfcdfd8ab0f6c8f98a",
+ "frameworkSha256": "e84829f2bfab22ec28d2a365195205e5b6e54a5f9d04e66097853086b0631285",
  "evidence": {
-  "baseCommit": "5f5ad858429df28a5b57151b88ad2ee95436a15f",
-  "sourceTree": "80d11021855c5d8589a5ce2b277619cb9daccdbe",
-  "sourcePatchSha256": "84a9fcb86d5f2347a73018a5b918d1a6404f89669bc09efb894a280beb30d517",
-  "reportRef": "inorganic-l19-independent-20261231-1707",
-  "scope": "New Inorganic topic P19 with a topic-card number colour contrast fix on course 84102 (s and p block to coordination compounds), with eight new figures, a per-page source map over the 62-page deck, a coverage-policy entry, and the ingest README rule that a formula row must not break a sentence. Independent figure-framework and semantic approval only; not publication or release approval.",
-  "contract": "Replayed on main 5f5ad85 (the EA notation and timed-build merge): patch e1b1c188 gives tree 86f4b9f3, matching the stated hashes. The portable tree proof verifies 206 bound framework inputs with 0 binding errors and digest 961d765198126e13ec4578be091fcad576461943cab029cfcdfd8ab0f6c8f98a, which moved from 204 inputs because src/figures-inorg19.jsx and src/inorganic19-figure-data.js are new bound inputs. Local steps of the pages build job on this tree: npm test passes 1051 tests with the four coverage and framework tests green after these records; build:test succeeds; test-figures reports 206 figures matching their declared layout; test-figure-controls reports 90 shared figures, 95 interactive placements on 113 authored routes, 246 diagram response checks and 7 custom lesson reveals; check-coverage --release reports 0 failed; check-theme-tokens passes at 925 literals in 45 files with the allowlist entry for the replaced grey swapped in place; the contrast report runs to 190 failures against the baseline of 222, with Classic down from 17 to 1 at 1280 and from 16 to 0 at 390, so the number colour moved the right way and no route got worse. Not run locally: npm run test:rules (loopback emulator), scripts/test-browser.mjs in full, and the pwa/practice/mock-exam/papers/final-prep suites on this tree.",
-  "focused": "Semantic review of P19 against the deck, page by page. Two defects I raised are fixed in this patch: bornite is Cu5FeS4, and the coordination-number sentence no longer invents a cause, saying instead that CN exceeds the oxidation state in these three complexes but is not a rule, citing [CrO4]2- with CN 4 and oxidation state +6. Everything else I checked matches the deck and the chemistry: entropy and the second and third laws, dG = dH - T dS with Tc = dH/dS and the sign cases; the 589 nm sodium line and its 3p to 3s emission, K 405 nm and Rb 780 nm; Li2O, Na2O2 and KO2 by cation size; 2Na2O2 + 2CO2 giving O2 for breathing devices; group 2 oxides; Be inert and Mg steam-only; the hydride metathesis equations; halides, Li2CO3, Na2CO3 and the two sulfate steps; lattice energy -3000 against -900 kJ/mol, 20 M NaOH and Ksp 1.8e-11; CO2 + 2H2O to H3O+ and HCO3- and the stalactite reversal; Fe2+ 3d6, Cu2+ 3d9, s lost before d; the three magnetic behaviours and the spin-only moments 1.73, 4.90 and 5.92; the Ti, Cr, Fe and Cu configurations, minerals and oxidation states; the coordination compounds, CN and OS definitions, the Lewis acid and base picture, the oxidation-state rules including HCOOH carbon +2 and the peroxide and superoxide values; denticity, geometries, EDTA as a hexadentate ligand and the chelate effect; structural and stereo isomerism, cisplatin against transplatin, and square-planar [Pt(NH3)3Cl]+ having no isomers. The topic also corrects an unbalanced equation in the deck for limestone dissolution and explains the balanced form it ships. The quiz has ten items and every MCQ index maps to the correct option; the numeric items check out at 1240/589 = 2.11 eV and Ksp = 4s3 giving 1.65e-4 M. Figures: the peroxide figure draws a single O-O bond, the Hund figure shows four unpaired electrons against the 4.90 moment, the anatomy figure shows the central ion with its ligands, and the isomers figure shows the square-planar PtCl2(NH3)2 pair. The three all-admin pages (1, 5, 6) were viewed as images before attesting them. On the new ingest README rule, I scanned every Display block in src/content: the 14 heuristic hits are colon-introduced formulas in P16 and consecutive equations or a heading into its equation in P19, so no sentence in P19 is split by a formula row. Contrast fix: the only style change is .topic-number colour #657b92 to #687e96, with the matching allowlist swap and no other literal moved; the card number is the element the contrast report was failing on, and the total fell by 32 with Scratchpad unchanged at 63/63/63.",
+  "baseCommit": "3800dbe017de69b45234f09b0c704fcd1b2ad00f",
+  "sourceTree": "b6ad92fc96da4fac4d7c5d47ef38b6ada26bdac3",
+  "sourcePatchSha256": "3d9e7b071028b1d168a4e649d55dfdf529e4a775f365b033feec9584f1b662fd",
+  "reportRef": "theme-prC-independent-20270101-1201",
+  "scope": "Theme PR C slice on main 3800dbe: the nano-battery figure labels take the theme ink instead of a fixed light fill, the ink-on-swatch token becomes #ffffff, the leftover grey literals behind the Scratchpad contrast failures are replaced by role tokens, the contrast baseline drops to zero and CI now runs the contrast report with --enforce. Independent figure-framework approval only; not publication or release approval.",
+  "contract": "Replayed on main 3800dbe: patch 3d9e7b07 gives tree b6ad92fc, matching the stated hashes. The portable tree proof verifies 206 bound framework inputs with 0 binding errors and digest e84829f2bfab22ec28d2a365195205e5b6e54a5f9d04e66097853086b0631285, which moved because src/NanoBatteries.jsx, src/style.css and src/theme/tokens.css are bound inputs. Local steps of the pages build job on this tree: check-theme-tokens passes with 914 literals in 45 files, down from 925, so the allowlist shrank by the eleven greys the patch retired; build:test succeeds; the contrast report with --enforce reports 0 failures across 33 routes x 3 themes x 3 widths against a baseline of 0, and I ran it three times with identical per-theme and per-width rows, so the gate is deterministic on this machine; test-pinned-tabs passes; test-themes passes on the full Classic and switch pass; test-scratchpad passes through theme persistence, switchover, the light shell, figures, tables, zoom and page fit, so the suites the author skipped are green on this tree. Full suite after these records: 1055 tests, 1054 pass, 0 fail, 1 skipped. Not run locally: npm run test:rules, scripts/test-browser.mjs in full, pwa/practice/mock-exam/papers/final-prep, .",
+  "focused": "Nano-battery labels: on the batteries page the label that read נורה had color rgb(25,31,48) with fill rgb(237,251,255) before the patch, so on the light Scratchpad paper it was painted nearly white on cream and vanished; after the patch the computed fill follows the theme ink, rgb(232,237,246) on Classic, rgb(238,242,244) on Academic and rgb(25,31,48) on Scratchpad, so it is visible on all three and no theme lost it. Nothing else moves: with animations frozen and a full reload per route, Classic and Academic are pixel-identical to 3800dbe on home, lesson and quiz at 1280 and 390 in both themes, and the only differing capture is the debug log route, which differs between two runs of the same build and carries no signal. Contrast: every Scratchpad failure the old baseline recorded is gone, the baseline file now reads zero with a note that any new failure fails the build, and the SVG label counter is reported but outside the gate.",
   "captures": [
    {
-    "name": "l19-figs-grid.png",
-    "sha256": "53b372513b8ef6a36b05242f191f2939002e2755cbe2931cca16bb5b396c729d"
+    "name": "nano-before.png",
+    "sha256": "bb079d00efb23bc56dd8a72ace6cf380d0dc0cabd5a65673c703d03f9adba058"
    },
    {
-    "name": "l19-admin-pages-1-5-6.png",
-    "sha256": "67dddc93b87706dfca83abbd7573b5490b4fcdc1bb8ea12f19918b8627aa891e"
+    "name": "nano-after.png",
+    "sha256": "d28d194245a6b84467d869592014782f6dc41285eb912e8abadb35ed51b9238f"
+   },
+   {
+    "name": "nano-classic.png",
+    "sha256": "0ea8af7dbf1a7729a7ab86a8c0f9e31c0333e42b559b0da57ee748a607162335"
+   },
+   {
+    "name": "nano-scratchpad.png",
+    "sha256": "d28d194245a6b84467d869592014782f6dc41285eb912e8abadb35ed51b9238f"
    }
   ]
  }

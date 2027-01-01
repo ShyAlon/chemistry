@@ -68,8 +68,8 @@ jobs:
         run: node scripts/test-scratchpad.mjs
       - name: Theme colour literals stay in tokens.css
         run: node scripts/check-theme-tokens.mjs
-      - name: Contrast across every route and theme (report only until the surface/ink pairing lands)
-        run: DIST_DIR=dist-test node scripts/test-theme-contrast.mjs --report
+      - name: Contrast across every route and theme (fails the build on any failure)
+        run: DIST_DIR=dist-test node scripts/test-theme-contrast.mjs --enforce
       - name: Fail if any build/test step mutated src/content
         run: node scripts/content-freeze.mjs --check /tmp/content-freeze.json
       - name: Reject stale recovery output in the same PR

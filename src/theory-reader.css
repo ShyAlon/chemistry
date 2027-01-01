@@ -1,5 +1,5 @@
 .theory-reader{min-width:0}
-.reader-notice{padding:16px;margin-bottom:14px;background:#1a2737;border:1px solid #536376;border-radius:10px}
+.reader-notice{padding:16px;margin-bottom:14px;background:#1a2737;border:1px solid #536376;border-radius:10px;color:var(--notice-ink)}
 .reader-notice p{font-size:18px;line-height:1.6;margin:0 0 12px}
 /* Compact playback strip: sticks directly under the site header and exists
    only while a theory reader is on screen. Universal icons carry the
